@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="eb4bc11a3add379d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing, Kronos Fusion Energy</title>
+<meta name="description" content="No-insulation REBCO fusion magnets quench too slowly for terminal-voltage protection. A fused detector reads two prompt precursors inside the winding, a mechanical strain-rate transient and a magnetization step from an in-winding NV-diamond ensemble, and reaches an area under the ROC of 0.992 with a true-positive rate of 0.857 at 1% false alarm, tripping 47.2 ms ahead of terminal voltage. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing, Kronos Fusion Energy">
+<meta property="og:description" content="Two prompt precursors read inside the no-insulation REBCO winding, fused into one early-warning statistic (AUC 0.992), trip the magnet protection 47.2 ms ahead of terminal voltage.">
+<meta property="og:image" content="KFE-026_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing for No-Insulation REBCO Breeder Magnets">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546816">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546816">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Quench detection and magnet protection; No-insulation REBCO coated conductor; High-temperature-superconductor magnet; NV-diamond magnetometry; Sensor fusion; Matched-filter detection and ROC; Adiabatic hot-spot (MIITs) limit; Strain-rate precursor; Screening-current magnetization; Compact spherical tokamak">
+<meta name="dc.subject" content="arXiv: cond-mat.supr-con">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing for No-Insulation REBCO Breeder Magnets",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546816",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .curve-f{fill:none;stroke:var(--plasma);stroke-width:2.8}
+.svgfig .curve-m{fill:none;stroke:#1e3a6a;stroke-width:2.2}
+.svgfig .curve-s{fill:none;stroke:var(--kfe-gold);stroke-width:2.2}
+.svgfig .bar-s{fill:var(--kfe-gold)}
+.svgfig .bar-m{fill:#1e3a6a}
+.svgfig .bar-f{fill:var(--plasma)}
+.svgfig .noise{fill:#1e3a6a}
+.svgfig .step{fill:var(--plasma)}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .mk{stroke:var(--plasma);stroke-width:1.5}
+.svgfig .zone{fill:var(--plasma);opacity:.12}
+.svgfig .coil{fill:none;stroke:#1e3a6a;stroke-width:2.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h2m1 0h1m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m8 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h4m4 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m1 0h1m1 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h1m4 0h1m1 0h3m2 0h3m2 0h3m-25 1h2m2 0h1m1 0h1m1 0h1m3 0h3m1 0h2m2 0h2m1 0h2m-28 1h3m2 0h2m1 0h1m2 0h1m1 0h6m1 0h1m1 0h1m-22 1h3m3 0h1m1 0h2m5 0h1m1 0h1m1 0h4m1 0h1m-25 1h3m2 0h1m3 0h1m2 0h3m3 0h1m2 0h2m4 0h1m-29 1h1m4 0h1m2 0h5m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-27 1h3m1 0h1m2 0h1m5 0h1m5 0h1m1 0h4m-26 1h1m8 0h1m1 0h1m1 0h1m4 0h1m6 0h1m1 0h1m-26 1h1m2 0h1m1 0h3m1 0h1m2 0h3m1 0h1m5 0h2m-27 1h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h4m2 0h1m1 0h2m2 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m3 0h2m5 0h3m1 0h1m2 0h1m2 0h3m-24 1h1m2 0h1m2 0h3m1 0h2m2 0h4m2 0h5m1 0h3m-21 1h2m1 0h1m2 0h7m3 0h2m-26 1h7m2 0h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h2m3 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h3m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h5m4 0h7m-28 1h1m5 0h1m2 0h1m4 0h2m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h3m1 0h1m4 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Magnet protection &amp; quench detection</div>
+  <h1 class="cover-title">Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.19</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546816</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Magnet protection &amp; quench detection</div>
+  <h1 class="title">Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing</h1>
+  <p class="claim">A fused detector reads two prompt precursors inside the no-insulation REBCO winding and trips the magnet protection tens of milliseconds before terminal voltage would.
+    <em>No-insulation REBCO windings quench too slowly for terminal-voltage detection to act in time: the normal zone spreads at millimetres per second while the hot spot heats. Kronos does not wait for voltage. It reads two prompt, physically independent precursors in the winding, a mechanical strain-rate transient and a magnetization step from an in-winding NV-diamond ensemble, and fuses them into one early-warning statistic that reaches an area under the receiver-operating characteristic of 0.992 and trips 47.2 ms ahead of terminal voltage, moving the adiabatic hot spot back under its limit.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion centrepost</span>
+    <span class="badge cross">Magnet protection · quench detection</span>
+    <span class="badge burner">Burner · plug coil (separate magnet)</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.19</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546816</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645752</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="A slowly propagating normal zone in the winding drives two prompt precursors, a strain-rate transient and a magnetization step read by an in-winding NV ensemble; their equal-weight fusion lifts the detection statistic from 2.00 and 2.78 to 3.38, and the earlier trip moves the adiabatic hot spot back under its limit, 47.2 milliseconds ahead of terminal voltage.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the drive: two prompt precursors -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE DRIVE · TWO PROMPT PRECURSORS</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- winding turns -->
+          <path class="coil" d="M30 40 H206"/>
+          <path class="coil" d="M30 70 H206"/>
+          <path class="coil" d="M30 150 H206"/>
+          <path class="coil" d="M30 180 H206"/>
+          <!-- normal zone -->
+          <rect class="zone" x="96" y="96" width="44" height="30" rx="4"/>
+          <path d="M96 111 H140" stroke="var(--plasma)" stroke-width="2.4"/>
+          <text x="118" y="140" text-anchor="middle" class="lbl" font-size="9">normal zone · mm s⁻¹</text>
+          <!-- strain arrow up -->
+          <path d="M118 96 V66" stroke="var(--kfe-gold)" stroke-width="2" fill="none" marker-end=""/>
+          <text x="118" y="58" text-anchor="middle" class="val" font-size="9.5" fill="var(--kfe-gold)">strain-rate</text>
+          <text x="118" y="46" text-anchor="middle" class="lbl" font-size="9">ε̇ ~ 1.3×10⁻³ s⁻¹</text>
+          <!-- magnetization arrow down to NV -->
+          <path d="M118 126 V156" stroke="#1e3a6a" stroke-width="2" fill="none"/>
+          <rect x="100" y="156" width="36" height="16" rx="3" fill="#1e3a6a"/>
+          <text x="118" y="168" text-anchor="middle" class="val" font-size="8.5" fill="#fff">NV chip</text>
+          <text x="118" y="200" text-anchor="middle" class="lbl" font-size="9">magnetization step ΔB</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (2) the fusion: equal-weight -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE FUSION · QUADRATURE</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="28" y1="178" x2="214" y2="178" class="ax"/>
+          <!-- bars: strain 2.00, mag 2.78, fused 3.38 (scaled) -->
+          <rect class="bar-s" x="40" y="118" width="38" height="60" rx="2"/>
+          <text x="59" y="112" text-anchor="middle" class="val" font-size="10" fill="var(--kfe-gold)">2.00</text>
+          <rect class="bar-m" x="96" y="94" width="38" height="84" rx="2"/>
+          <text x="115" y="88" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">2.78</text>
+          <rect class="bar-f" x="152" y="60" width="38" height="118" rx="2"/>
+          <text x="171" y="54" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">3.38</text>
+          <text x="59" y="194" text-anchor="middle" class="lbl" font-size="9">strain</text>
+          <text x="115" y="194" text-anchor="middle" class="lbl" font-size="9">mag (NV)</text>
+          <text x="171" y="194" text-anchor="middle" class="lbl" font-size="9">fused</text>
+          <text x="40" y="212" class="lbl" font-size="9.5">z_F = (z_S + z_M)/√2 · AUC 0.992</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (3) the benefit: MIITs lead -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE BENEFIT · EARLIER TRIP</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="30" y1="150" x2="222" y2="150" class="ax"/>
+          <!-- hot-spot temperature rising with delay; two trip markers -->
+          <path d="M40 140 Q120 120 200 50" fill="none" stroke="#9aa6b6" stroke-width="2"/>
+          <line x1="40" y1="60" x2="222" y2="60" class="limline"/>
+          <text x="214" y="54" text-anchor="end" class="lbl" font-size="9">conductor limit</text>
+          <!-- fused trip early (low T) -->
+          <circle cx="70" cy="131" r="6" fill="var(--plasma)"/>
+          <text x="70" y="124" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">47.2 ms</text>
+          <text x="70" y="168" text-anchor="middle" class="lbl" font-size="8.5">fused trip</text>
+          <!-- voltage trip late (high T) -->
+          <circle cx="182" cy="66" r="6" fill="#1e3a6a"/>
+          <text x="182" y="80" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">2.6 ms</text>
+          <text x="182" y="40" text-anchor="middle" class="lbl" font-size="8.5">voltage trip</text>
+          <text x="30" y="200" class="lbl" font-size="9.5">~18× earlier · hot spot held under limit</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The fused detector in three steps. A slowly propagating normal zone
+    (propagation of order millimetres per second) drives two prompt, uncorrelated precursors: a mechanical
+    strain-rate transient (ε̇ of order 1.3&times;10<sup>&minus;3</sup> s<sup>&minus;1</sup>) read by a co-wound
+    fibre-Bragg grating, and a local magnetization step read inside the winding by an NV-diamond ensemble. The two
+    matched-filter window statistics, 2.00 and 2.78, combine with equal weight to a fused statistic of 3.38, which sets
+    an area under the receiver-operating characteristic of 0.992. The earlier trip, 47.2 ms ahead of terminal
+    voltage against 2.6 ms, moves the adiabatic hot spot back under the conductor limit through the current-time
+    (MIITs) integral. <span class="chart-note">Alt text: a winding panel with a normal zone sending a strain-rate
+    arrow up and a magnetization arrow down to an NV chip, feeding a bar panel where two short statistics combine to
+    a tall fused one, feeding a panel where an early trip keeps a rising hot-spot curve below the conductor limit.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A superconducting magnet carries enormous current with no resistance, but if
+    a tiny patch warms up and stops superconducting, that patch heats fast and can be damaged before anyone notices.
+    The usual alarm watches for a voltage across the magnet, but the high-temperature-superconductor tape Kronos uses
+    spreads such a warm patch very slowly, so the voltage alarm is late. Kronos listens for two earlier signs instead,
+    both read from right inside the coil: the tape expands a little as it warms, and the magnetic field around the
+    warm turn shifts as current reroutes. One small diamond sensor, built on nitrogen-vacancy centres, reads both the
+    field and the stretch at once. Because the two signs fail in unrelated ways, combining them gives a much surer,
+    earlier warning than either alone: it catches a real fault far more reliably at the very low false-alarm rate a
+    magnet trip demands, and it fires about forty-seven milliseconds before the voltage alarm would, which is enough
+    to keep the hot patch below its safe temperature. The two Kronos magnets, the breeder centrepost and the separate
+    burner plug, are treated as the two different magnets they are. One open engineering question, how the diamond
+    sensor holds up under neutron irradiation, is named plainly, and a software backup keeps the protection working
+    even if that sensor is badly degraded.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>KX-L1-A20</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / &delta; = <b>&minus;0.30</b></td><td>KX-L1-A20</td></tr>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076</td><td>KX-L1-A20</td></tr>
+      <tr><td>Fused detector area under the ROC</td><td><b>0.992</b> <span style="color:var(--muted)">(strain 0.921 · magnetization 0.976)</span></td><td>KX-L1-A20</td></tr>
+      <tr><td>Fused true-positive rate at 1% false alarm</td><td><b>0.857</b> <span style="color:var(--muted)">(strain 0.372 · magnetization 0.671)</span></td><td>KX-L1-A20</td></tr>
+      <tr><td>Matched-filter window statistics (equal-weight)</td><td><b>2.00</b> and <b>2.78</b> &rarr; <b>3.38</b></td><td>KX-L1-A20</td></tr>
+      <tr><td>In-winding NV sensitivity / bandwidth</td><td><b>0.189 pT&nbsp;Hz<sup>&minus;1/2</sup></b> at 125 kHz</td><td>KX-L1-A22</td></tr>
+      <tr><td>Full-turn quench field step / per-shot SNR</td><td>~<b>100 mT</b> (2 mm standoff) / ~<b>1.5&times;10<sup>9</sup></b></td><td>KX-L1-A22</td></tr>
+      <tr><td>NV gyromagnetic ratio</td><td><b>28.03 GHz&nbsp;T<sup>&minus;1</sup></b></td><td>KX-L1-A22</td></tr>
+      <tr><td>MIITs lead over terminal voltage</td><td><b>47.2 ms</b> vs 2.6 ms <span style="color:var(--muted)">(~18&times;)</span></td><td>register item 36</td></tr>
+      <tr><td>Two distinct magnets (design-current margin)</td><td>centrepost 16.84 T, &Delta;T <b>49.5 K</b> · plug <b>26.49 T</b>, &Delta;T 37.1 K</td><td>KX-L1-A15</td></tr>
+      <tr><td>NV-degradation retention floor</td><td>AUC &ge; <b>0.95</b> at <b>39&times;</b> <span style="color:var(--muted)">(GNN backup 0.980)</span></td><td>KFE-CF-SH-037</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The slow-propagation protection problem</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Two prompt precursors read inside the winding</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: hot spot, precursors, fusion, and the NV front end</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the frozen synthesis and the sensor model</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Detection performance</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The in-winding NV sensor</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The MIITs lead and the two distinct magnets</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Neutron-degradation retention and the open item</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Synthesis, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#roc-cap">The fused detector dominates either channel</a></li>
+  <li><span class="fn">Figure 2</span><a href="#nv-cap">The sensor runs on margin</a></li>
+  <li><span class="fn">Figure 3</span><a href="#ret-cap">The protective floor survives a degraded sensor</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  frozen synthetic study and the analytical sensor model. <b>Honest finding</b> = a real, named open item carried
+  openly, not a completed hardware number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Fused precursor dominates single channels
+      <small>The equal-weight fusion of two uncorrelated precursors reaches an area under the ROC of 0.992, against 0.976 for magnetization and 0.921 for strain alone</small></div>
+    <div class="band"><span class="val">AUC 0.992</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Early warning at the trip-relevant false-alarm rate
+      <small>At the 1% false-positive rate a protection trip demands, the fused true-positive rate is 0.857, versus 0.671 (magnetization) and 0.372 (strain)</small></div>
+    <div class="band"><span class="val">TPR 0.857 at 1%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Window-statistic equal-weight fusion
+      <small>The strain and magnetization matched-filter statistics, 2.00 and 2.78, combine with equal weight to a fused statistic of 3.38 with unchanged false-alarm calibration</small></div>
+    <div class="band"><span class="val">2.00 + 2.78 &rarr; 3.38</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">In-winding NV sensitivity
+      <small>A conservative in-winding ensemble is shot-noise limited at 0.189 pT&nbsp;Hz<sup>&minus;1/2</sup> at 125 kHz bandwidth, well inside the reported NV envelope</small></div>
+    <div class="band"><span class="val">0.189 pT&nbsp;Hz<sup>&minus;1/2</sup></span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Single-shot detectable field step
+      <small>The 100 mT full-turn screening shed at a 2 mm standoff stands a per-shot signal-to-noise ratio of order 1.5&times;10<sup>9</sup>, detectable in one 4 &micro;s Ramsey shot</small></div>
+    <div class="band"><span class="val">SNR ~1.5&times;10<sup>9</sup></span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">MIITs lead over the fastest conventional channel
+      <small>Against the strong-regime timing anchor the fused precursor provides 47.2 ms of usable lead versus 2.6 ms for terminal-voltage detection, moving the hot spot back under its limit</small></div>
+    <div class="band"><span class="val">47.2 vs 2.6 ms (~18&times;)</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two distinct magnets on their own critical surfaces
+      <small>Breeder centrepost 16.84 T, design-current margin 49.5 K; burner plug 26.49 T, margin 37.1 K; the detector models each magnet on its own surface, never conflating the two fields</small></div>
+    <div class="band"><span class="val">49.5 K / 37.1 K</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">NV neutron-degradation retention
+      <small>The model-fusion backup holds precursor AUC &ge; 0.95 with the NV channel degraded up to 39&times;; the NV sensor's neutron tolerance and the hardware-in-the-loop coil-prototype confirmation are the open items</small></div>
+    <div class="band"><span class="val">AUC &ge; 0.95 at 39&times;</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The slow-propagation protection problem</h2>
+<p class="lead">The compact, high-field spherical tokamak that makes an attractive neutron source and breeder is built
+  around a high-temperature-superconductor magnet. The Kronos Hyperion breeder holds a plasma current of
+  <strong>9.66 MA</strong> at a major radius of only <strong>1.20 m</strong> behind a centrepost magnet whose peak
+  field is <strong>16.84 T</strong>, delivering a fusion power of <strong>85.04 MW</strong> at a gain
+  Q = <strong>3.076</strong> in a negative-triangularity (&delta; = <strong>&minus;0.30</strong>) regime. The magnets
+  are wound from no-insulation (NI) REBCO coated conductor, the technology behind recent record fields.</p>
+
+<p>No-insulation winding self-protects against local defects by shunting current turn-to-turn, and it carries a
+  large temperature margin. The same properties make active protection hard. The normal-zone propagation velocity of
+  NI REBCO is of order millimetres per second, two to three orders below the metre-per-second propagation of
+  low-temperature superconductors. A developing hot spot can therefore reach a damaging temperature before the
+  resistive voltage integrated over the slowly spreading zone rises above the inductive and noise background. The
+  review literature states the consequence precisely: in high-temperature-superconductor conductors the large margin
+  and slow propagation mean voltage detection alone is inadequate, and the field must turn to non-voltage
+  observables. The protection question is therefore not how to measure the resistive voltage faster, but what changes
+  early. Two observables do, and this paper makes them the front end of protection.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Two prompt precursors read inside the winding</h2>
+<p>When a REBCO turn goes normal the local temperature rises and the conductor expands, producing a prompt
+  <em>strain-rate</em> transient; and the screening current that magnetizes the NI turn collapses as current
+  redistributes, producing a prompt local <em>magnetization</em> change. Both precede the terminal voltage, because
+  both are set by the local current redistribution, which is prompt, rather than by the normal length, which is slow.
+  A co-wound fibre-Bragg grating reads the strain-rate channel; an in-winding ensemble of nitrogen-vacancy (NV)
+  centres in diamond reads the magnetization channel locally, at a standoff of millimetres, and the same ensemble
+  reads field and strain through one spin Hamiltonian.</p>
+
+<p>The community response to slow-propagation protection has been a search for exactly such non-voltage observables:
+  fibre-Bragg and ultra-long fibre-Bragg thermometry on high-current cable, current-distribution monitoring, and
+  acoustic, co-wound, and Rogowski approaches, each reading one physical channel. In parallel, quantum magnetometry
+  with NV centres has matured into a broadband, vector, chip-scale field sensor with a well-characterized shot-noise
+  scaling. What this paper assembles is a <em>fused</em> detector that combines two uncorrelated prompt precursors,
+  one mechanical and one magnetic, into a single early-warning statistic, with the magnetic channel read locally
+  inside the winding by an NV ensemble, and with the whole scheme evaluated in the low-signal regime the
+  slow-propagation physics actually forces on a fusion magnet. The detector is the reduced-to-practice
+  magnet-protection subsystem of the Kronos four-twin control architecture, and it separates the breeder centrepost
+  (<strong>16.84 T</strong>) and the burner plug (<strong>26.49 T</strong>) as the two distinct magnets they are.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: hot spot, precursors, fusion, and the NV front end</h2>
+<p>Protection must act before the peak conductor temperature exceeds a material limit. Once a zone is fully normal
+  the deposited energy is, to a good approximation, adiabatic on the timescale of interest, so the local energy
+  balance integrates to the classical hot-spot condition, the current-time (MIITs) integral: the time integral of
+  the current density squared equals a material function of the temperature limit set by the conductor. For a given
+  post-detection current waveform the peak temperature is a monotone function of the total detection-plus-dump delay,
+  so every millisecond of earlier detection buys margin against the limit. The lead time the fused detector provides
+  is the lever on that delay.</p>
+
+<p>The reason voltage detection is late is the smallness of the normal zone. In the one-dimensional adiabatic
+  approximation the normal-zone propagation velocity along the conductor scales with the current density and the
+  square root of the resistivity-conductivity product, and for NI REBCO the large heat capacity and margin at
+  20-kelvin-class operation push it to the order of millimetres per second. The resistive voltage scales with the
+  normal length, which grows only as the propagation velocity times time, so a voltage threshold of a few millivolts
+  is not crossed until the zone has grown, by which time the accumulated hot-spot integral may already be large. A
+  detector keyed to the normal length is intrinsically late; a detector keyed to the local precursors is not.</p>
+
+<p>Inside the normal zone the Joule term drives a temperature rate, and the conductor responds thermoelastically. The
+  prompt observable is the thermal strain rate, the thermal-expansion coefficient times the temperature rate, which
+  at the operating point gives a representative window-scale transient ε̇ of order
+  <strong>1.3&times;10<sup>&minus;3</sup> s<sup>&minus;1</sup></strong>, well above the mechanical background of a
+  steady magnet and resolvable by a co-wound fibre-Bragg grating. The magnetization precursor is set by the screening
+  current that shields field changes in the NI turn: when the turn quenches, transport current redistributes
+  turn-to-turn and the screening current collapses, changing the local field at a sensor a standoff away. For a
+  full-turn shed at a 2 mm standoff the field scale is about <strong>100 mT</strong>, while the screening-current
+  decay signal integrated over the detection window is far smaller, of order 8.5 &micro;T; it is this window-scale
+  magnetization-decay perturbation that the detector reads, while the 100 mT full-shed step sets the single-shot
+  sensor margin.</p>
+
+<p>Each channel delivers, over a detection window, a discrete signal that is a precursor template plus zero-mean
+  noise. The matched filter is the linear statistic that maximizes detectability; its normalized output is standard
+  normal under the no-quench null and has a shifted mean under a quench, so the per-window detectability grows as the
+  square root of the window length. The two channels, strain-rate and magnetization, observe the same
+  current-sharing window through uncorrelated noise, so their equal-weight fusion,
+  z<sub>F</sub> = (z<sub>S</sub> + z<sub>M</sub>)/&radic;2, has unit variance under the null, leaving its false-alarm
+  calibration unchanged, and a fault mean that is the normalised equal-weight sum of the single-channel ratios. At the frozen operating
+  point the window statistics are <strong>2.00</strong> (strain) and <strong>2.78</strong> (magnetization), which
+  combine to <strong>3.38</strong> fused.</p>
+
+<p>Because the fused statistic is Gaussian with a shifted mean, its receiver-operating characteristic is closed form:
+  the true-positive rate is the normal cumulative distribution of the mean less the false-alarm threshold, and the
+  area under the characteristic is the normal cumulative distribution of the mean over the square root of two.
+  Substituting the frozen window means gives an area under the ROC of
+  <strong>0.992</strong>, 0.976, and 0.921 for fused, magnetization, and strain, and a true-positive rate at 1%
+  false alarm of <strong>0.857</strong>, 0.671, and 0.372. The protection decision lives at small false-alarm rate,
+  and the fusion gain is largest there, because a shift in the mean moves the true-positive rate fastest on the steep
+  flank of the normal curve.</p>
+
+<p>The magnetization channel is read locally by an ensemble of NV centres. The NV ground state is a spin triplet
+  whose Hamiltonian splits under field and shifts under temperature and strain, so a field along the NV axis
+  Zeeman-splits the sublevels, the <em>field</em> readout, while temperature and strain shift the zero-field-splitting
+  parameter, the <em>mechanical</em> readout; one in-winding ensemble therefore supplies both the magnetization
+  precursor and a co-located strain check. The electron-spin gyromagnetic ratio is
+  <strong>28.03 GHz&nbsp;T<sup>&minus;1</sup></strong>. Optically detected magnetic resonance in the Ramsey mode is
+  shot-noise limited: for a conservative in-winding chip (ensemble 10<sup>12</sup>, dephasing time 1 &micro;s, readout
+  figure of merit 0.03) the sensitivity is <strong>0.189 pT&nbsp;Hz<sup>&minus;1/2</sup></strong>, and a 4 &micro;s
+  Ramsey shot fixes a bandwidth of <strong>125 kHz</strong>. The 100 mT full-shed step then stands a per-shot
+  signal-to-noise ratio of order <strong>1.5&times;10<sup>9</sup></strong> above the noise, so the precursor is
+  single-shot detectable; the lead time is set by the millisecond normal-zone crossing, not by the microsecond sensor
+  latency. The picotesla sensitivity is not needed to see a millitesla step: its value is the enormous margin it
+  leaves for multiplexing many in-winding channels and for tolerating in-service degradation.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the frozen synthesis and the sensor model</h2>
+<p>Every number in the results is a frozen anchor in the Kronos Physics De-Risking Register, each carried with its
+  serial identifier and regenerable from the archived inputs and the figure-generation script deposited with this
+  paper. The detection metrics (KX-L1-A20) come from a frozen Monte-Carlo experiment: <strong>20,000</strong> null
+  and 20,000 fault realizations per class, each a detection window of 27 samples at 200 Hz. The per-sample precursor
+  signal-to-noise ratios are set deliberately low, 10 to 30 times below the design-basis fault, so the study lives in
+  the weak-fault regime where a detector's separation is informative, rather than the saturated regime in which every
+  detector scores an area under the ROC approaching one. The matched-filter statistic is applied per channel, the
+  fused statistic follows the equal-weight rule, and the characteristic is integrated on a logarithmic false-positive
+  grid. The experiment is deterministic under a fixed campaign seed, and regenerating the characteristic from the
+  frozen window means reproduces the area under the ROC within the Monte-Carlo standard error, confirming the
+  closed-form and the synthesis agree.</p>
+
+<p>The sensor metrics (KX-L1-A22) are the analytical evaluation of the shot-noise sensitivity and the dual-mode
+  readout at the conservative in-winding parameter set, carried in double precision. The sensitivity scales as the
+  inverse square root of the ensemble size over four decades, which locates the operating point relative to the
+  picotesla-and-below envelope established for ensemble NV magnetometry. The protective observable of the magnet twin
+  is the current-sharing temperature margin along the coil load line (KX-L1-A15): the critical current per tape is
+  taken from a fit to the coated-conductor critical surface, and at a design tape current of 80 A the margin and load
+  fraction solve on each magnet's own critical surface. Evaluated on the two distinct magnets, the load line gives a
+  breeder-centrepost margin of about <strong>49.5 K</strong> (load fraction 0.27, critical current 293.8 A per tape,
+  16.84 T) and a burner-plug margin of about <strong>37.1 K</strong> (load fraction 0.43, critical current 184.3 A
+  per tape, 26.49 T), with an irreversibility field of about 102 T at operating temperature. Keeping the two magnets
+  on their own critical surfaces, never conflating the centrepost field with the plug field, is a load-bearing
+  element of the magnet-integrity case; the three-dimensional structural solve of the 26.49 T plug pack is reported
+  separately.</p>
+
+<p>The in-winding NV chip sees the centrepost neutron field. Monte-Carlo transport of the <strong>14 MeV</strong>
+  source sets the centrepost fast-fluence and displacement-damage rate that any in-winding diagnostic must survive;
+  the frozen breeder damage anchor is about <strong>19 displacements per atom per full-power year</strong> at the
+  first-wall-referenced flux, with the centrepost fluence steeply shielded by the inboard tungsten-carbide budget.
+  The first-principles radiation tolerance of the REBCO tape itself is treated in a companion materials study; here
+  it enters only as the requirement that fixes the NV neutron-tolerance item. The computationally dominant
+  Monte-Carlo synthesis and the accompanying graph-neural-network reconstructor ran on a GPU
+  high-performance-computing campaign; the sensor-model and load-line evaluations were cross-checked on an in-house
+  verification node, with no hardware model or vendor named and no economic quantity entering any part of the
+  campaign.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Detection performance</h2>
+<p>Figure 1 shows the receiver-operating characteristic of the three detectors on a logarithmic false-positive axis
+  that resolves the trip-relevant corner. The fused detector dominates either channel across the full curve: it
+  reaches an area under the ROC of <strong>0.992</strong> against 0.976 for magnetization and 0.921 for strain, and
+  at the 1% false-positive rate a protection trip demands it reaches a true-positive rate of <strong>0.857</strong>,
+  versus 0.671 and 0.372 for the single channels; at 0.1% false alarm the gap widens to 0.597 against 0.386 and
+  0.135. The equal-weight combination is the reason: two window statistics of 2.00 and 2.78 combine to 3.38, and it is
+  this larger mean that sets the fused characteristic. The fusion of two uncorrelated precursors also suppresses
+  false trips relative to either channel alone, because a coincident excursion in both the mechanical and the
+  magnetic channel is far rarer than an excursion in either.</p>
+
+<figure aria-labelledby="roc-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig1roc"
+         aria-label="Three receiver-operating-characteristic curves on a logarithmic false-positive axis; the fused curve is highest with area 0.992, then magnetization 0.976, then strain 0.921, with markers at the 1% false-positive operating points 0.857, 0.671 and 0.372.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Fused quench-precursor detection in the weak-fault regime</text>
+        <text x="20" y="44" class="lbl">closed-form ROC of the frozen window statistics; the fused channel dominates either channel across the full curve</text>
+        <!-- frame: x log10(fpr) from -3..0 maps 120..700 ; y tpr 0..1 maps 250..70 -->
+        <line x1="120" y1="250" x2="700" y2="250" class="ax"/>
+        <line x1="120" y1="70" x2="120" y2="250" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="120" y="268">10⁻³</text><text x="313" y="268">10⁻²</text>
+          <text x="506" y="268">10⁻¹</text><text x="700" y="268">1</text>
+        </g>
+        <text x="410" y="286" text-anchor="middle" class="lbl">false-positive rate (log scale)</text>
+        <g class="lbl" text-anchor="end"><text x="112" y="250">0</text><text x="112" y="160">0.5</text><text x="112" y="74">1.0</text></g>
+        <text x="40" y="160" class="lbl" transform="rotate(-90 40 160)" text-anchor="middle">true-positive rate</text>
+        <!-- 1% FPR trip line at x=313 -->
+        <line x1="313" y1="70" x2="313" y2="250" class="limline"/>
+        <text x="319" y="240" class="lbl" font-size="9.5" fill="#6b7686">1% FPR (trip)</text>
+        <!-- strain curve (gold): rises from ~0.14 at 1e-3 to ~1 at 1 -->
+        <path class="curve-s" d="M120 226 C210 210 300 170 400 120 C500 92 620 76 700 72"/>
+        <!-- magnetization curve (navy): from ~0.38 to 1 -->
+        <path class="curve-m" d="M120 182 C210 158 300 120 400 98 C520 80 620 74 700 71"/>
+        <!-- fused curve (plasma): from ~0.61 to 1 -->
+        <path class="curve-f" d="M120 142 C200 120 300 92 400 82 C520 74 620 71 700 70"/>
+        <!-- operating-point markers at x=313 (1% FPR) -->
+        <g class="barg" data-gate="KX-L1-A20" data-cond="Fused detector at the 1% false-positive trip point: true-positive rate 0.857, against 0.671 for magnetization and 0.372 for strain alone. Area under the ROC 0.992.">
+          <circle cx="313" cy="95" r="6" fill="var(--plasma)" stroke="#fff" stroke-width="1"/>
+          <text x="326" y="92" class="val" font-size="10.5" fill="#9b2f6e">fused 0.857 · AUC 0.992</text>
+        </g>
+        <g class="barg" data-gate="KX-L1-A20" data-cond="Magnetization (NV) channel alone at the 1% false-positive trip point: true-positive rate 0.671, area under the ROC 0.976.">
+          <circle cx="313" cy="130" r="5.5" fill="#1e3a6a"/>
+          <text x="326" y="134" class="lbl" font-size="10" fill="#1e3a6a">magnetization 0.671 · AUC 0.976</text>
+        </g>
+        <g class="barg" data-gate="KX-L1-A20" data-cond="Strain-rate channel alone at the 1% false-positive trip point: true-positive rate 0.372, area under the ROC 0.921.">
+          <circle cx="313" cy="188" r="5.5" fill="var(--kfe-gold)"/>
+          <text x="326" y="192" class="lbl" font-size="10" fill="var(--kfe-gold)">strain 0.372 · AUC 0.921</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="roc-cap"><b>Figure 1. The fused detector dominates either channel.</b> The closed-form
+    receiver-operating characteristic of the three detectors on a logarithmic false-positive axis. The fused channel
+    reaches an area under the ROC of 0.992, against 0.976 for magnetization and 0.921 for strain; markers show the
+    frozen 1% false-positive operating points, 0.857 fused against 0.671 and 0.372. The false-positive axis is
+    logarithmic to resolve the trip-relevant corner, where fusion helps most. Hover a marker for its gate and
+    conditions. Gate KX-L1-A20. <span class="chart-note">Alt text: three rising curves on a logarithmic
+    false-positive axis, the pink fused curve highest, then the navy magnetization curve, then the gold strain curve,
+    with markers at the 1% false-positive trip line.</span></figcaption>
+</figure>
+
+<p>The detection and sensor ledger below collects the demonstrated metrics with their register serials and status.
+  The detection and sensor metrics are demonstrated at twin-synthetic and analytical fidelity; the
+  neutron-tolerance retention is a pre-registered engineering target realized in model fusion; and the
+  hardware-in-the-loop confirmation on a coil prototype is the open gate to a magnet-qualified system.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search tests, codes, gates…" aria-label="Search the detection and sensor ledger">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="mode">Test <span class="ar">▲▼</span></th>
+  <th data-sort="metric">Metric <span class="ar">▲▼</span></th>
+  <th data-sort="margin">Value / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="shared" data-verdict="reproduced" data-mode="fused precursor detector" data-metric="auc 0.992" data-margin="0.992" data-code="detection mc" data-serial="KX-L1-A20"><td>Fused precursor detector</td><td>AUC 0.992, TPR 0.857 at 1% FPR</td><td>dominates single channels</td><td>detection Monte-Carlo</td><td>KX-L1-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="shared" data-verdict="reproduced" data-mode="window-statistic fusion" data-metric="3.38" data-margin="3.38" data-code="matched filter" data-serial="KX-L1-A20"><td>Window-statistic fusion</td><td>2.00 + 2.78 &rarr; 3.38 (equal-weight)</td><td>false-alarm calibration unchanged</td><td>matched filter</td><td>KX-L1-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="shared" data-verdict="reproduced" data-mode="in-winding nv sensor" data-metric="0.189 pt" data-margin="2" data-code="nv model" data-serial="KX-L1-A22"><td>In-winding NV sensor</td><td>0.189 pT&nbsp;Hz<sup>&minus;1/2</sup>, 125 kHz</td><td>SNR ~1.5&times;10<sup>9</sup> for the 100 mT step</td><td>NV sensor model</td><td>KX-L1-A22</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="shared" data-verdict="reproduced" data-mode="dual-mode nv readout" data-metric="field + strain" data-margin="1" data-code="nv model" data-serial="KX-L1-A22"><td>Dual-mode NV readout</td><td>field (Zeeman) + strain (zero-field split)</td><td>one ensemble reads both</td><td>NV spin Hamiltonian</td><td>KX-L1-A22</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="two-magnet margin map" data-metric="49.5 / 37.1 k" data-margin="49.5" data-code="load line" data-serial="KX-L1-A15"><td>Two-magnet margin map</td><td>centrepost 49.5 K / plug 37.1 K</td><td>each on its own critical surface</td><td>coil load line</td><td>KX-L1-A15</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="shared" data-verdict="reproduced" data-mode="miits lead" data-metric="47.2 ms" data-margin="47.2" data-code="timing" data-serial="register-item-36"><td>MIITs lead</td><td>47.2 ms vs 2.6 ms (~18&times;)</td><td>hot spot held under the limit</td><td>MIITs timing</td><td>register item 36</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="shared" data-verdict="reproduced" data-mode="gnn model-fusion backup" data-metric="auc 0.980" data-margin="0.980" data-code="gnn" data-serial="KX-L1-A12"><td>GNN model-fusion backup</td><td>virtual sensor AUC 0.980</td><td>substitutes for a degraded NV channel</td><td>graph neural network</td><td>KX-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="shared" data-verdict="deferred" data-mode="nv neutron-degradation retention" data-metric="auc 0.95 at 39x" data-margin="0.95" data-code="model fusion" data-serial="KFE-CF-SH-037"><td>NV neutron-degradation retention</td><td>AUC &ge; 0.95 at 39&times; degradation</td><td>target; neutron-tolerance study follows</td><td>model fusion</td><td>KFE-CF-SH-037</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-machine="shared" data-verdict="deferred" data-mode="hardware-in-the-loop confirmation" data-metric="coil-prototype bench" data-margin="0" data-code="bench" data-serial="HIL-COIL-BENCH"><td>Hardware-in-the-loop confirmation</td><td>coil-prototype bench</td><td>open; gate to a magnet-qualified system</td><td>HIL bench</td><td>HIL-COIL-BENCH</td><td><span class="vtag def">open</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The detection and sensor ledger is sortable (click a column) and
+  filterable. Every row is a frozen gate; the serials resolve in the Physics De-Risking Register.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The in-winding NV sensor</h2>
+<p>Figure 2 reports the NV magnetometer (KX-L1-A22). Panel (a) is a signal-versus-noise level diagram: the
+  <strong>100 mT</strong> quench field step stands about <strong>1.5&times;10<sup>9</sup></strong> above the
+  per-shot floor of about 67 pT derived from the <strong>0.189 pT&nbsp;Hz<sup>&minus;1/2</sup></strong> sensitivity at
+  the <strong>125 kHz</strong> bandwidth, so the single-shot margin holds by a vast factor. Panel (b) is the
+  shot-noise sensitivity scaling against ensemble size, with the conservative operating point marked. The message is
+  one of margin, not of an aggressive device: the parameter set is well inside the reported NV envelope, and the
+  nine-order-of-magnitude per-shot headroom is what the design spends on multiplexing many in-winding channels and on
+  tolerating in-service degradation of the dephasing time and readout contrast.</p>
+
+<figure aria-labelledby="nv-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 270" role="img" id="fig2nv"
+         aria-label="A signal-versus-noise level diagram on a logarithmic field axis: the 100 millitesla quench step towers over the roughly 67 picotesla per-shot noise floor, a margin of about 1.5 times ten to the ninth.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">In-winding NV sensor: signal versus per-shot noise</text>
+        <text x="20" y="44" class="lbl">the 100 mT quench field step stands ~1.5×10⁹ above the 125 kHz per-shot floor set by the 0.189 pT Hz⁻¹ᐟ² sensitivity</text>
+        <!-- log field axis from 1e-11 T (y=210) to 1 T (y=70): 11 decades over 140 px ~ 12.7 px/decade -->
+        <line x1="150" y1="210" x2="150" y2="66" class="ax"/>
+        <g class="lbl" text-anchor="end">
+          <text x="142" y="210">10⁻¹¹</text><text x="142" y="172">10⁻⁸</text>
+          <text x="142" y="134">10⁻⁵</text><text x="142" y="96">10⁻²</text><text x="142" y="70">1</text>
+        </g>
+        <text x="60" y="140" class="lbl" transform="rotate(-90 60 140)" text-anchor="middle">field (T, log scale)</text>
+        <!-- step bar 100 mT = 0.1 T: log10=-1 -> y = 210 - ( (-1) - (-11) )*12.7 = 210 - 127 = 83 -->
+        <g class="barg" data-gate="KX-L1-A22" data-cond="Full-turn screening-current shed field step at a 2 mm standoff: ~100 mT. This single-shot step sets the sensor margin.">
+          <rect class="step" x="230" y="83" width="90" height="127" rx="2"/>
+          <text x="275" y="76" text-anchor="middle" class="val" font-size="12" fill="#9b2f6e">100 mT</text>
+          <text x="275" y="226" text-anchor="middle" class="lbl" font-size="10">quench step</text>
+        </g>
+        <!-- floor bar ~67 pT = 6.7e-11 T: log10=-10.17 -> y = 210 - (0.83)*12.7 = 210 - 10.5 = 199.5 -->
+        <g class="barg" data-gate="KX-L1-A22" data-cond="Per-shot noise floor from the 0.189 pT per root-hertz sensitivity at the 125 kHz Ramsey-shot bandwidth: about 67 pT.">
+          <rect class="noise" x="470" y="199" width="90" height="11" rx="2"/>
+          <text x="515" y="192" text-anchor="middle" class="val" font-size="11" fill="#1e3a6a">~67 pT</text>
+          <text x="515" y="226" text-anchor="middle" class="lbl" font-size="10">per-shot floor</text>
+        </g>
+        <!-- margin bracket -->
+        <path d="M335 90 H455" stroke="#9b2f6e" stroke-width="1.5" fill="none"/>
+        <path d="M395 90 V196" stroke="#9b2f6e" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+        <text x="395" y="84" text-anchor="middle" class="val" font-size="12" fill="#9b2f6e">~1.5×10⁹</text>
+        <text x="600" y="120" class="lbl" font-size="10.5">single-shot detectable</text>
+        <text x="600" y="136" class="lbl" font-size="10.5">in one 4 µs Ramsey shot</text>
+        <text x="600" y="158" class="lbl" font-size="10.5">γ_NV = 28.03 GHz T⁻¹</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="nv-cap"><b>Figure 2. The sensor runs on margin.</b> Signal-versus-noise level diagram for the
+    in-winding NV-diamond magnetometer. The 100 mT full-turn quench field step at a 2 mm standoff stands about
+    1.5&times;10<sup>9</sup> above the per-shot noise floor of about 67 pT, which follows from the
+    0.189 pT&nbsp;Hz<sup>&minus;1/2</sup> sensitivity at the 125 kHz Ramsey-shot bandwidth. The precursor is therefore
+    single-shot detectable, and the picotesla headroom is spent on multiplexing and on tolerating in-service
+    degradation. The package figure adds the shot-noise sensitivity scaling against ensemble size. Hover a bar for
+    its gate and conditions. Gate KX-L1-A22. <span class="chart-note">Alt text: a tall bar at 100 millitesla beside a
+    very short bar near 67 picotesla on a logarithmic field axis, with a bracket marking a margin of about 1.5 times
+    ten to the ninth.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The MIITs lead and the two distinct magnets</h2>
+<p>The detection lead translates directly into the hot-spot budget. The adiabatic peak temperature rises
+  monotonically with the detection-plus-dump delay, so a fused precursor that delivers usable warning tens of
+  milliseconds ahead of the terminal-voltage signal keeps the peak temperature back under the conductor limit.
+  Against the register's strong-regime timing anchor (item 36), the fused precursor provides
+  <strong>47.2 ms</strong> of usable lead versus <strong>2.6 ms</strong> for terminal-voltage detection, an
+  <strong>~18&times;</strong> lead on the fastest conventional magnet-protection channel, which is the reduction in
+  accumulated hot-spot integral that moves the spot inside its limit.</p>
+
+<p>The magnet-twin temperature-margin load line is drawn for the two distinct magnets (KX-L1-A15). The breeder
+  centrepost governs at a peak field of <strong>16.84 T</strong> with a design-current margin of about
+  <strong>49.5 K</strong>; the burner plug of the separate burner product is a distinct, higher-field magnet at
+  <strong>26.49 T</strong> with a margin of about <strong>37.1 K</strong>. The twin's protective observable is the
+  modelled-against-measured drift of the margin toward the current-sharing line. Treating the centrepost field as an
+  underestimate of the plug field, or the reverse, would corrupt both the quench-margin budget and the sensor
+  placement; the detector models each magnet on its own critical surface. The two magnets, the breeder centrepost and
+  the separate burner plug, are the two distinct magnets they are, and the protection architecture is designed around
+  that separation rather than against a single conflated field.</p>
+
+<div class="canon" aria-label="Two distinct magnets" style="margin-top:4px">
+  <div class="lbl">The two distinct magnets on their own critical surfaces · KX-L1-A15</div>
+  <table>
+    <thead><tr><th>Magnet</th><th>Peak field</th><th>Critical current / tape</th><th>Load fraction</th><th>Margin &Delta;T</th></tr></thead>
+    <tbody>
+      <tr><td>Breeder centrepost <span style="color:var(--muted)">(the magnet this detector protects)</span></td><td><b>16.84 T</b></td><td>293.8 A</td><td>0.27</td><td><b>49.5 K</b></td></tr>
+      <tr><td>Burner plug <span style="color:var(--muted)">(separate product, distinct magnet)</span></td><td><b>26.49 T</b></td><td>184.3 A</td><td>0.43</td><td><b>37.1 K</b></td></tr>
+    </tbody>
+  </table>
+  <p class="note">At a design tape current of 80 A, each magnet is read on its own critical surface; the
+    irreversibility field is about 102 T at operating temperature. The detector never conflates the two fields.</p>
+</div>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Neutron-degradation retention and the open item</h2>
+<p>The one open engineering item is the in-winding NV sensor's neutron tolerance, and its protective consequence is
+  bounded here. Figure 3 shows the precursor area under the ROC under four configurations. With a healthy NV the
+  fused detector holds <strong>0.992</strong>; if the NV magnetization channel is lost and only the strain channel
+  remains, the detector falls back to <strong>0.921</strong>. The model-fusion backup (KFE-CF-SH-037) substitutes a
+  graph-neural-network virtual sensor, itself an area-under-the-ROC <strong>0.980</strong> reconstructor
+  (KX-L1-A12), so that the protective function is retained at an area under the ROC of at least
+  <strong>0.95</strong> even with the NV channel degraded by up to <strong>39&times;</strong>. The protective floor
+  therefore survives a heavily degraded sensor: the neutron question is a sensor-lifetime and sensor-multiplexing
+  question, not a loss-of-protection question.</p>
+
+<figure aria-labelledby="ret-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="fig3ret"
+         aria-label="A horizontal bar chart of area under the ROC for four configurations: fused with a healthy NV at 0.992, strain-only fallback at 0.921, graph-neural-network reconstructor at 0.980, and the model-fusion backup at 0.95, all at or above a dashed protective floor at 0.95.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Protective performance under NV degradation</text>
+        <text x="20" y="44" class="lbl">area under the ROC for four configurations; the model-fusion backup holds the protective floor at 39× NV degradation</text>
+        <!-- x axis: AUC 0.85..1.0 maps 300..720 (420 px over 0.15) -->
+        <line x1="300" y1="70" x2="300" y2="214" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="300" y="230">0.85</text><text x="440" y="230">0.90</text><text x="580" y="230">0.95</text><text x="720" y="230">1.00</text>
+        </g>
+        <!-- protective floor at 0.95 -> x=580 -->
+        <line x1="580" y1="60" x2="580" y2="214" class="mk" stroke-dasharray="5 3"/>
+        <text x="584" y="70" class="lbl" font-size="9.5" fill="#9b2f6e">floor 0.95</text>
+        <!-- bars: value->x = 300 + (v-0.85)/0.15*420 -->
+        <!-- fused 0.992 -> x=697 -->
+        <g class="barg" data-gate="KFE-CF-SH-037" data-cond="Fused detector with a healthy NV channel: area under the ROC 0.992, full protective performance.">
+          <rect class="bar-f" x="300" y="66" width="397" height="24" rx="2"/>
+          <text x="690" y="83" text-anchor="end" class="val" font-size="11" fill="#fff">0.992</text>
+          <text x="296" y="83" text-anchor="end" class="lbl" font-size="10">fused (NV healthy)</text>
+        </g>
+        <!-- strain-only 0.921 -> x=499 -->
+        <g class="barg" data-gate="KFE-CF-SH-037" data-cond="Magnetization channel lost: the detector falls back to the strain-rate channel alone, area under the ROC 0.921.">
+          <rect class="bar-s" x="300" y="100" width="199" height="24" rx="2"/>
+          <text x="492" y="117" text-anchor="end" class="val" font-size="11" fill="#fff">0.921</text>
+          <text x="296" y="117" text-anchor="end" class="lbl" font-size="10">strain-only (NV lost)</text>
+        </g>
+        <!-- GNN 0.980 -> x=664 -->
+        <g class="barg" data-gate="KX-L1-A12" data-cond="Graph-neural-network virtual sensor reconstructs the magnetization channel: area under the ROC 0.980.">
+          <rect class="bar-m" x="300" y="134" width="364" height="24" rx="2"/>
+          <text x="657" y="151" text-anchor="end" class="val" font-size="11" fill="#fff">0.980</text>
+          <text x="296" y="151" text-anchor="end" class="lbl" font-size="10">GNN virtual sensor</text>
+        </g>
+        <!-- model-fusion floor 0.95 -> x=580 -->
+        <g class="barg" data-gate="KFE-CF-SH-037" data-cond="Model-fusion backup with the NV channel degraded by up to 39 times: the protective floor is held at area under the ROC 0.95.">
+          <rect x="300" y="168" width="280" height="24" rx="2" fill="var(--kfe-navy)"/>
+          <text x="573" y="185" text-anchor="end" class="val" font-size="11" fill="#fff">0.95</text>
+          <text x="296" y="185" text-anchor="end" class="lbl" font-size="10">backup at 39× NV degradation</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ret-cap"><b>Figure 3. The protective floor survives a degraded sensor.</b> Area under the ROC under
+    four configurations. With a healthy NV the fused detector holds 0.992; losing the NV channel falls back to the
+    strain-only 0.921; a graph-neural-network virtual sensor reconstructs at 0.980; and the model-fusion backup holds
+    an area under the ROC of at least 0.95 with the NV channel degraded by up to 39 times. The dashed line marks the
+    0.95 protective floor. Values are frozen roster anchors. Hover a bar for its gate and conditions. Gates
+    KFE-CF-SH-037, KX-L1-A12. <span class="chart-note">Alt text: four horizontal bars of area under the ROC, all at or
+    above a dashed floor at 0.95, with the healthy fused detector highest at 0.992.</span></figcaption>
+</figure>
+
+<p>Two honest caveats bound the claims. First, the detection metrics are twin-synthetic: every signal in the study
+  is numerically generated under the model, and the confirming measurement is a coil-prototype hardware-in-the-loop
+  bench, which is the gate to a magnet-qualified protection system. Second, the one open engineering item, the
+  in-winding NV sensor's neutron tolerance: the analytical sensitivity assumes a dephasing time and contrast that
+  will degrade under the high background field, cryogenic operation, and neutron irradiation of the diamond. The
+  mitigation is threefold and is itself a registered work item: shielded siting, a replaceable sensor cartridge
+  matched to the consumable-centrepost swap cadence, and the model-fusion backup that retains protective performance
+  even with the NV channel heavily degraded. A dedicated NV neutron-tolerance study, irradiation together with
+  first-principles charge-state modelling, is the follow-on that closes this item. Nothing here is claimed as a
+  qualified hardware protection system; it is a protection architecture at the model-and-bench stage, stated as such.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Synthesis, the honest gate, and conclusion</h2>
+<p>The fused detector should be read against the published quench-detection literature and against the
+  slow-propagation problem that motivates it. The review literature makes the core point quantitatively: in
+  high-temperature-superconductor conductors the large margin and slow propagation mean a hot spot can reach a
+  damaging temperature before a measurable resistive voltage appears, so voltage detection alone is inadequate. The
+  community response has been non-voltage observables, each reading one physical channel. This result is
+  complementary and, by construction, evaluated in a harder regime: the characteristic is computed with per-sample
+  signal-to-noise ratios set 10 to 30 times below the design-basis fault, precisely to avoid the saturated corner
+  where every detector scores an area under the ROC of one. In that weak-fault regime the fusion of an uncorrelated
+  strain-rate and magnetization pair lifts the true-positive rate at 1% false alarm from 0.372 and 0.671 for the
+  single channels to <strong>0.857</strong>. The message is not that a single number beats a published one, but that
+  channel fusion recovers early, low-false-alarm warning in the low-signal corner that the slow-propagation physics
+  forces a real magnet into.</p>
+
+<p>The in-winding sensitivity of <strong>0.189 pT&nbsp;Hz<sup>&minus;1/2</sup></strong> sits comfortably inside the
+  envelope established for ensemble NV magnetometry, so the sensitivity claim does not rest on an aggressive device.
+  The physically important observation is one of margin: a millitesla quench step is of order 10<sup>9</sup> above
+  the per-shot floor, so the precursor is single-shot detectable and the picotesla headroom is available both for
+  multiplexing many in-winding channels and for tolerating in-service degradation. The dual-mode readout, field
+  through the Zeeman splitting and strain through the zero-field splitting, lets a single ensemble corroborate the
+  magnetization precursor with a co-located strain check, and points toward the entanglement-enhanced magnetometry
+  the burner quantum stack pursues. Two design choices carry the result: fusion, because two prompt precursors that
+  fail in uncorrelated ways combine with equal weight and the gain is largest at the low false-alarm rate a trip cares
+  about; and locality, because reading the magnetization channel inside the winding means the sensor sees the local
+  field step directly rather than a terminal signal averaged over the coil.</p>
+
+<p>The honest gate is carried once and plainly. The detection metrics are twin-synthetic and the sensor metrics
+  analytical; the confirming measurement is a coil-prototype hardware-in-the-loop bench, and the one open engineering
+  item is the NV sensor's neutron tolerance, bounded here by a model-fusion backup that keeps the protective function
+  above an area-under-the-ROC floor of 0.95 at 39&times; degradation. No-insulation REBCO fusion magnets quench too
+  slowly for terminal-voltage protection, and the resulting hot-spot liability is set by the MIITs integral. Fused
+  strain-rate and magnetization sensing does not wait for voltage: two prompt, uncorrelated precursors are reduced to
+  matched-filter window statistics and combined with equal weight, giving a detector at an area under the ROC of
+  <strong>0.992</strong> and a true-positive rate of <strong>0.857</strong> at 1% false alarm in a deliberately hard
+  weak-fault regime, dominating either channel alone. The magnetization channel is read locally by an in-winding
+  NV-diamond ensemble at <strong>0.189 pT&nbsp;Hz<sup>&minus;1/2</sup></strong>, and tripping tens of milliseconds
+  early, <strong>47.2 ms</strong> against 2.6 ms for voltage, cuts the accumulated hot-spot integral and moves the
+  spot inside its limit. The breeder centrepost (16.84 T) and the burner plug (26.49 T) are modelled as the two
+  distinct magnets they are. For a device whose first wall must also breed fuel and survive 14 MeV neutrons, reading
+  the quench early and locally is one of the strongest arguments for the no-insulation winding. No net-electricity
+  claim is made, and no economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546815">First-Principles Radiation Tolerance of Centrepost REBCO in a Compact Spherica…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546819">Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Sph…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546814">REBCO Conductor and Stabilizer Materials Under Neutron Irradiation</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546821">Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Cur…</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the fused quench-detection study, at the centre, linking to the REBCO magnet basis, the register, the platform, the AI and quantum paper, and the breeder.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="180" y="14" class="lbl">magnet basis</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="var(--kfe-navy)"/><text x="40" y="76" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">platform</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="92" y="216" class="lbl">AI / quantum</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">breeder</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="9" fill="var(--kfe-gold)">quench detect</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder magnet-integrity case:</b> the protection subsystem that reads the
+  quench early and locally, so the no-insulation REBCO centrepost magnet is defended before the terminal voltage
+  rises. Its gate serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the conductor and winding it protects are the REBCO
+  basis (<a href="https://doi.org/10.5281/zenodo.24546746"><i>The REBCO High-Field Superconductor Basis</i></a>), and the model-fusion backup draws on the graph-neural-network reconstructor of the AI and quantum
+  paper (<a href="https://doi.org/10.5281/zenodo.24546750"><i>AI and Quantum Computing for Fusion</i></a>).</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A20 · fused quench-precursor detector</span>
+  <span class="gatechip">KX-L1-A22 · in-winding NV sensor</span>
+  <span class="gatechip">KX-L1-A15 · two-magnet critical-surface margin</span>
+  <span class="gatechip">KX-L1-A12 · GNN model-fusion backup</span>
+  <span class="gatechip">KFE-CF-SH-037 · NV neutron-degradation retention</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community
+    methods. The fused-detector area under the ROC and the matched-filter window statistics come from the vectorised
+    detection Monte-Carlo and matched-filter engine of the Kronos toolkit (KX-L1-A20); the in-winding NV sensitivity
+    and dual-mode readout from the double-precision NV sensor model (KX-L1-A22); the two-magnet margin map from the
+    coil critical-surface load line (KX-L1-A15); and the model-fusion backup channel from the graph-neural-network
+    state reconstructor (KX-L1-A12). The computationally dominant detection synthesis and the reconstructor ran on a
+    GPU high-performance-computing campaign; the sensor-model and load-line evaluations were cross-checked on an
+    in-house verification node, with no hardware model or vendor named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">detection Monte-Carlo · matched filter</span>
+    <span class="codechip">NV sensor model</span>
+    <span class="codechip">coil critical-surface load line</span>
+    <span class="codechip">GNN reconstructor</span>
+    <span class="codechip">OpenMC · DAGMC (neutronics)</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546816">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546816">10.5281/zenodo.24546816</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-026_package/</code>: the frozen public anchors, the detector characteristic, the NV sensor
+    scaling, the neutron-degradation retention and the two-magnet margin as data, the figure scripts, a reproduce
+    notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its register
+    serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), the
+    vectorised detection Monte-Carlo and matched-filter/ROC engine (KX-L1-A20), the double-precision NV sensor model
+    (KX-L1-A22), the coil critical-surface load line (KX-L1-A15), the graph-neural-network state reconstructor
+    (KX-L1-A12), and OpenMC/DAGMC Monte-Carlo neutron transport for the in-winding fluence. The detection metrics are
+    twin-synthetic and the sensor metrics analytical; the closed-form characteristic and the Monte-Carlo agree within
+    the Monte-Carlo standard error. The computationally dominant detection synthesis and the reconstructor ran on a
+    GPU high-performance-computing campaign; the sensor-model and load-line evaluations were cross-checked on an
+    in-house verification node, with no hardware model or vendor named. Full provenance, the v1 to v2 changelog, and
+    the reproduction steps are in <code>KFE-026_package/KFE-026_PROVENANCE.md</code> and
+    <code>KFE-026_package/KFE-026_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546816">10.5281/zenodo.24546816</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_19_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Fused Strain-Rate and Magnetization Quench Detection with
+               In-Winding NV-Diamond Sensing for No-Insulation REBCO Breeder Magnets}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546816},
+  url       = {https://doi.org/10.5281/zenodo.24546816},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Fused Strain-Rate and Magnetization Quench Detection with In-Winding
+      NV-Diamond Sensing for No-Insulation REBCO Breeder Magnets
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546816
+UR  - https://doi.org/10.5281/zenodo.24546816
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Fused Strain-Rate and Magnetization Quench Detection with In-Winding
+  NV-Diamond Sensing for No-Insulation REBCO Breeder Magnets"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546816"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>The REBCO High-Field Superconductor Basis: Conductor, Winding, and the Field Envelope for the Breeder Centrepost and Burner Plug.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546746">10.5281/zenodo.24546746</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>The Kronos Strategic-Materials Platform: An Integrated Spherical-Tokamak Breeder and D-3He Tandem-Mirror Burner Architecture with a Helium-3 Flywheel.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546751">10.5281/zenodo.24546751</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>M. Marchevsky. Quench detection and protection for high-temperature superconductor accelerator magnets. <i>Instruments</i> <b>5</b> 27 (2021). DOI <a href="https://doi.org/10.3390/instruments5030027">10.3390/instruments5030027</a>.</li>
+  <li>E. E. Salazar et al. Fiber optic quench detection for large-scale HTS magnets demonstrated on VIPER cable at the SULTAN facility. <i>Supercond. Sci. Technol.</i> <b>34</b> 035027 (2021). DOI <a href="https://doi.org/10.1088/1361-6668/abdba8">10.1088/1361-6668/abdba8</a>.</li>
+  <li>R. Teyber et al. Current distribution monitoring enables quench and damage detection in superconducting fusion magnets. <i>Sci. Rep.</i> <b>12</b> 22503 (2022). DOI <a href="https://doi.org/10.1038/s41598-022-26592-2">10.1038/s41598-022-26592-2</a>.</li>
+  <li>S. Hahn et al. 45.5-tesla direct-current magnetic field generated with a high-temperature superconducting magnet. <i>Nature</i> <b>570</b> 496 (2019). DOI <a href="https://doi.org/10.1038/s41586-019-1293-1">10.1038/s41586-019-1293-1</a>.</li>
+  <li>S. Hahn, Y. Kim, D. K. Park et al. No-insulation multi-width winding technique for high temperature superconducting magnet. <i>Appl. Phys. Lett.</i> <b>103</b> 173511 (2013). DOI <a href="https://doi.org/10.1063/1.4826217">10.1063/1.4826217</a>.</li>
+  <li>J. L. MacManus-Driscoll and S. C. Wimbush. Processing and application of high-temperature superconducting coated conductors. <i>Nat. Rev. Mater.</i> <b>6</b> 587 (2021). DOI <a href="https://doi.org/10.1038/s41578-021-00290-3">10.1038/s41578-021-00290-3</a>.</li>
+  <li>C. L. Degen, F. Reinhard and P. Cappellaro. Quantum sensing. <i>Rev. Mod. Phys.</i> <b>89</b> 035002 (2017). DOI <a href="https://doi.org/10.1103/RevModPhys.89.035002">10.1103/RevModPhys.89.035002</a>.</li>
+  <li>J. F. Barry, J. M. Schloss, E. Bauch et al. Sensitivity optimization for NV-diamond magnetometry. <i>Rev. Mod. Phys.</i> <b>92</b> 015004 (2020). DOI <a href="https://doi.org/10.1103/RevModPhys.92.015004">10.1103/RevModPhys.92.015004</a>.</li>
+  <li>L. Rondin, J-P. Tetienne, T. Hingant et al. Magnetometry with nitrogen-vacancy defects in diamond. <i>Rep. Prog. Phys.</i> <b>77</b> 056503 (2014). DOI <a href="https://doi.org/10.1088/0034-4885/77/5/056503">10.1088/0034-4885/77/5/056503</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+  <li>B. N. Sorbom et al. ARC: a compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. <i>Fusion Eng. Des.</i> <b>100</b> 378 (2015). DOI <a href="https://doi.org/10.1016/j.fusengdes.2015.07.008">10.1016/j.fusengdes.2015.07.008</a>.</li>
+  <li>A. J. Creely et al. Overview of the SPARC tokamak. <i>J. Plasma Phys.</i> <b>86</b> 865860502 (2020). DOI <a href="https://doi.org/10.1017/S0022377820001257">10.1017/S0022377820001257</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>S. M. Kay. <i>Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory.</i> Prentice Hall (1998).</li>
+  <li>Y. Iwasa. <i>Case Studies in Superconducting Magnets: Design and Operational Issues,</i> 2nd ed. Springer (2009).</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546816">10.5281/zenodo.24546816</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-026_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-026_package/KFE-026_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-026_package/scripts/KFE-026_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: Receiver-operating characteristic of the quench-precursor detector (KX-L</td><td><code>KFE-026_roc.csv</code></td><td><code>KFE-026_make_figures.py</code></td></tr>
+<tr><td>Figure 2: In-winding NV-diamond magnetometer (KX-L1-A22)</td><td><code>KFE-026_nvsensor.csv</code></td><td><code>KFE-026_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Protective performance under NV degradation (KFE-CF-SH-037)</td><td><code>KFE-026_retention.csv</code></td><td><code>KFE-026_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546746"><div class="t">The REBCO High-Field Superconductor Basis</div><div class="ln">Cross-cutting · magnet basis</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546453"><div class="t">The Physics De-Risking Register</div><div class="ln">Evidence register</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546750"><div class="t">AI and Quantum Computing for Fusion</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546816</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.19</dd>
+    <dt>Title</dt><dd>Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546816</b> · supersedes 10.5281/zenodo.22645752</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-026_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546816</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1roc","fig2nv","fig3ret"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable detection and sensor ledger ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" test"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

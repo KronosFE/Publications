@@ -1,0 +1,107 @@
+{
+  "_comment": "KFE-083 frozen public-canon anchor deck (a real-time control suite for a D-3He tandem-mirror burner: plug-potential, sloshing-ion, DCLC/AIC-microstability, and direct-energy-converter dispatch controllers, canonical 2.76). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial. The control suite regulates to reproduced De-Risking Register anchors; the closed-loop controller results are pre-registered targets built to those anchors, named openly as not-yet-hardware-confirmed.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546911",
+  "canonical_number": "2.76",
+  "require_present": [
+    "1.318",
+    "5.44",
+    "26.49",
+    "0.49",
+    "2.77",
+    "4.607",
+    "27.77",
+    "5.9",
+    "6.25",
+    "0.037",
+    "195",
+    "40",
+    "110",
+    "57",
+    "0.53",
+    "4.14",
+    "1.317",
+    "0.14",
+    "0.93",
+    "129.6",
+    "3000",
+    "150,000",
+    "40,000",
+    "0.987",
+    "16"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. Ranges are written with the word 'to' (no en-dashes). The normalized plug potential e*phi_c/T_e is written as 2.77; the loss-cone half-angle contains the substring '2.77' as well (27.77 degrees).",
+  "design_point": {
+    "Q_E": { "value": 1.318, "unit": "-", "gate": "BU-L1-A10", "note": "recirculation-resolved electric gain of the burner at the design converter efficiency; the frozen operating point" },
+    "f_n": { "value": 5.44, "unit": "%", "gate": "BU-L1-A10", "note": "neutron power fraction; a low-neutron (not neutron-free) D-3He burner" },
+    "B_plug_peak": { "value": 26.49, "unit": "T", "gate": "SC-BU-2", "note": "plug-coil peak field" },
+    "eta_DEC": { "value": 0.70, "unit": "-", "gate": "BU-L1-A10", "note": "design-basis direct-energy-converter efficiency at which Q_E 1.318 closes; 0.49 is the conservative floor" },
+    "n_plug_over_n_cell": { "value": 16, "unit": "-", "gate": "SC-BU-1", "note": "plug/cell density ratio that builds the ambipolar confining potential" },
+    "phi_norm": { "value": 2.77, "unit": "-", "gate": "SC-BU-1", "note": "normalized confining potential e*phi_c/T_e = ln(n_plug/n_cell) = ln(16) ~ 2.77" },
+    "R_m": { "value": 4.607, "unit": "-", "gate": "SC-BU-2", "note": "single-cell mirror ratio B_max/B_min" },
+    "theta_lc": { "value": 27.77, "unit": "deg", "gate": "SC-BU-2", "note": "velocity-space loss-cone half-angle, sin^2(theta_lc) = 1/R_m" }
+  },
+  "microstability": {
+    "fw_marginal": { "value": 5.9, "unit": "%", "gate": "BU-L2-A5", "note": "warm-fill fraction at which the DCLC loss-cone mode is marginal (gamma = 0); WarpX particle-in-cell" },
+    "fw_target": { "value": 6.25, "unit": "%", "gate": "BU-L2-A5", "note": "design warm-fill target, set by the inverse plug/cell density ratio 1/16" },
+    "aic_growth_norm": { "value": 0.037, "unit": "-", "gate": "BU-L2-A7", "note": "normalized AIC growth rate gamma/omega_ci, flat across f_w 0 to 10%; the one open plug gate" },
+    "agcx07_fits": { "value": "4 points, R2 >= 0.987", "unit": "-", "gate": "AG-CX-07", "note": "independent PIC audit of AIC flatness: four warm-fill points, R2 at least 0.987 per fit" },
+    "pic_plug_params": { "value": "90 keV, 10 T, n ~ 4e21 m^-3, anisotropy A = 2", "unit": "-", "gate": "BU-L2-A5", "note": "plug configuration of the WarpX runs; warm-fill scan f_w = 0, 3, 6.25, 10%" }
+  },
+  "alpha_channeling": {
+    "recovered_power": { "value": 195, "unit": "MW", "gate": "BU-L2-A8", "note": "fusion-product power returned to the ions by plug-localised RF ion-cyclotron alpha-channeling (ceiling)" },
+    "antenna_window_low": { "value": 40, "unit": "MW", "gate": "BU-L2-A8", "note": "low end of the plug-localised antenna-power window" },
+    "antenna_window_high": { "value": 110, "unit": "MW", "gate": "BU-L2-A8", "note": "high end of the plug-localised antenna-power window" },
+    "T_eff": { "value": 57, "unit": "keV", "gate": "BU-L2-A8", "note": "effective plug temperature in the reduced Fokker-Planck plus ICRF analysis" },
+    "f_ci_D": { "value": 129.6, "unit": "MHz", "gate": "BU-L2-A8", "note": "deuterium ion-cyclotron frequency the ICRF antenna-matching controller drives to" }
+  },
+  "gain_and_load": {
+    "eta_breakeven": { "value": 0.53, "unit": "-", "gate": "BU-L1-A10", "note": "converter efficiency at which the electric gain falls to break-even Q_E = 1 (0.70/1.318 = 0.53)" },
+    "recirc_leverage": { "value": 4.14, "unit": "x", "gate": "MV-L1-A1", "note": "recirculating-power leverage between gross and net electrical output; bounds the load-following throttle depth" }
+  },
+  "robustness": {
+    "Q_E_mean": { "value": 1.317, "unit": "-", "gate": "KX-L1-A5-BU", "note": "mean electric gain over the 40,000-sample global Monte-Carlo" },
+    "Q_E_std": { "value": 0.14, "unit": "-", "gate": "KX-L1-A5-BU", "note": "standard deviation of the electric gain over the Monte-Carlo" },
+    "P_QE_gt1": { "value": 1.0, "unit": "-", "gate": "KX-L1-A5-BU", "note": "probability that the electric gain exceeds unity over the design plane" },
+    "beta_rank_corr": { "value": 0.93, "unit": "-", "gate": "KX-L1-A5-BU", "note": "rank correlation of the central-cell beta with the electric gain; the dominant driver" },
+    "n_samples": { "value": 40000, "unit": "-", "gate": "KX-L1-A5-BU", "note": "Monte-Carlo sample count over the burner design plane" }
+  },
+  "control": {
+    "controllers": { "value": 16, "unit": "-", "gate": "-", "note": "closed-loop controllers in the suite, grouped by subsystem" },
+    "cbf_intercepted": { "value": 3000, "unit": "-", "gate": "CBF-AUDIT", "note": "deliberately unsafe candidate actions intercepted by the control-barrier projection, out of 3000" },
+    "cbf_steps": { "value": 150000, "unit": "-", "gate": "CBF-AUDIT", "note": "closed-loop steps over which no state escaped the safe set" },
+    "shadow_lead": { "value": "50 to 100", "unit": "ms", "gate": "-", "note": "predictive-shadow lead-time the coupled twin runs ahead of the plant" },
+    "hhl_tgates": { "value": "order 1e17", "unit": "T-gates", "gate": "-", "note": "resource-honest fault-tolerant cost of a single offline HHL-class plug-equilibrium solve; no real-time advantage claimed this decade" }
+  },
+  "codes": {
+    "pic": { "value": "WarpX", "note": "particle-in-cell code for the DCLC/AIC microstability anchors (BU-L2-A5, BU-L2-A7)" },
+    "rf_kinetics": { "value": "reduced 2D Fokker-Planck + ICRF (GENRAY/CQL3D lineage)", "note": "alpha-channeling power balance (BU-L2-A8)" },
+    "power_balance": { "value": "KRONOS_TOOLKIT tandem-mirror power-balance + direct-converter modules", "note": "eta_DEC-to-Q_E dispatch and recirculation-limited load-following (BU-L1-A10, MV-L1-A1/A2)" },
+    "uq": { "value": "KRONOS_TOOLKIT uncertainty + mirror-solver modules", "note": "40,000-sample global Monte-Carlo (KX-L1-A5-BU)" },
+    "control": { "value": "KRONOS-CTRL (MPC + control-barrier projection; neural-Lyapunov ISS; GNN virtual-sensor mesh; conformal abstention)", "note": "the resilient autonomous-control stack the suite is built in" },
+    "toolkit": { "value": "KRONOS_TOOLKIT (KODEX)", "note": "reduced-order design-point and twin-orchestration anchor set" }
+  },
+  "deferred_items": {
+    "gate": "BU-L2-A7 / controller acceptance",
+    "note": "The warm-fill that stabilises the DCLC loss-cone mode does not quench the anisotropy-driven AIC branch (gamma/omega_ci ~ 0.037, flat across f_w 0 to 10%); its closure by sloshing-ion and sloshing-angle anisotropy shaping (BU-003, BU-018) is a registered follow-on, the suite's one open plug gate. The closed-loop controller results are pre-registered targets built to the reproduced physics anchors; the anchors are frozen and independently re-run, but hardware-in-the-loop confirmation of the controllers is the gate to full runtime authority."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546871",
+    "10.5281/zenodo.24546872",
+    "10.5281/zenodo.24546875",
+    "10.5281/zenodo.24546884",
+    "10.5281/zenodo.24546886",
+    "10.5281/zenodo.24546894",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546903",
+    "10.5281/zenodo.24546907",
+    "10.5281/zenodo.24546908",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546916",
+    "10.5281/zenodo.24546750"
+  ]
+}

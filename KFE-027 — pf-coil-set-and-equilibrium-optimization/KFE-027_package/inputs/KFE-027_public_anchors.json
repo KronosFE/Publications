@@ -1,0 +1,126 @@
+{
+  "_comment": "KFE-027 frozen public-canon anchor deck (poloidal-field coil set and equilibrium-current optimization for a compact spherical-tokamak breeder, canonical 2.20). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546819",
+  "canonical_number": "2.20",
+  "require_present": [
+    "9.66",
+    "9.660",
+    "8.0",
+    "16.84",
+    "26.49",
+    "1.20",
+    "0.48",
+    "2.5",
+    "85.04",
+    "3.076",
+    "0.3712",
+    "2.90",
+    "2.07",
+    "1.40",
+    "13.84",
+    "2.13",
+    "1.53",
+    "2.44",
+    "1.64",
+    "1.15",
+    "1.31",
+    "2.8",
+    "3.5",
+    "0.30",
+    "0.334",
+    "13.3",
+    "2877",
+    "0.139",
+    "129"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid for sustainment; solenoid supplies startup flux only" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12", "note": "on-axis toroidal field, F_vac = R B_phi = 9.6 T m" },
+    "B_phi_inboard_edge": { "value": 13.3, "unit": "T", "gate": "BR-L1-A12", "note": "toroidal field at the inboard plasma edge R0 - a" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12", "note": "toroidal-field centrepost conductor peak; a distinct magnet" },
+    "B_plug_burner": { "value": 26.49, "unit": "T", "gate": "BR-L1-A12", "note": "burner plug coil; belongs to the tandem-mirror burner, not the breeder equilibrium" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "a_minor": { "value": 0.48, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity (target boundary)" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" }
+  },
+  "converged_equilibrium": {
+    "I_p_achieved": { "value": 9.660, "unit": "MA", "gate": "BR-L1-A12", "note": "converged free-boundary plasma current" },
+    "beta_p": { "value": 0.3712, "unit": "-", "gate": "BR-L1-A12", "note": "pinned poloidal beta (ConstrainBetapIp); canonical 0-D 0.37125" },
+    "delta_sep": { "value": -0.334, "unit": "-", "gate": "BR-L1-A12", "note": "separatrix triangularity; the negative-triangularity shape holds" },
+    "R0_sep": { "value": 1.190, "unit": "m", "gate": "BR-L1-A12", "note": "achieved separatrix major radius" },
+    "a_sep": { "value": 0.501, "unit": "m", "gate": "BR-L1-A12", "note": "achieved separatrix minor radius" },
+    "q95": { "value": 2.90, "unit": "-", "gate": "BR-L1-A12", "note": "edge safety factor, within 3.4% of the 3.0 target" },
+    "q_at_psi090": { "value": 2.07, "unit": "-", "gate": "BR-L1-A12", "note": "safety factor at normalized flux 0.90" },
+    "l_i3": { "value": 1.40, "unit": "-", "gate": "BR-L1-A12", "note": "internal inductance; peaked ohmic-like profile" },
+    "p0": { "value": 1.21e7, "unit": "Pa", "gate": "BR-L1-A12", "note": "on-axis pressure" },
+    "V_plasma": { "value": 13.84, "unit": "m3", "gate": "BR-L1-A12", "note": "plasma volume; bit-identical across BR-L1-A12 and BR-L2-A19" },
+    "V_plasma_0d": { "value": 10.91, "unit": "m3", "gate": "BR-L1-A12", "note": "zero-dimensional reference volume" }
+  },
+  "coil_set": {
+    "n_pf_coils": { "value": 8, "unit": "-", "gate": "BR-L1-A12", "note": "eight-coil PF set: three up-down shaping pairs (P1-P3) plus the outboard coil P4" },
+    "cs_turns": { "value": 20, "unit": "-", "gate": "BR-L1-A12", "note": "central solenoid turns" },
+    "n_isoflux_points": { "value": 16, "unit": "-", "gate": "BR-L1-A12", "note": "isoflux control points on the target Miller boundary" },
+    "F_vac": { "value": 9.6, "unit": "T.m", "gate": "BR-L1-A12", "note": "fixed toroidal flux function R B_phi entering the Grad-Shafranov operator" },
+    "positions": {
+      "P1": { "R": 0.55, "Z": 1.50, "role": "inner shaping / elongation" },
+      "P2": { "R": 1.60, "Z": 1.40, "role": "mid shaping" },
+      "P3": { "R": 2.30, "Z": 0.80, "role": "outer shaping / triangularity" },
+      "P4": { "R": 2.50, "Z": 0.00, "role": "outboard / null anchor" },
+      "CS": { "R": 0.25, "Z_span": 1.6, "role": "central solenoid" }
+    }
+  },
+  "stability": {
+    "beta_N_2d": { "value": 2.13, "unit": "-", "gate": "BR-L2-A19", "note": "two-dimensional free-boundary equilibrium normalized beta" },
+    "beta_N_0d": { "value": 1.53, "unit": "-", "gate": "BR-L2-A19", "note": "zero-dimensional canonical normalized beta" },
+    "beta_N_native": { "value": 2.44, "unit": "-", "gate": "BR-L2-A19", "note": "native profile-family normalized beta; the binding value" },
+    "troyon_no_wall": { "value": 3.5, "unit": "-", "gate": "BR-L2-A19", "note": "no-wall Troyon coefficient g_T in the toolkit screen" },
+    "kink_no_wall_strict": { "value": 2.8, "unit": "-", "gate": "BR-L2-A19", "note": "stricter reduced-metric no-wall external-kink coefficient g" },
+    "margin_below_troyon": { "value": 1.64, "unit": "x", "gate": "BR-L2-A19", "note": "factor below the no-wall Troyon limit on the 2-D equilibrium" },
+    "margin_below_troyon_0d": { "value": 2.28, "unit": "x", "gate": "BR-L2-A19", "note": "factor below the no-wall Troyon limit on the 0-D value" },
+    "kink_margin_eq": { "value": 1.31, "unit": "x", "gate": "BR-L2-A19", "note": "external-kink binding margin to g 2.8 on the 2.13 equilibrium" },
+    "kink_margin_native": { "value": 1.15, "unit": "x", "gate": "BR-L2-A19", "note": "external-kink binding margin to g 2.8 on the native 2.44 value" },
+    "mercier_surfaces_total": { "value": 19, "unit": "-", "gate": "BR-L2-A19", "note": "sampled flux surfaces, normalized flux 0.05 to 0.95" },
+    "mercier_unstable": { "value": 7, "unit": "-", "gate": "BR-L2-A19", "note": "Mercier-unstable surfaces; all inside the q<1 sawtoothing core" },
+    "ballooning_unstable": { "value": 3, "unit": "-", "gate": "BR-L2-A19", "note": "ballooning-unstable surfaces; a low-shear core pocket" },
+    "beta_t_2d_pct": { "value": 5.14, "unit": "%", "gate": "BR-L2-A19", "note": "two-dimensional toroidal beta" },
+    "beta_t_0d_pct": { "value": 3.85, "unit": "%", "gate": "BR-L1-A12", "note": "zero-dimensional toroidal beta" }
+  },
+  "vertical_stability": {
+    "B_v": { "value": 2.1, "unit": "T", "gate": "BR-L1-A12", "note": "Shafranov equilibrium vertical field the PF set supplies" },
+    "ln_8R0_over_a": { "value": 3.00, "unit": "-", "gate": "BR-L1-A12", "note": "ln(8 R0 / a) = ln 20" },
+    "shafranov_bracket": { "value": 2.57, "unit": "-", "gate": "BR-L1-A12", "note": "3.00 + 0.371 + 0.70 - 1.50" }
+  },
+  "learned_operator": {
+    "rms_flux_pct": { "value": 0.139, "unit": "%", "gate": "KX-L1-A11", "note": "RMS flux error of the physics-informed surrogate vs FreeGS" },
+    "max_flux_pct": { "value": 4.39, "unit": "%", "gate": "KX-L1-A11", "note": "maximum local flux error, near the X-point/separatrix" },
+    "gs_residual_pct": { "value": 0.32, "unit": "%", "gate": "KX-L1-A11", "note": "Grad-Shafranov operator residual" },
+    "inference_ms": { "value": 0.87, "unit": "ms", "gate": "KX-L1-A11", "note": "surrogate inference time" },
+    "solve_s": { "value": 2.5, "unit": "s", "gate": "KX-L1-A11", "note": "free-boundary Picard solve time" },
+    "speedup": { "value": 2877, "unit": "x", "gate": "KX-L1-A11", "note": "inference speedup over the free-boundary solve" },
+    "training_s": { "value": 20.6, "unit": "s", "gate": "KX-L1-A11", "note": "training time on a GPU accelerator" }
+  },
+  "numerics": {
+    "grid": { "value": "129x129", "gate": "BR-L1-A12", "note": "uniform R-z grid, five-point stencil" },
+    "flux_tolerance": { "value": 1e-6, "unit": "-", "gate": "BR-L1-A12", "note": "relative-flux convergence tolerance of the Picard iteration" },
+    "seed": { "value": 20260726, "gate": "BR-L1-A12", "note": "reference-run seed for reproducibility" }
+  },
+  "deferred_strengthening": {
+    "gate": "BR-L2-A19",
+    "note": "direct n=1 ideal delta-W eigenvalue solve (DCON or MARS) on the converged equilibrium; staged. The reduced-metric Troyon/kink screen is the current arbiter. Moves the precise external-kink margin, not the conclusion, which is that a converged negative-triangularity, high-elongation free-boundary equilibrium exists at the frozen design point comfortably below the no-wall limits. A second item, the separatrix over-elongation kappa_sep 2.47 between the sixteen control points, is a coverage artifact removed by adding vertical-extent constraints."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.24546765",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546783",
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741"
+  ]
+}

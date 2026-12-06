@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="a7df2f47ea70a9a4">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beryllium and Be₁₂Ti Neutron Multipliers for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy</title>
+<meta name="description" content="Tritium self-sufficiency in a compact deuterium-tritium breeder is bought by the neutron multiplier. A controlled material swap at the closing blanket configuration qualifies beryllium as the multiplier for the Hyperion breeder, closing tritium at net TBR 1.054; the beryllide Be12Ti holds self-sufficiency razor-thin at 1.002 and is the helium-robust fallback, while FLiBe (0.908), PbLi (0.828) and lead (0.806) fall below closure. The ranking is library-robust to 0.5 to 0.6 percent, the multiplier lifts the breeding ratio from an as-drawn 0.742 deficit to the canonical 1.189, and activation sheds 39 percent in the first second and stays at or below NRC Class C. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beryllium and Be₁₂Ti Neutron Multipliers for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy">
+<meta property="og:description" content="A controlled material swap qualifies beryllium as the neutron multiplier for the Hyperion breeder, closing tritium at net TBR 1.054, with Be12Ti the helium-robust fallback at 1.002 and every lead-bearing and molten-salt option below closure. The verdict is library-robust and the multiplier is a breeding lever, not a centrepost-life lever.">
+<meta property="og:image" content="KFE-038_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Beryllium and Be12Ti Neutron Multipliers for a Compact Spherical-Tokamak Breeder: Pebble Performance, Activation, and Closing Net TBR &gt;= 1.05">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546841">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546841">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Neutron multiplier; Beryllium; Beryllide Be12Ti; Tritium breeding ratio; Blanket neutronics; OpenMC; FENDL-3.2; ENDF/B-VIII.0; Activation; NRC Class C waste; Helium swelling; Compact spherical tokamak">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Beryllium and Be12Ti Neutron Multipliers for a Compact Spherical-Tokamak Breeder: Pebble Performance, Activation, and Closing Net TBR >= 1.05",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546841",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bar-con{fill:var(--kfe-gold)}
+.svgfig .bar-lev{fill:#1e3a6a}
+.svgfig .bar-adv{fill:var(--plasma)}
+.svgfig .line-be{fill:none;stroke:var(--plasma);stroke-width:2.6}
+.svgfig .line-pb{fill:none;stroke:var(--kfe-gold);stroke-width:2.4}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gateline{stroke:var(--plasma);stroke-width:1.5;stroke-dasharray:5 3}
+.svgfig .band{fill:var(--plasma);opacity:.1}
+.svgfig .actline{fill:none;stroke:#1e3a6a;stroke-width:2.6}
+.svgfig .promptline{fill:none;stroke:var(--plasma);stroke-width:3.4}
+.svgfig .star{fill:var(--plasma)}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h2m1 0h2m1 0h2m2 0h2m1 0h7m-29 1h1m5 0h1m2 0h2m4 0h3m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h3m1 0h1m1 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h2m2 0h1m1 0h3m-20 1h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m6 0h2m1 0h1m-23 1h3m4 0h2m1 0h1m1 0h2m3 0h1m2 0h2m2 0h1m2 0h1m-29 1h1m4 0h3m1 0h1m1 0h1m1 0h2m1 0h4m1 0h2m2 0h3m-27 1h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h2m2 0h1m2 0h3m1 0h2m-25 1h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m3 0h2m2 0h1m1 0h2m-29 1h3m4 0h1m2 0h1m1 0h1m3 0h2m1 0h1m3 0h1m-23 1h2m3 0h2m1 0h1m2 0h1m3 0h2m4 0h1m1 0h5m-29 1h2m2 0h1m2 0h1m3 0h1m1 0h1m1 0h4m1 0h6m1 0h1m-27 1h2m3 0h4m1 0h1m1 0h2m1 0h2m2 0h2m5 0h1m-27 1h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h4m1 0h1m2 0h1m-29 1h1m2 0h2m1 0h2m2 0h1m1 0h2m2 0h2m2 0h4m3 0h2m-25 1h1m6 0h1m1 0h1m2 0h2m6 0h1m2 0h2m-29 1h1m1 0h1m2 0h4m2 0h2m1 0h1m5 0h5m1 0h1m-19 1h1m1 0h2m1 0h1m6 0h1m3 0h1m1 0h3m-29 1h7m2 0h1m1 0h4m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h6m2 0h1m1 0h3m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h4m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h3m1 0h2m1 0h1m1 0h7m-28 1h1m1 0h3m1 0h1m3 0h2m1 0h2m2 0h1m6 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h1m2 0h2m2 0h1m1 0h2m3 0h1m-28 1h7m1 0h1m3 0h2m1 0h1m1 0h1m1 0h7m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Neutron multiplier &amp; the tritium-breeding ladder</div>
+  <h1 class="cover-title">Beryllium and Be<sub>12</sub>Ti Neutron Multipliers</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.31</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546841</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Neutron multiplier &amp; the tritium-breeding ladder</div>
+  <h1 class="title">Beryllium and Be<sub>12</sub>Ti Neutron Multipliers</h1>
+  <p class="claim">Tritium self-sufficiency in a compact breeder is bought by the neutron multiplier, and the
+    choice of multiplier material is the lever that decides whether the blanket breaks even.
+    <em>We qualify the multiplier for the Kronos Hyperion spherical-tokamak breeder by solving the neutron
+    transport equation over the closing blanket and swapping only the breeder-zone material. Beryllium is
+    confirmed the best multiplier, closing at net TBR 1.054; the beryllide Be<sub>12</sub>Ti holds
+    self-sufficiency at a razor-thin 1.002 while answering beryllium's helium-swelling problem, and every
+    lead-bearing and molten-salt option falls below closure (FLiBe 0.908, PbLi 0.828, lead 0.806). The verdict
+    is library-robust to 0.5 to 0.6 percent, the multiplier lifts the breeding ratio from an as-drawn 0.742
+    deficit to the canonical 1.189, and activation is prompt-decay dominated and stays at or below Class C.
+    The multiplier is a breeding lever, not a centrepost-life lever.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Blanket neutronics · neutron multiplier</span>
+    <span class="badge cross">Tritium breeding ratio · activation</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.31</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546841</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645889</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: an as-drawn blanket is a tritium consumer breeding only 0.742 per source neutron; a controlled material swap ranks the neutron multiplier, with beryllium closing at net TBR 1.054 and the beryllide Be12Ti at a razor-thin 1.002 while lead falls to 0.806, because beryllium's (n,2n) threshold opens low and broad and lead's opens high and narrow; and in its blanket the beryllium multiplier lifts the breeding ratio to the canonical 1.189, clearing the 1.05 self-sufficiency gate below the 1.42 ceiling, while activation sheds 39 percent of its activity in the first second and stays at or below Class C.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the question: the as-drawn deficit -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE QUESTION · WHICH MULTIPLIER</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="40" y1="40" x2="40" y2="176" class="ax"/>
+          <line x1="40" y1="176" x2="212" y2="176" class="ax"/>
+          <!-- unity line -->
+          <line x1="40" y1="92" x2="212" y2="92" class="limline"/>
+          <text x="118" y="86" text-anchor="middle" class="lbl" font-size="9">break-even (unity)</text>
+          <!-- as-drawn bar 0.742 -->
+          <rect class="bar-con" x="96" y="132" width="60" height="44" rx="2"/>
+          <text x="126" y="126" text-anchor="middle" class="val" font-size="11" fill="#8a6a1e">0.742</text>
+          <text x="20" y="196" class="val" font-size="10.5" fill="#8a6a1e">an as-drawn blanket is a consumer</text>
+          <text x="20" y="210" class="lbl" font-size="9.5">below unity; leakage and capture take the rest</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the ranking -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RANKING · BERYLLIUM WINS</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- self-sufficiency band -->
+          <rect x="30" y="52" width="186" height="10" class="band"/>
+          <text x="34" y="48" class="lbl" font-size="8" fill="#9b2f6e">self-sufficiency 1.05</text>
+          <!-- bars: Be 1.054, Be12Ti 1.002, lead 0.806 ; baseline v=0.78 -> y=176 ; y(v)=176-(v-0.78)*320 -->
+          <rect class="bar-adv" x="34" y="88" width="34" height="88" rx="2"/>
+          <text x="51" y="82" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">1.054</text>
+          <text x="51" y="190" text-anchor="middle" class="lbl" font-size="8.5">Be</text>
+          <rect class="bar-lev" x="88" y="105" width="34" height="71" rx="2"/>
+          <text x="105" y="99" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">1.002</text>
+          <text x="105" y="190" text-anchor="middle" class="lbl" font-size="8">Be₁₂Ti</text>
+          <rect class="bar-con" x="142" y="167" width="34" height="9" rx="2"/>
+          <text x="159" y="161" text-anchor="middle" class="lbl" font-size="9.5" fill="#8a6a1e">0.806</text>
+          <text x="159" y="190" text-anchor="middle" class="lbl" font-size="8.5">lead</text>
+          <text x="20" y="206" class="lbl" font-size="9">low, broad threshold beats high, narrow</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--plasma)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--plasma)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · QUALIFIED &amp; CLEAN</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- ladder: 0.742 -> 1.062 -> 1.189 ; gate 1.05 ceiling 1.42 ; y(v)=176-(v-0.6)*150 (0.6..1.5) -->
+          <line x1="28" y1="108" x2="214" y2="108" class="gateline"/>
+          <text x="32" y="103" text-anchor="start" class="lbl" font-size="8" fill="#9b2f6e">gate 1.05</text>
+          <rect class="bar-con" x="30" y="155" width="34" height="21" rx="2"/>
+          <text x="47" y="150" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">0.742</text>
+          <rect class="bar-lev" x="84" y="107" width="34" height="69" rx="2"/>
+          <text x="101" y="101" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a">1.062</text>
+          <rect class="bar-adv" x="138" y="88" width="34" height="88" rx="2"/>
+          <text x="155" y="82" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">1.189</text>
+          <!-- build labels under the baseline -->
+          <text x="47" y="187" text-anchor="middle" class="lbl" font-size="7.5">as-drawn</text>
+          <text x="155" y="187" text-anchor="middle" class="lbl" font-size="7.5" fill="#9b2f6e">canonical</text>
+          <!-- clean chip -->
+          <rect x="30" y="192" width="186" height="18" rx="6" fill="#f7efdb" stroke="#e6d4a6"/>
+          <text x="123" y="204" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">sheds 39% in 1 s · at or below Class C</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The multiplier qualification in three steps. An
+    <b>as-drawn blanket is a tritium consumer</b>, breeding only <b>0.742</b> per source neutron once leakage and
+    parasitic capture are paid. A controlled material swap at the closing configuration <b>ranks the multiplier</b>:
+    beryllium closes with the widest margin at net <b>TBR 1.054</b>, the beryllide <b>Be<sub>12</sub>Ti</b> holds
+    self-sufficiency at a razor-thin <b>1.002</b>, and lead falls to <b>0.806</b>, because beryllium's
+    <sup>9</sup>Be(n,2n) threshold opens low and broad while lead's opens high and narrow. In its blanket the
+    beryllium multiplier <b>lifts the breeding ratio</b> from the 0.742 deficit through a literal recipe (1.062) to
+    the canonical <b>1.189</b>, clearing the 1.05 self-sufficiency gate below the 1.42 ceiling, and the bed is
+    activation-benign, shedding <b>39 percent</b> of its activity in the first second and staying at or below Class C.
+    <span class="chart-note">Alt text: a three-panel diagram, an as-drawn consumer bar at 0.742 below unity, a
+    material ranking with a pink beryllium bar at 1.054 and a navy Be12Ti bar at 1.002 above a tiny gold lead bar at
+    0.806, and a rising ladder from 0.742 to 1.189 above a 1.05 gate line with a clean-activation chip.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion plant that burns heavy hydrogen (deuterium) and super-heavy
+    hydrogen (tritium) has to make its own tritium, because tritium barely exists in nature and cannot be bought at
+    the scale a power plant needs. The plant makes it by catching the neutrons it produces in a blanket of lithium,
+    which turns them into fresh tritium. The catch is that each fusion makes only one neutron, and some of those leak
+    away or are swallowed by the structure, so a plain lithium blanket makes less than one new tritium atom for each
+    one burned: it is a slow loser. The fix is a <b>neutron multiplier</b>, a material that splits one fast neutron
+    into two before they slow down, and the whole question this paper settles is which multiplier material to use.
+    We hold the blanket fixed and swap only the multiplier, testing five candidates. <b>Beryllium wins</b>: it carries
+    the blanket comfortably past break-even. A beryllium-titanium compound (Be<sub>12</sub>Ti) also just barely passes,
+    and it has a useful advantage, it resists the helium blistering that plagues plain beryllium, so we keep it as the
+    backup. The lead-based and molten-salt options all fall short, and the reason is simple physics: beryllium starts
+    multiplying at a low neutron energy and keeps going across the whole spectrum, while lead only multiplies the
+    freshest, fastest neutrons and then goes quiet. We check the answer against a completely independent set of
+    nuclear measurements and it barely moves, which means it is a real engineering target and not a quirk of one
+    calculation. We then show the multiplier does its day job, lifting the breeding number from a deficit to a
+    comfortable surplus, and that the beryllium bed is clean: most of its radioactivity disappears within a second of
+    shutdown, and nothing in the blanket exceeds the lowest regulated waste class. The one honest caution, stated
+    plainly, is that these are beginning-of-life numbers; a follow-up study will track how the multiplier ages over
+    the full operating life, and the design is deliberately built with margin to absorb that aging.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076</td><td>BR-L1-A12</td></tr>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / δ = <b>−0.30</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Net TBR, beryllium (qualified multiplier)</td><td><b>1.054</b> ± 0.001 <span style="color:var(--muted)">(closes with the widest margin)</span></td><td>BR-L2-A7</td></tr>
+      <tr><td>Net TBR, Be<sub>12</sub>Ti (helium-robust fallback)</td><td><b>1.002</b> ± 0.001 <span style="color:var(--muted)">(closes razor-thin)</span></td><td>BR-L2-A7</td></tr>
+      <tr><td>Net TBR, FLiBe / PbLi / lead (below closure)</td><td><b>0.908</b> / <b>0.828</b> / <b>0.806</b></td><td>BR-L2-A7</td></tr>
+      <tr><td>Library cross-check (FENDL-3.2 vs ENDF/B-VIII.0)</td><td>Be <b>1.0537</b> vs <b>1.0593</b> (+0.54%); Pb 0.8061 vs <b>0.8111</b> (+0.63%)</td><td>BR-L2-A7</td></tr>
+      <tr><td>Breeding ladder (as-drawn → canonical)</td><td><b>0.742</b> → <b>1.062</b> → <b>1.189</b></td><td>BR-L2-A7u</td></tr>
+      <tr><td>Self-sufficiency gate / design ceiling</td><td><b>1.05</b> / <b>1.42</b> <span style="color:var(--muted)">(the 1.475 optimum refused)</span></td><td>BR-L2-A7u</td></tr>
+      <tr><td>Admissible coverage window (f<sub>cov</sub> 0.85 / 0.90 / 0.92)</td><td><b>1.123</b> / 1.189 / <b>1.215</b></td><td>BR-L2-A7u</td></tr>
+      <tr><td>Centrepost life across the swap (multiplier outboard)</td><td>Be <b>0.199</b> … PbLi <b>0.163</b> fpy <span style="color:var(--muted)">(flat; band 0.16 to 0.21)</span></td><td>BR-L2-A7</td></tr>
+      <tr><td>Activation: prompt collapse / largest Class-C index</td><td><b>39%</b> in 1 s; <b>9.4</b>×10<sup>−3</sup> (ceramic breeder); Eurofer Class-A <b>0.47</b></td><td>BR-L2-A7</td></tr>
+      <tr><td>Neutron balance (reference run)</td><td>leakage 0.121; nuclear heating <b>74.6 MW</b> of 85 MW</td><td>BR-L1-A5</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The multiplier is the enabling component</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The spherical-tokamak radial budget</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: breeding, multiplication, closure</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Method: a controlled material swap</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Beryllium is the best multiplier</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The ranking is library-robust</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>A breeding lever, not a centrepost-life lever</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Activation stays below Class C</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>The breeding ladder, the honest finding, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#rank-cap">Beryllium is the best multiplier</a></li>
+  <li><span class="fn">Figure 2</span><a href="#life-cap">Centrepost life across the swap, multiplier outboard</a></li>
+  <li><span class="fn">Figure 3</span><a href="#act-cap">Breeder-zone activation after two full-power years</a></li>
+  <li><span class="fn">Figure 4</span><a href="#ladder-cap">The beryllium multiplier lifts the breeding ladder</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced neutronics and activation model and its cross-library checks. <b>Honest finding</b> = a real, named
+  item carried openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Beryllium is qualified as the multiplier
+      <small>At the closing blanket configuration, with only the breeder-zone material swapped, beryllium closes tritium at net TBR 1.054, the widest closure margin of any candidate; no material widens it further</small></div>
+    <div class="band"><span class="val">net TBR 1.054</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Be<sub>12</sub>Ti is the helium-robust fallback
+      <small>The beryllide holds self-sufficiency at a razor-thin 1.002, paying nearly the whole closure margin for a higher operating-temperature ceiling that resists the helium-bubble swelling of elemental beryllium</small></div>
+    <div class="band"><span class="val">1.002</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Lead and the liquids are ruled out on breeding
+      <small>Every lead-bearing and molten-salt option falls below closure (FLiBe 0.908, PbLi 0.828, lead 0.806); the 0.25-wide beryllium-to-lead gap follows the (n,2n) threshold physics, not the bulk density</small></div>
+    <div class="band"><span class="val">0.806 to 0.908</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The ranking is library-robust
+      <small>FENDL-3.2 and ENDF/B-VIII.0 agree to +0.54% on beryllium (1.0537 vs 1.0593) and +0.63% on lead, far inside the gap between closure and failure: the verdict is not an artefact of one evaluated-data library</small></div>
+    <div class="band"><span class="val">&lt; 0.6%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The multiplier lifts the breeding ladder
+      <small>In its blanket the beryllium multiplier carries the breeding ratio from an as-drawn 0.742 deficit through a literal 80%-packing recipe (1.062) to the canonical 1.189, clearing the 1.05 self-sufficiency gate and held below the 1.42 design ceiling</small></div>
+    <div class="band"><span class="val">0.742 → 1.189</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A breeding lever, not a centrepost-life lever
+      <small>With the multiplier outboard, centrepost life is statistically flat across the swap (0.16 to 0.21 fpy); moving any multiplier inboard shortens centrepost life (beryllium −38%, lead −46%), so the dual-role shortcut is falsified, not assumed away</small></div>
+    <div class="band"><span class="val">life flat; inboard worse</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Activation is prompt-decay dominated and stays below Class C
+      <small>Breeder-zone specific activity collapses 39% in the first second from prompt beryllium-8 and helium-6 decay; the largest Class-C index anywhere is the ceramic breeder at 9.4×10⁻³, two orders below the boundary, with no greater-than-Class-C waste</small></div>
+    <div class="band"><span class="val">39% in 1 s; ≤ Class C</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest finding: beginning-of-life values
+      <small>The reported ratios are beginning-of-life; the lithium-6 burnup that erodes breeding and the helium-swelling kinetics are stated as physics and estimated to first order but not yet time-integrated in the transport. A coupled depletion study is the one named next step; the coverage and enrichment headroom is sized to absorb the end-of-life erosion</small></div>
+    <div class="band"><span class="val">coupled depletion queued</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The multiplier is the enabling component</h2>
+<p class="lead">A deuterium-tritium plasma consumes one triton per fusion and liberates exactly one neutron with
+  which to breed its replacement. With no loss the blanket would have to convert that single neutron into a single
+  triton with perfect efficiency simply to break even, and that is impossible once leakage, parasitic absorption,
+  structural capture and processing losses are admitted. Tritium self-sufficiency therefore demands that the blanket
+  create <em>more</em> neutrons than the plasma supplies, and the component that does this is the neutron multiplier:
+  a material with a strong (n,2n) reaction that converts one fast neutron into two before the neutrons thermalise
+  onto the lithium breeder.</p>
+
+<p>For a compact spherical tokamak, where the inboard build is thin, the centrepost occupies radial space that a
+  conventional tokamak would give to breeding, and every escaping neutron is a triton lost, the multiplier is not a
+  refinement but the enabling component. The question of <em>which</em> multiplier material, and in which physical
+  form, is a first-order design decision, and this paper resolves it for the Hyperion breeder (P<sub>fus</sub> =
+  <strong>85.04 MW</strong>, Q = <strong>3.076</strong>, I<sub>p</sub> = <strong>9.66 MA</strong>, R<sub>0</sub> =
+  <strong>1.20 m</strong>, aspect ratio <strong>2.5</strong>, B<sub>0</sub> = 8.0 T, negative triangularity
+  δ = <strong>−0.30</strong>). We give a self-contained governing-equation treatment of qualification (§3), solve a
+  controlled material swap at the closing blanket configuration (§4 and §5), show the ranking is robust to the
+  evaluated nuclear-data library (§6), test and falsify the dual-role hypothesis that a lead multiplier could double
+  as inboard shield (§7), place the qualified multiplier in its activation and breeding context (§8 and §9), and name
+  the single open item plainly. Every quantitative claim traces to the neutron-multiplier lever study in the Kronos
+  Physics De-Risking Register, and the serial identifiers (for example BR-L2-A7, BR-L2-A7u, BV-05) are given inline so
+  each number is auditable.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The spherical-tokamak radial budget</h2>
+<p>A compact spherical tokamak packs a large plasma current and a bright 14 MeV neutron source into a small volume
+  behind a demountable, high-field centrepost whose peak field is <strong>16.84 T</strong>. The same geometry is what
+  makes breeding hard: the centrepost and its inboard shield occupy the radius where a conventional tokamak would site
+  inboard breeding blanket, so the inboard mantle is thin and breeding-poor while the outboard blanket does the work.
+  In this radially-constrained budget the multiplier earns its place twice over, first by recovering the neutrons the
+  thin inboard build would otherwise lose, and second by feeding a moderated population into the lithium-6 channel
+  that breeds most efficiently from slow neutrons. A good multiplier is therefore the difference between a consumer
+  and a breeder, and the honest question is not whether the blanket can breed but which material breeds with margin
+  inside the fixed radial budget the centrepost imposes.</p>
+
+<p>What the spherical-tokamak geometry adds, and what the large-device literature does not answer, is the coupling
+  between a consumable, radially-thin inboard build and the multiplier choice: does a better-shielding multiplier also
+  extend centrepost life, or are breeding and shielding necessarily distinct functions? We answer both the breeding
+  question and the shielding question with one controlled experiment, a material swap at a single frozen geometry, and
+  find that the two functions are correctly kept in separate radial zones.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: breeding, multiplication, closure</h2>
+<p>Multiplier qualification is, at bottom, the evaluation of a functional of the neutron flux. In the fixed-source
+  steady state driven by a 14.06 MeV deuterium-tritium birth source, the angular flux ψ obeys the linear Boltzmann
+  transport equation, whose scattering kernel, for a multiplying medium, includes the (n,2n) and (n,3n) channels that
+  place more than one secondary in the exit integral. The tritium breeding ratio is the volume-integrated
+  triton-production rate per source neutron,
+  TBR = (1/S<sub>0</sub>) ∫ [ N<sub>6</sub> ⟨σ<sub>6</sub>φ⟩ + N<sub>7</sub> ⟨σ<sub>7</sub>φ⟩ ] dV, summing the
+  exothermic lithium-6 (n,α)t reaction, which has a 1/v cross-section and rewards a moderated spectrum, and the
+  endothermic lithium-7 (n,n'α)t reaction, which has a threshold near 2.8 MeV and breeds only from fast neutrons.
+  Enrichment to lithium-6 at <strong>0.90</strong>, used throughout, tilts the balance toward the moderated channel
+  that the multiplier feeds.</p>
+
+<p><strong>The multiplication factor and the threshold physics.</strong> The net multiplication is the ratio of
+  secondary-neutron production to the source, M = 1 + (1/S<sub>0</sub>) ∫ N<sub>mp</sub>[ ⟨σ<sub>n,2n</sub>φ⟩ +
+  2⟨σ<sub>n,3n</sub>φ⟩ ] dV minus the parasitic-capture term. The utility of a multiplier is set by where its (n,2n)
+  threshold sits relative to the 14.06 MeV birth energy and by how broad the excitation function is above it.
+  Beryllium's <sup>9</sup>Be(n,2n)2α reaction has a low threshold near <strong>1.85 MeV</strong> and a broad
+  cross-section across the whole degraded spectrum, so almost every neutron above a few MeV can multiply; lead's
+  (n,2n) has a higher effective threshold near <strong>7.4 MeV</strong> and a narrower useful window, so a 14 MeV
+  neutron multiplies once but its softened daughters fall below threshold and cannot recover the lost multiplication.
+  This threshold separation, not the bulk density, is the origin of the closure gap quantified in §5.</p>
+
+<p><strong>Net TBR and the self-sufficiency inequality.</strong> The breeding functional is a beginning-of-life,
+  geometry-integrated quantity; what the plant must satisfy is a balance on the in-vessel tritium inventory. Defining
+  the coverage-weighted net breeding ratio TBR<sub>net</sub> = f<sub>cov</sub> TBR and the fractional processing loss
+  ε, self-sufficiency is the requirement that the surplus rate be non-negative,
+  <strong>Λ ≡ TBR<sub>net</sub>(1 − ε) − 1 ≥ 0</strong>. A design margin above unity accounts for the uncertainties
+  in ε, in the start-up inventory, and in the achievable-versus-required gap; Kronos adopts the engineering gate
+  TBR<sub>net</sub> ≥ <strong>1.05</strong>. When Λ &gt; 0 the plant accumulates a surplus, and the inventory-doubling
+  time for a fleet start-up follows from integrating the inventory equation with a fixed start-up inventory.
+  Qualifying a multiplier means maximising the breeding functional subject to Λ ≥ 0, to the activation and swelling
+  constraints developed next, and to the fixed radial budget the centrepost imposes.</p>
+
+<p><strong>Pebble-bed self-shielding, helium, and the Bateman chain.</strong> The multiplier is deployed as a packed
+  pebble bed, not a solid, so the transport sees a two-phase medium: pebbles at packing fraction η (nominal
+  <strong>0.64</strong> for a random close pack, raised toward <strong>0.80</strong> volume fraction in the closing
+  recipe by size-bimodal packing) in a purge-gas matrix. A homogenised macroscopic cross-section captures the bed only
+  if the self-shielding factor is retained; for the broad, non-resonant beryllium (n,2n) excitation function the
+  correction is small, which is one reason the homogenised smear reproduces the explicitly-modelled bed to within the
+  Monte-Carlo error, while for the narrower lead window the correction is larger and works against lead. The same
+  reaction that multiplies neutrons plants helium in the multiplier: <sup>9</sup>Be(n,2n)2α deposits two helium nuclei
+  per event, giving a first-order helium-accumulation rate of order 10<sup>4</sup> appm per full-power year at the
+  front of the zone. Helium that is not released drives swelling; elemental beryllium suffers because its low melting
+  point and open lattice let bubbles coarsen and interlink, whereas the beryllide Be<sub>12</sub>Ti raises the
+  operating-temperature ceiling and locks beryllium into an intermetallic that resists coarsening, at the cost of
+  dilution: with one titanium per twelve beryllium atoms the multiplier number density falls, so the beryllide
+  multiplies less. Finally, after the flux is known the nuclide inventory follows the linear activation (Bateman)
+  system, whose very short-lived beryllium-8 and helium-6 products decay within seconds of shutdown while the
+  long-time waste class is set not by the multiplier but by carbon-14 and residual tritium in the ceramic breeder. A
+  multiplier is acceptable only if it breeds, survives, and disposes cleanly.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Method: a controlled material swap</h2>
+<p>The test bed is the blanket configuration that closes tritium at the design point: an outboard-and-divertor breeder
+  with the multiplier at <strong>80 percent</strong> volume fraction, lithium-6 enrichment 0.90, a first wall of
+  tungsten over reduced-activation ferritic-martensitic steel, and a 30 cm inboard mantle dedicated to tungsten-carbide
+  and steel <em>shield</em> rather than breeder. Neutrons are transported through this fixed geometry, and only the
+  multiplier material in the breeder zone is changed between cases, exactly as the pebble-bed homogenisation licenses.
+  Five media span the credible design space: elemental beryllium and the beryllide Be<sub>12</sub>Ti as helium-cooled
+  pebble-bed pebbles, a lead pebble, and the two self-cooled liquids PbLi and FLiBe that fold multiplication and
+  breeding into a single medium. The response measured for each case is the net TBR weighted by coverage, its
+  Monte-Carlo error, and, in a second pass, the centrepost fast-fluence life under the same swap.</p>
+
+<p><strong>Codes and the coupled transport-activation stack.</strong> All neutron transport solves the Boltzmann
+  equation by continuous-energy Monte-Carlo in OpenMC, run in coupled mode on the Kronos closing geometry. The primary
+  evaluated-data library is FENDL-3.2, the IAEA fusion library, with ENDF/B-VIII.0 carried as an independent
+  cross-check on the headline material and the strongest alternative. Geometry is handled two ways: a coverage-honest
+  one-dimensional radial infinite-cylinder model for the fast material-swap lever sweeps, and CAD-faithful transport on
+  the STEP solid through the DAGMC direct-CAD pipeline for the three-dimensional confirmation reported by the companion
+  neutronics paper. Activation and waste routing solve the Bateman system with FISPACT-II and ALARA-class depletion on
+  the converged flux and its collapsed multigroup spectrum, with the per-constituent breakdown (structural steel,
+  beryllium multiplier, ceramic breeder) classified separately against the United States NRC 10 CFR 61 limits.</p>
+
+<p><strong>Estimators, scale, and reproducibility.</strong> The breeding functional is estimated by the track-length
+  flux estimator, which is unbiased and low-variance for reaction rates in optically thin cells, and the statistical
+  error falls as the inverse square root of the history count. The multiplier sweeps were run to
+  <strong>1.2 × 10<sup>8</sup></strong> source histories, giving relative standard deviations on net TBR of about
+  5 × 10<sup>−4</sup>, roughly two orders of magnitude smaller than the 0.25-wide closure gap between beryllium and
+  lead, so the ranking is statistically decisive. A neutron-balance closure check is enforced on every run: leakage
+  fraction <strong>0.121</strong>, source-normalised (n,2n)/S<sub>0</sub> = 0.0339 with (n,3n)/S<sub>0</sub> ≈ 0 in the
+  dilute-verification build, and nuclear heating <strong>74.6 MW</strong> of the 85 MW fusion power all reconcile to
+  the transport tallies. The heavy first-principles transport and depletion ran on a GPU high-performance-computing
+  campaign, with the reduced-order reductions cross-checked on an in-house verification node; no hardware model or
+  vendor is named, every run is seeded deterministically and archived with its statepoint so that a tally is
+  byte-reproducible from the input deck, and no economic quantity enters any part of the campaign. Verification is
+  anchored by a post-diction gate (BV-05): beryllium at the closing configuration reproduces the on-disk breeding
+  anchor to net TBR <strong>1.0537</strong> ± 0.0005 against a stored <strong>1.0533</strong>, so the entire sweep
+  scales from an independently re-run baseline.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Beryllium is the best multiplier</h2>
+<p>Figure 1 and the ranking table give the verdict. Beryllium closes with the widest margin, net
+  <strong>TBR 1.054</strong> ± 0.001. The beryllide Be<sub>12</sub>Ti also closes, but only just, at
+  <strong>1.002</strong> ± 0.001. Every lead-bearing and molten-salt alternative falls below self-sufficiency: FLiBe at
+  <strong>0.908</strong>, PbLi at <strong>0.828</strong>, and the lead pebble at <strong>0.806</strong>. No candidate
+  widens the closure margin beyond elemental beryllium. The ordering is exactly what the threshold physics predicts:
+  the low-threshold, broad-band beryllium (n,2n) excitation function multiplies across the whole degraded spectrum and
+  feeds the moderated lithium-6 chain, while lead's high effective threshold multiplies once at birth energy and then
+  goes dark. The separation between beryllium at 1.054 and lead at 0.806 is a property of the reaction thresholds, not
+  of the bulk density, and it is far larger than the Monte-Carlo error that resolves it.</p>
+
+<figure aria-labelledby="rank-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig1rank"
+         aria-label="A bar chart of net TBR by neutron-multiplier material: a pink beryllium bar at 1.054 and a navy Be12Ti bar at 1.002 stand above the break-even and self-sufficiency lines, while gold bars for FLiBe at 0.908, PbLi at 0.828 and lead at 0.806 fall below, with a dashed unity line and a dashed 1.05 self-sufficiency line.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Beryllium is the best multiplier</text>
+        <text x="20" y="44" class="lbl">net TBR by breeder-zone multiplier material (coupled OpenMC, FENDL-3.2, 1.2 × 10⁸ histories); only the multiplier is changed</text>
+        <!-- axes: y TBR 0.75..1.10 maps 272..70 ; y(v)=272-(v-0.75)*577.14 -->
+        <line x1="120" y1="272" x2="710" y2="272" class="ax"/>
+        <line x1="120" y1="272" x2="120" y2="70" class="ax"/>
+        <g class="lbl" text-anchor="end">
+          <text x="112" y="276">0.75</text><text x="112" y="214">0.85</text>
+          <text x="112" y="156">0.95</text><text x="112" y="99">1.05</text>
+        </g>
+        <text x="40" y="175" class="lbl" transform="rotate(-90 40 175)" text-anchor="middle">net tritium breeding ratio</text>
+        <!-- break-even unity y(1.0)=272-0.25*577.14=127.7 -->
+        <line x1="120" y1="128" x2="710" y2="128" class="limline"/>
+        <text x="124" y="124" class="lbl" font-size="9" fill="#6b7686">break-even (unity)</text>
+        <!-- self-sufficiency 1.05 y=272-0.30*577.14=98.9 -->
+        <line x1="120" y1="99" x2="710" y2="99" class="gateline"/>
+        <text x="124" y="95" class="lbl" font-size="9" fill="#9b2f6e">self-sufficiency gate 1.05</text>
+        <!-- bars: centers 180,295,410,525,640 width 72 ; baseline 272 ; heights: Be 1.054 h=175.5 y=96.5 ; Be12Ti 1.002 h=145.5 y=126.5 ; FLiBe 0.908 h=91.2 y=180.8 ; PbLi 0.828 h=45 y=227 ; lead 0.806 h=32.3 y=239.7 -->
+        <g class="barg" data-gate="BR-L2-A7" data-cond="Beryllium, HCPB pebble, 9Be(n,2n)2alpha: net TBR 1.054, the widest closure margin. The qualified multiplier.">
+          <rect class="bar-adv" x="144" y="96" width="72" height="176" rx="2"/>
+          <text x="180" y="90" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">1.054</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="Be12Ti beryllide, higher-temperature and swelling-robust: net TBR 1.002, closes razor-thin. The helium-robust fallback.">
+          <rect class="bar-lev" x="259" y="127" width="72" height="145" rx="2"/>
+          <text x="295" y="121" text-anchor="middle" class="val" font-size="11" fill="#1e3a6a">1.002</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="FLiBe self-cooled molten salt: net TBR 0.908, below closure.">
+          <rect class="bar-con" x="374" y="181" width="72" height="91" rx="2"/>
+          <text x="410" y="175" text-anchor="middle" class="lbl" font-size="10.5" fill="#8a6a1e">0.908</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="PbLi self-cooled liquid metal: net TBR 0.828, below closure.">
+          <rect class="bar-con" x="489" y="227" width="72" height="45" rx="2"/>
+          <text x="525" y="221" text-anchor="middle" class="lbl" font-size="10.5" fill="#8a6a1e">0.828</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="Lead HCPB pebble, Pb(n,2n): net TBR 0.806, below closure; the high-threshold loser.">
+          <rect class="bar-con" x="604" y="240" width="72" height="32" rx="2"/>
+          <text x="640" y="234" text-anchor="middle" class="lbl" font-size="10.5" fill="#8a6a1e">0.806</text>
+        </g>
+        <!-- material labels -->
+        <g class="lbl" text-anchor="middle" font-size="10">
+          <text x="180" y="288">beryllium</text>
+          <text x="295" y="288">Be₁₂Ti</text>
+          <text x="410" y="288">FLiBe</text>
+          <text x="525" y="288">PbLi</text>
+          <text x="640" y="288">lead</text>
+        </g>
+        <text x="415" y="308" text-anchor="middle" class="lbl">neutron-multiplier material (closes if above unity; self-sufficient if above 1.05)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="rank-cap"><b>Figure 1. Beryllium is the best multiplier.</b> Net TBR by breeder-zone multiplier
+    material at the closing configuration (BR-L2-A7; coupled OpenMC, FENDL-3.2, 1.2 × 10<sup>8</sup> histories).
+    Beryllium closes with the widest margin (1.054) and Be<sub>12</sub>Ti holds closure at a razor-thin 1.002; the
+    lead-bearing concepts and the molten salt all fall below the break-even and 1.05 self-sufficiency lines (FLiBe
+    0.908, PbLi 0.828, lead 0.806). Hover a bar for its concept and conditions. Gate BR-L2-A7.
+    <span class="chart-note">Alt text: a bar chart of net TBR by multiplier material, a pink beryllium bar at 1.054
+    and a navy Be12Ti bar at 1.002 above a dashed unity line and a dashed 1.05 line, and gold FLiBe, PbLi and lead
+    bars at 0.908, 0.828 and 0.806 below them.</span></figcaption>
+</figure>
+
+<p>The beryllide is not a rejected option but the recorded fallback, and the governing equations say why. Its razor-thin
+  1.002 closure is the direct consequence of dilution: replacing one beryllium in twelve with titanium lowers the
+  multiplier number density and therefore the (n,2n) yield. What it buys is swelling robustness, a higher
+  operating-temperature ceiling and an intermetallic that resists the bubble coarsening that plants of elemental
+  beryllium accumulate near the first wall. Choosing the beryllide therefore means recovering the spent margin
+  elsewhere, and the breeding ladder of §9 shows where: the coverage lever and the lithium-6-enrichment lever both
+  have headroom above the canonical point. The design records beryllium as the qualified multiplier and
+  Be<sub>12</sub>Ti as the helium-robust fallback whose margin cost is quantified and whose recovery path is mapped, a
+  decision made on the physics rather than deferred.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The ranking is library-robust</h2>
+<p>The headline verdict does not depend on the evaluated-data library. FENDL-3.2 and ENDF/B-VIII.0 agree to
+  <strong>+0.54 percent</strong> on beryllium (net TBR <strong>1.0537</strong> versus <strong>1.0593</strong>) and
+  <strong>+0.63 percent</strong> on lead (0.8061 versus <strong>0.8111</strong>), far smaller than the 0.25-wide gap
+  between beryllium, which closes, and lead, which fails. The closure verdict, and the ordering of every material,
+  survive the change of evaluated data, so the qualification is not an artefact of a single library. The residual
+  library spread is itself the subject of a dedicated uncertainty-quantification companion that ranks which 14 MeV
+  cross-section channels set the error bar on the breeding ratio. A breeding verdict that moves by half a percent
+  between the two most authoritative modern libraries is a robust engineering result, which matters because the
+  self-sufficiency decision is made on a margin of a few percent.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> A breeding lever, not a centrepost-life lever</h2>
+<p>The design's second question is whether a better-shielding multiplier could also extend the consumable centrepost's
+  life. It cannot, at this geometry. With the multiplier outboard and the inboard mantle a dedicated
+  tungsten-carbide and steel shield, centrepost life is statistically flat across the material swap: FLiBe
+  <strong>0.207</strong>, beryllium <strong>0.199</strong>, lead <strong>0.196</strong>, Be<sub>12</sub>Ti
+  <strong>0.188</strong>, and PbLi <strong>0.163</strong> full-power years, all overlapping within their one-sigma
+  fluence bands and all in the consumable class of about 0.16 to 0.21 full-power years. The conductor is shadowed by
+  the inboard shield, which the outboard multiplier swap never touches, so the multiplier material moves breeding
+  strongly while leaving centrepost life essentially unchanged. The multiplier is a breeding lever, not a
+  centrepost-life lever.</p>
+
+<figure aria-labelledby="life-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 270" role="img" id="fig3life"
+         aria-label="A horizontal strip of five centrepost-life markers for the multiplier swap, all clustered between 0.16 and 0.21 full-power years inside a shaded consumable band, and a note that moving any multiplier inboard shortens centrepost life by 38 to 46 percent.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Centrepost life is flat across the swap (multiplier outboard)</text>
+        <text x="20" y="44" class="lbl">full-power years to the fast-fluence limit; all five media overlap in the consumable 0.16 to 0.21 band</text>
+        <!-- axis: life 0.14..0.23 maps x 150..680 ; x(v)=150+(v-0.14)*5888.9 -->
+        <line x1="150" y1="150" x2="680" y2="150" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="150" y="168">0.14</text><text x="268" y="168">0.16</text><text x="385" y="168">0.18</text><text x="503" y="168">0.20</text><text x="621" y="168">0.22</text>
+        </g>
+        <text x="415" y="186" text-anchor="middle" class="lbl">centrepost life (full-power years)</text>
+        <!-- consumable band 0.16 to 0.21 : x(0.16)=268 x(0.21)=562 -->
+        <rect x="268" y="70" width="294" height="60" class="band-con" fill="var(--kfe-gold)" opacity="0.10"/>
+        <text x="415" y="64" text-anchor="middle" class="lbl" font-size="9" fill="#8a6a1e">consumable band 0.16 to 0.21 fpy</text>
+        <!-- markers : PbLi 0.163 x=285.5 ; Be12Ti 0.188 x=432.7 ; lead 0.196 x=479.9 ; Be 0.199 x=497.5 ; FLiBe 0.207 x=544.6 -->
+        <g class="barg" data-gate="BR-L2-A7" data-cond="PbLi centrepost life 0.163 fpy, multiplier outboard; in the consumable band.">
+          <circle cx="286" cy="100" r="6" fill="#1e3a6a"/>
+          <text x="286" y="90" text-anchor="middle" class="lbl" font-size="9" fill="#1e3a6a">PbLi 0.163</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="Be12Ti centrepost life 0.188 fpy, multiplier outboard.">
+          <circle cx="433" cy="115" r="6" fill="#1e3a6a"/>
+          <text x="433" y="133" text-anchor="middle" class="lbl" font-size="9" fill="#1e3a6a">Be₁₂Ti 0.188</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="Lead centrepost life 0.196 fpy, multiplier outboard.">
+          <circle cx="480" cy="100" r="6" fill="#1e3a6a"/>
+          <text x="476" y="90" text-anchor="middle" class="lbl" font-size="9" fill="#1e3a6a">lead 0.196</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="Beryllium centrepost life 0.199 fpy, multiplier outboard.">
+          <circle cx="498" cy="115" r="6.5" fill="var(--plasma)"/>
+          <text x="520" y="133" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">Be 0.199</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="FLiBe centrepost life 0.207 fpy, multiplier outboard.">
+          <circle cx="545" cy="100" r="6" fill="#1e3a6a"/>
+          <text x="545" y="90" text-anchor="middle" class="lbl" font-size="9" fill="#1e3a6a">FLiBe 0.207</text>
+        </g>
+        <!-- inboard-penalty note -->
+        <rect x="150" y="210" width="530" height="40" rx="8" fill="#f7efdb" stroke="#e6d4a6"/>
+        <text x="165" y="228" class="lbl" font-size="10" fill="#8a6a1e">The dual-role shortcut falsified: moving any multiplier inboard shortens centrepost life</text>
+        <text x="165" y="243" class="val" font-size="10" fill="#9b2f6e">beryllium −38% · lead −46% · PbLi −25% · breeding outboard, shielding inboard</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="life-cap"><b>Figure 2. Centrepost life across the swap, multiplier outboard.</b> All five media
+    overlap within the consumable 0.16 to 0.21 full-power-year band (FLiBe 0.207, beryllium 0.199, lead 0.196,
+    Be<sub>12</sub>Ti 0.188, PbLi 0.163): the centrepost is shadowed by the inboard shield, which the outboard swap does
+    not change. Placing any multiplier inboard instead shortens centrepost life for every material (beryllium −38%,
+    lead −46%, PbLi −25%), because a breeder-plus-multiplier mantle is a worse fast-neutron shield than the
+    tungsten-carbide stack it displaces. Hover a marker for its value. Gate BR-L2-A7.
+    <span class="chart-note">Alt text: five centrepost-life markers clustered between 0.163 and 0.207 full-power years
+    inside a shaded consumable band, with a note that moving any multiplier inboard shortens life by 25 to 46
+    percent.</span></figcaption>
+</figure>
+
+<p>The dual-role hypothesis, that a lead multiplier, a better bulk attenuator, could double as inboard shield, is
+  falsified directly by placing the multiplier inboard: doing so <em>shortens</em> centrepost life for every material
+  (beryllium <strong>−38 percent</strong>, lead <strong>−46 percent</strong>, PbLi −25 percent), because a
+  breeder-plus-multiplier mantle is a worse fast-neutron shield than the tungsten-carbide stack it displaces, and the
+  lead-bearing materials generate fast neutrons inboard where the conductor cannot afford them. The two functions are
+  correctly kept in separate components: breeding outboard, shielding inboard. This reinforces a structural choice that
+  runs through the Kronos design, where the breeder centrepost and the distinct tandem-mirror burner plug are two
+  separate magnets with separate duties; folding a second duty onto the multiplier degrades both, exactly as folding
+  the two magnets together would.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Activation stays below Class C</h2>
+<p>Solving the Bateman system on the converged flux (two full-power years, cooling grid of one second, one day, one
+  year and one hundred years) shows the beryllium multiplier is activation-benign. The breeder-zone specific activity
+  falls from <strong>1.83 × 10<sup>14</sup></strong> becquerel per kilogram at shutdown to
+  <strong>1.12 × 10<sup>14</sup></strong> within one second, a <strong>39 percent</strong> drop driven by the prompt
+  beryllium-8 and helium-6 decay the Bateman system predicts for the bed, then to 7.69 × 10<sup>13</sup> at one year
+  and 2.76 × 10<sup>11</sup> becquerel per kilogram at one hundred years, by which point essentially all remaining
+  activity is bred tritium held in the ceramic. The associated decay heat falls from 17.9 to 14.5 watt per kilogram in
+  the first second, to 0.373 at one day, 0.195 at one year, and 2.5 × 10<sup>−4</sup> watt per kilogram at one hundred
+  years. Every blanket component stays at or below NRC Class C with no greater-than-Class-C waste: the largest Class-C
+  index anywhere is the ceramic breeder at <strong>9.4 × 10<sup>−3</sup></strong>, two orders of magnitude below the
+  boundary and driven by carbon-14, and the structural steel sits at Class-A index <strong>0.47</strong>. Tritium
+  management, not structural activation, sets every handling class.</p>
+
+<figure aria-labelledby="act-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig2act"
+         aria-label="A log-scale line of breeder-zone specific activity versus cooling time, dropping 39 percent in the first second from shutdown at 1.83e14 to 1.12e14 becquerel per kilogram, then falling about three orders of magnitude to 2.76e11 at one hundred years.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Activation is prompt-decay dominated</text>
+        <text x="20" y="44" class="lbl">breeder-zone specific activity after two full-power years; log scale, cooling time left to right</text>
+        <!-- frame: x log(s) ; y log(Bq/kg) 1e11..5e14 maps 262..66 -->
+        <line x1="110" y1="262" x2="700" y2="262" class="ax"/>
+        <line x1="110" y1="262" x2="110" y2="66" class="ax"/>
+        <!-- y ticks 1e11..1e14 : y(10^e)=262-(e-11)*((262-66)/3.699) ; use approx -->
+        <g class="lbl" text-anchor="end">
+          <text x="102" y="252">10¹¹</text><text x="102" y="199">10¹²</text><text x="102" y="146">10¹³</text><text x="102" y="93">10¹⁴</text>
+        </g>
+        <text x="46" y="164" class="lbl" transform="rotate(-90 46 164)" text-anchor="middle">specific activity (Bq/kg)</text>
+        <!-- x category positions: shutdown 150, 1s 250, 1d 410, 1y 560, 100y 680 -->
+        <g class="lbl" text-anchor="middle">
+          <text x="150" y="278">shutdown</text><text x="250" y="278">1 s</text><text x="410" y="278">1 d</text><text x="560" y="278">1 y</text><text x="680" y="278">100 y</text>
+        </g>
+        <!-- data points (log Bq/kg): shutdown 1.83e14 y=77 ; 1s 1.12e14 y=88 ; 1y 7.69e13 y=97 ; 100y 2.76e11 y=229 -->
+        <!-- prompt segment shutdown->1s in plasma -->
+        <polyline class="actline" points="150,77 250,88 560,97 680,229"/>
+        <line x1="150" y1="77" x2="250" y2="88" class="promptline"/>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="Breeder-zone specific activity at shutdown after two full-power years: 1.83e14 Bq/kg; decay heat 17.9 W/kg.">
+          <circle cx="150" cy="77" r="5.5" fill="#1e3a6a"/>
+          <text x="150" y="68" text-anchor="middle" class="lbl" font-size="9">1.83 × 10¹⁴</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="At 1 second: 1.12e14 Bq/kg, a 39% prompt drop from 8Be and 6He decay; decay heat 14.5 W/kg.">
+          <circle cx="250" cy="88" r="5.5" fill="var(--plasma)"/>
+          <text x="258" y="83" class="val" font-size="9" fill="#9b2f6e">1.12 × 10¹⁴ (−39% in 1 s)</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="At 1 year: 7.69e13 Bq/kg; decay heat 0.195 W/kg.">
+          <circle cx="560" cy="97" r="5.5" fill="#1e3a6a"/>
+          <text x="560" y="88" text-anchor="middle" class="lbl" font-size="9">7.69 × 10¹³</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7" data-cond="At 100 years: 2.76e11 Bq/kg, essentially bred tritium in the ceramic; decay heat 2.5e-4 W/kg.">
+          <circle cx="680" cy="229" r="5.5" fill="#1e3a6a"/>
+          <text x="680" y="221" text-anchor="middle" class="lbl" font-size="9">2.76 × 10¹¹</text>
+        </g>
+        <!-- class-C note -->
+        <rect x="360" y="150" width="330" height="56" rx="8" fill="#f7efdb" stroke="#e6d4a6"/>
+        <text x="375" y="170" class="lbl" font-size="9.5" fill="#8a6a1e">At or below NRC Class C, no greater-than-Class-C waste.</text>
+        <text x="375" y="186" class="lbl" font-size="9.5" fill="#8a6a1e">Largest Class-C index: ceramic breeder 9.4 × 10⁻³</text>
+        <text x="375" y="200" class="lbl" font-size="9.5" fill="#8a6a1e">(two orders below the boundary); Eurofer Class-A 0.47.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="act-cap"><b>Figure 3. Breeder-zone activation after two full-power years.</b> Specific activity
+    collapses 39% in the first second from prompt beryllium-8 and helium-6 decay in the beryllium bed (1.83 ×
+    10<sup>14</sup> to 1.12 × 10<sup>14</sup> Bq/kg), then decays about three orders of magnitude to 2.76 ×
+    10<sup>11</sup> Bq/kg at one hundred years, by which point the residual activity is bred tritium in the ceramic.
+    Every component stays at or below NRC Class C; the largest Class-C index anywhere is the ceramic breeder at 9.4 ×
+    10<sup>−3</sup>, and structural Eurofer sits at Class-A index 0.47. Hover a marker for its value. Gate BR-L2-A7.
+    <span class="chart-note">Alt text: a log-scale line of breeder-zone specific activity versus cooling time dropping
+    sharply 39 percent in the first second, then falling about three orders of magnitude to 100 years, with a note that
+    the blanket stays at or below Class C.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s9"><span class="n">9</span> The breeding ladder, the honest finding, and conclusion</h2>
+<p>Placed in its blanket, the beryllium multiplier is what carries the breeding ratio from deficit to closure
+  (Figure 4). The as-drawn blanket breeds a net <strong>0.742</strong>, below unity, a tritium consumer. The frozen
+  beryllium recipe at 80 percent packing lifts that to <strong>1.062</strong>; adding a dedicated 5 cm
+  solid-beryllium layer reaches <strong>1.18 to 1.20</strong>; and the canonical breeding anchor at coverage fraction
+  f<sub>cov</sub> = <strong>0.90</strong> settles at <strong>1.189</strong>, clearing the 1.05 self-sufficiency gate
+  with real margin and held below the <strong>1.42</strong> design ceiling (an even-higher-multiplication optimum of
+  1.475 was deliberately refused as beyond the ceiling). The admissible window in coverage runs
+  <strong>1.123</strong> to 1.189 to <strong>1.215</strong> across f<sub>cov</sub> 0.85 to 0.90 to 0.92, every point
+  above the gate and below the ceiling, and the margin above the gate becomes a physical surplus of about 0.59 to 1.02
+  kilograms of tritium per full-power year per unit, with an inventory-doubling time of 2.7 to 4.8 years.</p>
+
+<figure aria-labelledby="ladder-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig4ladder"
+         aria-label="A rising bar chart of net TBR by blanket build, a gold as-drawn bar at 0.742 below unity, navy bars at 1.062 and 1.19 for the literal recipe and the solid-beryllium layer, and a pink canonical bar at 1.189, with a shaded 1.05 self-sufficiency gate and a dashed 1.42 design ceiling.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The beryllium multiplier lifts the breeding ladder</text>
+        <text x="20" y="44" class="lbl">net TBR as the beryllium multiplier build is added; from an as-drawn consumer to the canonical anchor</text>
+        <!-- axes y TBR 0..1.6 maps 272..70 ; y(v)=272-v*126.25 -->
+        <line x1="110" y1="272" x2="700" y2="272" class="ax"/>
+        <line x1="110" y1="272" x2="110" y2="66" class="ax"/>
+        <g class="lbl" text-anchor="end">
+          <text x="102" y="276">0</text><text x="102" y="209">0.5</text><text x="102" y="146">1.0</text><text x="102" y="82">1.5</text>
+        </g>
+        <!-- unity y(1.0)=145.75 -->
+        <line x1="110" y1="146" x2="700" y2="146" class="limline"/>
+        <text x="114" y="142" class="lbl" font-size="9" fill="#6b7686">unity (break-even)</text>
+        <!-- self-sufficiency gate 1.05 y=139.4 : band -->
+        <rect x="110" y="136" width="590" height="7" class="band"/>
+        <text x="118" y="132" class="lbl" font-size="9" fill="#9b2f6e">self-sufficiency gate 1.05</text>
+        <!-- design ceiling 1.42 y=272-1.42*126.25=92.7 -->
+        <line x1="110" y1="93" x2="700" y2="93" class="limline" stroke="#9aa6b6"/>
+        <text x="696" y="89" text-anchor="end" class="lbl" font-size="9" fill="#6b7686">design ceiling 1.42 (1.475 optimum refused)</text>
+        <!-- bars centers 190,340,490,620 width 92/80 baseline 272 -->
+        <g class="barg" data-gate="BR-L2-A7u" data-cond="As-drawn blanket: net TBR 0.742, below unity. A tritium consumer.">
+          <rect class="bar-con" x="148" y="178" width="84" height="94" rx="2"/>
+          <text x="190" y="172" text-anchor="middle" class="val" font-size="10.5" fill="#8a6a1e">0.742</text>
+          <text x="190" y="288" text-anchor="middle" class="lbl" font-size="9">as-drawn</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7u" data-cond="Frozen beryllium recipe at 80% multiplier packing: net TBR 1.062.">
+          <rect class="bar-lev" x="298" y="138" width="84" height="134" rx="2"/>
+          <text x="340" y="132" text-anchor="middle" class="val" font-size="10.5" fill="#1e3a6a">1.062</text>
+          <text x="340" y="288" text-anchor="middle" class="lbl" font-size="9">literal Be (80%)</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7u" data-cond="Adding a dedicated 5 cm solid-beryllium layer: net TBR 1.18 to 1.20.">
+          <rect class="bar-lev" x="448" y="122" width="84" height="150" rx="2"/>
+          <text x="490" y="116" text-anchor="middle" class="val" font-size="10.5" fill="#1e3a6a">1.19</text>
+          <text x="490" y="288" text-anchor="middle" class="lbl" font-size="9">+ 5 cm solid-Be</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A7u" data-cond="Canonical breeding anchor at coverage fraction f_cov 0.90: net TBR 1.189, clearing the 1.05 gate below the 1.42 ceiling.">
+          <rect class="bar-adv" x="578" y="122" width="84" height="150" rx="2"/>
+          <text x="620" y="116" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">1.189</text>
+          <text x="620" y="288" text-anchor="middle" class="lbl" font-size="9">canonical (f_cov 0.90)</text>
+        </g>
+        <text x="405" y="308" text-anchor="middle" class="lbl">blanket build (beryllium multiplier added to the right)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ladder-cap"><b>Figure 4. The beryllium multiplier lifts the breeding ladder.</b> The multiplier
+    carries the net breeding ratio (BR-L2-A7u) from an as-drawn 0.742 deficit through the literal 80%-packing recipe
+    (1.062) and a dedicated 5 cm solid-beryllium layer (1.18 to 1.20) to the canonical anchor 1.189 at coverage
+    fraction 0.90, clearing the 1.05 self-sufficiency gate and staying below the 1.42 design ceiling. The 1.475 optimum
+    was refused as beyond the ceiling. Hover a bar for its build and conditions. Gate BR-L2-A7u.
+    <span class="chart-note">Alt text: a rising bar chart of net TBR, a gold as-drawn bar at 0.742 below unity, navy
+    bars at 1.062 and 1.19, and a pink canonical bar at 1.189, above a shaded 1.05 gate and below a dashed 1.42
+    ceiling.</span></figcaption>
+</figure>
+
+<p>The gate roster for the multiplier and activation results is sortable and filterable below; every row is a frozen
+  gate whose serial resolves in the Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search materials, tests, gates…" aria-label="Search the multiplier and activation gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="design point" data-value="85.04" data-basis="config-22021" data-code="toolkit" data-serial="BR-L1-A12"><td>Design point</td><td>85.04 MW · Q 3.076</td><td>I_p 9.66 MA, B_0 8.0 T, centrepost 16.84 T, R_0 1.20 m, A 2.5, δ −0.30; config-22021</td><td>KRONOS_TOOLKIT</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="neutron balance" data-value="0.121" data-basis="leakage and heating reconcile" data-code="openmc" data-serial="BR-L1-A5"><td>Reference neutron balance</td><td>leakage 0.121</td><td>(n,2n)/S₀ 0.0339, (n,3n)/S₀ ≈ 0; nuclear heating 74.6 MW of 85 MW; all reconcile to the tallies</td><td>OpenMC</td><td>BR-L1-A5</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="multiplier ranking beryllium" data-value="1.054" data-basis="widest closure margin" data-code="openmc" data-serial="BR-L2-A7"><td>Multiplier ranking: beryllium qualified</td><td>net TBR 1.054</td><td>HCPB pebble, ⁹Be(n,2n)2α; the widest closure margin of any candidate</td><td>OpenMC</td><td>BR-L2-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="be12ti fallback" data-value="1.002" data-basis="razor-thin closure" data-code="openmc" data-serial="BR-L2-A7"><td>Be₁₂Ti helium-robust fallback</td><td>1.002</td><td>beryllide, higher-temperature and swelling-robust; closes razor-thin, pays the margin for robustness</td><td>OpenMC</td><td>BR-L2-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="lead liquids below closure" data-value="0.806" data-basis="flibe 0.908 pbli 0.828 lead 0.806" data-code="openmc" data-serial="BR-L2-A7"><td>Lead and liquids below closure</td><td>0.806 to 0.908</td><td>FLiBe 0.908, PbLi 0.828, lead 0.806; the (n,2n) threshold physics, not bulk density</td><td>OpenMC</td><td>BR-L2-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="library robustness" data-value="0.54" data-basis="fendl vs endf" data-code="openmc" data-serial="BR-L2-A7"><td>Library-robust ranking</td><td>+0.54% / +0.63%</td><td>beryllium 1.0537 vs 1.0593; lead 0.8061 vs 0.8111; far inside the 0.25 closure gap</td><td>OpenMC</td><td>BR-L2-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="breeding ladder" data-value="1.189" data-basis="0.742 to 1.189" data-code="openmc" data-serial="BR-L2-A7u"><td>The breeding ladder</td><td>0.742 → 1.189</td><td>as-drawn 0.742, literal 1.062, +solid-Be 1.18 to 1.20, canonical 1.189; above the 1.05 gate, below the 1.42 ceiling</td><td>OpenMC</td><td>BR-L2-A7u</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="coverage window" data-value="1.215" data-basis="1.123 to 1.215" data-code="openmc" data-serial="BR-L2-A7u"><td>Admissible coverage window</td><td>1.123 to 1.215</td><td>f_cov 0.85 / 0.90 / 0.92; surplus 0.59 to 1.02 kg-T/fpy, doubling 2.7 to 4.8 yr</td><td>OpenMC</td><td>BR-L2-A7u</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="breeding lever not centrepost lever" data-value="0.199" data-basis="life flat; inboard worse" data-code="openmc" data-serial="BR-L2-A7"><td>Breeding lever, not centrepost-life lever</td><td>life flat 0.16 to 0.21 fpy</td><td>Be 0.199 … PbLi 0.163 outboard; inboard placement −38% (Be) to −46% (lead); dual-role falsified</td><td>OpenMC</td><td>BR-L2-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="activation prompt decay class c" data-value="9.4" data-basis="39% in 1 s; class c index 9.4e-3" data-code="fispact" data-serial="BR-L2-A7"><td>Activation prompt-decay, at or below Class C</td><td>39% in 1 s</td><td>1.83e14 → 1.12e14 Bq/kg; largest Class-C index 9.4×10⁻³ (ceramic); Eurofer Class-A 0.47; no greater-than-Class-C</td><td>FISPACT-II</td><td>BR-L2-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="verification post-diction" data-value="1.0537" data-basis="vs stored 1.0533" data-code="openmc" data-serial="BV-05"><td>Verification post-diction</td><td>1.0537 vs 1.0533</td><td>beryllium at the closing configuration reproduces the stored on-disk anchor; the sweep scales from an independently re-run baseline</td><td>OpenMC</td><td>BV-05</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-result="honest finding beginning of life" data-value="0" data-basis="coupled depletion queued" data-code="openmc" data-serial="BR-L2-A7d"><td>Honest finding: beginning-of-life values</td><td>coupled depletion queued</td><td>lithium-6 burnup and helium-swelling kinetics estimated to first order, not yet time-integrated; the named next step</td><td>OpenMC</td><td>BR-L2-A7d</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The gate roster is sortable (click a column) and filterable. Every row is
+  a frozen gate; the serials resolve in the Physics De-Risking Register. The one deferred row is the single
+  honest finding, carried openly.</p>
+
+<p>The qualification lands where the fusion-blanket literature would predict but sharpens it for the spherical
+  tokamak. Beryllium and its beryllides are the reference multipliers of the European helium-cooled pebble-bed line,
+  and the first-principles material reviews rank them ahead of lead precisely on the (n,2n)-threshold grounds
+  formalised here; our 1.054-versus-0.806 closure gap is the quantitative expression of that ranking at the Hyperion
+  operating point. The self-cooled liquids we rule out on breeding grounds are the same media that neutronic
+  comparisons for compact high-field devices find competitive only in thicker outboard builds; the spherical tokamak's
+  thin, centrepost-constrained radial budget is exactly the regime in which they lose, consistent with our result
+  rather than in tension with it.</p>
+
+<p>The honest finding is carried once and plainly. The reported ratios are beginning-of-life values. The lithium-6
+  burnup that slowly erodes the breeding channel over the operating life, and the helium-swelling kinetics the
+  multiplier accumulates, are stated here as physics and estimated to first order but are not time-integrated in the
+  transport: a coupled depletion study that evolves both is the one named next step. The coverage and enrichment
+  headroom visible in the breeding ladder is sized precisely to absorb the end-of-life erosion that study will
+  quantify, but until it is run the 1.189 anchor should be read as a beginning-of-life value with a mapped, not yet
+  integrated, margin. We report this as an open item rather than a solved number.</p>
+
+<p>A controlled material swap at the closing blanket configuration, solving the neutron transport equation in coupled
+  OpenMC, qualifies beryllium as the neutron multiplier for the Hyperion breeder, closing tritium at net
+  <strong>TBR 1.054</strong>. The beryllide Be<sub>12</sub>Ti is the only credible alternative, holding
+  self-sufficiency at a razor-thin <strong>1.002</strong> and standing as the helium-robust fallback; lead, PbLi and
+  FLiBe all fall below closure. The ranking is robust to the evaluated-data library at the 0.5 to 0.6 percent level,
+  the multiplier is confirmed a breeding lever rather than a centrepost-life lever (the dual-role shortcut is
+  falsified, not assumed away), and the beryllium multiplier is activation-benign, shedding 39 percent of its
+  breeder-zone activity in the first second and staying at or below NRC Class C throughout. In its blanket the
+  multiplier lifts the breeding ratio from an as-drawn 0.742 to a canonical 1.189, clearing the 1.05 self-sufficiency
+  gate with a mapped surplus and held below the 1.42 ceiling, establishing tritium self-sufficiency with margin.
+  Beryllium is qualified; the beryllide is the helium-robust fallback. No net-electricity claim is made, and no
+  economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546840">First-Wall and Plasma-Facing-Component Lifetime Under 14 MeV Loading</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546844">The Tritium Breeding Ladder for a Compact Spherical-Tokamak Breeder</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546836">Component Activation, Waste-Class Routing, and Decommissioning of a Low-Activa…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546847">A Real-Time Tritium-Accountancy Twin for a Compact Spherical-Tokamak Breeder</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the beryllium and Be12Ti neutron-multiplier study at the centre, linking to the register, the net blanket TBR lever, the blanket down-select, the nuclear-data uncertainty, and the consumable centrepost.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">net TBR lever</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">down-select</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">nuclear data</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">centrepost</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="9" fill="var(--kfe-gold)">multiplier</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder fuel-cycle case:</b> the neutron multiplier is the component that decides
+  whether the blanket breaks even, and this record qualifies the material and its pebble form. Its gate serials resolve
+  in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the net blanket TBR lever the multiplier sets, and the fleet it feeds, are in the
+  consumer-to-fleet paper (<a href="https://doi.org/10.5281/zenodo.24546825"><i>From Tritium Consumer to Breeding Fleet</i></a>); the ceramic-versus-liquid-metal down-select that places this ranking is in
+  <a href="https://doi.org/10.5281/zenodo.24546843"><i>Breeding-Blanket &amp; Multiplier Down-Select</i></a>; the cross-section error budget behind the library spread is in the nuclear-data uncertainty paper (<a href="https://doi.org/10.5281/zenodo.24546834"><i>Nuclear-Data Uncertainty Quantification for Tritium Breeding</i></a>);
+  the coverage-versus-protection centrepost physics behind the dual-role test is in the consumable centrepost (<a href="https://doi.org/10.5281/zenodo.24546813"><i>Centrepost and magnet integrity</i></a>);
+  the three-dimensional confirmation of the breeding ratio is in the CAD-faithful neutronics; the per-unit
+  inventory and doubling dynamics the surplus feeds are in the breeding ladder; and the component activation
+  and waste routing are developed in the activation companion.</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L2-A7 · the multiplier lever study</span>
+  <span class="gatechip">BR-L2-A7u · breeding ladder &amp; ceiling</span>
+  <span class="gatechip">BR-L1-A5 · reference neutron economy</span>
+  <span class="gatechip">BR-L1-A12 · design point</span>
+  <span class="gatechip">BV-05 · verification post-diction</span>
+  <span class="gatechip">BR-L2-A7d · coupled depletion (open)</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The multiplier ranking and the breeding ladder come from continuous-energy Monte-Carlo neutron transport
+    (OpenMC) of the 14.06 MeV deuterium-tritium source on the FENDL-3.2 evaluated nuclear-data library, scoring the
+    tritium-production reaction rate; the ranking is reproduced on the independent ENDF/B-VIII.0 evaluation to 0.5 to
+    0.6 percent. The material swap is performed at a single frozen geometry by the pebble-bed homogenisation, with a
+    DAGMC direct-CAD Monte-Carlo pipeline carrying the one-dimensional result to CAD-faithful three-dimensional
+    geometry in the companion. Activation and waste routing solve the Bateman system with FISPACT-II and ALARA-class
+    depletion on the converged flux. The named sharpening step is the coupled depletion study that evolves lithium-6
+    burnup and helium swelling to end of life. The first-principles transport and depletion ran on a GPU
+    high-performance-computing campaign; the reduced-order reductions were cross-checked on an in-house verification
+    node, with no hardware model or vendor named and no economic quantity anywhere in the campaign.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">OpenMC (transport)</span>
+    <span class="codechip">FENDL-3.2 · ENDF/B-VIII.0</span>
+    <span class="codechip">DAGMC (CAD Monte-Carlo)</span>
+    <span class="codechip">FISPACT-II · ALARA (activation)</span>
+    <span class="codechip">pebble-bed homogenisation</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546841">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546841">10.5281/zenodo.24546841</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-038_package/</code>: the frozen public anchors, the multiplier ranking, the breeding ladder and the
+    activation history as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and
+    checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate serial,
+    verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), OpenMC
+    (continuous-energy Monte-Carlo neutron transport of the 14.06 MeV source on FENDL-3.2, cross-checked against
+    ENDF/B-VIII.0), a DAGMC direct-CAD Monte-Carlo pipeline for the three-dimensional confirmation, and FISPACT-II with
+    ALARA-class depletion for the Bateman activation and waste routing. The capture runs use a radial infinite-cylinder
+    model at the frozen design point config-22021; the multiplier sweeps run to 1.2 × 10<sup>8</sup> source histories
+    with the material swapped only in the breeder zone. The first-principles transport and depletion ran on a GPU
+    high-performance-computing campaign; the reduced-order reductions were cross-checked on an in-house verification
+    node, with no hardware model or vendor named and no economic quantity anywhere in the campaign. Full provenance, the
+    v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-038_package/KFE-038_PROVENANCE.md</code> and <code>KFE-038_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546841">10.5281/zenodo.24546841</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_31_2026,
+  author    = {Ford, P. I.},
+  title     = {{Beryllium and Be12Ti Neutron Multipliers for a Compact
+               Spherical-Tokamak Breeder: Pebble Performance, Activation,
+               and Closing Net TBR >= 1.05}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546841},
+  url       = {https://doi.org/10.5281/zenodo.24546841},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Beryllium and Be12Ti Neutron Multipliers for a Compact
+      Spherical-Tokamak Breeder: Pebble Performance, Activation,
+      and Closing Net TBR >= 1.05
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546841
+UR  - https://doi.org/10.5281/zenodo.24546841
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Beryllium and Be12Ti Neutron Multipliers for a Compact
+  Spherical-Tokamak Breeder: Pebble Performance, Activation, and
+  Closing Net TBR >= 1.05"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546841"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>From Tritium Consumer to Breeding Fleet: Net Blanket TBR and the Cross-Library Case for Multi-Unit Tritium Export from a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546825">10.5281/zenodo.24546825</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Tritium Breeding Ladder for a Compact Spherical-Tokamak Breeder: Per-Unit Inventory, Doubling Time and the Fleet Path to Tritium Self-Sufficiency.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546844">10.5281/zenodo.24546844</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Nuclear-Data Uncertainty Quantification for Tritium Breeding: Which 14 MeV Cross-Section Channels Set the Error Bar on the Breeding Ratio.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546834">10.5281/zenodo.24546834</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Breeding-Blanket and Neutron-Multiplier Concept Down-Select for a Compact Spherical-Tokamak Breeder: Ceramic versus Liquid-Metal Options Walking the TBR Ladder to Self-Sufficiency.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546843">10.5281/zenodo.24546843</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>CAD-Faithful Neutronics for a Compact Spherical-Tokamak Breeder: STEP-to-DAGMC Monte-Carlo Transport Reproducing the 3-D Net Tritium-Breeding Ratio.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546830">10.5281/zenodo.24546830</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Component Activation, Waste-Class Routing, and Decommissioning of a Low-Activation Compact Spherical-Tokamak Breeder: No Long-Lived Activity Above Clearance-Relevant Levels.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546836">10.5281/zenodo.24546836</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Consumable Centrepost: Coverage-versus-Protection Neutronics, Coil Integrity, and Fused Quench Detection for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546813">10.5281/zenodo.24546813</a>.</li>
+  <li>F. A. Hernandez and P. Pereslavtsev. First principles review of options for tritium breeder and neutron multiplier materials for breeding blankets in fusion reactors. <i>Fusion Eng. Des.</i> <b>137</b> 243 (2018). DOI <a href="https://doi.org/10.1016/j.fusengdes.2018.09.014">10.1016/j.fusengdes.2018.09.014</a>.</li>
+  <li>F. A. Hernandez et al. An enhanced, near-term HCPB design as driver blanket for the EU DEMO. <i>Fusion Eng. Des.</i> <b>146</b> 1186 (2019). DOI <a href="https://doi.org/10.1016/j.fusengdes.2019.02.037">10.1016/j.fusengdes.2019.02.037</a>.</li>
+  <li>M. Nakamichi and J.-H. Kim. Preliminary characterization of plasma-sintered beryllides as advanced neutron multipliers. <i>J. Nucl. Mater.</i> <b>442</b> S465 (2013). DOI <a href="https://doi.org/10.1016/j.jnucmat.2012.11.011">10.1016/j.jnucmat.2012.11.011</a>.</li>
+  <li>K. Sugimoto et al. Helium swelling behavior for neutron multipliers after irradiation with He ions at high temperatures. <i>Nucl. Mater. Energy</i> <b>38</b> 101584 (2024). DOI <a href="https://doi.org/10.1016/j.nme.2024.101584">10.1016/j.nme.2024.101584</a>.</li>
+  <li>M. R. Gilbert et al. Neutron-induced dpa, transmutations, gas production, and helium embrittlement of fusion materials. <i>J. Nucl. Mater.</i> <b>442</b> S755 (2013). DOI <a href="https://doi.org/10.1016/j.jnucmat.2013.03.085">10.1016/j.jnucmat.2013.03.085</a>.</li>
+  <li>S. Taczanowski. Neutron multiplier alternatives for fusion reactor blankets. <i>Ann. Nucl. Energy</i> <b>8</b> 407 (1981). DOI <a href="https://doi.org/10.1016/0306-4549(81)90039-6">10.1016/0306-4549(81)90039-6</a>.</li>
+  <li>S. Segantin et al. Neutronic comparison of liquid breeders for ARC-like reactor blankets. <i>Fusion Eng. Des.</i> <b>160</b> 112013 (2020). DOI <a href="https://doi.org/10.1016/j.fusengdes.2020.112013">10.1016/j.fusengdes.2020.112013</a>.</li>
+  <li>B. N. Sorbom et al. ARC: a compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. <i>Fusion Eng. Des.</i> <b>100</b> 378 (2015). DOI <a href="https://doi.org/10.1016/j.fusengdes.2015.07.008">10.1016/j.fusengdes.2015.07.008</a>.</li>
+  <li>M. Abdou et al. Physics and technology considerations for the deuterium-tritium fuel cycle and conditions for tritium fuel self sufficiency. <i>Nucl. Fusion</i> <b>61</b> 013001 (2021). DOI <a href="https://doi.org/10.1088/1741-4326/abbf35">10.1088/1741-4326/abbf35</a>.</li>
+  <li>M. E. Sawan and M. A. Abdou. Physics and technology conditions for attaining tritium self-sufficiency for the DT fuel cycle. <i>Fusion Eng. Des.</i> <b>81</b> 1131 (2006). DOI <a href="https://doi.org/10.1016/j.fusengdes.2005.07.035">10.1016/j.fusengdes.2005.07.035</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>D. A. Brown et al. ENDF/B-VIII.0: the 8th major release of the nuclear reaction data library. <i>Nucl. Data Sheets</i> <b>148</b> 1 (2018). DOI <a href="https://doi.org/10.1016/j.nds.2018.02.001">10.1016/j.nds.2018.02.001</a>.</li>
+  <li>J.-Ch. Sublet et al. FISPACT-II: an advanced simulation system for activation, transmutation and material modelling. <i>Nucl. Data Sheets</i> <b>139</b> 77 (2017). DOI <a href="https://doi.org/10.1016/j.nds.2017.01.002">10.1016/j.nds.2017.01.002</a>.</li>
+  <li>J. Cetnar. General solution of Bateman equations for nuclear transmutations. <i>Ann. Nucl. Energy</i> <b>33</b> 640 (2006). DOI <a href="https://doi.org/10.1016/j.anucene.2006.02.004">10.1016/j.anucene.2006.02.004</a>.</li>
+  <li>P. P. H. Wilson et al. Acceleration techniques for the direct use of CAD-based geometry in fusion neutronics analysis. <i>Fusion Eng. Des.</i> <b>85</b> 1759 (2010). DOI <a href="https://doi.org/10.1016/j.fusengdes.2010.05.030">10.1016/j.fusengdes.2010.05.030</a>.</li>
+  <li>L. V. Boccaccini et al. Objectives and status of EUROfusion DEMO blanket studies. <i>Fusion Eng. Des.</i> <b>109-111</b> 1199 (2016). DOI <a href="https://doi.org/10.1016/j.fusengdes.2015.12.054">10.1016/j.fusengdes.2015.12.054</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546841">10.5281/zenodo.24546841</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-038_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-038_package/KFE-038_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-038_package/scripts/KFE-038_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: Neutron-multiplier material against closure margin (BR-L2-A7; coupled Op</td><td><code>KFE-038_ranking.csv</code></td><td><code>KFE-038_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Breeder-zone activation after two full-power years (BR-L2-A7)</td><td><code>KFE-038_activation.csv</code></td><td><code>KFE-038_make_figures.py</code></td></tr>
+<tr><td>Figure 4: The beryllium multiplier lifts the breeding ladder. The multiplier carries the n</td><td><code>KFE-038_ladder.csv</code></td><td><code>KFE-038_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546825"><div class="t">From Tritium Consumer to Breeding Fleet</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546843"><div class="t">Breeding-Blanket &amp; Multiplier Down-Select</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546834"><div class="t">Nuclear-Data Uncertainty for Breeding</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546841</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.31</dd>
+    <dt>Title</dt><dd>Beryllium and Be<sub>12</sub>Ti Neutron Multipliers</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546841</b> · supersedes 10.5281/zenodo.22645889</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-038_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Beryllium and Be12Ti Neutron Multipliers. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546841</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1rank","fig2act","fig3life","fig4ladder"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

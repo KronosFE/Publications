@@ -1,0 +1,54 @@
+{
+  "_comment": "KFE-117 public-canon + public-nuclear-data anchor deck (therapeutic-radionuclide production, Lu-177 and Cu-67 precursors, in a fusion-neutron field; canonical 2.110). ORIGINAL paper, first published in the December 2026 Edition: there is no prior version. Public-safe subset only: no internal basis strings, no compute-environment hardware detail, no IP, no financials, no supply-chain specifics. Kronos performance values are public canon; all nuclear data are established public values cited to ENDF/B-VIII.0, IRDFF-II, the IAEA, and the NNDC/DDEP decay evaluations. No Kronos-specific measured yields are claimed anywhere; the activity figure is a clearly-labelled order-of-magnitude conceptual estimate from the public cross section.",
+  "edition": "Dec 2026 Edition (v2 program; original paper)",
+  "freeze": "public canon (2026 frozen lineage); nuclear data from public libraries",
+  "doi": "10.5281/zenodo.24613588",
+  "canonical_number": "2.110",
+  "require_present": [
+    "85.04",
+    "3.076",
+    "9.66",
+    "67.79",
+    "14.1",
+    "6.647",
+    "61.83",
+    "208.4",
+    "184.6",
+    "2090",
+    "2.59",
+    "12.76",
+    "4.04",
+    "160.4",
+    "10.5281/zenodo.24613588"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The DT neutron energy 14.1 MeV, the (n,p) and (n,gamma) cross sections, and the order-of-magnitude source strength and saturation activity are public physics or clearly-labelled conceptual estimates, not internal performance values.",
+  "design_point": {
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A1", "note": "fusion power at the public Hyperion breeder design point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "fusion gain; the breeder has a fuel mission and makes no net-electricity claim"},
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "BR-L1-A1", "note": "plasma current at the frozen breeder operating point"},
+    "P_n": {"value": 67.79, "unit": "MW", "gate": "BR-OUT-3", "note": "neutron power, about 0.800 of fusion power, carried by 14.1 MeV DT neutrons"},
+    "E_n": {"value": 14.1, "unit": "MeV", "gate": "BR-OUT-3", "note": "DT fusion neutron birth energy; the fast spectrum the (n,p) route exploits"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "negative triangularity"}
+  },
+  "nuclear_data": {
+    "t_half_Lu177": {"value": 6.647, "unit": "d", "source": "NNDC / DDEP (BIPM-5)", "note": "lutetium-177 half-life; beta-minus to stable hafnium-177"},
+    "E_gamma_Lu177": {"value": 208.4, "unit": "keV", "source": "NNDC / DDEP (BIPM-5)", "note": "principal imaging gamma, about 10 percent; second line at 112.9 keV"},
+    "E_beta_Lu177": {"value": 497, "unit": "keV", "source": "NNDC / DDEP (BIPM-5)", "note": "principal beta endpoint, about 79 percent; the therapeutic emission"},
+    "t_half_Lu177m": {"value": 160.4, "unit": "d", "source": "NNDC", "note": "long-lived isomer; the radionuclidic-purity impurity of the direct 176Lu route; not made by the indirect 176Yb route"},
+    "sigma_ngamma_176Lu_thermal": {"value": 2090, "unit": "b", "source": "ENDF/B-VIII.0", "note": "176Lu(n,gamma)177Lu thermal capture; very large (strong 141 meV resonance); the carrier-added direct route"},
+    "abundance_176Lu": {"value": 2.59, "unit": "%", "source": "IUPAC isotopic abundances", "note": "natural abundance of 176Lu; the direct-route target is enriched"},
+    "sigma_ngamma_176Yb_thermal": {"value": 2.4, "unit": "b", "source": "ENDF/B-VIII.0", "note": "176Yb(n,gamma)177Yb thermal capture; small; the no-carrier-added indirect route"},
+    "abundance_176Yb": {"value": 12.76, "unit": "%", "source": "IUPAC isotopic abundances", "note": "natural abundance of 176Yb; the indirect-route target is enriched"},
+    "t_half_Yb177": {"value": 1.9, "unit": "h", "source": "NNDC", "note": "ytterbium-177 half-life; beta-decays to 177Lu, giving the no-carrier-added product"},
+    "t_half_Cu67": {"value": 61.83, "unit": "h", "source": "NNDC / DDEP (BIPM-5)", "note": "copper-67 half-life; beta-minus to stable zinc-67"},
+    "E_gamma_Cu67": {"value": 184.6, "unit": "keV", "source": "NNDC / DDEP (BIPM-5)", "note": "principal imaging gamma at about 48.7 percent; second line at 93.3 keV, about 16 percent"},
+    "E_beta_Cu67": {"value": 561.7, "unit": "keV", "source": "NNDC / DDEP (BIPM-5)", "note": "beta endpoint; mean beta about 141 keV; the therapeutic emission"},
+    "sigma_np_67Zn_14MeV": {"value": 50, "unit": "mb", "source": "ENDF/B-VIII.0 / IRDFF-II", "note": "67Zn(n,p)67Cu cross section near 14 MeV; a fast threshold reaction; broad plateau near 11 to 15 MeV"},
+    "sigma_np_67Zn_fission": {"value": 0.8, "unit": "mb", "source": "IRDFF-II", "note": "fission-spectrum-averaged 67Zn(n,p)67Cu cross section; far below the 14 MeV value, so a reactor spectrum is a poor driver"},
+    "abundance_67Zn": {"value": 4.04, "unit": "%", "source": "IUPAC isotopic abundances", "note": "natural abundance of 67Zn; the fast-route target is enriched"}
+  },
+  "conceptual_estimate": {
+    "source_strength": {"value": "about 3e19", "unit": "neutrons per second", "note": "order of magnitude; follows directly from the public canon fusion power 85.04 MW divided by 17.59 MeV per DT reaction. Not a measured Kronos yield."},
+    "cu67_saturation_activity": {"value": "of order 10 to 100", "unit": "Ci per 100 g enriched 67Zn", "note": "clearly-labelled conceptual saturation activity from A = N sigma phi with sigma about 50 mb at an illustrative fast flux of 1e13 to 1e14 n cm^-2 s^-1; scales linearly with flux and enrichment. Not a plant production capacity and not a measured result."}
+  }
+}

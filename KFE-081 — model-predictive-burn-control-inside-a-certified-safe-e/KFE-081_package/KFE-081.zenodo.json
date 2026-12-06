@@ -1,0 +1,105 @@
+{
+  "upload_type": "publication",
+  "publication_type": "article",
+  "title": "Model-Predictive Burn Control Inside a Certified Safe Envelope: A Reference-Governor MPC Bounded by a Control-Barrier-Function Safety Clamp",
+  "creators": [
+    {
+      "name": "Ford, P. I.",
+      "affiliation": "Kronos Fusion Energy",
+      "orcid": "0000-0003-0395-1752"
+    }
+  ],
+  "description": "A burn controller has two duties that pull against each other: hold the fusion gain at its set-point against disturbances, and never let the plasma cross a stability limit. The first is a performance problem suited to model-predictive control (MPC); the second is a safety problem a tuned controller cannot guarantee. We separate the two by construction for the Hyperion compact spherical-tokamak breeder (design point Q 3.076, P_fus 85.04 MW, I_p 9.66 MA, beta_N,0 1.532, negative triangularity delta -0.30, B_0 8 T, elongation kappa 2.0, R_0 1.20 m, aspect ratio A 2.5): a certified control-barrier-function (CBF) safety layer renders the safe set {beta_N <= 3.5} mathematically forward-invariant, and a receding-horizon controller optimises for tracking inside that guaranteed-safe envelope. The demonstrated result is the safety half of the guarantee: with the barrier h = 3.5 - beta_N and gain alpha = 2.0 per second, the clamp holds beta_N <= 3.500 (min h +0.000, 0 of 100 violations) against a seeded disturbance that drives an unclamped greedy controller to beta_N 4.200 and across the barrier on 50 of 100 steps, using authority u = H98 in [1.061, 1.250] and never reaching the floor u_min 0.5. A Monte-Carlo campaign over 1.5 x 10^5 closed-loop steps intercepts 3000 of 3000 adversarial over-limit requests with 0 escapes. Inside this envelope the model-predictive burn layer holds Q at the frozen 3.076 using a ridge degree-three transport surrogate that reproduces the confinement gain at held-out R2 0.9983 and RMSE 0.088; a formally-verified reference governor keeps every request feasible, a ring of actuator-management controllers sits between the optimiser and the plant, and a warm-started quadratic-program solver executes the receding-horizon problem at the millisecond tier. A deposited end-to-end latency budget places the CBF projection in a hardware-enforced, non-preemptible slot of at most 10 microseconds inside a fast loop bounded at a worst-case 50 microseconds, beneath a deliberative tier that runs the MPC step at 5 to 50 ms and a predictive-twin shadow leading the plant by 50 to 100 ms. The outcome is a burn controller whose performance is model-predictive and whose safety is a mathematical certificate, not a tuning choice: no prediction error the MPC can make produces an unsafe action. The one open engineering item is the hardware-in-the-loop extension of the identical barrier condition to the coupled multi-actuator plant. Public baseline only: no financial, supply-chain, or intellectual-property content.\n\nVersion note, December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.",
+  "version": "v2 (Dec 2026 Edition)",
+  "publication_date": "2026-12-03",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Model-predictive control",
+    "Control barrier function",
+    "Reference governor",
+    "Forward invariance",
+    "Certified safe set",
+    "Receding-horizon control",
+    "Transport surrogate",
+    "Ridge regression",
+    "Burn control",
+    "Actuator management",
+    "Real-time control",
+    "Latency budget"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.22645807",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546453",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546899",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546741",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546764",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546759",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546906",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546907",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546910",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546914",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24546750",
+      "relation": "isPartOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/KronosFE/kronos-ml",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.kronosfusionenergy.com/publications",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24852052",
+      "relation": "isPartOf",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company."
+}

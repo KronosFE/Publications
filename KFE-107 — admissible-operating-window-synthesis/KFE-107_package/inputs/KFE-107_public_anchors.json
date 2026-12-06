@@ -1,0 +1,111 @@
+{
+  "_comment": "KFE-107 frozen public-canon anchor deck (lifetime-constrained operating-window synthesis for a compact spherical-tokamak breeder: the source-strength / centrepost-life trade and the admissible current window, canonical 2.100). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2024 frozen lineage)",
+  "doi": "10.5281/zenodo.24546951",
+  "canonical_number": "2.100",
+  "require_present": [
+    "9.656",
+    "9.66",
+    "3.076",
+    "85.04",
+    "1.885",
+    "18.85",
+    "16.84",
+    "1.20",
+    "2.90",
+    "2.13",
+    "8.779",
+    "0.21",
+    "4.9",
+    "0.46",
+    "1.70",
+    "3.17",
+    "1.87",
+    "3.009",
+    "67.8",
+    "0.58",
+    "0.003",
+    "2.7",
+    "3.3",
+    "6.1",
+    "26.49"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The on-axis field 8 T, aspect ratio 2.5, elongation 2.0 and the 50:50 fuel mix are too generic for a substring match and are intentionally omitted from require_present.",
+  "design_point": {
+    "I_p": {"value": 9.656, "unit": "MA", "gate": "BR-L1-A7", "note": "plasma current at the frozen Hyperion breeder operating point; sits at the window ceiling"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A7", "note": "fusion gain at the design point"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A7", "note": "fusion power at the design point"},
+    "S_n": {"value": "3.009e19", "unit": "n s^-1", "gate": "BR-L1-A2", "note": "14 MeV neutron source strength at the design point"},
+    "P_n": {"value": 67.8, "unit": "MW", "gate": "BR-L1-A2", "note": "neutron power, S_n times E_n at 14.06 MeV"},
+    "Gamma_w": {"value": 1.885, "unit": "MW m^-2", "gate": "BR-L1-A13", "note": "first-wall neutron load"},
+    "d_dot": {"value": 18.85, "unit": "dpa fpy^-1", "gate": "BR-L1-A13", "note": "first-wall displacement-damage rate"},
+    "d_c": {"value": 10.0, "unit": "dpa m^2 MW^-1 fpy^-1", "gate": "BR-L1-A13", "note": "damage coefficient, damage rate per unit wall load"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "BR-L1-A7", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "BR-L1-A7", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "BR-L1-A7", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "BR-L1-A7", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "BR-L1-A7", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "BR-L1-A7", "note": "centrepost peak field; a distinct magnet from the burner plug coil"},
+    "q95": {"value": 2.90, "unit": "-", "gate": "BR-L1-A12", "note": "edge safety factor from the free-boundary solve at the design current"},
+    "beta_N": {"value": 2.13, "unit": "-", "gate": "BR-L2-A19", "note": "normalised beta against a no-wall Troyon value near 2.8"}
+  },
+  "invariance": {
+    "tau_life_design": {"value": 0.21, "unit": "fpy", "gate": "BR-SX-16", "note": "centrepost life at the design source strength"},
+    "nu_swap_design": {"value": 4.9, "unit": "fpy^-1", "gate": "BR-SX-12", "note": "swap cadence at the design point, the reciprocal of the design life"},
+    "tau_life_mid": {"value": 0.46, "unit": "fpy", "gate": "BR-SX-16", "note": "centrepost life at the reduced mid-current source strength"},
+    "Phi_allow": {"value": "1e23", "unit": "m^-2", "gate": "BR-L1-A13b", "note": "allowable centrepost fast fluence set by the REBCO/insulator/copper radiation limit"}
+  },
+  "shield": {
+    "phi_0": {"value": "2.9e25", "unit": "m^-2 fpy^-1", "gate": "BR-L1-A13b", "note": "unshielded centrepost fast-neutron flux (E > 0.1 MeV)"},
+    "phi_45": {"value": "1.7e23", "unit": "m^-2 fpy^-1", "gate": "BR-L1-A13b", "note": "centrepost fast flux at 45 cm of inboard tungsten-carbide shield"},
+    "life_0": {"value": 0.003, "unit": "fpy", "gate": "BR-L1-A13b", "note": "centrepost life with no inboard shield"},
+    "life_45": {"value": 0.58, "unit": "fpy", "gate": "BR-L1-A13b", "note": "centrepost life at 45 cm of inboard tungsten-carbide shield, approaching a one-fpy cadence"},
+    "t_sh_max": {"value": 45, "unit": "cm", "gate": "BR-L1-A13b", "note": "inboard tungsten-carbide shield thickness scanned"}
+  },
+  "window": {
+    "I_min": {"value": 8.779, "unit": "MA", "gate": "KX-L1-A21", "note": "current floor, set by the q95 / ideal-MHD edge at q95 = 3.3; the window is mapped from the q95 = 3.0 reference at the design current (8.779 = 3.0 x 9.656 / 3.3); at the design q95 = 2.90 the same bound would sit near 8.49 MA"},
+    "I_max": {"value": 9.656, "unit": "MA", "gate": "KX-L1-A21", "note": "current ceiling, set by the centrepost fluence; the q95 = 2.7 kink edge maps to about 10.7 MA and does not bind"},
+    "q95_min": {"value": 2.7, "unit": "-", "gate": "KX-L1-A21", "note": "lower edge of the validated free-boundary q95 band; the ideal-kink margin"},
+    "q95_max": {"value": 3.3, "unit": "-", "gate": "KX-L1-A21", "note": "upper edge of the validated free-boundary q95 band; sets the current floor"},
+    "I_trit": {"value": 6.1, "unit": "MA", "gate": "KX-L1-A21", "note": "current at which the tritium-startup floor would bind, well below the window"},
+    "P_trit": {"value": 41.5, "unit": "MW", "gate": "KX-L1-A21", "note": "fusion power at which tritium startup would bind"}
+  },
+  "tritium": {
+    "mdot_T_floor": {"value": 3.17, "unit": "kg yr^-1", "gate": "KX-L1-A21", "note": "net tritium production at the window current floor"},
+    "mdot_T_req": {"value": 1.87, "unit": "kg yr^-1", "gate": "KX-L1-A21", "note": "tritium-startup requirement"},
+    "margin": {"value": 1.70, "unit": "x", "gate": "KX-L1-A21", "note": "tritium-startup headroom at the window floor"}
+  },
+  "mhd": {
+    "beta_N": {"value": 2.13, "unit": "-", "gate": "BR-L2-A19", "note": "operating normalised beta"},
+    "kink_margin": {"value": "1.15 to 1.31", "unit": "x", "gate": "BR-L2-A19", "note": "ideal n=1 external-kink margin against the no-wall Troyon limit"},
+    "fG_cap": {"value": 0.36, "unit": "-", "gate": "BR-CX-09", "note": "wall-load density cap in Greenwald fraction, below the Greenwald limit 0.45"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "BR-L1-A7", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A21-BU", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost, outside this breeder paper"}
+  },
+  "codes": {
+    "toolkit": {"value": "Kronos reduced-order toolkit", "note": "0-D power balance closed by a 1-D flux-surface-averaged transport model; source strength, gain and window edges"},
+    "neutronics": {"value": "OpenMC with DAGMC", "note": "continuous-energy Monte-Carlo transport on ENDF/B-VIII.0; wall load, dpa and centrepost fast fluence"},
+    "equilibrium": {"value": "FreeGS / FreeGSNKE free-boundary Grad-Shafranov solver", "note": "edge safety factor, equilibrium and ideal-MHD margins on a 129x129 grid"},
+    "transport": {"value": "CGYRO with a TGLF/TGYRO cross-check", "note": "negative-triangularity turbulence suppression that underwrites the operating point"},
+    "control": {"value": "control-barrier-function quadratic program", "note": "forward-invariance certification of the admissible window"}
+  },
+  "deferred_items": {
+    "gate": "BR-SX-16 / BR-L2-A19",
+    "note": "One honest gate and two secondary items. The fluence ceiling I_max is set by the inboard-shield thickness, and the current design carries an about 2 cm centrepost radial-budget overrun (BR-SX-16): the space booked for shield, conductor and structure exceeds the available inboard radius, and reconciling it will move the allowable fluence and hence the exact position of I_max. The reconciliation is a registered work item carried in the swap-logistics companion. Two secondary items: the n=1 external-kink margin is a reduced metric awaiting a full DCON/MARS eigenvalue solve (BR-L2-A19), and the 1.70x tritium margin is quoted at the design blanket recipe. None changes the qualitative synthesis: the invariance, the binding set, and the design point at the ceiling."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546830",
+    "10.5281/zenodo.24546927",
+    "10.5281/zenodo.24546949",
+    "10.5281/zenodo.24546954",
+    "10.5281/zenodo.24546959",
+    "10.5281/zenodo.24546962",
+    "10.5281/zenodo.24546948"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "_comment": "KFE-026 public quench-detection gate roster (canonical 2.19). One object per register serial. Verdicts: 'reproduced' (re-run from frozen inputs and matched) or 'deferred' (a strengthening or scheduled item named openly). Serials resolve in the Physics De-Risking Register (KFE-001).",
+  "gates": [
+    {
+      "serial": "KX-L1-A20",
+      "machine": "shared",
+      "layer": "L1",
+      "domain": "quench-detection",
+      "title": "Fused strain-rate and magnetization quench-precursor detector: matched-filter window statistics fused in quadrature (2.00 and 2.78 combine to 3.38); on a frozen 2e4-trial-per-class synthetic study in a weak-fault regime the fused detector reaches AUC 0.992 and TPR 0.857 at 1% false-positive rate, dominating strain alone (0.921 / 0.372) and magnetization alone (0.976 / 0.671)",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "KX-L1-A22",
+      "machine": "shared",
+      "layer": "L1",
+      "domain": "nv-sensing",
+      "title": "In-winding NV-diamond magnetometer: shot-noise-limited sensitivity 0.189 pT/sqrt(Hz) at 125 kHz bandwidth, gyromagnetic ratio 28.03 GHz/T; the 100 mT full-turn screening shed at 2 mm standoff stands a per-shot signal-to-noise ratio of order 1.5e9, single-shot detectable; one ensemble reads field (Zeeman) and strain (zero-field splitting)",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "KX-L1-A15",
+      "machine": "breeder",
+      "layer": "L1",
+      "domain": "magnet-margin",
+      "title": "Two distinct magnets on their own critical surfaces at design tape current 80 A: breeder centrepost 16.84 T, I_c 293.8 A/tape, load fraction 0.27, temperature margin 49.5 K; burner plug 26.49 T, I_c 184.3 A/tape, load fraction 0.43, temperature margin 37.1 K; the detector never conflates the two fields",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "register-item-36",
+      "machine": "shared",
+      "layer": "L1",
+      "domain": "timing",
+      "title": "MIITs lead: against the strong-regime timing anchor the fused precursor provides 47.2 ms of usable lead versus 2.6 ms for terminal-voltage detection, an ~18x lead on the fastest magnet-protection channel, which moves the adiabatic hot-spot temperature back under the conductor limit",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "KX-L1-A12",
+      "machine": "shared",
+      "layer": "L1",
+      "domain": "state-estimation",
+      "title": "Graph-neural-network state reconstructor (AUC 0.980) that supplies the model-fusion backup channel when the NV magnetization channel degrades",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "KFE-CF-SH-037",
+      "machine": "shared",
+      "layer": "L2",
+      "domain": "verifier",
+      "title": "NV neutron-degradation retention / model-fusion backup: with a healthy NV the fused detector holds AUC 0.992; losing the NV channel falls back to the strain-only AUC 0.921; the model-fusion backup retains precursor AUC >= 0.95 with the NV channel degraded by up to 39x. The open item is the NV sensor's neutron tolerance; a dedicated irradiation plus charge-state study is the follow-on",
+      "verdict": "deferred"
+    },
+    {
+      "serial": "HIL-COIL-BENCH",
+      "machine": "shared",
+      "layer": "L2",
+      "domain": "verifier",
+      "title": "Hardware-in-the-loop confirmation on a coil-prototype bench: the gate from a model-and-bench protection architecture to a magnet-qualified protection system; open",
+      "verdict": "deferred"
+    }
+  ]
+}

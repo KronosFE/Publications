@@ -1,0 +1,137 @@
+{
+  "_comment": "KFE-095 frozen public-canon anchor deck (global sensitivity and uncertainty quantification across the breeder and burner design planes: a 40,000-sample Monte-Carlo ranking of the frozen anchors, canonical 2.88). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546932",
+  "canonical_number": "2.88",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "26.49",
+    "1.318",
+    "5.44",
+    "3.85",
+    "4.21",
+    "1.34",
+    "8.51",
+    "85.5",
+    "1.317",
+    "1.304",
+    "0.885",
+    "0.905",
+    "0.93",
+    "0.60",
+    "3.075",
+    "0.73",
+    "246.0",
+    "4295",
+    "20260726",
+    "1.53",
+    "3.86",
+    "1.11",
+    "1.56"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The 40,000-sample ensemble size, the two independent ensembles, the 5-input priors and the on-axis field 8 T are too generic for a substring match and are intentionally omitted or lightly represented in require_present.",
+  "design_point_breeder": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L1-A11", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "KX-L1-A5", "note": "fusion gain anchor; sits below the ensemble mean, interior to the P5-P95 band"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "KX-L1-A5", "note": "fusion power at the design point; essentially at the ensemble mean"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "KX-L1-A11", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "KX-L1-A11", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "KX-L1-A11", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "KX-L1-A11", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "KX-L1-A11", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "KX-L1-A11", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A11", "note": "centrepost peak field; a distinct magnet from the burner plug coil"},
+    "beta_N_nominal": {"value": 1.532, "unit": "-", "gate": "KX-L1-A5", "note": "nominal normalised beta surrogate constant"}
+  },
+  "design_point_burner": {
+    "Q_E": {"value": 1.318, "unit": "-", "gate": "KX-L1-A5-BU", "note": "engineering gain anchor of the D-3He tandem-mirror burner"},
+    "f_n": {"value": 5.44, "unit": "%", "gate": "KX-L1-A5-BU", "note": "parasitic-neutron fraction of a nearly neutron-free D-3He burn"},
+    "eta_DEC": {"value": 0.49, "unit": "-", "gate": "KX-L1-A5-BU", "note": "direct-energy-conversion efficiency of the charged-particle channel"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost"}
+  },
+  "breeder_ensemble": {
+    "N": {"value": 40000, "unit": "-", "gate": "KX-L1-A5", "note": "Monte-Carlo ensemble size"},
+    "Q_mean": {"value": 3.85, "unit": "-", "gate": "KX-L1-A5", "note": "ensemble mean gain; anchor 3.076 lies below it"},
+    "Q_std": {"value": 4.21, "unit": "-", "gate": "KX-L1-A5", "note": "standard deviation; right-skewed, coefficient of variation above unity"},
+    "Q_P5": {"value": 1.34, "unit": "-", "gate": "KX-L1-A5", "note": "5th percentile of the gain distribution"},
+    "Q_P95": {"value": 8.51, "unit": "-", "gate": "KX-L1-A5", "note": "95th percentile of the gain distribution"},
+    "Pfus_mean": {"value": 85.5, "unit": "MW", "gate": "KX-L1-A5", "note": "ensemble mean fusion power, consistent with 85.04"},
+    "Pfus_std": {"value": 15.0, "unit": "MW", "gate": "KX-L1-A5", "note": "fusion-power standard deviation"},
+    "Pfus_P5": {"value": 62.5, "unit": "MW", "gate": "KX-L1-A5"},
+    "Pfus_P95": {"value": 112.3, "unit": "MW", "gate": "KX-L1-A5"},
+    "tritium_mean": {"value": 3.86, "unit": "kg/yr", "gate": "KX-L1-A5", "note": "tritium production rate"},
+    "tritium_std": {"value": 0.73, "unit": "kg/yr", "gate": "KX-L1-A5"},
+    "betaN_mean": {"value": 1.53, "unit": "-", "gate": "KX-L1-A5", "note": "normalised beta, comfortably below the Troyon limit"},
+    "betaN_std": {"value": 0.12, "unit": "-", "gate": "KX-L1-A5"}
+  },
+  "burner_ensemble": {
+    "N": {"value": 40000, "unit": "-", "gate": "KX-L1-A5-BU", "note": "Monte-Carlo ensemble size"},
+    "QE_mean": {"value": 1.317, "unit": "-", "gate": "KX-L1-A5-BU", "note": "ensemble mean engineering gain"},
+    "QE_median": {"value": 1.304, "unit": "-", "gate": "KX-L1-A5-BU"},
+    "QE_std": {"value": 0.14, "unit": "-", "gate": "KX-L1-A5-BU"},
+    "QE_P5": {"value": 1.11, "unit": "-", "gate": "KX-L1-A5-BU"},
+    "QE_P95": {"value": 1.56, "unit": "-", "gate": "KX-L1-A5-BU"},
+    "P_exceed": {"value": 1.0, "unit": "-", "gate": "KX-L1-A5-BU", "note": "P(Q_E>1): every one of the 40,000 samples clears engineering breakeven"},
+    "Pfus_mean": {"value": 4295, "unit": "MW", "gate": "KX-L1-A5-BU", "note": "gross fusion power of the tandem-mirror burner"},
+    "Pfus_std": {"value": 413, "unit": "MW", "gate": "KX-L1-A5-BU"},
+    "fn_mean": {"value": 5.39, "unit": "%", "gate": "KX-L1-A5-BU", "note": "ensemble mean parasitic-neutron fraction, matches the 5.44 anchor"},
+    "fn_std": {"value": 0.51, "unit": "%", "gate": "KX-L1-A5-BU"},
+    "phi_i_mean": {"value": 246.0, "unit": "keV", "gate": "KX-L1-A5-BU", "note": "ion confining potential, Pastukhov relation"},
+    "phi_i_std": {"value": 5.2, "unit": "keV", "gate": "KX-L1-A5-BU"}
+  },
+  "sensitivity": {
+    "breeder_S1_Hf": {"value": 0.885, "unit": "-", "gate": "HX-03", "note": "first-order Sobol index of the H98 confinement multiplier on breeder gain (frozen)"},
+    "breeder_ST_Hf": {"value": 0.905, "unit": "-", "gate": "HX-03", "note": "total-effect Sobol index; interactions weak (S_T-S_1 about 0.02)"},
+    "breeder_S1_hat": {"value": 0.92, "unit": "-", "gate": "HX-03", "note": "Saltelli reconstruction of the first-order index"},
+    "breeder_ST_hat": {"value": 0.96, "unit": "-", "gate": "HX-03", "note": "Saltelli reconstruction of the total-effect index"},
+    "breeder_r_Hf": {"value": 0.60, "unit": "-", "gate": "KX-L1-A5", "note": "Pearson correlation of gain with the confinement multiplier (screen)"},
+    "breeder_r_Ti": {"value": -0.11, "unit": "-", "gate": "KX-L1-A5", "note": "next-largest breeder driver, on-axis ion temperature"},
+    "burner_r_bc": {"value": 0.93, "unit": "-", "gate": "KX-L1-A5-BU", "note": "Pearson correlation of engineering gain with core beta"},
+    "burner_r_Ti": {"value": -0.33, "unit": "-", "gate": "KX-L1-A5-BU", "note": "next-largest burner driver, ion temperature"}
+  },
+  "verification": {
+    "Q_nominal_eval": {"value": 3.075, "unit": "-", "gate": "KX-L1-A5", "note": "breeder evaluator at nominal inputs, against the frozen 3.076"},
+    "S1_recovered": {"value": 0.92, "unit": "-", "gate": "HX-03", "note": "Saltelli estimate against the frozen HX-03 value 0.885"},
+    "P_exceed_recovered": {"value": 1.0, "unit": "-", "gate": "KX-L1-A5-BU", "note": "burner exceedance recovered exactly"},
+    "seed": {"value": 20260726, "unit": "-", "gate": "KX-L1-A5", "note": "fixed seed matching the register node; each ensemble bit-for-bit regenerable"},
+    "N_b": {"value": 80000, "unit": "-", "gate": "HX-03", "note": "Saltelli base-sample count"},
+    "N_eval_saltelli": {"value": "5.6e5", "unit": "-", "gate": "HX-03", "note": "total Saltelli design evaluations, N_b(d+2)"},
+    "SE_rel_light": {"value": 0.1, "unit": "%", "gate": "KX-L1-A5", "note": "relative standard error on P_fus, beta_N, Q_E, phi_i"},
+    "SE_rel_Q": {"value": 0.6, "unit": "%", "gate": "KX-L1-A5", "note": "relative standard error on the heavy-tailed breeder gain"}
+  },
+  "honest_gate": {
+    "plug_unfrozen_S1": {"value": 0.41, "unit": "-", "gate": "HX-05", "note": "plug-density ratio becomes the first-order driver when unfrozen"},
+    "plug_unfrozen_ST": {"value": 0.87, "unit": "-", "gate": "HX-05", "note": "total-effect index, strong interaction with core beta"},
+    "P_net": {"value": 0.73, "unit": "-", "gate": "AG-DR-02", "note": "recirculation-resolved net-power exceedance P(net>0); net gain sits closer to the Q_E=1 line"},
+    "freeze_conf": {"value": 52, "unit": "%", "gate": "FREEZE-CONF", "note": "independent freeze-confidence ensemble P(Q>=3.0); anchor near the centre of the achievable band"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A11", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost"}
+  },
+  "codes": {
+    "breeder_eval": {"value": "evaluate_breeder (0-D power/particle balance)", "note": "vectorised reduced-order breeder evaluator closed at the frozen configuration"},
+    "burner_eval": {"value": "solve_mirror (tandem-mirror power balance)", "note": "vectorised reduced-order burner evaluator at the frozen operating point"},
+    "sampler": {"value": "Latin-hypercube sampler with rank-correlation control", "note": "Iman-Conover rank-correlation transform; inputs treated as independent here"},
+    "sobol": {"value": "Saltelli/Jansen radial-design Sobol estimator", "note": "winsorised at the 99th percentile for the pole-like breeder gain; bootstrap confidence intervals"}
+  },
+  "deferred_items": {
+    "gate": "HX-05 / AG-DR-02 / BU-L2-A6",
+    "note": "One honest limitation bounds the burner result. The 40,000-sample burner ensemble holds the plug-to-central density ratio fixed and excludes central-cell radial transport (treated in the dedicated transport study BU-L2-A6). Unfreezing the plug density makes it the first-order driver (S_1 about 0.41, HX-05), interacting strongly with core beta (S_T about 0.87), and the recirculation-resolved net-power UQ (AG-DR-02) returns P(net>0) about 0.73 with the net gain nearer the Q_E=1 line. The fixed-plug engineering-gain conclusion P(Q_E>1)=1.0 is robust across the sampled envelope; the two statements are complementary, not contradictory."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546834",
+    "10.5281/zenodo.24546884",
+    "10.5281/zenodo.24546936",
+    "10.5281/zenodo.24546948",
+    "10.5281/zenodo.24546949",
+    "10.5281/zenodo.24546951",
+    "10.5281/zenodo.24546954"
+  ]
+}

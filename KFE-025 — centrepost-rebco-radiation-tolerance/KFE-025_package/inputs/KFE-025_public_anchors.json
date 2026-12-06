@@ -1,0 +1,89 @@
+{
+  "_comment": "KFE-025 frozen public-canon anchor deck (first-principles radiation tolerance of centrepost REBCO in a compact spherical-tokamak breeder, canonical 2.18). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546815",
+  "canonical_number": "2.18",
+  "require_present": [
+    "9.66",
+    "16.84",
+    "1.20",
+    "2.5",
+    "85.04",
+    "3.076",
+    "5.64",
+    "3.82",
+    "3.9",
+    "1.48",
+    "78",
+    "2907.082",
+    "4,000",
+    "100",
+    "1.23",
+    "1.80",
+    "1.30",
+    "0.30",
+    "19.66",
+    "0.199",
+    "0.29",
+    "20"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and the DFT+U total energy is written with a Unicode minus, so both are referenced here by their magnitude substring (0.30, 2907.082) to avoid a false ASCII miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12", "note": "peak field at the demountable REBCO centrepost; the operating point for the lifetime analysis" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" },
+    "T_op": { "value": 20, "unit": "K", "gate": "BR-SX-04", "note": "centrepost conductor operating temperature" }
+  },
+  "break_even_fluence": {
+    "un_doped": { "value": 5.64, "unit": "1e22 n/m2", "gate": "BR-SX-04", "note": "un-doped YBCO critical-current break-even fluence; the radiation-tolerant choice" },
+    "apc_doped": { "value": 3.82, "unit": "1e22 n/m2", "gate": "BR-SX-04", "note": "artificial-pinning-center (BaZrO3/BaHfO3) grade break-even fluence" },
+    "frozen_operational_limit": { "value": 3.90, "unit": "1e22 n/m2", "gate": "BR-SX-04", "note": "frozen operational break-even-fluence limit used elsewhere in the design; the APC grade sits essentially on it" },
+    "ratio_un_over_apc": { "value": 1.48, "unit": "x", "gate": "BR-SX-04", "note": "un-doped exceeds APC by this factor on the break-even-fluence metric" },
+    "ordering_robustness_pct": { "value": 100, "unit": "%", "gate": "BR-SX-04", "note": "fraction of the 4,000-sample Monte-Carlo screen in which un-doped > APC holds" },
+    "monte_carlo_samples": { "value": 4000, "unit": "-", "gate": "BR-SX-04", "note": "Latin-hypercube composition / irradiation-model samples" }
+  },
+  "displacement_partition": {
+    "oxygen_sublattice_pct": { "value": 78, "unit": "%", "gate": "BR-SX-04", "note": "share of surviving lattice displacements on the oxygen sublattice; chain-oxygen disorder is the lifetime-limiting channel" },
+    "cation_sublattice_pct": { "value": 22, "unit": "%", "gate": "BR-SX-04", "note": "share of surviving lattice displacements on the Y/Ba/Cu cation sublattices" }
+  },
+  "electronic_structure": {
+    "dftu_pristine_total_energy": { "value": -2907.082, "unit": "Ry", "gate": "BR-SX-04", "note": "converged pristine YBCO DFT+U ground-state total energy; the reference for every defect energy" },
+    "arc_dpa_efficiency": { "value": 0.30, "unit": "-", "gate": "BR-SX-04", "note": "arc-dpa surviving-defect efficiency applied to the NRT count" },
+    "Ed_oxygen": { "value": 20, "unit": "eV", "gate": "BR-SX-04", "note": "effective threshold displacement energy, oxygen sublattice" },
+    "Ed_cation": { "value": 40, "unit": "eV", "gate": "BR-SX-04", "note": "effective threshold displacement energy, cation sublattice" },
+    "cascade_pka_energy": { "value": 15, "unit": "keV", "gate": "BR-SX-04", "note": "primary-knock-on-atom energy used in the displacement-cascade molecular dynamics" },
+    "dome_coefficient": { "value": 82.6, "unit": "-", "gate": "BR-SX-04", "note": "parabolic hole-doping dome coefficient, Tc/Tcmax = 1 - 82.6 (p - 0.16)^2" },
+    "optimal_doping": { "value": 0.16, "unit": "-", "gate": "BR-SX-04", "note": "optimal planar hole doping p_opt" }
+  },
+  "in_field_margin": {
+    "un_doped": { "value": 1.23, "unit": "-", "gate": "BOM-03", "note": "end-of-life in-field Ic margin at 16.84 T and 20 K, evaluated to the frozen 3.9e22 limit; below the 1.30 floor" },
+    "apc_doped": { "value": 1.80, "unit": "-", "gate": "BOM-03", "note": "end-of-life in-field Ic margin at 16.84 T and 20 K, evaluated to the frozen 3.9e22 limit" },
+    "floor": { "value": 1.30, "unit": "-", "gate": "BOM-03", "note": "in-field Ic-margin acceptance floor at the operating point; the distinct metric reconciled at conductor down-select" }
+  },
+  "lifetime": {
+    "design_centrepost_life_fpy": { "value": 0.199, "unit": "fpy", "gate": "BR-SX-12", "note": "design centrepost life at the APC-anchored break-even fluence, from the fast-fluence/dpa/shielding neutronics" },
+    "un_doped_centrepost_life_fpy": { "value": 0.29, "unit": "fpy", "gate": "BR-SX-12", "note": "centrepost life extended by the un-doped grade at the same 16.84 T field" },
+    "first_wall_dpa_rate": { "value": 19.66, "unit": "dpa/fpy", "gate": "BR-SX-02", "note": "first-wall displacement rate under 14 MeV loading; the centrepost behind its shield accumulates far less" }
+  },
+  "fleet_context": {
+    "burner_plug_coil_field": { "value": 26.49, "unit": "T", "gate": "BR-L1-A12", "note": "the distinct burner plug coil field; engineered separately and not to be conflated with the centrepost" }
+  },
+  "deferred_strengthening": {
+    "gate": "BR-SXD-03",
+    "note": "charge-state-resolved chain-oxygen-vacancy formation energies and the full YBCO displacement-cascade molecular dynamics, computed from the already-converged pristine DFT+U cell; staged. The anchor is set and the extension is a defined computation. The 4,000-sample composition ordering and the oxygen-sublattice localisation do not depend on it."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546746",
+    "10.5281/zenodo.24546813",
+    "10.5281/zenodo.24546831",
+    "10.5281/zenodo.24546814",
+    "10.5281/zenodo.24546453"
+  ]
+}

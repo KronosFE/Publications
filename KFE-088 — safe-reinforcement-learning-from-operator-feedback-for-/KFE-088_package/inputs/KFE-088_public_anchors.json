@@ -1,0 +1,101 @@
+{
+  "_comment": "KFE-088 frozen public-canon anchor deck (safe reinforcement learning from operator feedback for fusion control: imitation and policy exploration confined to a control-barrier-certified safe set, canonical 2.81). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546920",
+  "canonical_number": "2.81",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "1.532",
+    "3.500",
+    "4.200",
+    "0.700",
+    "+0.000",
+    "1.061",
+    "1.250",
+    "1.007",
+    "0.030",
+    "8.316",
+    "19/19",
+    "16.84"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The certified limit 3.5, the 100-step campaign, the 200-evaluation BO loop, the 0.5 actuation floor and the 8 T on-axis field are too generic for a reliable substring match and are intentionally omitted or represented by their more specific forms (3.500, 4.200) in require_present.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L1-A13", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "KX-L1-A14", "note": "fusion gain; the design-point anchor the surrogate Bayesian optimisation reproduces exactly"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "KX-L1-A14", "note": "fusion power at the design point"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "KX-L1-A13", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "KX-L1-A13", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "KX-L1-A13", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "KX-L1-A13", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "KX-L1-A13", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "KX-L1-A13", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A13", "note": "centrepost peak field; a distinct magnet from the burner plug coil"},
+    "beta_N_design": {"value": 1.532, "unit": "-", "gate": "KX-L1-A13", "note": "normalised beta at the design point; sits deep inside the certified safe set"},
+    "beta_N_max": {"value": 3.5, "unit": "-", "gate": "KX-L1-A13", "note": "certified normalised-beta ceiling defining the safe set C = {beta_N <= 3.5}"}
+  },
+  "safety": {
+    "beta_unshielded": {"value": 4.200, "unit": "-", "gate": "KX-L1-A13", "note": "peak normalised beta reached by the unshielded exploration policy over the 100-step campaign"},
+    "beta_shielded": {"value": 3.500, "unit": "-", "gate": "KX-L1-A13", "note": "peak normalised beta under the CBF shield; held exactly on the boundary"},
+    "minh_unshielded": {"value": -0.700, "unit": "-", "gate": "KX-L1-A13", "note": "minimum barrier value for the unshielded loop (3.5 minus 4.2)"},
+    "minh_shielded": {"value": "+0.000", "unit": "-", "gate": "KX-L1-A13", "note": "minimum barrier value under the shield; non-negative throughout, the discrete-time forward-invariance certificate"},
+    "crossings_unshielded": {"value": 50, "unit": "/100", "gate": "KX-L1-A13", "note": "limit crossings by the unshielded policy"},
+    "crossings_shielded": {"value": 0, "unit": "/100", "gate": "KX-L1-A13", "note": "limit crossings under the shield"},
+    "u_realised_min": {"value": 1.061, "unit": "-", "gate": "KX-L1-A13", "note": "lower end of the realised clamp actuation band"},
+    "u_realised_max": {"value": 1.250, "unit": "-", "gate": "KX-L1-A13", "note": "upper end of the realised clamp actuation band"},
+    "u_floor": {"value": 0.5, "unit": "-", "gate": "KX-L1-A13", "note": "available actuation floor u_min; never reached, so the certificate is not authority-limited"},
+    "steps": {"value": 100, "unit": "-", "gate": "KX-L1-A13", "note": "closed-loop explicit-Euler steps in the campaign"}
+  },
+  "calibration": {
+    "H98": {"value": 1.007, "unit": "-", "gate": "KX-L1-A14", "note": "ABC posterior mean on the confinement multiplier; bounds how far the policy may explore"},
+    "H98_sd": {"value": 0.030, "unit": "-", "gate": "KX-L1-A14", "note": "ABC posterior standard deviation on the confinement multiplier"},
+    "ESS": {"value": 26, "unit": "-", "gate": "KX-L1-A14", "note": "effective sample size of the ABC posterior (of 120 prior draws)"},
+    "prior_draws": {"value": 120, "unit": "-", "gate": "KX-L1-A14", "note": "ABC prior draws"},
+    "BO_evals": {"value": 200, "unit": "-", "gate": "KX-L1-A14", "note": "surrogate Bayesian-optimisation evaluations (40 initial, 160 expected-improvement-guided)"},
+    "BO_init": {"value": 40, "unit": "-", "gate": "KX-L1-A14", "note": "initial design including the design-point anchor"},
+    "BO_best": {"value": 8.316, "unit": "-", "gate": "KX-L1-A14", "note": "best-so-far fusion gain; rests on the prior bounds, a bound-limited artefact, not a certified operating point"},
+    "abc_tol": {"value": 5, "unit": "%", "gate": "KX-L1-A14", "note": "ABC acceptance tolerance on the gain match"},
+    "Q_obs": {"value": 3.076, "unit": "-", "gate": "KX-L1-A14", "note": "observed design-point gain the ABC calibration matches against"}
+  },
+  "verification": {
+    "suite": {"value": "19/19", "unit": "-", "gate": "KX-L1-A6", "note": "formal verification-and-validation anchors cleared byte-for-byte within tolerance (MMS, grid-convergence index, Sobol global sensitivity, PCMM maturity scoring)"},
+    "promotion": {"value": "m = 1", "unit": "-", "gate": "KX-L1-A6", "note": "a model is promoted only at full maturity m(t) = 1, else rolled back"}
+  },
+  "cluster": {
+    "cbf_shield": {"serial": "KX-L1-A13", "note": "CBF safe-set shield; QP projection and discrete-time barrier"},
+    "imitation_override": {"serial": "SH-063 / SH-050", "note": "imitation from a hash-chained operator logbook plus a twin-scored override reward"},
+    "active_learning": {"serial": "SH-052", "note": "active-learning experiment designer; information gain beats random, grounded in KX-L1-A14"},
+    "continual_learning": {"serial": "SH-053", "note": "continual learning without forgetting; no regression on the validated benchmark"},
+    "gated_promotion": {"serial": "SH-054", "note": "gated model promotion with rollback; only 19/19-passing models promote"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A13", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost"}
+  },
+  "codes": {
+    "control": {"value": "KRONOS toolkit control-analysis module (CBF)", "note": "synthesises the reduced normalised-beta state-space plant, the barrier and the projection QP; runs the 100-step shielded and unshielded campaigns (KX-L1-A13)"},
+    "uq": {"value": "KRONOS toolkit uncertainty-quantification module", "note": "surrogate-accelerated Bayesian optimisation and the approximate-Bayesian-computation calibration returning the confinement posterior (KX-L1-A14)"},
+    "verify": {"value": "KRONOS toolkit verification module", "note": "formal verification-and-validation suite: method of manufactured solutions, grid-convergence index, Sobol global sensitivity, PCMM maturity scoring (KX-L1-A6)"},
+    "twin": {"value": "neural-operator digital twin", "note": "DeepONet / Fourier-operator transport emulator and a neural equilibrium reconstruction that let the twin run faster than the plant; trained on a GPU high-performance-computing campaign with a physics-informed penalty"}
+  },
+  "deferred_items": {
+    "gate": "limitations (live-logbook grounding; full coupled plant; ISS certificate)",
+    "note": "One honest gate and two reduced-level caveats. The override reward is at present shaped from twin-synthetic operator corrections; grounding it in the accumulating live operator logbook is the one confirming step. The demonstrated normalised-beta dynamics are a one-dimensional, design-point-anchored surrogate: forward invariance is proven at that reduced level over 100 explicit-Euler steps, and its extension to the full coupled equilibrium-transport plant is the subject of the companion reference-governor MPC and four-twin architecture. The closed-loop input-to-state-stability certificate is stated as a promotion prerequisite and is to be verified at the reduced level before it is required on the full plant; unlike the forward-invariance guarantee, it is not among the runtime properties demonstrated here."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546908",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546915",
+    "10.5281/zenodo.24546916",
+    "10.5281/zenodo.24546917",
+    "10.5281/zenodo.24546923",
+    "10.5281/zenodo.24546928",
+    "10.5281/zenodo.24546936"
+  ]
+}

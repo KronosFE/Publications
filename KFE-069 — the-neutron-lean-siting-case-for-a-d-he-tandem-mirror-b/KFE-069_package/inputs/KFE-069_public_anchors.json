@@ -1,0 +1,325 @@
+{
+  "_comment": "KFE-069 frozen public-canon anchor deck (the neutron-lean siting case for a D-3He tandem-mirror burner: parasitic D-D/D-T neutron budgets, shielded housing dose, and tritium-suppressed operation for defense and urban deployment, canonical 2.62). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial. The burner (Aegis and MetroVolt) is the power machine; the breeder is a separate machine with a fuel mission and makes no net-electricity claim.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546885",
+  "canonical_number": "2.62",
+  "require_present": [
+    "1.318",
+    "4298.5",
+    "233.95",
+    "5.44",
+    "0.098",
+    "2378",
+    "93.5",
+    "140.4",
+    "14.03",
+    "2.45",
+    "0.263",
+    "5.73",
+    "176.0",
+    "4.10",
+    "14.6",
+    "60.0",
+    "248.75",
+    "2.764",
+    "89.72",
+    "4.61",
+    "1.462",
+    "26.49",
+    "14.68",
+    "0.49",
+    "18.35",
+    "17.59",
+    "2.80",
+    "3.06",
+    "0.11",
+    "275",
+    "14.7"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triton burnup fraction 0.26, the plug density ratio 16 and the mirror-throat field are too generic for a substring match and are either carried in context or intentionally omitted from require_present.",
+  "reference_operating_point": {
+    "Q_E": {
+      "value": 1.318,
+      "unit": "-",
+      "gate": "BU-L1-A1",
+      "note": "engineering gain; the frozen burner operating point this siting case sits on (companion power balance). The burner is the power machine; the breeder makes no net-electricity claim."
+    },
+    "P_fus": {
+      "value": 4298.5,
+      "unit": "MW",
+      "gate": "M-45"
+    },
+    "eta_DEC": {
+      "value": 0.49,
+      "unit": "-",
+      "gate": "BU-L1-A1",
+      "note": "direct-energy-converter efficiency for the charged-particle stream"
+    },
+    "phi_i": {
+      "value": 248.75,
+      "unit": "keV",
+      "gate": "KX-L1-A3-BU",
+      "note": "plug ambipolar potential"
+    },
+    "e_phi_i_over_T_i": {
+      "value": 2.764,
+      "unit": "-",
+      "gate": "KX-L1-A3-BU",
+      "note": "normalised plug potential"
+    },
+    "T_e": {
+      "value": 89.72,
+      "unit": "keV",
+      "gate": "KX-L1-A3-BU",
+      "note": "self-consistent electron temperature, maximum-Q_E mode; three synchrotron models bracket it"
+    },
+    "R_mc": {
+      "value": 4.61,
+      "unit": "-",
+      "gate": "KX-L1-A3-BU",
+      "note": "effective mirror ratio"
+    },
+    "Z_eff": {
+      "value": 1.462,
+      "unit": "-",
+      "gate": "KX-L1-A3-BU"
+    },
+    "B_plug": {
+      "value": 26.49,
+      "unit": "T",
+      "gate": "BU-L1-A1",
+      "note": "plug-coil peak field; a distinct magnet from the breeder centrepost"
+    },
+    "E_p": {
+      "value": 14.68,
+      "unit": "MeV",
+      "gate": "BU-L1-A1",
+      "note": "D-3He proton branch, directly convertible"
+    }
+  },
+  "neutron_budget": {
+    "P_n": {
+      "value": 233.95,
+      "unit": "MW",
+      "gate": "BV-07",
+      "note": "total neutron power"
+    },
+    "f_n": {
+      "value": 5.44,
+      "unit": "%",
+      "gate": "BV-07",
+      "note": "neutron fraction; one to two orders below a D-T system"
+    },
+    "S_n": {
+      "value": "3.0e20",
+      "unit": "1/s",
+      "gate": "BV-07",
+      "note": "total neutron rate"
+    },
+    "wall_loading": {
+      "value": 0.098,
+      "unit": "MW/m2",
+      "gate": "BV-07",
+      "note": "wall-averaged neutron loading over A_w 2378 m2; below the 0.1 MW/m2 threshold"
+    },
+    "wall_area": {
+      "value": 2378,
+      "unit": "m2",
+      "gate": "BV-07"
+    },
+    "P_DD_floor": {
+      "value": 93.5,
+      "unit": "MW",
+      "gate": "BV-07",
+      "note": "the D-D soft-line neutron floor; also the burn-lean floor"
+    },
+    "P_hard_line": {
+      "value": 140.4,
+      "unit": "MW",
+      "gate": "BV-07",
+      "note": "hard 14.03 MeV D-T self-burn line; 60% of neutron power, 21% of count"
+    },
+    "E_n_hard": {
+      "value": 14.03,
+      "unit": "MeV",
+      "gate": "BV-07",
+      "note": "D-T self-burn neutron energy; sets the shield basis"
+    },
+    "E_n_soft": {
+      "value": 2.45,
+      "unit": "MeV",
+      "gate": "BV-07",
+      "note": "D-D neutron energy; 40% of power, 79% of count"
+    },
+    "f_burn": {
+      "value": 0.263,
+      "unit": "-",
+      "gate": "BV-07",
+      "note": "in-situ triton burnup fraction; register independent estimate ~0.31 within the D-D branching ratio"
+    },
+    "master_law_slope": {
+      "value": 5.73,
+      "unit": "-",
+      "gate": "BV-07",
+      "note": "E_n^DT / E_n^DD = 14.03 / 2.45; the master-law slope P_n = P_DD[1 + 5.73 f_burn]"
+    }
+  },
+  "burn_lean_lever": {
+    "P_n_floor": {
+      "value": 93.5,
+      "unit": "MW",
+      "gate": "AG-CX-16",
+      "note": "pumping the bred tritium drives the neutron power to the D-D floor"
+    },
+    "neutron_cut": {
+      "value": 60.0,
+      "unit": "%",
+      "gate": "AG-CX-16",
+      "note": "removes 60% of the neutron power (234 to 93.5 MW)"
+    },
+    "delta_P_fus": {
+      "value": 176.0,
+      "unit": "MW",
+      "gate": "AG-CX-16",
+      "note": "fusion power removed with the hard line, 140.4 MW x 17.59/14.03"
+    },
+    "fusion_penalty": {
+      "value": 4.10,
+      "unit": "%",
+      "gate": "AG-CX-16",
+      "note": "176.0 / 4298.5"
+    },
+    "lever": {
+      "value": 14.6,
+      "unit": ":1",
+      "gate": "AG-CX-16",
+      "note": "60.0 / 4.10; neutron-power reduction per unit fusion-power penalty"
+    }
+  },
+  "reactions": {
+    "D3He_Q": {
+      "value": 18.35,
+      "unit": "MeV",
+      "note": "D + 3He -> p (14.68) + 4He (3.67); the primary reaction, all charged particles"
+    },
+    "DT_Q": {
+      "value": 17.59,
+      "unit": "MeV",
+      "note": "D + T -> n (14.03) + 4He (3.52); the hard-line self-burn"
+    },
+    "DDn_Q": {
+      "value": 3.27,
+      "unit": "MeV",
+      "note": "D + D -> n (2.45) + 3He (0.82)"
+    },
+    "DDp_Q": {
+      "value": 4.03,
+      "unit": "MeV",
+      "note": "D + D -> p (3.02) + T (1.01); the triton branch that feeds the hard line"
+    }
+  },
+  "siting": {
+    "shield_lean": {
+      "value": 2.80,
+      "unit": "m concrete",
+      "gate": "MV-CX-28",
+      "note": "point-kernel shield thickness to the public dose target at 50 m"
+    },
+    "shield_DT": {
+      "value": 3.06,
+      "unit": "m concrete",
+      "gate": "MV-CX-28",
+      "note": "a same-power D-T source; the saving is only ~0.26 m, logarithmic in source strength"
+    },
+    "public_dose": {
+      "value": 0.11,
+      "unit": "uSv/h",
+      "gate": "MV-CX-28",
+      "note": "public dose-equivalent target at 50 m stand-off"
+    },
+    "source_strength_ratio": {
+      "value": 14.7,
+      "unit": "-",
+      "gate": "MV-CX-28",
+      "note": "f_n^DT / f_n = 0.80 / 0.0544; the leaner-source factor"
+    }
+  },
+  "tritium_source_term": {
+    "mobile_inventory": {
+      "value": 3.6,
+      "unit": "g",
+      "gate": "MV-CX-29",
+      "note": "mobile (releasable) tritium at a one-hour processing hold; the licensing-relevant quantity"
+    },
+    "self_generation": {
+      "value": 32,
+      "unit": "kg/fpy",
+      "gate": "MV-CX-29",
+      "note": "self-generated tritium through the D-D triton branch; a strategic co-product, not the mobile inventory"
+    },
+    "in_situ_burn": {
+      "value": 0.31,
+      "unit": "-",
+      "gate": "MV-CX-29",
+      "note": "fraction burned in situ"
+    },
+    "source_term_ratio": {
+      "value": 275,
+      "unit": "-",
+      "gate": "MV-CX-29",
+      "note": "times smaller than the ~1 kg mobile inventory of a D-T-class plant"
+    }
+  },
+  "benchmarks": {
+    "DT_neutron_fraction": {
+      "value": 80,
+      "unit": "%",
+      "note": "a conventional D-T plant"
+    },
+    "ITER_first_wall": {
+      "value": "0.5 to 0.8",
+      "unit": "MW/m2",
+      "note": "14 MeV first-wall loading class"
+    },
+    "ARC_first_wall": {
+      "value": 2.5,
+      "unit": "MW/m2",
+      "note": "ARC-class pilot first-wall loading"
+    }
+  },
+  "codes": {
+    "mirror_solver": {
+      "value": "KRONOS_TOOLKIT mirror solver (solve_mirror)",
+      "note": "0-D power balance with the Pastukhov ambipolar closure and three synchrotron models; T_e 89.72 keV at the maximum-Q_E mode"
+    },
+    "reactivities": {
+      "value": "Bosch-Hale parametrisation",
+      "note": "Maxwellian-averaged reactivities for the neutron-split and triton-kinetics evaluation"
+    },
+    "transport": {
+      "value": "OpenMC with ENDF/B-VIII.0",
+      "note": "history-based Monte-Carlo neutron and photon transport with weight-window variance reduction for the deep-shield dose tally"
+    },
+    "dose_kernel": {
+      "value": "point-kernel dose and residence-time inventory model",
+      "note": "buildup-corrected point kernel for the sited dose and a well-mixed-buffer mobile-tritium model; the fast basis the Monte-Carlo runs confirm"
+    }
+  },
+  "deferred_items": {
+    "gate": "BV-08 / AG-CX-15",
+    "note": "One honest gate. The dose and shield numbers reported here are point-kernel calculations with the buildup factor folded into an effective attenuation coefficient; they are a sound basis for the source term and the shield scaling, but they do not resolve the capture-gamma field, duct and penetration streaming, or skyshine for a specific housing geometry. The converged 3-D Monte-Carlo activation and dose maps (BV-08 activation and dose outside the 1 to 3 m shield; AG-CX-15 defense-housing dose) are set up on the identical source term but are not yet run to statistical convergence; they are the confirming step, and until they close the housing-specific dose maps should be read as provisional. The neutron budget itself, being tied to the frozen operating point, is not subject to this gate. A second, framing caveat: shield thickness is only logarithmic in source strength, so a 14.7x leaner source buys about a quarter of a metre of concrete, not a factor of fourteen; the operational value of neutron-leanness is the low absolute loading and the small mobile inventory, both genuine and large, not the shield thickness."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546742",
+    "10.5281/zenodo.24546743",
+    "10.5281/zenodo.24546753",
+    "10.5281/zenodo.24546848",
+    "10.5281/zenodo.24546873",
+    "10.5281/zenodo.24546875",
+    "10.5281/zenodo.24546884",
+    "10.5281/zenodo.24546966",
+    "10.5281/zenodo.24546967"
+  ]
+}

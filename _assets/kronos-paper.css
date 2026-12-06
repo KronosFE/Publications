@@ -1,0 +1,517 @@
+/* ============================================================================
+   KRONOS FUSION ENERGY, shared paper stylesheet
+   Dec 2026 Edition (v2).  ONE file, referenced by all 115 papers.
+   ----------------------------------------------------------------------------
+   Authentic brand tokens (Brand Kit v1.0.0, 2026-07-31):
+     navy #12233f · gold #b8882e · lightgold #e8c476 · ink #101724
+     muted #5a6472 · line #d9dce2 · wash #f7f6f2 · white #fff
+   Type: Georgia serif body · Arial/Verdana display (system fonts, no web-font
+   dependency, so link previews and offline rendering never break).
+   Accent rule: gold is the brand accent; plasma-pink #F24FAA is the ONE
+   permitted exception, reserved for the plasma / headline-physics highlight.
+   Brand do-not: no gradients, no glows, no bevels, no drop shadows, no teal.
+   ========================================================================== */
+
+:root{
+  --kfe-navy:#12233f; --kfe-gold:#b8882e; --kfe-lightgold:#e8c476;
+  --kfe-ink:#101724; --kfe-muted:#5a6472; --kfe-line:#d9dce2;
+  --kfe-wash:#f7f6f2; --kfe-white:#ffffff; --plasma:#F24FAA;
+
+  /* semantic (light) */
+  --bg:#ffffff; --panel:var(--kfe-wash); --ink:var(--kfe-ink);
+  --muted:var(--kfe-muted); --line:var(--kfe-line); --accent:var(--kfe-gold);
+  --head:var(--kfe-navy); --link:#1b3b6f; --panel-brd:#e7e4dc;
+
+  /* verdict / status ladder (categorical, tasteful, non-teal) */
+  --v-reproduced:#2f7a44;   /* green , independently re-run, matches        */
+  --v-derived:#2f5c9e;      /* blue  , derived / revised analytic           */
+  --v-estimated:var(--kfe-gold); /* gold, reduced-order estimate            */
+  --v-delivered:#6b6f78;    /* slate , deliverable produced                 */
+  --v-negative:var(--plasma); /* pink, honest negative finding (candor)     */
+  --v-logged:#9aa3ad;       /* grey  , logged / in progress / not stamped   */
+
+  --font-body:Georgia,"Times New Roman",serif;
+  --font-disp:Arial,Helvetica,sans-serif;
+  --font-eye:Verdana,Arial,sans-serif;
+  --font-mono:"SFMono-Regular",ui-monospace,"DejaVu Sans Mono",Menlo,monospace;
+  --radius:10px; --maxw:880px;
+}
+
+/* dark surfaces: navy ground, lightgold accent (guarded so an explicit
+   light choice wins over the OS preference, and vice-versa) */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1627; --panel:#13233c; --ink:#eef1f6; --muted:#9fb0c6;
+    --line:#26384f; --accent:var(--kfe-lightgold); --head:#eaf0f8;
+    --link:#9cc0ff; --panel-brd:#223650;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1627; --panel:#13233c; --ink:#eef1f6; --muted:#9fb0c6;
+  --line:#26384f; --accent:var(--kfe-lightgold); --head:#eaf0f8;
+  --link:#9cc0ff; --panel-brd:#223650;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:17px/1.68 var(--font-body);
+  padding:0 20px; text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+.paper{max-width:var(--maxw);margin:0 auto;padding:30px 0 90px}
+
+/* ---- reading-rail: narrow the prose, let wide blocks breathe ------------- */
+.rail{max-width:720px}
+a{color:var(--link);text-decoration-thickness:.06em;text-underline-offset:2px}
+a:hover{text-decoration-color:var(--accent)}
+
+/* =========================================================================
+   1 · HERO & FRONT MATTER
+   ========================================================================= */
+.hero{padding:6px 0 4px;border-bottom:2px solid var(--kfe-gold)}
+.brandrow{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brandrow .emblem{width:34px;height:34px;flex:0 0 auto}
+.brandrow .wm{font:700 15px/1 var(--font-disp);letter-spacing:.14em;color:var(--head)}
+.brandrow .wm b{color:var(--accent);font-weight:700}
+.brandrow .edition{margin-left:auto;font:600 10.5px/1 var(--font-eye);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.kicker{font:700 11px/1.3 var(--font-eye);letter-spacing:.17em;
+  text-transform:uppercase;color:var(--muted);margin:4px 0 0}
+h1.title{font:600 33px/1.2 var(--font-body);color:var(--head);
+  margin:10px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+.claim{font:400 19px/1.5 var(--font-body);color:var(--ink);margin:0 0 18px;max-width:760px}
+.claim em{font-style:italic;color:var(--muted)}
+
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.badge{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 var(--font-eye);
+  letter-spacing:.09em;text-transform:uppercase;padding:6px 11px;border-radius:40px;
+  border:1px solid var(--line)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
+.badge.breeder{color:var(--kfe-navy);border-color:#c9d2e0;background:#eef2f8}
+.badge.burner{color:#7a5a16;border-color:#e6d4a6;background:#f7efdb}
+.badge.cross{color:#5a4a6e;border-color:#ddd2e6;background:#f1ecf6}
+/* dark badge fills */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bd-breeder:#16263f;--bd-burner:#2a2410;--bd-cross:#241c2e}}
+:root[data-theme="dark"]{--bd-breeder:#16263f;--bd-burner:#2a2410;--bd-cross:#241c2e}
+.badge.breeder{background:var(--bd-breeder,#eef2f8)}
+.badge.burner{background:var(--bd-burner,#f7efdb)}
+.badge.cross{background:var(--bd-cross,#f1ecf6)}
+/* dark-mode badge text + border (keep contrast on the dark fills) */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .badge.breeder{color:#9db4d8;border-color:#2b4066}
+  :root:not([data-theme="light"]) .badge.burner{color:#e8c476;border-color:#4a3c18}
+  :root:not([data-theme="light"]) .badge.cross{color:#c3b0dd;border-color:#3a2f48}
+}
+:root[data-theme="dark"] .badge.breeder{color:#9db4d8;border-color:#2b4066}
+:root[data-theme="dark"] .badge.burner{color:#e8c476;border-color:#4a3c18}
+:root[data-theme="dark"] .badge.cross{color:#c3b0dd;border-color:#3a2f48}
+
+/* freeze / baseline provenance badge (hero), spec §A.7, verbatim text */
+.freeze-badge{display:inline-flex;align-items:center;gap:10px;margin:16px 0 2px;
+  font:600 12.5px/1.45 var(--font-eye);color:var(--ink);padding:9px 14px;
+  border:1px solid var(--panel-brd);border-left:3px solid var(--kfe-gold);
+  border-radius:8px;background:var(--panel)}
+.freeze-badge::before{content:"◷";color:var(--accent);font-size:15px;font-weight:700;line-height:1}
+/* freeze / baseline footnote (bottom of paper), spec §A.7, verbatim text */
+.freeze-note{margin:34px 0 0;padding:14px 16px 0;border-top:1px solid var(--line);
+  font:13px/1.65 var(--font-eye);color:var(--muted)}
+.freeze-note .mk{color:var(--accent);font-weight:700;margin-right:6px}
+
+.meta{display:flex;flex-wrap:wrap;gap:3px 22px;font:12.5px/1.7 var(--font-eye);
+  color:var(--muted);padding:13px 0;margin-top:14px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta b{color:var(--ink);font-weight:700}
+.meta .tk{color:var(--plasma);font-weight:700}   /* placeholder marker */
+.byline{font:15px/1.5 var(--font-body);color:var(--ink);margin:16px 0 2px}
+.byline b{font-weight:700}
+.affil{font:14px/1.5 var(--font-body);font-style:italic;color:var(--muted);margin:0 0 8px}
+/* multi-author hero block (1–3 authors; ORCID optional per author) */
+.authors{font:15.5px/1.9 var(--font-body);color:var(--ink);margin:16px 0 2px}
+.author{display:inline-block;margin-right:4px;white-space:nowrap}
+.author:not(:last-child)::after{content:"·";color:var(--muted);margin-left:8px;white-space:normal}
+.orcid{font:600 10.5px/1 var(--font-mono);color:var(--link);text-decoration:none;margin-left:6px;
+  border:1px solid var(--line);border-radius:4px;padding:3px 6px;vertical-align:1px;white-space:nowrap}
+.orcid::before{content:"ORCID ";color:var(--muted);font-weight:700;letter-spacing:.02em}
+.orcid:hover{border-color:var(--accent)}
+
+/* =========================================================================
+   2 · SECTION HEADINGS & PROSE
+   ========================================================================= */
+h2.sec{font:700 12px/1.3 var(--font-eye);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:46px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:10px}
+h2.sec .n{color:var(--accent);font-weight:700}
+h3{font:600 20px/1.3 var(--font-body);color:var(--head);margin:28px 0 6px}
+h4{font:700 12px/1.3 var(--font-eye);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:20px 0 6px}
+p{margin:0 0 15px}
+.lead{font:400 18.5px/1.62 var(--font-body);color:var(--ink)}
+strong{font-weight:700}
+.prose ul,.prose ol{margin:0 0 15px;padding-left:22px}
+.prose li{margin:0 0 7px}
+.small{font-size:13.5px;color:var(--muted)}
+.anchornum{font-family:var(--font-mono);font-weight:600;color:var(--head)}
+
+/* =========================================================================
+   3 · PANELS  (summary · canon anchor · provenance · note)
+   ========================================================================= */
+.panel{background:var(--panel);border:1px solid var(--panel-brd);
+  border-radius:var(--radius);padding:18px 20px;margin:20px 0}
+.panel .lbl,.lbl{font:700 10.5px/1.3 var(--font-eye);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+/* defensive: keep the uppercase panel-label utility from bleeding into SVG
+   figure text (which may legitimately use .lbl/.val for its own labels). */
+svg .lbl,svg .val{text-transform:none;letter-spacing:normal;font-weight:400}
+.panel.plain{background:transparent}
+.canon{border:1px solid var(--panel-brd);border-left:4px solid var(--kfe-gold);
+  border-radius:8px;padding:16px 18px;margin:22px 0;background:var(--panel)}
+.canon table{border-collapse:collapse;width:100%;font:13.5px/1.5 var(--font-mono)}
+.canon td,.canon th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.canon th{font:700 10px/1 var(--font-eye);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted)}
+.canon td:first-child{color:var(--muted)}
+.canon td b{color:var(--head)}
+.canon .note{font:12px/1.5 var(--font-eye);color:var(--muted);margin:10px 0 0}
+
+/* =========================================================================
+   4 · SCORECARD  (banded colour-pill, the founder's pattern)
+   ========================================================================= */
+.scorecard{margin:18px 0 8px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.sc-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+  padding:13px 16px;border-bottom:1px solid var(--line)}
+.sc-row:last-child{border-bottom:0}
+.sc-row .k{font:600 15px/1.35 var(--font-body);color:var(--ink)}
+.sc-row .k small{display:block;font:12.5px/1.45 var(--font-eye);color:var(--muted);
+  font-weight:400;margin-top:3px;letter-spacing:.01em}
+.sc-row .band{display:flex;align-items:center;gap:12px;justify-self:end;text-align:right}
+.sc-row .val{font:700 16px/1 var(--font-mono);color:var(--head);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 var(--font-eye);
+  letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:6px 11px;border-radius:40px;
+  white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85}
+.pill.met{background:var(--v-reproduced)}
+.pill.req{background:var(--v-estimated)}
+.pill.find{background:var(--v-negative)}
+.pill.model{background:var(--v-derived)}
+
+/* =========================================================================
+   5 · FIGURES  (SVG charts, images, captions, alt)
+   ========================================================================= */
+figure{margin:26px 0}
+figure.full{max-width:none}
+.figwrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  padding:18px}
+figure svg{display:block;width:100%;height:auto}
+figure img{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius)}
+figcaption{font:13.5px/1.55 var(--font-eye);color:var(--muted);margin-top:10px}
+figcaption b{color:var(--ink);font-weight:700}
+.chart-note{font:11.5px/1.5 var(--font-mono);color:var(--muted);margin-top:4px}
+
+/* =========================================================================
+   6 · TABLES  (technical / data, the gate roster)
+   ========================================================================= */
+.tbl-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
+.tbl-controls input[type=search],.tbl-controls select{font:13px var(--font-eye);
+  padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tbl-controls input[type=search]{min-width:200px;flex:1 1 200px}
+.tbl-controls .count{font:12px var(--font-mono);color:var(--muted);margin-left:auto}
+.tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:auto;max-height:560px}
+table.data{border-collapse:collapse;width:100%;font:13px/1.45 var(--font-eye)}
+table.data thead th{position:sticky;top:0;background:var(--panel);z-index:2;
+  font:700 10.5px/1.2 var(--font-eye);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--line);cursor:pointer;white-space:nowrap}
+table.data thead th .ar{opacity:.4;font-size:9px;margin-left:4px}
+table.data tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.data tbody tr:hover{background:var(--panel)}
+table.data .serial{font-family:var(--font-mono);font-weight:600;color:var(--head);white-space:nowrap}
+table.data .ttl{min-width:280px;font-family:var(--font-body);font-size:13.5px;color:var(--ink)}
+table.data .code{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.vpill{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--font-eye);
+  letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:4px 8px;border-radius:40px;white-space:nowrap}
+.vpill[data-v=reproduced]{background:var(--v-reproduced)}
+.vpill[data-v=derived],.vpill[data-v=revised]{background:var(--v-derived)}
+.vpill[data-v=estimated]{background:var(--v-estimated)}
+.vpill[data-v=delivered]{background:var(--v-delivered)}
+.vpill[data-v=negative]{background:var(--v-negative)}
+.vpill[data-v=positive]{background:var(--v-reproduced)}
+.vpill[data-v=logged],.vpill[data-v="in progress"],.vpill[data-v=clean]{background:var(--v-logged)}
+.mtag{display:inline-block;font:700 9px/1 var(--font-eye);letter-spacing:.05em;text-transform:uppercase;
+  padding:3px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+
+/* =========================================================================
+   7 · INTERLINK WEB  (related rail · where-this-sits · gates)
+   ========================================================================= */
+.linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.linkcard{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:var(--panel)}
+.linkcard h4{margin-top:0}
+.rail-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.rail-item:last-child{border-bottom:0}
+.rail-item .id{font:700 11px/1.5 var(--font-mono);color:var(--accent);flex:0 0 66px}
+.rail-item a{font-family:var(--font-body)}
+.rail-item .d{font:11px var(--font-mono);color:var(--muted);display:block;margin-top:2px}
+.gatechips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.gatechip{font:700 10.5px/1 var(--font-mono);color:var(--head);background:var(--bg);
+  border:1px solid var(--line);border-left:3px solid var(--kfe-gold);border-radius:6px;padding:7px 10px}
+
+/* =========================================================================
+   8 · KODEX PANEL
+   ========================================================================= */
+.kodex{border:1px solid var(--panel-brd);border-radius:var(--radius);background:var(--panel);
+  padding:18px 20px;margin:20px 0}
+.kodex .codechips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.codechip{font:700 11px/1 var(--font-mono);color:var(--head);background:var(--bg);
+  border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+.codechip.kodex-own{border-color:var(--kfe-gold);border-left:3px solid var(--kfe-gold)}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.vchip{display:inline-flex;align-items:center;gap:7px;font:700 11px/1 var(--font-eye);
+  letter-spacing:.04em;color:var(--v-reproduced);border:1px solid var(--v-reproduced);
+  border-radius:40px;padding:7px 12px;background:transparent}
+.vchip::before{content:"✓";font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--font-eye);
+  letter-spacing:.05em;text-transform:uppercase;color:var(--bg);background:var(--head);
+  border:1px solid var(--head);border-radius:8px;padding:10px 14px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#1a1205}
+.btn.ghost{background:transparent;color:var(--head);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+
+/* =========================================================================
+   9 · AVAILABILITY · BADGES · CITATION · SCHOLARLY MATTER
+   ========================================================================= */
+.block{border-top:1px solid var(--line);padding-top:16px;margin-top:34px}
+.repro-badges{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.rbadge{display:inline-flex;align-items:center;gap:7px;font:700 10.5px/1 var(--font-eye);
+  letter-spacing:.05em;text-transform:uppercase;padding:7px 12px;border-radius:7px;
+  border:1px solid var(--line);color:var(--head);background:var(--panel)}
+.rbadge .dot{width:8px;height:8px;border-radius:50%;background:var(--v-reproduced)}
+.rbadge.gold .dot{background:var(--kfe-gold)}
+.rbadge.navy .dot{background:var(--kfe-navy)}
+.rbadge.pink .dot{background:var(--plasma)}
+
+.cite-tabs{display:flex;gap:4px;margin:12px 0 0;flex-wrap:wrap}
+.cite-tab{font:700 11px/1 var(--font-eye);letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 13px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;
+  background:var(--panel);color:var(--muted);cursor:pointer}
+.cite-tab.on{color:var(--head);background:var(--bg);border-color:var(--line);position:relative;top:1px}
+.cite-body{border:1px solid var(--line);border-radius:0 8px 8px 8px;background:var(--bg)}
+.cite-body pre{margin:0;padding:15px 16px;overflow:auto;font:12px/1.6 var(--font-mono);
+  color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.cite-body .citeblk{display:none}.cite-body .citeblk.on{display:block}
+
+.ci{font:14.5px/1.6 var(--font-body);color:var(--ink);margin:18px 0;
+  padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.refs{font:14px/1.6 var(--font-body)}
+.refs ol{padding-left:24px;margin:8px 0 0}
+.refs li{margin:0 0 9px}
+
+/* ---- read-next strip ---- */
+.readnext{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.rn-card{border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;
+  background:var(--panel);text-decoration:none;display:block}
+.rn-card:hover{border-color:var(--accent)}
+.rn-card .id{font:700 10.5px/1 var(--font-mono);color:var(--accent);letter-spacing:.04em}
+.rn-card .t{font:600 15px/1.35 var(--font-body);color:var(--head);margin:8px 0 0}
+.rn-card .ln{font:11px/1.4 var(--font-eye);color:var(--muted);margin-top:7px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---- table of contents (§A.8) ---- */
+.toc{margin:6px 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:30px}
+.toc li{break-inside:avoid}
+.toc a{display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  font:14.5px/1.4 var(--font-body);color:var(--link);text-decoration:none;
+  padding:7px 0;border-bottom:1px dotted var(--line)}
+.toc a:hover{color:var(--accent)}
+.toc a .sn{font:600 11px/1 var(--font-mono);color:var(--accent);flex:0 0 auto}
+@media (max-width:560px){.toc ol{columns:1}}
+
+/* ---- persistent-id footer ---- */
+footer.pids{border-top:2px solid var(--kfe-gold);margin-top:44px;padding-top:16px;
+  font:12px/1.9 var(--font-eye);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 20px}
+footer.pids b{color:var(--ink);font-weight:700}
+footer.pids .brand{width:100%;margin-top:8px;font-style:normal;color:var(--muted)}
+
+/* =========================================================================
+   10 · CONTROLS  (dark toggle)
+   ========================================================================= */
+.controls{position:fixed;top:12px;right:14px;z-index:50;display:flex;gap:6px}
+.controls button{font:700 11px/1 var(--font-eye);letter-spacing:.04em;color:var(--head);
+  background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;cursor:pointer}
+.controls button:hover{border-color:var(--accent)}
+
+/* =========================================================================
+   11 · RESPONSIVE
+   ========================================================================= */
+@media (max-width:720px){
+  body{font-size:16px;padding:0 16px}
+  h1.title{font-size:27px}
+  .linkgrid{grid-template-columns:1fr}
+  .meta{gap:2px 14px}
+  .sc-row{grid-template-columns:1fr;align-items:start}
+  .sc-row .band{justify-self:start;text-align:left;margin-top:8px}
+  .controls{top:8px;right:10px}
+}
+
+/* =========================================================================
+   12 · PRINT  (clean PDF from the same file)
+   ========================================================================= */
+@media print{
+  :root{--bg:#fff;--ink:#101724;--panel:#f7f6f2;--muted:#45505e;--line:#c9ccd3;
+    --head:#12233f;--accent:#9a6f1e;--panel-brd:#d7d2c8;--link:#1b3b6f}
+  body{padding:0;font-size:10.5pt;line-height:1.5}
+  .paper{max-width:none;padding:0}
+  .controls,.tbl-controls{display:none!important}
+  .tablewrap{max-height:none;overflow:visible;border:none}
+  table.data thead th{position:static}
+  a{color:var(--ink)}
+  /* §A.8: every top-level section starts on a fresh page */
+  h2.sec{break-before:page;break-after:avoid}
+  h2.sec.nobreak{break-before:auto}      /* opt-out hook if a paper needs it */
+  figure,.panel,.canon,.scorecard,.kodex,.linkcard,.rn-card,table.data tbody tr{break-inside:avoid}
+  .hero{break-after:avoid}
+  .toc,.readnext{break-inside:avoid}
+}
+
+/* =========================================================================
+   13 · FRONT COVER · LIST OF FIGURES · DECLARATIONS · COLOPHON
+        (Dec 2026 Edition final sweep; brand tokens only, no gradients/glows)
+   ========================================================================= */
+/* ---- front cover / title page ---- */
+.coverpage{min-height:86vh;display:flex;flex-direction:column;justify-content:center;
+  padding:30px 0 46px;border-bottom:2px solid var(--kfe-gold);margin-bottom:8px}
+.coverpage .brandrow{margin-bottom:38px}
+.cover-kicker{font:700 11px/1.4 var(--font-eye);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 14px}
+.cover-title{font:600 40px/1.16 var(--font-body);color:var(--head);letter-spacing:-.01em;
+  text-wrap:balance;margin:0 0 22px;max-width:780px}
+.cover-authors{font:17px/1.75 var(--font-body);color:var(--ink);margin:0 0 3px}
+.cover-affil{font:italic 14.5px/1.5 var(--font-body);color:var(--muted);margin:0 0 28px}
+.cover-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px;
+  max-width:560px;margin:0 0 26px;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:17px 0}
+.cover-meta div{display:flex;flex-direction:column;gap:3px}
+.cover-meta .cl{font:700 9.5px/1 var(--font-eye);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted)}
+.cover-meta .cv{font:700 14px/1.35 var(--font-mono);color:var(--ink);word-break:break-word}
+.cover-notes{font:12.5px/1.6 var(--font-eye);color:var(--muted);max-width:640px}
+.cover-notes .fz{color:var(--ink);font-weight:600}
+@media (max-width:560px){.cover-meta{grid-template-columns:1fr}.cover-title{font-size:30px}}
+
+/* ---- list of figures (front matter) ---- */
+.lof{margin:4px 0 8px}
+.lof ol{list-style:none;margin:0;padding:0}
+.lof li{display:flex;gap:12px;align-items:baseline;padding:7px 0;
+  border-bottom:1px dotted var(--line);font:14px/1.45 var(--font-body)}
+.lof li:last-child{border-bottom:0}
+.lof .fn{font:700 11px/1.4 var(--font-mono);color:var(--accent);flex:0 0 70px}
+.lof a{color:var(--link);text-decoration:none}
+.lof a:hover{color:var(--accent)}
+
+/* ---- declarations block ---- */
+.declarations{border:1px solid var(--panel-brd);border-radius:var(--radius);
+  background:var(--panel);padding:16px 20px;margin:16px 0}
+.declarations p{margin:0 0 11px;font:14.5px/1.6 var(--font-body);color:var(--ink)}
+.declarations p:last-child{margin-bottom:0}
+.declarations strong{color:var(--head);font-weight:700}
+
+/* ---- colophon / back cover ---- */
+.colophon{border-top:2px solid var(--kfe-gold);margin-top:42px;padding-top:22px}
+.colophon .cb{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.colophon .cb .emblem{width:30px;height:30px;flex:0 0 auto}
+.colophon .cb .wm{font:700 14px/1 var(--font-disp);letter-spacing:.14em;color:var(--head)}
+.colophon .cb .wm b{color:var(--accent)}
+.colophon .cb .ed{margin-left:auto;font:600 10px/1 var(--font-eye);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted)}
+.colophon dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin:0;
+  font:13.5px/1.55 var(--font-eye)}
+.colophon dt{font:700 10px/1.4 var(--font-eye);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap}
+.colophon dd{margin:0;color:var(--ink)}
+.colophon dd b{color:var(--head);font-weight:700}
+.colophon .cite{font:12px/1.6 var(--font-mono);color:var(--muted);word-break:break-word}
+.colophon .brand{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+  font:13px/1.6 var(--font-body);color:var(--muted)}
+
+/* ---- related papers in this edition (interlink model: hub · pillar · lead · siblings) ---- */
+.related-edition{margin:14px 0 18px}
+.related-edition h4{margin:0 0 10px}
+.reledition-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:10px}
+.reledition-item{display:block;border:1px solid var(--line);border-radius:var(--radius);
+  padding:11px 13px;background:var(--panel);text-decoration:none}
+.reledition-item:hover{border-color:var(--accent)}
+.reledition-item .rl{display:block;font:700 9.5px/1.3 var(--font-eye);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.reledition-item .rt{display:block;font:600 13.5px/1.35 var(--font-body);color:var(--head)}
+.reledition-item.hub{border-left:3px solid var(--kfe-gold)}
+.reledition-item.pillar{border-left:3px solid var(--v-derived)}
+.reledition-item.lead{border-left:3px solid var(--v-reproduced)}
+
+/* ---- edition map (KFE-001 hub) + pillar roll-up ---- */
+.editionmap{margin:16px 0}
+.editionmap .mapgroup{margin:0 0 16px;break-inside:avoid}
+.editionmap .mapgroup>h4{margin:0 0 8px}
+.editionmap ol{list-style:none;margin:0;padding:0;columns:2;column-gap:26px}
+.editionmap li{font:12.5px/1.4 var(--font-body);padding:5px 0;border-bottom:1px dotted var(--line);
+  break-inside:avoid}
+.editionmap li .id{font:700 10px/1 var(--font-mono);color:var(--accent);margin-right:7px}
+.editionmap a{color:var(--link);text-decoration:none}
+.editionmap a:hover{color:var(--accent)}
+@media (max-width:620px){.editionmap ol{columns:1}}
+.rollup{margin:14px 0}
+.rollup ol{list-style:none;margin:0;padding:0}
+.rollup li{font:13.5px/1.45 var(--font-body);padding:7px 0;border-bottom:1px dotted var(--line);
+  display:flex;gap:12px;break-inside:avoid}
+.rollup li:last-child{border-bottom:0}
+.rollup li .id{font:700 11px/1.5 var(--font-mono);color:var(--accent);flex:0 0 66px}
+.rollup a{color:var(--link);text-decoration:none}.rollup a:hover{color:var(--accent)}
+
+/* ---- validation & resources (evidence & links: links · reproduce · claims->evidence) ---- */
+.valres{margin:12px 0}
+.valres .vr-block{margin:0 0 18px}
+.valres h4{margin:0 0 8px}
+.valres ul{margin:0;padding-left:20px}
+.valres li{margin:0 0 6px;font:14px/1.5 var(--font-body)}
+.valres li b{color:var(--head)}
+.valres pre{margin:8px 0;padding:11px 14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;font:12px/1.5 var(--font-mono);color:var(--ink);overflow:auto;white-space:pre-wrap}
+.valres table.evi{border-collapse:collapse;width:100%;font:12.5px/1.45 var(--font-eye);margin:6px 0}
+.valres table.evi th{text-align:left;font:700 10px/1.2 var(--font-eye);letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.valres table.evi td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.valres table.evi code{font:11.5px var(--font-mono);color:var(--muted);white-space:nowrap}
+.valres table.evi td:first-child{color:var(--ink);font-family:var(--font-body);font-size:13.5px}
+.limits{border-left:3px solid var(--kfe-gold)}
+.authors-note{border:1px solid var(--panel-brd);border-left:3px solid var(--kfe-gold);
+  border-radius:var(--radius);background:var(--panel);padding:14px 18px;margin:16px 0;break-inside:avoid}
+.authors-note .lbl{color:var(--accent)}
+.authors-note p{margin:0;font:italic 15px/1.68 var(--font-body);color:var(--ink)}
+
+/* ---- combined enhancement pass: cover QR, explore-site links, glossary ---- */
+.coverpage{position:relative}
+.cover-qr{position:absolute;top:150px;right:0;width:94px;text-align:center}
+.cover-qr svg{width:94px;height:94px;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+.cover-qr-cap{font:600 8px/1.3 var(--font-eye);letter-spacing:.03em;color:var(--muted);margin-top:5px;text-transform:uppercase}
+.explore-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 18px;margin:4px 0}
+.explore-links a{font:13.5px/1.45 var(--font-body);color:var(--link);text-decoration:none;
+  padding:6px 0;border-bottom:1px dotted var(--line);display:flex;justify-content:space-between;gap:8px}
+.explore-links a:hover{color:var(--accent)}
+.explore-links a .ar{color:var(--muted)}
+.glossary table{border-collapse:collapse;width:100%;font:13px/1.45 var(--font-body)}
+.glossary td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.glossary td:first-child{font:600 13px var(--font-mono);color:var(--head);white-space:nowrap;width:120px}
+@media print{.explore-links{break-inside:avoid}}
+
+@media print{
+  .coverpage{min-height:auto;break-after:page;border-bottom:none;
+    padding-top:0;justify-content:flex-start}
+  .valres,.valres .vr-block{break-inside:avoid}
+  .colophon{break-before:page}
+  .lof{break-inside:avoid}
+  .declarations{break-inside:avoid}
+  .related-edition,.reledition-item{break-inside:avoid}
+}
+
+/* QA 2026-12-02: keep cover title/kicker clear of the QR code */
+.coverpage .cover-title,.coverpage .cover-kicker{padding-right:112px}

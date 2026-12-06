@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="9008612d0b3ad1e3">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry and a Quantum Kinetic Solver for D-3He Tandem-Mirror Burn Control, Kronos Fusion Energy</title>
+<meta name="description" content="The Kronos burner, a D-3He tandem magnetic mirror, must read its plug and mirror-throat fields and solve its velocity-space burn kinetics in real time. This record casts plug-field diagnosis as a quantum parameter-estimation problem, derives the standard-quantum-limit and Heisenberg scalings from the quantum Fisher information, and locates the decision boundary where entanglement earns its complexity at a normalised noise knee of 0.1386. Every Kronos plug diagnostic sits below the knee, where the measured entanglement benefit is +0.00077 in AUC, while a modelled nitrogen-vacancy ensemble magnetometer reaches 0.189 pT per root hertz at 125 kHz and resolves the 5.50 to 17.0 T architecture with orders of margin. For simulation it writes the bounce-averaged Fokker-Planck burn operator and gives its quantum encoding with an honest logical-qubit and T-count estimate, sharpened to about 44 logical qubits and about 19 days of error-corrected runtime for a six-dimensional kinetic Hamiltonian simulation against a lighter 1e17-T-gate HHL-class solve, placing a useful instance beyond the fault-tolerant boundary. Anchors: Q_E 1.318, P_fus 4298.5 MW, neutron fraction 5.44 percent, plug potential 248.75 keV, direct-conversion efficiency 0.70 (design basis; 0.49 floor). Burner (D-3He tandem mirror). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry and a Quantum Kinetic Solver, Kronos Fusion Energy">
+<meta property="og:description" content="Plug-field diagnosis cast as quantum estimation, with the entanglement-sensing knee measured at a normalised noise of 0.1386, below which every Kronos plug diagnostic sits; a modelled NV-ensemble magnetometer at 0.189 pT per root hertz reads the 5.50 to 17.0 T architecture with orders of margin; and a quantum kinetic solver whose log2 N logical qubits but 1e19 to 1e23 T-gate cost place a useful burn-kinetics instance beyond the fault-tolerant boundary. Burner (D-3He tandem mirror). Public baseline.">
+<meta property="og:image" content="KFE-101_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry and a Quantum Kinetic Solver for D-3He Tandem-Mirror Burn Control">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546943">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546943">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Quantum metrology; NV-diamond magnetometry; Entanglement-enhanced sensing; Quantum Fisher information; Quantum kinetic solver; Fokker-Planck equation; Carleman linearisation; Block encoding; Fault-tolerant resource estimation; D-3He tandem mirror; Pastukhov plug; Burn control; Burner; Resource-honest quantum frontier">
+<meta name="dc.subject" content="arXiv: quant-ph">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry and a Quantum Kinetic Solver for D-3He Tandem-Mirror Burn Control",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546943",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .bandgold{fill:#f7efdb;stroke:#e6d2a6}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+.boxeq{display:block;margin:10px 0;padding:10px 14px;background:var(--panel);border:1px solid var(--panel-brd);
+  border-left:3px solid var(--kfe-gold);border-radius:8px;font:15px/1.5 var(--font-body);color:var(--head);overflow-x:auto}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h1m1 0h4m4 0h1m2 0h7m-29 1h1m5 0h1m2 0h2m1 0h1m2 0h1m2 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h2m2 0h2m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h4m3 0h2m2 0h1m-20 1h1m1 0h5m3 0h1m1 0h2m1 0h3m2 0h1m1 0h5m-25 1h4m3 0h4m1 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-27 1h1m3 0h2m2 0h4m1 0h4m1 0h1m1 0h1m-21 1h2m1 0h1m2 0h5m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-28 1h1m2 0h1m1 0h2m1 0h5m2 0h3m2 0h1m4 0h2m-27 1h1m1 0h3m2 0h1m1 0h2m7 0h2m2 0h1m1 0h1m3 0h1m-28 1h2m3 0h7m2 0h1m5 0h1m1 0h4m-27 1h2m2 0h1m4 0h4m2 0h2m2 0h4m4 0h1m-28 1h1m5 0h2m2 0h1m4 0h3m1 0h1m5 0h2m-27 1h3m1 0h1m2 0h5m1 0h1m3 0h3m1 0h4m1 0h1m1 0h1m-29 1h1m5 0h3m1 0h6m1 0h1m5 0h1m2 0h1m-27 1h1m1 0h1m2 0h1m1 0h4m2 0h1m4 0h1m3 0h2m3 0h1m-28 1h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h4m2 0h5m1 0h3m-21 1h2m2 0h1m4 0h4m3 0h5m-29 1h7m2 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h2m4 0h1m1 0h1m3 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m4 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m3 0h2m1 0h1m3 0h4m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m4 0h7m-28 1h1m5 0h1m3 0h3m3 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h2m1 0h1m1 0h1m3 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Burner · Quantum sensing &amp; quantum kinetic simulation</div>
+  <h1 class="cover-title">The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry and a Quantum Kinetic Solver</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.94</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546943</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Burner · Quantum sensing &amp; quantum kinetic simulation</div>
+  <h1 class="title">The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry and a Quantum Kinetic Solver</h1>
+  <p class="claim">The Kronos burner sustains an advanced-fuel D-<sup>3</sup>He plasma in a tandem magnetic mirror whose end
+    plugs are held by a coil at a peak field of <strong>26.49 T</strong>. Two things must go right in real time, and both
+    are quantitative: the plug and mirror-throat fields must be read accurately enough to hold the ambipolar confinement,
+    and the velocity-space burn kinetics that set the plug potential and the fusion rate must be solved fast enough to
+    control.
+    <em>This record poses both problems formally and specifies the quantum technology designed against each, in a
+    deliberately resource-honest frame. For sensing, it casts plug-field diagnosis as a quantum parameter-estimation
+    problem, derives the standard-quantum-limit and Heisenberg scalings from the quantum Fisher information, and locates
+    the decision boundary at which entanglement earns its complexity: a normalised diagnostic-noise knee at
+    <strong>&#963; &#8776; 0.1386</strong>. Every Kronos plug diagnostic sits below the knee, where the measured
+    entanglement benefit is <strong>+0.00077</strong> in area under the receiver-operating characteristic (AUC),
+    statistically indistinguishable from zero, while a modelled nitrogen-vacancy ensemble magnetometer reaches
+    <strong>0.189 pT&#183;Hz<sup>&#8722;1/2</sup></strong> at <strong>125 kHz</strong> and resolves the
+    <strong>5.50 to 17.0 T</strong> architecture with orders of magnitude to spare. For simulation, it writes the
+    bounce-averaged Fokker&#8211;Planck burn operator and gives its quantum-simulation encoding (Carleman linearisation
+    into a block-encoded generator advanced by qubitised Hamiltonian simulation), with an honest logical-qubit and
+    <em>T</em>-count resource estimate that places a useful instance beyond the fault-tolerant boundary, sharpened to the
+    register's point anchors of about <strong>44 logical qubits</strong> and about <strong>19 days</strong> of
+    error-corrected runtime for a full six-dimensional kinetic Hamiltonian simulation, against a lighter
+    <strong>1e17-<em>T</em>-gate</strong> HHL-class equilibrium solve. The result is a demonstrated classical-quantum
+    sensor, a resource-scoped design for each quantum component, and an explicit, measured rule for when either becomes
+    worth building.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge burner">Burner · D-<sup>3</sup>He tandem mirror</span>
+    <span class="badge cross">Quantum sensing &amp; simulation</span>
+    <span class="badge cross">Resource-honest: a measured gate</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.94</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546943</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645927</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 880 300" role="img" aria-label="In three steps: for sensing, the plug and mirror-throat fields are read by a modelled nitrogen-vacancy ensemble magnetometer at 0.189 picotesla per root hertz, orders of magnitude below the 5.50 to 17.0 tesla architecture, with a designed entanglement-enhanced readout that pays only above a measured noise knee at 0.1386, where every Kronos plug diagnostic sits below the knee at a benefit of plus 0.00077 in AUC; for simulation, the D-3He Fokker-Planck burn kinetics are solved by an authoritative classical finite-volume solver, and a quantum kinetic solver that Carleman-linearises and block-encodes the operator compresses the state to log-base-two of N logical qubits but needs 1e19 to 1e23 T-gates, placing a useful instance beyond the fault-tolerant boundary; and the gate, in which each quantum component is admitted to control authority only through a maturity gate against the authoritative classical baseline, so the demonstrated sensor and classical solver own the loop today.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) sensing -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">SENSING &#183; READ THE PLUG FIELD</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="244" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="122" y="22" text-anchor="middle" class="lbl" font-size="8.5">plug / mirror-throat field, 5.50 to 17.0 T</text>
+          <rect x="22" y="32" width="200" height="34" rx="5" fill="#eef2f8" stroke="#1e3a6a"/>
+          <text x="122" y="47" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">NV-ensemble magnetometer</text>
+          <text x="122" y="60" text-anchor="middle" class="lbl" font-size="8">demonstrated 0.189 pT&#183;Hz<tspan dy="-3" font-size="6">&#8722;1/2</tspan><tspan dy="3"> &#183; 125 kHz</tspan></text>
+          <path d="M122 70 V84" stroke="var(--kfe-gold)" stroke-width="2"/>
+          <path d="M122 84 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+          <rect x="22" y="88" width="200" height="30" rx="5" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="122" y="101" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">orders of margin to spare</text>
+          <text x="122" y="112" text-anchor="middle" class="lbl" font-size="8">reads the whole architecture</text>
+          <rect x="22" y="126" width="200" height="74" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="122" y="144" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">entanglement pays only</text>
+          <text x="122" y="157" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">above the knee &#963; &#8776; 0.1386</text>
+          <text x="122" y="172" text-anchor="middle" class="lbl" font-size="8">every plug diagnostic is below it</text>
+          <text x="122" y="188" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">benefit +0.00077 AUC</text>
+        </g>
+        <!-- arrow -->
+        <path d="M276 150 H306" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M306 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) simulation -->
+        <text x="318" y="30" class="lbl" font-weight="700" fill="var(--muted)">SIMULATION &#183; SOLVE THE BURN</text>
+        <g transform="translate(318,44)">
+          <rect x="0" y="0" width="238" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="119" y="22" text-anchor="middle" class="lbl" font-size="8.5">D-<tspan dy="-3" font-size="6">3</tspan><tspan dy="3">He Fokker&#8211;Planck burn kinetics</tspan></text>
+          <rect x="18" y="32" width="202" height="34" rx="5" fill="#eef2f8" stroke="#1e3a6a"/>
+          <text x="119" y="47" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">classical finite-volume solver</text>
+          <text x="119" y="59" text-anchor="middle" class="lbl" font-size="8">authoritative &#183; holds Q<tspan dy="2" font-size="7">E</tspan><tspan dy="-2"> = 1.318</tspan></text>
+          <path d="M119 70 V84" stroke="var(--kfe-gold)" stroke-width="2"/>
+          <path d="M119 84 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+          <rect x="18" y="88" width="202" height="30" rx="5" fill="#eef2f8" stroke="#c9d2e0"/>
+          <text x="119" y="101" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">Carleman + block encoding</text>
+          <text x="119" y="112" text-anchor="middle" class="lbl" font-size="8">state compresses to log<tspan dy="2" font-size="7">2</tspan><tspan dy="-2"> N qubits</tspan></text>
+          <rect x="18" y="126" width="202" height="74" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="119" y="146" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">10<tspan dy="-3" font-size="6">19</tspan><tspan dy="3"> to 10</tspan><tspan dy="-3" font-size="6">23</tspan><tspan dy="3"> T-gates</tspan></text>
+          <text x="119" y="166" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">beyond the FT boundary</text>
+          <text x="119" y="182" text-anchor="middle" class="lbl" font-size="8">about 44 logical qubits, about 19 days</text>
+          <text x="119" y="194" text-anchor="middle" class="lbl" font-size="8">the classical solver is authoritative</text>
+        </g>
+        <!-- arrow -->
+        <path d="M566 150 H596" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M596 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the gate -->
+        <text x="608" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE GATE &amp; THE HONEST MAP</text>
+        <g transform="translate(608,44)">
+          <rect x="0" y="0" width="248" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="124" y="22" text-anchor="middle" class="lbl" font-size="8.5">each quantum component is gated</text>
+          <rect x="22" y="32" width="204" height="46" rx="6" fill="#f1ecf6" stroke="#ddd2e6"/>
+          <text x="124" y="50" text-anchor="middle" class="val" font-size="9" fill="#5b2a5f">sensor (BU-QX-01) &#183; solver (BU-QX-02)</text>
+          <text x="124" y="64" text-anchor="middle" class="lbl" font-size="8">admitted iff it clears the classical baseline</text>
+          <path d="M124 80 V94" stroke="var(--kfe-gold)" stroke-width="2"/>
+          <path d="M124 94 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+          <rect x="22" y="98" width="204" height="30" rx="6" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="124" y="116" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">classical solver + NV sensor own the loop</text>
+          <rect x="22" y="146" width="204" height="58" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="124" y="164" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">twin-testable now &#183; horizon later</text>
+          <text x="124" y="180" text-anchor="middle" class="lbl" font-size="8">quantum kernels stay offline, calibration-only</text>
+          <text x="124" y="194" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">nothing on the burn-control loop waits</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The burner quantum stack in three steps. <b>Sensing</b>: the plug and
+    mirror-throat fields (<b>5.50 to 17.0 T</b>) are read by a modelled nitrogen-vacancy (NV) ensemble magnetometer at
+    <b>0.189 pT&#183;Hz<sup>&#8722;1/2</sup></b> and <b>125 kHz</b>, orders of magnitude below the architecture; a designed
+    entanglement-enhanced readout earns its complexity only above a measured noise knee at <b>&#963; &#8776; 0.1386</b>,
+    and every Kronos plug diagnostic sits below the knee at a benefit of <b>+0.00077</b> AUC. <b>Simulation</b>: the
+    D-<sup>3</sup>He Fokker&#8211;Planck burn kinetics are held by an authoritative classical finite-volume solver; a
+    quantum kinetic solver Carleman-linearises and block-encodes the operator, compressing the state to
+    <b>log<sub>2</sub> N</b> logical qubits but needing <b>10<sup>19</sup> to 10<sup>23</sup></b> <i>T</i>-gates (about
+    <b>44</b> logical qubits and about <b>19 days</b> of error-corrected runtime), which places a useful instance beyond
+    the fault-tolerant boundary. <b>The gate</b>: each quantum component is admitted to control authority only through a
+    maturity gate against the classical baseline, so the demonstrated sensor and the classical solver own the burn-control
+    loop today and nothing on it waits on quantum computing.
+    <span class="chart-note">Alt text: a three-panel diagram; a sensing panel with a modelled NV-ensemble magnetometer
+    at 0.189 pT per root hertz reading the 5.50 to 17.0 T architecture with margin and an entanglement knee at 0.1386
+    below which the benefit is plus 0.00077 AUC; a simulation panel with an authoritative classical Fokker-Planck solver
+    and a quantum kinetic solver at log2 N qubits but 1e19 to 1e23 T-gates beyond the fault-tolerant boundary; and a gate
+    panel in which each quantum component is admitted only by clearing the classical baseline, so the classical solver and
+    NV sensor own the loop.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">The Kronos burner is a machine that fuses deuterium and helium-3, a fuel whose
+    reward is a low neutron output and a direct path from charged-particle power to electricity, and whose price is a
+    demanding magnetic end plug held by a very strong coil. Steering such a machine in real time needs two things to be
+    done well: its magnetic fields must be measured accurately, and the fast physics of how its particles slow down,
+    escape and fuse must be computed quickly enough to react. Both of these are natural places to ask whether a quantum
+    device would help, because measuring a magnetic field is the textbook use of a quantum sensor and simulating a
+    particle system is the textbook use of a quantum computer. This record asks that question carefully for the burner's
+    own numbers, and answers it honestly in both directions. For sensing, it shows that an already-demonstrated
+    diamond-based quantum magnetometer reads the plug fields with enormous margin, so much that the extra precision a more
+    exotic entangled sensor would buy is not needed: there is a measurable threshold of measurement noise above which
+    entanglement starts to pay, and every one of the burner's field measurements sits comfortably below it, where the
+    entangled sensor adds essentially nothing. For simulation, it writes the governing equations of the burn exactly,
+    shows how a future quantum computer would encode them using only a few dozen logical qubits, and then counts the
+    expensive quantum operations honestly: the count is so large that a useful run would need days of error-corrected
+    quantum computing that no present machine can deliver, so the quantum solver is a clearly marked horizon target rather
+    than a present tool. The working stack, a demonstrated sensor and a fast classical solver, holds the machine today; a
+    nearer-term, quantum-inspired classical method captures much of the quantum compression without the overhead; and each
+    future quantum upgrade is admitted to real control only if it first beats the classical baseline on a pre-committed
+    test. The deliverable is the honest, resource-grounded rule for when each quantum component becomes worth building.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Engineering gain / fusion power (burner)</td><td>Q<sub>E</sub> = <b>1.318</b> / P<sub>fus</sub> = <b>4298.5 MW</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Neutron fraction / plug potential</td><td>f<sub>n</sub> = <b>5.44%</b> / &#966;<sub>i</sub> = <b>248.75 keV</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Direct-conversion efficiency / electron temperature</td><td>&#951; = <b>0.49</b> / T<sub>e</sub> = <b>89.72 keV</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Magnetic architecture (the plug diagnostic target)</td><td>central cell <b>5.50 T</b> / mirror throat <b>17.0 T</b> / plug coil <b>26.49 T</b></td><td>KX-L1-A18-BU</td></tr>
+      <tr><td>Mirror ratios · plug density ratio</td><td>R<sub>vac</sub> = <b>3.09</b> / R<sub>mc</sub> = <b>4.61</b> · R = <b>16</b></td><td>KX-L1-A18-BU</td></tr>
+      <tr><td>Breeder centrepost peak field (distinct magnet)</td><td><b>16.84 T</b></td><td>BR-SX-06</td></tr>
+      <tr><td>Modelled NV-ensemble sensitivity · bandwidth</td><td><b>0.189 pT&#183;Hz<sup>&#8722;1/2</sup></b> · <b>125 kHz</b></td><td>KX-L1-A22</td></tr>
+      <tr><td>Metrology floors (N = 100, &#964; = 1 &#956;s)</td><td>SQL <b>5.7&#215;10<sup>&#8722;7</sup> T</b> / Heisenberg <b>5.7&#215;10<sup>&#8722;8</sup> T</b></td><td>KX-L1-A18</td></tr>
+      <tr><td>Entanglement noise knee · sub-knee gain</td><td>&#963; &#8776; <b>0.1386</b> · <b>+0.00077</b> AUC</td><td>BR-SX-08</td></tr>
+      <tr><td>Offline fault-tolerant anchors</td><td>~<b>44</b> / ~<b>238</b> logical qubits · ~<b>19</b> / ~<b>38</b> days · HHL ~<b>10<sup>17</sup></b> T</td><td>KX-L3-A1 · KX-L3-A2</td></tr>
+      <tr><td>Global UQ of the burn operating point</td><td>Q<sub>E</sub> = <b>1.317 &#177; 0.14</b> · P(Q<sub>E</sub> &gt; 1) = <b>1.0</b></td><td>KX-L1-A5-BU</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before publication.
+    This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The burner is a
+    D-<sup>3</sup>He tandem magnetic mirror; the engineering gain Q<sub>E</sub> = <b>1.318</b> is its recirculation-resolved
+    figure of merit, and the burn is predominantly charged-particle, with a neutron fraction of <b>5.44%</b>. The burner
+    plug coil at <b>26.49 T</b> and the breeder centrepost at <b>16.84 T</b> are two distinct magnets in two distinct
+    products, cited together only to keep them separate; the breeder has a fuel mission and makes no net-electricity
+    claim. No economic quantity appears anywhere in this record.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The advanced-fuel burner and its two hard real-time problems</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The frozen burner design point and the diagnostic target</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations I: plug-field diagnosis as quantum estimation</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Governing equations II: the D-<sup>3</sup>He burn kinetics</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Computational methodology: the GPU high-performance-computing campaign</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The quantum kinetic solver: encoding, resource estimate, and the fault-tolerant boundary</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Results: a demonstrated sensor, a measured gate, and a resource-scoped solver</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The readiness taxonomy, the maturity gate, and the honest limits</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Against the literature and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#fig1-cap">Burner magnetic architecture the plug diagnostic must read</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fig2-cap">Metrology headroom</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fig3-cap">The entanglement noise knee</a></li>
+  <li><span class="fn">Figure 4</span><a href="#uqrobust-cap">The burn operating point is robust under global uncertainty quantification</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig5-cap">Quantum kinetic solver resource trade</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig6-cap">Offline fault-tolerant resource anchors</a></li>
+  <li><span class="fn">Figure 7</span><a href="#fig4-cap">D-<sup>3</sup>He fusion-power branch budget</a></li>
+  <li><span class="fn">Figure 8</span><a href="#fig7-cap">The burner quantum stack</a></li>
+  <li><span class="fn">Figure 9</span><a href="#backup-cap">A backup detector keeps quench-precursor discrimination as the NV channel degrades</a></li>
+  <li><span class="fn">Figure 10</span><a href="#qmlscale-cap">Quantum machine learning shows no advantage, and worsens with scale</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, independently recomputed solves, or derived on a demonstrated envelope. <b>Honest finding</b> = a real, named
+  limitation, measured null result, or acceptance-gated schedule carried openly, not a completed hardware demonstration.
+  The measured null result on sub-knee entanglement sensing, and the fault-tolerant boundary on the quantum kinetic
+  solver, are themselves results, reported as findings.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The plug field is read with orders of margin, today
+      <small>A modelled nitrogen-vacancy ensemble magnetometer reaches 0.189 pT per root hertz at a 125 kHz readout bandwidth, from the ensemble Ramsey sensitivity with a conservative in-service chip. The 5.50 to 17.0 T plug and mirror-throat fields, and the roughly 100 mT quench precursor, stand nine to twelve orders of magnitude above that floor, so NV-ensemble sensing resolves the entire burner architecture (KX-L1-A22)</small></div>
+    <div class="band"><span class="val">0.189 pT&#183;Hz<sup>&#8722;1/2</sup> · reads 5.50 to 17.0 T</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The metrological headroom is derived from the quantum Fisher information
+      <small>The standard-quantum-limit (N to the minus one half) and Heisenberg (N to the minus one) sensitivity branches follow from the quantum Cramer-Rao bound. Anchored at N = 100 probes and a 1 microsecond interrogation they give engineering floors of 5.7e-7 T (SQL) and 5.7e-8 T (Heisenberg); the square-root-of-N ratio is the entire metrological prize of entanglement, and both floors sit far above the modelled NV-ensemble sensitivity (KX-L1-A18)</small></div>
+    <div class="band"><span class="val">SQL 5.7&#215;10<sup>&#8722;7</sup> &#8594; HL 5.7&#215;10<sup>&#8722;8</sup> T</span><span class="pill model">Derived</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Below the noise knee, entanglement adds nothing measurable
+      <small>Casting live plug diagnosis as a binary detection problem, the entanglement classification gain has a knee at a normalised diagnostic noise of 0.1386: below it both classical and entangled detectors saturate and the gain vanishes. Every Kronos plug diagnostic operates far below the knee (normalised noise of order 1e-3), where the directly measured entanglement benefit is +0.00077 AUC, indistinguishable from zero (BR-SX-08)</small></div>
+    <div class="band"><span class="val">knee &#963; &#8776; 0.1386 · +0.00077 AUC</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The classical Fokker-Planck solver holds the burn point
+      <small>A conservative finite-volume discretisation of the bounce-averaged Fokker-Planck burn operator, with the Rosenbluth-potential closure and an implicit stiff time advance, conserves particle number and momentum to machine precision and reproduces the frozen anchor Q_E = 1.318 to the reported precision. This classical solver is the authoritative burn-control baseline (BU-L1-A1)</small></div>
+    <div class="band"><span class="val">Q<sub>E</sub> = 1.318 reproduced · authoritative</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The burn operating point is robust under global uncertainty quantification
+      <small>A Saltelli/Sobol Monte-Carlo of 4e4 samples over the burner design ranges (density, helium-3 fraction, ion temperature, central beta, mirror-throat field) returns Q_E = 1.317 plus or minus 0.14 with P(Q_E greater than 1) = 1.0, and identifies central beta as the dominant driver. The target the kinetic solver must hold is robust across the design space (KX-L1-A5-BU)</small></div>
+    <div class="band"><span class="val">Q<sub>E</sub> = 1.317 &#177; 0.14 · P(Q<sub>E</sub>&gt;1) = 1.0</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The quantum kinetic solver is state-compressing but gate-bound
+      <small>Carleman linearisation lifts the nonlinear Fokker-Planck system into a linear one, block-encoded and advanced by qubitised Hamiltonian simulation; the amplitude-encoded register grows only as log-base-two of the velocity-grid size, so the state compresses logarithmically. The cost migrates entirely into the gate count: a control-relevant instance lands in the bounded 1e19 to 1e23 T-gate envelope, which requires fault-tolerant error correction (BR-SX-06)</small></div>
+    <div class="band"><span class="val">log<sub>2</sub> N qubits · 10<sup>19</sup> to 10<sup>23</sup> T</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The sharpened offline anchors: modest qubits, days of runtime
+      <small>The architecture register carries point resource estimates for three separable offline kernels, calibration-only: an HHL-class equilibrium linear solve at about 1e17 T-gates; a six-dimensional kinetic Hamiltonian simulation at about 44 logical qubits and about 19 days of error-corrected runtime; and a materials electronic-structure solve at about 238 logical qubits and about 12 days. The qubit counts are modest; the binding constraint is circuit depth, that is runtime (KX-L3-A1, KX-L3-A2)</small></div>
+    <div class="band"><span class="val">~44 / ~238 logical · ~19 / ~12 days</span><span class="pill model">Derived</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Both quantum components are maturity-gated; the classical stack owns the loop
+      <small>The entanglement-enhanced sensor (BU-QX-01) is warranted only for a future deep-subthreshold diagnostic that pushes the operating noise above the knee; the quantum kinetic solver (BU-QX-02) is fault-tolerant-scoped. Each is admitted to control authority only by clearing its pre-registered acceptance test against the authoritative classical baseline, and until then the deterministic clamp, the classical solver and the demonstrated NV sensor own the loop</small></div>
+    <div class="band"><span class="val">BU-QX-01 / BU-QX-02 · gated</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+<h2 class="sec" id="s1"><span class="n">1</span> The advanced-fuel burner and its two hard real-time problems</h2>
+<p class="lead">The Kronos burner is a tandem magnetic mirror that burns deuterium and helium-3. The reward of the advanced
+  fuel is a low neutron fraction and a direct path from charged-particle power to electricity; the price is a demanding
+  end plug. In a tandem mirror the central cell is a long, low-field solenoidal plasma stoppered at each end by a
+  high-field mirror cell whose electrostatic ambipolar potential confines the central-cell ions, and that potential is
+  built by the plug. The plug coil in the Kronos design reaches a peak field of <strong>26.49 T</strong>. Two control
+  problems follow directly and neither is optional. First, the plug and mirror-throat fields must be <em>measured</em>
+  accurately, in real time, or the confinement drifts. Second, the <em>burn kinetics</em>, the velocity-space physics of
+  the sloshing-ion population, the collisional Pastukhov end-loss and the fusion reactivity, must be <em>solved</em> fast
+  enough to steer the plug potential and the fusion rate. This record is about the quantum technology designed for both,
+  and about being equally explicit where quantum methods deliver today and where they do not.</p>
+
+<p>The two problems have a natural quantum framing. Magnetometry is the canonical application of quantum sensing: a spin
+  qubit accumulates a phase proportional to the field, and the precision with which that phase can be estimated is
+  bounded by quantum mechanics. Kinetic simulation is the canonical application of quantum <em>computing</em>: the
+  original argument for a quantum computer was precisely that a quantum system is expensive to simulate classically. The
+  question answered here is not whether these framings exist but whether they <em>pay</em>, quantitatively, for the
+  burner's specific fields and its specific kinetics. Quantum metrology sets a hierarchy of precision limits: N
+  independent probes interrogated for a time estimate a field with an uncertainty that falls as N to the minus one half,
+  the standard quantum limit or shot-noise limit, while entangled probes prepared as spin-squeezed or
+  Greenberger&#8211;Horne&#8211;Zeilinger states can in principle reach the Heisenberg limit N to the minus one, a
+  square-root-of-N metrological gain. Ensemble nitrogen-vacancy (NV) diamond magnetometry realises the standard-quantum-limit
+  branch of this hierarchy at picotesla sensitivity today, and the route to entanglement-enhanced operation is a subject
+  of active experiment. Quantum simulation, in turn, offers polynomial-to-exponential compression of the state of a
+  kinetic system through Hamiltonian-simulation primitives, quantum linear-systems and differential-equations solvers,
+  and Carleman-linearisation methods for dissipative nonlinear dynamics.</p>
+
+<p>Both promises carry sharp conditions. Entanglement-enhanced metrology only helps where the classical estimate is
+  noise-limited rather than resolution-saturated; below a system-dependent noise threshold the Heisenberg headroom is
+  unused. And near-term quantum computers are noisy and small, variational surrogates suffer barren plateaus and kernel
+  concentration that erase advantage as they scale, and fault-tolerant execution of a useful kinetic instance demands
+  error-corrected logical qubits behind a surface-code overhead. A credible burner quantum stack must therefore be built
+  around these conditions, not around the promises. The Kronos AI-and-quantum programme is deliberately resource-honest:
+  it reports quantum <em>negatives</em> as first-class results and gates any quantum component behind a classical baseline
+  it must beat on a pre-registered test. This record extends that discipline from the breeder to the burner and
+  contributes: (i) a formal statement of plug-field diagnosis as a quantum estimation problem, with the
+  standard-quantum-limit / Heisenberg boundary and the measured entanglement-sensing knee at <strong>&#963; &#8776;
+  0.1386</strong>; (ii) the governing bounce-averaged Fokker&#8211;Planck burn model, its Rosenbluth-potential closure and
+  Pastukhov plug relation, written and discretised explicitly; (iii) the quantum-simulation encoding of that operator
+  with an honest logical-qubit and <em>T</em>-count estimate, sharpened to the register's point resource anchors and
+  placed in a four-tier readiness taxonomy; (iv) a GPU high-performance-computing methodology naming the actual codes run;
+  and (v) results, benchmarks against the published metrology and quantum-computing literature, and a single honest gate.
+  Every number traces to a frozen serial in the Kronos Physics De-Risking Register, cited inline (for example
+  KX-L1-A18-BU) so each is auditable.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The frozen burner design point and the diagnostic target</h2>
+<p>A sensing design starts from the field it must resolve; a burn-control design starts from the operating point it must
+  hold. Both are fixed by the frozen burner design point (Table 1). The magnetic architecture is the canonical plug run
+  KX-L1-A18-BU: a central-cell field <strong>5.50 T</strong>, a mirror-throat field <strong>17.0 T</strong>, vacuum and
+  mid-plane mirror ratios <strong>R<sub>vac</sub> = 3.09</strong> and <strong>R<sub>mc</sub> = 4.61</strong>, and the plug
+  coil at a peak field of <strong>26.49 T</strong> (its structural qualification is carried separately). The burn
+  operating point is the Pastukhov-plug Mode-M solution (BU-L1-A1): an engineering gain <strong>Q<sub>E</sub> =
+  1.318</strong>, a fusion power <strong>P<sub>fus</sub> = 4298.5 MW</strong>, a neutron fraction <strong>f<sub>n</sub> =
+  5.44%</strong>, a plug potential <strong>&#966;<sub>i</sub> = 248.75 keV</strong>, a self-consistent electron
+  temperature <strong>T<sub>e</sub> = 89.72 keV</strong>, and a direct-conversion efficiency <strong>&#951; =
+  0.70</strong> (design basis; 0.49 floor). The plug density ratio is <strong>R = 16</strong>.</p>
+
+<p>Two points are load-bearing throughout. First, the burner plug coil (<strong>26.49 T</strong>) and the breeder
+  centrepost (<strong>16.84 T</strong>) are two distinct magnets in two distinct products, and are never conflated
+  (KX-L1-A15); the fields, diagnostics and kinetics of this record are the burner's. Second, the burn is predominantly
+  charged-particle: of the <strong>4298.5 MW</strong> total, the D-<sup>3</sup>He branch carries <strong>3868.0 MW</strong>
+  and the residual D-D and parasitic D-T channels carry the remaining <strong>430.5 MW</strong>, giving f<sub>n</sub> =
+  <strong>5.44%</strong> (ENV-A4-BU, &#167;7). The engineering gain Q<sub>E</sub> = 1.318 is the recirculation-resolved
+  ratio of net electrical output, charged-particle power recovered at direct-conversion efficiency &#951; = 0.70 (design basis; 0.49 floor), to the
+  power drawn to sustain the plug; it is the burner's own figure of merit and is not a breeder quantity. The breeder has a
+  fuel mission and makes no net-electricity claim.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig1arch"
+         aria-label="The burner magnetic architecture the plug diagnostic must read: a long low-field central cell at 5.50 tesla stoppered at each end by a high-field mirror throat at 17.0 tesla, with the plug coil reaching a peak field of 26.49 tesla; the vacuum mirror ratio is 3.09 and the mid-plane mirror ratio is 4.61. The field profile rises steeply from the central cell to the mirror throats at each end.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Burner magnetic architecture the plug diagnostic must read</text>
+        <text x="20" y="44" class="lbl">KX-L1-A18-BU; central cell 5.50 T, mirror throat 17.0 T, plug coil peak 26.49 T; mirror ratios 3.09 (vac), 4.61 (mid-plane)</text>
+        <!-- axes -->
+        <line x1="70" y1="70" x2="70" y2="232" class="ax"/>
+        <line x1="70" y1="232" x2="712" y2="232" class="ax"/>
+        <text x="30" y="155" text-anchor="middle" class="lbl" transform="rotate(-90 30 155)">axial field (T)</text>
+        <text x="391" y="262" text-anchor="middle" class="lbl">axial position along the tandem mirror</text>
+        <!-- y ticks: 0 at 232, 30 T at 76 -> y = 232 - B*5.2 -->
+        <text x="64" y="236" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <line x1="66" y1="180" x2="712" y2="180" class="gridline"/><text x="64" y="184" text-anchor="end" class="lbl" font-size="8.5">10</text>
+        <line x1="66" y1="128" x2="712" y2="128" class="gridline"/><text x="64" y="132" text-anchor="end" class="lbl" font-size="8.5">20</text>
+        <line x1="66" y1="76" x2="712" y2="76" class="gridline"/><text x="64" y="80" text-anchor="end" class="lbl" font-size="8.5">30</text>
+        <!-- central-cell field 5.50 T -> y = 232 - 5.5*5.2 = 203.4 -->
+        <!-- mirror throat 17.0 T -> y = 232 - 17*5.2 = 143.6 -->
+        <!-- plug coil 26.49 T -> y = 232 - 26.49*5.2 = 94.3 -->
+        <!-- field profile: plug (left) -> throat -> central cell -> throat -> plug (right) -->
+        <path d="M86 94 Q104 94 112 144 Q120 178 150 203 L300 203 Q360 203 391 203 L482 203 Q612 203 648 144 Q656 94 674 94"
+              fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <!-- fill under curve (light) -->
+        <path d="M86 94 Q104 94 112 144 Q120 178 150 203 L482 203 Q612 203 648 144 Q656 94 674 94 L674 232 L86 232 Z"
+              fill="#eef2f8" opacity="0.6"/>
+        <!-- markers -->
+        <circle cx="86" cy="94" r="4.5" fill="#b8882e"/><circle cx="674" cy="94" r="4.5" fill="#b8882e"/>
+        <text x="86" y="84" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">26.49 T</text>
+        <text x="674" y="84" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">26.49 T</text>
+        <text x="86" y="248" text-anchor="middle" class="lbl" font-size="8">plug coil</text>
+        <text x="674" y="248" text-anchor="middle" class="lbl" font-size="8">plug coil</text>
+        <circle cx="140" cy="196" r="4" fill="#1e3a6a"/><circle cx="620" cy="196" r="4" fill="#1e3a6a"/>
+        <text x="150" y="130" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">17.0 T</text>
+        <text x="150" y="250" text-anchor="middle" class="lbl" font-size="8">mirror throat</text>
+        <text x="612" y="130" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">17.0 T</text>
+        <text x="612" y="250" text-anchor="middle" class="lbl" font-size="8">mirror throat</text>
+        <rect x="300" y="198" width="182" height="10" rx="3" fill="#2f7a44" opacity="0.5"/>
+        <text x="391" y="192" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">central cell 5.50 T</text>
+        <text x="391" y="223" text-anchor="middle" class="lbl" font-size="8">sloshing-ion confinement; plug potential &#966;<tspan dy="2" font-size="7">i</tspan><tspan dy="-2"> = 248.75 keV, R = 16</tspan></text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 1. Burner magnetic architecture the plug diagnostic must read.</b> (KX-L1-A18-BU.)
+    The central cell at <b>5.50 T</b> is stoppered at each end by a mirror throat at <b>17.0 T</b>, with the plug coil
+    reaching a peak field of <b>26.49 T</b>; the vacuum and mid-plane mirror ratios are <b>R<sub>vac</sub> = 3.09</b> and
+    <b>R<sub>mc</sub> = 4.61</b>. These are the frozen anchors the quantum and classical sensors must resolve. Schematic
+    profile; field values are frozen register anchors.
+    <span class="chart-note">Alt text: a symmetric axial-field profile rising from a 5.50 T central cell to 17.0 T mirror
+    throats and 26.49 T plug coils at each end of the tandem mirror.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The frozen burner design point: the magnetic architecture the plug diagnostic must read (KX-L1-A18-BU)
+  and the burn operating point the kinetic solver must hold (BU-L1-A1, KX-L1-A3-BU). Serials refer to the de-risking
+  register.</caption>
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th><th>Role</th></tr></thead>
+<tbody>
+  <tr><td>central-cell field</td><td class="code">B<sub>0c</sub></td><td>5.50 T</td><td>operating point</td></tr>
+  <tr><td>mirror-throat field</td><td class="code">B<sub>m</sub></td><td>17.0 T</td><td>mirror confinement</td></tr>
+  <tr><td>plug-coil peak field</td><td class="code">&#8212;</td><td>26.49 T</td><td>magnet design (frozen)</td></tr>
+  <tr><td>vacuum mirror ratio</td><td class="code">R<sub>vac</sub></td><td>3.09</td><td>confinement</td></tr>
+  <tr><td>mid-plane mirror ratio</td><td class="code">R<sub>mc</sub></td><td>4.61</td><td>confinement</td></tr>
+  <tr><td>plug density ratio</td><td class="code">R</td><td>16</td><td>plug potential</td></tr>
+  <tr><td>engineering gain</td><td class="code">Q<sub>E</sub></td><td>1.318</td><td>burn-control target</td></tr>
+  <tr><td>fusion power</td><td class="code">P<sub>fus</sub></td><td>4298.5 MW</td><td>burn-control target</td></tr>
+  <tr><td>neutron fraction</td><td class="code">f<sub>n</sub></td><td>5.44%</td><td>advanced-fuel figure</td></tr>
+  <tr><td>plug potential</td><td class="code">&#966;<sub>i</sub></td><td>248.75 keV</td><td>confinement</td></tr>
+  <tr><td>electron temperature</td><td class="code">T<sub>e</sub></td><td>89.72 keV</td><td>self-consistent</td></tr>
+  <tr><td>direct-conversion efficiency</td><td class="code">&#951;</td><td>0.49</td><td>power output</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations I: plug-field diagnosis as quantum estimation</h2>
+<p><strong>Ramsey phase estimation and the Cram&#233;r&#8211;Rao bound.</strong> An NV centre is a spin-1 defect whose
+  transition frequency shifts with the axial field by the gyromagnetic ratio &#947;<sub>NV</sub> = <strong>28.03
+  GHz&#183;T<sup>&#8722;1</sup></strong>. In a Ramsey sequence a superposition acquires a phase
+  <span class="boxeq">&#966; = &#947;<sub>NV</sub> B &#964;</span>
+  over a free-evolution time &#964;, so estimating B reduces to estimating &#966;. The precision of any unbiased estimator
+  built from &#957; repetitions is bounded by the classical Cram&#233;r&#8211;Rao inequality, Var(B&#770;) &#8805; 1 / (&#957;
+  F(B)), with F(B) the Fisher information of a single shot. For a state carrying the parameter, the Fisher information is
+  itself bounded by the <em>quantum</em> Fisher information (QFI), giving the quantum Cram&#233;r&#8211;Rao bound
+  <span class="boxeq">Var(B&#770;) &#8805; 1 / (&#957; F<sub>Q</sub>) &#8801; &#916;B<sub>min</sub><sup>2</sup></span>
+  the fundamental floor against which every sensing design is judged.</p>
+
+<p><strong>Standard-quantum-limit and Heisenberg scalings.</strong> For N probe spins interrogated for a time &#964;, if
+  the probes are prepared independently the QFI is additive, F<sub>Q</sub> = N &#947;<sub>NV</sub><sup>2</sup>
+  &#964;<sup>2</sup>, giving the shot-noise (standard-quantum-limit) sensitivity &#948;B<sub>SQL</sub> &#8733; (N &#964;
+  t)<sup>&#8722;1/2</sup>. For a maximally entangled Greenberger&#8211;Horne&#8211;Zeilinger state of the same N spins the
+  accumulated phase is N&#966; and the QFI rises to F<sub>Q</sub> = N<sup>2</sup> &#947;<sub>NV</sub><sup>2</sup>
+  &#964;<sup>2</sup>, giving the Heisenberg-limited sensitivity &#948;B<sub>HL</sub> &#8733; N<sup>&#8722;1</sup>(&#964;
+  t)<sup>&#8722;1/2</sup>, so that
+  <span class="boxeq">&#948;B<sub>SQL</sub> / &#948;B<sub>HL</sub> = &#8730;N</span>
+  The square-root-of-N ratio is the entire metrological prize of entanglement (Figure 2). For the Kronos plug diagnostic
+  the register fixes the two anchors of this scaling directly: at N = 100 probes and &#964; = 1 &#956;s the standard-quantum-limit
+  floor is <strong>5.7&#215;10<sup>&#8722;7</sup> T</strong> and the Heisenberg floor is <strong>5.7&#215;10<sup>&#8722;8</sup>
+  T</strong> (metrology scaling, KX-L1-A18), consistent with the &#8730;100 = 10 ratio.</p>
+
+<p>The modelled NV ensemble is far below either engineering floor: it reaches <strong>&#948;B = 0.189
+  pT&#183;Hz<sup>&#8722;1/2</sup></strong> (KX-L1-A22), obtained from the ensemble Ramsey form with a conservative in-service
+  chip (10<sup>12</sup> centres, a 1 &#956;s dephasing time, a readout figure of merit of 0.03) and a 4 &#956;s Ramsey shot
+  fixing a bandwidth of <strong>125 kHz</strong>. The plug and throat fields (<strong>5.50 to 17.0 T</strong>) and the
+  quench precursor (a roughly <strong>100 mT</strong> local step) stand many orders of magnitude above this floor.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 310" role="img" id="fig2sqlhl"
+         aria-label="Metrology headroom on a double-logarithmic plot of field sensitivity against the number of probes. The standard-quantum-limit branch falls as N to the minus one half and the Heisenberg branch as N to the minus one, anchored at 100 probes to 5.7e-7 and 5.7e-8 tesla; the shaded square-root-of-N gap between them is the metrological prize of entanglement. The modelled NV-ensemble floor at 0.189 picotesla per root hertz lies far below both branches, off the bottom of the useful range.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Metrology headroom: the square-root-of-N prize of entanglement</text>
+        <text x="20" y="44" class="lbl">KX-L1-A18; sensitivity floors anchored at N = 100, &#964; = 1 &#956;s (log-log)</text>
+        <!-- axes: x log N 1..1e4 -> 90..700 ; y log 1e-8..1e-5 -> 250..70 -->
+        <line x1="90" y1="60" x2="90" y2="250" class="ax"/>
+        <line x1="90" y1="250" x2="712" y2="250" class="ax"/>
+        <text x="40" y="155" text-anchor="middle" class="lbl" transform="rotate(-90 40 155)">field sensitivity (T)</text>
+        <text x="391" y="286" text-anchor="middle" class="lbl">number of probes N</text>
+        <!-- x ticks: N=1 at 90, 1e4 at 700 -> x = 90 + log10(N)*152.5 -->
+        <text x="90" y="264" text-anchor="middle" class="lbl" font-size="8">1</text>
+        <text x="242" y="264" text-anchor="middle" class="lbl" font-size="8">10</text>
+        <text x="395" y="264" text-anchor="middle" class="lbl" font-size="8">100</text>
+        <text x="547" y="264" text-anchor="middle" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">3</tspan></text>
+        <text x="700" y="264" text-anchor="middle" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">4</tspan></text>
+        <!-- y ticks: 1e-5 at 70, 1e-8 at 250 -> y = 70 + (5 - (-log10 B))*... ; use y = 70 + (log10(1e-5)-log10 B)*60 -->
+        <text x="84" y="74" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">&#8722;5</tspan></text>
+        <line x1="86" y1="130" x2="712" y2="130" class="gridline"/><text x="84" y="134" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">&#8722;6</tspan></text>
+        <line x1="86" y1="190" x2="712" y2="190" class="gridline"/><text x="84" y="194" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">&#8722;7</tspan></text>
+        <line x1="86" y1="250" x2="712" y2="250" class="gridline"/><text x="84" y="254" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">&#8722;8</tspan></text>
+        <!-- SQL branch slope -1/2 through (N=100,x=395,5.7e-7 -> y=190+log10(5.7)*... approx y=186) ; at N=1 x=90 y higher -->
+        <!-- compute: y for B: y = 70 + (-5 - log10 B)*(-60) = 70 + (log10 B +5)*(-60)? Use y=70 -60*(log10B+5). For B=5.7e-7: log10=-6.244 -> y=70-60*(-1.244)=70+74.6=144.6? mismatch. Use simpler: y(1e-5)=70,y(1e-8)=250 -> y=70+ (5+log10 B)*(-60). B=5.7e-7:5+(-6.244)=-1.244 -> y=70+74.6=144.6. keep. -->
+        <!-- SQL anchor (100,5.7e-7)=(395,145). slope -1/2 in log-log: per decade N, B down half decade (y +30). At N=1 (x=90): +2 decades left -> B up 1 decade -> y=145-60=85. At N=1e4(x=700): -2 decades -> B down 1 decade -> y=145+60=205 -->
+        <line x1="90" y1="85" x2="700" y2="205" stroke="#1e3a6a" stroke-width="2.4"/>
+        <text x="648" y="198" class="val" font-size="9" fill="#1e3a6a">SQL &#8733; N<tspan dy="-3" font-size="6">&#8722;1/2</tspan></text>
+        <!-- Heisenberg anchor (100,5.7e-8)=(395,205). slope -1: per decade N, B down 1 decade (y+60). N=1:+2 dec B up2 -> y=205-120=85. N=1e4:-2 -> y=205+... clip at 250 -->
+        <line x1="90" y1="85" x2="548" y2="250" stroke="#b8882e" stroke-width="2.4"/>
+        <text x="455" y="243" class="val" font-size="9" fill="#8a6a1e">Heisenberg &#8733; N<tspan dy="-3" font-size="6">&#8722;1</tspan></text>
+        <!-- shaded prize band between branches -->
+        <path d="M395 145 L395 205 L548 250 L548 190 Z" fill="#fdeef7" opacity="0.55"/>
+        <!-- anchor dots -->
+        <circle cx="395" cy="145" r="4.5" fill="#1e3a6a"/><text x="405" y="138" class="val" font-size="8.5" fill="#1e3a6a">5.7&#215;10<tspan dy="-3" font-size="6">&#8722;7</tspan><tspan dy="3"> T</tspan></text>
+        <circle cx="395" cy="205" r="4.5" fill="#b8882e"/><text x="405" y="220" class="val" font-size="8.5" fill="#8a6a1e">5.7&#215;10<tspan dy="-3" font-size="6">&#8722;8</tspan><tspan dy="3"> T</tspan></text>
+        <!-- demonstrated NV floor far below -->
+        <path d="M250 262 l-5 8 10 0 z" fill="#2f7a44"/>
+        <text x="250" y="290" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">demonstrated 0.189 pT&#183;Hz<tspan dy="-3" font-size="6">&#8722;1/2</tspan><tspan dy="3">: far below both</tspan></text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 2. Metrology headroom.</b> (KX-L1-A18.) The standard-quantum-limit
+    (N<sup>&#8722;1/2</sup>) and Heisenberg (N<sup>&#8722;1</sup>) sensitivity branches, anchored at N = 100 and &#964; = 1
+    &#956;s to <b>5.7&#215;10<sup>&#8722;7</sup></b> and <b>5.7&#215;10<sup>&#8722;8</sup> T</b>; the shaded band is the
+    <b>&#8730;N</b> metrological prize of entanglement. The modelled NV-ensemble floor <b>0.189
+    pT&#183;Hz<sup>&#8722;1/2</sup></b> (KX-L1-A22) lies far below both. Derived scaling curves, not measured data.
+    <span class="chart-note">Alt text: log-log sensitivity-versus-probe-number plot with an N to the minus one half SQL
+    branch and a steeper N to the minus one Heisenberg branch meeting a shaded square-root-of-N gap, both far above the
+    modelled NV-ensemble floor.</span></figcaption>
+</figure>
+
+<p><strong>The decision problem and the noise knee.</strong> Live diagnosis is not point estimation but detection: the
+  controller must decide, from a noisy channel, whether the plug is in-envelope or drifting. Cast the channel as a binary
+  hypothesis test with signal separation d and diagnostic noise standard deviation &#963;<sub>B</sub>; the natural figure
+  of merit is the area under the receiver-operating-characteristic curve,
+  <span class="boxeq">AUC = &#934;( d / (&#8730;2 &#963;<sub>B</sub>) ),&#9;&#963; &#8801; &#963;<sub>B</sub> / d</span>
+  with &#934; the standard normal cumulative distribution and &#963; the <em>normalised</em> noise level. Entanglement
+  lowers the achievable noise from the standard-quantum-limit to the Heisenberg branch, &#963;<sub>B</sub> &#8594;
+  &#963;<sub>B</sub> / &#8730;N, so the entanglement gain in classification is &#916;AUC(&#963;) = &#934;(1 / (&#8730;2
+  &#963; / &#8730;N)) &#8722; &#934;(1 / (&#8730;2 &#963;)). This has a knee: when &#963; is small both AUCs saturate at
+  unity and the gain tends to zero; the enhancement only matters once &#963; is large enough that the classical estimate
+  is genuinely noise-limited. The Kronos metrology study locates this knee at <strong>&#963;<sub>knee</sub> &#8776;
+  0.1386</strong> (KX-L1-A18; BR-SX-08). This is the boundary the enhanced sensor must clear to be worth its complexity
+  (Figure 3), and &#167;7 shows where the plant sits relative to it.</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 310" role="img" id="fig3knee"
+         aria-label="Entanglement classification gain, the change in area under the ROC curve, against the normalised diagnostic noise. The curve is near zero for small noise, rises sharply through a knee at a normalised noise of 0.1386 shaded in amber, and grows above it. The Kronos operating point sits far below the knee at a normalised noise of order 1e-3, where the measured gain is plus 0.00077, marked in navy. The design-expectation curve above the knee is dotted to mark it as not measured data.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Where entanglement would pay: below the knee it does not</text>
+        <text x="20" y="44" class="lbl">BR-SX-08; entanglement classification gain &#916;AUC vs normalised diagnostic noise &#963;</text>
+        <!-- axes: x 0..0.5 -> 90..710 ; y 0..0.4 -> 250..70 -->
+        <line x1="90" y1="60" x2="90" y2="250" class="ax"/>
+        <line x1="90" y1="250" x2="712" y2="250" class="ax"/>
+        <text x="44" y="155" text-anchor="middle" class="lbl" transform="rotate(-90 44 155)">&#916;AUC (entanglement gain)</text>
+        <text x="391" y="286" text-anchor="middle" class="lbl">normalised diagnostic noise &#963; = &#963;<tspan dy="2" font-size="7">B</tspan><tspan dy="-2"> / d</tspan></text>
+        <!-- x ticks 0,0.1,0.2,0.3,0.4,0.5 -> x=90+sigma*1240 -->
+        <text x="90" y="264" text-anchor="middle" class="lbl" font-size="8">0</text>
+        <text x="214" y="264" text-anchor="middle" class="lbl" font-size="8">0.1</text>
+        <text x="338" y="264" text-anchor="middle" class="lbl" font-size="8">0.2</text>
+        <text x="462" y="264" text-anchor="middle" class="lbl" font-size="8">0.3</text>
+        <text x="586" y="264" text-anchor="middle" class="lbl" font-size="8">0.4</text>
+        <text x="710" y="264" text-anchor="middle" class="lbl" font-size="8">0.5</text>
+        <!-- y ticks 0,0.1,..0.4 -> y=250- dAUC*450 -->
+        <text x="84" y="254" text-anchor="end" class="lbl" font-size="8">0</text>
+        <line x1="86" y1="205" x2="712" y2="205" class="gridline"/><text x="84" y="209" text-anchor="end" class="lbl" font-size="8">0.1</text>
+        <line x1="86" y1="160" x2="712" y2="160" class="gridline"/><text x="84" y="164" text-anchor="end" class="lbl" font-size="8">0.2</text>
+        <line x1="86" y1="115" x2="712" y2="115" class="gridline"/><text x="84" y="119" text-anchor="end" class="lbl" font-size="8">0.3</text>
+        <!-- knee band at sigma=0.1386 -> x=90+0.1386*1240=262 -->
+        <rect x="250" y="60" width="24" height="190" class="bandgold" opacity="0.6"/>
+        <text x="262" y="74" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">knee</text>
+        <text x="262" y="86" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">&#963; &#8776; 0.1386</text>
+        <!-- gain curve: ~0 until knee, rising after. measured (solid) up to knee, dotted after -->
+        <path d="M90 250 L180 249 L240 246 L262 238" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <path d="M262 238 Q320 150 420 118 Q520 96 700 84" fill="none" stroke="#1e3a6a" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <text x="520" y="110" class="lbl" font-size="8.5" fill="#1e3a6a" textLength="232.0" lengthAdjust="spacingAndGlyphs">design expectation above the knee (not measured)</text>
+        <!-- operating point far below knee -->
+        <circle cx="108" cy="249" r="5" fill="#12233f"/>
+        <path d="M108 249 L170 215" stroke="#12233f" stroke-width="0.8"/>
+        <text x="176" y="212" class="val" font-size="9" fill="#12233f">Kronos operating point</text>
+        <text x="176" y="224" class="lbl" font-size="8.5">&#963; of order 10<tspan dy="-3" font-size="6">&#8722;3</tspan><tspan dy="3">; measured gain +0.00077 AUC</tspan></text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 3. The entanglement noise knee.</b> (BR-SX-08.) The entanglement classification gain
+    &#916;AUC against the normalised diagnostic noise &#963;. The knee at <b>&#963; &#8776; 0.1386</b> (amber) separates the
+    saturated regime, where classical and NV-ensemble sensing are already sufficient, from the noise-limited regime where
+    entanglement pays. The Kronos operating point (navy) sits far below the knee at <b>+0.00077</b> AUC. The dotted curve
+    above the knee is the design expectation, not measured data.
+    <span class="chart-note">Alt text: a gain-versus-noise curve near zero below a knee at 0.1386 and rising above it,
+    with the Kronos operating point far below the knee at a measured gain of plus 0.00077 AUC.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Governing equations II: the D-<sup>3</sup>He burn kinetics</h2>
+<p><strong>The bounce-averaged Fokker&#8211;Planck operator.</strong> The quantities the burn controller must hold,
+  &#966;<sub>i</sub>, Q<sub>E</sub> and the reactivity, are moments of the ion velocity distribution in the mirror cell.
+  That distribution f<sub>s</sub> for species s evolves under a kinetic equation dominated, at the burner's
+  collisionality, by Coulomb collisions, RF heating and mirror end-loss. Averaging over the fast bounce motion between
+  mirror points reduces the problem to two velocity coordinates and gives the bounce-averaged Fokker&#8211;Planck
+  equation
+  <span class="boxeq">&#8706;f<sub>s</sub>/&#8706;t = <i>C</i><sub>s</sub>[f] + <i>Q</i><sub>s</sub><sup>RF</sup>[f] &#8722; &#957;<sub>s</sub><sup>loss</sup> f<sub>s</sub> + S<sub>s</sub></span>
+  where <i>C</i><sub>s</sub> is the collision operator, <i>Q</i><sub>s</sub><sup>RF</sup> the quasilinear RF-heating
+  operator that sustains the sloshing-ion and hot-electron populations, &#957;<sub>s</sub><sup>loss</sup> the loss-cone
+  sink, and S<sub>s</sub> the fuelling source. The Coulomb term is the Landau/Rosenbluth operator, closed by the
+  Rosenbluth potentials, which are themselves velocity-space Poisson solves of the distribution, &#8711;<sub>v</sub><sup>2</sup>
+  H = &#8722;4&#960;(m<sub>s</sub>/m<sub>s&#8242;</sub>) f and &#8711;<sub>v</sub><sup>4</sup> G = &#8722;8&#960; f. These
+  equations are nonlinear in f (the potentials depend on f) and non-local in velocity, which is what makes the kinetics
+  expensive; this is the operator whose fast solution the control loop needs.</p>
+
+<p><strong>The Pastukhov plug closure and the burn moments.</strong> The end plug that confines the central-cell ions is a
+  positive ambipolar potential &#966;<sub>i</sub> set by the balance of electron and ion end-losses. For a mirror of ratio
+  R and potential &#966;, Pastukhov's solution of the loss-cone Fokker&#8211;Planck problem gives a confinement time
+  &#964;<sub>P</sub> &#8733; &#964;<sub>ii</sub> [ R / ln(2R+2) ] (e&#966;/T<sub>i</sub>) exp(e&#966;/T<sub>i</sub>), so the
+  plug potential rises logarithmically-to-exponentially with the density ratio R and saturates once the exponential is
+  well developed. The Kronos plug operates at <strong>R = 16</strong>, where &#966;<sub>i</sub> has saturated to
+  <strong>248.75 keV</strong> while Q<sub>E</sub> still rides the steep part of the trade: R = 16 is the robust knee, not
+  the fragile steep zone. Given the steady distribution, the controlled outputs are velocity-space moments, with the
+  fusion power P<sub>fus</sub> = &#931;<sub>branches</sub> n<sub>a</sub> n<sub>b</sub> &#10216;&#963;v&#10217;<sub>ab</sub>
+  <i>E</i><sub>ab</sub> <i>V</i>, and the engineering gain Q<sub>E</sub> the recirculation-resolved ratio of net electrical
+  output, charged-particle power recovered at &#951; = 0.70 (design basis; 0.49 floor), to the power drawn to sustain the plug. The frozen solution
+  (Q<sub>E</sub> = <strong>1.318</strong>, P<sub>fus</sub> = <strong>4298.5 MW</strong>, f<sub>n</sub> =
+  <strong>5.44%</strong>) is benchmarked against the WHAM tandem-mirror physics basis and the 0-D power balance.</p>
+
+<p><strong>Numerical formulation.</strong> The kinetic equation is discretised by a conservative finite-volume method on a
+  structured velocity grid of N cells, with the loss cone imposed as an absorbing boundary at pitch angle &#952;<sub>c</sub>
+  = arcsin R<sub>mc</sub><sup>&#8722;1/2</sup>. Writing the discrete distribution as a vector, the spatial operators
+  assemble into a state-dependent generator
+  <span class="boxeq">df/dt = <b>A</b>(f) f + b,&#9;<b>A</b>(f) = <b>A</b><sub>C</sub>(f) + <b>A</b><sub>RF</sub> &#8722; <b>D</b><sub>loss</sub></span>
+  where the collision matrix carries the discretised drift and diffusion with the Rosenbluth potentials evaluated by a
+  fast velocity-Poisson solve. Because the collision term is stiff, the time advance is implicit (backward-Euler or
+  Rosenbrock), so each step solves a sparse linear system (I &#8722; &#916;t <b>A</b>) f<sup>n+1</sup> = f<sup>n</sup> +
+  &#916;t b, with the nonlinearity resolved by a Newton or Picard iteration to a relative residual below 10<sup>&#8722;8</sup>.
+  Particle number and momentum are conserved to machine precision by construction (a Chang&#8211;Cooper flux limiter
+  preserving the Maxwellian null space), and the scheme is verified by grid refinement, showing second-order convergence
+  of the reactivity moment, and by reproduction of the frozen anchor Q<sub>E</sub> = <strong>1.318</strong> to the
+  reported precision. This classical solver is the authoritative baseline; the quantum encoding follows in &#167;6.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Computational methodology: the GPU high-performance-computing campaign</h2>
+<p>Every quantitative result in this record was produced on a GPU high-performance-computing campaign, with the
+  reduced-order and analytic layers on an in-house digital-twin node; no hardware model or vendor is named, and no
+  economic quantity is computed anywhere in the pipeline. The codes run for this paper are:</p>
+<ul>
+  <li><strong>Burn kinetics and operating point.</strong> The <em>Kronos Toolkit</em> <code>solve_mirror</code> evaluator
+    computes the 0-D tandem-mirror power balance and the Pastukhov plug closure, reproducing the frozen anchors
+    Q<sub>E</sub> = 1.318, P<sub>fus</sub> = 4298.5 MW, f<sub>n</sub> = 5.44% and &#966;<sub>i</sub> = 248.75 keV (BU-L1-A1,
+    KX-L1-A3-BU). The bounce-averaged Fokker&#8211;Planck and RF ray-tracing kinetic solver of &#167;4, benchmarked
+    against WHAM, supplies the velocity-space closure.</li>
+  <li><strong>Global uncertainty quantification.</strong> A Saltelli/Sobol Monte-Carlo of <strong>4&#215;10<sup>4</sup></strong>
+    samples over the burner design ranges (density, helium-3 fraction, ion temperature, central beta, mirror-throat field)
+    was executed on the GPU fleet, returning Q<sub>E</sub> = <strong>1.317 &#177; 0.14</strong> with P(Q<sub>E</sub> &gt; 1)
+    = <strong>1.0</strong> and identifying central beta as the dominant driver (correlation 0.93; KX-L1-A5-BU, Figure 7).</li>
+  <li><strong>NV magnetometry model.</strong> The ensemble Ramsey sensitivity and the metrology scaling were evaluated
+    with a NumPy/SciPy model, reproducing &#948;B = <strong>0.189 pT&#183;Hz<sup>&#8722;1/2</sup></strong> at 125 kHz
+    (KX-L1-A22) and the 5.7&#215;10<sup>&#8722;7</sup> T to 5.7&#215;10<sup>&#8722;8</sup> T headroom (KX-L1-A18).</li>
+  <li><strong>Entanglement-sensing and QML gate.</strong> The classification model and the quantum-machine-learning
+    surrogate were run as GPU statevector simulations (Qiskit on a GPU statevector simulator, with a GPU tensor-network
+    backend cross-check), locating the knee at <strong>&#963; &#8776; 0.1386</strong>, measuring the sub-knee entanglement
+    benefit at <strong>+0.00077</strong> AUC, and reproducing the QML no-advantage trend (AUC 0.817 to 0.691 from 4 to 8
+    qubits under kernel concentration; BR-SX-08).</li>
+  <li><strong>Quantum-solver resource estimate.</strong> Logical-qubit and <em>T</em>-count scaling for the
+    Carleman/block-encoding pipeline of &#167;6 was computed analytically against the bounded fault-tolerant gate envelope
+    (BR-SX-06).</li>
+</ul>
+<p>GPU acceleration matters for the two Monte-Carlo-scale steps (the 4&#215;10<sup>4</sup>-sample UQ and the statevector
+  QML sweeps), which are embarrassingly parallel across samples and shots; the reduced-order <code>solve_mirror</code> and
+  NV models run at interactive latency. Verification and reproducibility are handled uniformly: each result is a frozen,
+  serial-tagged entry regenerable from the archived evaluator and the figure-generation script deposited with this record,
+  and each anchor is cross-checked against the register's independent-library reproduction. No cost, budget, or
+  compute-spend figures are reported here or elsewhere in this work.</p>
+
+<figure class="full" aria-labelledby="uqrobust-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A chart of engineering gain Q_E comparing the frozen burn point at 1.318 with the global-uncertainty-quantification result 1.317 plus or minus 0.14, whose one-sigma and two-sigma bars both sit inside the shaded net-positive region above the breakeven line at Q_E equals 1, so the probability of net-positive gain is 1.0.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- net-positive band: Q_E > 1 (above y=232.2) -->
+        <rect x="70" y="30" width="640" height="202.2" fill="#eef5ef"/>
+        <text x="704" y="46" text-anchor="end" class="lbl" font-size="9" fill="#2f6b43">net-positive: Q<tspan baseline-shift="sub" font-size="7">E</tspan> &#62; 1</text>
+        <!-- frame -->
+        <line x1="70" y1="30" x2="70" y2="290" class="ax"/>
+        <line x1="70" y1="290" x2="710" y2="290" class="ax"/>
+        <!-- y axis Q_E 0.8 (y=290) to 1.7 (y=30); 0.9 units over 260 px -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="62" y="293">0.8</text>
+          <line x1="70" y1="261.1" x2="710" y2="261.1" class="gridline"/><text x="62" y="264.1">0.9</text>
+          <line x1="70" y1="203.3" x2="710" y2="203.3" class="gridline"/><text x="62" y="206.3">1.1</text>
+          <line x1="70" y1="174.4" x2="710" y2="174.4" class="gridline"/><text x="62" y="177.4">1.2</text>
+          <line x1="70" y1="145.6" x2="710" y2="145.6" class="gridline"/><text x="62" y="148.6">1.3</text>
+          <line x1="70" y1="116.7" x2="710" y2="116.7" class="gridline"/><text x="62" y="119.7">1.4</text>
+          <line x1="70" y1="87.8"  x2="710" y2="87.8"  class="gridline"/><text x="62" y="90.8">1.5</text>
+          <line x1="70" y1="58.9"  x2="710" y2="58.9"  class="gridline"/><text x="62" y="61.9">1.6</text>
+          <text x="62" y="33">1.7</text>
+        </g>
+        <text x="22" y="160" class="lbl" font-size="10" transform="rotate(-90 22 160)" text-anchor="middle">engineering gain Q<tspan baseline-shift="sub" font-size="7">E</tspan></text>
+        <!-- breakeven Q_E = 1 -> y = 232.2 -->
+        <line x1="70" y1="232.2" x2="710" y2="232.2" class="limline"/>
+        <text x="74" y="228" class="lbl" font-size="9" fill="#8a6a1e">breakeven Q<tspan baseline-shift="sub" font-size="7">E</tspan> = 1</text>
+        <!-- category labels and bold title -->
+        <g class="lbl" font-size="10" text-anchor="middle">
+          <text x="250" y="305">frozen burn point (BU-L1-A1)</text>
+          <text x="530" y="305">global UQ, 4&#215;10<tspan baseline-shift="super" font-size="7">4</tspan> samples (KX-L1-A5-BU)</text>
+          <text x="390" y="326" font-weight="700">frozen design anchor vs global uncertainty quantification</text>
+        </g>
+        <!-- global-UQ estimate at x=530: 2-sigma whisker, 1-sigma bar, mean -->
+        <line x1="530" y1="59.96" x2="530" y2="221.53" stroke="#1e3a6a" stroke-width="1.6"/>
+        <line x1="523" y1="59.96" x2="537" y2="59.96" stroke="#1e3a6a" stroke-width="1.6"/>
+        <line x1="523" y1="221.53" x2="537" y2="221.53" stroke="#1e3a6a" stroke-width="1.6"/>
+        <line x1="530" y1="100.2" x2="530" y2="181.1" stroke="#1e3a6a" stroke-width="6"/>
+        <circle cx="530" cy="140.64" r="4.5" fill="#1e3a6a"/>
+        <text x="546" y="137" class="val" font-size="9.5" fill="#1e3a6a">Q<tspan baseline-shift="sub" font-size="7">E</tspan> = 1.317 &#177; 0.14</text>
+        <text x="546" y="150" class="lbl" font-size="8.5" fill="#1e3a6a">bar &#177;1&#963;, whisker &#177;2&#963;</text>
+        <text x="546" y="214" class="lbl" font-size="8.5" fill="#2f6b43">2&#963; low edge 1.04 stays above 1</text>
+        <text x="546" y="226" class="lbl" font-size="8.5" fill="#2f6b43">P(Q<tspan baseline-shift="sub" font-size="7">E</tspan> &#62; 1) = 1.0</text>
+        <!-- frozen burn point: single plasma accent -->
+        <path d="M250 134.35 l6 6 -6 6 -6 -6 z" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="262" y="138" class="val" font-size="9.5" fill="#9b2f6e">Q<tspan baseline-shift="sub" font-size="7">E</tspan> = 1.318</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="uqrobust-cap"><b>Figure 4. The burn operating point is robust under global uncertainty quantification.</b>
+    A <b>4&#215;10<sup>4</sup></b>-sample Saltelli/Sobol global uncertainty quantification returns
+    <b>Q<sub>E</sub> = 1.317 &#177; 0.14</b>, centred on the frozen burn point <b>Q<sub>E</sub> = 1.318</b>; even the
+    two-sigma lower edge (<b>1.04</b>) stays above the breakeven line at Q<sub>E</sub> = 1, consistent with the measured
+    <b>P(Q<sub>E</sub> &gt; 1) = 1.0</b>, with central beta the dominant driver. The plotted values are the
+    <code>value</code> entries of the <code>global-UQ engineering gain</code> (1.317), <code>global-UQ standard
+    deviation</code> (0.14), <code>global-UQ P(Q_E&gt;1)</code> (1.0) and <code>engineering gain</code> (1.318) rows of
+    <code>KFE-101_canonical_anchors.csv</code>.
+    <span class="chart-note">Alt text: a frozen point at Q_E 1.318 and a global-UQ mean at 1.317 with one-sigma and
+    two-sigma bars, both sitting in a shaded net-positive band above the breakeven line at Q_E equals 1.</span></figcaption>
+</figure>
+<h2 class="sec" id="s6"><span class="n">6</span> The quantum kinetic solver: encoding, resource estimate, and the fault-tolerant boundary</h2>
+<p><strong>Carleman linearisation and block encoding.</strong> The obstacle to a direct quantum simulation of the
+  semidiscrete generator is its nonlinearity: unitary quantum evolution is linear, whereas <b>A</b> depends on f through
+  the Rosenbluth potentials. Carleman linearisation resolves this by lifting the nonlinear system into an
+  infinite-dimensional <em>linear</em> one on the tensor powers of f, truncated at order K; the dynamics become
+  d<i>f&#770;</i>/dt = <i>A</i> <i>f&#770;</i> + <i>b&#770;</i>, with <i>A</i> a block-bidiagonal matrix built from the
+  linear and quadratic parts of <b>A</b>. The truncation is efficient provided the flow is sufficiently dissipative
+  relative to its nonlinear and forcing terms, a condition the loss-cone-damped, collisionally relaxing burner
+  distribution plausibly satisfies and which the classical solver can test directly. The linear evolution is advanced on a
+  quantum register by embedding <i>A</i> as a <em>block encoding</em>, a unitary whose top-left block is <i>A</i>/&#945;
+  for a normalisation &#945; &#8805; &#8741;<i>A</i>&#8741;, and applying qubitised Hamiltonian simulation or quantum
+  singular-value transformation to realise the non-unitary propagator. The distribution is amplitude-encoded in
+  &#8968;log<sub>2</sub> N&#8969; qubits, so the <em>state</em> is compressed logarithmically; the cost migrates entirely
+  into the <em>gate count</em>.</p>
+
+<p><strong>Resource estimate and the fault-tolerant boundary.</strong> The honest question is the gate budget. Amplitude
+  encoding of an N-cell velocity grid needs &#8968;log<sub>2</sub> N&#8969; qubits plus block-encoding ancillae and
+  Carleman-order registers, so the logical-qubit count grows only logarithmically in the grid (Figure 5, amber). The
+  query complexity of qubitised simulation scales as O(&#945;T + log(1/&#949;)), but each query is a block-encoding of a
+  dense velocity-non-local operator and the normalisation &#945; inherits the stiff collision spectrum; the resulting
+  non-Clifford (<em>T</em>-gate) count for a control-relevant instance lands in the range the Kronos programme has
+  bounded for comparable fusion kernels, <strong>10<sup>19</sup> to 10<sup>23</sup></strong> <em>T</em>-gates (BR-SX-06,
+  Figure 5). Executing that many non-Clifford gates requires fault-tolerant error correction with a surface-code overhead
+  of <strong>10<sup>3</sup> to 10<sup>4</sup></strong> physical qubits per logical qubit. The conclusion is quantitative
+  and it is a <em>boundary, not a route</em>: the quantum kinetic solver (BU-QX-02) is fault-tolerant-scoped, and the
+  classical finite-volume solver of &#167;4 carries the burn-control function until fault-tolerant hardware clears an
+  explicit acceptance test against it. A matrix-product-state (tensor-network) compression of the same distribution is the
+  nearer-term classical route to the same state-compression benefit and is treated in the companion tensor-network
+  kinetic-solver study.</p>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig5qres"
+         aria-label="The quantum kinetic solver resource trade on a logarithmic axis against the velocity-grid size N. Classical Fokker-Planck work scales as N log N and rises steeply; the amplitude-encoded quantum register grows only as log-base-two of N logical qubits and stays low and nearly flat; but the non-Clifford gate cost of a useful instance lands in a shaded red band from 1e19 to 1e23 T-gates, far above, which requires fault-tolerant error correction. The state compression is real; the gate budget is the binding constraint.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The quantum kinetic solver is state-compressing but gate-bound</text>
+        <text x="20" y="44" class="lbl">BR-SX-06; cost vs velocity-grid size N (log y)</text>
+        <!-- axes: x N -> 90..712 ; y log -> 250..66 -->
+        <line x1="90" y1="60" x2="90" y2="250" class="ax"/>
+        <line x1="90" y1="250" x2="712" y2="250" class="ax"/>
+        <text x="40" y="155" text-anchor="middle" class="lbl" transform="rotate(-90 40 155)">cost (log scale)</text>
+        <text x="391" y="286" text-anchor="middle" class="lbl">velocity-grid size N</text>
+        <!-- fault-tolerant T-gate band 1e19..1e23 (top) -->
+        <rect x="90" y="78" width="622" height="46" class="bandpink" opacity="0.6"/>
+        <text x="704" y="94" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">10<tspan dy="-3" font-size="6">19</tspan><tspan dy="3"> to 10</tspan><tspan dy="-3" font-size="6">23</tspan><tspan dy="3"> T-gates: fault-tolerant</tspan></text>
+        <text x="704" y="116" text-anchor="end" class="lbl" font-size="8" fill="#9b2f6e">the binding constraint for a useful instance</text>
+        <!-- classical N log N curve (navy), rising steeply -->
+        <path d="M100 242 Q260 220 420 176 Q560 140 700 108" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <text x="610" y="128" class="val" font-size="9" fill="#1e3a6a">classical O(N log N)</text>
+        <!-- quantum register log2 N (amber), low nearly flat -->
+        <path d="M100 244 Q300 236 500 231 Q620 228 700 226" fill="none" stroke="#b8882e" stroke-width="2.6"/>
+        <text x="470" y="245" class="val" font-size="9" fill="#8a6a1e">amplitude-encoded register: log<tspan dy="2" font-size="7">2</tspan><tspan dy="-2"> N logical qubits</tspan></text>
+        <text x="360" y="150" class="lbl" font-size="8.5" fill="#5a6472">state compression is real; cost migrates into the gate count</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 5. Quantum kinetic solver resource trade.</b> (BR-SX-06.) Classical
+    Fokker&#8211;Planck work scales as <b>O(N log N)</b> in the velocity cells (navy); the amplitude-encoded quantum
+    register grows only as <b>log<sub>2</sub> N</b> logical qubits (amber); the non-Clifford gate cost of a useful
+    instance lands in the bounded fault-tolerant envelope <b>10<sup>19</sup> to 10<sup>23</sup></b> <em>T</em>-gates (red
+    band). Derived scaling; the classical solver of &#167;4 is authoritative today.
+    <span class="chart-note">Alt text: a log-scale cost-versus-grid-size plot with a steeply rising classical curve, a low
+    nearly flat quantum-register curve, and a high shaded fault-tolerant T-gate band from 1e19 to 1e23.</span></figcaption>
+</figure>
+
+<p><strong>Sharpened resource anchors from the architecture register.</strong> The order-of-magnitude envelope above is
+  deliberately conservative. The architecture register now carries <em>point</em> resource estimates for three separable
+  offline quantum kernels, each benchmarked in logical qubits and non-Clifford gate depth against the current
+  fault-tolerant frontier and each held strictly to calibration-only use, with no crossover to the real-time control loop
+  claimed this decade (Figure 6). The lightest is a Harrow&#8211;Hassidim&#8211;Lloyd (HHL)-class equilibrium
+  <em>linear</em> solve, whose amplitude-encoded register is small but whose non-Clifford cost is estimated at about
+  <strong>10<sup>17</sup></strong> <em>T</em>-gates (A.9.27). A full six-dimensional kinetic Hamiltonian simulation of the
+  Vlasov&#8211;Fokker&#8211;Planck dynamics, the unreduced form of which the bounce-averaged operator of &#167;4 is the
+  control-oriented reduction, is estimated at about <strong>44 logical qubits</strong> and about <strong>19 days</strong>
+  of error-corrected runtime (KX-L3-A1). The heaviest, an exact-materials electronic-structure quantum phase estimation
+  for the plug-coil superconductor and low-activation alloys, is estimated at about <strong>238 logical qubits</strong>
+  and about <strong>12 days</strong> (KX-L3-A2). Two lessons follow. First, the <em>qubit</em> counts are modest, tens to
+  a few hundred logical qubits, confirming that state compression is not the binding constraint. Second, the binding
+  constraint is <em>circuit depth</em>: even at these qubit counts a single useful instance requires days of continuous
+  error-corrected operation, the runtime translation of the 10<sup>19</sup> to 10<sup>23</sup> <em>T</em>-count envelope
+  for the depth-dominated burner kinetic instance. The resource-honest verdict is unchanged and now quantified twice
+  over: the burner kinetic solver (BU-QX-02) is fault-tolerant-scoped, and the classical finite-volume solver of &#167;4
+  is authoritative today.</p>
+
+<figure aria-labelledby="fig6-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig6ftqc"
+         aria-label="Offline fault-tolerant resource anchors from the architecture register, calibration-only. Bars show logical-qubit counts: the HHL-class equilibrium linear solve is small, the six-dimensional kinetic Hamiltonian simulation is about 44 logical qubits, and the materials electronic-structure solve is about 238 logical qubits. Diamond markers show error-corrected runtime: about 19 days for the kinetic solve and about 12 days for the materials solve. The HHL solve is reported as a non-Clifford count of about 1e17 T-gates. Qubit counts are modest; circuit depth, that is runtime, is the binding constraint.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Offline fault-tolerant resource anchors (calibration-only)</text>
+        <text x="20" y="44" class="lbl">KX-L3-A1, KX-L3-A2; bars = logical qubits, markers = error-corrected runtime (days)</text>
+        <!-- axes -->
+        <line x1="92" y1="70" x2="92" y2="238" class="ax"/>
+        <line x1="92" y1="238" x2="620" y2="238" class="ax"/>
+        <text x="40" y="154" text-anchor="middle" class="lbl" transform="rotate(-90 40 154)">logical qubits</text>
+        <!-- left y ticks 0,100,200,300 : y=238 - q*0.52 -->
+        <text x="86" y="242" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <line x1="88" y1="186" x2="620" y2="186" class="gridline"/><text x="86" y="190" text-anchor="end" class="lbl" font-size="8.5">100</text>
+        <line x1="88" y1="134" x2="620" y2="134" class="gridline"/><text x="86" y="138" text-anchor="end" class="lbl" font-size="8.5">200</text>
+        <line x1="88" y1="82" x2="620" y2="82" class="gridline"/><text x="86" y="86" text-anchor="end" class="lbl" font-size="8.5">300</text>
+        <!-- right axis: runtime days 0..40 : marker y = 238 - days*4.2 -->
+        <line x1="620" y1="70" x2="620" y2="238" class="ax"/>
+        <text x="690" y="154" text-anchor="middle" class="lbl" transform="rotate(90 690 154)">runtime (days)</text>
+        <text x="626" y="242" class="lbl" font-size="8.5">0</text>
+        <text x="626" y="154" class="lbl" font-size="8.5">20</text>
+        <text x="626" y="70" class="lbl" font-size="8.5">40</text>
+        <!-- group 1 HHL: small qubits (~8 -> h4 y234), T-count annotated -->
+        <rect x="150" y="234" width="48" height="4" fill="#1e3a6a"/>
+        <text x="174" y="228" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">small</text>
+        <text x="174" y="252" text-anchor="middle" class="lbl" font-size="8">HHL solve</text>
+        <text x="174" y="262" text-anchor="middle" class="lbl" font-size="7.5">~10<tspan dy="-3" font-size="6">17</tspan><tspan dy="3"> T-gates</tspan></text>
+        <!-- group 2 kinetic: 44 logical -> h23 y215 ; runtime 19 days -> y=238-19*4.2=158 -->
+        <rect x="300" y="215" width="48" height="23" fill="#1e3a6a"/>
+        <text x="324" y="209" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">~44</text>
+        <path d="M324 158 l6 6 -6 6 -6 -6 z" fill="#b8882e"/>
+        <text x="356" y="161" class="val" font-size="8.5" fill="#8a6a1e">~19 days</text>
+        <text x="324" y="252" text-anchor="middle" class="lbl" font-size="8">6-D kinetic</text>
+        <text x="324" y="262" text-anchor="middle" class="lbl" font-size="7.5">Hamiltonian sim</text>
+        <!-- group 3 materials: 238 logical -> h124 y114 ; runtime 12 days -> y=238-12*4.2=188 -->
+        <rect x="470" y="114" width="48" height="124" fill="#1e3a6a"/>
+        <text x="494" y="108" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">~238</text>
+        <path d="M494 188 l6 6 -6 6 -6 -6 z" fill="#b8882e"/>
+        <text x="524" y="191" class="val" font-size="8.5" fill="#8a6a1e">~12 days</text>
+        <text x="494" y="252" text-anchor="middle" class="lbl" font-size="8">materials QPE</text>
+        <text x="494" y="262" text-anchor="middle" class="lbl" font-size="7.5">electronic structure</text>
+        <!-- legend -->
+        <rect x="150" y="60" width="11" height="11" fill="#1e3a6a"/><text x="166" y="69" class="lbl" font-size="8.5">logical qubits (bar)</text>
+        <path d="M300 65 l5 5 -5 5 -5 -5 z" fill="#b8882e"/><text x="312" y="69" class="lbl" font-size="8.5">runtime, days (marker)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig6-cap"><b>Figure 6. Offline fault-tolerant resource anchors.</b> (KX-L3-A1, KX-L3-A2.) Calibration-only
+    kernels from the architecture register: the HHL-class equilibrium linear solve as a non-Clifford count (about
+    <b>10<sup>17</sup></b> <em>T</em>-gates); the six-dimensional kinetic Hamiltonian simulation and the materials-QPE
+    electronic-structure solve as <b>~44</b> and <b>~238</b> logical qubits (bars) and <b>~19</b> and <b>~12 days</b> of
+    runtime (markers). Qubit counts are modest; circuit depth (runtime) is the binding constraint.
+    <span class="chart-note">Alt text: grouped bars of logical qubits, small for HHL, about 44 for the kinetic solve and
+    about 238 for the materials solve, with runtime markers at about 19 and 12 days.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Results: a demonstrated sensor, a measured gate, and a resource-scoped solver</h2>
+<p><strong>The plug field is read with orders of margin.</strong> The modelled NV ensemble resolves the entire
+  burner architecture. The <strong>5.50 to 17.0 T</strong> plug and throat fields and the roughly <strong>100 mT</strong>
+  quench precursor stand some nine to twelve orders of magnitude above the <strong>0.189
+  pT&#183;Hz<sup>&#8722;1/2</sup></strong> floor; the standard-quantum-limit and Heisenberg engineering floors
+  (5.7&#215;10<sup>&#8722;7</sup> and 5.7&#215;10<sup>&#8722;8</sup> T) are themselves far above the demonstrated
+  sensitivity (Figure 2). The metrology headroom is not <em>needed</em> to see the plug; its value is the margin it buys
+  for multiplexing many channels and for tolerating in-service degradation.</p>
+
+<p><strong>Where entanglement would pay: below the knee it does not.</strong> Every Kronos plug diagnostic operates below
+  the knee (normalised noise of order 10<sup>&#8722;3</sup> for the quench precursor and n = 1 Mirnov channels;
+  KX-L1-A18), where the directly measured entanglement benefit is <strong>+0.00077</strong> AUC, indistinguishable from
+  zero (BR-SX-08, Figure 3). The enhanced sensor (BU-QX-01) is therefore warranted only for a future deep-subthreshold
+  diagnostic that pushes the operating noise above the knee, for example error-field mapping near &#963; &#8776; 0.2,
+  where NV ensembles and entangled protocols genuinely help.</p>
+
+<p><strong>The burn operating point and its uncertainty.</strong> The frozen burn solution is charged-particle-dominated
+  (Figure 7): the D-<sup>3</sup>He branch carries <strong>3868.0 MW</strong> of the <strong>4298.5 MW</strong> total, with
+  the D-T, D-D<sub>p</sub> and D-D<sub>n</sub> channels contributing 176.0, 129.7 and 124.8 MW, for f<sub>n</sub> =
+  <strong>5.44%</strong>. The plug-ratio trade shows why R = 16 is chosen: &#966;<sub>i</sub> has saturated at
+  <strong>248.75 keV</strong> while Q<sub>E</sub> still climbs steeply, so the operating point sits at a robust knee
+  rather than in the fragile cliff. The 4&#215;10<sup>4</sup>-sample global UQ confirms robustness of the target the
+  kinetic solver must hold: <strong>Q<sub>E</sub> = 1.317 &#177; 0.14</strong> with P(Q<sub>E</sub> &gt; 1) =
+  <strong>1.0</strong> across the design ranges (KX-L1-A5-BU).</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="fig4fuel"
+         aria-label="The D-3He fusion-power branch budget as a single horizontal stacked bar summing to 4298.5 megawatts. The dominant D-3He charged-particle branch carries 3868.0 megawatts; the residual D-T, D-D proton and D-D neutron channels carry 176.0, 129.7 and 124.8 megawatts; and the neutron fraction is 5.44 percent.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">D-<tspan dy="-3" font-size="8">3</tspan><tspan dy="3">He fusion-power branch budget</tspan></text>
+        <text x="20" y="44" class="lbl">ENV-A4-BU; total 4298.5 MW, neutron fraction 5.44%, Q<tspan dy="2" font-size="7">E</tspan><tspan dy="-2"> = 1.318</tspan></text>
+        <!-- stacked bar, x 70..712 (=642 px for 4298.5 MW -> 0.1493 px/MW) -->
+        <!-- DHe3 3868.0 -> 577.5 px ; DT 176.0 -> 26.3 ; DDp 129.7 -> 19.4 ; DDn 124.8 -> 18.6 -->
+        <rect x="70" y="80" width="577" height="52" fill="#1e3a6a"/>
+        <rect x="647" y="80" width="27" height="52" fill="#b8882e"/>
+        <rect x="674" y="80" width="20" height="52" fill="#6b6f78"/>
+        <rect x="694" y="80" width="18" height="52" fill="#9b2f6e"/>
+        <text x="358" y="110" text-anchor="middle" class="val" font-size="11" fill="#fff">D-<tspan dy="-3" font-size="7">3</tspan><tspan dy="3">He: 3868.0 MW</tspan></text>
+        <!-- callouts -->
+        <line x1="660" y1="80" x2="660" y2="62" class="gridline"/><text x="660" y="58" text-anchor="middle" class="lbl" font-size="8">D-T 176.0</text>
+        <line x1="684" y1="132" x2="684" y2="150" class="gridline"/><text x="668" y="162" text-anchor="middle" class="lbl" font-size="8">D-D<tspan dy="2" font-size="7">p</tspan><tspan dy="-2"> 129.7</tspan></text>
+        <line x1="703" y1="132" x2="703" y2="172" class="gridline"/><text x="703" y="184" text-anchor="middle" class="lbl" font-size="8">D-D<tspan dy="2" font-size="7">n</tspan><tspan dy="-2"> 124.8</tspan></text>
+        <!-- scale -->
+        <line x1="70" y1="140" x2="712" y2="140" class="ax"/>
+        <text x="70" y="154" text-anchor="start" class="lbl" font-size="8">0</text>
+        <text x="712" y="154" text-anchor="end" class="lbl" font-size="8">4298.5 MW</text>
+        <!-- legend / note -->
+        <g transform="translate(70,186)">
+          <rect x="0" y="0" width="12" height="12" fill="#1e3a6a"/><text x="18" y="10" class="lbl" font-size="9">charged-particle D-<tspan dy="-3" font-size="6">3</tspan><tspan dy="3">He branch (90.0% of power)</tspan></text>
+          <rect x="320" y="0" width="12" height="12" fill="#9b2f6e"/><text x="338" y="10" class="lbl" font-size="9">neutron-bearing residual channels &#8594; f<tspan dy="2" font-size="7">n</tspan><tspan dy="-2"> = 5.44%</tspan></text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 7. D-<sup>3</sup>He fusion-power branch budget.</b> (ENV-A4-BU.) The dominant
+    D-<sup>3</sup>He charged-particle branch carries <b>3868.0 MW</b> of the <b>4298.5 MW</b> total; the residual D-T,
+    D-D<sub>p</sub> and D-D<sub>n</sub> channels carry <b>176.0</b>, <b>129.7</b> and <b>124.8 MW</b>, giving a neutron
+    fraction f<sub>n</sub> = <b>5.44%</b>. Frozen anchors from the register.
+    <span class="chart-note">Alt text: a horizontal stacked bar summing to 4298.5 MW, dominated by the 3868.0 MW
+    D-3He branch with small D-T, D-D proton and D-D neutron residuals giving a 5.44 percent neutron fraction.</span></figcaption>
+</figure>
+
+<p><strong>The stack and its maturity gate.</strong> The stack collects a modelled NV-ensemble sensor and an
+  authoritative classical solver as the working elements, and two resource-scoped quantum designs (BU-QX-01, BU-QX-02),
+  each admitted to control authority only through the same maturity gate the Kronos control architecture applies
+  everywhere. Table 2 states the status of each component against its acceptance criterion.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Burner quantum-stack components, acceptance criteria and status. &#8220;Demonstrated&#8221; denotes a
+  reproduced frozen result; &#8220;designed / gated&#8221; denotes a resource-scoped design behind an explicit trigger.
+  Serials refer to the register.</caption>
+<thead><tr><th>Component</th><th>Acceptance criterion</th><th>Serial</th><th>Status</th></tr></thead>
+<tbody>
+  <tr><td>NV-ensemble plug magnetometer</td><td>resolve 5.50 to 17.0 T with margin</td><td class="code">KX-L1-A22</td><td><b>demonstrated (0.189 pT&#183;Hz<sup>&#8722;1/2</sup>)</b></td></tr>
+  <tr><td>classical FP burn solver</td><td>reproduce Q<sub>E</sub> = 1.318 anchor</td><td class="code">BU-L1-A1</td><td><b>demonstrated</b></td></tr>
+  <tr><td>entanglement-enhanced sensor</td><td>beat classical above &#963;<sub>knee</sub></td><td class="code">BU-QX-01</td><td>designed / gated (&#963; &gt; 0.1386)</td></tr>
+  <tr><td>quantum kinetic solver</td><td>beat classical surrogate on acceptance test</td><td class="code">BU-QX-02</td><td>designed / fault-tolerant-scoped</td></tr>
+  <tr><td>global UQ of operating point</td><td>P(Q<sub>E</sub> &gt; 1) = 1.0</td><td class="code">KX-L1-A5-BU</td><td><b>demonstrated (1.317 &#177; 0.14)</b></td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The readiness taxonomy, the maturity gate, and the honest limits</h2>
+<p>The burner quantum stack is placed inside the four-tier readiness taxonomy the Kronos architecture applies to every
+  compute capability (Figure 8). <em>Twin-testable</em> denotes a method that runs today on the owned GPU
+  high-performance-computing platform against reference codes; <em>at-FOAK</em> a method that requires first-of-a-kind
+  hardware; <em>provable</em> a formally certified method; and <em>horizon</em> a fault-tolerant-quantum method whose
+  classical baseline is stated explicitly. Quantum-enhanced plug sensing (BU-QX-01), NV / atomic / SQUID magnetometry, is
+  <em>twin-testable</em>, an incremental diagnostic upgrade already demonstrated at 0.189 pT&#183;Hz<sup>&#8722;1/2</sup>.
+  The tensor-network kinetic solver is <em>twin-testable</em>: classical, quantum-inspired and runnable now, which is why
+  it, not the quantum register, is the nearer-term route to state compression. The genuine quantum kinetic solver
+  (BU-QX-02) is a <em>horizon</em> feature, the offline six-dimensional Hamiltonian simulation of &#167;6, gated behind
+  the resource estimate rather than deployed. This is the programme's three-tier discipline: physics-informed machine
+  learning deployable now behind the deterministic clamp, quantum sensing a near-term diagnostic, and quantum computation
+  confined to offline calibration. The taxonomy is a maturity map of external quantum-hardware readiness and the Kronos
+  gating policy, not a build or deployment schedule.</p>
+
+<figure aria-labelledby="fig7-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig7stack"
+         aria-label="The burner quantum stack and its maturity gate as a schematic. On the left a sensing path runs from the plug field through the modelled NV-ensemble magnetometer to the designed entanglement-enhanced readout. In the centre a simulation path runs from the D-3He Fokker-Planck kinetics through the authoritative classical solver to the designed quantum kinetic solver. On the right a verification-maturity gate caps each component's control authority: demonstrated components inform and command, designed-and-gated components may inform but not command until they clear their acceptance test.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The burner quantum stack and its maturity gate</text>
+        <text x="20" y="44" class="lbl">schematic of the gating policy; the acceptance criteria are the real, frozen bars</text>
+        <!-- SENSING column -->
+        <text x="130" y="70" text-anchor="middle" class="lbl" font-weight="700">SENSING</text>
+        <rect x="40" y="80" width="180" height="34" rx="6" fill="#eef2f8" stroke="#c9d2e0"/><text x="130" y="101" text-anchor="middle" class="lbl" font-size="9">plug field 5.50 to 17.0 T</text>
+        <path d="M130 114 V128" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M130 128 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+        <rect x="40" y="132" width="180" height="40" rx="6" fill="#eef3ec" stroke="#bcd8c2"/><text x="130" y="150" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">NV-ensemble magnetometer</text><text x="130" y="163" text-anchor="middle" class="lbl" font-size="8">demonstrated &#183; twin-testable</text>
+        <path d="M130 172 V186" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M130 186 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+        <rect x="40" y="190" width="180" height="40" rx="6" fill="#fdeef7" stroke="var(--plasma)"/><text x="130" y="208" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">entanglement readout</text><text x="130" y="221" text-anchor="middle" class="lbl" font-size="8">designed / gated (BU-QX-01)</text>
+        <!-- SIMULATION column -->
+        <text x="380" y="70" text-anchor="middle" class="lbl" font-weight="700">SIMULATION</text>
+        <rect x="290" y="80" width="180" height="34" rx="6" fill="#eef2f8" stroke="#c9d2e0"/><text x="380" y="101" text-anchor="middle" class="lbl" font-size="9">D-<tspan dy="-3" font-size="6">3</tspan><tspan dy="3">He Fokker&#8211;Planck</tspan></text>
+        <path d="M380 114 V128" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M380 128 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+        <rect x="290" y="132" width="180" height="40" rx="6" fill="#eef3ec" stroke="#bcd8c2"/><text x="380" y="150" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">classical FV solver</text><text x="380" y="163" text-anchor="middle" class="lbl" font-size="8">authoritative &#183; twin-testable</text>
+        <path d="M380 172 V186" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M380 186 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+        <rect x="290" y="190" width="180" height="40" rx="6" fill="#fdeef7" stroke="var(--plasma)"/><text x="380" y="208" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">quantum kinetic solver</text><text x="380" y="221" text-anchor="middle" class="lbl" font-size="8">horizon / gated (BU-QX-02)</text>
+        <!-- GATE column -->
+        <text x="630" y="70" text-anchor="middle" class="lbl" font-weight="700">MATURITY GATE</text>
+        <rect x="540" y="96" width="180" height="118" rx="8" fill="var(--panel)" stroke="#1e3a6a"/>
+        <text x="630" y="118" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">verification caps authority</text>
+        <rect x="556" y="128" width="148" height="34" rx="5" fill="#eef3ec" stroke="#bcd8c2"/><text x="630" y="142" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">demonstrated:</text><text x="630" y="154" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">informs and commands</text>
+        <rect x="556" y="168" width="148" height="34" rx="5" fill="#fdeef7" stroke="var(--plasma)"/><text x="630" y="182" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">designed / gated: informs,</text><text x="630" y="194" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">cannot command until it passes</text>
+        <!-- arrows into gate -->
+        <path d="M220 210 H250 Q270 210 270 180 L540 150" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+        <path d="M470 210 H540" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+        <text x="380" y="258" text-anchor="middle" class="lbl" font-size="8.5">the demonstrated sensor and classical solver own the loop; no quantum component commands until it clears its acceptance test</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig7-cap"><b>Figure 8. The burner quantum stack.</b> Left, sensing: from the plug field through the
+    modelled NV-ensemble magnetometer to the designed entanglement-enhanced readout (BU-QX-01). Centre, simulation: from
+    the D-<sup>3</sup>He Fokker&#8211;Planck kinetics through the authoritative classical solver to the designed quantum
+    kinetic solver (BU-QX-02). Right, the verification-maturity gate that caps each component's control authority. The
+    criteria are the real, frozen bars; the authority ladder is a schematic of the gating policy.
+    <span class="chart-note">Alt text: a three-column schematic with a sensing path, a simulation path, and a maturity
+    gate under which demonstrated components command and designed-and-gated components may inform but not command until
+    they pass.</span></figcaption>
+</figure>
+
+<p><strong>The relation to the control stack.</strong> The burner quantum stack is not free-standing; it feeds the burner
+  control suite, whose plug-potential and sloshing-ion controllers act on the state the sensor reads and the solver
+  predicts, inside a certified safety envelope. The maturity-gated authority of Figure 8 is the same principle that
+  governs the whole architecture: a component that has passed only its own acceptance test may inform but not command.
+  The gate that caps each component's authority is a calibrated-uncertainty stack, conformal prediction of the model's own
+  error, out-of-distribution detection, and a Simplex runtime-assurance switch that hands control to a verified baseline
+  the moment the state nears the certified safety boundary, the same assurance apparatus that discharges the
+  functional-safety and nuclear-instrumentation standards (IEC 61508 and NRC 10 CFR Part 30) the control architecture is
+  built against. A quantum component inherits exactly this ladder: neither the entanglement-enhanced sensor nor the
+  quantum kinetic solver can command until it clears its pre-registered acceptance test, and until then the deterministic
+  clamp and the classical solver own the loop.</p>
+
+<p><strong>Limitations.</strong> The honest gate is stated once and it has two halves, both quantitative. First, there is
+  no measured quantum-computing advantage on the burner control problems today: the quantum kinetic solver (BU-QX-02) is
+  fault-tolerant-scoped, with the classical finite-volume solver of &#167;4 authoritative until error-corrected hardware
+  beats it on an explicit acceptance test, and the entanglement-enhanced sensor (BU-QX-01) has no measurable benefit
+  (<strong>+0.00077</strong> AUC) below the <strong>&#963; &#8776; 0.1386</strong> knee at which every present plug
+  diagnostic operates. Second, the one open <em>engineering</em> item on the demonstrated sensor is neutron tolerance:
+  the in-winding NV chip's ensemble dephasing time and contrast will degrade under the burner's high background field,
+  cryogenic operation and neutron irradiation, and the demonstrated diamond tolerance is roughly <strong>39&#215;</strong>
+  below the required in-service fluence (KFE-CF-SH-037, BR-SXD-05). The registered mitigation is a replaceable sensor
+  cartridge plus a model-fusion backup that retains precursor discrimination with the NV channel degraded by up to
+  39&#215;: the fused precursor detector reaches an area under the ROC of <strong>0.992</strong> and, by construction,
+  does not depend on the NV neutron tolerance, so quench-precursor discrimination survives even as the NV-ensemble channel
+  degrades. Neither half undermines the present value of the stack: the modelled NV-ensemble sensor reads the plug with
+  orders of margin, and the classical solver holds the burn.</p>
+
+<figure class="full" aria-labelledby="backup-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A chart of quench-precursor discrimination AUC against the NV-ensemble channel degradation factor, showing the fused-precursor backup detector holding a flat 0.992 from the nominal point out to the required in-service fluence at 39 times degradation, far above the chance line at 0.5 and independent of the NV neutron tolerance.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- frame -->
+        <line x1="70" y1="30" x2="70" y2="290" class="ax"/>
+        <line x1="70" y1="290" x2="710" y2="290" class="ax"/>
+        <!-- y axis AUC 0.45 (y=290) to 1.0 (y=30); 0.55 units over 260 px -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="62" y="33">1.0</text>
+          <line x1="70" y1="77.3"  x2="710" y2="77.3"  class="gridline"/><text x="62" y="80.3">0.9</text>
+          <line x1="70" y1="124.5" x2="710" y2="124.5" class="gridline"/><text x="62" y="127.5">0.8</text>
+          <line x1="70" y1="171.8" x2="710" y2="171.8" class="gridline"/><text x="62" y="174.8">0.7</text>
+          <line x1="70" y1="219.1" x2="710" y2="219.1" class="gridline"/><text x="62" y="222.1">0.6</text>
+          <text x="62" y="269.4">0.5</text>
+        </g>
+        <text x="22" y="160" class="lbl" font-size="10" transform="rotate(-90 22 160)" text-anchor="middle">quench-precursor discrimination AUC</text>
+        <!-- x axis degradation 1 (x=70) to 42 (x=710); ticks 1,10,20,30,39 -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="70" y="305">1</text><text x="210.5" y="305">10</text><text x="366.6" y="305">20</text><text x="522.7" y="305">30</text><text x="663.2" y="305" font-weight="700">39</text>
+          <text x="390" y="326" font-weight="700">NV-ensemble channel degradation factor (&#215;)</text>
+        </g>
+        <!-- chance floor AUC = 0.5 -> y = 266.4 -->
+        <line x1="70" y1="266.4" x2="710" y2="266.4" class="zero"/>
+        <text x="74" y="262" class="lbl" font-size="9" fill="#5a6472">chance (AUC = 0.5)</text>
+        <!-- required in-service fluence at 39x -->
+        <line x1="663.2" y1="30" x2="663.2" y2="290" class="limline"/>
+        <text x="655" y="250" text-anchor="end" class="lbl" font-size="9" fill="#8a6a1e">required in-service fluence</text>
+        <text x="655" y="262" text-anchor="end" class="lbl" font-size="8.5" fill="#8a6a1e">(39&#215; demonstrated diamond tolerance)</text>
+        <!-- fused-precursor backup: flat AUC = 0.992 from 1x to 39x -->
+        <line x1="70" y1="33.8" x2="663.2" y2="33.8" stroke="#1e3a6a" stroke-width="2.6"/>
+        <circle cx="70" cy="33.8" r="4" fill="#1e3a6a"/>
+        <text x="80" y="27" class="lbl" font-size="8.5" fill="#1e3a6a">nominal</text>
+        <text x="330" y="28" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">fused-precursor backup: 0.992 AUC</text>
+        <!-- single plasma accent: the 39x requirement point, still 0.992 -->
+        <circle cx="663.2" cy="33.8" r="5.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="655" y="50" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">0.992 at 39&#215;</text>
+        <!-- honest-finding annotation -->
+        <text x="120" y="150" class="lbl" font-size="9" fill="#2f6b43">The backup holds 0.992 AUC across the full 39&#215;</text>
+        <text x="120" y="163" class="lbl" font-size="9" fill="#2f6b43">degradation range and does not depend on the</text>
+        <text x="120" y="176" class="lbl" font-size="9" fill="#2f6b43">NV neutron tolerance, so precursor discrimination survives.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="backup-cap"><b>Figure 9. A backup detector keeps quench-precursor discrimination as the NV channel degrades.</b>
+    Neutron tolerance is the one open engineering item on the demonstrated sensor: the diamond's demonstrated tolerance is
+    roughly <b>39&#215;</b> below the required in-service fluence. The registered mitigation, a model-fusion
+    precursor-backup detector, holds an ROC area of <b>0.992</b> across the full <b>39&#215;</b> range and does not depend
+    on the NV neutron tolerance, so quench-precursor discrimination survives even as the NV-ensemble channel degrades. The
+    <b>0.992</b> value is the <code>value</code> entry of the <code>fused-precursor backup AUC</code> row of
+    <code>KFE-101_canonical_anchors.csv</code>; the <b>39&#215;</b> tolerance is stated in the <code>title</code> field of
+    record <code>KFE-CF-SH-037</code> in <code>KFE-101_gates.csv</code>.
+    <span class="chart-note">Alt text: a flat line at 0.992 AUC spanning NV-channel degradation from nominal to 39 times,
+    far above a chance line at 0.5, with the 39 times requirement marked and the backup noted as independent of NV neutron
+    tolerance.</span></figcaption>
+</figure>
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature and conclusion</h2>
+<p>The demonstrated <strong>0.189 pT&#183;Hz<sup>&#8722;1/2</sup></strong> sits comfortably inside the envelope
+  established for ensemble NV magnetometry: the shot-noise scaling is the one the ensemble Ramsey form instantiates, and
+  the concrete route to broadband ensemble sensitivities in the picotesla-and-below range through improvements to the
+  dephasing time, readout fidelity and diamond material is well characterised. The conservative Kronos parameter set
+  (10<sup>12</sup> centres, a 1 &#956;s dephasing time, a readout figure of merit of 0.03) is well within what that
+  literature reports, so the sensitivity claim does not rest on an aggressive device; the point is one of <em>margin</em>.
+  The square-root-of-N Heisenberg prize is real and famous, but the classification analysis shows it is only cashed where
+  the classical estimate is noise-limited, a general property of detection at high signal-to-noise ratio where both
+  classical and quantum AUCs saturate. The measured <strong>+0.00077</strong> sub-knee gain is the quantitative statement
+  that the burner plug diagnostics, operating at &#963; of order 10<sup>&#8722;3</sup>, are on the saturated side of the
+  knee; the companion breeder-side study reaches the same conclusion for the centrepost magnetics and quantifies the
+  fault-tolerant magnetometry resource estimates in parallel.</p>
+
+<p>The resource estimate places a useful burn-kinetics instance beyond the fault-tolerant boundary, consistent with the
+  Kronos programme's broader quantum-computing findings: no measured advantage for variational optimisation or chemistry
+  at simulable scale, and gate counts of <strong>10<sup>19</sup> to 10<sup>23</sup></strong> that define a boundary
+  rather than a near-term route (BR-SX-06). Variational and machine-learning shortcuts do not rescue it: barren plateaus
+  and quantum-kernel concentration erase advantage as the problem scales, which the Kronos QML sweep observed directly
+  (AUC 0.817 to 0.691 from 4 to 8 qubits; BR-SX-08). The productive near-term direction for state compression is
+  classical: the matrix-product-state tensor-network solver of the companion study captures much of the same compression
+  without the fault-tolerant overhead, and the classical finite-volume solver of &#167;4 remains authoritative.</p>
+
+<p>The Kronos burner has a defined, resource-honest quantum stack. Its working elements are modelled at the device level: an NV-ensemble
+  magnetometer at <strong>0.189 pT&#183;Hz<sup>&#8722;1/2</sup></strong> and <strong>125 kHz</strong> that reads
+  the fixed <strong>5.50 / 17.0 / 26.49 T</strong> architecture with orders of margin, and a classical bounce-averaged
+  Fokker&#8211;Planck solver that holds the frozen burn point (Q<sub>E</sub> = <strong>1.318</strong>, P<sub>fus</sub> =
+  <strong>4298.5 MW</strong>, f<sub>n</sub> = <strong>5.44%</strong>, &#966;<sub>i</sub> = <strong>248.75 keV</strong>,
+  &#951; = <strong>0.70</strong> (design basis; 0.49 floor)). On that foundation two quantum components are formally specified and resource-scoped:
+  an entanglement-enhanced magnetometer (BU-QX-01), whose &#8730;N Heisenberg prize is derived from the quantum Fisher
+  information but cashed only above the measured <strong>&#963; &#8776; 0.1386</strong> knee; and a quantum kinetic solver
+  (BU-QX-02), whose Carleman/block-encoding pipeline compresses the velocity state to <strong>log<sub>2</sub> N</strong>
+  logical qubits but whose <strong>10<sup>19</sup> to 10<sup>23</sup></strong> <em>T</em>-gate cost places a useful
+  instance beyond the fault-tolerant boundary. The burner plug coil (<strong>26.49 T</strong>) and the breeder centrepost
+  (<strong>16.84 T</strong>) are treated as the two distinct magnets they are throughout. The stack delivers a working
+  sensor and solver now, two rigorously specified quantum designs, and an explicit, measured rule, the noise knee and the
+  fault-tolerant boundary, for when either quantum component becomes worth building.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<figure class="full" aria-labelledby="qmlscale-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A line chart of quantum-kernel classifier area under the ROC curve against the number of qubits, showing the two measured points falling from 0.817 at four qubits to 0.691 at eight qubits, toward the chance line at 0.5, as quantum-kernel concentration erases any advantage with scale.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- frame -->
+        <line x1="70" y1="30" x2="70" y2="290" class="ax"/>
+        <line x1="70" y1="290" x2="710" y2="290" class="ax"/>
+        <!-- y axis: AUC 0.4 (y=290) to 1.0 (y=30); 0.6 units over 260 px -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="62" y="33">1.0</text>
+          <line x1="70" y1="73.3"  x2="710" y2="73.3"  class="gridline"/><text x="62" y="76.3">0.9</text>
+          <line x1="70" y1="116.7" x2="710" y2="116.7" class="gridline"/><text x="62" y="119.7">0.8</text>
+          <line x1="70" y1="160.0" x2="710" y2="160.0" class="gridline"/><text x="62" y="163">0.7</text>
+          <line x1="70" y1="203.3" x2="710" y2="203.3" class="gridline"/><text x="62" y="206.3">0.6</text>
+          <text x="62" y="293">0.4</text>
+        </g>
+        <text x="22" y="160" class="lbl" font-size="10" transform="rotate(-90 22 160)" text-anchor="middle">quantum-kernel classifier AUC</text>
+        <!-- x axis: qubits 3 (x=70) to 9 (x=710); ticks 4..8 -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="176.7" y="305">4</text><text x="283.3" y="305">5</text><text x="390" y="305">6</text><text x="496.7" y="305">7</text><text x="603.3" y="305">8</text>
+          <text x="390" y="326" font-weight="700">number of qubits in the quantum-kernel model</text>
+        </g>
+        <!-- chance floor AUC = 0.5 -> y = 246.7 -->
+        <line x1="70" y1="246.7" x2="710" y2="246.7" class="zero"/>
+        <text x="706" y="242" text-anchor="end" class="lbl" font-size="9" fill="#5a6472">chance (AUC = 0.5)</text>
+        <!-- measured no-advantage trend: (4, 0.817) -> (8, 0.691) -->
+        <line x1="176.7" y1="109.3" x2="603.3" y2="163.9" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="176.7" cy="109.3" r="4" fill="#1e3a6a"/>
+        <text x="176.7" y="100" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">0.817</text>
+        <text x="176.7" y="90" text-anchor="middle" class="lbl" font-size="8.5">4 qubits</text>
+        <!-- single plasma accent: the degraded 8-qubit endpoint -->
+        <circle cx="603.3" cy="163.9" r="5.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="603.3" y="155" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">0.691</text>
+        <text x="603.3" y="145" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">8 qubits</text>
+        <!-- decline callout -->
+        <text x="360" y="128" class="lbl" font-size="9" fill="#1e3a6a" font-weight="700" transform="rotate(7.3 360 128)">measured trend: no advantage</text>
+        <text x="300" y="196" class="lbl" font-size="8.5" fill="#5a6472">AUC falls 0.126 from 4 to 8 qubits; quantum-kernel concentration (BR-SX-08)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="qmlscale-cap"><b>Figure 10. Quantum machine learning shows no advantage, and worsens with scale.</b>
+    The quantum-kernel surrogate's classification AUC falls from <b>0.817</b> at four qubits to <b>0.691</b> at eight
+    qubits, a drop of <b>0.126</b> toward the chance floor at <b>0.5</b>, the direct signature of quantum-kernel
+    concentration as the model scales; variational and kernel shortcuts therefore do not rescue a quantum advantage for
+    this problem (BR-SX-08). Both points are measured; the two values are the <code>value</code> entries of the
+    <code>QML AUC at 4 qubits</code> and <code>QML AUC at 8 qubits</code> rows (<code>quantity</code> column) of
+    <code>KFE-101_canonical_anchors.csv</code>.
+    <span class="chart-note">Alt text: a two-point line descending from 0.817 at four qubits to 0.691 at eight qubits,
+    heading toward a chance reference line at 0.5, labelled as a measured no-advantage trend driven by kernel
+    concentration.</span></figcaption>
+</figure>
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546746">The REBCO High-Field Superconductor Basis</a><span class="d">Cluster lead · Magnets · cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546944">Quantum Chemistry Beyond DFT for Low-Activation Fusion Alloys</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546948">Verification-First Fusion Modeling</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546950">The Code-by-Code Verification Backbone</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546936">Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This record's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the burner quantum stack, at the centre, linking to the AI and quantum-computing umbrella AI and Quantum Computing for Fusion, the companion entanglement-magnetometry study Quantum ML Surrogates and Entanglement-Enhanced Magnetometry, the companion quantum-algorithms paper Quantum Algorithms for the Real-Time Control Loop, the tensor-network kinetic solver A Tensor-Network Kinetic Solver for Fusion Transport, the de-risking register The Physics De-Risking Register, and the resource-honest quantum-computing study Resource-Honest Quantum Computing for Fusion.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">AI/quantum</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">magnetometry</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">q-algorithms</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#eef3ec" stroke="#bcd8c2"/><text x="268" y="216" class="lbl">tensor-network</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="132" font-size="7.5" fill="var(--kfe-gold)">burner quantum stack</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the de-risking closure gates:</b> this record establishes the plug-field diagnostic
+  target and the metrology scaling (KX-L1-A18-BU, KX-L1-A18), the modelled NV-ensemble sensitivity (KX-L1-A22), the
+  entanglement noise knee and the measured sub-knee gain (BR-SX-08), the frozen burn operating point (BU-L1-A1,
+  KX-L1-A3-BU) and its global UQ (KX-L1-A5-BU), and the quantum kinetic solver's resource estimate and offline
+  fault-tolerant anchors (BR-SX-06, KX-L3-A1, KX-L3-A2). Its anchor serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the
+  umbrella frontier is <a href="https://doi.org/10.5281/zenodo.24546750"><i>AI and Quantum Computing for Fusion</i></a>; the breeder-side magnetometry companion is <a href="https://doi.org/10.5281/zenodo.24546941"><i>Quantum ML Surrogates and Entanglement-Enhanced Magnetometry</i></a>; the quantum-algorithms companion is
+  <a href="https://doi.org/10.5281/zenodo.24546942"><i>Quantum Algorithms for the Real-Time Control Loop</i></a>; the nearer-term classical route is the tensor-network solver <a href="https://doi.org/10.5281/zenodo.24546945"><i>A Tensor-Network Kinetic Solver for Fusion Transport</i></a>.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A18-BU · plug-field architecture &amp; metrology scaling</span>
+  <span class="gatechip">KX-L1-A22 · modelled NV-ensemble sensitivity</span>
+  <span class="gatechip">BR-SX-08 · entanglement noise knee &amp; sub-knee gain</span>
+  <span class="gatechip">BU-L1-A1 / KX-L1-A3-BU · burn operating point</span>
+  <span class="gatechip">KX-L1-A5-BU · global UQ of the burn point</span>
+  <span class="gatechip">BR-SX-06 / KX-L3-A1 / KX-L3-A2 · quantum-solver resource estimate</span>
+  <span class="gatechip">BU-QX-01 / BU-QX-02 · maturity-gated quantum components</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    This is a quantum paper, so its code lives in the quantum repository. The <em>Kronos Toolkit</em>
+    <code>solve_mirror</code> evaluator computes the 0-D tandem-mirror power balance and the Pastukhov plug closure
+    (Q<sub>E</sub> = 1.318, P<sub>fus</sub> = 4298.5 MW, &#966;<sub>i</sub> = 248.75 keV); the bounce-averaged
+    Fokker&#8211;Planck and RF ray-tracing kinetic solver supplies the velocity-space closure and is the authoritative
+    burn-control baseline; a NumPy/SciPy model reproduces the NV ensemble sensitivity and the standard-quantum-limit /
+    Heisenberg scaling; the entanglement-classification and quantum-machine-learning gate run as GPU statevector
+    simulations (Qiskit on a GPU statevector simulator, with a GPU tensor-network cross-check), locating the knee at
+    &#963; &#8776; 0.1386; and a deterministic resource harness computes the Carleman/block-encoding logical-qubit and
+    <em>T</em>-count scaling against the bounded fault-tolerant envelope. The heavy Monte-Carlo and statevector steps ran
+    on a GPU high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">solve_mirror (0-D power balance · Pastukhov plug)</span>
+    <span class="codechip">bounce-averaged Fokker&#8211;Planck + RF ray-tracing</span>
+    <span class="codechip">NV ensemble Ramsey model (NumPy/SciPy)</span>
+    <span class="codechip">entanglement / QML statevector (Qiskit, GPU)</span>
+    <span class="codechip">Carleman / block-encoding resource harness</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546943">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-quantum">KODEX · kronos-quantum ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546943">10.5281/zenodo.24546943</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-quantum">github.com/KronosFE/kronos-quantum</a>. The self-contained local
+    bundle is <code>KFE-101_package/</code>: the frozen public anchors, the metrology scaling and entanglement-knee data,
+    the D-<sup>3</sup>He fuel-branch and global-UQ results, the quantum-solver resource estimate and offline
+    fault-tolerant anchors as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and
+    checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Measured gate kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen public-canon anchors, each carrying its serial,
+    verified against the public canon freeze before publication. Codes: the <em>Kronos Toolkit</em>
+    <code>solve_mirror</code> 0-D power balance and Pastukhov plug closure (Q<sub>E</sub> = 1.318; BU-L1-A1); the
+    bounce-averaged Fokker&#8211;Planck and RF ray-tracing kinetic solver benchmarked against WHAM; a NumPy/SciPy NV
+    ensemble model (0.189 pT&#183;Hz<sup>&#8722;1/2</sup>; KX-L1-A22) and the metrology scaling (5.7&#215;10<sup>&#8722;7</sup>
+    to 5.7&#215;10<sup>&#8722;8</sup> T; KX-L1-A18); a GPU statevector entanglement-classification and QML gate locating
+    the knee at &#963; &#8776; 0.1386 and the sub-knee gain at +0.00077 AUC (BR-SX-08); and a deterministic harness for
+    the Carleman/block-encoding resource estimate (10<sup>19</sup> to 10<sup>23</sup> <em>T</em>-gates; BR-SX-06) and the
+    offline fault-tolerant anchors (about 44 and 238 logical qubits, about 19 and 12 days; KX-L3-A1, KX-L3-A2). The heavy
+    Monte-Carlo and statevector solves ran on a GPU high-performance-computing campaign, with no hardware model or vendor
+    named and no economic quantity anywhere. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-101_package/KFE-101_PROVENANCE.md</code> and <code>KFE-101_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546943">10.5281/zenodo.24546943</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_94_2026,
+  author    = {Ford, P. I.},
+  title     = {{The Burner Quantum Stack: Entanglement-Enhanced Plug-Field
+               Magnetometry and a Quantum Kinetic Solver for D-3He
+               Tandem-Mirror Burn Control}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546943},
+  url       = {https://doi.org/10.5281/zenodo.24546943},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry
+      and a Quantum Kinetic Solver for D-3He Tandem-Mirror Burn Control
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546943
+UR  - https://doi.org/10.5281/zenodo.24546943
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "The Burner Quantum Stack: Entanglement-Enhanced Plug-Field
+  Magnetometry and a Quantum Kinetic Solver for D-3He Tandem-Mirror
+  Burn Control"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546943"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Resource-Honest Quantum Computing for Fusion: Variational Landau-Damping Emulation and ADAPT-VQE Low-Activation Alloy Chemistry Against the Classical Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546939">10.5281/zenodo.24546939</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Quantum Machine-Learning Surrogates, Entanglement-Enhanced Magnetometry and Fault-Tolerant Resource Estimates for Fusion: A Resource-Honest Roadmap.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546941">10.5281/zenodo.24546941</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Quantum Algorithms for the Real-Time Control Loop: HHL Equilibrium Reconstruction, Disruption State-Estimation, and Edge-Turbulence Simulation with Resource-Honest Advantage Accounting.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546942">10.5281/zenodo.24546942</a>.</li>
+  <li>P. I. Ford. <i>A Tensor-Network Kinetic Solver for Fusion Transport: Matrix-Product-State Compression of the Distribution Function with Exponential Error Decay.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546945">10.5281/zenodo.24546945</a>.</li>
+  <li>P. I. Ford. <i>Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Sloshing-Ion Ambipolar-Potential Formation in a D–³He Tandem-Mirror Burner: The Density-Ratio–Potential Pareto and Non-Maxwellian Tail Control.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546875">10.5281/zenodo.24546875</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Engineering the 26.49 T Plug Coil of a D–³He Tandem-Mirror Burner: Three-Dimensional Structural FEA, No-Insulation REBCO Quench Margin and Throat-Conductor Stress.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546820">10.5281/zenodo.24546820</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct Energy Conversion for a D–3He Tandem-Mirror Burner: Recovering Charged-Particle Power Directly Without a Thermal Cycle.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546749">10.5281/zenodo.24546749</a>.</li>
+  <li>R. P. Feynman. Simulating physics with computers. <i>Int. J. Theor. Phys.</i> <b>21</b> 467 (1982). DOI <a href="https://doi.org/10.1007/BF02650179">10.1007/BF02650179</a>.</li>
+  <li>S. Lloyd. Universal quantum simulators. <i>Science</i> <b>273</b> 1073 (1996). DOI <a href="https://doi.org/10.1126/science.273.5278.1073">10.1126/science.273.5278.1073</a>.</li>
+  <li>J. Preskill. Quantum computing in the NISQ era and beyond. <i>Quantum</i> <b>2</b> 79 (2018). DOI <a href="https://doi.org/10.22331/q-2018-08-06-79">10.22331/q-2018-08-06-79</a>.</li>
+  <li>A. W. Harrow, A. Hassidim and S. Lloyd. Quantum algorithm for linear systems of equations. <i>Phys. Rev. Lett.</i> <b>103</b> 150502 (2009). DOI <a href="https://doi.org/10.1103/PhysRevLett.103.150502">10.1103/PhysRevLett.103.150502</a>.</li>
+  <li>J.-P. Liu, H. &#216;. Kolden, H. K. Krovi, N. F. Loureiro, K. Trivisa and A. M. Childs. Efficient quantum algorithm for dissipative nonlinear differential equations. <i>Proc. Natl. Acad. Sci. USA</i> <b>118</b> e2026805118 (2021). DOI <a href="https://doi.org/10.1073/pnas.2026805118">10.1073/pnas.2026805118</a>.</li>
+  <li>G. H. Low and I. L. Chuang. Hamiltonian simulation by qubitization. <i>Quantum</i> <b>3</b> 163 (2019). DOI <a href="https://doi.org/10.22331/q-2019-07-12-163">10.22331/q-2019-07-12-163</a>.</li>
+  <li>A. Gily&#233;n, Y. Su, G. H. Low and N. Wiebe. Quantum singular value transformation and beyond. <i>Proc. 51st ACM STOC</i> 193 (2019). DOI <a href="https://doi.org/10.1145/3313276.3316366">10.1145/3313276.3316366</a>.</li>
+  <li>J. R. McClean, S. Boixo, V. N. Smelyanskiy, R. Babbush and H. Neven. Barren plateaus in quantum neural network training landscapes. <i>Nat. Commun.</i> <b>9</b> 4812 (2018). DOI <a href="https://doi.org/10.1038/s41467-018-07090-4">10.1038/s41467-018-07090-4</a>.</li>
+  <li>A. G. Fowler, M. Mariantoni, J. M. Martinis and A. N. Cleland. Surface codes: towards practical large-scale quantum computation. <i>Phys. Rev. A</i> <b>86</b> 032324 (2012). DOI <a href="https://doi.org/10.1103/PhysRevA.86.032324">10.1103/PhysRevA.86.032324</a>.</li>
+  <li>N. F. Ramsey. A molecular beam resonance method with separated oscillating fields. <i>Phys. Rev.</i> <b>78</b> 695 (1950). DOI <a href="https://doi.org/10.1103/PhysRev.78.695">10.1103/PhysRev.78.695</a>.</li>
+  <li>V. Giovannetti, S. Lloyd and L. Maccone. Quantum-enhanced measurements: beating the standard quantum limit. <i>Science</i> <b>306</b> 1330 (2004). DOI <a href="https://doi.org/10.1126/science.1104149">10.1126/science.1104149</a>.</li>
+  <li>L. Pezz&#232;, A. Smerzi, M. K. Oberthaler, R. Schmied and P. Treutlein. Quantum metrology with nonclassical states of atomic ensembles. <i>Rev. Mod. Phys.</i> <b>90</b> 035005 (2018). DOI <a href="https://doi.org/10.1103/RevModPhys.90.035005">10.1103/RevModPhys.90.035005</a>.</li>
+  <li>C. L. Degen, F. Reinhard and P. Cappellaro. Quantum sensing. <i>Rev. Mod. Phys.</i> <b>89</b> 035002 (2017). DOI <a href="https://doi.org/10.1103/RevModPhys.89.035002">10.1103/RevModPhys.89.035002</a>.</li>
+  <li>J. F. Barry, J. M. Schloss, E. Bauch, M. J. Turner, C. A. Hart, L. M. Pham and R. L. Walsworth. Sensitivity optimization for NV-diamond magnetometry. <i>Rev. Mod. Phys.</i> <b>92</b> 015004 (2020). DOI <a href="https://doi.org/10.1103/RevModPhys.92.015004">10.1103/RevModPhys.92.015004</a>.</li>
+  <li>J. M. Taylor, P. Cappellaro, L. Childress, L. Jiang, D. Budker, P. R. Hemmer, A. Yacoby, R. Walsworth and M. D. Lukin. High-sensitivity diamond magnetometer with nanoscale resolution. <i>Nat. Phys.</i> <b>4</b> 810 (2008). DOI <a href="https://doi.org/10.1038/nphys1075">10.1038/nphys1075</a>.</li>
+  <li>V. P. Pastukhov. Collisional losses of electrons from an adiabatic trap in a plasma with a positive potential. <i>Nucl. Fusion</i> <b>14</b> 3 (1974). DOI <a href="https://doi.org/10.1088/0029-5515/14/1/001">10.1088/0029-5515/14/1/001</a>.</li>
+  <li>M. N. Rosenbluth, W. M. MacDonald and D. L. Judd. Fokker&#8211;Planck equation for an inverse-square force. <i>Phys. Rev.</i> <b>107</b> 1 (1957). DOI <a href="https://doi.org/10.1103/PhysRev.107.1">10.1103/PhysRev.107.1</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023). DOI <a href="https://doi.org/10.1017/S0022377823000806">10.1017/S0022377823000806</a>.</li>
+  <li>A. Engel, G. Smith and S. E. Parker. Quantum algorithm for the Vlasov equation. <i>Phys. Rev. A</i> <b>100</b> 062315 (2019). DOI <a href="https://doi.org/10.1103/PhysRevA.100.062315">10.1103/PhysRevA.100.062315</a>.</li>
+  <li>I. Y. Dodin and E. A. Startsev. On applications of quantum computing to plasma simulations. <i>Phys. Plasmas</i> <b>28</b> 092101 (2021). DOI <a href="https://doi.org/10.1063/5.0056974">10.1063/5.0056974</a>.</li>
+  <li>R. Or&#250;s. A practical introduction to tensor networks: matrix product states and projected entangled pair states. <i>Ann. Phys.</i> <b>349</b> 117 (2014). DOI <a href="https://doi.org/10.1016/j.aop.2014.06.013">10.1016/j.aop.2014.06.013</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546943">10.5281/zenodo.24546943</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-quantum">github.com/KronosFE/kronos-quantum</a></li>
+    <li><b>Data package:</b> <code>KFE-101_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-101_package/KFE-101_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-101_package/scripts/KFE-101_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 2: Metrology headroom. (KX-L1-A18.) The standard-quantum-limit (N−1/2) and Heisenbe</td><td><code>KFE-101_metrology.csv</code></td><td><code>KFE-101_make_figures.py</code></td></tr>
+<tr><td>Figure 3: The entanglement noise knee. (BR-SX-08.) The entanglement classification gain ΔA</td><td><code>KFE-101_knee.csv</code></td><td><code>KFE-101_make_figures.py</code></td></tr>
+<tr><td>Figure 6: Offline fault-tolerant resource anchors. (KX-L3-A1, KX-L3-A2.) Calibration-only </td><td><code>KFE-101_resources.csv</code></td><td><code>KFE-101_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546941"><div class="t">Quantum ML Surrogates and Entanglement-Enhanced Magnetometry</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546945"><div class="t">A Tensor-Network Kinetic Solver for Fusion Transport</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546750"><div class="t">AI and Quantum Computing for Fusion</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546943</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.94</dd>
+    <dt>Title</dt><dd>The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry and a Quantum Kinetic Solver</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546943</b> · supersedes 10.5281/zenodo.22645927</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-101_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). The Burner Quantum Stack: Entanglement-Enhanced Plug-Field Magnetometry and a Quantum Kinetic Solver. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546943</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

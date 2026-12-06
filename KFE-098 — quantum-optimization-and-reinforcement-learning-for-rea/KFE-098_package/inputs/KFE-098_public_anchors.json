@@ -1,0 +1,124 @@
+{
+  "_comment": "KFE-098 frozen public-canon anchor deck (quantum optimization and reinforcement learning for real-time plasma control: QUBO/QAOA actuator scheduling and quantum RL for shape control, without claimed advantage, canonical 2.91). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546940",
+  "canonical_number": "2.91",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "1.20",
+    "0.48",
+    "2.5",
+    "2.0",
+    "26.49",
+    "0.49",
+    "1.318",
+    "5.44",
+    "8.78",
+    "10.73",
+    "23",
+    "61",
+    "125",
+    "414",
+    "5.5",
+    "1.2",
+    "1.8",
+    "0.03",
+    "292",
+    "0.90",
+    "0.95",
+    "1.6",
+    "12",
+    "16",
+    "24",
+    "120",
+    "2029",
+    "2035",
+    "11",
+    "19",
+    "0.27",
+    "17"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The 50-row resource table, the depth p=3, the 8 T on-axis field and generic small integers are too generic for a substring match and are intentionally lightly represented in require_present.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L1-A21", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-SX-06", "note": "fusion gain at the design point"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-SX-06", "note": "fusion power at the design point"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "BR-SX-06", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "BR-SX-06", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "BR-SX-06", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "BR-SX-06", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "BR-SX-06", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "BR-SX-06", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "BR-SX-06", "note": "centrepost peak field; a distinct magnet from the burner plug coil"},
+    "Ip_band": {"value": "8.78 to 10.73", "unit": "MA", "gate": "KX-L1-A21", "note": "validated plasma-current band across q95 3.3 to 2.7; brackets the 9.66 MA anchor"}
+  },
+  "burner_distinct": {
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "BR-SX-06", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost"},
+    "eta_DEC_design": {"value": 0.70, "unit": "-", "gate": "BR-SX-06", "note": "direct-energy-conversion design efficiency at which Q_E 1.318 is stated"},
+    "eta_DEC": {"value": 0.49, "unit": "-", "gate": "BR-SX-06", "note": "conservative floor of the direct-energy-conversion efficiency of the distinct burner product"},
+    "Q_E": {"value": 1.318, "unit": "-", "gate": "BR-SX-06", "note": "engineering gain of the distinct burner product, at the 0.70 DEC design basis"},
+    "f_n": {"value": 5.44, "unit": "%", "gate": "BR-SX-06", "note": "neutron fraction of the distinct burner product; cited only to keep the two magnets separate"}
+  },
+  "qubo_footprint": {
+    "logical_design": {"value": "23 to 61", "unit": "logical qubits", "gate": "KX-L3-A6", "note": "design-scale QAOA logical-qubit range for the three breeder QUBOs; physical count 2 d^2 per logical, at least 414 to 1,098 at d = 3"},
+    "fleet_logical": {"value": 125, "unit": "logical qubits", "gate": "KX-L3-A6", "note": "fleet / long-horizon scale"},
+    "tcount_design_lo": {"value": "5e3", "unit": "T-gates", "gate": "KX-L3-A3", "note": "design-scale QAOA T-count, low end"},
+    "tcount_design_hi": {"value": "5.5e7", "unit": "T-gates", "gate": "KX-L3-A3", "note": "design-scale QAOA T-count, high end"},
+    "tcount_fleet_qaoa": {"value": "1e5", "unit": "T-gates", "gate": "KX-L3-A3", "note": "fleet QAOA heuristic T-count"}
+  },
+  "resource_boundary": {
+    "grover_iters_fleet": {"value": "1.8e18", "unit": "oracle calls", "gate": "KX-L3-A6", "note": "Grover / Durr-Hoyer iteration count at n=120, 1.6*sqrt(2^120), sequential by construction"},
+    "grover_tcount_fleet": {"value": "1.2e23", "unit": "T-gates", "gate": "KX-L3-A6", "note": "fleet-scale Grover minimum-finder non-Clifford budget; a resource boundary, not a route"},
+    "dh_prefactor": {"value": 1.6, "unit": "-", "gate": "KX-L3-A6", "note": "Durr-Hoyer iteration prefactor in 1.6*sqrt(2^n)"},
+    "surface_overhead": {"value": "2 d^2", "unit": "physical per logical", "gate": "KX-L3-A6", "note": "rotated planar surface-code footprint per logical qubit"}
+  },
+  "crossover": {
+    "n_lo": {"value": 12, "unit": "variables", "gate": "BR-SX-06", "note": "exact-to-heuristic crossover, low end"},
+    "n_hi": {"value": 16, "unit": "variables", "gate": "BR-SX-06", "note": "exact-to-heuristic crossover, high end"},
+    "walltime_lo": {"value": 0.03, "unit": "s", "gate": "BR-SX-06", "note": "fastest design-scale exact enumeration wall time"},
+    "walltime_hi": {"value": 292, "unit": "s", "gate": "BR-SX-06", "note": "slowest design-scale exact enumeration wall time"},
+    "verification_wall": {"value": 24, "unit": "variables", "gate": "BR-SX-06", "note": "statevector verification wall; above it optimality is unverifiable"},
+    "fleet_n": {"value": 120, "unit": "variables", "gate": "BR-SX-06", "note": "largest instance posed; classical SA matches or beats QAOA to here"},
+    "statevector_n24": {"value": 0.27, "unit": "GB", "gate": "BR-SX-06", "note": "noiseless statevector memory at n=24 in double precision"},
+    "statevector_n30": {"value": 17, "unit": "GB", "gate": "BR-SX-06", "note": "noiseless statevector memory at n=30 in double precision"}
+  },
+  "qaoa": {
+    "depth": {"value": 3, "unit": "-", "gate": "KX-L3-A3", "note": "QAOA ansatz depth p=3"},
+    "ratio_lo": {"value": 0.90, "unit": "-", "gate": "BR-SX-06", "note": "QAOA approximation ratio plateau, low end"},
+    "ratio_hi": {"value": 0.95, "unit": "-", "gate": "BR-SX-06", "note": "QAOA approximation ratio plateau, high end"}
+  },
+  "roadmap": {
+    "nisq_now": {"value": "23 to 61 logical", "unit": "-", "gate": "KX-L3-A7", "note": "design-scale QUBOs encode on NISQ hardware now but are classically dominated"},
+    "ft_window_year": {"value": 2029, "unit": "year", "gate": "KX-L3-A7", "note": "early fault-tolerant window, plus or minus 2 years; the quantum-RL benchmark gate opens here"},
+    "ft_window_logical": {"value": "11 to 19", "unit": "logical qubits", "gate": "KX-L3-A7", "note": "linear-kinetics-scale early fault-tolerant problems"},
+    "ft_window_tcount": {"value": "2e5 to 1.5e6", "unit": "T-gates", "gate": "KX-L3-A7", "note": "early fault-tolerant T-count window"},
+    "large_ftqc_year": {"value": 2035, "unit": "year", "gate": "KX-L3-A7", "note": "large fault-tolerant computation stays on the far side of 2035"},
+    "fleet_grover_never": {"value": "1.8e18", "unit": "iterations", "gate": "KX-L3-A7", "note": "fleet-scale Grover QUBO never practical"}
+  },
+  "codes": {
+    "qaoa_sim": {"value": "Qiskit on a GPU statevector backend", "note": "QAOA circuit simulation, amplitude-parallel kernels; a GPU tensor-network backend cross-checks shallow-circuit expectation values"},
+    "classical": {"value": "simulated annealing and exact enumeration", "note": "GPU multi-restart Metropolis simulated annealing baseline; exact enumeration ground truth for n <= 24"},
+    "equilibrium": {"value": "free-boundary Grad-Shafranov solver", "note": "shape-response Jacobian M for the control QUBO; negative-triangularity transport from nonlinear gyrokinetics"},
+    "resource": {"value": "resource-recomputation harness", "note": "deterministic recomputation of the Durr-Hoyer and Fowler surface-code footprints; 50 rows recomputed (KX-L3-A6)"}
+  },
+  "deferred_items": {
+    "gate": "KX-L3-A7",
+    "note": "The quantum-advantage benchmark is a pre-registered negative and stands as such. The single genuinely open item is that variational quantum reinforcement learning for shape and vertical-position control has an encoding and an acceptance test but not yet a head-to-head result against the classical controller; that confirming comparison is gated on early fault-tolerant hardware availability (about 2029, plus or minus 2 years) and on the policy circuit surviving the barren-plateau regime at the relevant qubit count. Until then the classical controller remains the sole authority on the control critical path and the control-barrier safety filter is inviolate."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546939",
+    "10.5281/zenodo.24546942",
+    "10.5281/zenodo.24546929",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546920",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546910",
+    "10.5281/zenodo.24546819"
+  ]
+}

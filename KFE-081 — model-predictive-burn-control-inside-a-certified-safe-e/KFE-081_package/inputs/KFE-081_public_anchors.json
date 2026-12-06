@@ -1,0 +1,295 @@
+{
+  "_comment": "KFE-081 frozen public-canon anchor deck (model-predictive burn control inside a certified safe envelope: a reference-governor MPC bounded by a control-barrier-function safety clamp, canonical 2.74). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546908",
+  "canonical_number": "2.74",
+  "require_present": [
+    "3.076",
+    "85.04",
+    "9.66",
+    "1.532",
+    "8.0",
+    "16.84",
+    "2.0",
+    "1.20",
+    "2.5",
+    "0.358",
+    "16.06",
+    "3.5",
+    "4.200",
+    "3.500",
+    "1.061",
+    "1.250",
+    "0.5",
+    "4.279",
+    "3000",
+    "150,000",
+    "0.301",
+    "0.9983",
+    "0.088",
+    "1.318"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The disturbance bound, the horizon length and the stage weights are too generic for a substring match and are intentionally omitted from require_present.",
+  "design_point_anchor": {
+    "Q": {
+      "value": 3.076,
+      "unit": "-",
+      "gate": "BR-L1-A1",
+      "note": "fusion gain at the breeder design point (reduced-order 3.0763)"
+    },
+    "P_fus": {
+      "value": 85.04,
+      "unit": "MW",
+      "gate": "BR-L1-A1",
+      "note": "fusion power"
+    },
+    "I_p": {
+      "value": 9.66,
+      "unit": "MA",
+      "gate": "BR-L1-A1",
+      "note": "plasma current"
+    },
+    "beta_N_0": {
+      "value": 1.532,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "design-point normalised pressure; well inside the cap"
+    },
+    "B_0": {
+      "value": 8.0,
+      "unit": "T",
+      "gate": "BR-L1-A1",
+      "note": "on-axis field"
+    },
+    "B_centrepost": {
+      "value": 16.84,
+      "unit": "T",
+      "gate": "BR-L1-A1",
+      "note": "peak centrepost field (shared design anchor)"
+    },
+    "R_0": {
+      "value": 1.2,
+      "unit": "m",
+      "gate": "BR-L1-A1",
+      "note": "major radius"
+    },
+    "kappa": {
+      "value": 2.0,
+      "unit": "-",
+      "gate": "BR-L1-A1",
+      "note": "elongation"
+    },
+    "delta": {
+      "value": -0.3,
+      "unit": "-",
+      "gate": "BR-L1-A1",
+      "note": "negative-triangularity regime"
+    },
+    "A": {
+      "value": 2.5,
+      "unit": "-",
+      "gate": "BR-L1-A1",
+      "note": "aspect ratio"
+    },
+    "tau_E": {
+      "value": 0.358,
+      "unit": "s",
+      "gate": "BR-L1-A1",
+      "note": "energy confinement time at the anchor"
+    },
+    "H98": {
+      "value": 1.0,
+      "unit": "-",
+      "gate": "BR-L1-A1",
+      "note": "confinement multiplier at the anchor; the control actuator u"
+    },
+    "W": {
+      "value": 16.06,
+      "unit": "MJ",
+      "gate": "BR-L1-A1",
+      "note": "plasma stored energy"
+    }
+  },
+  "safe_set": {
+    "beta_N_cap": {
+      "value": 3.5,
+      "unit": "-",
+      "gate": "BR-L2-A19",
+      "note": "no-wall normalised-pressure cap; the barrier h = 3.5 - beta_N"
+    },
+    "class_K_gain": {
+      "value": 2.0,
+      "unit": "s^-1",
+      "gate": "KX-L1-A13",
+      "note": "linear class-K gain alpha in the barrier condition hdot >= -alpha h"
+    },
+    "drive_normalisation": {
+      "value": 4.279,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "drive gain fixing the design point as an equilibrium at nominal actuation"
+    }
+  },
+  "certified_clamp": {
+    "unclamped_max_beta_N": {
+      "value": 4.2,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "greedy unclamped controller (u 1.25) overshoots the cap"
+    },
+    "unclamped_min_h": {
+      "value": -0.7,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "barrier margin goes negative (outside the safe set)"
+    },
+    "unclamped_violations": {
+      "value": "50 of 100",
+      "unit": "-",
+      "gate": "KX-L1-A13"
+    },
+    "clamped_max_beta_N": {
+      "value": 3.5,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "CBF-clamped controller holds the cap exactly"
+    },
+    "clamped_min_h": {
+      "value": 0.0,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "barrier rides the boundary, non-negative"
+    },
+    "clamped_violations": {
+      "value": "0 of 100",
+      "unit": "-",
+      "gate": "KX-L1-A13"
+    },
+    "applied_control_lo": {
+      "value": 1.061,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "boundary-holding confinement command once the barrier binds"
+    },
+    "applied_control_hi": {
+      "value": 1.25,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "the nominal greedy command u = H98"
+    },
+    "actuator_floor": {
+      "value": 0.5,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "never approached; the certificate is not authority-limited on this sequence"
+    }
+  },
+  "monte_carlo": {
+    "requests_presented": {
+      "value": "3000 of 3000",
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "adversarial over-limit request u_req = 2.4 u_max per 50-step episode"
+    },
+    "escapes": {
+      "value": 0,
+      "unit": "-",
+      "gate": "KX-L1-A13"
+    },
+    "closed_loop_steps": {
+      "value": "150,000",
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "3000 episodes of 50 steps each (1.5 x 10^5)"
+    },
+    "min_margin": {
+      "value": 0.301,
+      "unit": "-",
+      "gate": "KX-L1-A13",
+      "note": "barrier margin h = 3.5 - beta_N stays non-negative across the campaign"
+    }
+  },
+  "transport_predictor": {
+    "R2": {
+      "value": 0.9983,
+      "unit": "-",
+      "gate": "BR-L2-A12",
+      "note": "held-out goodness-of-fit of the ridge degree-three surrogate in Q"
+    },
+    "RMSE": {
+      "value": 0.088,
+      "unit": "-",
+      "gate": "BR-L2-A12",
+      "note": "held-out root-mean-square error in Q over 100 samples; recovers the anchor Q 3.0763"
+    }
+  },
+  "latency_budget": {
+    "L1_WCET": {
+      "value": "<= 50",
+      "unit": "us",
+      "gate": "KX-L1-A13",
+      "note": "fast-loop worst-case execution time; no hypervisor, no garbage collection"
+    },
+    "cbf_slot": {
+      "value": "<= 10",
+      "unit": "us",
+      "gate": "KX-L1-A13",
+      "note": "hardware-enforced, non-preemptible CBF projection slot"
+    },
+    "mpc_step": {
+      "value": "5 to 50",
+      "unit": "ms",
+      "gate": "KX-L1-A13",
+      "note": "deliberative-tier receding-horizon solve, non-blocking"
+    },
+    "shadow_lead": {
+      "value": "50 to 100",
+      "unit": "ms",
+      "gate": "KX-L1-A13",
+      "note": "predictive-twin shadow leads the plant"
+    }
+  },
+  "burner_crossref": {
+    "Q_E": {
+      "value": 1.318,
+      "unit": "-",
+      "gate": "BR-L1-A1",
+      "note": "the D-3He tandem-mirror burner energy-gain set-point; the identical MPC/CBF formulation transfers, swapping only the plant and actuators"
+    }
+  },
+  "codes": {
+    "controller": {
+      "value": "KRONOS_TOOLKIT CBF safety clamp (closed-form separable projection) and receding-horizon MPC",
+      "note": "single closed-form division per step for the scalar clamp; the MPC is a convex QP in the actuator increments"
+    },
+    "qp_solver": {
+      "value": "warm-started operator-splitting / parametric active-set QP solver (OSQP-class)",
+      "note": "solves the receding-horizon problem within the control period"
+    },
+    "balance": {
+      "value": "Kronos Toolkit reduced-order power and particle balance",
+      "note": "reproduces the design point Q 3.0763, P_fus 85.04 MW, I_p 9.66 MA"
+    },
+    "transport": {
+      "value": "nonlinear CGYRO gyrokinetics + ridge degree-three surrogate",
+      "note": "the confinement response over the operating box, distilled to a fast inference model"
+    }
+  },
+  "honest_findings": {
+    "gate": "KX-L1-A13 / BR-L2-A12",
+    "note": "The demonstrated result is the safety half of the guarantee: the CBF clamp renders {beta_N <= 3.5} forward-invariant (0 of 100 against 50 of 100) and intercepts 3000 of 3000 adversarial requests with 0 escapes, with a demonstrated R2 0.9983 transport predictor. The model-predictive burn layer, the reference governor and the actuator-management ring are specified against explicit acceptance criteria and validated on the reduced-order twin; the one open engineering item is the hardware-in-the-loop extension of the identical barrier condition to the coupled multi-actuator plant."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546906",
+    "10.5281/zenodo.24546907",
+    "10.5281/zenodo.24546910",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546750"
+  ]
+}

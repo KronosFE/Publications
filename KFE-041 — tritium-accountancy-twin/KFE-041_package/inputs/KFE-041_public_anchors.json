@@ -1,0 +1,112 @@
+{
+  "_comment": "KFE-041 frozen public-canon anchor deck (a real-time tritium-accountancy twin for a compact spherical-tokamak breeder: in-vessel inventory, retention, and self-sufficiency bookkeeping, canonical 2.34). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546847",
+  "canonical_number": "2.34",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "85.04",
+    "3.076",
+    "4.769",
+    "12.32",
+    "5.16",
+    "0.082",
+    "6.00",
+    "1.000000",
+    "8.8",
+    "0.42",
+    "1.62",
+    "3.82",
+    "1.002",
+    "2.38",
+    "9.54",
+    "1.07",
+    "675",
+    "10.9"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12", "note": "minor radius a = 0.48 m" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" }
+  },
+  "fuel_cycle_balance": {
+    "burn_rate": { "value": 4.769, "unit": "kg-T/fpy", "gate": "BR-L1-A6", "note": "frozen tritium burn rate at P_fus = 85.04 MW" },
+    "tritium_half_life": { "value": 12.32, "unit": "yr", "gate": "BR-L1-A6", "note": "tritium radioactive half-life; decay constant lambda_T = ln2 / t_half" },
+    "startup_inventory_half_yr": { "value": 2.38, "unit": "kg", "gate": "BR-L1-A6", "note": "start-up inventory for a 0.5 yr reserve horizon" },
+    "startup_inventory_one_yr": { "value": 4.77, "unit": "kg", "gate": "BR-L1-A6", "note": "start-up inventory for a 1 yr reserve horizon" },
+    "startup_inventory_two_yr": { "value": 9.54, "unit": "kg", "gate": "BR-L1-A6", "note": "start-up inventory for a 2 yr reserve horizon" },
+    "tritium_plant_startup": { "value": 1.07, "unit": "kg", "gate": "BR-SX-17", "note": "tritium-plant start-up inventory" },
+    "in_process_inventory": { "value": 675, "unit": "g", "gate": "BR-SX-17", "note": "in-process tritium inventory" },
+    "surplus_low": { "value": 1.62, "unit": "kg-T/fpy", "gate": "BR-L1-A6", "note": "breeding surplus at net TBR 1.34" },
+    "surplus_high": { "value": 3.82, "unit": "kg-T/fpy", "gate": "BR-OUT-1", "note": "breeding surplus at net TBR 1.80" },
+    "break_even_ratio": { "value": 1.002, "unit": "-", "gate": "BR-L1-A6", "note": "TBR_c = 1/(1-epsilon); the first-wall permeation loss shifts the self-sufficiency break-even ratio only to ~1.002" },
+    "consumer_net_tbr": { "value": 0.742, "unit": "-", "gate": "BR-L1-A8", "note": "as-drawn coverage-honest net TBR of the un-multiplied unit; a net consumer" },
+    "consumer_depletion_time": { "value": 1.49, "unit": "fpy", "gate": "BR-L1-A8", "note": "time a 2 kg inventory depletes to zero at the consumer net TBR; resolved by a multiplier to net TBR >= 1.05" }
+  },
+  "permeation": {
+    "flux_operating_gradient": { "value": 5.16e14, "unit": "T/m2/s", "gate": "BR-L2-A25", "note": "steady permeation flux on the operating gradient 800 to 600 K" },
+    "flux_areal_loss": { "value": 0.082, "unit": "g-T/m2/fpy", "gate": "BR-L2-A25", "note": "operating-gradient permeation loss per unit first-wall area per full-power year" },
+    "permeated_fraction_low": { "value": 0.00052, "unit": "%", "gate": "BR-L2-A25", "note": "lower bound of the fraction of the implanted flux that permeates" },
+    "permeated_fraction_high": { "value": 0.00060, "unit": "%", "gate": "BR-L2-A25", "note": "upper bound of the permeated fraction; ~99.9995% re-emitted" },
+    "flux_isothermal": { "value": 6.00e14, "unit": "T/m2/s", "gate": "BR-L2-A25", "note": "isothermal steady permeation flux, identical at 600 / 700 / 800 K; diffusion-limited and temperature-independent" },
+    "linear_law_coefficient": { "value": 6.0e-6, "unit": "-", "gate": "BR-L2-A25", "note": "J = 6.0e-6 times the implantation flux phi; phi = 1e21 gives J = 6.00e15" },
+    "series_resistance_ratio": { "value": 0.999997, "unit": "-", "gate": "BR-L2-A25", "note": "two-layer series-resistance ratio R_p; tungsten-diffusion-limited, Eurofer negligible" },
+    "first_wall_integrated_low": { "value": 8, "unit": "g-T/fpy", "gate": "BR-L2-A25", "note": "first-wall-integrated permeation, low side (~100 m2 wall)" },
+    "first_wall_integrated_high": { "value": 10, "unit": "g-T/fpy", "gate": "BR-L2-A25", "note": "first-wall-integrated permeation, high side" }
+  },
+  "inventory": {
+    "retained_operating_gradient_areal": { "value": 8.8, "unit": "ug/m2", "gate": "BR-L2-A25", "note": "retained in-wall inventory on the operating gradient; 1.75e18 T/m2; near the hot end" },
+    "retained_operating_gradient": { "value": 1.75e18, "unit": "T/m2", "gate": "BR-L2-A25", "note": "retained inventory on the operating gradient" },
+    "retained_cold_bound_areal": { "value": 0.42, "unit": "mg/m2", "gate": "BR-L2-A25", "note": "retained inventory in the cold 600 K isothermal bound; 8.38e19 T/m2" },
+    "retained_cold_bound": { "value": 8.38e19, "unit": "T/m2", "gate": "BR-L2-A25", "note": "retained inventory in the cold 600 K bound; tungsten traps fill" },
+    "retained_700K": { "value": 6.2e18, "unit": "T/m2", "gate": "BR-L2-A25", "note": "retained inventory at isothermal 700 K" },
+    "retained_800K": { "value": 9.5e17, "unit": "T/m2", "gate": "BR-L2-A25", "note": "retained inventory at isothermal 800 K; about 4.8 ug/m2; hot-wall minimum" },
+    "breakthrough_low": { "value": 30, "unit": "s", "gate": "BR-L2-A25", "note": "breakthrough time at the hot end (29 s at 800 K)" },
+    "breakthrough_high": { "value": 190, "unit": "s", "gate": "BR-L2-A25", "note": "breakthrough time at the cold bound (192 s at 600 K)" },
+    "retained_wall_total_operating": { "value": 0.9, "unit": "mg", "gate": "BR-L2-A25", "note": "retained wall inventory over the whole 100 m2 first wall on the operating gradient; rises to ~42 mg in the cold bound" }
+  },
+  "product_holdup_ledger": {
+    "ceramic_in_process": { "value": 4.8, "unit": "g", "gate": "BR-CX-17", "note": "in-process ceramic tritium inventory; bred product, not waste" },
+    "he_purge_recovery": { "value": 98, "unit": "%", "gate": "BR-CX-17", "note": "helium-purge extraction recovery fraction" },
+    "pebble_residence": { "value": 10.9, "unit": "h", "gate": "BR-CX-17", "note": "pebble residence time for the helium-purge recovery" }
+  },
+  "wall_stack": {
+    "tungsten_thickness": { "value": 0.5, "unit": "mm", "gate": "BR-L2-A25", "note": "tungsten armour thickness; plasma-facing, rate-limiting layer" },
+    "eurofer_thickness": { "value": 2, "unit": "mm", "gate": "BR-L2-A25", "note": "Eurofer97-class steel backing thickness" },
+    "nodes": { "value": 573, "unit": "-", "gate": "BR-L2-A25", "note": "continuous Lagrange (P1) finite-element nodes, graded to the surface and interface" }
+  },
+  "codes": {
+    "transport": { "value": "FESTIM / FEniCS", "note": "open-source finite-element hydrogen-transport code; McNabb-Foster diffusion-trapping with a conservative Sieverts chemical-potential interface" },
+    "material_db": { "value": "h-transport-materials", "note": "open database of hydrogen-transport properties (Frauenfelder tungsten; Ogorodnikova-class traps; Montupet-Leblond Eurofer97)" },
+    "verification": { "value": "analytic two-layer series-resistance solution", "note": "exact steady limit; the TMAP verification suite's own reference. A TMAP8 code-to-code cross-check is scoped and open." },
+    "neutron_source": { "value": "OpenMC + DAGMC on ENDF/B-VIII.0", "note": "upstream 14 MeV source and net TBR for the plant balance" },
+    "activation": { "value": "ALARA / PyNE / pypact", "note": "breeder-zone activation inventory behind the product-versus-holdup separation (BR-L2-A23)" },
+    "estimator": { "value": "Kalman / observer recursion", "note": "the accountancy filter over the plant tritium balance" }
+  },
+  "deferred_strengthening": {
+    "gate": "BR-L2-A25 / BR-034 / BR-081",
+    "note": "Two honest gates are carried openly. First, the FESTIM solve omits neutron-damage traps, so the retained inventory is a lower bound; irradiation-induced traps in tungsten can raise it by one to two orders of magnitude as displacement damage accumulates, and the twin carries a damage-dependent trap population that grows with fluence. The steady permeation loss is unaffected, because traps delay the flux but do not change its steady value. Second, the independent verification of the loss term is analytic rather than a second code: a TMAP8 code-to-code cross-check is scoped but the local build was incomplete, and is recorded as an open cross-code item. The twin modules (BR-034 real-time accountancy, BR-081 in-vessel inventory estimator, BR-084/085 corrosion and waste-classification monitors) are pre-registered targets gated to close to safeguards tolerance."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546825",
+    "10.5281/zenodo.24546844",
+    "10.5281/zenodo.24546868",
+    "10.5281/zenodo.24546907",
+    "10.5281/zenodo.24546836",
+    "10.5281/zenodo.24546966"
+  ]
+}

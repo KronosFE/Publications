@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="7a51d8121175eb4a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF Alpha-Channeling in a D–³He Tandem-Mirror Burner: Raising the Recoverable Charged-Particle Fraction from 8% Toward 80%, Kronos Fusion Energy</title>
+<meta name="description" content="In a D–³He tandem-mirror burner almost all of the released energy is born as fast, mirror-trapped charged particles, and how those products are disposed of sets the recirculating power that gates the engineering gain. RF alpha-channeling is a resonant wave that takes energy from a fusion product, hands it to the fuel ions, and diffuses the spent ash toward the loss boundary. Formalised as a bounce-averaged Fokker-Planck problem closed by a quasilinear cyclotron-resonant operator and evaluated at the frozen M-45 burner point, a reduced kinetic solve raises the recoverable charged fraction from a collisional baseline near 8 percent to about 80 percent and recovers up to 195 MW into the confined fuel ions, enough to cover the 40 to 110 MW plug-localised warm-fill RF cost with margin, while a full-volume warm fill of about 3.7 GW is energetically precluded. The Fisch-Rax coupling makes channeling a bounded lever that leaves the plug-gated engineering gain Q_E 1.318 untouched. Burner (Aegis). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="RF Alpha-Channeling in a D–³He Tandem-Mirror Burner, Kronos Fusion Energy">
+<meta property="og:description" content="A bounded power lever for the D–³He burner: RF alpha-channeling raises the recoverable charged fraction from about 8 percent to 80 percent and recovers up to 195 MW into the fuel ions, covering the plug-localised RF cost, while the plug-gated engineering gain Q_E 1.318 is untouched.">
+<meta property="og:image" content="KFE-060_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="RF Alpha-Channeling in a D–³He Tandem-Mirror Burner: Raising the Recoverable Charged-Particle Fraction from 8% Toward 80%">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546871">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546871">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Alpha channeling; ICRF heating; Quasilinear diffusion; Fisch-Rax coupling; Tandem mirror; Magnetic mirror; Fokker-Planck kinetics; D-3He fuel cycle; Recirculating power; Direct energy conversion; Recoverable charged fraction; Low-neutron fusion; Advanced fuel">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"RF Alpha-Channeling in a D–³He Tandem-Mirror Burner: Raising the Recoverable Charged-Particle Fraction from 8% Toward 80%",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546871",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+/* display equations: centred, emphasised, no external dependency */
+.prose p.eqn{text-align:center;font-size:1.08em;color:var(--head);margin:14px 0;
+  font-family:"Cambria Math",Georgia,"Times New Roman",serif;letter-spacing:.01em}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h3m4 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h1m6 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h3m1 0h2m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m1 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h3m2 0h3m-26 1h4m4 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h2m-26 1h3m1 0h1m1 0h3m1 0h1m2 0h4m1 0h1m1 0h1m-23 1h2m1 0h3m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-26 1h2m1 0h2m1 0h1m2 0h2m1 0h4m3 0h1m2 0h2m4 0h1m-29 1h4m3 0h1m1 0h4m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-29 1h1m1 0h1m2 0h2m2 0h3m3 0h1m5 0h1m1 0h4m-27 1h1m1 0h3m3 0h2m4 0h1m4 0h1m6 0h1m1 0h1m-28 1h2m1 0h3m2 0h2m4 0h3m1 0h1m5 0h2m-27 1h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h2m1 0h1m2 0h2m7 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m2 0h1m3 0h2m2 0h3m1 0h1m2 0h1m2 0h3m-24 1h1m4 0h2m1 0h3m3 0h4m2 0h5m1 0h3m-21 1h2m1 0h1m2 0h7m3 0h2m-26 1h7m2 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h2m1 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m4 0h7m-28 1h1m5 0h1m4 0h1m1 0h3m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m4 0h2m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror RF alpha-channeling</div>
+  <h1 class="cover-title">RF Alpha-Channeling in a D–³He Tandem-Mirror Burner</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.53</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546871</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror RF alpha-channeling</div>
+  <h1 class="title">RF Alpha-Channeling in a D–³He Tandem-Mirror Burner</h1>
+  <p class="claim">In a D–³He tandem-mirror burner almost all of the released energy is born as fast, mirror-trapped
+    charged particles, and how those products are disposed of sets the recirculating power that gates the engineering
+    gain. <em>RF alpha-channeling is a resonant wave that removes energy from a fusion product, hands it to the fuel
+    ions, and diffuses the spent ash toward the loss boundary through the same interaction. Formalised as a
+    bounce-averaged Fokker-Planck problem closed by a quasilinear cyclotron-resonant operator, and evaluated at the
+    frozen M-45 burner point (T<sub>i</sub> = 90 keV, n<sub>e</sub> = 2.6 &#215; 10<sup>20</sup> m<sup>&#8722;3</sup>,
+    x<sub>³He</sub> = 0.30, mirror-throat field B<sub>m</sub> = 17 T, central-cell field B<sub>0c</sub> = 5.50 T,
+    effective mirror ratio R<sub>mc</sub> = 4.61), a reduced kinetic solve raises the recoverable charged fraction from
+    a collisional baseline near 8% to about 80% and recovers up to 195 MW into the confined fuel ions, enough to cover
+    the 40 to 110 MW plug-localised warm-fill RF cost with margin. The Fisch-Rax coupling &#916;E/&#916;&#968; =
+    &#969;/n that makes ash removal automatic also caps the reach of the lever, so channeling is a bounded upside: it
+    eases the recirculating burden inside the plug gate without changing it, and the design-point engineering gain
+    Q<sub>E</sub> = 1.318 is untouched. The ledger closes only under plug localisation; a full-volume warm fill of about
+    3.7 GW is energetically precluded.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge burner">Burner · Aegis</span>
+    <span class="badge burner">D–³He tandem mirror · low-neutron</span>
+    <span class="badge cross">Bounded lever · Q<sub>E</sub> 1.318 untouched</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.53</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546871</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645712</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the loss is that the fast D–³He fusion products, a 3.67 mega-electron-volt alpha and a 14.68 mega-electron-volt proton born in the central cell, slow down collisionally so that only about eight percent of their energy is usefully recoverable by the confined fuel ions, the rest leaking through the loss cone; the lever is RF alpha-channeling, a resonant wave obeying the Fisch-Rax coupling delta E over delta psi equals omega over n, which removes energy from the alpha and pushes the spent ash toward the loss cone through the same interaction, a bounded lever; and the result is that the recoverable charged fraction rises to about eighty percent and recovers up to 195 megawatts into the fuel ions, covering the 40 to 110 megawatt plug-localised radio-frequency cost while a full-volume fill of about 3.7 gigawatts is precluded, leaving the plug-gated engineering gain Q_E 1.318 untouched.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the loss -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE LOSS · FAST PRODUCTS SLOW DOWN</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">D + ³He &#8594; p (14.68 MeV) + &#945; (3.67 MeV)</text>
+          <!-- birth shell -->
+          <circle cx="118" cy="104" r="8" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="118" y="107" text-anchor="middle" class="val" font-size="7.5" fill="#9b2f6e">&#945;</text>
+          <!-- drag arrows to electrons / loss cone -->
+          <path d="M110 98 L70 74" stroke="#9aa6b6" stroke-width="1.3" fill="none"/>
+          <path d="M70 74 l7 0.5 -2.5 6.5 z" fill="#9aa6b6"/>
+          <text x="52" y="66" class="lbl" font-size="7.5">electron drag</text>
+          <path d="M126 110 L176 140" stroke="#9aa6b6" stroke-width="1.3" fill="none"/>
+          <path d="M176 140 l-7 -1 2 6.5 z" fill="#9aa6b6"/>
+          <text x="150" y="158" class="lbl" font-size="7.5">loss-cone leak</text>
+          <path d="M110 112 L70 140" stroke="#9aa6b6" stroke-width="1.3" fill="none"/>
+          <path d="M70 140 l7 -1 -1 6.5 z" fill="#9aa6b6"/>
+          <!-- recoverable bar -->
+          <rect x="24" y="178" width="188" height="16" rx="3" fill="#eef1f6" stroke="#c9d2e0"/>
+          <rect x="24" y="178" width="15" height="16" rx="3" fill="#b8882e"/>
+          <text x="118" y="190" text-anchor="middle" class="val" font-size="9" fill="#1b2431">recoverable &#8776; 8%</text>
+          <text x="118" y="210" text-anchor="middle" class="lbl" font-size="8">classical split: F&#7522; = 0.748 to ions</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the lever -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE LEVER · RESONANT CHANNELING</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="200" height="30" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="33" text-anchor="middle" class="lbl" font-size="8.5">plug-localised ICRF wave (&#969;, k, n)</text>
+          <text x="116" y="44" text-anchor="middle" class="lbl" font-size="7.5">resonance &#969; &#8722; k&#8741;v&#8741; = n&#937;&#7506;</text>
+          <path d="M116 50 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="24" y="62" width="184" height="46" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="116" y="80" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">&#916;E/&#916;&#968; = &#969;/n</text>
+          <text x="116" y="96" text-anchor="middle" class="lbl" font-size="8">Fisch-Rax energy-position coupling</text>
+          <path d="M116 108 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="24" y="120" width="184" height="24" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="136" text-anchor="middle" class="lbl" font-size="8">energy &#8594; fuel ions · ash &#8594; loss cone</text>
+          <rect x="40" y="154" width="152" height="34" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="116" y="170" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">a bounded lever</text>
+          <text x="116" y="182" text-anchor="middle" class="lbl" font-size="8">capped by the resonant phase space</text>
+          <text x="116" y="204" text-anchor="middle" class="lbl" font-size="8">eases recirculation inside the plug gate</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · A BOUNDED UPSIDE</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="208" height="34" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="35" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">F_rec: 8% &#8594; 80%</text>
+          <text x="120" y="48" text-anchor="middle" class="lbl" font-size="8">up to 195 MW into the fuel ions</text>
+          <text x="16" y="74" class="lbl" font-size="9">plug-localised cost <tspan class="val" fill="#1e3a6a">40 to 110 MW</tspan></text>
+          <text x="16" y="90" class="lbl" font-size="9">recovery covers it <tspan class="val" fill="#2f6b43">with margin</tspan></text>
+          <text x="16" y="106" class="lbl" font-size="9">neutron fraction <tspan class="val" fill="#1e3a6a">f_n 5.44%</tspan></text>
+          <line x1="16" y1="118" x2="224" y2="118" class="limline"/>
+          <text x="16" y="136" class="lbl" font-size="8.5" fill="#9b2f6e">the honest gate</text>
+          <rect x="16" y="144" width="208" height="40" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="120" y="160" text-anchor="middle" class="lbl" font-size="8">full-volume fill &#8776; 3.7 GW is precluded;</text>
+          <text x="120" y="172" text-anchor="middle" class="lbl" font-size="8">closes only under plug localisation</text>
+          <rect x="16" y="190" width="208" height="18" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="120" y="202" text-anchor="middle" class="val" font-size="8.5" fill="#12233f">plug gate sets Q&#8337; 1.318, untouched</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The channeling case in three steps. The <b>loss</b>: the fast D–³He
+    products, a <b>3.67 MeV</b> alpha and a <b>14.68 MeV</b> proton, slow down collisionally, and in a mirror the heated
+    background is only partially confined, so the usefully recoverable charged fraction is near <b>8%</b> even though the
+    classical ion-heating fraction is F<sub>i</sub> = <b>0.748</b>. The <b>lever</b>: a plug-localised ICRF wave on the
+    cyclotron resonance obeys the Fisch-Rax coupling &#916;E/&#916;&#968; = <b>&#969;/n</b>, which removes energy from the
+    alpha and drives the spent ash toward the loss cone through the same interaction, a bounded lever that eases the
+    recirculating burden inside the plug gate. The <b>result</b>: the recoverable charged fraction rises to about
+    <b>80%</b> and recovers up to <b>195 MW</b> into the confined fuel ions, covering the <b>40 to 110 MW</b>
+    plug-localised warm-fill RF cost, while a full-volume fill of about <b>3.7 GW</b> is precluded and the plug-gated
+    engineering gain Q<sub>E</sub> = <b>1.318</b> is untouched.
+    <span class="chart-note">Alt text: a three-panel diagram, the collisional loss leaving about 8 percent recoverable;
+    the Fisch-Rax resonant channeling lever delta-E over delta-psi equals omega over n; and the result, 80 percent
+    recoverable and up to 195 megawatts recovered against a 40 to 110 megawatt plug-localised cost, with a full-volume
+    3.7 gigawatt fill precluded and Q_E 1.318 untouched.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">The Kronos burner runs on a clean fuel, deuterium and helium-3, that releases
+    almost all of its energy as fast charged particles rather than as neutrons. Those particles are born deep inside the
+    machine, and the question that decides how well the burner performs is what happens to their energy next. Left alone,
+    a fast particle simply bumps into the background plasma and shares its energy around, and in an open mirror machine a
+    lot of that shared energy leaks out the ends before it does any good, so only a small slice, about eight parts in a
+    hundred, ends up usefully heating the fuel. The rest has to be replaced by power you put back in, and that
+    replacement is the overhead that eats into the machine's output. This paper studies a way to recover much of that
+    lost slice. The idea, worked out decades ago by Fisch and Rax and developed for mirror machines, is to shine a
+    carefully tuned radio wave on the fast particles. On resonance the wave does two useful things at once: it pulls
+    energy out of the fast particle and hands it to the fuel, and it nudges the now-spent particle out through the end,
+    clearing it away like ash from a fire. The same physics that pulls the energy out also pushes the ash out, which is
+    what makes the trick clean. Running the numbers on a verified model of the burner, the recoverable slice rises from
+    about eight percent to about eighty percent, worth as much as 195 megawatts put back into the fuel. That is a real
+    gain, but a bounded one, and we are careful to say so. It only pays for itself when the wave is confined to the small
+    plug region at each end; trying to drive the whole machine this way would cost about 3.7 gigawatts, far more than it
+    returns, and is ruled out. And it does not change the thing that actually makes the machine work, which is the
+    electrical plug at each end: the headline engineering gain stays exactly where the plug sets it. No channeling
+    antenna has been built yet, so this is a modelled result with one clear next step, a real wave-launcher design, and
+    we keep that honest throughout.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Recoverable charged fraction: baseline / channeled</td><td>&#8776;<b>8%</b> / &#8776;<b>80%</b></td><td>BU-L2-A8</td></tr>
+      <tr><td>Channeled recovery into fuel ions (up to / at &#954;=4)</td><td><b>195 MW</b> / 86 MW</td><td>BU-L2-A8</td></tr>
+      <tr><td>Plug-localised warm-fill RF: full balance / injection only</td><td><b>40 to 110 MW</b> / 16 to 47 MW</td><td>BU-L2-A8</td></tr>
+      <tr><td>Full-volume warm fill (precluded)</td><td>&#8776;<b>3700 MW</b> (&#8776;85% of P<sub>fus</sub>)</td><td>BU-L2-A8</td></tr>
+      <tr><td>Critical energy / classical ion-heating fraction</td><td>E<sub>c</sub> = <b>3.68 MeV</b> / F<sub>i</sub> = <b>0.748</b></td><td>BU-L2-A8</td></tr>
+      <tr><td>D–³He products: proton / alpha / total charged</td><td><b>14.68</b> / <b>3.67</b> / <b>18.35 MeV</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Fusion power / D–³He channel power</td><td><b>4298.5 MW</b> / 3868.0 MW</td><td>BU-L1-A1</td></tr>
+      <tr><td>Neutron power / neutron fraction</td><td><b>233.95 MW</b> / f<sub>n</sub> = <b>5.44%</b></td><td>BU-L1-A1 · ENV-A4-BU</td></tr>
+      <tr><td>Ion / electron temperature</td><td>T<sub>i</sub> = <b>90 keV</b> / T<sub>e</sub> = <b>89.72 keV</b></td><td>BU-L1-A1 · KX-L1-A3-BU</td></tr>
+      <tr><td>Effective mirror ratio / loss-cone half-angle</td><td>R<sub>mc</sub> = <b>4.61</b> / &#952;<sub>lc</sub> = <b>27.77°</b></td><td>KX-L1-A2 · SC-BU-2</td></tr>
+      <tr><td>Central-cell / mirror-throat / plug-coil field</td><td>&#8776;<b>5.5 T</b> / <b>17 T</b> / <b>26.49 T</b></td><td>SC-BU-1 · BU-L2-A8</td></tr>
+      <tr><td>D fundamental ICRF frequency (throat)</td><td>f<sub>ci</sub> = <b>128.7 MHz</b></td><td>SC-BU-2</td></tr>
+      <tr><td>Plug potential (normalised) / warm-fill fraction</td><td>&#966;<sub>i</sub> = <b>248.75 keV</b> (e&#966;<sub>i</sub>/T<sub>i</sub> = <b>2.764</b>) / f<sub>w</sub> = <b>6.25%</b></td><td>BU-L1-A1 · BU-L2-A5</td></tr>
+      <tr><td>Engineering gain (set by the plug, untouched)</td><td>Q<sub>E</sub> = <b>1.318</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Solver verification: observed order of accuracy</td><td><b>1.98</b></td><td>KX-L1-A6</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. Two distinct magnets
+    appear throughout: the 17 T mirror throat and the separate 26.49 T plug coil. The engineering gain Q<sub>E</sub> =
+    1.318 is set by the plug gate elsewhere in the program and is not changed by channeling.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The charged products of an advanced-fuel mirror are a resource, not a loss</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Governing equations: kinetics, the quasilinear RF operator, and the Fisch-Rax bounded lever</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Methods: the channeling kinetics and the GPU-HPC campaign</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The bounded lever: from 8% to about 80%</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Loss-cone geometry, the warm fill, and resonance accessibility</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The fusion power ledger and the RF budget</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Discussion, the honest gate, and conclusion</span><span class="sn">§7</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 2</span><a href="#rec-cap">The bounded power lever</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced bounce-averaged kinetic solve and its verification. <b>Honest finding</b> = a real, named gate carried
+  openly: a modelled lever, not a measured antenna.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The bounded lever: from 8% to about 80%
+      <small>RF alpha-channeling raises the recoverable charged fraction F_rec from a collisional baseline near 8 percent to about 80 percent at the frozen burner operating point, a factor-of-ten lever on the reduced bounce-averaged Fokker-Planck solve (BU-L2-A8)</small></div>
+    <div class="band"><span class="val">F<sub>rec</sub> 8% &#8594; 80%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The recovered power covers the plug-localised RF cost with margin
+      <small>Channeling redirects the otherwise electron-bound share of the 3.67 MeV alpha and recovers up to 195 MW into the confined fuel ions (86 MW at the conservative spectral parameter kappa = 4), against a plug-localised warm-fill RF cost of 40 to 110 MW at full balance (BU-L2-A8)</small></div>
+    <div class="band"><span class="val">up to 195 MW recovered</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The classical slowing-down split is reproduced
+      <small>At the burner point the critical energy E_c = 3.68 MeV computed from the two-species D–³He background sits essentially at the alpha birth energy, giving a classical ion-heating fraction F_i = 0.748 over the complete slowing down; this is the ceiling that channeling converts from diffuse, leaky deposition into a directed transfer (BU-L2-A8)</small></div>
+    <div class="band"><span class="val">E<sub>c</sub> 3.68 MeV · F<sub>i</sub> 0.748</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The resonance sits in the launchable ICRF band
+      <small>The deuterium cyclotron fundamental at the mirror-throat field B_m = 17 T is f_ci = 128.7 MHz, and the harmonic ladder n f_ci across the field profile from B_0c = 5.50 T to the throat places the operating band in the ICRF range where a mode-converted fast wave can be launched and reach the fast-ion population (SC-BU-2)</small></div>
+    <div class="band"><span class="val">f<sub>ci</sub> 128.7 MHz at 17 T</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The channeling wave respects the warm-fill microstability
+      <small>The scheme coexists with the warm-fill population, a 6.25 percent (1/16) fractional fill at effective temperature about 57 keV that stabilises the drift-cyclotron-loss-cone mode, and the particle-in-cell cross-check finds the residual Alfven-ion-cyclotron branch flat at gamma/Omega_ci about 0.037 across fill fractions 0 to 10 percent (BU-L2-A5, BU-L2-A7)</small></div>
+    <div class="band"><span class="val">warm fill 6.25% · DCLC stabilised</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Neutron-lean by construction, directly converted
+      <small>The dominant D–³He channel delivers 18.35 MeV entirely as charged particles (a 14.68 MeV proton and a 3.67 MeV alpha); only f_n = 5.44 percent of the 4298.5 MW fusion power is carried by neutrons (233.95 MW), an order of magnitude below a deuterium-tritium system, and the surviving charged power is directly converted (BU-L1-A1, ENV-A4-BU)</small></div>
+    <div class="band"><span class="val">f<sub>n</sub> 5.44% · 18.35 MeV charged</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A verified second-order solver underpins the kinetics
+      <small>The finite-volume velocity-diffusion discretisation is verified by the method of manufactured solutions, with the observed order of accuracy converging to 1.98 at the finest refinement, and the kinetic solver additionally relaxes to the Maxwellian null space without RF and reproduces the classical slowing-down split (KX-L1-A6)</small></div>
+    <div class="band"><span class="val">observed order 1.98</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The plant gain is untouched: a bounded upside, not the closure
+      <small>Channeling and the direct-energy-conversion stage both ease the recirculating power, but neither sets the gain: the engineering gain Q_E = 1.318 is fixed by the ion-confining potential phi_i = 248.75 keV and the plug recirculating power, and channeling leaves it exactly where the plug sets it (BU-L1-A1)</small></div>
+    <div class="band"><span class="val">Q<sub>E</sub> 1.318 · plug-gated</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The one honest gate: a reduced model that closes only under plug localisation
+      <small>The 80 percent fraction and the 195 MW recovery are outputs of a reduced two-dimensional (v, xi) bounce-averaged Fokker-Planck solve with a quasilinear RF operator, zero-dimensional in configuration space, with an idealised wave field and no full ICRF ray tracing, mode-conversion physics, or resonance-overlap accessibility (these are GENRAY cross-checks, not resolved self-consistently). The ledger closes only under plug localisation, about 1 to 3 percent of the central-cell volume; a full-volume fill of about 3.7 GW is precluded (BU-L2-A8)</small></div>
+    <div class="band"><span class="val">reduced model · full-volume 3.7 GW precluded</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two secondary caveats, carried openly
+      <small>The warm-fill loss cone is magnetic-only (the ambipolar potential is not credited in the boundary), and realistic antenna coupling, wave accessibility across the field profile, and ash-diffusion losses will reduce the idealised fraction; Kronos has built no channeling antenna, so the closing engineering step is a launcher and coupling design and a full wave-field solve (BU-L2-A7, BU-L2-A8)</small></div>
+    <div class="band"><span class="val">magnetic-only loss cone · no antenna built</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The charged products of an advanced-fuel mirror are a resource, not a loss</h2>
+<p class="lead">The deuterium-helium-3 reaction D + ³He &#8594; ⁴He (3.67 MeV) + p (14.68 MeV) releases
+  <strong>18.35 MeV</strong> entirely in charged particles, which is precisely why it is attractive for a low-neutron,
+  directly converted burner. In the Kronos D–³He tandem-mirror burner these products are born deep inside the confined
+  region as fast, mirror-trapped ions, and their disposition dominates the machine's power balance. Classical slowing
+  down splits their energy between electron drag and a broadly heated ion background; in a magnetic mirror the heated
+  background is only partially confined, so a large share ultimately leaves through the loss cone as heat. That heat must
+  be replaced by external drive, and the replacement is the recirculating power that sets the engineering gain. Anything
+  that redirects fast-ion energy back into confined fuel ions, rather than losing it, lowers the recirculating fraction
+  and raises the net electric output.</p>
+
+<p>Alpha-channeling is the mechanism that performs exactly this redirection. Introduced by Fisch and Rax, it uses a
+  resonant wave to remove energy and perpendicular momentum from a fusion-born fast ion and deposit it in the bulk fuel
+  ions, while diffusing the spent ash outward toward the loss boundary. The idea was developed for the tokamak alpha
+  population, extended to rotating plasmas, and, most relevant here, worked out specifically for magnetic mirrors by
+  Fisch and simulated by Zhmoginov and Fisch, where the open field line makes the outward diffusion of ash a natural
+  companion to the energy extraction. This paper places alpha-channeling correctly in the power balance of a compact
+  D–³He tandem-mirror burner and quantifies it as a <em>bounded</em> lever.</p>
+
+<p>The magnetic mirror confines by the adiabatic invariant &#956; = mv<sub>&#8869;</sub>&sup2;/2B: particles with too
+  little perpendicular energy fall inside the loss cone and stream out the ends. The tandem mirror closes this leak with
+  electrostatic end plugs. A high-field, high-density plug raises an ambipolar potential &#966;<sub>i</sub> that reflects
+  central-cell ions, converting an end-loss machine into a genuinely confining one, as demonstrated on 2XIIB and the
+  thermal-barrier tandem mirrors. The Kronos burner is a modern, HTS-enabled instance of this lineage, of the same
+  family as the contemporary axisymmetric mirrors WHAM and the gas-dynamic trap, but operated as a plugged tandem at a
+  plug-coil field engineered to a canonical <strong>26.49 T</strong>. The plant gain is set at that plug: the
+  ion-confining potential &#966;<sub>i</sub> = <strong>248.75 keV</strong> and the plug recirculating power fix
+  Q<sub>E</sub>. Alpha-channeling does not change this gate; it eases the recirculating burden <em>inside</em> it.
+  Keeping that distinction is the central honesty of this paper. Every quantitative claim traces to a frozen result in
+  the Kronos Physics De-Risking Register, with serial identifiers (for example BU-L2-A8) given inline so each number is
+  auditable. The de-risking programme spans the whole Kronos line, the breeder and both burners; this paper is a burner
+  slice of that evidence set.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Governing equations: kinetics, the quasilinear RF operator, and the Fisch-Rax bounded lever</h2>
+<p>The channeling problem is a kinetic one. Let f<sub>s</sub>(<b>v</b>, t) be the gyro-averaged distribution of species s
+  in the central cell, bounce-averaged over the magnetic well between the two plug throats. The fast fusion products, the
+  3.67 MeV alpha and the 14.68 MeV proton, evolve under Coulomb collisions with the background, a resonant RF quasilinear
+  drive, a monoenergetic birth source, and the loss-cone sink,</p>
+<p class="eqn">&#8706;f<sub>s</sub>/&#8706;t = <b>C</b>[f<sub>s</sub>] + <b>Q</b><sub>RF</sub>[f<sub>s</sub>] +
+  S<sub>s</sub>(<b>v</b>) &#8722; <b>L</b>[f<sub>s</sub>].</p>
+<p>The collision term <b>C</b> is the bounce-averaged Landau-Fokker-Planck operator in Rosenbluth-potential form, with
+  drag and diffusion built from the near-Maxwellian background; the birth source deposits products on the shell
+  v<sub>s0</sub> = &#8730;(2E<sub>s0</sub>/m<sub>s</sub>); and the loss operator removes any particle whose pitch angle
+  enters the loss cone defined below.</p>
+
+<p><strong>The quasilinear RF operator and the resonance condition.</strong> The RF drive is the cyclotron-resonant
+  quasilinear diffusion operator of Kennel and Engelmann, written in resonant-diffusion form with the resonant diffusion
+  coefficient carrying the Bessel-function coupling of the n-th cyclotron harmonic. A delta function enforces the
+  Doppler-shifted cyclotron resonance &#969; &#8722; k<sub>&#8741;</sub>v<sub>&#8741;</sub> = n&#937;<sub>s</sub>, with
+  &#937;<sub>s</sub> = Z<sub>s</sub>eB/m<sub>s</sub> the cyclotron frequency, which localises the wave-particle
+  interaction to a curve in velocity space. For deuterium at the mirror-throat field B<sub>m</sub> = <strong>17 T</strong>
+  the fundamental is f<sub>ci</sub> = &#937;<sub>D</sub>/2&#960; = <strong>128.7 MHz</strong> (serial SC-BU-2); the
+  accessible harmonic ladder n f<sub>ci</sub> across the field profile from B<sub>0c</sub> = <strong>5.50 T</strong> to
+  B<sub>m</sub> is mapped in &sect;5.</p>
+
+<p><strong>The Fisch-Rax energy-position coupling: why channeling is a bounded lever.</strong> The physical content of
+  channeling is that on resonance the wave couples the change in a particle's energy to the change in its guiding-centre
+  position. Consider a single quantum of the wave absorbed at the n-th harmonic. In an open mirror the conserved label of
+  a drift surface is the flux coordinate &#968; (equivalently the midplane radius or the longitudinal adiabatic
+  invariant). Because the wave carries transverse momentum, each resonant quantum displaces the guiding centre in &#968;
+  by an amount proportional to n, and eliminating the photon energy between the energy and displacement increments gives
+  the Fisch-Rax relation along the quasilinear diffusion characteristic,</p>
+<p class="eqn">&#916;E/&#916;&#968; = &#969;/n.</p>
+<p>This relation is the crux. A wave that <em>removes</em> energy from a fast ion (&#916;E &lt; 0) necessarily transports
+  that ion <em>toward the loss boundary</em> (&#916;&#968; &lt; 0) at a rate fixed by the harmonic n: the same
+  interaction that cools the fast ion expels the ash. Choosing &#969;/n so that the diffusion path runs from the fast-ion
+  birth shell down to the loss cone lets the wave carry energy out of the fast ions and, through a second resonance with
+  the bulk, deposit it in the confined fuel ions. The magnitude of the effect is bounded by the resonant phase-space
+  volume the wave can address: the channeled fraction cannot exceed the energy content lying on accessible diffusion
+  paths, so channeling is intrinsically a bounded lever, not an unbounded gain. This boundedness is the structural reason
+  the plant closure must rest on the plug potential and not on channeling.</p>
+
+<p><strong>Classical slowing-down split and the critical energy.</strong> The baseline against which channeling is
+  measured is the collisional disposition of the fast-ion energy. For a fast ion slowing on a two-species D–³He
+  background plus electrons, the instantaneous ratio of ion to electron drag is (E<sub>c</sub>/E)<sup>3/2</sup>, where
+  the critical energy depends on the background composition. At the burner point (T<sub>e</sub> =
+  <strong>89.72 keV</strong>, x<sub>³He</sub> = <strong>0.30</strong>, so n<sub>D</sub>/n<sub>e</sub> = 0.538 and
+  n<sub>³He</sub>/n<sub>e</sub> = 0.231 by charge neutrality) the critical energy is E<sub>c</sub> =
+  <strong>3.68 MeV</strong> for the alpha, essentially equal to its birth energy. The fraction of birth energy delivered
+  to <em>ions</em> over the complete slowing down then evaluates to F<sub>i</sub> = <strong>0.748</strong> at
+  E<sub>0</sub> = 3.67 MeV (serial BU-L2-A8). This is the classical ceiling on ion heating; critically, in a mirror much
+  of that ion heating is deposited across a distribution that is itself only partially confined, so the <em>usefully
+  recoverable</em> confined-fuel-ion share is far smaller than F<sub>i</sub>, of order <strong>8%</strong> at this point.</p>
+
+<p><strong>The loss cone and the recoverable charged fraction.</strong> A particle is confined only if its pitch angle at
+  the midplane exceeds the loss-cone half-angle set by the effective mirror ratio, sin&sup2;&#952;<sub>lc</sub> =
+  1/R<sub>mc</sub>, so R<sub>mc</sub> = <strong>4.61</strong> gives &#952;<sub>lc</sub> = <strong>27.77°</strong>
+  (serials KX-L1-A2, SC-BU-2). We define the figure of merit of this paper, the <em>recoverable charged fraction</em>
+  F<sub>rec</sub>, as the share of fast-ion energy that ends up as useful, confined fuel-ion heating (net of electron
+  drag and loss-cone leakage) plus directly expelled ash energy available to the downstream direct-energy converter. The
+  channeling problem is then to choose the wave spectrum so that the quasilinear operator drives diffusion paths that
+  maximise F<sub>rec</sub> subject to the resonance condition being accessible along the field line, the warm-fill
+  population required for loss-cone microstability, and the RF power budget remaining below the recovered power. The
+  remainder of the paper solves this problem at the frozen burner point.</p>
+
+<figure aria-labelledby="ch-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="figchannel"
+         aria-label="A schematic of the channeling characteristics in the parallel-perpendicular velocity plane. The loss-cone boundary is a wedge at the half-angle 27.77 degrees. The 3.67 mega-electron-volt alpha birth shell is an arc at high energy. On each cyclotron-harmonic resonance the Fisch-Rax relation fixes the direction of the quasilinear flow, carrying fast ions down in energy while pushing them toward the loss cone as ash.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Wave-driven channeling in velocity space</text>
+        <text x="20" y="44" class="lbl">on each resonance the Fisch-Rax relation &#916;E/&#916;&#968; = &#969;/n sets the flow direction (BU-L2-A8)</text>
+        <!-- axes -->
+        <line x1="90" y1="300" x2="700" y2="300" class="ax"/>
+        <line x1="90" y1="300" x2="90" y2="70" class="ax"/>
+        <text x="700" y="318" text-anchor="end" class="lbl">v&#8741; (parallel velocity)</text>
+        <text x="40" y="80" class="lbl" transform="rotate(-90 40 185)" text-anchor="middle">v&#8869; (perpendicular velocity)</text>
+        <!-- loss cone wedge -->
+        <path d="M90 300 L430 70 L430 300 Z" fill="#fdeef7" stroke="#f3c9df"/>
+        <path d="M90 300 L430 70" class="limline"/>
+        <text x="300" y="150" class="lbl" font-size="9" fill="#9b2f6e">loss cone, &#952;&#8343;&#8339; = 27.77&#176;</text>
+        <!-- birth shell arc (alpha at 3.67 MeV) -->
+        <path d="M90 120 A 200 200 0 0 0 250 300" fill="none" stroke="var(--plasma)" stroke-width="2"/>
+        <text x="120" y="112" class="val" font-size="9" fill="#9b2f6e">&#945; birth shell, 3.67 MeV</text>
+        <!-- diffusion path arrows from birth shell toward loss cone -->
+        <path d="M150 230 C 240 250, 330 255, 404 270" fill="none" stroke="#1e3a6a" stroke-width="1.8"/>
+        <path d="M404 270 l-9 -2 1.5 7.5 z" fill="#1e3a6a"/>
+        <path d="M175 196 C 260 215, 345 222, 415 240" fill="none" stroke="#1e3a6a" stroke-width="1.8"/>
+        <path d="M415 240 l-9 -2 1.5 7.5 z" fill="#1e3a6a"/>
+        <text x="470" y="256" class="lbl" font-size="9">energy out of the alpha &#8594;</text>
+        <text x="470" y="270" class="lbl" font-size="9">guiding centre &#8594; loss cone (ash)</text>
+        <!-- confined region label -->
+        <text x="540" y="130" class="lbl" font-size="9" fill="#2f6b43">confined region</text>
+        <text x="540" y="144" class="lbl" font-size="9" fill="#2f6b43">(pitch angle &gt; &#952;&#8343;&#8339;)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ch-cap"><b>Figure 1. Wave-driven channeling characteristics in the (v<sub>&#8741;</sub>,
+    v<sub>&#8869;</sub>) plane.</b> On each cyclotron-harmonic resonance the Fisch-Rax relation &#916;E/&#916;&#968; =
+    &#969;/n fixes the direction of the quasilinear flow: energy is removed from the <b>3.67 MeV</b> alpha shell while
+    the guiding centre is driven toward the loss cone (half-angle &#952;<sub>lc</sub> = <b>27.77°</b> at R<sub>mc</sub> =
+    4.61). The velocity-space geometry is stylised; the resonance and flow directions are those of the governing
+    equations.
+    <span class="chart-note">Alt text: a parallel-perpendicular velocity plane with a loss-cone wedge at 27.77 degrees,
+    the 3.67 MeV alpha birth shell arc, and diffusion-path arrows carrying fast ions down in energy toward the loss cone
+    as ash.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Methods: the channeling kinetics and the GPU-HPC campaign</h2>
+<p>Every number in this paper is produced by the Kronos code chain, run on a GPU high-performance-computing campaign; no
+  hardware model or vendor is named, and no economic quantity enters the computation. The frozen zero-dimensional
+  operating point, the M-45 power balance with Q<sub>E</sub> = <strong>1.318</strong> and P<sub>fus</sub> =
+  <strong>4298.5 MW</strong>, is set by the Kronos reduced-order mirror engine (serial BU-L1-A1) and is an <em>input</em>
+  to the present study, never re-fitted. The channeling kinetics are solved by the in-house GPU Fokker-Planck module, a
+  bounce-averaged solver of the kinetic system of &sect;2 in a reduced two-dimensional (v, &#958;) velocity space
+  (&#958; = v<sub>&#8741;</sub>/v), with the loss-cone boundary imposed as an absorbing sink (serial BU-L2-A8). The
+  resonant deposition and wave accessibility are cross-checked against the ray-tracing code GENRAY and the
+  bounce-averaged mirror kinetics of CQL3D-M; the warm-fill microstability that the channeling scheme must respect is
+  taken from electromagnetic particle-in-cell runs with WarpX and the kinetic dispersion solver LEOPARD, cross-checked
+  with Smilei (serials BU-L2-A5, BU-L2-A7).</p>
+
+<p>The kinetic equation is discretised in the reduced (v, &#958;) plane by a conservative finite-volume method. The
+  collision and RF operators are both cast in flux-divergence form, so the discrete operator conserves particles by
+  construction and preserves the Maxwellian null space of the collision operator to round-off. Time advance uses a
+  semi-implicit operator-split scheme: the stiff collision and RF diffusion are treated implicitly by a tridiagonal
+  solve in each velocity ray, while the source and loss are explicit. The steady channeled state is obtained by
+  iterating to a relative residual below 10<sup>&#8722;8</sup>, with a fixed seed (20260726) for exact reproducibility.
+  The bounce-averaged solve is inexpensive per point but is embedded in a scan over the wave spectrum, the warm-fill
+  fraction, and the channeling parameter, so the campaign runs many thousands of steady-state solves; the velocity-ray
+  tridiagonal solves and the Rosenbluth-potential convolutions are the GPU kernels, with the ray-tracing and
+  particle-in-cell cross-checks run on the same campaign. Because every governing quantity is a frozen register anchor
+  and every figure is regenerated by a single deposited script from those anchors, the results are reproducible
+  end-to-end from the open deposit; no result depends on proprietary data.</p>
+
+<p><strong>Verification and convergence.</strong> The discretisation was verified by the method of manufactured
+  solutions on the spherically symmetric velocity-diffusion operator: an analytic source is imposed for a known
+  manufactured solution and the discrete L<sub>2</sub> error is measured under grid refinement. Table 1 shows the
+  observed order of accuracy converging to <strong>1.98</strong>, confirming the second-order design of the scheme
+  (serial KX-L1-A6). The kinetic solver additionally passes two physical checks used throughout: the pitch-angle and
+  energy operators relax to the Maxwellian null space in the absence of RF and source, and the collision coefficients
+  reproduce the classical slowing-down time and the split F<sub>i</sub> = 0.748. The verification plot regenerated from
+  this table is shipped in the data package as figure <code>KFE-060_fig3_mms</code>.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Method-of-manufactured-solutions convergence of the finite-volume velocity-diffusion discretisation;
+  L<sub>2</sub> error against the manufactured solution and the observed order between successive levels (serial
+  KX-L1-A6).</caption>
+<thead><tr><th>Cells N</th><th>Spacing h</th><th>L<sub>2</sub> error</th><th>Observed order</th></tr></thead>
+<tbody>
+  <tr><td>20</td><td>1.50 &#215; 10<sup>&#8722;1</sup></td><td>7.74 &#215; 10<sup>&#8722;3</sup></td><td>&#8212;</td></tr>
+  <tr><td>40</td><td>7.50 &#215; 10<sup>&#8722;2</sup></td><td>2.21 &#215; 10<sup>&#8722;3</sup></td><td>1.81</td></tr>
+  <tr><td>80</td><td>3.75 &#215; 10<sup>&#8722;2</sup></td><td>5.95 &#215; 10<sup>&#8722;4</sup></td><td>1.89</td></tr>
+  <tr><td>160</td><td>1.88 &#215; 10<sup>&#8722;2</sup></td><td>1.55 &#215; 10<sup>&#8722;4</sup></td><td>1.94</td></tr>
+  <tr><td>320</td><td>9.38 &#215; 10<sup>&#8722;3</sup></td><td>3.97 &#215; 10<sup>&#8722;5</sup></td><td>1.97</td></tr>
+  <tr><td>640</td><td>4.69 &#215; 10<sup>&#8722;3</sup></td><td>1.01 &#215; 10<sup>&#8722;5</sup></td><td><b>1.98</b></td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The bounded lever: from 8% to about 80%</h2>
+<p>Figure 2 states the headline result. Without RF, the collisional disposition of the fast-ion energy, electron drag
+  plus a broadly heated, only partially confined ion background, leaves a recoverable charged fraction of only
+  F<sub>rec</sub> &#8776; <strong>8%</strong> at the burner point. With a mode-converted, plug-localised channeling wave
+  whose diffusion paths run from the alpha birth shell to the loss cone, the reduced kinetic solve raises F<sub>rec</sub>
+  to about <strong>80%</strong>: a factor-of-ten lever (serial BU-L2-A8). The mechanism underneath the number is the
+  classical slowing-down split: the critical energy E<sub>c</sub> = <strong>3.68 MeV</strong> sits essentially at the
+  alpha birth energy, so the classical ion fraction is F<sub>i</sub> = <strong>0.748</strong>, but the confined,
+  usefully recoverable part of that heating is small. Channeling is what converts the diffuse, leaky classical
+  deposition into a directed transfer to confined fuel ions. The channeled value modestly exceeds the classical
+  ion-heating ceiling because F<sub>rec</sub> credits both confined fuel-ion heating and the directed ash energy that
+  survives to the downstream direct-energy converter.</p>
+
+<figure aria-labelledby="rec-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 230" role="img" id="fig2recoverable"
+         aria-label="A horizontal bar chart of the recoverable charged fraction. The collisional baseline is 8 percent, the classical ion-heating ceiling is 74.8 percent, and the RF-channeled value is 80 percent, a factor-of-ten lever over the baseline.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The bounded lever: from 8% to about 80%</text>
+        <text x="20" y="44" class="lbl">recoverable charged fraction F_rec at the frozen burner point (BU-L2-A8); axis 0 to 100 percent</text>
+        <line x1="250" y1="62" x2="250" y2="200" class="ax"/>
+        <line x1="250" y1="200" x2="700" y2="200" class="ax"/>
+        <line x1="250" y1="62" x2="250" y2="200" class="gridline"/>
+        <line x1="385" y1="62" x2="385" y2="200" class="gridline"/>
+        <line x1="520" y1="62" x2="520" y2="200" class="gridline"/>
+        <line x1="655" y1="62" x2="655" y2="200" class="gridline"/>
+        <text x="250" y="214" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <text x="385" y="214" text-anchor="middle" class="lbl" font-size="9">30</text>
+        <text x="520" y="214" text-anchor="middle" class="lbl" font-size="9">60</text>
+        <text x="655" y="214" text-anchor="middle" class="lbl" font-size="9">90</text>
+        <!-- baseline 8% -->
+        <rect x="250" y="70" width="36" height="30" rx="2" fill="#b8882e"/>
+        <text x="244" y="90" text-anchor="end" class="lbl" font-size="9.5">collisional baseline</text>
+        <text x="296" y="90" class="val" font-size="11" fill="#b8882e">8%</text>
+        <!-- ceiling 74.8% -->
+        <rect x="250" y="112" width="337" height="30" rx="2" fill="#1e3a6a"/>
+        <text x="244" y="132" text-anchor="end" class="lbl" font-size="9.5">classical ion-heating ceiling</text>
+        <text x="597" y="132" class="val" font-size="11" fill="#1e3a6a">74.8%</text>
+        <!-- channeled 80% -->
+        <rect x="250" y="154" width="360" height="30" rx="2" fill="#2f7a44"/>
+        <text x="244" y="174" text-anchor="end" class="lbl" font-size="9.5">RF-channeled</text>
+        <text x="620" y="174" class="val" font-size="11" fill="#2f7a44">80%</text>
+        <!-- lever arrow -->
+        <path d="M286 85 C 420 96, 520 150, 600 156" fill="none" stroke="var(--plasma)" stroke-width="1.6"/>
+        <path d="M600 156 l-8 -3.5 0.5 7.5 z" fill="var(--plasma)"/>
+        <text x="470" y="120" class="lbl" font-size="9" fill="#9b2f6e" font-style="italic">factor-of-ten lever</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="rec-cap"><b>Figure 2. The bounded power lever.</b> RF alpha-channeling raises the recoverable charged
+    fraction F<sub>rec</sub> from a collisional baseline near <b>8%</b> to about <b>80%</b> at the frozen burner operating
+    point (serial BU-L2-A8). The classical ion-heating ceiling F<sub>i</sub> = <b>0.748</b> (74.8%) is shown for
+    reference; the channeled value modestly exceeds it because F<sub>rec</sub> also credits directed ash energy to the
+    converter. The lever is real but bounded; it does not change the plug-gated closure.
+    <span class="chart-note">Alt text: a horizontal bar chart, collisional baseline 8 percent, classical ion-heating
+    ceiling 74.8 percent, and RF-channeled 80 percent, with a plasma-pink arrow marking the factor-of-ten
+    lever.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Loss-cone geometry, the warm fill, and resonance accessibility</h2>
+<p>Channeling operates against the loss-cone geometry of Figure 1. At the effective mirror ratio R<sub>mc</sub> =
+  <strong>4.61</strong> the loss-cone half-angle is &#952;<sub>lc</sub> = <strong>27.77°</strong>. The scheme must
+  coexist with the warm-fill population, a <strong>6.25%</strong> (equal to 1/16) fractional fill at effective
+  temperature T<sub>eff</sub> &#8776; <strong>57 keV</strong> that sits near the loss-cone boundary and stabilises the
+  drift-cyclotron-loss-cone (DCLC) mode (serial BU-L2-A5). The channeling wave both feeds this warm fill, whose RF cost
+  is booked below, and must avoid destabilising the residual anisotropy-driven Alfven-ion-cyclotron (AIC) branch, which
+  the particle-in-cell cross-check finds flat at &#947;/&#937;<sub>ci</sub> &#8776; <strong>0.037</strong> across fill
+  fractions 0 to 10 percent (serial BU-L2-A7).</p>
+
+<p>The channeling wave must also resonate along the accessible field profile. The deuterium cyclotron harmonics n
+  f<sub>ci</sub> run from the central-cell field B<sub>0c</sub> = <strong>5.50 T</strong> to the mirror throat
+  B<sub>m</sub> = <strong>17 T</strong>; the fundamental at the throat is f<sub>ci</sub> = <strong>128.7 MHz</strong>
+  (serial SC-BU-2), placing the operating band in the ICRF range where a mode-converted fast wave can be launched and can
+  reach the fast-ion population. On each harmonic-n resonance the Fisch-Rax constraint fixes the direction of the
+  energy-and-position flow, carrying fast ions down in energy while pushing them toward the loss cone as ash, the
+  characteristics sketched in Figure 1.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The fusion power ledger and the RF budget</h2>
+<p>The channeled power must be booked against the machine's fusion power and the RF cost. The total fusion power at the
+  burner point is P<sub>fus</sub> = <strong>4298.5 MW</strong>: the D–³He channel dominates at
+  <strong>3868.0 MW</strong>, with the parasitic D-D and D-T branches contributing the remainder and setting the neutron
+  fraction f<sub>n</sub> = <strong>5.44%</strong> (P<sub>n</sub> = <strong>233.95 MW</strong>) (serials BU-L1-A1,
+  ENV-A4-BU). Against this, the RF ledger of Table 2 is decisive. Sustaining the warm fill over the <em>full</em>
+  central-cell volume would cost about <strong>3700 MW</strong>, about 85 percent of P<sub>fus</sub>, and is therefore
+  energetically precluded. Restricting the warm fill and the channeling wave to the plug region, about 1 to 3 percent of
+  the central-cell volume, brings the full-balance RF cost to <strong>40 to 110 MW</strong> (16 to 47 MW injection
+  only). Against that cost, alpha-channeling redirects the otherwise electron-bound share of the 3.67 MeV alpha and
+  recovers up to <strong>195 MW</strong> into the confined fuel ions, falling to 86 MW at the more conservative spectral
+  parameter &#954; = 4. The recovered power covers the plug-localised warm-fill RF cost with margin: this is the
+  self-consistency result (serial BU-L2-A8), and it closes <em>only</em> under plug localisation.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> RF and channeling power ledger at the frozen M-45 burner point (serial BU-L2-A8). All quantities are
+  model outputs of the reduced bounce-averaged kinetic solve; the plant gain Q<sub>E</sub> = 1.318 is set elsewhere (the
+  plug gate) and is untouched. The log-scale plot of this ledger is shipped as figure
+  <code>KFE-060_fig2_rf_ledger</code>.</caption>
+<thead><tr><th>Quantity</th><th>Value</th><th>Note</th></tr></thead>
+<tbody>
+  <tr><td>full-volume warm-fill RF</td><td>&#8776;<b>3700 MW</b></td><td>&#8776;85% of P<sub>fus</sub>; <b>precluded</b></td></tr>
+  <tr><td>plug-localised warm-fill RF (full balance)</td><td><b>40 to 110 MW</b></td><td>plug region &#8776;1 to 3% of cell volume</td></tr>
+  <tr><td>plug-localised warm-fill RF (injection only)</td><td>16 to 47 MW</td><td></td></tr>
+  <tr><td>channeled recovery into fuel ions</td><td>up to <b>195 MW</b></td><td>redirects the electron-bound alpha share</td></tr>
+  <tr><td>channeled recovery at &#954; = 4</td><td>86 MW</td><td>conservative spectral parameter</td></tr>
+  <tr><td>recoverable charged fraction F<sub>rec</sub> (baseline)</td><td>&#8776;8%</td><td>collisional</td></tr>
+  <tr><td>recoverable charged fraction F<sub>rec</sub> (channeled)</td><td>&#8776;80%</td><td>worked embodiment</td></tr>
+</tbody></table></div>
+
+<p>The full public gate roster for this study follows. Every row is a frozen gate; the serials resolve in the Physics
+  De-Risking Register. The deferred rows are the one open gate and the secondary caveats, named openly in
+  &sect;7.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the channeling gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="bounded lever" data-value="80" data-basis="bounce-averaged fp solve" data-code="fokker-planck" data-serial="BU-L2-A8"><td>The bounded lever (F<sub>rec</sub>)</td><td>8% baseline &#8594; 80% channeled; factor-of-ten lift</td><td>reduced two-dimensional bounce-averaged Fokker-Planck solve with quasilinear RF operator</td><td>KRONOS_GPU_FP</td><td>BU-L2-A8</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="channeled recovery" data-value="195" data-basis="rf power ledger" data-code="fokker-planck" data-serial="BU-L2-A8"><td>Channeled recovery into fuel ions</td><td>up to 195 MW (86 MW at &#954; = 4); covers the 40 to 110 MW plug-localised RF cost</td><td>redirects the electron-bound alpha share; self-consistency result</td><td>KRONOS_GPU_FP</td><td>BU-L2-A8</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="classical split" data-value="0.748" data-basis="slowing-down integral" data-code="fokker-planck" data-serial="BU-L2-A8"><td>Classical slowing-down split</td><td>E<sub>c</sub> 3.68 MeV; F<sub>i</sub> 0.748 to ions</td><td>critical energy at the burner point sits at the alpha birth energy</td><td>KRONOS_GPU_FP</td><td>BU-L2-A8</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="operating point" data-value="1.318" data-basis="m-45 input point" data-code="engine" data-serial="BU-L1-A1"><td>Frozen M-45 operating point (input)</td><td>Q<sub>E</sub> 1.318 · P<sub>fus</sub> 4298.5 MW · f<sub>n</sub> 5.44% · &#966;<sub>i</sub> 248.75 keV</td><td>set by the reduced-order mirror engine; an input, untouched by channeling</td><td>KRONOS_TOOLKIT</td><td>BU-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="resonance accessibility" data-value="128.7" data-basis="cyclotron ladder" data-code="genray" data-serial="SC-BU-2"><td>Resonance accessibility</td><td>f<sub>ci</sub> 128.7 MHz at 17 T; &#952;<sub>lc</sub> 27.77&#176; at R<sub>mc</sub> 4.61</td><td>harmonic ladder across B<sub>0c</sub> to B<sub>m</sub>; launchable ICRF band</td><td>GENRAY</td><td>SC-BU-2</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="warm-fill microstability" data-value="6.25" data-basis="particle-in-cell" data-code="pic" data-serial="BU-L2-A5"><td>Warm-fill microstability (DCLC)</td><td>warm fill 6.25% at T<sub>eff</sub> &#8776; 57 keV; DCLC stabilised</td><td>drift-cyclotron-loss-cone branch from particle-in-cell simulation</td><td>WarpX-class PIC</td><td>BU-L2-A5</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="solver verification" data-value="1.98" data-basis="manufactured solutions" data-code="vnv" data-serial="KX-L1-A6"><td>Solver verification (MMS)</td><td>observed order of accuracy 1.98 at the finest refinement</td><td>method of manufactured solutions on the velocity-diffusion operator</td><td>V&amp;V suite</td><td>KX-L1-A6</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="reduced model" data-value="plug-localisation" data-basis="closes only under plug localisation" data-code="fokker-planck" data-serial="BU-L2-A8"><td>Reduced-model closure (the honest gate)</td><td>80% and 195 MW are reduced-model outputs; full-volume fill &#8776;3.7 GW precluded</td><td>no self-consistent ray tracing / mode conversion; closes only under plug localisation (&#8776;1 to 3% of cell volume)</td><td>reduced kinetic model</td><td>BU-L2-A8</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="residual aic branch" data-value="0.037" data-basis="after warm-fill" data-code="pic" data-serial="BU-L2-A7"><td>Residual Alfven-ion-cyclotron branch</td><td>flat at &#947;/&#937;<sub>ci</sub> &#8776; 0.037; a plug-gate caveat, not a showstopper</td><td>the warm-fill stabilises DCLC; a residual AIC branch remains</td><td>WarpX-class PIC</td><td>BU-L2-A7</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="antenna coupling" data-value="launcher" data-basis="no antenna built" data-code="experiment" data-serial="BU-L2-A8"><td>Antenna coupling and wave-field solve</td><td>realistic coupling and ash-diffusion losses will reduce the idealised fraction</td><td>Kronos has built no channeling antenna; the closing step is a launcher design and a full wave-field solve</td><td>launcher / wave solve</td><td>BU-L2-A8</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the one honest
+  gate and the secondary caveats, named openly.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Discussion, the honest gate, and conclusion</h2>
+<p>The result should be read against Fisch's mirror alpha-channeling programme. Fisch established that in an open mirror a
+  wave can cool fusion products and eject the ash through the same resonant interaction, and Zhmoginov and Fisch
+  simulated the process and confirmed that a substantial fraction of the fast-ion energy can be extracted along
+  accessible diffusion paths. Our worked embodiment is consistent with that picture: the factor-of-ten lift in
+  F<sub>rec</sub> from <strong>8%</strong> to <strong>80%</strong> is of the order those studies anticipated for a
+  well-matched wave, and the Fisch-Rax coupling we derive is exactly the constraint they identified as making ash
+  removal automatic. Where our study adds value for a specific machine is in booking the recovered power against a
+  concrete RF budget and against the microstability-mandated warm fill, and in identifying plug localisation as the
+  condition that makes the ledger close: the full-volume RF cost of about 3.7 GW is the quantitative reason channeling
+  must be a plug-region intervention rather than a bulk one.</p>
+
+<p>Nevins' review of advanced-fuel confinement requirements frames why a D–³He system lives or dies on its
+  recirculating-power budget: with most of the released energy in charged particles and a demanding Lawson-like
+  requirement, the margin between drive and recovery is thin, and any lever on the recirculating power is consequential.
+  The tandem-mirror lineage supplies the confinement that makes the charged-particle recovery worthwhile, from the
+  electrostatic plug of Baldwin and Logan, through the thermal-barrier experiments and the earlier
+  neutral-beam-sustained mirrors, to the modern HTS-enabled axisymmetric mirrors WHAM and the gas-dynamic trap with its
+  demonstrated bulk-electron heating. Alpha-channeling is the additional lever this paper quantifies inside that
+  confinement.</p>
+
+<p>The channeled power and the direct-energy-conversion (DEC) stage act on the same quantity from opposite ends.
+  Channeling redirects fast-ion energy back into confined fuel ions <em>before</em> it is lost, reducing the drive the
+  plug and central cell must supply; the DEC stage recovers the charged-particle power that <em>does</em> leave the
+  ends, at an efficiency &#951;<sub>DEC</sub> = <strong>0.49</strong>, converting it directly to electricity without a
+  thermal cycle. Both ease the recirculating power; neither sets the gain. The engineering gain Q<sub>E</sub> =
+  <strong>1.318</strong> is fixed by the ion-confining potential &#966;<sub>i</sub> = <strong>248.75 keV</strong> and the
+  plug recirculating power, and channeling leaves it untouched. This is the appropriate accounting: channeling is a
+  bounded upside that improves the generator's internal economy of power, evaluated here as worth up to 195 MW of
+  recovered fuel-ion heating, but it is not the mechanism by which the machine achieves gain.</p>
+
+<p><strong>The honest gate.</strong> One honest gate bounds every claim above. The 80 percent recoverable fraction and
+  the 195 MW recovery are outputs of a <em>reduced</em> kinetic model: a two-dimensional (v, &#958;) bounce-averaged
+  Fokker-Planck solve with a quasilinear RF operator, zero-dimensional in configuration space, with an idealised wave
+  field and <em>no</em> full ICRF ray tracing, mode-conversion physics, or resonance-overlap accessibility calculation.
+  These are represented by GENRAY cross-checks, not resolved self-consistently. The warm-fill loss cone is
+  magnetic-only, the ambipolar potential is not credited in the boundary, and the result is self-consistent <em>only</em>
+  under plug localisation: the channeled power balance closes when the warm fill and channeling wave are confined to
+  about 1 to 3 percent of the central-cell volume, and it does <em>not</em> close for a full-volume fill, whose about
+  3.7 GW RF cost is precluded. Realistic antenna coupling, wave accessibility across the field profile, and ash-diffusion
+  losses will reduce the idealised fraction. Kronos has built no channeling antenna; this is a modelled lever, and the
+  closing engineering step is a launcher and coupling design and a full wave-field solve. Crucially, the lever does not
+  change the plug-gated closure, so even a partial experimental realisation advances a named, frozen quantity without
+  overstating the machine.</p>
+
+<p>RF alpha-channeling is a bounded power lever for the D–³He tandem-mirror burner. Formalised as a bounce-averaged
+  Fokker-Planck problem closed by a cyclotron-resonant quasilinear operator, it obeys the Fisch-Rax energy-position
+  coupling &#916;E/&#916;&#968; = &#969;/n that extracts perpendicular energy from the 3.67 MeV alpha while expelling the
+  ash, and that same coupling caps its reach, so channeling is structurally a bounded lever. Evaluated at the frozen
+  burner point on a GPU high-performance-computing campaign with a verified second-order solver, it raises the
+  recoverable charged fraction from a collisional baseline near <strong>8%</strong> to about <strong>80%</strong> and
+  recovers up to <strong>195 MW</strong> into the confined fuel ions, covering the 40 to 110 MW plug-localised warm-fill
+  RF cost with margin, provided the intervention is localised to the plug region; a full-volume fill of about 3.7 GW is
+  precluded. The lever improves the generator's internal power economy; the plug potential remains the closure gate, and
+  the engineering gain Q<sub>E</sub> = <strong>1.318</strong> is untouched. Booked this way, RF alpha-channeling is a
+  genuine, auditable upside for a compact advanced-fuel burner, and a defined experimental target, without being
+  mistaken for what makes the machine close. No net-electricity claim is made for the breeder, which is a separate
+  machine with a fuel mission; the burner is the power machine, and the economics of either is reported separately and is
+  not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546873">Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546867">Qualifying Reduced-Activation Ferritic-Martensitic Steel for a Compact Spheric…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546866">A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First Wall, Diver…</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546865">A Radiation-Tolerant Refractory High-Entropy Alloy for Fusion Plasma-Facing Co…</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the RF alpha-channeling study at the centre, linking to the de-risking register, the tandem-mirror design-space operating point, the Aegis forward-base burner, the 26.49 T plug coil, the recirculation-resolved Q_E closure, and the DCLC microstability study.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f7efdb" stroke="#e6d4a6"/><text x="180" y="14" class="lbl">op. point</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="40" y="76" class="lbl">Aegis</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="76" class="lbl">plug coil</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">Q_E closure</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">channeling</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the burner recirculating-power case:</b> this paper quantifies RF alpha-channeling as a
+  bounded lever that eases the recirculating burden inside the plug gate, raising the recoverable charged fraction from
+  about 8% to 80% and recovering up to 195 MW, without changing the plug-gated engineering gain. Its gate serials resolve
+  in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the frozen M-45 operating point it evaluates at is the tandem-mirror design-space map
+ ; the housing whose recirculating budget it eases is the Aegis burner; the plug that sets the
+  untouched gate is the 26.49 T plug-coil study; the plug-gated closure it works inside is the
+  recirculation-resolved Q<sub>E</sub> study (<a href="https://doi.org/10.5281/zenodo.24546884"><i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner</i></a>); the warm-fill microstability it must respect is the DCLC study
+  (<a href="https://doi.org/10.5281/zenodo.24546872"><i>Velocity-Space Microstability at the DCLC Knee</i></a>); and the downstream converter is the direct-energy-conversion study.</p>
+<div class="gatechips">
+  <span class="gatechip">BU-L2-A8 · channeling kinetics &amp; RF ledger</span>
+  <span class="gatechip">BU-L1-A1 · frozen M-45 operating point</span>
+  <span class="gatechip">SC-BU-2 · resonance accessibility</span>
+  <span class="gatechip">BU-L2-A5 · warm-fill DCLC</span>
+  <span class="gatechip">BU-L2-A7 · residual AIC</span>
+  <span class="gatechip">KX-L1-A6 · solver verification</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The channeling kinetics come from the in-house GPU Fokker-Planck module, a bounce-averaged solver of the kinetic
+    system in a reduced two-dimensional (v, &#958;) velocity space with the loss-cone boundary imposed as an absorbing
+    sink, advanced by a conservative finite-volume discretisation to a steady residual below 10<sup>&#8722;8</sup>. The
+    frozen M-45 operating point is an input from the Kronos reduced-order mirror engine, never re-fitted. The resonant
+    deposition and wave accessibility are cross-checked against the ray-tracing code GENRAY and the bounce-averaged
+    mirror kinetics of CQL3D-M; the warm-fill microstability is taken from electromagnetic particle-in-cell runs with
+    WarpX and the kinetic dispersion solver LEOPARD, cross-checked with Smilei; and the discretisation is verified by a
+    method-of-manufactured-solutions suite to an observed order of 1.98. The heavy sampling and kinetic solves ran on a
+    GPU high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_GPU_FP</span>
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">GENRAY (ray tracing)</span>
+    <span class="codechip">CQL3D-M (mirror kinetics)</span>
+    <span class="codechip">WarpX-class PIC (DCLC / AIC)</span>
+    <span class="codechip">LEOPARD / Smilei (dispersion / PIC)</span>
+    <span class="codechip">V&amp;V suite (MMS / GCI)</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546871">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546871">10.5281/zenodo.24546871</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-060_package/</code>: the frozen public anchors, the recoverable-fraction lever, the RF and channeling
+    power ledger, the fusion power branches, the resonance ladder, and the manufactured-solution convergence as data,
+    the figure scripts, a reproduce notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen reference and channeling anchors, each carrying its
+    gate serial, verified against the public canon freeze before publication. Codes: KRONOS_GPU_FP (KODEX) bounce-averaged
+    Fokker-Planck plus RF quasilinear kinetics in a reduced (v, &#958;) velocity space, advanced by a conservative
+    finite-volume discretisation to a steady residual below 10<sup>&#8722;8</sup> (recoverable fraction 8% to 80%,
+    recovery up to 195 MW, serial BU-L2-A8); the Kronos reduced-order mirror engine for the frozen M-45 operating point
+    (Q<sub>E</sub> 1.318, P<sub>fus</sub> 4298.5 MW, &#966;<sub>i</sub> 248.75 keV, serial BU-L1-A1); GENRAY ray tracing
+    and CQL3D-M mirror kinetics for resonant deposition and accessibility; WarpX-class particle-in-cell with LEOPARD and
+    Smilei for the DCLC and AIC microstability (warm fill 6.25%, residual &#947;/&#937;<sub>ci</sub> 0.037, serials
+    BU-L2-A5, BU-L2-A7); and a method-of-manufactured-solutions suite verifying the discretisation to an observed order
+    of 1.98 (serial KX-L1-A6). The heavy sampling and kinetic solves ran on a GPU high-performance-computing campaign,
+    with no hardware model or vendor named and no economic quantity anywhere in the campaign. Full provenance, the v1 to
+    v2 changelog, and the reproduction steps are in <code>KFE-060_package/KFE-060_PROVENANCE.md</code> and
+    <code>KFE-060_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546871">10.5281/zenodo.24546871</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_53_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{RF Alpha-Channeling in a D--3He Tandem-Mirror Burner:
+               Raising the Recoverable Charged-Particle Fraction from
+               8\% Toward 80\%}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546871},
+  url       = {https://doi.org/10.5281/zenodo.24546871},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - RF Alpha-Channeling in a D-3He Tandem-Mirror Burner: Raising the
+      Recoverable Charged-Particle Fraction from 8% Toward 80%
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546871
+UR  - https://doi.org/10.5281/zenodo.24546871
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "RF Alpha-Channeling in a D-3He Tandem-Mirror Burner: Raising the
+  Recoverable Charged-Particle Fraction from 8% Toward 80%"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546871"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Aegis Forward-Base Burner: Q_E Closure, Plug Requirement, and Mirror Confinement in an Islanded Low-Neutron D–3He Tandem Mirror.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546742">10.5281/zenodo.24546742</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Engineering the 26.49 T Plug Coil of a D–³He Tandem-Mirror Burner: Three-Dimensional Structural FEA, No-Insulation REBCO Quench Margin and Throat-Conductor Stress.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546820">10.5281/zenodo.24546820</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner: The Synchrotron-Limited Operating Point and the Carried-Open Plug Gate.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546884">10.5281/zenodo.24546884</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Velocity-Space Microstability at the DCLC Knee: Warm-Fill Requirements and Residual AIC Activity in a D–³He Tandem-Mirror Burner.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546872">10.5281/zenodo.24546872</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct Energy Conversion for a D–3He Tandem-Mirror Burner: Recovering Charged-Particle Power Directly Without a Thermal Cycle.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546749">10.5281/zenodo.24546749</a>.</li>
+  <li>N. J. Fisch and J-M. Rax. Interaction of energetic alpha particles with intense lower hybrid waves. <i>Phys. Rev. Lett.</i> <b>69</b> 612 (1992). DOI <a href="https://doi.org/10.1103/PhysRevLett.69.612">10.1103/PhysRevLett.69.612</a>.</li>
+  <li>N. J. Fisch. Alpha channeling in mirror machines. <i>Phys. Rev. Lett.</i> <b>97</b> 225001 (2006). DOI <a href="https://doi.org/10.1103/PhysRevLett.97.225001">10.1103/PhysRevLett.97.225001</a>.</li>
+  <li>A. I. Zhmoginov and N. J. Fisch. Simulation of &#945;-channeling in mirror machines. <i>Phys. Plasmas</i> <b>15</b> 042506 (2008). DOI <a href="https://doi.org/10.1063/1.2903900">10.1063/1.2903900</a>.</li>
+  <li>N. J. Fisch and M. C. Herrmann. Utility of extracting alpha particle energy by waves. <i>Nucl. Fusion</i> <b>34</b> 1541 (1994). DOI <a href="https://doi.org/10.1088/0029-5515/34/12/I01">10.1088/0029-5515/34/12/I01</a>.</li>
+  <li>M. C. Herrmann and N. J. Fisch. Cooling energetic &#945; particles in a tokamak with waves. <i>Phys. Rev. Lett.</i> <b>79</b> 1495 (1997). DOI <a href="https://doi.org/10.1103/PhysRevLett.79.1495">10.1103/PhysRevLett.79.1495</a>.</li>
+  <li>A. J. Fetterman and N. J. Fisch. &#945; channeling in a rotating plasma. <i>Phys. Rev. Lett.</i> <b>101</b> 205003 (2008). DOI <a href="https://doi.org/10.1103/PhysRevLett.101.205003">10.1103/PhysRevLett.101.205003</a>.</li>
+  <li>W. M. Nevins. A review of confinement requirements for advanced fuels. <i>J. Fusion Energy</i> <b>17</b> 25 (1998). DOI <a href="https://doi.org/10.1023/A:1022513215080">10.1023/A:1022513215080</a>.</li>
+  <li>C. F. Kennel and F. Engelmann. Velocity space diffusion from weak plasma turbulence in a magnetic field. <i>Phys. Fluids</i> <b>9</b> 2377 (1966). DOI <a href="https://doi.org/10.1063/1.1761629">10.1063/1.1761629</a>.</li>
+  <li>T. H. Stix. Fast-wave heating of a two-component plasma. <i>Nucl. Fusion</i> <b>15</b> 737 (1975). DOI <a href="https://doi.org/10.1088/0029-5515/15/5/003">10.1088/0029-5515/15/5/003</a>.</li>
+  <li>T. H. Stix. <i>Waves in Plasmas.</i> American Institute of Physics, New York (1992).</li>
+  <li>C. F. F. Karney. Fokker-Planck and quasilinear codes. <i>Comput. Phys. Rep.</i> <b>4</b> 183 (1986). DOI <a href="https://doi.org/10.1016/0167-7977(86)90029-8">10.1016/0167-7977(86)90029-8</a>.</li>
+  <li>V. P. Pastukhov. Collisional losses of electrons from an adiabatic trap in a plasma with a positive potential. <i>Nucl. Fusion</i> <b>14</b> 3 (1974). DOI <a href="https://doi.org/10.1088/0029-5515/14/1/001">10.1088/0029-5515/14/1/001</a>.</li>
+  <li>D. E. Baldwin and B. G. Logan. Improved tandem mirror fusion reactor. <i>Phys. Rev. Lett.</i> <b>43</b> 1318 (1979). DOI <a href="https://doi.org/10.1103/PhysRevLett.43.1318">10.1103/PhysRevLett.43.1318</a>.</li>
+  <li>F. H. Coensgen et al. Stabilization of a neutral-beam-sustained, mirror-confined plasma. <i>Phys. Rev. Lett.</i> <b>35</b> 1501 (1975). DOI <a href="https://doi.org/10.1103/PhysRevLett.35.1501">10.1103/PhysRevLett.35.1501</a>.</li>
+  <li>D. P. Grubb et al. Thermal-barrier production and identification in a tandem mirror. <i>Phys. Rev. Lett.</i> <b>53</b> 783 (1984). DOI <a href="https://doi.org/10.1103/PhysRevLett.53.783">10.1103/PhysRevLett.53.783</a>.</li>
+  <li>R. F. Post. The magnetic mirror approach to fusion. <i>Nucl. Fusion</i> <b>27</b> 1579 (1987). DOI <a href="https://doi.org/10.1088/0029-5515/27/10/001">10.1088/0029-5515/27/10/001</a>.</li>
+  <li>D. E. Baldwin. End-loss processes from mirror machines. <i>Rev. Mod. Phys.</i> <b>49</b> 317 (1977). DOI <a href="https://doi.org/10.1103/RevModPhys.49.317">10.1103/RevModPhys.49.317</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023). DOI <a href="https://doi.org/10.1017/S0022377823000806">10.1017/S0022377823000806</a>.</li>
+  <li>A. A. Ivanov and V. V. Prikhodko. Gas dynamic trap: experimental results and future prospects. <i>Phys.-Usp.</i> <b>60</b> 509 (2017). DOI <a href="https://doi.org/10.3367/UFNe.2016.09.037967">10.3367/UFNe.2016.09.037967</a>.</li>
+  <li>P. A. Bagryansky et al. Threefold increase of the bulk electron temperature of plasma discharges in a magnetic mirror device. <i>Phys. Rev. Lett.</i> <b>114</b> 205001 (2015). DOI <a href="https://doi.org/10.1103/PhysRevLett.114.205001">10.1103/PhysRevLett.114.205001</a>.</li>
+  <li>R. W. Moir and W. L. Barr. Venetian-blind direct energy converter for fusion reactors. <i>Nucl. Fusion</i> <b>13</b> 35 (1973). DOI <a href="https://doi.org/10.1088/0029-5515/13/1/005">10.1088/0029-5515/13/1/005</a>.</li>
+  <li>R. W. Harvey and M. G. McCoy. The CQL3D Fokker-Planck code. <i>Proc. IAEA Tech. Committee Meeting on Advances in Simulation and Modeling of Thermonuclear Plasmas</i> (Montreal, 1992), p. 489; CompX Report (2016).</li>
+  <li>A. P. Smirnov and R. W. Harvey. The GENRAY ray-tracing code. CompX Report CompX-2000-01 (2001).</li>
+  <li>L. Fedeli et al. Pushing the frontier in the design of laser-based electron accelerators with mesh-refined particle-in-cell simulations on exascale-class supercomputers. <i>SC22: Int. Conf. for High Performance Computing, Networking, Storage and Analysis</i> (IEEE, 2022). DOI <a href="https://doi.org/10.1109/SC41404.2022.00008">10.1109/SC41404.2022.00008</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546871">10.5281/zenodo.24546871</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-060_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-060_package/KFE-060_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-060_package/scripts/KFE-060_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 2: The bounded power lever. RF alpha-channeling raises the recoverable charged frac</td><td><code>KFE-060_recoverable.csv</code></td><td><code>KFE-060_make_figures.py</code></td></tr>
+<tr><td>Package figure: The RF power ledger on a log scale: a full-volume warm fill (about 3</td><td><code>KFE-060_rf_ledger.csv</code></td><td><code>KFE-060_make_figures.py</code></td></tr>
+<tr><td>Package figure: Method-of-manufactured-solutions convergence of the finite-volume veloci</td><td><code>KFE-060_mms.csv</code></td><td><code>KFE-060_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546870"><div class="t">Tandem-Mirror Design-Space Mapping</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546884"><div class="t">Recirculation-Resolved Q<sub>E</sub> Closure</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546749"><div class="t">Direct Energy Conversion</div><div class="ln">Burner</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546871</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.53</dd>
+    <dt>Title</dt><dd>RF Alpha-Channeling in a D–³He Tandem-Mirror Burner</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546871</b> · supersedes 10.5281/zenodo.22645712</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-060_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). RF Alpha-Channeling in a D–³He Tandem-Mirror Burner. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546871</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

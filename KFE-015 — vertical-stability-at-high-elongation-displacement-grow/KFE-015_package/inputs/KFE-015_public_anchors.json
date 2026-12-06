@@ -1,0 +1,128 @@
+{
+  "_comment": "KFE-015 frozen public-canon anchor deck (breeder vertical stability at high elongation: displacement growth rates, control-coil authority, VDE avoidance; canonical 2.8). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546765",
+  "canonical_number": "2.8",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "2.47",
+    "2.13",
+    "2.90",
+    "0.371",
+    "1.40",
+    "11.9",
+    "8.05",
+    "0.890",
+    "677",
+    "1.48",
+    "30302",
+    "1156",
+    "964",
+    "49",
+    "91",
+    "2.37",
+    "2.8",
+    "19",
+    "2.9",
+    "23",
+    "3.54",
+    "8.1",
+    "0.139",
+    "2877"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "a": { "value": 0.48, "unit": "m", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "delta_free_boundary": { "value": -0.334, "unit": "-", "gate": "BR-L1-A12", "note": "value reached by the free-boundary solve" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12", "note": "the vertical-control operating point" },
+    "kappa_free_boundary": { "value": 2.47, "unit": "-", "gate": "BV-03", "note": "value reached by the free-boundary solve" },
+    "beta_p": { "value": 0.371, "unit": "-", "gate": "BR-L1-A12" },
+    "q_95": { "value": 2.90, "unit": "-", "gate": "BR-L1-A12" },
+    "l_i": { "value": 1.40, "unit": "-", "gate": "BR-L1-A12" },
+    "beta_N": { "value": 2.13, "unit": "-", "gate": "BR-L1-A12" }
+  },
+  "vessel": {
+    "wall_time_tau_w_ms": { "value": 11.9, "gate": "BV-03", "note": "SS316 vacuum vessel, resistivity ~7.4e-7 Ohm m at operating temperature, thickness 20 mm, minor-radial standoff 0.7 m; classical thin-shell estimate mu_0 b d / (2 eta)" },
+    "active_coil_time_constant_tau_c_ms": { "value": 40, "gate": "BV-03", "note": "PF active-coil electrical time constant L_a/R_a" }
+  },
+  "open_loop": {
+    "gamma_tau_w_at_kappa_2p0": { "value": 8.05, "gate": "BV-03", "note": "normalised vertical growth at the operating point" },
+    "coupling_khat": { "value": 0.890, "gate": "BV-03", "note": "destabilising-to-wall coupling; khat = gamma_tau_w/(1+gamma_tau_w); 89% of the way to the ideal-wall limit" },
+    "growth_rate_per_s": { "value": 677, "gate": "BV-03" },
+    "growth_time_ms": { "value": 1.48, "gate": "BV-03", "note": "1/gamma; NSTX-class" }
+  },
+  "feedback": {
+    "K_p_threshold_V_per_m": { "value": 30302, "gate": "BV-03", "note": "stiffness gain threshold; analytic ~30000, eigenvalue sweep 30302; agreement better than 1%" },
+    "K_d_threshold": { "value": 1156, "gate": "BV-03", "note": "damping gain threshold" },
+    "pole_fast_per_s": { "value": -964, "gate": "BV-03", "note": "closed-loop fast pole (arrest); larger in magnitude than the open-loop growth 677/s" },
+    "pole_slow_per_s": { "value": -14, "gate": "BV-03", "note": "closed-loop slow pole (resistive relaxation of PF-coil flux, ~70 ms)" },
+    "operating_K_p_V_per_m": { "value": 54000, "gate": "BV-03", "note": "5.4e4, comfortably above threshold" },
+    "operating_K_d": { "value": 2900, "gate": "BV-03", "note": "2.9e3, comfortably above threshold" }
+  },
+  "time_domain": {
+    "seed_displacement_mm": { "value": 5, "gate": "BV-03" },
+    "peak_displacement_mm": { "value": 8.1, "gate": "BV-03", "note": "8.10 mm, 1.62x the seed" },
+    "peak_time_ms": { "value": 3.54, "gate": "BV-03" },
+    "modal_c1_mm": { "value": 8.64, "gate": "BV-03", "note": "slow-pole modal coefficient" },
+    "modal_c2_mm": { "value": -3.64, "gate": "BV-03", "note": "fast-pole modal coefficient" }
+  },
+  "converter": {
+    "rating_MVA_nominal": { "value": 49, "gate": "BV-03", "note": "S ~ V_max I_max at kappa 2.0" },
+    "voltage_kV": { "value": 10.1, "gate": "BV-03" },
+    "current_kA": { "value": 4.9, "gate": "BV-03" },
+    "slew_kA_per_ms": { "value": 5.0, "gate": "BV-03" }
+  },
+  "elongation_headroom": {
+    "kappa_critical": { "value": 2.8, "gate": "BV-03", "note": "ideal-wall divergence; gamma_tau_w(kappa) = 6.44/(kappa_c - kappa)" },
+    "feedback_ceiling_gamma_tau_w": { "value": 15, "gate": "BR-CX-06", "note": "controllability ceiling given a realisable coil bandwidth" },
+    "kappa_max": { "value": 2.37, "headroom_pct": 19, "gate": "BR-CX-06", "note": "kappa_max = kappa_c - 6.44/15; the operating point sits 19% below it" },
+    "converter_MVA_at_ceiling": { "value": 91, "gate": "BR-CX-06", "note": "S(kappa) = 39.2/(kappa_c - kappa); super-linear 49 -> 91 MVA across kappa 2.0 -> 2.37" },
+    "coupling_khat_at_kappa_max": { "value": 0.937, "gate": "BR-CX-06" },
+    "portone_margin_m_s": { "value": 0.11, "gate": "BV-03", "note": "m_s = 1 - f; the 0.11 of headroom to khat=1" }
+  },
+  "vde_endpoint": {
+    "current_quench_time_tau_CQ_ms": { "value": [7, 19], "gate": "QS-14", "note": "NIMROD-grounded L/R estimate at I_p ~ 9.62 MA; not a converged dynamic-quench simulation" },
+    "I_p_at_disruption_MA": { "value": 9.62, "gate": "QS-14" },
+    "halo_current_MA": { "value": 2.9, "gate": "QS-14", "note": "halo fraction f_h ~ 0.30, within the ITER-class design basis" },
+    "halo_fraction_f_h": { "value": 0.30, "gate": "QS-14" },
+    "peak_vertical_force_MN": { "value": 23, "gate": "QS-14", "note": "design envelope" },
+    "sideways_force_MN": { "value": 19, "gate": "QS-14" },
+    "eddy_force_MN": { "value": 16, "gate": "QS-14", "note": "rises toward the fast end of the quench band as dot-B ~ 1/tau_CQ" }
+  },
+  "surrogate": {
+    "code": "PINN",
+    "rms_flux_error_pct": { "value": 0.139, "gate": "KX-L1-A11", "note": "physics-informed neural equilibrium surrogate vs the FreeGS ground truth" },
+    "gs_operator_residual_pct": { "value": 0.32, "gate": "KX-L1-A11" },
+    "speedup": { "value": 2877, "gate": "KX-L1-A11", "note": "makes the equilibrium substrate available inside a real-time control loop" }
+  },
+  "methods": {
+    "freegs_grid": { "value": "129x129", "gate": "BR-L1-A12", "note": "free-boundary Grad-Shafranov; converged under refinement 65x65 -> 257x257 to four significant figures" },
+    "flux_residual": { "value": 1e-6, "gate": "BR-L1-A12", "note": "normalised flux residual convergence tolerance; boundary geometry stationary below 1 mm between Picard iterations" },
+    "rzip_states": { "value": 2, "note": "reduced massless rigid-displacement RZIp model; direct QR eigenvalue solve" }
+  },
+  "literature_context": {
+    "ST_growth_time_class": { "value": "NSTX-class", "note": "sub-millisecond-to-millisecond vertical growth times documented on NSTX and the ST line" }
+  },
+  "deferred_strengthening": {
+    "gate": "BR-L2-A19-RW",
+    "note": "distributed vessel-eddy eigenmodel (CREATE-L / CREATE-NL+ / CarMa class) over a family of free-boundary equilibria, resolving the full passive-structure current distribution and as-built PF-coil geometry; and a converged 3-D current-quench simulation to replace the L/R estimate. Neither is expected to move the conclusion; both would replace the reduced anchors with as-built values."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.22645945",
+    "10.5281/zenodo.22645809",
+    "10.5281/zenodo.22645724",
+    "10.5281/zenodo.24546453"
+  ]
+}

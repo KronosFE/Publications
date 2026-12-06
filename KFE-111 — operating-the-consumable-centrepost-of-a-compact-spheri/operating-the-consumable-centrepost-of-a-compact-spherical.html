@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="ece5741510fcb3c7">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost Radial-Budget Reconciliation, Kronos Fusion Energy</title>
+<meta name="description" content="An operations basis for the consumable centrepost of a compact spherical-tokamak breeder, whose demountable REBCO toroidal-field column is swapped on a schedule rather than designed for the plant lifetime. The cartridge-swap outage is a 21.5-day critical path of which a cold-mass thermal cycle is 8.5 days (40%); plant availability follows in closed form from alternating-renewal theory as A0 = c0 L / (L + c0 To), giving 0.578 at the design point and 0.634 at the mid-current point, a +5.6-point gain from doubling cartridge life. The centrepost is neutron-lifetime bound, not stress-bound (113 MPa self-field pressure, 181 MPa von Mises, 6x margin) or quench-bound. A four-unit fleet under deterministic staggering keeps a three-of-four online floor, and the inboard build of 0.74 m overruns the 0.72 m envelope by 2 cm. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder">
+<meta property="og:description" content="The consumable centrepost turns a magnet-lifetime problem into an operations problem. A 21.5-day cartridge swap, a closed-form availability law, a mid-current lever worth +5.6 points, a staggered three-of-four fleet floor, and a single bounded 2 cm radial-build item.">
+<meta property="og:image" content="KFE-111_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost Radial-Budget Reconciliation">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546959">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546959">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Demountable consumable centrepost and scheduled magnet replacement; Reliability, availability, maintainability and inspectability (RAMI); Cartridge-swap critical-path (activity-on-node) logistics and PERT; Alternating-renewal (renewal-reward) plant-availability theory; Cold-mass lumped-capacitance thermal cycle; Fleet availability, binomial coincidence and deterministic staggering; Centrepost radial-build reconciliation and fast-fluence shield attenuation; High-temperature-superconducting (REBCO) toroidal-field centrepost; Neutron-lifetime-bound high-field magnet; Compact spherical-tokamak breeder">
+<meta name="dc.subject" content="arXiv: cond-mat.supr-con">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost Radial-Budget Reconciliation",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546959",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bound{stroke:var(--plasma);stroke-width:1.8;stroke-dasharray:6 4}
+.svgfig .bar-serial{fill:#1e3a6a}
+.svgfig .bar-thermal{fill:var(--kfe-gold)}
+.svgfig .bar-shield{fill:#2f558f}
+.svgfig .bar-gap{fill:#9aa6b6}
+.svgfig .bar-wp{fill:#1e3a6a}
+.svgfig .curve-steel{fill:none;stroke:#1e3a6a;stroke-width:2.8}
+.svgfig .curve-gold{fill:none;stroke:var(--kfe-gold);stroke-width:2.4;stroke-dasharray:7 4}
+.svgfig .thr{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .mk{stroke:var(--plasma);stroke-width:1.6}
+.svgfig .zone{fill:var(--panel);stroke:#c9d2e0}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m3 0h3m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h5m5 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h7m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h1m1 0h1m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m2 0h1m1 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h6m1 0h3m2 0h3m2 0h3m-28 1h1m1 0h4m1 0h3m1 0h3m1 0h3m1 0h2m2 0h2m1 0h2m-28 1h4m1 0h2m1 0h4m3 0h4m1 0h1m1 0h1m-21 1h1m1 0h2m2 0h3m3 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-26 1h1m2 0h2m1 0h3m4 0h3m3 0h1m2 0h2m4 0h1m-29 1h3m5 0h3m4 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-29 1h1m2 0h2m1 0h1m3 0h1m4 0h1m5 0h1m1 0h4m-26 1h2m1 0h1m7 0h1m1 0h1m4 0h1m6 0h1m1 0h1m-29 1h7m2 0h2m4 0h3m1 0h1m5 0h2m-27 1h1m1 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h2m1 0h5m1 0h1m5 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h2m3 0h2m1 0h2m1 0h1m1 0h1m2 0h1m2 0h3m-24 1h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h4m2 0h5m1 0h3m-21 1h2m2 0h1m1 0h7m3 0h2m-26 1h7m2 0h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m4 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h3m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m4 0h7m-28 1h1m5 0h1m3 0h2m2 0h2m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m2 0h3m3 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Consumable-centrepost operations, RAMI &amp; radial budget</div>
+  <h1 class="cover-title">Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost Radial-Budget Reconciliation</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.104</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546959</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Consumable-centrepost operations, RAMI &amp; radial budget</div>
+  <h1 class="title">Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost Radial-Budget Reconciliation</h1>
+  <p class="claim">The consumable centrepost turns a hard magnet-lifetime problem into an operations problem, and this record shows the operations problem is tractable, bounded, and reproducible.
+    <em>Hyperion is built around a demountable high-temperature-superconducting toroidal-field column that is swapped on a schedule rather than engineered to survive the plant lifetime. We treat the operation along three coupled axes: a cartridge swap is a 21.5-day critical path whose cold-mass thermal cycle is 8.5 days, 40% of the outage and the most reducible term; plant availability follows in closed form from alternating-renewal theory as A<sub>0</sub> = c<sub>0</sub>L/(L + c<sub>0</sub>T<sub>o</sub>), reaching 0.578 at the design point and 0.634 at the mid-current point, a +5.6-point gain from doubling cartridge neutron life; and the inboard build of 0.74 m sits against a 0.72 m envelope. The swap governs because the centrepost is neutron-lifetime bound, not stress-bound (113 MPa self-field pressure, a 181 MPa von Mises at a 6&times; margin) or quench-bound, and a four-unit fleet under deterministic staggering guarantees three of four units always online. One bounded 2 cm radial item remains.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Swap logistics &amp; fleet RAMI</span>
+    <span class="badge cross">Radial-budget reconciliation</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.104</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546959</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645931</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="The operations case in three steps. First, the cartridge swap is a 21.5-day critical path in which the two cold-mass thermal activities total 8.5 days, 40 percent of the outage. Second, plant availability rises concavely with cartridge life toward the no-swap ceiling of 0.69, and moving from the design point at 0.578 to the mid-current point at 0.634 is a gain of 5.6 points. Third, the inboard radial build of 0.74 metres overruns the 0.72 metre plasma-edge envelope by 2 centimetres, the single open geometry item.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the swap -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE SWAP · 21.5 DAYS</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- timeline bar: 14..222 px over 21.5 d -->
+          <rect class="bar-serial" x="14" y="92" width="10" height="30" rx="1"/>
+          <rect class="bar-thermal" x="24" y="92" width="39" height="30" rx="1"/>
+          <rect class="bar-serial" x="63" y="92" width="14" height="30" rx="1"/>
+          <rect class="bar-serial" x="77" y="92" width="20" height="30" rx="1"/>
+          <rect class="bar-serial" x="97" y="92" width="24" height="30" rx="1"/>
+          <rect class="bar-serial" x="121" y="92" width="19" height="30" rx="1"/>
+          <rect class="bar-serial" x="140" y="92" width="14" height="30" rx="1"/>
+          <rect class="bar-thermal" x="154" y="92" width="44" height="30" rx="1"/>
+          <rect class="bar-serial" x="198" y="92" width="24" height="30" rx="1"/>
+          <text x="118" y="70" text-anchor="middle" class="val" font-size="10">cartridge swap, A1 to A9</text>
+          <text x="43" y="140" text-anchor="middle" class="val" font-size="8" fill="#8a5a12">warm</text>
+          <text x="176" y="140" text-anchor="middle" class="val" font-size="8" fill="#8a5a12">re-cool</text>
+          <path d="M24 158 H198" stroke="var(--plasma)" stroke-width="1.6"/>
+          <text x="118" y="176" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">thermal cycle 8.5 d = 40%</text>
+          <text x="118" y="196" text-anchor="middle" class="lbl" font-size="9">the dominant, most reducible term</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (2) availability -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">AVAILABILITY · MID-CURRENT LEVER</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="30" y1="180" x2="212" y2="180" class="ax"/>
+          <line x1="30" y1="40" x2="30" y2="180" class="ax"/>
+          <!-- ceiling 0.69 -->
+          <line x1="30" y1="44" x2="212" y2="44" class="bound"/>
+          <text x="208" y="40" text-anchor="end" class="val" font-size="8" fill="#9b2f6e">ceiling c&#8320; = 0.69</text>
+          <!-- concave curve -->
+          <path class="curve-steel" d="M39 168 L48 124 L68 89 L84 77 L113 66 L156 58 L210 55"/>
+          <circle cx="68" cy="89" r="5" fill="var(--plasma)"/>
+          <circle cx="113" cy="66" r="5" fill="var(--kfe-gold)"/>
+          <path d="M74 86 L107 69" stroke="#9b2f6e" stroke-width="1.4" marker-end="url(#vaArrow)"/>
+          <text x="92" y="128" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">+5.6 pts</text>
+          <text x="60" y="104" class="val" font-size="8" fill="#1e3a6a">0.578</text>
+          <text x="120" y="62" class="val" font-size="8" fill="#8a5a12">0.634</text>
+          <text x="120" y="198" text-anchor="middle" class="lbl" font-size="9">cartridge life L: 0.21 to 0.46 fpy</text>
+          <defs><marker id="vaArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#9b2f6e"/></marker></defs>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (3) the fit -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE FIT · ONE OPEN ITEM</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- build bar 0..74cm over 30..230 px -->
+          <rect class="bar-wp" x="30" y="78" width="97" height="26" rx="1"/>
+          <rect class="bar-shield" x="127" y="78" width="81" height="26" rx="1"/>
+          <rect class="bar-gap" x="208" y="78" width="22" height="26" rx="1"/>
+          <text x="30" y="72" class="lbl" font-size="8.5">inboard build b = 0.74 m</text>
+          <text x="168" y="95" text-anchor="middle" class="val" font-size="8" fill="#ffffff">30 cm shield</text>
+          <!-- envelope bar -->
+          <rect x="30" y="126" width="195" height="20" rx="1" fill="none" stroke="#1e3a6a" stroke-width="1.6"/>
+          <text x="30" y="120" class="lbl" font-size="8.5">envelope R&#8320; &minus; a = 0.72 m</text>
+          <!-- overrun bracket 225..230 -->
+          <path d="M225 70 V156" stroke="var(--plasma)" stroke-width="1.4"/>
+          <path d="M230 70 V156" stroke="var(--plasma)" stroke-width="1.4"/>
+          <text x="214" y="180" text-anchor="end" class="val" font-size="9.5" fill="#9b2f6e">2 cm overrun</text>
+          <text x="30" y="200" class="lbl" font-size="9">closed by winding/structure, not shield</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The operations case in three steps. <b>The swap</b> is a 21.5-day
+    activity-on-node critical path (A1 to A9); the two cold-mass thermal activities, warm-to-demount and re-cool, together take
+    8.5 days, 40% of the outage and the single most reducible term. <b>Availability</b> rises concavely with cartridge neutron life
+    L toward the no-swap ceiling c<sub>0</sub> = 0.69; moving from the design point (L = 0.21 fpy, A<sub>0</sub> = 0.578) to the
+    mid-current point (L = 0.46 fpy, A<sub>0</sub> = 0.634) is a +5.6-point gain. <b>The fit</b> reconciles the inboard radial build
+    of 0.74 m against the R<sub>0</sub> &minus; a = 0.72 m plasma-edge envelope, leaving a bounded 2 cm overrun to be closed by
+    winding and structure rather than by thinning the shield. <span class="chart-note">Alt text: a nine-block swap timeline with
+    two highlighted thermal blocks spanning 8.5 days, a concave availability curve with design and mid-current points below a
+    dashed ceiling, and a stacked radial bar overrunning an envelope outline by 2 centimetres.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A compact, high-field spherical tokamak gets its performance by placing the plasma very
+    close to the central magnet, which leaves almost no room to shield that magnet from the neutrons. Rather than fight that, the
+    Hyperion breeder makes the central column a replaceable cartridge: it is pulled out and swapped on a schedule, like a consumable
+    part. That choice trades a materials problem no shield can solve for an operations problem, and this record works that problem
+    through. A swap takes about three weeks, and nearly half of that is simply warming the cold magnet up to work on it and cooling
+    it back down, which is the part most worth shortening. From a simple, standard reliability argument we get a clean formula for
+    how much running time the plant keeps once swaps are accounted for: about 58% at the baseline operating point, rising to about
+    63% if the machine is run at a reduced current that makes each cartridge last roughly twice as long and more than halves the
+    number of swaps over the plant life. The reason the swap sets the schedule at all is that the column is limited by neutron dose,
+    not by mechanical stress or by a magnet quench, both of which have comfortable margin. Across a fleet of four units, scheduling
+    the swaps so they never pile up keeps at least three of the four generating at any time. The one thing still to settle is
+    geometric and small: the shielded column is about 2 cm too fat for the space it has, to be trimmed from the winding and
+    structure rather than from the shield, because thinning the shield would shorten cartridge life.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076 <span style="color:var(--muted)">(D&ndash;T)</span></td><td>BR-SX-16</td></tr>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T; burner plug 26.49 T, a distinct magnet)</span></td><td>BR-SX-16</td></tr>
+      <tr><td>Major / minor radius · aspect · triangularity</td><td><b>1.20 m</b> / 0.48 m / 2.5 / &delta; = <b>&minus;0.30</b> <span style="color:var(--muted)">(&kappa; = 2.0)</span></td><td>BR-SX-16</td></tr>
+      <tr><td>Inboard radial envelope R<sub>0</sub> &minus; a</td><td><b>0.72 m</b> <span style="color:var(--muted)">(machine axis to inboard plasma edge)</span></td><td>BR-SXD-06</td></tr>
+      <tr><td>Swap outage makespan T<sub>o</sub></td><td><b>21.5 d</b> <span style="color:var(--muted)">(8.5 d thermal cycle, 40% of the outage)</span></td><td>BR-SX-18</td></tr>
+      <tr><td>Plant availability A<sub>0</sub> (design / mid-current)</td><td><b>0.578&ndash;0.586</b> / <b>0.634&ndash;0.643</b> <span style="color:var(--muted)">(no-swap ceiling c<sub>0</sub> = 0.69; +5.6 points)</span></td><td>BR-SX-18</td></tr>
+      <tr><td>Cartridge neutron life L (design / mid-current)</td><td><b>0.21</b> / <b>0.46 fpy</b> <span style="color:var(--muted)">(swap count over 30 yr falls from &asymp; 83 to &asymp; 40)</span></td><td>BR-SX-16</td></tr>
+      <tr><td>Self-field pressure / governing von Mises</td><td><b>113 MPa</b> / <b>181 MPa</b> <span style="color:var(--muted)">(6&times; margin to the &asymp; 1.1 GPa allowable; not stress-bound)</span></td><td>BR-SX-16</td></tr>
+      <tr><td>Shield / fast-fluence attenuation length</td><td><b>30 cm WC</b> / &lambda;<sub>eff</sub> = <b>7.5 cm</b> <span style="color:var(--muted)">(REBCO fluence limit 3.9 &times; 10<sup>22</sup> m<sup>&minus;2</sup>)</span></td><td>BR-SX-12</td></tr>
+      <tr><td>Inboard build b vs envelope</td><td><b>0.74 m</b> vs 0.72 m <span style="color:var(--muted)">(a 2 cm overrun; the single open geometry item)</span></td><td>BR-SXD-06</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before publication. This record
+    holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The consumable centrepost and the operational question</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Governing equations and the formal problem</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Computational methodology</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The swap critical path</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Availability and the mid-current lever</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Why the swap governs: the centrepost is neutron-lifetime bound</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Fleet RAMI</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The radial-budget reconciliation</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Discussion, limitations, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#swap-cap">The cartridge-swap critical path</a></li>
+  <li><span class="fn">Figure 2</span><a href="#avail-cap">Availability versus cartridge life</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fleet-cap">Fleet coincidence and the staggered floor</a></li>
+  <li><span class="fn">Figure 4</span><a href="#shield-cap">Shield attenuation and the cost of thinning</a></li>
+  <li><span class="fn">Figure 5</span><a href="#radial-cap">The inboard radial-budget stack</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the reproduced
+  model result. <b>Honest finding</b> = a real, named, bounded item carried openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The swap outage is a physically closed 21.5-day critical path
+      <small>The cartridge-swap outage is an activity-on-node critical path with PERT moments and a makespan of 21.5 days; the cold-mass thermal cycle, warm-to-demount plus re-cool, is 8.5 days, 40% of the outage and the single dominant term, derived from lumped-capacitance thermodynamics rather than assumed</small></div>
+    <div class="band"><span class="val">21.5 d · 8.5 d thermal</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Availability is a closed-form renewal law that reproduces the frozen bands
+      <small>Alternating-renewal theory gives A<sub>0</sub> = c<sub>0</sub>L/(L + c<sub>0</sub>T<sub>o</sub>) = 0.578 (design) and 0.634 (mid-current), and with the merged-cadence credit 0.586 and 0.643, inside the independently computed frozen bands 0.582&ndash;0.590 and 0.638&ndash;0.648; the closed form reproducing a separately run computation is the principal verification</small></div>
+    <div class="band"><span class="val">0.578 &rarr; 0.634</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Mid-current operation is the primary availability lever
+      <small>The +5.6-point gain is attributed entirely to the doubling of cartridge neutron life from 0.21 to 0.46 fpy; the same move more than halves the number of lifetime swaps, from about 83 to about 40 over a 30-year life, so it compounds a per-event gain with a frequency reduction</small></div>
+    <div class="band"><span class="val">+5.6 points · 83 &rarr; 40</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The swap governs because the column is neutron-lifetime bound
+      <small>Not stress-bound: the self-field magnetic pressure is 113 MPa at 16.84 T and the governing finite-element von Mises is 181 MPa, carried against a 6&times; margin. Not quench-bound: the adiabatic MIITs budget is multi-second and a fused precursor triggers about 34&times; earlier than terminal voltage. Fast-fluence degradation of the REBCO critical current sets the life</small></div>
+    <div class="band"><span class="val">181 MPa · 6&times; margin</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A staggered four-unit fleet keeps a three-of-four online floor
+      <small>Under independent phasing the number of units in swap is Binomial(4, 1 &minus; A<sub>up</sub>), with all four up at probability 0.49 (design) and 0.71 (mid-current); deterministic staggering bounds the offline count at one, guaranteeing three of four units online at both operating points and removing the coincident-outage tail</small></div>
+    <div class="band"><span class="val">3 of 4 online floor</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Shield thinning cannot be the envelope-closure lever
+      <small>The inboard fast fluence attenuates with an effective length of 7.5 cm over the first 30 cm (OpenMC points 9.84 &times; 10<sup>24</sup>, 1.768 &times; 10<sup>23</sup>, 1.054 &times; 10<sup>23</sup> against the 3.9 &times; 10<sup>22</sup> limit); a 2 cm reduction raises the fluence by a factor of 1.31 and cuts cartridge life from 0.221 to 0.169 fpy, a 24% loss, so the shield is held fixed</small></div>
+    <div class="band"><span class="val">&lambda;<sub>eff</sub> = 7.5 cm · 24% cost</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The single open geometry item: a 2 cm inboard-build overrun
+      <small>The inboard build sums to 0.74 m against the 0.72 m envelope, a bounded 2 cm overrun to be closed by winding/structure re-optimisation or a modest geometry relief, with the structural (181 MPa, 6&times; margin) and quench budgets already met at the 16.84 T operating field; it is a build-thickness adjustment, not an open physics question</small></div>
+    <div class="band"><span class="val">0.74 m vs 0.72 m</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">In-winding quench-precursor neutron-tolerance qualification
+      <small>Quench protection is not the binding timescale, but the neutron-tolerance qualification of the in-winding strain-rate and magnetisation precursor sensor is a separate open item tracked in the centrepost magnet-integrity companion, and it is not on the operations critical path</small></div>
+    <div class="band"><span class="val">precursor sensor</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The consumable centrepost and the operational question</h2>
+<p class="lead">A compact, high-field spherical tokamak buys its performance with geometry. Placing the plasma close to the machine
+  axis raises the toroidal field at the plasma for a given conductor current, and it also forces the inboard toroidal-field return,
+  the centrepost, into the most intense 14 MeV neutron environment in the device, with almost no room for shielding. Hyperion
+  resolves this not by out-engineering the fluence but by embracing it: the centrepost is a demountable, consumable cartridge,
+  vertically extracted and replaced on a schedule set by its neutron life.</p>
+
+<p>For a high-temperature-superconducting (REBCO) centrepost the binding damage mechanism is the degradation of the critical
+  current by fast-neutron fluence, which no practical inboard shield can hold off for a plant lifetime. The architectural answer is
+  a scheduled-replacement operations model, in the spirit of the demountable-magnet concepts studied for compact high-field
+  devices but carried to a routine consumable. The physics case for that choice, the coverage-versus-protection neutronics, the
+  coil integrity, and the fused quench detection, is established in companion work, and the fluence-and-shielding law that sets the
+  replacement cadence is quantified separately. What remains, and what this record supplies, is the operations case: the swap is
+  tolerable only if it is fast enough, infrequent enough, and geometrically feasible.</p>
+
+<p>The centrepost analysed here carries the breeder&rsquo;s peak field of <strong>16.84 T</strong> at major radius
+  R<sub>0</sub> = <strong>1.20 m</strong>, aspect ratio A = <strong>2.5</strong>, minor radius a = R<sub>0</sub>/A =
+  <strong>0.48 m</strong>, elongation &kappa; = <strong>2.0</strong>, negative triangularity &delta; = <strong>&minus;0.30</strong>,
+  and on-axis field B<sub>0</sub> = <strong>8.0 T</strong>, at the frozen operating point I<sub>p</sub> = <strong>9.66 MA</strong>,
+  Q = <strong>3.076</strong>, P<sub>fus</sub> = <strong>85.04 MW</strong>. Its inboard radial envelope, the space between the machine
+  axis and the inboard plasma edge, is therefore R<sub>0</sub> &minus; a = <strong>0.72 m</strong>, and this single number governs
+  the geometric reconciliation of &sect;8. The breeder centrepost is a distinct magnet from the burner-line tandem-mirror plug, a
+  separate device at <strong>26.49 T</strong>; the two are never conflated in what follows. Hyperion is a strategic neutron source
+  with a tritium-breeding mission, not a net-electric plant, so the fast-neutron field that consumes the centrepost is the same
+  field that breeds the fuel.</p>
+
+<p>We answer three questions, each posed as an explicit model rather than a target. First, how long is a swap? We decompose the
+  outage as a critical-path network and identify its rate-limiting chain, the cold-mass thermal cycle, which we model from
+  lumped-capacitance heat transfer (&sect;4). Second, how often is a swap required, and what does it cost the plant? We derive plant
+  availability from alternating-renewal theory in closed form (&sect;5), establish why the swap governs (the centrepost is
+  neutron-lifetime bound, &sect;6), and extend the result to a four-unit fleet (&sect;7). Third, does the column fit? We reconcile
+  the inboard radial build against the 0.72 m envelope and localise the single open geometry item (&sect;8). Throughout, every
+  number is a frozen result of the Kronos de-risking register, carried through the serial identifiers (for example BR-SX-18) cited
+  inline; nothing is fit to a desired answer.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Governing equations and the formal problem</h2>
+<p>We state the three sub-models, outage, availability, and geometry, as explicit mathematics before evaluating them.</p>
+
+<p><b>The cold-mass thermal cycle.</b> The demountable joint can be broken and re-made only when the cold mass is warmed from its
+  operating temperature toward a joint-break temperature, and the machine can restart only once it is re-cooled. Treating the cold
+  mass as a single lumped node of heat capacity C(T) with net cooling power equal to the refrigerator lift less parasitic and
+  nuclear afterheat, the first law gives a cooldown time that is the integral of C(T) divided by the net cooling power from the
+  operating to the joint-break temperature. Two temperature dependences make this integral both large and irreducible: the specific
+  heat of the metallic cold mass follows a Debye law, so most of the enthalpy to be removed sits at high temperature, while the
+  available lift of a helium refrigerator is Carnot-bounded and falls as the temperature decreases. The product is large at both
+  ends of the sweep, the re-cool leg dominates, and the only levers are cold-mass reduction, staged pre-cooling that flattens the
+  net cooling power, or a warmer demountable joint. This is the physical reason the thermal cycle is the critical-path bottleneck
+  of &sect;4.</p>
+
+<p><b>The swap outage as a critical-path network.</b> The swap is a set of activities with precedence edges forming an
+  activity-on-node directed acyclic graph. A forward pass gives earliest start and finish times, the makespan is the maximum finish
+  time, and a backward pass gives total float; the critical path is the set of activities with zero float, the chain whose slip
+  slips the whole outage. Under the PERT model each duration is beta-distributed with optimistic, most-likely and pessimistic
+  estimates, so the mean and variance of the makespan are the sums over the critical activities, and by the central-limit theorem
+  the makespan is approximately normal. The thermal activities lie on the critical path and, being the longest single terms,
+  dominate both the mean and the variance; off-critical activities such as conditioning a fresh cartridge carry positive float and
+  are performed in parallel.</p>
+
+<div class="panel plain" style="border:1px solid var(--line)">
+  <div class="lbl">The central analytic result</div>
+  <p class="rail" style="text-align:center;font-size:17px;margin:6px 0 2px"><b>A<sub>0</sub> = c<sub>0</sub> L / ( L + c<sub>0</sub> T<sub>o</sub> )</b></p>
+  <p class="rail small" style="margin-bottom:0;text-align:center">swap-degraded availability in the baseline capacity factor c<sub>0</sub>, cartridge neutron life L, and outage T<sub>o</sub></p>
+</div>
+
+<p><b>Availability from alternating-renewal theory.</b> Over long times the plant alternates between an operate phase and a swap
+  outage, an alternating renewal process whose long-run availability follows from the renewal-reward theorem. Let c<sub>0</sub> be
+  the baseline capacity factor the unit would achieve if swaps were free, and let a cartridge deliver L full-power-years of output
+  before replacement. Delivering L at capacity factor c<sub>0</sub> consumes calendar operate-time L/c<sub>0</sub>, each operate
+  phase is followed by an outage of calendar duration T<sub>o</sub>, and the long-run availability is the boxed expression above.
+  It is monotone increasing and concave in L, monotone decreasing in T<sub>o</sub>, and bounded above by the no-swap ceiling
+  c<sub>0</sub> as L grows. Its two first-order sensitivities quantify the operational levers: extend the cartridge life L, or
+  shorten the outage T<sub>o</sub>. A merged maintenance cadence, in which planned maintenance that would otherwise need its own
+  outage is absorbed inside the swap window, adds a bounded first-order credit. The number of swap events over a plant life is the
+  delivered full-power-years divided by L.</p>
+
+<p><b>Fleet availability and staggered phasing.</b> For a fleet of N identical units, define the in-service availability
+  A<sub>up</sub> = L/(L + c<sub>0</sub>T<sub>o</sub>) = A<sub>0</sub>/c<sub>0</sub>, the fraction of calendar time a unit is not in a
+  swap. If unit phases are independent, the number in swap is Binomial(N, 1 &minus; A<sub>up</sub>), the pessimal case for shared
+  logistics. If swaps are deterministically staggered at a phase offset of one cycle period divided by N, the number concurrently
+  offline is bounded by the ceiling of N&thinsp;T<sub>o</sub> divided by the cycle period, so a guaranteed floor of units stays
+  online. Staggering leaves the fleet-average delivered capacity factor unchanged and removes the coincident-outage tail.</p>
+
+<p><b>The radial-budget constraint.</b> Measured from the machine axis outward, the inboard build is a stack of thicknesses, the
+  winding pack plus structure, the neutron shield that protects it, and the vessel and scrape-off gap, that must fit inside the plasma-facing
+  envelope R<sub>0</sub> &minus; a. The shield thickness is not free: the inboard fast fluence attenuates approximately
+  exponentially with shield thickness, so cartridge life is exponentially sensitive to the shield through an effective attenuation
+  length. Any attempt to close an envelope overrun by thinning the shield is therefore paid for in cartridge life, and hence in
+  availability. This couples the geometry directly to the cadence, and it is the quantitative core of &sect;8.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Computational methodology</h2>
+<p>Every frozen input to the models above is the output of a verified simulation in the Kronos de-risking campaign, run as a GPU
+  high-performance-computing campaign with a small number of in-house verification nodes for the reliability Monte-Carlo. The codes
+  and their roles are as follows. The fast-fluence and displacement fields that set the attenuation length and cartridge life are
+  computed with OpenMC against the ENDF/B-VIII.0 evaluated library, in a three-dimensional constructive-solid-geometry model of the
+  inboard build; production tallies used 1.2 &times; 10<sup>8</sup> source histories for the global neutron balance and a dedicated
+  centrepost scan with 20 axial bins for the fluence and displacement profiles, bitwise reproducible from the recorded seed and
+  library. The closing configuration, a 30 cm tungsten-carbide shield with zero inboard breeding, yields the fluence values used in
+  &sect;8 and a net tritium breeding ratio above unity consistent with the breeding-ladder companion.</p>
+
+<p>The centrepost structural and quench mechanics, the governing von Mises, the self-field magnetic pressure, the graded per-turn
+  preload, the winding-pack strain against the reversible REBCO limit, and the demountable-joint contact-pressure requirement, are
+  computed with a three-dimensional finite-element model of the magnet on its real geometry; adiabatic quench MIITs and
+  precursor-detection timescales are evaluated in the same campaign. These establish that the column is stress- and quench-sound at
+  the operating field, the precondition for &sect;6. The frozen zero-dimensional anchors, Q, P<sub>fus</sub>, I<sub>p</sub> and L,
+  come from the Kronos reduced-order toolkit, regression-locked to 19 of 19 anchors. The availability law and its sensitivities are
+  evaluated analytically and cross-checked against an event-driven fleet Monte-Carlo, vectorised over 10<sup>4</sup> to
+  10<sup>5</sup> replicas, that samples swap phases, PERT outage durations and unplanned trips and independently reproduces the
+  steady-state availability. The cold-mass cooldown integral is evaluated with a stiff ordinary-differential-equation integrator
+  using a Debye specific heat and a Carnot-bounded lift model, calibrated to the frozen 8.5-day thermal anchor. Every figure is
+  regenerated from a single archived script, and no compute-cost information is reported here or elsewhere in the public deposit;
+  no hardware model or vendor is named.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The swap critical path</h2>
+<p>Applying the critical-path and PERT relations to the demountable-cartridge swap gives a makespan of
+  T<sub>o</sub> = <strong>21.5 days</strong> (register serial BR-SX-18). The two thermal activities, warming the cold mass to the
+  joint-break temperature and re-cooling it to operating temperature, total <strong>8.5 days</strong>, exactly <strong>40%</strong>
+  of the outage and the dominant single contribution (Figure 1). Their duration is not an assumption but a consequence of the
+  cold-mass thermodynamics of &sect;2: the re-cool sub-leg is the longer of the two because refrigerator lift collapses toward the
+  cold end. The joint remake to its contact-pressure requirement of p<sub>c</sub> &ge; <strong>91 MPa</strong> is a serial step on
+  the chain, while conditioning of the fresh cartridge is off-critical and carries positive float.</p>
+
+<figure aria-labelledby="swap-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="figSwap"
+         aria-label="The 21.5-day cartridge-swap critical path drawn as nine activities A1 to A9 laid end to end along a time axis in days. The two thermal activities, A2 warm at 4.0 days and A8 re-cool at 4.5 days, are highlighted and together span 8.5 days, 40 percent of the outage.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The 21.5-day cartridge-swap critical path</text>
+        <text x="20" y="44" class="lbl">activity-on-node (A1 to A9); the cold-mass thermal cycle (A2, A8) is 8.5 d, 40% of the outage and the most reducible term</text>
+        <!-- timeline 90..690 px over 0..21.5 d -->
+        <g class="barg" data-gate="BR-SX-18" data-cond="Serial critical-path activities A1, A3, A4, A5, A6, A7, A9: de-energise/isolate, vacuum break and access, mechanical joint demount, vertical cartridge exchange, joint remake to p_c>=91 MPa, re-close and pump-down, and re-qualification. Together 13.0 d of the 21.5 d makespan.">
+          <rect class="bar-serial" x="90" y="110" width="28" height="46" rx="2"/>
+          <rect class="bar-serial" x="230" y="110" width="42" height="46" rx="2"/>
+          <rect class="bar-serial" x="271" y="110" width="56" height="46" rx="2"/>
+          <rect class="bar-serial" x="327" y="110" width="70" height="46" rx="2"/>
+          <rect class="bar-serial" x="397" y="110" width="56" height="46" rx="2"/>
+          <rect class="bar-serial" x="453" y="110" width="42" height="46" rx="2"/>
+          <rect class="bar-serial" x="620" y="110" width="70" height="46" rx="2"/>
+          <text x="104" y="137" text-anchor="middle" class="val" font-size="9" fill="#ffffff">A1</text>
+          <text x="251" y="137" text-anchor="middle" class="val" font-size="9" fill="#ffffff">A3</text>
+          <text x="299" y="137" text-anchor="middle" class="val" font-size="9" fill="#ffffff">A4</text>
+          <text x="362" y="137" text-anchor="middle" class="val" font-size="9" fill="#ffffff">A5</text>
+          <text x="425" y="137" text-anchor="middle" class="val" font-size="9" fill="#ffffff">A6</text>
+          <text x="474" y="137" text-anchor="middle" class="val" font-size="9" fill="#ffffff">A7</text>
+          <text x="655" y="137" text-anchor="middle" class="val" font-size="9" fill="#ffffff">A9</text>
+        </g>
+        <g class="barg" data-gate="BR-SX-18" data-cond="Thermal critical-path activities A2 (warm cold mass to joint-break temperature, 4.0 d) and A8 (re-cool to operating temperature, 4.5 d). Together 8.5 d, 40% of the outage; the re-cool leg is longer because the refrigerator lift falls toward the cold end. The dominant, most reducible term.">
+          <rect class="bar-thermal" x="118" y="110" width="112" height="46" rx="2"/>
+          <rect class="bar-thermal" x="495" y="110" width="125" height="46" rx="2"/>
+          <text x="174" y="137" text-anchor="middle" class="val" font-size="9" fill="#2a1a05">A2 warm 4.0 d</text>
+          <text x="557" y="137" text-anchor="middle" class="val" font-size="9" fill="#2a1a05">A8 re-cool 4.5 d</text>
+        </g>
+        <!-- time axis -->
+        <line x1="90" y1="176" x2="690" y2="176" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="90" y="192">0</text><text x="230" y="192">5</text><text x="369" y="192">10</text>
+          <text x="509" y="192">15</text><text x="648" y="192">20</text><text x="690" y="192">21.5</text>
+        </g>
+        <text x="390" y="212" text-anchor="middle" class="lbl">cumulative outage time (days); makespan T&#8338; = 21.5 d</text>
+        <!-- thermal brace -->
+        <path d="M118 236 H230 M495 236 H620" stroke="var(--plasma)" stroke-width="1.6"/>
+        <text x="390" y="258" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">thermal cycle A2 + A8 = 8.5 d = 40% of the outage</text>
+        <text x="390" y="276" text-anchor="middle" class="lbl">levers: cold-mass reduction, staged pre-cooling, a warmer demountable joint</text>
+        <!-- legend -->
+        <rect x="560" y="20" width="12" height="12" class="bar-serial"/><text x="578" y="30" class="lbl">serial</text>
+        <rect x="620" y="20" width="12" height="12" class="bar-thermal"/><text x="638" y="30" class="lbl">thermal</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="swap-cap"><b>Figure 1. The cartridge-swap critical path.</b> The 21.5-day outage as an activity-on-node network
+    (gate BR-SX-18); the two thermal activities (amber), warm-to-demount (4.0 d) and re-cool (4.5 d), total 8.5 days, 40% of the
+    outage and the rate-limiting chain. The decomposition names the term to attack: nearly half the outage is thermal, and its only
+    physical levers are cold-mass reduction, staged pre-cooling, or a warmer demountable joint. Hover a group for its basis.
+    <span class="chart-note">Alt text: nine activity blocks laid end to end to 21.5 days along a time axis, with the second and
+    eighth blocks highlighted and braced as the 8.5-day thermal cycle.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Availability and the mid-current lever</h2>
+<p>Evaluating the renewal-reward law with the frozen inputs, baseline capacity factor c<sub>0</sub> = <strong>0.69</strong>, outage
+  T<sub>o</sub> = 21.5 days = 0.0589 year, and cartridge neutron life L from the lifetime synthesis of &sect;6, gives
+  A<sub>0</sub> = <strong>0.578</strong> at the design point (L = <strong>0.21 fpy</strong>) and A<sub>0</sub> = <strong>0.634</strong>
+  at the mid-current point (L = <strong>0.46 fpy</strong>), a gain of <strong>+5.6 points</strong> that the model attributes
+  entirely to the doubling of cartridge life. Adding the merged-cadence credit lands the design point at <strong>0.586</strong> and
+  the mid-current point at <strong>0.643</strong>, inside the independently computed frozen bands <strong>0.582&ndash;0.590</strong>
+  and <strong>0.638&ndash;0.648</strong> (Figure 2). That the closed form reproduces a separately run availability computation to
+  within the merged-cadence credit is the principal verification of the operations model.</p>
+
+<figure aria-labelledby="avail-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="figAvail"
+         aria-label="Swap-degraded availability A0 as a concave rising function of cartridge neutron life L from the renewal-reward law, approaching the no-swap ceiling of 0.69. The design point at 0.21 full-power-years sits at 0.578 and the mid-current point at 0.46 full-power-years at 0.634, a gain of 5.6 points, with the frozen availability bands shaded.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Availability versus cartridge life, and the mid-current lever</text>
+        <text x="20" y="44" class="lbl">A&#8320; = c&#8320;L/(L + c&#8320;T&#8338;); the +5.6-point gain is the concave move driven by doubling cartridge life</text>
+        <!-- axes x 0..1.5 -> 110..700 ; y 0.35..0.70 -> 280..70 -->
+        <line x1="110" y1="280" x2="700" y2="280" class="ax"/>
+        <line x1="110" y1="70" x2="110" y2="280" class="ax"/>
+        <g class="lbl" text-anchor="end">
+          <text x="102" y="254">0.40</text><text x="102" y="194">0.50</text><text x="102" y="134">0.60</text><text x="102" y="74">0.70</text>
+        </g>
+        <text x="46" y="175" class="lbl" transform="rotate(-90 46 175)" text-anchor="middle">swap-degraded availability A&#8320;</text>
+        <g class="lbl" text-anchor="middle">
+          <text x="110" y="298">0</text><text x="307" y="298">0.5</text><text x="503" y="298">1.0</text><text x="700" y="298">1.5</text>
+        </g>
+        <text x="405" y="318" text-anchor="middle" class="lbl">cartridge neutron life L (full-power-years)</text>
+        <!-- frozen bands -->
+        <rect x="110" y="136" width="590" height="5" fill="var(--kfe-gold)" opacity="0.28"/>
+        <rect x="110" y="139" width="83" height="4" fill="var(--plasma)" opacity="0.22"/>
+        <!-- ceiling 0.69 at y=76 -->
+        <line x1="110" y1="76" x2="700" y2="76" class="bound"/>
+        <text x="694" y="72" text-anchor="end" class="val" font-size="10" fill="#9b2f6e">no-swap ceiling c&#8320; = 0.69</text>
+        <!-- curve -->
+        <path class="curve-steel" d="M130 261 L149 195 L169 164 L193 143 L228 125 L291 110 L346 102 L425 96 L503 92 L602 89 L700 87"/>
+        <!-- design & mid markers -->
+        <g class="barg" data-gate="BR-SX-18" data-cond="Design point: cartridge neutron life L = 0.21 fpy, swap-degraded availability A0 = 0.578 (0.586 with the merged-cadence credit), in-service A_up = 0.838. Inside the frozen band 0.582-0.590.">
+          <circle cx="193" cy="143" r="6" fill="var(--plasma)"/>
+          <text x="201" y="160" class="val" font-size="10" fill="#9b2f6e">design · L = 0.21 fpy · 0.578</text>
+        </g>
+        <g class="barg" data-gate="BR-SX-18" data-cond="Mid-current point: cartridge neutron life L = 0.46 fpy, swap-degraded availability A0 = 0.634 (0.643 with the merged-cadence credit), in-service A_up = 0.919. Inside the frozen band 0.638-0.648.">
+          <circle cx="291" cy="110" r="6" fill="var(--kfe-gold)"/>
+          <text x="300" y="104" class="val" font-size="10" fill="#8a5a12">mid-current · L = 0.46 fpy · 0.634</text>
+        </g>
+        <path d="M200 139 L285 114" stroke="#9b2f6e" stroke-width="1.6" marker-end="url(#aArrow)"/>
+        <text x="243" y="134" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">+5.6 points</text>
+        <defs><marker id="aArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#9b2f6e"/></marker></defs>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="avail-cap"><b>Figure 2. Availability versus cartridge life.</b> The renewal-reward law A<sub>0</sub> =
+    c<sub>0</sub>L/(L + c<sub>0</sub>T<sub>o</sub>) as a function of cartridge neutron life (gate BR-SX-18), with the no-swap ceiling
+    c<sub>0</sub> = 0.69, the design (0.21 fpy, 0.578) and mid-current (0.46 fpy, 0.634) points, and the frozen availability bands
+    shaded. The mid-current lever is the +5.6-point move along the concave curve driven by the life extension. Hover a point for
+    its basis. <span class="chart-note">Alt text: a concave rising curve flattening toward a dashed ceiling at 0.69, with a plasma
+    dot at 0.21 and 0.578 and a gold dot at 0.46 and 0.634, joined by a plus-5.6-point arrow.</span></figcaption>
+</figure>
+
+<p>Two consequences follow. From the first-order sensitivities evaluated at the design point, availability changes by about
+  <strong>+0.446</strong> per full-power-year of extra cartridge life and by about <strong>&minus;0.44</strong> points per day of
+  added outage. Removing the entire 8.5-day thermal leg would raise design-point availability by <strong>+4.0</strong> points, so
+  life extension is the larger lever while the thermal attack of &sect;4 is the larger of the two outage-side levers and is fully
+  additive. By the swap-count relation, the number of lifetime swaps falls from about <strong>83</strong> at the design point to
+  about <strong>40</strong> at mid-current over a 30-year life, consistent with the frozen count of about 39, so mid-current
+  operation more than halves the number of outage events and compounds the per-event availability gain with a frequency reduction.
+  The register keeps the honest negative: even at mid-current the swap cadence holds the achieved capacity factor below the no-swap
+  baseline of 0.69, and the operations task is to recover as much of it as possible through life extension, thermal-cycle
+  reduction, and cadence merging.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Why the swap governs: the centrepost is neutron-lifetime bound</h2>
+<p>The availability model takes L as its controlling input, so the operations case rests on knowing which physical limit sets L.
+  The lifetime-and-integrity synthesis (BR-SX-16) settles it: the centrepost is neutron-lifetime bound, not stress-bound and not
+  quench-bound.</p>
+
+<p><b>Not stress-bound.</b> At the 16.84 T operating field the self-field magnetic pressure is B<sup>2</sup>/2&mu;<sub>0</sub> =
+  <strong>113 MPa</strong>, producing a near-hydrostatic compression of about &minus;190 MPa with a midplane von Mises of only
+  about 84 MPa. The governing finite-element von Mises for the column is <strong>181 MPa</strong>, carried against a
+  <strong>6&times;</strong> margin to the roughly 1.1 GPa structural allowable, with graded per-turn preload holding the winding
+  strain on the reversible REBCO plateau. Structurally the column passes with wide margin.</p>
+
+<p><b>Not quench-bound.</b> The adiabatic quench MIITs budget is multi-second, and a fused strain-rate and magnetisation precursor
+  detector triggers roughly <strong>34&times;</strong> earlier than terminal voltage, so quench protection is not the binding
+  timescale. The associated in-winding neutron-tolerance qualification of the precursor sensor is a separate open item, tracked in
+  the magnet-integrity companion and not on the operations critical path.</p>
+
+<p><b>Neutron-lifetime bound.</b> What limits the column is the fast-fluence degradation of the REBCO critical current, which falls
+  once the fluence approaches the material limit of <strong>3.9 &times; 10<sup>22</sup> m<sup>&minus;2</sup></strong>. Through the
+  attenuation law of &sect;8, the closing configuration gives a life of L = <strong>0.21 fpy</strong> at the design point,
+  extending to <strong>0.46 fpy</strong> at the mid-current point where the reduced neutron source strength lowers the inboard
+  fluence. This is precisely why mid-current operation is the availability lever of &sect;5: it acts on the one limit that actually
+  sets the swap cadence. A reviewer audit recorded in the register confirms that the structural finite-element pass is a
+  structural-only statement and does not override the neutron-lifetime bound; the two are distinct constraints, both correctly
+  reported. The origin of the mid-current window itself, as the resolution of a source-strength versus centrepost-life trade, is
+  developed in the operating-window-synthesis companion and is out of scope here.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Fleet RAMI</h2>
+<p>A single consumable-centrepost unit spends a significant fraction of calendar time in swap: the in-service availability is
+  A<sub>up</sub> = <strong>0.838</strong> at the design point and <strong>0.919</strong> at mid-current, so a unit is in swap 16.2%
+  and 8.1% of the time respectively. For the reference build of <strong>four</strong> breeder units the operationally relevant
+  question is not the mean but the coincidence: how often several units are offline at once, straining the shared cartridge
+  production and handling.</p>
+
+<figure aria-labelledby="fleet-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="figFleet"
+         aria-label="The distribution of the number of four units simultaneously in swap under independent phasing, for the design and mid-current points. All four units are up with probability 0.49 at the design point and 0.71 at the mid-current point. The region of two or more units offline is shaded as eliminated by deterministic staggering, which guarantees a three-of-four online floor.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Fleet coincidence: independent phasing versus the staggered floor</text>
+        <text x="20" y="44" class="lbl">units K in swap at once, Binomial(4, 1 &minus; A_up); staggering removes the K &ge; 2 tail and keeps three of four online</text>
+        <!-- axes y 0..0.75 -> 270..60 -->
+        <line x1="96" y1="270" x2="700" y2="270" class="ax"/>
+        <line x1="96" y1="60" x2="96" y2="270" class="ax"/>
+        <g class="lbl" text-anchor="end">
+          <text x="88" y="274">0</text><text x="88" y="214">0.2</text><text x="88" y="158">0.4</text><text x="88" y="102">0.6</text><text x="88" y="62">0.75</text>
+        </g>
+        <text x="46" y="165" class="lbl" transform="rotate(-90 46 165)" text-anchor="middle">probability</text>
+        <!-- shaded K>=2 tail region -->
+        <rect x="305" y="60" width="395" height="210" fill="var(--plasma)" opacity="0.08"/>
+        <text x="500" y="110" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">eliminated by deterministic staggering</text>
+        <text x="500" y="126" text-anchor="middle" class="lbl" font-size="9.5">(three-of-four online floor; K bounded at 1)</text>
+        <!-- bars: K at 140,250,360,470,580 ; design left, mid right -->
+        <g class="barg" data-gate="BR-SX-18" data-cond="Independent phasing, design point (1 - A_up = 0.162): P(K)=0.49, 0.38, 0.11, 0.014, 0.0007 for K=0..4. All four up at 0.49, expected offline count 0.65.">
+          <rect class="bar-serial" x="118" y="132" width="40" height="138"/>
+          <rect class="bar-serial" x="228" y="163" width="40" height="107"/>
+          <rect class="bar-serial" x="338" y="239" width="40" height="31"/>
+          <rect class="bar-serial" x="448" y="266" width="40" height="4"/>
+          <rect class="bar-serial" x="558" y="269" width="40" height="1"/>
+        </g>
+        <g class="barg" data-gate="BR-SX-18" data-cond="Independent phasing, mid-current point (1 - A_up = 0.081): P(K)=0.71, 0.25, 0.033, 0.002, 0.00004 for K=0..4. All four up at 0.71, expected offline count 0.32.">
+          <rect class="bar-thermal" x="162" y="70" width="40" height="200"/>
+          <rect class="bar-thermal" x="272" y="200" width="40" height="70"/>
+          <rect class="bar-thermal" x="382" y="261" width="40" height="9"/>
+          <rect class="bar-thermal" x="492" y="269" width="40" height="1"/>
+          <rect class="bar-thermal" x="602" y="270" width="40" height="0.6"/>
+        </g>
+        <g class="lbl" text-anchor="middle">
+          <text x="160" y="286">K = 0</text><text x="270" y="286">1</text><text x="380" y="286">2</text><text x="490" y="286">3</text><text x="600" y="286">4</text>
+        </g>
+        <text x="400" y="306" text-anchor="middle" class="lbl">units simultaneously in swap, K (four-unit fleet)</text>
+        <text x="150" y="124" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">0.49</text>
+        <text x="182" y="62" text-anchor="middle" class="val" font-size="9.5" fill="#8a5a12">0.71</text>
+        <!-- legend -->
+        <rect x="548" y="20" width="12" height="12" class="bar-serial"/><text x="566" y="30" class="lbl">design (E[K] = 0.65)</text>
+        <rect x="548" y="38" width="12" height="12" class="bar-thermal"/><text x="566" y="48" class="lbl">mid-current (E[K] = 0.32)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fleet-cap"><b>Figure 3. Fleet coincidence and the staggered floor.</b> The number of units simultaneously in swap
+    under independent phasing, Binomial(4, 1 &minus; A<sub>up</sub>), at the design and mid-current points (gate BR-SX-18). All four
+    are up with probability 0.49 (design) and 0.71 (mid-current); the expected offline count is 0.65 and 0.32. Independent phasing
+    is the pessimal case and sizes the worst-case cartridge inventory. Deterministic staggering bounds the offline count at one,
+    removing the shaded K &ge; 2 tail and guaranteeing three of four units online. Hover a group for its basis.
+    <span class="chart-note">Alt text: grouped probability bars for K equals zero to four, tall at K equals zero and one and
+    negligible beyond, with the K of two or more region shaded as removed by staggering.</span></figcaption>
+</figure>
+
+<p>Under independent phasing, the pessimal case, the probability that all four units are up is A<sub>up</sub><sup>4</sup> =
+  <strong>0.49</strong> at the design point and <strong>0.71</strong> at mid-current, with an expected offline count of 0.65 and
+  <strong>0.32</strong> respectively; there is a non-negligible tail with two or more offline at the design point. Independent
+  phasing is what happens if swaps are scheduled carelessly, and it sizes the worst-case cartridge inventory. It is also avoidable
+  by construction. With deterministic staggering at a phase offset of one cycle period divided by four, the number concurrently
+  offline is bounded at one, so a hard floor of three of four units is always online at both operating points. Staggering leaves
+  the fleet-average delivered capacity factor unchanged and removes the coincident-outage tail, so the shared cartridge line and
+  handling crew are sized for one swap in flight rather than a stochastic pile-up. The full time-domain treatment, a Monte-Carlo of
+  capacity factor and RAMI across the four-unit fleet, is the subject of the fleet-availability companion, whose steady-state
+  results the analytic model here reproduces.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The radial-budget reconciliation</h2>
+<p>The final question is geometric. Reconciling the inboard build, the 30 cm tungsten-carbide neutron shield plus the winding pack
+  and structure with the vessel and gap allowance sums to b = <strong>0.74 m</strong> against the R<sub>0</sub> &minus; a =
+  <strong>0.72 m</strong> envelope, an overrun of about <strong>2 cm</strong> (serial BR-SXD-06; Figure 5). The reconciliation is
+  well-posed precisely because the shield thickness cannot be the closure lever. Fitting the exponential attenuation to the OpenMC
+  fluence points, <strong>9.84 &times; 10<sup>24</sup></strong> at zero shield, <strong>1.768 &times; 10<sup>23</sup></strong> at
+  30 cm and <strong>1.054 &times; 10<sup>23</sup></strong> at 40 cm neutrons per square metre per full-power-year, against the
+  limit of 3.9 &times; 10<sup>22</sup>, gives an effective attenuation length over the first 30 cm of
+  &lambda;<sub>eff</sub> = <strong>7.5 cm</strong> (Figure 4). Thinning the shield by the 2 cm needed to close the envelope would
+  raise the inboard fluence by a factor of 1.31 and cut cartridge life from <strong>0.221</strong> to <strong>0.169 fpy</strong>, a
+  <strong>24%</strong> reduction, which would lower availability and raise the swap count. Shield thinning trades a 2 cm geometry
+  problem for a lifetime problem, and is rejected.</p>
+
+<figure aria-labelledby="shield-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="figShield"
+         aria-label="Inboard fast neutron fluence on a logarithmic axis versus tungsten-carbide shield thickness, with three OpenMC points at zero, thirty and forty centimetres and an exponential fit with an effective attenuation length of 7.5 centimetres over the first thirty centimetres. The REBCO fluence limit of 3.9 times ten to the twenty-two is marked, the design shield at thirty centimetres gives a cartridge life of 0.221 full-power-years, and thinning to twenty-eight centimetres cuts it to 0.169, a 24 percent penalty.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Inboard fast fluence versus shield thickness</text>
+        <text x="20" y="44" class="lbl">OpenMC/ENDF-B-VIII.0 points and an exponential fit (&lambda;_eff = 7.5 cm); shield thickness cannot be the envelope-closure lever</text>
+        <!-- axes x 0..45cm -> 110..680 ; y log 1e22..1e25 -> 280..70 -->
+        <line x1="110" y1="280" x2="680" y2="280" class="ax"/>
+        <line x1="110" y1="70" x2="110" y2="280" class="ax"/>
+        <g class="lbl" text-anchor="end">
+          <text x="102" y="284">10<tspan baseline-shift="super" font-size="7">22</tspan></text>
+          <text x="102" y="214">10<tspan baseline-shift="super" font-size="7">23</tspan></text>
+          <text x="102" y="144">10<tspan baseline-shift="super" font-size="7">24</tspan></text>
+          <text x="102" y="74">10<tspan baseline-shift="super" font-size="7">25</tspan></text>
+        </g>
+        <text x="46" y="175" class="lbl" transform="rotate(-90 46 175)" text-anchor="middle">inboard fast fluence (n m&#8315;&#178; fpy&#8315;&#185;)</text>
+        <g class="lbl" text-anchor="middle">
+          <text x="110" y="298">0</text><text x="237" y="298">10</text><text x="363" y="298">20</text><text x="490" y="298">30</text><text x="617" y="298">40</text>
+        </g>
+        <text x="400" y="316" text-anchor="middle" class="lbl">inboard tungsten-carbide shield thickness (cm)</text>
+        <!-- REBCO limit line 3.9e22 at y=239 -->
+        <line x1="110" y1="239" x2="680" y2="239" class="bound"/>
+        <text x="674" y="234" text-anchor="end" class="val" font-size="10" fill="#9b2f6e">REBCO limit 3.9 &times; 10<tspan baseline-shift="super" font-size="7">22</tspan></text>
+        <!-- fit segments: (110,71) point0 -> (490,193) 30cm -> (617,208) 40cm -->
+        <path class="curve-steel" d="M110 71 L490 193"/>
+        <path class="curve-gold" d="M490 193 L617 208"/>
+        <!-- OpenMC points -->
+        <g class="barg" data-gate="BR-SX-12" data-cond="OpenMC fluence points (n/m2/fpy): 9.84e24 at 0 cm (bare column), 1.768e23 at 30 cm (design shield), 1.054e23 at 40 cm. Effective attenuation length 7.5 cm over the first 30 cm; the attenuation hardens with depth beyond 30 cm.">
+          <circle cx="110" cy="71" r="5" fill="#1e3a6a"/>
+          <circle cx="617" cy="208" r="5" fill="#1e3a6a"/>
+          <text x="118" y="66" class="val" font-size="9" fill="#1e3a6a">9.84 &times; 10<tspan baseline-shift="super" font-size="7">24</tspan> (bare)</text>
+        </g>
+        <!-- design 30cm life 0.221 -->
+        <g class="barg" data-gate="BR-SX-12" data-cond="Design shield 30 cm: inboard fluence 1.768e23 n/m2/fpy, cartridge life L = Phi_lim/fluence = 0.221 fpy. The closing configuration.">
+          <circle cx="490" cy="193" r="6" fill="var(--plasma)"/>
+          <text x="498" y="186" class="val" font-size="9.5" fill="#9b2f6e">30 cm &middot; 1.768 &times; 10<tspan baseline-shift="super" font-size="7">23</tspan> &middot; life 0.221 fpy</text>
+        </g>
+        <!-- thinned 28cm life 0.169 -->
+        <g class="barg" data-gate="BR-SX-12" data-cond="Thinned shield 28 cm (2 cm reduction to close the 2 cm envelope overrun): fluence x e^(2/7.5) = 1.31, cartridge life falls from 0.221 to 0.169 fpy, a 24% penalty. Rejected: shield thinning trades a geometry problem for a lifetime problem.">
+          <circle cx="465" cy="185" r="5.5" fill="var(--kfe-gold)"/>
+          <text x="300" y="168" class="val" font-size="9.5" fill="#8a5a12">thin 2 cm &rarr; life 0.169 fpy (&minus;24%)</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="shield-cap"><b>Figure 4. Shield attenuation and the cost of thinning.</b> Inboard fast fluence against
+    tungsten-carbide shield thickness (OpenMC/ENDF-B-VIII.0 points; exponential fit, &lambda;<sub>eff</sub> = 7.5 cm over the first
+    30 cm; gate BR-SX-12), with the REBCO fluence limit marked. The design shield at 30 cm gives a cartridge life of 0.221 fpy;
+    thinning by 2 cm raises the fluence by a factor of 1.31 and cuts the life to 0.169 fpy, a 24% penalty. Shield thickness cannot
+    be the envelope-closure lever. Hover a point for its basis. <span class="chart-note">Alt text: a log-scale fluence curve
+    falling steeply with shield thickness and flattening beyond 30 centimetres, crossing well above the dashed REBCO limit, with
+    the design and thinned points marked.</span></figcaption>
+</figure>
+
+<p>Closure must therefore come from the winding pack and structure, or a modest geometry relief, not from the shield. This is a
+  bounded, purely dimensional reconciliation: the structural budget (181 MPa, 6&times; margin; self-field pressure 113 MPa), the
+  winding-strain budget on the reversible REBCO plateau under graded preload, and the quench budget are all met at the 16.84 T
+  operating field, so the 2 cm is a build-thickness item, not a symptom of a structural, thermal, or electromagnetic shortfall. It
+  is the single open geometry item in the centrepost operations case, and it is bounded at the centimetre scale (Figure 5).</p>
+
+<figure aria-labelledby="radial-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="figRadial"
+         aria-label="The inboard radial-build stack from the machine axis outward: the winding pack and structure, a 30 centimetre tungsten-carbide shield, and a vessel and gap allowance, summing to a build of 0.74 metres against the 0.72 metre plasma-edge envelope, a 2 centimetre overrun.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The inboard radial-build stack against the 0.72 m envelope</text>
+        <text x="20" y="44" class="lbl" textLength="732.0" lengthAdjust="spacingAndGlyphs">b = winding pack/structure + 30 cm shield + vessel/gap = 0.74 m (axis outward); the winding/gap split is illustrative, pinned to the frozen sum</text>
+        <!-- scale 0..74cm -> 120..680 px -->
+        <!-- build bar y=70 h=36 -->
+        <g class="barg" data-gate="BR-SXD-06" data-cond="Inboard radial build b = 0.74 m from the machine axis outward: the REBCO winding pack and structure, the 30 cm tungsten-carbide shield (frozen), and the vessel/scrape-off gap. The vessel/gap and winding split is an illustrative apportionment pinned to the frozen 0.74 m sum and 30 cm shield.">
+          <rect class="bar-wp" x="120" y="70" width="272" height="36"/>
+          <rect class="bar-shield" x="392" y="70" width="227" height="36"/>
+          <rect class="bar-gap" x="619" y="70" width="61" height="36"/>
+          <text x="660" y="62" text-anchor="end" class="lbl" font-size="8.5">vessel/gap</text>
+          <text x="506" y="93" text-anchor="middle" class="val" font-size="9.5" fill="#ffffff">30 cm WC shield</text>
+          <text x="256" y="93" text-anchor="middle" class="val" font-size="9" fill="#ffffff">winding pack + structure</text>
+          <text x="120" y="62" class="val" font-size="10" fill="#1e3a6a">inboard build b = 0.74 m</text>
+        </g>
+        <!-- envelope bar y=140 outline -->
+        <g class="barg" data-gate="BR-SXD-06" data-cond="Inboard envelope R_0 - a = 0.72 m, from the machine axis to the inboard plasma edge. The build must fit inside this; it overruns by about 2 cm.">
+          <rect x="120" y="140" width="545" height="24" fill="none" stroke="#1e3a6a" stroke-width="1.8"/>
+          <text x="120" y="132" class="val" font-size="10" fill="#1e3a6a">envelope R&#8320; &minus; a = 0.72 m</text>
+        </g>
+        <!-- overrun bracket 665..680 -->
+        <path d="M665 60 V174" class="mk"/>
+        <path d="M680 60 V174" class="mk"/>
+        <text x="672" y="196" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">2 cm</text>
+        <text x="672" y="212" text-anchor="middle" class="lbl" font-size="9">overrun</text>
+        <!-- axis -->
+        <line x1="120" y1="186" x2="680" y2="186" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="120" y="200">0</text><text x="271" y="200">20</text><text x="423" y="200">40</text><text x="574" y="200">60</text><text x="665" y="200">72</text>
+        </g>
+        <text x="400" y="228" text-anchor="middle" class="lbl">radius from the machine axis (cm)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="radial-cap"><b>Figure 5. The inboard radial-budget stack.</b> The build b = winding pack and structure + 30 cm
+    tungsten-carbide shield + vessel/gap, from the axis outward, sums to 0.74 m against the R<sub>0</sub> &minus; a = 0.72 m envelope, a 2 cm overrun (gate
+    BR-SXD-06). The shield is fixed by the life requirement (Figure 4), so closure comes from the winding and structure; the
+    structural and quench budgets already pass at 16.84 T. The vessel/gap and winding split is an illustrative apportionment pinned
+    to the frozen build sum. Hover a bar for its basis. <span class="chart-note">Alt text: a horizontal stacked bar for the 0.74 m
+    build sitting against a 0.72 m envelope outline, overrunning it by a bracketed 2 centimetres.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Discussion, limitations, and conclusion</h2>
+<p>The three sub-models compose into a coherent operations basis, each anchored to an independent constraint. The outage is a
+  21.5-day critical path whose dominant term is thermal and therefore physically addressable; the availability is quantified by the
+  closed form at 0.578 to 0.586 (design) rising to 0.634 to 0.643 (mid-current), reproducing the independently run frozen bands and
+  isolating the mid-current lever; and the reason the swap governs at all is the neutron-lifetime bound, established against a
+  structurally and thermally sound column.</p>
+
+<p><b>Comparison with published RAMI practice.</b> Fusion plant studies typically target availabilities in the 0.6 to 0.8 range for
+  a mature commercial plant, with the recognition that in-vessel component replacement and remote-handling outages are the dominant
+  availability sinks. The 0.586 to 0.643 here places the consumable-centrepost breeder in the lower part of that band and, unlike a
+  target, is derived from a single dominant maintenance action with a physically closed outage. Demountable-magnet concepts
+  motivate vertical maintenance of a high-field column but do not schedule the magnet as a routine consumable; the model here is
+  what a scheduled-consumable magnet actually costs. The staggered three-of-four floor is the same redundancy logic used for
+  modular plant availability, made exact for a small deterministically phased fleet.</p>
+
+<p><b>Robustness.</b> The availability law depends on three inputs. It is most sensitive to L, the mid-current lever, and to
+  T<sub>o</sub>, the thermal attack, and only weakly to c<sub>0</sub> over the plausible range; the merged-cadence credit is a
+  bounded first-order correction. Because the closed form reproduces a separately computed event-driven Monte-Carlo to within that
+  credit, the operations conclusions are not artefacts of the closed-form idealisation. The single open item is the geometric one:
+  the inboard build overruns the 0.72 m envelope by about 2 cm, to be closed by winding and structure re-optimisation rather than
+  by shield thinning, with the structural and quench budgets already met at 16.84 T. The in-winding quench-precursor sensor
+  requires a neutron-tolerance qualification tracked in companion work, and the availability model assumes the baseline capacity
+  factor and the merged-cadence credit realised in practice; both are bounded, and neither alters the ranking of the levers.</p>
+
+<p><b>Conclusion.</b> The consumable-centrepost architecture has a quantified, honest, and reproducible operations basis. A
+  cartridge swap is a 21.5-day critical path dominated by a cold-mass thermal cycle (8.5 days, 40%) that follows from
+  lumped-capacitance thermodynamics and is the most reducible term. Plant availability, derived in closed form from
+  alternating-renewal theory as A<sub>0</sub> = c<sub>0</sub>L/(L + c<sub>0</sub>T<sub>o</sub>), is 0.578 to 0.586 at the design
+  point and 0.634 to 0.643 at mid-current, reproducing the frozen bands and identifying mid-current operation as the primary lever,
+  a +5.6-point gain that also more than halves lifetime swaps from about 83 to about 40. The lever works because the centrepost is
+  neutron-lifetime bound, not stress-bound (181 MPa, 6&times; margin) or quench-bound. Across a four-unit fleet, deterministic
+  staggering guarantees three of four units always online. The one remaining item is a bounded 2 cm inboard-build overrun against
+  the 0.72 m envelope, to be closed by winding and structure re-optimisation with the structural and quench budgets already met.
+  The architecture is operations-ready with a single, well-posed geometry item to close. No economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546746">The REBCO High-Field Superconductor Basis</a><span class="d">Cluster lead · Magnets · cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546962">Fleet Availability under Consumable-Centrepost Swap Cadence</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546956">Balance of Plant for a Compact Spherical-Tokamak Breeder</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546954">Red-Teaming the Frozen Design Point</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546951">Lifetime-Constrained Operating-Window Synthesis for a Compact Spherical-Tokama…</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper&rsquo;s node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the consumable-centrepost operations study, at the centre, linking to the consumable-centrepost physics case, the centrepost life-limiter that sets the cadence, the prognostics and remaining-useful-life companion, the first-wall thermomechanics twin, and the register.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="64"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="92"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="268" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="14" class="lbl">cadence</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="var(--kfe-navy)"/><text x="40" y="76" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="320" y="76" class="lbl">physics</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="92" y="216" class="lbl">prognostics</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="268" y="216" class="lbl">first-wall twin</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">operations</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder centrepost operations and availability case:</b> the operations layer that takes the
+  demountable-cartridge architecture as given and shows it is fast enough (a 21.5-day swap), infrequent enough (a closed-form
+  availability law with a mid-current lever), and geometrically feasible (a bounded 2 cm radial item). Its gate serials resolve in
+  the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the physics case for the architecture is <a href="https://doi.org/10.5281/zenodo.24546813"><i>Centrepost and magnet integrity</i></a>; the fluence-and-shielding law that sets the cartridge
+  neutron life is <a href="https://doi.org/10.5281/zenodo.24546831"><i>The Centrepost Life-Limiter</i></a>; the per-unit replacement schedule it staggers comes from the prognostics companion <a href="https://doi.org/10.5281/zenodo.24546927"><i>Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost</i></a>; and the
+  demountable-joint fatigue and mate-remate duty are developed in the first-wall twin <a href="https://doi.org/10.5281/zenodo.24546859"><i>First-Wall Thermomechanics &amp; Fatigue Life</i></a>.</p>
+<div class="gatechips">
+  <span class="gatechip">BR-SX-18 · swap path, availability &amp; fleet</span>
+  <span class="gatechip">BR-SX-16 · lifetime &amp; integrity bound</span>
+  <span class="gatechip">BR-SX-12 · shield fast-fluence attenuation</span>
+  <span class="gatechip">BR-SXD-06 · radial-budget reconciliation</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code family,
+    <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The inboard
+    fast-fluence and displacement fields that set the attenuation length and cartridge life come from OpenMC on ENDF/B-VIII.0 in a
+    three-dimensional constructive-solid-geometry inboard model (gate BR-SX-12); the centrepost structural, self-field-pressure,
+    preload, winding-strain and demountable-joint budgets, and the quench MIITs and precursor timescales, from a three-dimensional
+    finite-element magnet model (gate BR-SX-16); the frozen design point from the Kronos reduced-order toolkit, regression-locked to
+    19 of 19 anchors; the cold-mass thermal leg from a lumped-capacitance stiff-ODE cooldown with a Debye specific heat and a
+    Carnot-bounded refrigerator lift (gate BR-SX-18); and the availability law and its sensitivities, cross-checked against an
+    event-driven fleet Monte-Carlo that samples swap phases, PERT outage durations and unplanned trips (gate BR-SX-18). The
+    closed-form availability takes only the frozen cartridge life, outage and baseline capacity factor as inputs, so its agreement
+    with the independently computed bands is a verification. The neutron-transport and reliability Monte-Carlo stages ran on a GPU
+    high-performance-computing campaign; the finite-element structural and cold-mass cooldown stages were evaluated on in-house
+    verification nodes.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">OpenMC · ENDF/B-VIII.0</span>
+    <span class="codechip">finite-element magnet</span>
+    <span class="codechip">lumped-capacitance cooldown</span>
+    <span class="codechip">renewal-reward availability</span>
+    <span class="codechip">event-driven fleet Monte-Carlo</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546959">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546959">10.5281/zenodo.24546959</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-111_package/</code>: the frozen public anchors, the swap critical path, the availability curve, the fleet coincidence
+    statistics, and the shield and radial-build tables as data, the figure scripts, a reproduce notebook, and full provenance,
+    manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate serial, verified
+    against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX) for the design-point anchors; OpenMC on
+    ENDF/B-VIII.0 in a three-dimensional inboard model for the fast-fluence and displacement fields and the attenuation length
+    (BR-SX-12); a three-dimensional finite-element magnet model for the structural, self-field-pressure, winding-strain,
+    demountable-joint and quench budgets (BR-SX-16); a lumped-capacitance stiff-ODE cooldown with a Debye specific heat and a
+    Carnot-bounded lift, calibrated to the 8.5-day thermal anchor (BR-SX-18); and the renewal-reward availability law cross-checked
+    against an event-driven fleet Monte-Carlo (BR-SX-18). The closed-form availability takes only frozen inputs, so its agreement
+    with the independently computed bands is a verification. The neutron-transport and reliability Monte-Carlo stages ran on a GPU
+    high-performance-computing campaign; the finite-element and cooldown stages were evaluated on in-house verification nodes, with
+    no hardware model or vendor named. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-111_package/KFE-111_PROVENANCE.md</code> and <code>KFE-111_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546959">10.5281/zenodo.24546959</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_104_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Operating the Consumable Centrepost of a Compact Spherical-Tokamak
+               Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and
+               Centrepost Radial-Budget Reconciliation}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546959},
+  url       = {https://doi.org/10.5281/zenodo.24546959},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder:
+      Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost
+      Radial-Budget Reconciliation
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546959
+UR  - https://doi.org/10.5281/zenodo.24546959
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Operating the Consumable Centrepost of a Compact Spherical-Tokamak
+  Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost
+  Radial-Budget Reconciliation"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546959"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Consumable Centrepost: Coverage-versus-Protection Neutronics, Coil Integrity, and Fused Quench Detection for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546813">10.5281/zenodo.24546813</a>.</li>
+  <li>P. I. Ford. <i>The Centrepost Life-Limiter: Fast-Fluence, dpa, and Shielding Setting the Cartridge-Replacement Cadence for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546831">10.5281/zenodo.24546831</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost: A Dual-Channel Fluence-Driven Framework Scheduling Cartridge Replacement in a Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546927">10.5281/zenodo.24546927</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>First-Principles Radiation Tolerance of Centrepost REBCO in a Compact Spherical-Tokamak Breeder: Chain-Oxygen-Vacancy Formation by DFT+U and YBCO Displacement-Cascade Molecular Dynamics.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546815">10.5281/zenodo.24546815</a>.</li>
+  <li>P. I. Ford. <i>First-Wall Thermomechanics and Fatigue Life of Plasma-Facing Components Under Combined Surface and Volumetric Loading in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546859">10.5281/zenodo.24546859</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>B. N. Sorbom et al. ARC: a compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. <i>Fusion Eng. Des.</i> <b>100</b> 378 (2015). DOI <a href="https://doi.org/10.1016/j.fusengdes.2015.07.008">10.1016/j.fusengdes.2015.07.008</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+  <li>A. E. Costley, J. Hugill, P. F. Buxton. On the power and size of tokamak fusion pilot plants and reactors. <i>Nucl. Fusion</i> <b>55</b> 033001 (2015). DOI <a href="https://doi.org/10.1088/0029-5515/55/3/033001">10.1088/0029-5515/55/3/033001</a>.</li>
+  <li>R. Prokopec, D. X. Fischer, H. W. Weber, M. Eisterer. Suitability of coated conductors for fusion magnets in view of their radiation response. <i>Supercond. Sci. Technol.</i> <b>28</b> 014005 (2015). DOI <a href="https://doi.org/10.1088/0953-2048/28/1/014005">10.1088/0953-2048/28/1/014005</a>.</li>
+  <li>Z. S. Hartwig et al. VIPER: an industrially scalable high-current high-temperature superconductor cable. <i>Supercond. Sci. Technol.</i> <b>33</b> 11LT01 (2020). DOI <a href="https://doi.org/10.1088/1361-6668/abb8c0">10.1088/1361-6668/abb8c0</a>.</li>
+  <li>G. Federici et al. Overview of the DEMO staged design approach in Europe. <i>Nucl. Fusion</i> <b>59</b> 066013 (2019). DOI <a href="https://doi.org/10.1088/1741-4326/ab1178">10.1088/1741-4326/ab1178</a>.</li>
+  <li>M. Kovari et al. PROCESS: a systems code for fusion power plants, Part 2: Engineering. <i>Fusion Eng. Des.</i> <b>104</b> 9 (2016). DOI <a href="https://doi.org/10.1016/j.fusengdes.2016.01.007">10.1016/j.fusengdes.2016.01.007</a>.</li>
+  <li>J. E. Kelley, M. R. Walker. Critical-path planning and scheduling. <i>Proc. Eastern Joint Computer Conf.</i> 160 (1959). DOI <a href="https://doi.org/10.1145/1460299.1460318">10.1145/1460299.1460318</a>.</li>
+  <li>D. G. Malcolm, J. H. Roseboom, C. E. Clark, W. Fazar. Application of a technique for research and development program evaluation (PERT). <i>Oper. Res.</i> <b>7</b> 646 (1959). DOI <a href="https://doi.org/10.1287/opre.7.5.646">10.1287/opre.7.5.646</a>.</li>
+  <li>R. E. Barlow, F. Proschan. <i>Mathematical Theory of Reliability.</i> SIAM Classics in Applied Mathematics (1996; orig. Wiley, 1965).</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>D. A. Brown et al. ENDF/B-VIII.0: the 8th major release of the nuclear reaction data library. <i>Nucl. Data Sheets</i> <b>148</b> 1 (2018). DOI <a href="https://doi.org/10.1016/j.nds.2018.02.001">10.1016/j.nds.2018.02.001</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546959">10.5281/zenodo.24546959</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-111_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-111_package/KFE-111_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-111_package/scripts/KFE-111_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: The cartridge-swap critical path. The 21.5-day outage as an activity-on-node net</td><td><code>KFE-111_swap_path.csv</code></td><td><code>KFE-111_make_figures.py</code></td></tr>
+<tr><td>Figure 2: Availability versus cartridge life. The renewal-reward law A0 = c0L/(L + c0To) a</td><td><code>KFE-111_availability.csv</code></td><td><code>KFE-111_make_figures.py</code></td></tr>
+<tr><td>fig3: Distribution of the number of four units simultaneously in swap under in</td><td><code>KFE-111_fleet.csv</code></td><td><code>KFE-111_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546831"><div class="t">The Centrepost Life-Limiter: the cadence this model consumes</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546813"><div class="t">The Consumable Centrepost: the physics case</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546927"><div class="t">Centrepost Prognostics and Remaining-Useful-Life</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546959</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.104</dd>
+    <dt>Title</dt><dd>Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost Radial-Budget Reconciliation</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546959</b> · supersedes 10.5281/zenodo.22645931</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-111_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Operating the Consumable Centrepost of a Compact Spherical-Tokamak Breeder: Demountable-Cartridge Swap Logistics, Fleet RAMI, and Centrepost Radial-Budget Reconciliation. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546959</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["figSwap","figAvail","figFleet","figShield","figRadial"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

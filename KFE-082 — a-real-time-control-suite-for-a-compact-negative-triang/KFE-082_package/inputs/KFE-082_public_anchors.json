@@ -1,0 +1,128 @@
+{
+  "_comment": "KFE-082 frozen public-canon anchor deck (a real-time control suite for a compact negative-triangularity spherical-tokamak breeder: profile, shape, vertical-stability, q-profile, and solenoid-free ramp controllers, canonical 2.75). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546910",
+  "canonical_number": "2.75",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "1.20",
+    "0.48",
+    "2.5",
+    "0.30",
+    "0.371",
+    "0.334",
+    "2.90",
+    "1.40",
+    "2.13",
+    "2.8",
+    "1.64",
+    "1.15",
+    "1.31",
+    "4.200",
+    "3.500",
+    "1.06",
+    "1.25",
+    "3000",
+    "150,000",
+    "0.410",
+    "0.358",
+    "0.94",
+    "0.61",
+    "9.656",
+    "0.139",
+    "seventeen",
+    "129"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The 129x129 grid, the 100-episode campaign, the safe-set limit 3.5, and the on-axis field 8 T are too generic for a substring match and are lightly represented or omitted in require_present.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A7", "note": "fusion gain at the design point"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A7", "note": "fusion power at the design point"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "BR-L1-A12", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "BR-L1-A12", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "BR-L1-A12", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "BR-L1-A12", "note": "design-point elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "negative triangularity (design point)"},
+    "B_0": {"value": 8, "unit": "T", "gate": "BR-L1-A12", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "BR-L1-A12", "note": "centrepost peak field; a distinct magnet from the burner plug coil"}
+  },
+  "free_boundary": {
+    "delta_solve": {"value": -0.334, "unit": "-", "gate": "BR-L1-A12", "note": "free-boundary converged triangularity"},
+    "kappa_solve": {"value": 2.47, "unit": "-", "gate": "BR-L1-A12", "note": "free-boundary converged elongation (elevated; the open vertical-stability flag)"},
+    "q95": {"value": 2.90, "unit": "-", "gate": "BR-L1-A12", "note": "edge safety factor"},
+    "li3": {"value": 1.40, "unit": "-", "gate": "BR-L1-A12", "note": "internal inductance li(3)"},
+    "beta_p": {"value": 0.371, "unit": "-", "gate": "BR-L1-A12", "note": "poloidal beta"},
+    "beta_N_op": {"value": 2.13, "unit": "-", "gate": "BR-L1-A12", "note": "operating normalized beta"}
+  },
+  "safety_clamp": {
+    "beta_N_limit": {"value": 3.5, "unit": "-", "gate": "KX-L1-A13", "note": "certified safe-set normalized-pressure limit"},
+    "beta_N_unclamped": {"value": 4.200, "unit": "-", "gate": "KX-L1-A13", "note": "peak normalized pressure, unclamped policy"},
+    "beta_N_clamped": {"value": 3.500, "unit": "-", "gate": "KX-L1-A13", "note": "peak normalized pressure, CBF-clamped policy, held at the boundary"},
+    "violations_unclamped": {"value": 50, "unit": "/100", "gate": "KX-L1-A13", "note": "limit violations in 100 episodes, unclamped"},
+    "violations_clamped": {"value": 0, "unit": "/100", "gate": "KX-L1-A13", "note": "limit violations in 100 episodes, clamped; forward invariance"},
+    "u_lo": {"value": 1.06, "unit": "-", "gate": "KX-L1-A13", "note": "lower bound of the bounded multiplicative actuator command"},
+    "u_hi": {"value": 1.25, "unit": "-", "gate": "KX-L1-A13", "note": "upper bound of the bounded multiplicative actuator command"},
+    "fault_caught": {"value": 3000, "unit": "-", "gate": "KX-L1-A13", "note": "unsafe actions caught in the injected-fault stress test"},
+    "fault_total": {"value": 3000, "unit": "-", "gate": "KX-L1-A13", "note": "unsafe actions injected"},
+    "steps": {"value": "150,000", "unit": "-", "gate": "KX-L1-A13", "note": "control steps in the injected-fault stress test; zero escapes"}
+  },
+  "stability": {
+    "beta_N_op": {"value": 2.13, "unit": "-", "gate": "BR-L1-A12", "note": "operating normalized beta"},
+    "troyon_no_wall": {"value": 2.8, "unit": "-", "gate": "BR-L2-A19", "note": "no-wall Troyon coefficient"},
+    "troyon_ideal_wall": {"value": 3.5, "unit": "-", "gate": "BR-L2-A19", "note": "ideal-wall Troyon coefficient; coincides with the safe-set limit"},
+    "margin": {"value": 1.64, "unit": "x", "gate": "BR-L1-A12", "note": "margin from the operating point to the ideal/safe-set boundary"},
+    "kink_lo": {"value": 1.15, "unit": "x", "gate": "BR-L2-A19", "note": "lower external-kink margin (binding stability limit)"},
+    "kink_hi": {"value": 1.31, "unit": "x", "gate": "BR-L2-A19", "note": "upper external-kink margin"}
+  },
+  "transport": {
+    "tau_E": {"value": 0.410, "unit": "s", "gate": "BR-L1-A11", "note": "flux-driven confinement time"},
+    "tau_E_ref": {"value": 0.358, "unit": "s", "gate": "BR-L1-A11", "note": "reference confinement time"},
+    "H98": {"value": 0.94, "unit": "-", "gate": "BR-L1-A11", "note": "effective H98 confinement quality"},
+    "residual": {"value": 0.61, "unit": "-", "gate": "BR-L1-A11", "note": "flux-matching residual floor; near-marginal negative-triangularity limit cycle"}
+  },
+  "ramp": {
+    "I_p_flattop": {"value": 9.656, "unit": "MA", "gate": "BR-L1-A7", "note": "solenoid-free flat-top current re-anchor"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A7", "note": "fusion gain at flat-top"}
+  },
+  "surrogate": {
+    "RMS_psi": {"value": 0.139, "unit": "%", "gate": "KX-L1-A11", "note": "equilibrium-PINN RMS flux error of range vs the free-boundary solver; the kilohertz real-time reconstruction the controllers linearize (companion KFE-078)"}
+  },
+  "suite": {
+    "n_controllers": {"value": 17, "unit": "-", "gate": "KX-L1-A13", "note": "seventeen closed-loop controllers under a single certified safety layer"},
+    "grid": {"value": 129, "unit": "-", "gate": "BR-L1-A12", "note": "free-boundary 129x129 (R,Z) grid"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "BR-L1-A12", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost"}
+  },
+  "codes": {
+    "equilibrium": {"value": "FreeGS-family free-boundary Grad-Shafranov solver", "note": "shape descriptors, vertical-dynamics operator, and the boundary the shape controller holds on the 129x129 grid (BR-L1-A12)"},
+    "transport": {"value": "TGYRO flux-matching driver with the TGLF quasilinear closure", "note": "profile setpoints and tau_E, cross-checked against nonlinear CGYRO (BR-L1-A11)"},
+    "mhd": {"value": "reduced Mercier/ballooning metric with an external-kink evaluation; NIMROD extended-MHD", "note": "the q-profile controller's stability envelope (BR-L2-A19)"},
+    "control": {"value": "in-house closed-loop control simulator (CBF-QP + receding-horizon MPC)", "note": "the safety clamp exercised over the 100-episode and 150,000-step campaigns (KX-L1-A13)"},
+    "surrogate": {"value": "physics-informed equilibrium surrogate (PINN)", "note": "kilohertz real-time reconstruction the controllers linearize; RMS flux 0.139 percent (KX-L1-A11)"}
+  },
+  "deferred_items": {
+    "gate": "KX-L1-A13 / BR-003",
+    "note": "The certified CBF safety clamp is demonstrated end to end in closed loop (beta_N held at 3.500 with zero violations over 100 episodes against a peak 4.200 and 50 violations unclamped; 3000 of 3000 injected unsafe actions caught with zero escapes over 150,000 steps). The reproduced physics setpoints (free-boundary shape, confinement, q-profile, solenoid-free flat-top) are frozen solver results. The remaining tracking controllers are built to the demonstrated certified pattern and are stated as pre-registered acceptance targets, not yet measured in closed loop. Two honest caveats bound the claims: the strongly-shaped column is vertically unstable on the ideal-MHD timescale, and the free-boundary solve sits at an elevated elongation (2.47 against the design 2.0), so the shape-and-vertical-stability controller must actively hold Z-position against a fast growth rate; and the closed-loop control results are twin-synthetic, with a hardware-in-the-loop bench as the confirming measurement and the gate to full-plant authority."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.24546765",
+    "10.5281/zenodo.24546774",
+    "10.5281/zenodo.24546783",
+    "10.5281/zenodo.24546819",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546903",
+    "10.5281/zenodo.24546907",
+    "10.5281/zenodo.24546929"
+  ]
+}

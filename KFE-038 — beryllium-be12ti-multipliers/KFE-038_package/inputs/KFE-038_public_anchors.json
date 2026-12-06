@@ -1,0 +1,158 @@
+{
+  "_comment": "KFE-038 frozen public-canon anchor deck (beryllium and Be12Ti neutron multipliers for a compact spherical-tokamak breeder: pebble performance, activation, and closing net TBR >= 1.05, canonical 2.31). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546841",
+  "canonical_number": "2.31",
+  "require_present": [
+    "85.04",
+    "3.076",
+    "9.66",
+    "1.20",
+    "2.5",
+    "8.0",
+    "16.84",
+    "1.054",
+    "1.002",
+    "0.908",
+    "0.828",
+    "0.806",
+    "1.0537",
+    "1.0593",
+    "0.8111",
+    "0.742",
+    "1.062",
+    "1.189",
+    "1.42",
+    "1.05",
+    "1.123",
+    "1.215",
+    "0.199",
+    "0.163",
+    "74.6",
+    "9.4",
+    "0.47"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12", "note": "minor radius a = 0.48 m" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "B_burner_plug": { "value": 26.49, "unit": "T", "gate": "BR-L1-A12", "note": "the distinct D-3He tandem-mirror burner plug magnet; named only to contrast with the breeder centrepost" },
+    "source_energy": { "value": 14.06, "unit": "MeV", "gate": "BR-L1-A5", "note": "DT birth energy of the fixed neutron source" },
+    "design_config": { "value": "config-22021", "gate": "BR-L1-A5", "note": "frozen breeder design-point configuration" }
+  },
+  "multiplier_ranking": {
+    "_note": "Net TBR by neutron-multiplier material at the closing blanket configuration (coupled OpenMC, FENDL-3.2, 1.2e8 histories; errors are Monte-Carlo standard deviations). Only the breeder-zone multiplier material is changed between cases.",
+    "beryllium": { "value": 1.054, "err": 0.001, "unit": "-", "gate": "BR-L2-A7", "closes": true, "note": "HCPB pebble, 9Be(n,2n)2alpha; the qualified multiplier, widest closure margin" },
+    "be12ti": { "value": 1.002, "err": 0.001, "unit": "-", "gate": "BR-L2-A7", "closes": true, "note": "beryllide HCPB pebble, higher-temperature and swelling-robust; closes razor-thin; the helium-robust fallback" },
+    "flibe": { "value": 0.908, "err": 0.001, "unit": "-", "gate": "BR-L2-A7", "closes": false, "note": "self-cooled molten salt; below closure" },
+    "pbli": { "value": 0.828, "err": 0.001, "unit": "-", "gate": "BR-L2-A7", "closes": false, "note": "self-cooled liquid metal; below closure" },
+    "lead": { "value": 0.806, "err": 0.001, "unit": "-", "gate": "BR-L2-A7", "closes": false, "note": "HCPB pebble, Pb(n,2n); below closure; the high-threshold loser" },
+    "closure_gap": { "value": 0.25, "unit": "-", "gate": "BR-L2-A7", "note": "width of the beryllium-to-lead closure gap, decisive against the Monte-Carlo error" }
+  },
+  "library_robustness": {
+    "be_fendl": { "value": 1.0537, "err": 0.0005, "unit": "-", "gate": "BR-L2-A7", "note": "beryllium net TBR, FENDL-3.2" },
+    "be_endf": { "value": 1.0593, "err": 0.0007, "unit": "-", "gate": "BR-L2-A7", "note": "beryllium net TBR, ENDF/B-VIII.0" },
+    "be_spread_pct": { "value": 0.54, "unit": "%", "gate": "BR-L2-A7", "note": "FENDL vs ENDF beryllium library spread" },
+    "pb_fendl": { "value": 0.8061, "err": 0.0004, "unit": "-", "gate": "BR-L2-A7", "note": "lead net TBR, FENDL-3.2" },
+    "pb_endf": { "value": 0.8111, "err": 0.0004, "unit": "-", "gate": "BR-L2-A7", "note": "lead net TBR, ENDF/B-VIII.0" },
+    "pb_spread_pct": { "value": 0.63, "unit": "%", "gate": "BR-L2-A7", "note": "FENDL vs ENDF lead library spread" }
+  },
+  "threshold_physics": {
+    "be_n2n_threshold": { "value": 1.85, "unit": "MeV", "gate": "BR-L2-A7", "note": "9Be(n,2n)2alpha threshold; broad excitation function across the degraded DT spectrum" },
+    "pb_n2n_threshold": { "value": 7.4, "unit": "MeV", "gate": "BR-L2-A7", "note": "lead (n,2n) effective threshold; narrow useful window" },
+    "li6_enrichment": { "value": 0.90, "unit": "-", "gate": "BR-L2-A7", "note": "lithium-6 enrichment used throughout" },
+    "packing_nominal": { "value": 0.64, "unit": "-", "gate": "BR-L2-A7", "note": "random close-pack pebble packing fraction" },
+    "packing_closing": { "value": 0.80, "unit": "-", "gate": "BR-L2-A7", "note": "multiplier volume fraction in the closing recipe, raised by size-bimodal packing" }
+  },
+  "neutron_economy": {
+    "leakage_fraction": { "value": 0.121, "unit": "-", "gate": "BR-L1-A5", "note": "whole-device leakage per source neutron, neutron-balance closure check" },
+    "n2n_yield": { "value": 0.0339, "unit": "-", "gate": "BR-L1-A5", "note": "source-normalised (n,2n)/S0 in the dilute-verification build; (n,3n)/S0 ~ 0" },
+    "nuclear_heating": { "value": 74.6, "unit": "MW", "gate": "BR-L1-A5", "note": "nuclear heating of the 85 MW fusion power; reconciles to the transport tallies" },
+    "front_fast_flux": { "value": 7.0e14, "unit": "/cm2/s", "gate": "BR-L1-A5", "note": "front-of-zone fast flux driving helium generation" },
+    "he_gen_rate": { "value": 1.0e4, "unit": "appm/fpy", "gate": "BR-L2-A7", "note": "first-order helium-accumulation rate at the front of the multiplier zone" },
+    "histories": { "value": 1.2e8, "unit": "-", "gate": "BR-L2-A7", "note": "source histories per multiplier-sweep run" }
+  },
+  "breeding_ladder": {
+    "tbr_as_drawn": { "value": 0.742, "unit": "-", "gate": "BR-L2-A7u", "note": "as-drawn blanket breeding, below unity; a tritium consumer" },
+    "tbr_literal_pack80": { "value": 1.062, "unit": "-", "gate": "BR-L2-A7u", "note": "frozen beryllium recipe at 80% packing" },
+    "tbr_solid_be_low": { "value": 1.18, "unit": "-", "gate": "BR-L2-A7u", "note": "adding a dedicated 5 cm solid-beryllium layer, low side" },
+    "tbr_solid_be_high": { "value": 1.20, "unit": "-", "gate": "BR-L2-A7u", "note": "adding a dedicated 5 cm solid-beryllium layer, high side" },
+    "tbr_canonical": { "value": 1.189, "unit": "-", "gate": "BR-L2-A7u", "note": "canonical breeding anchor at coverage fraction f_cov = 0.90" },
+    "selfsuff_gate": { "value": 1.05, "unit": "-", "gate": "BR-L2-A7u", "note": "engineering self-sufficiency gate" },
+    "design_ceiling": { "value": 1.42, "unit": "-", "gate": "BR-L2-A7u", "note": "advanced-blanket design ceiling; the canonical anchor is held below it" },
+    "refused_optimum": { "value": 1.475, "unit": "-", "gate": "BR-L2-A7u", "note": "an even-higher-multiplication optimum deliberately refused as beyond the ceiling" },
+    "cov_window_low": { "value": 1.123, "unit": "-", "gate": "BR-L2-A7u", "note": "net TBR at coverage fraction 0.85" },
+    "cov_window_mid": { "value": 1.189, "unit": "-", "gate": "BR-L2-A7u", "note": "net TBR at coverage fraction 0.90 (the canonical anchor)" },
+    "cov_window_high": { "value": 1.215, "unit": "-", "gate": "BR-L2-A7u", "note": "net TBR at coverage fraction 0.92" },
+    "fcov_canonical": { "value": 0.90, "unit": "-", "gate": "BR-L2-A7u", "note": "canonical breeding coverage fraction" }
+  },
+  "centrepost_dual_role": {
+    "_note": "Centrepost life across the material swap, multiplier outboard: statistically flat, all in the consumable 0.16 to 0.21 full-power-year band. The multiplier is a breeding lever, not a centrepost-life lever.",
+    "life_flibe": { "value": 0.207, "unit": "fpy", "gate": "BR-L2-A7", "note": "centrepost life, FLiBe case, multiplier outboard" },
+    "life_be": { "value": 0.199, "unit": "fpy", "gate": "BR-L2-A7", "note": "centrepost life, beryllium case" },
+    "life_lead": { "value": 0.196, "unit": "fpy", "gate": "BR-L2-A7", "note": "centrepost life, lead case" },
+    "life_be12ti": { "value": 0.188, "unit": "fpy", "gate": "BR-L2-A7", "note": "centrepost life, Be12Ti case" },
+    "life_pbli": { "value": 0.163, "unit": "fpy", "gate": "BR-L2-A7", "note": "centrepost life, PbLi case" },
+    "inboard_penalty_be": { "value": -38, "unit": "%", "gate": "BR-L2-A7", "note": "centrepost-life penalty when beryllium is moved inboard; the dual-role shortcut falsified" },
+    "inboard_penalty_lead": { "value": -46, "unit": "%", "gate": "BR-L2-A7", "note": "centrepost-life penalty when lead is moved inboard" },
+    "inboard_penalty_pbli": { "value": -25, "unit": "%", "gate": "BR-L2-A7", "note": "centrepost-life penalty when PbLi is moved inboard" }
+  },
+  "activation": {
+    "_note": "Breeder-zone activation after two full-power years, cooling grid 1 s / 1 d / 1 y / 100 y. Prompt 8Be/6He decay sheds 39% of the specific activity in the first second; every component at or below NRC Class C with no greater-than-Class-C waste.",
+    "act_shutdown": { "value": 1.83e14, "unit": "Bq/kg", "gate": "BR-L2-A7", "note": "breeder-zone specific activity at shutdown" },
+    "act_1s": { "value": 1.12e14, "unit": "Bq/kg", "gate": "BR-L2-A7", "note": "specific activity at 1 s, a 39% prompt drop" },
+    "act_1y": { "value": 7.69e13, "unit": "Bq/kg", "gate": "BR-L2-A7", "note": "specific activity at 1 year" },
+    "act_100y": { "value": 2.76e11, "unit": "Bq/kg", "gate": "BR-L2-A7", "note": "specific activity at 100 years; essentially bred tritium in the ceramic" },
+    "prompt_drop_pct": { "value": 39, "unit": "%", "gate": "BR-L2-A7", "note": "fraction of breeder-zone activity shed in the first second" },
+    "heat_shutdown": { "value": 17.9, "unit": "W/kg", "gate": "BR-L2-A7", "note": "decay heat at shutdown" },
+    "heat_1s": { "value": 14.5, "unit": "W/kg", "gate": "BR-L2-A7", "note": "decay heat at 1 s" },
+    "heat_1d": { "value": 0.373, "unit": "W/kg", "gate": "BR-L2-A7", "note": "decay heat at 1 day" },
+    "heat_1y": { "value": 0.195, "unit": "W/kg", "gate": "BR-L2-A7", "note": "decay heat at 1 year" },
+    "heat_100y": { "value": 2.5e-4, "unit": "W/kg", "gate": "BR-L2-A7", "note": "decay heat at 100 years" },
+    "class_c_index_max": { "value": 9.4e-3, "unit": "-", "gate": "BR-L2-A7", "note": "largest NRC 10 CFR 61 Class-C index anywhere (ceramic breeder, driven by 14C), two orders below the boundary" },
+    "class_a_index_eurofer": { "value": 0.47, "unit": "-", "gate": "BR-L2-A7", "note": "structural Eurofer Class-A index" }
+  },
+  "surplus_and_fleet": {
+    "surplus_window_low": { "value": 0.59, "unit": "kg-T/fpy", "gate": "BR-L2-A7u", "note": "net surplus tritium per unit, low side of the self-sufficiency window" },
+    "surplus_window_high": { "value": 1.02, "unit": "kg-T/fpy", "gate": "BR-L2-A7u", "note": "net surplus tritium per unit, high side of the self-sufficiency window" },
+    "doubling_low": { "value": 2.7, "unit": "yr", "gate": "BR-L2-A7u", "note": "inventory-doubling time, low side" },
+    "doubling_high": { "value": 4.8, "unit": "yr", "gate": "BR-L2-A7u", "note": "inventory-doubling time, high side" },
+    "surplus_ceiling": { "value": 1.99, "unit": "kg-T/fpy", "gate": "BR-L2-A7u", "note": "per-unit surplus at the advanced-blanket ceiling TBR = 1.42" },
+    "tritium_half_life": { "value": 12.32, "unit": "yr", "gate": "BR-L2-A7u", "note": "tritium radioactive half-life" }
+  },
+  "verification": {
+    "postdiction_run": { "value": 1.0537, "err": 0.0005, "unit": "-", "gate": "BV-05", "note": "beryllium at the closing configuration, re-run post-diction" },
+    "postdiction_stored": { "value": 1.0533, "unit": "-", "gate": "BV-05", "note": "stored on-disk breeding anchor the re-run reproduces" }
+  },
+  "deferred_strengthening": {
+    "gate": "H-M1",
+    "note": "The single honest finding is that the reported ratios are beginning-of-life values. The lithium-6 burnup that slowly erodes the breeding channel over the operating life, and the helium-swelling kinetics the multiplier accumulates, are stated here as physics and estimated to first order but are not time-integrated in the transport. A coupled depletion study that evolves both is the one named next step. The coverage and lithium-6-enrichment headroom visible in the breeding ladder is sized to absorb the end-of-life erosion that study will quantify; until it is run the 1.189 anchor should be read as a beginning-of-life value with a mapped, not yet integrated, margin."
+  },
+  "codes": {
+    "transport": { "value": "OpenMC", "note": "continuous-energy Monte-Carlo neutron transport of the 14.06 MeV DT source; the breeding ratio is a reaction-rate functional of the flux, scored by track-length flux estimator" },
+    "nuclear_data_primary": { "value": "FENDL-3.2", "note": "IAEA fusion evaluated-data library, production result" },
+    "nuclear_data_cross": { "value": "ENDF/B-VIII.0", "note": "independent cross-library evaluation on the headline material and the strongest alternative" },
+    "cad_pipeline": { "value": "DAGMC", "note": "CAD-faithful transport on the STEP solid for the three-dimensional confirmation (companion)" },
+    "activation": { "value": "FISPACT-II / ALARA-class depletion", "note": "the Bateman activation and waste-routing system on the converged flux and its collapsed multigroup spectrum" },
+    "reduced_order": { "value": "KRONOS_TOOLKIT (KODEX)", "note": "design-point anchor set and the self-sufficiency and inventory-doubling reductions" }
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546825",
+    "10.5281/zenodo.24546844",
+    "10.5281/zenodo.24546843",
+    "10.5281/zenodo.24546834",
+    "10.5281/zenodo.24546830",
+    "10.5281/zenodo.24546836",
+    "10.5281/zenodo.24546813"
+  ]
+}

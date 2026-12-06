@@ -1,0 +1,114 @@
+{
+  "_comment": "KFE-029 frozen public-canon anchor deck (vacuum-vessel and support structural mechanics under electromagnetic, halo-current and seismic loads, canonical 2.22). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546821",
+  "canonical_number": "2.22",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "26.49",
+    "1.20",
+    "2.5",
+    "85.04",
+    "3.076",
+    "800",
+    "113",
+    "84",
+    "245",
+    "476",
+    "579",
+    "0.151",
+    "52.4",
+    "23",
+    "2.9",
+    "40.5",
+    "333",
+    "170",
+    "0.66",
+    "9.5",
+    "3.3",
+    "2.65",
+    "1.38",
+    "115",
+    "181"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "B_plug_coil": { "value": 26.49, "unit": "T", "gate": "BU-L1-A2", "note": "burner plug coil; a distinct magnet, analysed separately" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" }
+  },
+  "electromagnetic": {
+    "sigma_allow": { "value": 800, "unit": "MPa", "gate": "QS-09", "note": "steel-fraction structural allowable" },
+    "magnetic_pressure_16_84T": { "value": 113, "unit": "MPa", "gate": "QS-09", "note": "Maxwell-stress normal traction at the centrepost peak field" },
+    "near_hydrostatic_compression": { "value": -190, "unit": "MPa", "gate": "QS-09", "note": "bucked-and-wedged compressive baseline" },
+    "em_von_mises": { "value": 84, "unit": "MPa", "gate": "QS-09", "note": "deviatoric equivalent stress" },
+    "em_safety_factor": { "value": 9.5, "unit": "x", "gate": "QS-09" }
+  },
+  "thermomechanical": {
+    "combined_vM_fast": { "value": 245, "unit": "MPa", "gate": "QS-11", "note": "63 K hot-spot, fast detection" },
+    "combined_vM_unmitigated": { "value": 476, "unit": "MPa", "gate": "QS-11", "note": "200 K hot-spot, unmitigated" },
+    "thermal_stress_unmitigated": { "value": 550, "unit": "MPa", "gate": "QS-11" },
+    "hot_spot_fast_K": { "value": 63, "unit": "K", "gate": "QS-11" },
+    "fast_safety_factor": { "value": 3.3, "unit": "x", "gate": "QS-11" }
+  },
+  "real_cad_fea": {
+    "jacket_von_mises": { "value": 579, "unit": "MPa", "gate": "P3-FEA-01", "note": "CalculiX on the real centrepost CAD" },
+    "jacket_safety_factor": { "value": 1.38, "unit": "x", "gate": "P3-FEA-01" },
+    "conductor_hoop_strain": { "value": 0.151, "unit": "%", "gate": "P3-FEA-01" },
+    "conductor_safety_factor": { "value": 2.65, "unit": "x", "gate": "P3-FEA-01" },
+    "precompression_peak_strain_reduction": { "value": 52.4, "unit": "%", "gate": "SC-BR-4", "note": "0.595% to 0.283%" },
+    "precompression_peaking_factor": { "value": 4.8, "unit": "x", "gate": "SC-BR-4" }
+  },
+  "disruption": {
+    "halo_current": { "value": 2.9, "unit": "MA", "gate": "QS-14", "note": "halo fraction ~0.30 of I_p" },
+    "vertical_envelope": { "value": 23, "unit": "MN", "gate": "QS-14", "note": "sets the centrepost-and-vessel design envelope" },
+    "sideways_force": { "value": 19, "unit": "MN", "gate": "QS-14" },
+    "eddy_force": { "value": 16, "unit": "MN", "gate": "QS-14" },
+    "current_quench_window": { "value": "7-19", "unit": "ms", "gate": "QS-14" },
+    "full_vessel_VDE_halo": { "value": 40.5, "unit": "MN", "gate": "BV-02", "note": "three-dimensional confirming envelope" }
+  },
+  "seismic": {
+    "zpa_g": { "value": 0.30, "unit": "g", "gate": "this-work", "note": "representative hard-rock zero-period acceleration, 5% damping" },
+    "fundamental_frequency_Hz": { "value": 18, "unit": "Hz", "gate": "this-work" },
+    "spectral_acceleration_g": { "value": 0.51, "unit": "g", "gate": "this-work" },
+    "base_shear": { "value": 0.20, "unit": "MN", "gate": "this-work" },
+    "governing_ratio_halo_over_seismic": { "value": 115, "unit": "x", "gate": "QS-14", "note": "halo envelope stands ~115x above the seismic base shear" }
+  },
+  "fracture": {
+    "K_IC_316LN_4K": { "value": 170, "unit": "MPa.m^0.5", "gate": "QS-16" },
+    "operating_stress": { "value": 151, "unit": "MPa", "gate": "QS-16" },
+    "critical_flaw_operating": { "value": 333, "unit": "mm", "gate": "QS-16" },
+    "critical_flaw_allowable": { "value": 12, "unit": "mm", "gate": "QS-16" },
+    "inspection_threshold": { "value": 2, "unit": "mm", "gate": "QS-16" },
+    "fatigue_life": { "value": "1e8", "unit": "cycles", "gate": "QS-16" }
+  },
+  "two_distinct_magnets": {
+    "centrepost_integrity_stress": { "value": 181, "unit": "MPa", "gate": "BR-SX-16", "note": "6x margin; neutron-lifetime bound, not stress-bound" },
+    "centrepost_margin": { "value": 6, "unit": "x", "gate": "BR-SX-16" },
+    "plug_coil_field": { "value": 26.49, "unit": "T", "gate": "BU-L1-A2", "note": "distinct magnet" },
+    "plug_coil_magnetic_pressure": { "value": 279, "unit": "MPa", "gate": "BU-L1-A2" },
+    "plug_coil_stress_ratio": { "value": 0.66, "unit": "x", "gate": "BU-L1-A2", "note": "three-dimensional FEA; structural pass" },
+    "lame_envelope_anchors": { "value": "115/279/358 at 17/26.49/30 T", "gate": "HX-11" }
+  },
+  "deferred_strengthening": {
+    "gate": "BV-02",
+    "note": "full three-dimensional vessel-and-support finite-element analysis under the 40.5 MN vertical-displacement-event/halo load; in progress. Extends the closed centrepost halo/eddy envelope (QS-14) to the complete vessel with its ports, supports and passive conductors."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546746",
+    "10.5281/zenodo.24546766",
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546764"
+  ]
+}

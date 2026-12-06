@@ -1,0 +1,127 @@
+{
+  "_comment": "KFE-048 frozen public-canon anchor deck (breeder collisional-radiative impurity-radiation modeling, canonical 2.41). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546857",
+  "canonical_number": "2.41",
+  "require_present": [
+    "3.076",
+    "85.04",
+    "9.66",
+    "16.84",
+    "0.30",
+    "10.9",
+    "61.9",
+    "5.70",
+    "2.05",
+    "1.45",
+    "1.94",
+    "4.670",
+    "3.117",
+    "1.553",
+    "1.158",
+    "0.19",
+    "0.158",
+    "2.40"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file.",
+  "design_point": {
+    "delta": { "value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "operating negative triangularity; ELM-free by construction" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "22021" },
+    "a": { "value": 0.48, "unit": "m", "gate": "22021" },
+    "A": { "value": 2.5, "unit": "-", "gate": "22021" },
+    "kappa": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "driven, sub-ignition design-point target" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A1" },
+    "T_e_core_keV": { "value": 15, "unit": "keV", "gate": "22021", "note": "on-axis electron temperature" },
+    "n_e_core": { "value": 4.0e20, "unit": "m^-3", "gate": "22021", "note": "Greenwald fraction 0.30" },
+    "plasma_volume_m3": { "value": 10.9, "unit": "m^3", "gate": "22021", "note": "config-22021 frozen plasma model" }
+  },
+  "cooling_curves": {
+    "gate": "BR-L2-A29",
+    "method": "coronal-equilibrium collisional-radiative balance from OpenADAS ADF11 radiated-power coefficients",
+    "grid": "1 eV to 50 keV, 200 logarithmic points; the 15 keV core is a direct table lookup, no extrapolation",
+    "tungsten_Lz_core_15keV_Wm3": 5.70e-32,
+    "tungsten_meanZ_core": 61.9,
+    "tungsten_Lz_peak_Wm3": 2.05e-31,
+    "tungsten_Lz_peak_near_keV": 1,
+    "argon_Lz_core_15keV_Wm3": 1.45e-33,
+    "argon_Lz_edge_100eV_Wm3": 1.94e-32,
+    "argon_edge_to_core_factor": 13,
+    "table": [
+      { "Te": "100 eV", "W_Lz_Wm3": 3.64e-32, "Ar_Lz_Wm3": 1.94e-32, "note": "edge" },
+      { "Te": "1 keV", "W_Lz_Wm3": 2.05e-31, "Ar_Lz_Wm3": 2.93e-33, "note": "W maximum" },
+      { "Te": "7.5 keV", "W_Lz_Wm3": 8.46e-32, "Ar_Lz_Wm3": 1.68e-33, "note": "mid" },
+      { "Te": "10 keV", "W_Lz_Wm3": 7.09e-32, "Ar_Lz_Wm3": 1.52e-33, "note": "mid" },
+      { "Te": "15 keV (core)", "W_Lz_Wm3": 5.70e-32, "Ar_Lz_Wm3": 1.45e-33, "note": "meanZ_W = 61.9" }
+    ],
+    "note": "tungsten radiates strongly throughout, peaking near 1 keV; argon is two orders weaker in the core but radiates about 13 times harder at the 100 eV edge, the signature of a benign edge radiator"
+  },
+  "radiation_budget": {
+    "gate": "KX-L1-A3",
+    "P_rad_MW": 4.670,
+    "P_brems_MW": 3.117,
+    "P_sync_MW": 1.553,
+    "Z_eff": 1.158,
+    "note": "frozen hydrogenic radiation budget carried entirely by the D/T/He fuel-ash mix; excludes impurity line radiation by construction, which the CR model supplies"
+  },
+  "cross_check": {
+    "gate": "KX-L1-A3 / BR-L2-A29",
+    "adas_hydrogenic_MW": 2.40,
+    "adas_scaled_by_Zeff_MW": 2.8,
+    "register_brems_MW": 3.117,
+    "agreement_pct": "10 to 20",
+    "note": "an independent ADAS hydrogenic route recovers the register bremsstrahlung to within 10 to 20 percent, confirming the budget by a route sharing none of the transport model's assumptions"
+  },
+  "tungsten_purity_budget": {
+    "gate": "BR-L2-A29",
+    "tolerance_MW_per_ppm": 0.19,
+    "core_purity_spec_ppm": 3,
+    "budget_fraction_eta": 0.13,
+    "controlled_added_MW": 0.6,
+    "controlled_added_pct": 13,
+    "uncontrolled_ppm": 42,
+    "uncontrolled_added_MW": 7.9,
+    "uncontrolled_multiple": 2.7,
+    "note": "profile-integrating the CR emissivity gives a tungsten tolerance of about 0.19 MW per ppm; holding core tungsten at or below 3 ppm keeps the impurity add-on under 0.6 MW (below 13 percent of budget); an uncontrolled 42 ppm reaches about 7.9 MW, about 2.7 times the hydrogenic budget"
+  },
+  "zeff_partition": {
+    "gate": "BR-L2-A29",
+    "delta_Zeff": 0.158,
+    "argon_concentration": 5.2e-4,
+    "argon_added_MW": 1.8,
+    "argon_added_pct": 39,
+    "tungsten_concentration": 4.2e-5,
+    "tungsten_added_MW": 7.9,
+    "note": "carrying the same fixed charge excursion, argon needs about twelve times more atoms than tungsten yet tungsten still radiates over four times harder; the light seed is a benign edge-weighted +39 percent, the heavy contaminant a core-weighted 2.7 times overload"
+  },
+  "radial_weighting": {
+    "gate": "BR-L2-A29",
+    "tungsten_centroid_r_over_a": 0.4,
+    "argon_centroid_r_over_a": 0.7,
+    "note": "tungsten radiation is core-weighted (centroid about r/a 0.4), drained directly from the power balance; argon radiation is edge-weighted (centroid about r/a 0.7 or beyond), where it spreads the exhaust rather than eroding confinement"
+  },
+  "density_sensitivity": {
+    "gate": "BR-L2-A29",
+    "density_span_m3": "1e16 to 1e21",
+    "note": "the reported curves are coronal, the n_e to 0 limit of the CR system; a finite-density evaluation broadens the cooling factor at low temperature but leaves the 15 keV core anchor essentially unchanged, so the core budget is robust to the coronal assumption"
+  },
+  "open_next_step": {
+    "gate": "BR-L2-A29",
+    "item": "transport-resolved, charge-state-non-equilibrium edge CR model coupled to a scrape-off-layer solver",
+    "note": "the named next step; it refines the edge argon behaviour and the seeding efficiency but does not change the core-purity budget, which is set by the core value of the tungsten cooling factor and is robust to the coronal assumption"
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546760",
+    "10.5281/zenodo.24546761",
+    "10.5281/zenodo.24546809",
+    "10.5281/zenodo.24546840",
+    "10.5281/zenodo.24546853",
+    "10.5281/zenodo.24546856"
+  ]
+}

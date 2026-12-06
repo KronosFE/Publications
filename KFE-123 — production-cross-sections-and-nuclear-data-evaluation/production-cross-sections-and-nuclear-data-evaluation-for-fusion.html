@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="0b905d7b561598d5">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Cross-Sections and Nuclear-Data Evaluation for Fusion-Neutron Isotope Routes, Kronos Fusion Energy</title>
+<meta name="description" content="The isotope routes on a 14.1 MeV fusion-neutron source stand or fall on the quality of the underlying production cross sections. This record sets out the nuclear-data methodology: how the public evaluated libraries (ENDF/B-VIII.0, TENDL-2021, JEFF-3.3, JENDL-5, IRDFF-II) and the EXFOR measurement database are selected, benchmarked against the IAEA neutron standards, and spectrum-averaged for the key (n,2n), (n,p) and (n,gamma) channels that make the medical and industrial isotopes. This edition reports the ENDF/B-VIII.0 evaluation, read from the official files: at 14.1 MeV, 1.49 b for 100Mo(n,2n)99Mo, 0.62 b for 90Zr(n,2n)89Zr, 0.34 b for 58Ni(n,p)58Co and 44 mb for the copper-67 route 67Zn(n,p)67Cu. The intercomparison against the other four libraries is the next step. No value is fabricated or Kronos-specific. Breeder (Hyperion) as a neutron source. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Production Cross-Sections and Nuclear-Data Evaluation for Fusion-Neutron Isotope Routes">
+<meta property="og:description" content="How the public evaluated nuclear-data libraries and EXFOR are used for the (n,2n), (n,p) and (n,gamma) channels behind the fusion-neutron isotope routes, with the ENDF/B-VIII.0 cross sections at 14.1 MeV read from the official files: 1.49 b for 100Mo(n,2n)99Mo down to 44 mb for the copper-67 route. The multi-library intercomparison is the next step.">
+<meta property="og:image" content="KFE-123_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Production Cross-Sections and Nuclear-Data Evaluation for Fusion-Neutron Isotope Routes">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24613602">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24613602">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Nuclear data evaluation; Production cross sections; Evaluated nuclear data libraries; ENDF/B-VIII.0; TENDL-2021; JEFF-3.3; JENDL-5; IRDFF-II; EXFOR; 14 MeV neutrons; Fusion neutron source; Medical radioisotope production; (n,2n) reactions; (n,p) reactions; Spectrum-averaged cross section; Copper-67">
+<meta name="dc.subject" content="arXiv: physics.med-ph">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<meta name="dc.subject" content="MeSH: Radioisotopes">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Production Cross-Sections and Nuclear-Data Evaluation for Fusion-Neutron Isotope Routes",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24613602",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"1.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">&#9686; Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m3 0h3m1 0h1m4 0h1m2 0h7m-29 1h1m5 0h1m3 0h2m1 0h4m1 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m12 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h4m3 0h3m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m1 0h1m2 0h1m3 0h1m-20 1h1m1 0h5m3 0h1m2 0h1m1 0h3m2 0h1m1 0h5m-22 1h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-29 1h1m3 0h1m1 0h5m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-21 1h4m2 0h1m2 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-25 1h1m2 0h1m1 0h1m3 0h1m2 0h3m2 0h1m4 0h2m-27 1h1m2 0h3m1 0h1m10 0h2m2 0h1m1 0h1m3 0h1m-29 1h1m1 0h2m2 0h7m2 0h1m5 0h1m1 0h4m-26 1h1m1 0h1m1 0h1m3 0h2m4 0h2m2 0h4m4 0h1m-27 1h3m1 0h3m1 0h2m1 0h1m2 0h3m1 0h1m5 0h2m-27 1h1m2 0h1m3 0h2m4 0h1m3 0h3m1 0h4m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h4m1 0h1m5 0h1m2 0h1m-27 1h1m1 0h4m3 0h1m1 0h1m1 0h1m4 0h1m3 0h2m3 0h1m-28 1h1m2 0h2m1 0h3m2 0h1m2 0h4m2 0h5m1 0h3m-21 1h3m1 0h1m4 0h4m3 0h5m-29 1h7m4 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m4 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h2m1 0h1m3 0h4m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h7m4 0h7m-28 1h1m5 0h1m3 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h1m2 0h1m2 0h1m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder (Hyperion) · Nuclear-data evaluation underpinning the fusion-neutron isotope routes</div>
+  <h1 class="cover-title">Production Cross-Sections and Nuclear-Data Evaluation for Fusion-Neutron Isotope Routes</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.116</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24613602</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">New in this edition.</span> First published in the December 2026 Edition, on the Kronos design at its public-canon reference baseline; the design has advanced substantially since that baseline was frozen in 2024.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder (Hyperion) · Nuclear-data evaluation underpinning the fusion-neutron isotope routes</div>
+  <h1 class="title">Production Cross-Sections and Nuclear-Data Evaluation for Fusion-Neutron Isotope Routes</h1>
+  <p class="claim">The case for making isotopes on a fusion-neutron source rests, in the end, on numbers that Kronos does not own: the
+    evaluated production cross sections for the reactions that turn a stable target into a useful radionuclide.
+    <em>This record sets out the nuclear-data methodology behind the isotope-route series, grounded entirely in established public
+    data. The Hyperion breeder is a compact spherical tokamak whose mission is tritium breeding, which is to say it is first a
+    bright <strong>14.1 MeV</strong> neutron source: at the public canon design point it runs a fusion power of
+    <strong>85.04 MW</strong> at a gain of <strong>3.076</strong>, and about <strong>0.800</strong> of that power
+    (<strong>67.79 MW</strong>) leaves as DT neutrons. On that fast spectrum the production reactions divide into three families,
+    <strong>(n,2n)</strong>, <strong>(n,p)</strong> and <strong>(n,&#947;)</strong>. The method is public: take the evaluated
+    excitation function from several independent libraries, <strong>ENDF/B-VIII.0</strong>, <strong>TENDL-2021</strong>,
+    <strong>JEFF-3.3</strong>, <strong>JENDL-5</strong> and the <strong>IRDFF-II</strong> dosimetry file; compare them against the
+    underlying <strong>EXFOR</strong> measurements and against the IAEA neutron cross-section standards; fold them with a
+    representative 14.1 MeV field to get the spectrum-averaged cross section a production estimate actually needs; and read off a
+    cross-library spread as a measure of what is known. This edition carries out the first stage on <strong>ENDF/B-VIII.0</strong>,
+    read directly from the official evaluated files. At 14.1 MeV it gives <strong>1.49 b</strong> for the molybdenum-99 route
+    100Mo(n,2n)99Mo, close to its broad maximum, <strong>0.62 b</strong> for 90Zr(n,2n)89Zr, <strong>0.34 b</strong> for
+    58Ni(n,p)58Co and <strong>121 mb</strong> for the 27Al(n,&#945;)24Na reference. The therapeutic channel
+    <strong>67Zn(n,p)67Cu</strong> for copper-67 is the smallest of the fast channels, about <strong>44 mb</strong>, and sparsely
+    measured. The intercomparison against the other four libraries, and the data-quality ladder built on it, is the next step and
+    has not been performed here. Every number is public evaluated data cited to its source; none is a fabricated or Kronos-specific
+    cross section.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion neutron source</span>
+    <span class="badge cross">Nuclear-data evaluation</span>
+    <span class="badge cross">Public evaluated libraries</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.116</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24613602</b></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three panels: the public evaluated nuclear-data libraries ENDF/B-VIII.0, TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II, built on the EXFOR measurement database, with ENDF/B-VIII.0 read in this edition and the other four marked as the next step; the ENDF/B-VIII.0 excitation function evaluated at 14.1 MeV and folded with the DT line to give a spectrum-averaged cross section, with the 27-aluminium reaction as reference; and the ENDF/B-VIII.0 cross sections of eight fast channels at 14.1 MeV, from 1.49 barn for molybdenum-100 n 2n down to 44 millibarn for the copper-67 route.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the libraries -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE DATA &#183; PUBLIC EVALUATED LIBRARIES</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5" textLength="221.0" lengthAdjust="spacingAndGlyphs">evaluations built on the EXFOR measurements</text>
+          <g transform="translate(26,34)">
+            <rect x="0" y="0" width="184" height="20" rx="4" fill="#e7ecf4" stroke="#1e3a6a" stroke-width="1.6"/><text x="92" y="14" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">ENDF/B-VIII.0 &#183; read here</text>
+            <rect x="0" y="26" width="184" height="20" rx="4" fill="var(--panel)" stroke="#9aa6b6" stroke-dasharray="4 3"/><text x="92" y="40" text-anchor="middle" class="lbl" font-size="9">TENDL-2021</text>
+            <rect x="0" y="52" width="184" height="20" rx="4" fill="var(--panel)" stroke="#9aa6b6" stroke-dasharray="4 3"/><text x="92" y="66" text-anchor="middle" class="lbl" font-size="9">JEFF-3.3 &#183; JENDL-5</text>
+            <rect x="0" y="78" width="184" height="20" rx="4" fill="var(--panel)" stroke="#9aa6b6" stroke-dasharray="4 3"/><text x="92" y="92" text-anchor="middle" class="lbl" font-size="9">IRDFF-II dosimetry file</text>
+          </g>
+          <text x="118" y="150" text-anchor="middle" class="lbl" font-size="7.5">solid: read here &#183; dashed: next step</text>
+          <rect x="24" y="168" width="188" height="38" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="184" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">EXFOR &#183; the measurement backbone</text>
+          <text x="118" y="199" text-anchor="middle" class="lbl" font-size="8">(n,2n) &#183; (n,p) &#183; (n,&#947;) channels</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) benchmark + spectrum-average -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE METHOD &#183; READ &amp; FOLD</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">read the evaluation, evaluate, fold</text>
+          <!-- mini ENDF/B-VIII.0 100Mo(n,2n) curve with DT line (data: KFE-123_xsec_n2n_Mo100.csv) -->
+          <g transform="translate(26,40)">
+            <line x1="0" y1="118" x2="184" y2="118" class="ax"/>
+            <line x1="0" y1="118" x2="0" y2="20" class="ax"/>
+            <path d="M0.0 118.0 L7.7 117.6 L15.3 110.6 L23.0 95.4 L30.7 78.4 L38.3 64.1 L46.0 56.4 L53.7 49.9 L61.3 45.1 L69.0 41.8 L76.7 39.2 L84.3 37.4 L92.0 36.1 L99.6 35.2 L107.3 34.5 L115.0 34.6 L122.6 35.4 L130.3 37.7 L138.0 41.3 L145.6 46.8 L153.3 53.4 L161.0 61.4 L168.6 69.5 L176.3 77.2 L184.0 84.3" fill="none" stroke="#1e3a6a" stroke-width="2"/>
+            <line x1="94" y1="12" x2="94" y2="118" stroke="var(--plasma)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="94" cy="36" r="3.5" fill="#2f7a44"/>
+            <text x="98" y="14" class="lbl" font-size="7.5" fill="#9b2f6e">14.1 MeV</text>
+            <text x="88" y="28" text-anchor="end" class="val" font-size="8" fill="#2f6b43">1.49 b</text>
+            <text x="92" y="132" class="lbl" font-size="7.5">neutron energy &#8594;</text>
+          </g>
+          <rect x="18" y="176" width="196" height="30" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="189" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">fold with the DT line at 14.1 MeV</text>
+          <text x="116" y="201" text-anchor="middle" class="lbl" font-size="7.5">spectrum-averaged cross section</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the ENDF/B-VIII.0 result (data: KFE-123_sigma_14MeV.csv; log bar lengths, 10 mb to 2 b) -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT &#183; ENDF/B-VIII.0 AT 14.1 MeV</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">cross section per channel, log scale</text>
+          <text x="86" y="42" text-anchor="end" class="lbl" font-size="7.5">100Mo(n,2n)</text><rect x="92" y="34" width="87" height="10" fill="#1e3a6a"/><text x="183" y="42" class="val" font-size="7.5">1.49 b</text>
+          <text x="86" y="57" text-anchor="end" class="lbl" font-size="7.5">90Zr(n,2n)</text><rect x="92" y="49" width="72" height="10" fill="#1e3a6a"/><text x="168" y="57" class="val" font-size="7.5">617 mb</text>
+          <text x="86" y="72" text-anchor="end" class="lbl" font-size="7.5">58Ni(n,p)</text><rect x="92" y="64" width="61" height="10" fill="#2f7a44"/><text x="157" y="72" class="val" font-size="7.5">343 mb</text>
+          <text x="86" y="87" text-anchor="end" class="lbl" font-size="7.5">32S(n,p)</text><rect x="92" y="79" width="56" height="10" fill="#2f7a44"/><text x="152" y="87" class="val" font-size="7.5">249 mb</text>
+          <text x="86" y="102" text-anchor="end" class="lbl" font-size="7.5">64Zn(n,p)</text><rect x="92" y="94" width="49" height="10" fill="#2f7a44"/><text x="145" y="102" class="val" font-size="7.5">171 mb</text>
+          <text x="86" y="117" text-anchor="end" class="lbl" font-size="7.5">47Ti(n,p)</text><rect x="92" y="109" width="46" height="10" fill="#2f7a44"/><text x="142" y="117" class="val" font-size="7.5">145 mb</text>
+          <text x="86" y="132" text-anchor="end" class="lbl" font-size="7.5">27Al(n,&#945;)</text><rect x="92" y="124" width="43" height="10" fill="#6b6f78"/><text x="139" y="132" class="val" font-size="7.5">121 mb</text>
+          <text x="86" y="147" text-anchor="end" class="lbl" font-size="7.5">67Zn(n,p)</text><rect x="92" y="139" width="26" height="10" fill="var(--plasma)"/><text x="122" y="147" class="val" font-size="7.5">44 mb</text>
+          <rect x="16" y="160" width="208" height="42" rx="6" fill="var(--panel)" stroke="#9aa6b6" stroke-dasharray="4 3"/>
+          <text x="120" y="177" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">next step: intercompare</text>
+          <text x="120" y="191" text-anchor="middle" class="lbl" font-size="7.5">TENDL &#183; JEFF &#183; JENDL &#183; IRDFF-II</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The nuclear-data method, and what this edition reports. The <b>data</b>: the
+    method draws the production cross sections from several independent public evaluated libraries, <b>ENDF/B-VIII.0</b>,
+    <b>TENDL-2021</b>, <b>JEFF-3.3</b>, <b>JENDL-5</b> and the <b>IRDFF-II</b> dosimetry file, all built on the <b>EXFOR</b>
+    measurement database; this edition reads ENDF/B-VIII.0 from the official files, and the other four are the next step. The
+    <b>method</b>: each excitation function is evaluated at <b>14.1 MeV</b> and folded with the DT line to give a spectrum-averaged
+    cross section, with <b>27Al(n,&#945;)24Na</b> as the reference reaction. The <b>result</b>: the ENDF/B-VIII.0 cross sections of
+    the eight fast channels at 14.1 MeV, from <b>1.49 b</b> for 100Mo(n,2n)99Mo down to <b>44 mb</b> for the copper-67 route
+    <b>67Zn(n,p)67Cu</b>.
+    <span class="chart-note">Alt text: a three-panel diagram; a stack of five public evaluated libraries over the EXFOR database,
+    with ENDF/B-VIII.0 marked as read in this edition and the other four as the next step; a single excitation curve with a dashed
+    14.1 MeV line and a marker at 1.49 b, folded to a spectrum-averaged cross section; and a small log-scale bar chart of the eight
+    channels at 14.1 MeV from 1.49 b down to 44 mb for copper-67, with the intercomparison noted as the next step.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">To make a medical isotope, you fire neutrons at a carefully chosen target and a nuclear
+    reaction turns some of the target atoms into the radioactive atoms you want. How fast that happens depends on a number called
+    the cross section, which measures how likely the reaction is at a given neutron energy. Nobody measures that number from scratch
+    for every project. Instead, the world keeps a handful of public libraries that collect every measurement ever made and turn
+    them into a recommended curve, and different countries keep their own library. This record is about using those libraries
+    properly for a fusion machine. A fusion machine makes very fast neutrons, at an energy of 14.1 million electronvolts, and that
+    opens reactions a normal reactor cannot reach, so the right data matter. The method is careful and completely public: for each
+    reaction, line up the curves from several independent libraries, check them against the raw measurements they are built on, tie
+    them to a reference reaction that is known very precisely, and then average over the real spread of neutron energies the target
+    sees. This edition does the first part of that job with the United States library, ENDF/B-VIII.0, read straight from the official
+    files. The reaction behind the common imaging isotope, molybdenum-99, is strong at the fusion energy, about one and a half barns,
+    and sits close to its peak there. The reaction behind a promising cancer therapy isotope, copper-67, is the weakest of the set,
+    about 44 millibarns, more than thirty times smaller, and it has been measured only sparsely, which is a frank signal that new
+    measurements would be worth far more than another calculation. Comparing this library against the other four, to see how far
+    they agree, is the next step and has not been done here. Nothing here is a Kronos-specific or invented cross section; every
+    value is taken from the public library and cited, and the machine appears only as the fast-neutron source.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters and public nuclear data">
+  <div class="lbl">Anchors &#183; public canon and public evaluated nuclear data</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Fusion power / gain (breeder)</td><td>P<sub>fus</sub> = <b>85.04 MW</b> / Q = <b>3.076</b></td><td>BR-L1-A1</td></tr>
+      <tr><td>Plasma current (breeder)</td><td>I<sub>p</sub> = <b>9.66 MA</b></td><td>BR-L1-A1</td></tr>
+      <tr><td>Neutron power / fraction</td><td><b>67.79 MW</b> / <b>0.800</b> at <b>14.1 MeV</b></td><td>BR-OUT-3</td></tr>
+      <tr><td>100Mo(n,2n)99Mo at 14.1 MeV</td><td><b>1.49 b</b></td><td>ENDF/B-VIII.0</td></tr>
+      <tr><td>90Zr(n,2n)89Zr at 14.1 MeV</td><td><b>0.62 b</b></td><td>ENDF/B-VIII.0</td></tr>
+      <tr><td>58Ni(n,p)58Co at 14.1 MeV</td><td><b>0.34 b</b></td><td>ENDF/B-VIII.0</td></tr>
+      <tr><td>64Zn(n,p)64Cu at 14.1 MeV</td><td><b>0.17 b</b></td><td>ENDF/B-VIII.0</td></tr>
+      <tr><td>67Zn(n,p)67Cu at 14.1 MeV</td><td><b>44 mb</b> (smallest fast channel)</td><td>ENDF/B-VIII.0</td></tr>
+      <tr><td>27Al(n,&#945;)24Na at 14.1 MeV</td><td><b>121 mb</b> (reference reaction)</td><td>ENDF/B-VIII.0</td></tr>
+      <tr><td>98Mo(n,&#947;)99Mo thermal</td><td><b>0.13 b</b> (thermal route, low SA; quoted)</td><td>ENDF/B-VIII.0</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Kronos performance values are public canon, verified against the public freeze before publication; the breeder
+    serials resolve in the Physics De-Risking Register. The fast-channel cross sections are ENDF/B-VIII.0 evaluated values at
+    14.1 MeV, read directly from the official NNDC files with the scripts in the data package; the thermal value is quoted, not
+    re-derived. No cross-library spread is reported: the comparison against TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II is the next
+    step. Hyperion is
+    a breeder with a fuel mission and makes no net-electricity claim; it appears here strictly as the 14.1 MeV neutron source whose
+    spectrum opens these channels.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is new in the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. It applies the design as frozen in 2024 at its public-canon baseline. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">&#9776;</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Why the data layer decides the isotope case</span><span class="sn">&#167;1</span></a></li>
+  <li><a href="#s2"><span>The fusion-neutron spectrum and the channels it opens</span><span class="sn">&#167;2</span></a></li>
+  <li><a href="#s3"><span>Selecting the public evaluated libraries</span><span class="sn">&#167;3</span></a></li>
+  <li><a href="#s4"><span>Reading the evaluation, benchmarking, and spectrum-averaging</span><span class="sn">&#167;4</span></a></li>
+  <li><a href="#s5"><span>The channels at 14.1 MeV, and the grading still to come</span><span class="sn">&#167;5</span></a></li>
+  <li><a href="#s6"><span>The honest weak points</span><span class="sn">&#167;6</span></a></li>
+  <li><a href="#s7"><span>Conclusion</span><span class="sn">&#167;7</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#fig1-cap">The 100Mo(n,2n)99Mo excitation function (ENDF/B-VIII.0)</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fig2-cap">The 67Zn(n,p)67Cu excitation function (ENDF/B-VIII.0)</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fig3-cap">The fast channels at 14.1 MeV (ENDF/B-VIII.0)</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig4-cap">The evaluation and benchmarking workflow</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">&#9670;</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline point with its status. <b>Established</b> = standard public evaluated-data practice, or
+  a figure that follows directly from public data and public canon. <b>Honest finding</b> = a real weak point in the public data,
+  or a caveat carried openly, never a measured Kronos result.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">A 14.1 MeV neutron source, from the breeding mission
+      <small>The isotope routes are driven by the fast DT spectrum. At the public canon design point the Hyperion breeder runs a fusion power of 85.04 MW at a gain of 3.076 and a plasma current of 9.66 MA; about 0.800 of the fusion power (67.79 MW) leaves as 14.1 MeV DT neutrons. Hyperion is strictly a neutron source with a fuel mission, never a net-electricity claim (BR-OUT-3)</small></div>
+    <div class="band"><span class="val">67.79 MW at 14.1 MeV</span><span class="pill met">Established</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">ENDF/B-VIII.0, read from the official files
+      <small>Every fast-channel cross section in this record is read directly from the official ENDF/B-VIII.0 evaluated files distributed by the National Nuclear Data Center at Brookhaven (MF3; MT16, MT103 and MT107), with two short scripts that ship in the data package. The method calls for four further libraries, TENDL-2021, JEFF-3.3, JENDL-5 and the IRDFF-II dosimetry file, each built on the EXFOR measurement database; this edition reports the first</small></div>
+    <div class="band"><span class="val">ENDF/B-VIII.0 &#183; NNDC files</span><span class="pill met">Established</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The molybdenum-99 channel sits near its maximum
+      <small>100Mo(n,2n)99Mo is 1.49 b at 14.1 MeV in ENDF/B-VIII.0, against a broad maximum of about 1.52 b at 15 MeV, so the value barely moves with the exact source energy. The other (n,2n) route, 90Zr(n,2n)89Zr for zirconium-89, is 0.62 b and still rising steeply at 14.1 MeV from a threshold near 12 MeV; the dosimetry reaction 58Ni(n,p)58Co is 0.34 b</small></div>
+    <div class="band"><span class="val">100Mo(n,2n)99Mo 1.49 b</span><span class="pill met">Established</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A reference reaction at 14 MeV
+      <small>The 27Al(n,alpha)24Na reaction, one of the IAEA neutron cross-section standards used as a 14 MeV reference, is 121 mb at 14.1 MeV in ENDF/B-VIII.0. The method anchors every channel to it and benchmarks each evaluated curve against the EXFOR measurements it is built on; that benchmarking belongs to the next step</small></div>
+    <div class="band"><span class="val">27Al(n,&#945;)24Na 121 mb</span><span class="pill met">Established</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Spectrum-averaged, not read off a single point
+      <small>A real target sees a spread of neutron energies around 14.1 MeV, so the quantity a production estimate needs is the spectrum-averaged cross section. Folding each ENDF/B-VIII.0 curve with a Gaussian DT line (FWHM 0.25 MeV) changes the value by less than 0.1% on all eight fast channels; the averaging becomes material once a target position also sees down-scattered neutrons, which a transport calculation supplies</small></div>
+    <div class="band"><span class="val">DT-line average within 0.1%</span><span class="pill met">Established</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Intercomparison and data-quality grading
+      <small>Grading each channel by how far independent libraries agree needs TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II alongside ENDF/B-VIII.0. Those libraries were not obtained for this edition, so no cross-library spread and no grade is reported here; the comparison, with the EXFOR benchmarking, is the next step</small></div>
+    <div class="band"><span class="val">TENDL &#183; JEFF &#183; JENDL &#183; IRDFF-II</span><span class="pill req">Next step</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Copper-67 is the honest weak point
+      <small>The therapeutic (n,p) channel 67Zn(n,p)67Cu, the route to copper-67, is the smallest of the fast channels: about 44 mb at 14.1 MeV in ENDF/B-VIII.0, rising slowly to about 48 mb at 16 to 18 MeV, and the measurements behind it are sparse. This is carried openly as the weak point of the set, the place where new measurements would pay off most</small></div>
+    <div class="band"><span class="val">67Zn(n,p)67Cu &#8776; 44 mb</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The (n,&#947;) routes need a moderated field
+      <small>The radiative-capture routes, the thermal (n,gamma) reactions behind lutetium-177, holmium-166, the tungsten-187 to rhenium-188 generator, and low-specific-activity molybdenum-99, are thermal-spectrum: at 14.1 MeV the capture cross section is only of order a millibarn. A fusion source can serve them, but only through a moderated field rather than the bare fast spectrum, an honest structural caveat on the (n,gamma) family. The thermal values are quoted from the public libraries and were not re-derived in this edition</small></div>
+    <div class="band"><span class="val">(n,&#947;) is thermal, not 14 MeV</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Why the data layer decides the isotope case</h2>
+<p class="lead">A fusion-driven isotope route is only ever as good as the cross section underneath it. The companion records in this
+  edition set out specific routes, the molybdenum-99 and technetium-99m pathway chief among them (<a href="https://doi.org/10.5281/zenodo.24613586"><i>A Fusion-Neutron-Driven Mo-99 / Tc-99m Production Route</i></a>), and the broader
+  medical-isotope mission of the breeder. Each of those rests on the same foundation: an evaluated production cross
+  section, a number that says how readily a given neutron turns a stable target nucleus into the radionuclide of interest. Get that
+  number wrong and every downstream estimate, the activity, the target mass, the irradiation time, is wrong with it.</p>
+
+<p>Kronos does not, and need not, measure these cross sections itself. They are the shared property of the international
+  nuclear-data community, collected in public experimental compilations and distilled into public evaluated libraries that anyone
+  can download and cite. The purpose of this record is to set out, once and in public, how those libraries are used responsibly for
+  a 14.1 MeV fusion source: which libraries are chosen, how they are compared and benchmarked, how the pointwise data are turned
+  into the spectrum-averaged quantity a production estimate actually needs, and how the uncertainty in each channel is to be read
+  off and reported. The output is not a new measurement. This edition reports the ENDF/B-VIII.0 evaluation for each fast channel,
+  read directly from the official files; the cross-library grade the method calls for is the next step. Together they let the
+  route records lean on firm numbers where the data are firm and say so plainly where they are not.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The fusion-neutron spectrum and the channels it opens</h2>
+<p>Hyperion is the Kronos breeder, a compact spherical tokamak whose mission is to breed tritium. A breeder is, before anything
+  else, a bright neutron source, and it is only in that role that it bears on isotope production. At the public canon design point
+  the machine runs a fusion power of <strong>85.04 MW</strong> at a gain of <strong>Q = 3.076</strong> and a plasma current of
+  <strong>9.66 MA</strong>. Deuterium-tritium fusion releases <strong>17.59 MeV</strong> per reaction, of which the neutron carries
+  <strong>14.1 MeV</strong>, so about <strong>0.800</strong> of the fusion power, a neutron power of <strong>67.79 MW</strong>,
+  leaves the plasma as fast neutrons. It is the <em>energy</em> of these neutrons that matters here: a 14.1 MeV spectrum opens
+  reaction channels that a thermal reactor cannot reach.</p>
+
+<p>Three families of production reaction are relevant on this spectrum, and each is evaluated differently. The
+  <strong>(n,2n)</strong> reactions, in which a fast neutron knocks two neutrons out of the target, are threshold reactions:
+  in ENDF/B-VIII.0 <strong>100Mo(n,2n)99Mo</strong> opens just above 8 MeV and <strong>90Zr(n,2n)89Zr</strong> near 12 MeV.
+  These two are the archetypes, the routes to molybdenum-99 and to the immuno-PET isotope zirconium-89; the molybdenum channel
+  reaches a broad maximum near 15 MeV, just above the DT line, while the zirconium channel is still climbing at 14.1 MeV.
+  The <strong>(n,p)</strong> reactions, in which the neutron ejects a proton, are also fast threshold reactions and include some of
+  the most interesting therapeutic routes: <strong>64Zn(n,p)64Cu</strong> for the PET isotope copper-64,
+  <strong>47Ti(n,p)47Sc</strong> for the theranostic scandium-47, <strong>32S(n,p)32P</strong> for phosphorus-32, and the
+  therapy route <strong>67Zn(n,p)67Cu</strong> for copper-67. The <strong>(n,&#947;)</strong> reactions, radiative capture, are a
+  different animal: they are large only at thermal and epithermal energies, so at 14.1 MeV their cross sections fall to the
+  millibarn level, and the capture routes to lutetium-177, holmium-166 and low-specific-activity molybdenum-99 can be served by a
+  fusion source only through a moderated field. The dosimetry reaction <strong>58Ni(n,p)58Co</strong> and the standard
+  <strong>27Al(n,&#945;)24Na</strong> round out the set as reference reactions rather than products.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Selecting the public evaluated libraries</h2>
+<p>A single evaluated library is a point estimate; several independent libraries are a measurement of how well the data are
+  known. The selection here is deliberately plural. <strong>ENDF/B-VIII.0</strong> is the general-purpose United States library.
+  <strong>JEFF-3.3</strong> is its European counterpart and <strong>JENDL-5</strong> the Japanese one; the three are built by
+  independent evaluation teams from overlapping but not identical experimental sets, so their agreement, or disagreement, is
+  informative. <strong>TENDL-2021</strong> is model-based, generated with the TALYS reaction code, and so provides broad coverage
+  of channels where direct measurements are thin, at the cost of leaning on nuclear-model systematics. Standing apart from these
+  general-purpose libraries is <strong>IRDFF-II</strong>, the IAEA International Reactor Dosimetry and Fusion File, a small
+  library of the best-measured dosimetry reactions, built for neutron metrology, carrying validated covariances and covering
+  14 MeV neutron fields.</p>
+
+<p>Beneath every one of these evaluations lies <strong>EXFOR</strong>, the IAEA and Nuclear Energy Agency compilation of
+  experimental reaction data, which holds the actual measurements, with their quoted uncertainties, that the evaluators fit. A
+  faithful evaluation can always be traced back to EXFOR entries, and a channel with few EXFOR points is a channel to treat with
+  caution however smooth its evaluated curve looks. Tying the whole comparison together are the <strong>IAEA neutron
+  cross-section standards</strong>, a short list of reactions, including <strong>27Al(n,&#945;)24Na</strong> as a 14 MeV reference,
+  that are known to high accuracy and against which other cross sections are measured. Selecting this particular set, three
+  independent general-purpose libraries, one model-based library, the dosimetry file, the experimental backbone, and the
+  standards, is the first methodological choice, and it is what will make the later grades defensible. This edition carries out
+  the first part of the programme on <strong>ENDF/B-VIII.0</strong> alone, read directly from the official ENDF-6 files distributed
+  by the National Nuclear Data Center at Brookhaven. The other four libraries were not obtained for this edition, so the comparison
+  against them, and the grading that rests on it, is the next step and is not reported here.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Reading the evaluation, benchmarking, and spectrum-averaging</h2>
+<p>With the libraries chosen, the method for each channel is fixed and repeatable. First, the evaluated excitation function is
+  read and laid out across the energy range of interest, with particular attention to the 14.1 MeV region where the fusion source
+  operates; in the full method the libraries are then laid over one another and compared. Here the ENDF/B-VIII.0 cross section is
+  read from the MF3 section of each evaluated file (MT16 for (n,2n), MT103 for (n,p), MT107 for (n,&#945;)) and evaluated with the
+  interpolation laws the file itself specifies. Figure 1 shows the molybdenum-99 route: <strong>100Mo(n,2n)99Mo</strong> rises from
+  a threshold just above 8 MeV to <strong>1.49 b</strong> at 14.1 MeV and a broad maximum of about <strong>1.52 b</strong> at
+  15 MeV. Because the DT line sits on the flat top of the curve, the value a production estimate uses barely depends on the exact
+  source energy, a favourable property for this channel.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig1n2n"
+         aria-label="The 100Mo(n,2n)99Mo cross section from ENDF/B-VIII.0 against neutron energy from 8 to 20 MeV. The curve rises from zero just above 8 MeV to 1.49 barn at the dashed 14.1 MeV DT line, which is marked, reaches a broad maximum of about 1.52 barn at 15 MeV, and falls to about 0.6 barn at 20 MeV.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The (n,2n) route to molybdenum-99 peaks near the DT line</text>
+        <text x="20" y="44" class="lbl">100Mo(n,2n)99Mo evaluated cross section vs neutron energy (ENDF/B-VIII.0, MF3 MT16)</text>
+        <!-- axes: x 8..20 MeV -> x=90+(E-8)*52 ; y 0..1.75 b -> y=300 - sigma*132 (data: KFE-123_xsec_n2n_Mo100.csv) -->
+        <line x1="90" y1="70" x2="90" y2="300" class="ax"/>
+        <line x1="90" y1="300" x2="716" y2="300" class="ax"/>
+        <text x="403" y="334" text-anchor="middle" class="lbl">neutron energy, MeV</text>
+        <text x="34" y="185" text-anchor="middle" class="lbl" transform="rotate(-90 34 185)">cross section, barn</text>
+        <text x="90" y="316" text-anchor="middle" class="lbl" font-size="8.5">8</text>
+        <text x="194" y="316" text-anchor="middle" class="lbl" font-size="8.5">10</text>
+        <text x="298" y="316" text-anchor="middle" class="lbl" font-size="8.5">12</text>
+        <text x="402" y="316" text-anchor="middle" class="lbl" font-size="8.5">14</text>
+        <text x="506" y="316" text-anchor="middle" class="lbl" font-size="8.5">16</text>
+        <text x="610" y="316" text-anchor="middle" class="lbl" font-size="8.5">18</text>
+        <text x="714" y="316" text-anchor="middle" class="lbl" font-size="8.5">20</text>
+        <text x="84" y="304" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="84" y="238" text-anchor="end" class="lbl" font-size="8.5">0.5</text>
+        <line x1="86" y1="234" x2="716" y2="234" class="gridline" opacity="0.5"/>
+        <text x="84" y="172" text-anchor="end" class="lbl" font-size="8.5">1.0</text>
+        <line x1="86" y1="168" x2="716" y2="168" class="gridline" opacity="0.5"/>
+        <text x="84" y="106" text-anchor="end" class="lbl" font-size="8.5">1.5</text>
+        <line x1="86" y1="102" x2="716" y2="102" class="gridline" opacity="0.5"/>
+        <!-- DT line at E=14.1 -> x=407 -->
+        <line x1="407" y1="76" x2="407" y2="300" stroke="var(--plasma)" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <text x="412" y="292" class="lbl" font-size="9" fill="#9b2f6e">DT neutron 14.1 MeV</text>
+        <!-- ENDF/B-VIII.0 curve, 0.5 MeV grid -->
+        <path d="M90.0 300.0 L116.0 298.9 L142.0 282.2 L168.0 245.8 L194.0 204.9 L220.0 170.6 L246.0 152.2 L272.0 136.5 L298.0 125.0 L324.0 117.2 L350.0 110.9 L376.0 106.5 L402.0 103.5 L428.0 101.2 L454.0 99.7 L480.0 99.8 L506.0 101.8 L532.0 107.3 L558.0 116.0 L584.0 129.2 L610.0 144.9 L636.0 164.2 L662.0 183.7 L688.0 202.0 L714.0 219.2"
+              fill="none" stroke="#1e3a6a" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="407" y1="103" x2="330" y2="84" stroke="#2f7a44" stroke-width="1"/>
+        <circle cx="407" cy="103" r="5" fill="#2f7a44"/>
+        <text x="326" y="80" text-anchor="end" class="val" font-size="9.5" fill="#2f6b43">1.49 b at 14.1 MeV</text>
+        <text x="468" y="82" class="lbl" font-size="8.5">broad maximum &#8776; 1.52 b at 15 MeV</text>
+        <!-- legend -->
+        <g transform="translate(576,236)">
+          <rect x="0" y="0" width="134" height="26" rx="6" fill="var(--panel)" stroke="#c9d2e0" opacity="0.96"/>
+          <line x1="10" y1="13" x2="32" y2="13" stroke="#1e3a6a" stroke-width="2.4"/>
+          <text x="38" y="16" class="lbl" font-size="8">ENDF/B-VIII.0</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 1. The 100Mo(n,2n)99Mo excitation function.</b> (ENDF/B-VIII.0, MF3 MT16.) Read
+    directly from the official evaluated file, the curve rises from a threshold just above <b>8 MeV</b> to <b>1.49 b</b> at the
+    <b>14.1 MeV</b> DT line (marker) and a broad maximum of about <b>1.52 b</b> at 15 MeV. One library is shown; the comparison
+    against TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II is the next step. The data are in the package
+    (<code>KFE-123_xsec_n2n_Mo100.csv</code>).
+    <span class="chart-note">Alt text: one curve of the 100Mo(n,2n)99Mo cross section in barn against neutron energy from 8 to
+    20 MeV, rising from zero just above 8 MeV to a broad maximum of about 1.52 b at 15 MeV and falling to about 0.6 b at 20 MeV,
+    with a dashed 14.1 MeV DT line and a marker at 1.49 b.</span></figcaption>
+</figure>
+
+<p>Second, each evaluated curve is benchmarked. In the full method the evaluated values at and near 14.1 MeV are checked
+  against the EXFOR measurements that underlie them, and the comparison is anchored to the <strong>27Al(n,&#945;)24Na</strong>
+  reference, <strong>121 mb</strong> at 14.1 MeV in ENDF/B-VIII.0, so that a discrepancy is measured against a known yardstick
+  rather than asserted; that benchmarking is part of the next step. Third, the pointwise data are turned into the quantity a
+  production estimate actually uses. A target does not see a single 14.1 MeV line but a spread of energies around it, so the
+  relevant number is the <em>spectrum-averaged cross section</em>, the pointwise evaluated excitation function folded with a
+  representative DT neutron spectrum. Here each ENDF/B-VIII.0 curve is folded with a Gaussian DT line centred at 14.1 MeV with a
+  full width at half maximum of 0.25 MeV. For the bare line the average differs from the pointwise value by less than
+  <strong>0.1%</strong> on all eight fast channels, even for <strong>90Zr(n,2n)89Zr</strong>, which climbs by about a quarter
+  between 14.0 and 14.5 MeV, because over so narrow a line the curves are close to straight. The averaging becomes material once a
+  target position also sees neutrons scattered down from 14.1 MeV, a spectrum that a transport calculation supplies. The sequence,
+  intercompare, benchmark against EXFOR and the standards, then spectrum-average, is summarised in Figure 4.</p>
+
+<p>Not every channel is as strong as molybdenum-99. Figure 2 shows the copper-67 route, <strong>67Zn(n,p)67Cu</strong>. In
+  ENDF/B-VIII.0 its cross section climbs steadily from threshold to about <strong>44 mb</strong> at 14.1 MeV and levels off at
+  about <strong>48 mb</strong> between 16 and 18 MeV, with no peak at lower energy. That makes it the smallest of the fast channels
+  in this record, more than thirty times below 100Mo(n,2n)99Mo at the DT line, and it rests on sparse EXFOR measurements. How far
+  the other libraries depart from this curve is exactly what the intercomparison is designed to measure; it is not claimed
+  here.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig2np"
+         aria-label="The 67Zn(n,p)67Cu cross section from ENDF/B-VIII.0 against neutron energy from 1 to 20 MeV. The curve rises steadily from near zero to about 44 millibarn at the dashed 14.1 MeV DT line, which is marked, and levels at about 48 millibarn between 16 and 18 MeV.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The copper-67 route: the smallest fast channel</text>
+        <text x="20" y="44" class="lbl">67Zn(n,p)67Cu evaluated cross section vs neutron energy (ENDF/B-VIII.0, MF3 MT103) &#8594; copper-67</text>
+        <!-- axes: x 1..20 MeV -> x=90+(E-1)*33 ; y 0..55 mb -> y=300 - mb*4 (data: KFE-123_xsec_np_Zn67.csv) -->
+        <line x1="90" y1="70" x2="90" y2="300" class="ax"/>
+        <line x1="90" y1="300" x2="730" y2="300" class="ax"/>
+        <text x="410" y="334" text-anchor="middle" class="lbl">neutron energy, MeV</text>
+        <text x="34" y="185" text-anchor="middle" class="lbl" transform="rotate(-90 34 185)">cross section, mb</text>
+        <text x="90" y="316" text-anchor="middle" class="lbl" font-size="8.5">1</text>
+        <text x="189" y="316" text-anchor="middle" class="lbl" font-size="8.5">4</text>
+        <text x="321" y="316" text-anchor="middle" class="lbl" font-size="8.5">8</text>
+        <text x="453" y="316" text-anchor="middle" class="lbl" font-size="8.5">12</text>
+        <text x="585" y="316" text-anchor="middle" class="lbl" font-size="8.5">16</text>
+        <text x="717" y="316" text-anchor="middle" class="lbl" font-size="8.5">20</text>
+        <text x="84" y="304" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="84" y="264" text-anchor="end" class="lbl" font-size="8.5">10</text>
+        <text x="84" y="224" text-anchor="end" class="lbl" font-size="8.5">20</text>
+        <line x1="86" y1="220" x2="730" y2="220" class="gridline" opacity="0.45"/>
+        <text x="84" y="184" text-anchor="end" class="lbl" font-size="8.5">30</text>
+        <text x="84" y="144" text-anchor="end" class="lbl" font-size="8.5">40</text>
+        <line x1="86" y1="140" x2="730" y2="140" class="gridline" opacity="0.45"/>
+        <text x="84" y="104" text-anchor="end" class="lbl" font-size="8.5">50</text>
+        <!-- DT line E=14.1 -> x=522 -->
+        <line x1="522" y1="76" x2="522" y2="300" stroke="var(--plasma)" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <text x="527" y="292" class="lbl" font-size="9" fill="#9b2f6e">DT neutron 14.1 MeV</text>
+        <!-- ENDF/B-VIII.0 curve, 0.5 MeV grid -->
+        <path d="M90.0 300.0 L106.5 299.8 L123.0 298.9 L139.5 296.7 L156.0 293.9 L172.5 291.5 L189.0 289.7 L205.5 288.4 L222.0 286.7 L238.5 283.6 L255.0 278.6 L271.5 272.1 L288.0 264.9 L304.5 258.4 L321.0 250.4 L337.5 242.0 L354.0 233.3 L370.5 223.9 L387.0 213.7 L403.5 202.8 L420.0 190.7 L436.5 178.3 L453.0 165.3 L469.5 153.4 L486.0 142.3 L502.5 133.2 L519.0 125.5 L535.5 119.6 L552.0 114.7 L568.5 111.3 L585.0 108.6 L601.5 107.2 L618.0 106.5 L634.5 106.9 L651.0 107.8 L667.5 109.6 L684.0 111.7 L700.5 113.9 L717.0 116.8"
+              fill="none" stroke="#1e3a6a" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="522" y1="124" x2="420" y2="104" stroke="#9b2f6e" stroke-width="1"/>
+        <circle cx="522" cy="124" r="5" fill="#9b2f6e"/>
+        <text x="416" y="100" text-anchor="end" class="val" font-size="9.5" fill="#9b2f6e">44 mb at 14.1 MeV</text>
+        <text x="549" y="94" class="lbl" font-size="8.5">levels at &#8776; 48 mb, 16 to 18 MeV</text>
+        <!-- legend -->
+        <g transform="translate(590,236)">
+          <rect x="0" y="0" width="134" height="26" rx="6" fill="var(--panel)" stroke="#c9d2e0" opacity="0.96"/>
+          <line x1="10" y1="13" x2="32" y2="13" stroke="#1e3a6a" stroke-width="2.4"/>
+          <text x="38" y="16" class="lbl" font-size="8">ENDF/B-VIII.0</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 2. The 67Zn(n,p)67Cu excitation function.</b> (ENDF/B-VIII.0, MF3 MT103.) The route
+    to copper-67. The cross section rises steadily to about <b>44 mb</b> at the <b>14.1 MeV</b> DT line (marker) and levels at
+    about <b>48 mb</b> between 16 and 18 MeV. It is the smallest of the fast channels and sparsely measured: the honest weak point
+    of the set. One library is shown; no library spread is claimed. The data are in the package
+    (<code>KFE-123_xsec_np_Zn67.csv</code>).
+    <span class="chart-note">Alt text: one curve of the 67Zn(n,p)67Cu cross section in millibarn against neutron energy from 1 to
+    20 MeV, rising steadily from near zero to about 44 mb at the dashed 14.1 MeV line, where it is marked, and levelling at about
+    48 mb between 16 and 18 MeV.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The channels at 14.1 MeV, and the grading still to come</h2>
+<p>The deliverable of the full method is a ranking of the channels by how well their data are known. That grading needs the
+  cross-library spread, so it waits on the intercomparison. What this edition reports is the size of each channel at the fusion
+  energy (Figure 3, Table 1). In ENDF/B-VIII.0 at 14.1 MeV, <strong>100Mo(n,2n)99Mo</strong> leads at <strong>1.49 b</strong>,
+  followed by <strong>90Zr(n,2n)89Zr</strong> at <strong>0.62 b</strong>, the dosimetry reaction <strong>58Ni(n,p)58Co</strong>
+  at <strong>0.34 b</strong>, <strong>32S(n,p)32P</strong> at <strong>0.25 b</strong>, <strong>64Zn(n,p)64Cu</strong> at
+  <strong>0.17 b</strong> and <strong>47Ti(n,p)47Sc</strong> at <strong>0.145 b</strong>. The
+  <strong>27Al(n,&#945;)24Na</strong> reference sits at <strong>121 mb</strong>, and at the bottom, alone, is
+  <strong>67Zn(n,p)67Cu</strong> at about <strong>44 mb</strong>.</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig3sigma"
+         aria-label="A horizontal bar chart on a logarithmic millibarn axis of the ENDF/B-VIII.0 cross sections of eight fast reactions at 14.1 MeV. From the top: molybdenum-100 n 2n at 1.49 barn, zirconium-90 n 2n at 617 millibarn, nickel-58 n p at 343, sulfur-32 n p at 249, zinc-64 n p at 171, titanium-47 n p at 145, the aluminium-27 n alpha reference at 121, and zinc-67 n p, the copper-67 route, at 44 millibarn, coloured by reaction family.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="13">The fast channels at the DT line, ENDF/B-VIII.0</text>
+        <text x="20" y="42" class="lbl">cross section at 14.1 MeV, millibarn, logarithmic scale (data: KFE-123_sigma_14MeV.csv)</text>
+        <!-- bars: x0=250 at 10 mb, 170 px per decade; rows y start 62, pitch 32, height 18 -->
+        <line x1="250" y1="56" x2="250" y2="310" class="ax"/>
+        <text x="250" y="324" text-anchor="middle" class="lbl" font-size="8">10</text>
+        <line x1="331" y1="56" x2="331" y2="310" class="gridline" opacity="0.5"/>
+        <text x="331" y="324" text-anchor="middle" class="lbl" font-size="8">30</text>
+        <line x1="420" y1="56" x2="420" y2="310" class="gridline" opacity="0.5"/>
+        <text x="420" y="324" text-anchor="middle" class="lbl" font-size="8">100</text>
+        <line x1="501" y1="56" x2="501" y2="310" class="gridline" opacity="0.5"/>
+        <text x="501" y="324" text-anchor="middle" class="lbl" font-size="8">300</text>
+        <line x1="590" y1="56" x2="590" y2="310" class="gridline" opacity="0.5"/>
+        <text x="590" y="324" text-anchor="middle" class="lbl" font-size="8">1000</text>
+        <line x1="671" y1="56" x2="671" y2="310" class="gridline" opacity="0.5"/>
+        <text x="671" y="324" text-anchor="middle" class="lbl" font-size="8">3000</text>
+        <text x="460" y="344" text-anchor="middle" class="lbl" font-size="9">millibarn at 14.1 MeV</text>
+        <text x="242" y="75" text-anchor="end" class="lbl" font-size="8.5">100Mo(n,2n)99Mo &#183; Tc-99m</text>
+        <rect x="250" y="62" width="370" height="18" fill="#1e3a6a"/><text x="628" y="75" class="val" font-size="9">1.49 b</text>
+        <text x="242" y="107" text-anchor="end" class="lbl" font-size="8.5">90Zr(n,2n)89Zr &#183; Zr-89</text>
+        <rect x="250" y="94" width="304" height="18" fill="#1e3a6a"/><text x="562" y="107" class="val" font-size="9">617 mb</text>
+        <text x="242" y="139" text-anchor="end" class="lbl" font-size="8.5">58Ni(n,p)58Co &#183; Co-58</text>
+        <rect x="250" y="126" width="261" height="18" fill="#2f7a44"/><text x="519" y="139" class="val" font-size="9">343 mb</text>
+        <text x="242" y="171" text-anchor="end" class="lbl" font-size="8.5">32S(n,p)32P &#183; P-32</text>
+        <rect x="250" y="158" width="237" height="18" fill="#2f7a44"/><text x="495" y="171" class="val" font-size="9">249 mb</text>
+        <text x="242" y="203" text-anchor="end" class="lbl" font-size="8.5">64Zn(n,p)64Cu &#183; Cu-64</text>
+        <rect x="250" y="190" width="210" height="18" fill="#2f7a44"/><text x="468" y="203" class="val" font-size="9">171 mb</text>
+        <text x="242" y="235" text-anchor="end" class="lbl" font-size="8.5">47Ti(n,p)47Sc &#183; Sc-47</text>
+        <rect x="250" y="222" width="197" height="18" fill="#2f7a44"/><text x="455" y="235" class="val" font-size="9">145 mb</text>
+        <text x="242" y="267" text-anchor="end" class="lbl" font-size="8.5">27Al(n,&#945;)24Na &#183; reference</text>
+        <rect x="250" y="254" width="184" height="18" fill="#6b6f78"/><text x="442" y="267" class="val" font-size="9">121 mb</text>
+        <text x="242" y="299" text-anchor="end" class="lbl" font-size="8.5">67Zn(n,p)67Cu &#183; Cu-67</text>
+        <rect x="250" y="286" width="109" height="18" fill="var(--plasma)"/><text x="367" y="299" class="val" font-size="9">44 mb</text>
+        <!-- family legend lower-right (empty beside the short bottom bars) -->
+        <g transform="translate(506,244)">
+          <rect x="0" y="0" width="240" height="62" rx="6" fill="var(--panel)" stroke="#c9d2e0" opacity="0.96"/>
+          <text x="10" y="14" class="lbl" font-size="8" font-weight="700">reaction family</text>
+          <rect x="10" y="20" width="14" height="10" fill="#1e3a6a"/><text x="30" y="29" class="lbl" font-size="8">(n,2n)</text>
+          <rect x="130" y="20" width="14" height="10" fill="#2f7a44"/><text x="150" y="29" class="lbl" font-size="8">(n,p)</text>
+          <rect x="10" y="36" width="14" height="10" fill="#6b6f78"/><text x="30" y="45" class="lbl" font-size="8">(n,&#945;) reference</text>
+          <rect x="130" y="36" width="14" height="10" fill="#F24FAA"/><text x="150" y="45" class="lbl" font-size="8">copper-67 route</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 3. The fast channels at 14.1 MeV.</b> ENDF/B-VIII.0 cross sections of the eight fast
+    production and reference channels at the DT line, on a logarithmic scale and coloured by reaction family. The <b>(n,2n)</b>
+    routes to molybdenum-99 (<b>1.49 b</b>) and zirconium-89 (<b>0.62 b</b>) lead; the <b>(n,p)</b> channels run from 0.34 b down
+    to 0.145 b; the <b>27Al(n,&#945;)24Na</b> reference is <b>121 mb</b>; and the copper-67 route <b>67Zn(n,p)67Cu</b> is the
+    smallest at about <b>44 mb</b>. The chart ranks size, not data quality; the quality grade needs the intercomparison, which is
+    the next step. The data are in the package (<code>KFE-123_sigma_14MeV.csv</code>).
+    <span class="chart-note">Alt text: a horizontal bar chart on a logarithmic millibarn axis of eight reactions at 14.1 MeV,
+    longest at the top for 100Mo(n,2n) at 1.49 b and shortest at the bottom for 67Zn(n,p)67Cu at 44 mb, coloured by reaction
+    family.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Production channels on the fusion-neutron spectrum. For the fast channels, the ENDF/B-VIII.0 cross section at
+  14.1 MeV and its average over the DT line (Gaussian, FWHM 0.25 MeV), read from the official evaluated files; for the capture
+  routes, the quoted thermal value, not re-derived in this edition. The cross-library spread and the data-quality grade await the
+  intercomparison.</caption>
+<thead><tr><th>Reaction</th><th>Product</th><th>Family</th><th>&#963; at 14.1 MeV</th><th>DT-line average</th><th>Source / status</th></tr></thead>
+<tbody>
+  <tr><td><b>100Mo(n,2n)99Mo</b></td><td>Mo-99 &#8594; Tc-99m</td><td>(n,2n)</td><td>1.49 b</td><td>1.49 b</td><td>ENDF/B-VIII.0 (MT16)</td></tr>
+  <tr><td>90Zr(n,2n)89Zr</td><td>Zr-89 (PET)</td><td>(n,2n)</td><td>617 mb</td><td>617 mb</td><td>ENDF/B-VIII.0 (MT16)</td></tr>
+  <tr><td>58Ni(n,p)58Co</td><td>Co-58 (dosimetry)</td><td>(n,p)</td><td>343 mb</td><td>343 mb</td><td>ENDF/B-VIII.0 (MT103)</td></tr>
+  <tr><td>32S(n,p)32P</td><td>P-32 (therapy)</td><td>(n,p)</td><td>249 mb</td><td>249 mb</td><td>ENDF/B-VIII.0 (MT103)</td></tr>
+  <tr><td>64Zn(n,p)64Cu</td><td>Cu-64 (PET)</td><td>(n,p)</td><td>171 mb</td><td>171 mb</td><td>ENDF/B-VIII.0 (MT103)</td></tr>
+  <tr><td>47Ti(n,p)47Sc</td><td>Sc-47 (theranostic)</td><td>(n,p)</td><td>145 mb</td><td>145 mb</td><td>ENDF/B-VIII.0 (MT103)</td></tr>
+  <tr><td>27Al(n,&#945;)24Na</td><td>reference reaction</td><td>(n,&#945;)</td><td>121 mb</td><td>121 mb</td><td>ENDF/B-VIII.0 (MT107)</td></tr>
+  <tr><td><b>67Zn(n,p)67Cu</b></td><td>Cu-67 (therapy)</td><td>(n,p)</td><td><b>44 mb</b></td><td>44 mb</td><td>ENDF/B-VIII.0 (MT103); <b>sparsely measured</b></td></tr>
+  <tr><td>98Mo(n,&#947;)99Mo</td><td>Mo-99 (low SA)</td><td>(n,&#947;)</td><td>thermal 0.13 b</td><td>n/a</td><td>quoted thermal value; not re-derived</td></tr>
+  <tr><td>176Lu(n,&#947;)177Lu</td><td>Lu-177 (therapy)</td><td>(n,&#947;)</td><td>thermal &#8776; 2065 b</td><td>n/a</td><td>quoted thermal value; not re-derived</td></tr>
+</tbody></table></div>
+
+<p>The table is deliberately plain about what it is and is not. It does not rank the isotopes by clinical value or by how much
+  of each a fusion source could make; those are separate questions, treated in the route records and outside this public-baseline
+  deposit. Nor, yet, does it rank how well the <em>public data</em> for each reaction are known: that is the job of the
+  intercomparison against TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II and of the EXFOR benchmarking, the next step of this work.
+  Until that grade exists, a channel's ENDF/B-VIII.0 value should be read as the evaluation of one library, and a production
+  estimate built on a sparsely measured channel should carry a qualitative caveat with the data gap named.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The honest weak points</h2>
+<p>Three limitations are carried in the open. The first is the copper-67 channel itself. <strong>67Zn(n,p)67Cu</strong> is
+  genuinely attractive, because copper-67 is a promising therapeutic isotope and a fast-neutron route would sidestep the
+  accelerator routes that compete for it, but it is the smallest of the fast channels, about <strong>44 mb</strong> at
+  14.1 MeV in ENDF/B-VIII.0, and the public measurements behind it are sparse. A small cross section resting on thin data is not a
+  rounding detail; any serious pursuit of this route would have to begin with new cross-section measurements rather than another
+  evaluation of the same sparse set. The method's value here is precisely that it refuses to launder that uncertainty.</p>
+
+<p>The second is structural, and it concerns the <strong>(n,&#947;)</strong> family. Several of the most valuable therapeutic
+  radionuclides, lutetium-177 above all, are made by thermal radiative capture, and radiative capture is large only at low neutron
+  energies; at 14.1 MeV the capture cross sections fall to the millibarn level. A fusion source is not excluded from these routes,
+  but it can reach them only by presenting a <em>moderated</em> field, a design choice with its own penalties, rather than the bare
+  fast spectrum that suits the <strong>(n,2n)</strong> and <strong>(n,p)</strong> channels. The evaluation of the thermal capture
+  data is itself mature and well-covered; the caveat is about spectrum, not data quality, and it is stated so that no reader mistakes
+  a strong thermal cross section for a strong fusion-spectrum one. The thermal values quoted in this record are taken from the
+  public libraries and were not re-derived in this edition.</p>
+
+<p>The third is that this edition rests on one library. A spread across independent libraries is a robust, honest proxy for
+  uncertainty, and it is the measure the method calls for, but it requires TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II alongside
+  ENDF/B-VIII.0, and that comparison has not been performed here. Until it is, no cross-library spread and no data-quality grade
+  is claimed for any channel. Even then, a spread is not the same as a fully propagated covariance analysis: where the evaluations
+  carry validated covariance matrices, IRDFF-II most of all, those are the proper basis for a rigorous uncertainty budget. None of
+  these three limitations is hidden in the data; each is a straightforward reading of what has and has not yet been done.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Conclusion</h2>
+<p>The conclusion is a narrow and defensible one. The isotope routes on a 14.1 MeV fusion-neutron source rest on public evaluated
+  cross sections, and those cross sections can be used responsibly with a disciplined, auditable method: select several independent
+  public libraries, ENDF/B-VIII.0, TENDL-2021, JEFF-3.3, JENDL-5 and the IRDFF-II dosimetry file, over the EXFOR measurement
+  backbone; intercompare them; benchmark against EXFOR and the IAEA standards; fold with a representative 14.1 MeV field to get the
+  spectrum-averaged cross section the production physics needs; and read off the cross-library spread as an honest grade. This
+  edition completes the first stage on ENDF/B-VIII.0, read from the official files: at 14.1 MeV the <strong>(n,2n)</strong> routes
+  to molybdenum-99 and zirconium-89 are <strong>1.49 b</strong> and <strong>0.62 b</strong>, the molybdenum channel sitting near
+  its maximum; the <strong>(n,p)</strong> channels run from 0.34 b down to 0.145 b; and the therapeutic copper-67 channel is the
+  smallest at about <strong>44 mb</strong>, on sparse measurements. The intercomparison and the grading built on it are the next
+  step. Every value in this record is public evaluated data cited to its source, and Hyperion appears only as the fast-neutron
+  source. The data layer, read carefully and reported in the open, is what lets the route records stand on firm ground where the
+  ground is firm, and say so plainly where it is not.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ EVALUATION WORKFLOW (FIG 4) ════════════════════ -->
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 210" role="img" id="fig4flow"
+         aria-label="The evaluation and benchmarking workflow as a left-to-right flow of five boxes: the EXFOR experimental measurements feed the evaluations, which produce the public libraries; the libraries are intercompared and benchmarked against the EXFOR data and the aluminium standard; the pointwise data are spectrum-averaged at 14.1 MeV; and the result is a data-quality grade per channel. This edition carries out the evaluation and spectrum-averaging steps on ENDF/B-VIII.0; the intercomparison, benchmarking and grading are the next step.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">The evaluation and benchmarking workflow, per channel</text>
+        <!-- 5 boxes -->
+        <g>
+          <rect x="16" y="52" width="120" height="96" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="76" y="86" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">EXFOR</text>
+          <text x="76" y="104" text-anchor="middle" class="lbl" font-size="8">experimental</text>
+          <text x="76" y="116" text-anchor="middle" class="lbl" font-size="8">measurements</text>
+        </g>
+        <path d="M138 100 H168" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M168 100 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <g>
+          <rect x="170" y="52" width="130" height="96" rx="8" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="235" y="82" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">Evaluations</text>
+          <text x="235" y="100" text-anchor="middle" class="lbl" font-size="8">ENDF · TENDL · JEFF</text>
+          <text x="235" y="112" text-anchor="middle" class="lbl" font-size="8">JENDL · IRDFF-II</text>
+          <text x="235" y="128" text-anchor="middle" class="lbl" font-size="8">(+ covariances)</text>
+        </g>
+        <path d="M302 100 H332" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M332 100 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <g>
+          <rect x="334" y="52" width="130" height="96" rx="8" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="399" y="80" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">Intercompare</text>
+          <text x="399" y="98" text-anchor="middle" class="lbl" font-size="8">benchmark vs EXFOR</text>
+          <text x="399" y="110" text-anchor="middle" class="lbl" font-size="8">anchor to 27Al(n,&#945;)</text>
+          <text x="399" y="126" text-anchor="middle" class="lbl" font-size="8">standard</text>
+        </g>
+        <path d="M466 100 H496" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M496 100 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <g>
+          <rect x="498" y="52" width="120" height="96" rx="8" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="558" y="82" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">Spectrum-</text>
+          <text x="558" y="96" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">average</text>
+          <text x="558" y="114" text-anchor="middle" class="lbl" font-size="8">fold at 14.1 MeV</text>
+          <text x="558" y="126" text-anchor="middle" class="lbl" font-size="8">(SACS)</text>
+        </g>
+        <path d="M620 100 H650" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M650 100 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <g>
+          <rect x="652" y="52" width="92" height="96" rx="8" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="698" y="86" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">Grade</text>
+          <text x="698" y="104" text-anchor="middle" class="lbl" font-size="8">spread &#8594;</text>
+          <text x="698" y="116" text-anchor="middle" class="lbl" font-size="8">data grade</text>
+        </g>
+        <text x="20" y="176" class="lbl" font-size="8.5">Every step uses only public data. This edition runs the ENDF/B-VIII.0 read and the spectrum-average;</text>
+        <text x="20" y="190" class="lbl" font-size="8.5">intercomparison, EXFOR benchmarking and the grade are the next step.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 4. The evaluation and benchmarking workflow.</b> The experimental measurements in
+    <b>EXFOR</b> feed the independent evaluations, which produce the public libraries; the libraries are intercompared and
+    benchmarked against EXFOR and the <b>27Al(n,&#945;)24Na</b> standard; the pointwise data are folded with a representative
+    <b>14.1 MeV</b> field to form the spectrum-averaged cross section (SACS); and the cross-library spread sets the channel's
+    data-quality grade. Every step uses only public data. This edition carries out the evaluation and spectrum-averaging steps on
+    ENDF/B-VIII.0; the intercomparison, the EXFOR benchmarking and the grade are the next step.
+    <span class="chart-note">Alt text: a left-to-right flow of five boxes, EXFOR measurements, evaluations with covariances,
+    intercomparison and benchmarking against the aluminium standard, spectrum-averaging at 14.1 MeV, and a data-quality
+    grade.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">&#8596;</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546756">The Medical-Isotope Mission of a Compact Spherical-Tokamak Breeder</a><span class="d">Cluster lead · Isotopes · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24613600">Cobalt-60 and Industrial / Sterilization Isotope Production in a Fusion-Neutro…</a><span class="d">isotopes</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24613604">Target Design and Radiochemical Separation for Fusion-Neutron Isotope Production</a><span class="d">isotopes</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24613596">Fusion-Neutron Routes to Targeted Alpha-Therapy Precursors (Ac-225 and Ra-223)</a><span class="d">isotopes</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24613608">A Radioisotope Supply-Chain and Production-Capacity Assessment for a Fusion-Ne…</a><span class="d">isotopes</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the production cross-sections and nuclear-data evaluation, at the centre, linking to the de-risking register, the Hyperion breeder, the medical-isotope mission, the Mo-99 production route, and the nuclear-data uncertainty companion.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#c9d2e0"/><text x="180" y="14" class="lbl">isotope mission</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="40" y="76" class="lbl">Mo-99 route</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="310" y="76" class="lbl">data UQ</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="268" y="216" class="lbl">neutronics</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">nuclear data</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder isotope case at the data layer:</b> this record is the nuclear-data foundation under
+  the fusion-neutron isotope routes. The breeder anchors (fusion power, gain, neutron power) resolve in the Physics De-Risking
+  Register; the machine itself is the breeder record (<a href="https://doi.org/10.5281/zenodo.24546741"><i>Hyperion as a Strategic-Materials Platform</i></a>); the isotope mission the data underpins is <a href="https://doi.org/10.5281/zenodo.24546756"><i>The Medical-Isotope Mission of a Compact Spherical-Tokamak Breeder</i></a>, and the
+  molybdenum-99 route that consumes the 100Mo(n,2n) cross section reported here is <a href="https://doi.org/10.5281/zenodo.24613586"><i>A Fusion-Neutron-Driven Mo-99 / Tc-99m Production Route</i></a>; the covariance and uncertainty methods in
+  the breeding context are the companion <a href="https://doi.org/10.5281/zenodo.24546834"><i>Nuclear-Data Uncertainty Quantification for Tritium Breeding</i></a>; and the fast-neutron field a target station sits in is the neutronics and
+  activation twin. The cross sections themselves are cited to the public evaluated libraries, not to the register.</p>
+<div class="gatechips">
+  <span class="gatechip">BR-OUT-3 &#183; neutron power and 14.1 MeV spectrum</span>
+  <span class="gatechip">ENDF/B-VIII.0 &#183; evaluated cross sections, read here</span>
+  <span class="gatechip">TENDL-2021 · JEFF-3.3 · JENDL-5 · IRDFF-II &#183; intercomparison, next step</span>
+  <span class="gatechip">EXFOR &#183; benchmarking, next step</span>
+  <span class="gatechip">27Al(n,&#945;)24Na &#183; 121 mb reference</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">&#9096;</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">This is an original, public-data record rather than a re-run of a frozen simulation, so the
+    code behind it is the public nuclear-data stack, married to the Kronos code family, <strong>KODEX</strong>, which re-runs each
+    step alongside the standard community tools. In this edition the cross sections are read from the official <strong>ENDF/B-VIII.0</strong>
+    evaluated files by two short scripts in the data package, an ENDF-6 reader that applies the file's own interpolation laws and a
+    builder that evaluates and spectrum-averages each channel; the comparison libraries <strong>TENDL-2021</strong>,
+    <strong>JEFF-3.3</strong>, <strong>JENDL-5</strong> and <strong>IRDFF-II</strong> join in the next step. Processing with
+    covariances uses tools of the <strong>NJOY</strong> and <strong>SANDY</strong> type over the <strong>EXFOR</strong>
+    experimental database, and transport-level spectrum-averaging is the kind of calculation carried by <strong>OpenMC</strong>. The
+    Kronos isotope and benchmarking code families, <strong>KISO</strong> and <strong>KBENCH</strong>, drive these public engines
+    and are published openly at <strong>kronos-ml</strong>. No result in this record is a Kronos-specific measured cross section;
+    every value is read from the public evaluated data and cited.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KISO (isotope family)</span>
+    <span class="codechip kodex-own">KBENCH (benchmarking family)</span>
+    <span class="codechip">ENDF/B-VIII.0 &#183; ENDF-6 reader</span>
+    <span class="codechip">TENDL &#183; JEFF &#183; JENDL &#183; IRDFF-II (next step)</span>
+    <span class="codechip">EXFOR experimental database</span>
+    <span class="codechip">NJOY / SANDY · OpenMC folding</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Grounded in public evaluated nuclear data</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24613602">&#9113; Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX &#183; kronos-ml &#8599;</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">&#9169;</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24613602">10.5281/zenodo.24613602</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-123_package/</code>: the public canon and ENDF/B-VIII.0 anchors, the ENDF/B-VIII.0 100Mo(n,2n) and 67Zn(n,p)
+    excitation functions, the eight fast channels at 14.1 MeV, the channel table, the ENDF reader and builder scripts, the figure
+    scripts, a reproduce notebook, and full provenance, manifest, and checksums. The ENDF/B-VIII.0 files themselves are available
+    from the National Nuclear Data Center (<a href="https://www.nndc.bnl.gov/endf-b8.0/">nndc.bnl.gov/endf-b8.0</a>).</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Public evaluated data</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Cited to public libraries</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest limits kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">The Kronos performance values are public-canon anchors, each carrying its serial,
+    verified against the public freeze before publication: fusion power 85.04 MW and gain 3.076 (BR-L1-A1), neutron power 67.79 MW
+    at the 14.1 MeV DT line (BR-OUT-3). The fast-channel cross sections are ENDF/B-VIII.0 evaluated data, read from the official
+    ENDF-6 neutron files distributed by the National Nuclear Data Center (ENDF-B-VIII.0_neutrons.zip) with the reader and builder
+    scripts in the data package: MF3, MT16 for the (n,2n) channels, MT103 for (n,p) and MT107 for 27Al(n,alpha)24Na, evaluated
+    pointwise at 14.1 MeV and averaged over a Gaussian DT line (FWHM 0.25 MeV). The thermal (n,gamma) capture values (98Mo 0.13 b,
+    176Lu about 2065 b) are quoted and were not re-derived; no resonance reconstruction was performed. The intercomparison against
+    TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II and the EXFOR benchmarking have not been performed in this edition, and no
+    cross-library spread is reported. No Kronos-specific cross section is measured or claimed. Full provenance and the reproduction steps are in
+    <code>KFE-123_package/KFE-123_PROVENANCE.md</code> and <code>KFE-123_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24613602">10.5281/zenodo.24613602</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">&#10077;</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_116_2026,
+  author    = {Ford, P. I.},
+  title     = {{Production Cross-Sections and Nuclear-Data Evaluation
+               for Fusion-Neutron Isotope Routes}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24613602},
+  url       = {https://doi.org/10.5281/zenodo.24613602},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Production Cross-Sections and Nuclear-Data Evaluation for
+      Fusion-Neutron Isotope Routes
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24613602
+UR  - https://doi.org/10.5281/zenodo.24613602
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Production Cross-Sections and Nuclear-Data Evaluation for
+  Fusion-Neutron Isotope Routes"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24613602"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This paper is first published in this edition. It shares the edition's formatting, figures, interlinking, and repository metadata, so it reads consistently with the full collection.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: the ENDF/B-VIII.0 cross sections were read from the official NNDC files by the two scripts in the data package, which reproduce the packaged values exactly; the figures were regenerated from the package data; and every public-canon number was verified against the frozen public-canon freeze before publication. The multi-library intercomparison has not been performed in this edition.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">&#167;</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>The Medical-Isotope Mission of a Compact Spherical-Tokamak Breeder: Mo-99, Targeted-Alpha Emitters, and Byproduct Isotope Co-Production on a 14 MeV Neutron Source.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546756">10.5281/zenodo.24546756</a>.</li>
+  <li>P. I. Ford. <i>A Fusion-Neutron-Driven Mo-99 / Tc-99m Production Route from the Hyperion Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24613586">10.5281/zenodo.24613586</a>.</li>
+  <li>D. A. Brown et al. ENDF/B-VIII.0: the 8th major release of the nuclear reaction data library with CIELO-project cross sections, new standards and thermal scattering data. <i>Nucl. Data Sheets</i> <b>148</b> 1 (2018). DOI <a href="https://doi.org/10.1016/j.nds.2018.02.001">10.1016/j.nds.2018.02.001</a>.</li>
+  <li>A. J. Koning, D. Rochman et al. TENDL: complete nuclear data library for innovative nuclear science and technology. <i>Nucl. Data Sheets</i> <b>155</b> 1 (2019). DOI <a href="https://doi.org/10.1016/j.nds.2019.01.002">10.1016/j.nds.2019.01.002</a>.</li>
+  <li>A. J. M. Plompen et al. The joint evaluated fission and fusion nuclear data library, JEFF-3.3. <i>Eur. Phys. J. A</i> <b>56</b> 181 (2020). DOI <a href="https://doi.org/10.1140/epja/s10050-020-00141-9">10.1140/epja/s10050-020-00141-9</a>.</li>
+  <li>O. Iwamoto et al. Japanese evaluated nuclear data library version 5: JENDL-5. <i>J. Nucl. Sci. Technol.</i> <b>60</b> 1 (2023). DOI <a href="https://doi.org/10.1080/00223131.2022.2141903">10.1080/00223131.2022.2141903</a>.</li>
+  <li>A. Trkov, P. J. Griffin, S. P. Simakov et al. IRDFF-II: a new neutron metrology library. <i>Nucl. Data Sheets</i> <b>163</b> 1 (2020). DOI <a href="https://doi.org/10.1016/j.nds.2019.12.001">10.1016/j.nds.2019.12.001</a>.</li>
+  <li>N. Otuka et al. Towards a more complete and accurate experimental nuclear reaction data library (EXFOR). <i>Nucl. Data Sheets</i> <b>120</b> 272 (2014). DOI <a href="https://doi.org/10.1016/j.nds.2014.07.065">10.1016/j.nds.2014.07.065</a>.</li>
+  <li>A. D. Carlson et al. Evaluation of the neutron data standards. <i>Nucl. Data Sheets</i> <b>148</b> 143 (2018). DOI <a href="https://doi.org/10.1016/j.nds.2018.02.002">10.1016/j.nds.2018.02.002</a>.</li>
+  <li>International Atomic Energy Agency. <i>Nuclear Data for the Production of Therapeutic Radionuclides.</i> IAEA Technical Reports Series No. 473, Vienna (2011).</li>
+  <li>S. M. Qaim. Nuclear data for production and medical application of radionuclides: present status and future needs. <i>Nucl. Med. Biol.</i> <b>44</b> 31 (2017). DOI <a href="https://doi.org/10.1016/j.nucmedbio.2016.08.016">10.1016/j.nucmedbio.2016.08.016</a>.</li>
+  <li>A. J. Koning and D. Rochman. Modern nuclear data evaluation with the TALYS code system. <i>Nucl. Data Sheets</i> <b>113</b> 2841 (2012). DOI <a href="https://doi.org/10.1016/j.nds.2012.11.002">10.1016/j.nds.2012.11.002</a>.</li>
+  <li>D. L. Smith. <i>Probability, Statistics, and Data Uncertainties in Nuclear Science and Technology.</i> American Nuclear Society, La Grange Park, IL (1991).</li>
+  <li>P. K. Romano, N. E. Horelik, B. R. Herman et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>A. C. Kahler et al. The NJOY nuclear data processing system, version 2016. Los Alamos National Laboratory (2016).</li>
+  <li>IAEA Nuclear Data Section. <i>Reference Input Parameter Library and evaluated charged-particle and neutron cross-section databases for medical radioisotope production.</i> Vienna.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design. The cross sections are ENDF/B-VIII.0 evaluated values from one library; the intercomparison against TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II, and the data-quality ladder built on it, are the next step and have not been performed here, and the thermal capture values are quoted, not re-derived.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24613602">10.5281/zenodo.24613602</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-123_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-123_package/KFE-123_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-123_package/scripts/KFE-123_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: The 100Mo(n,2n)99Mo excitation function, ENDF/B-VIII.0</td><td><code>KFE-123_xsec_n2n_Mo100.csv</code></td><td><code>KFE-123_make_figures.py</code></td></tr>
+<tr><td>fig2: The 67Zn(n,p)67Cu excitation function, ENDF/B-VIII.0</td><td><code>KFE-123_xsec_np_Zn67.csv</code></td><td><code>KFE-123_make_figures.py</code></td></tr>
+<tr><td>fig3: The eight fast channels at 14.1 MeV, ENDF/B-VIII.0</td><td><code>KFE-123_sigma_14MeV.csv</code></td><td><code>KFE-123_make_figures.py</code></td></tr>
+<tr><td>&#963; at 14.1 MeV and DT-line average (Table 1)</td><td><code>KFE-123_sigma_14MeV.csv</code></td><td><code>KFE-123_endf_build.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">&#8594;</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24613586"><div class="t">A Fusion-Neutron-Driven Mo-99 / Tc-99m Production Route</div><div class="ln">Isotopes</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546756"><div class="t">The Medical-Isotope Mission of a Compact Spherical-Tokamak Breeder</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546834"><div class="t">Nuclear-Data Uncertainty Quantification for the TBR</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">&#8224;</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24613602</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.116</dd>
+    <dt>Title</dt><dd>Production Cross-Sections and Nuclear-Data Evaluation for Fusion-Neutron Isotope Routes</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24613602</b></dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-123_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Production Cross-Sections and Nuclear-Data Evaluation for Fusion-Neutron Isotope Routes. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24613602</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="a7f9cc1d4601680f">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environmental Profile, Accident Analysis and the Tritium Safety Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion and Emergency-Planning-Zone Sizing, Kronos Fusion Energy</title>
+<meta name="description" content="A bounded, end-to-end safety case for the Hyperion compact spherical-tokamak breeder. The dominant radiological hazard is the mobilizable tritium inventory; a frozen fuel-cycle model fixes a 4.8 g blanket pool and a barrier-confined 675 g processing inventory, a ground-level Gaussian plume and the ICRP HTO dose integral carry the source term to the fence line, and solving the dose contour for the 10 mSv evacuation guide gives a sub-kilometre emergency-planning-zone radius (0.69 km bounding, 0.15 km typical), far inside the 16 km generic power-reactor zone. There is no meltdown mechanism by construction: the plasma stores 16.06 MJ, the fusion rate quenches on loss of any confinement condition, and post-shutdown decay heat is passively rejected. Activation keeps every structural stream at or below Class C with no qualified isotope beyond a century. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+<meta name="author" content="G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Safety Case, Bounded: a Sub-Kilometre Emergency-Planning Zone for a Compact Breeder">
+<meta property="og:description" content="Name the hazard, propagate a defensible source term, size the zone. The mobilizable tritium inventory sets the off-site consequence, and the design keeps it to grams; the emergency-planning zone is sub-kilometre, far inside the 16 km power-reactor zone, and there is no meltdown mechanism by construction.">
+<meta property="og:image" content="KFE-114_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Environmental Profile, Accident Analysis and the Tritium Safety Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion and Emergency-Planning-Zone Sizing">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546966">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546966">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Fusion safety and the mobilizable-tritium source term; Atmospheric dispersion (Gaussian plume, Briggs coefficients); Committed effective dose and the HTO dose integral (ICRP); Emergency-planning-zone sizing against a protective-action guide; Walk-away energetics, stored energy and passive decay-heat rejection; Neutron activation, decay heat and 10 CFR 61 waste classification; Tritium permeation and diffusion-trapping (McNabb-Foster); Low-activation materials and clearance; Life-cycle greenhouse intensity and fuel demand; Compact spherical-tokamak breeder">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Environmental Profile, Accident Analysis and the Tritium Safety Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion and Emergency-Planning-Zone Sizing",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546966",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bound{stroke:var(--plasma);stroke-width:1.8;stroke-dasharray:6 4}
+.svgfig .ref{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:5 4}
+.svgfig .dotref{stroke:#9aa6b6;stroke-width:1.1;stroke-dasharray:2 3}
+.svgfig .curve-a{fill:none;stroke:#1e3a6a;stroke-width:2.8}
+.svgfig .curve-b{fill:none;stroke:var(--kfe-gold);stroke-width:2.4;stroke-dasharray:7 4}
+.svgfig .curve-c{fill:none;stroke:#9aa6b6;stroke-width:2.2}
+.svgfig .zone{fill:var(--panel);stroke:#c9d2e0}
+.svgfig .bandI{fill:#f3ede7}
+.svgfig .bandL{fill:#eef2f8}
+.svgfig .bandC{fill:#eaf3ec}
+.svgfig .barrier{fill:#eef2f8;stroke:#1e3a6a;stroke-width:1.6}
+.svgfig .pool{fill:var(--plasma);opacity:.9}
+.svgfig .mk{stroke:var(--plasma);stroke-width:1.6}
+.svgfig .flow{stroke:var(--kfe-gold);stroke-width:2;fill:none}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h1m1 0h2m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h5m5 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m6 0h2m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m3 0h1m2 0h1m-20 1h1m5 0h1m1 0h1m1 0h4m1 0h3m2 0h3m2 0h3m-26 1h4m1 0h1m1 0h1m1 0h1m3 0h3m1 0h2m2 0h2m1 0h2m-28 1h2m1 0h2m1 0h1m3 0h1m1 0h7m1 0h1m1 0h1m-22 1h2m4 0h3m6 0h1m1 0h1m1 0h4m1 0h1m-24 1h1m1 0h3m2 0h1m1 0h5m3 0h1m2 0h2m4 0h1m-29 1h2m7 0h2m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-29 1h2m1 0h2m1 0h3m3 0h1m2 0h1m5 0h1m1 0h4m-27 1h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m6 0h1m1 0h1m-26 1h5m1 0h2m4 0h3m1 0h1m5 0h2m-27 1h4m3 0h1m5 0h1m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h5m1 0h3m2 0h1m3 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m-24 1h1m1 0h7m1 0h3m1 0h4m2 0h5m1 0h3m-21 1h1m1 0h1m3 0h7m3 0h2m-26 1h7m2 0h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m4 0h2m1 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h2m4 0h7m-28 1h1m5 0h1m2 0h1m3 0h3m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m5 0h1m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Environmental profile, accident analysis &amp; the tritium safety case</div>
+  <h1 class="cover-title">Environmental Profile, Accident Analysis and the Tritium Safety Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion and Emergency-Planning-Zone Sizing</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.107</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546966</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Environmental profile, accident analysis &amp; the tritium safety case</div>
+  <h1 class="title">Environmental Profile, Accident Analysis and the Tritium Safety Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion and Emergency-Planning-Zone Sizing</h1>
+  <p class="claim">A safety case is not a claim that nothing can go wrong, it is a bounded chain: name the dominant hazard, propagate a defensible source term to the fence line, and turn the answer into an emergency-planning distance a regulator can act on.
+    <em>We build that chain end to end for the Hyperion compact spherical-tokamak breeder. The dominant radiological hazard is
+    the mobilizable tritium inventory; from the frozen fuel-cycle model the standing pools are a <strong>4.8 g</strong> blanket
+    extraction inventory and a barrier-confined <strong>&asymp; 675 g</strong> processing inventory. A ground-level Gaussian
+    plume and the ICRP tritiated-water dose integral carry the accident source term to the receptor, and solving the dose contour
+    for the US EPA <strong>10 mSv</strong> evacuation protective-action guide gives a sub-kilometre emergency-planning-zone radius,
+    <strong>0.69 km</strong> for the realistic design-basis release under bounding weather and <strong>0.15 km</strong> under
+    typical weather, far inside the <strong>16 km</strong> generic power-reactor zone. There is no meltdown mechanism by
+    construction: the plasma stores only <strong>16.06 MJ</strong>, the fusion rate quenches on the loss of any confinement
+    condition, and post-shutdown decay heat is passively rejected. Activation keeps every structural stream at or below US NRC
+    10 CFR 61 Class C with no qualified isotope beyond a century.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Tritium source term &amp; dispersion</span>
+    <span class="badge cross">Emergency-planning-zone sizing</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.107</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546966</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645754</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="The safety case assembled as a chain in three steps. First, the plant tritium inventory is held in small mobilizable pools, a 4.8 gram blanket pool and a 675 gram processing inventory, behind confinement barriers with a permeation-reduction factor of about two thousand, so only a barrier-attenuated fraction oxidized to tritiated water reaches the atmosphere as the accident source term. Second, that source term is carried downwind by a ground-level Gaussian plume and converted to committed dose, which falls below the ten millisievert evacuation guide within a short distance. Third, the dose contour fixes the emergency-planning-zone radius at about zero point seven kilometres, far inside the sixteen kilometre generic power-reactor zone.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) inventory behind barriers -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">INVENTORY · BEHIND BARRIERS</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- pools -->
+          <circle class="pool" cx="60" cy="78" r="30"/>
+          <text x="60" y="81" text-anchor="middle" class="val" font-size="9" fill="#2a0a1b">4.8 g</text>
+          <text x="60" y="120" text-anchor="middle" class="lbl" font-size="8.5">blanket pool</text>
+          <circle class="pool" cx="60" cy="166" r="22" opacity="0.55"/>
+          <text x="60" y="169" text-anchor="middle" class="val" font-size="8" fill="#2a0a1b">675 g</text>
+          <text x="60" y="196" text-anchor="middle" class="lbl" font-size="8">processing</text>
+          <!-- barriers -->
+          <rect class="barrier" x="118" y="40" width="10" height="150" rx="2"/>
+          <rect class="barrier" x="140" y="40" width="10" height="150" rx="2"/>
+          <text x="134" y="210" text-anchor="middle" class="lbl" font-size="8.5">PRF &asymp; 2000</text>
+          <!-- escaping fraction -->
+          <path class="flow" d="M150 92 H206"/>
+          <text x="208" y="80" class="val" font-size="8" fill="#8a5a12">f<tspan baseline-shift="sub" font-size="6">R</tspan> m<tspan baseline-shift="sub" font-size="6">mob</tspan></text>
+          <text x="206" y="104" class="lbl" font-size="8">&rarr; HTO</text>
+        </g>
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (2) plume to dose -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">PLUME &rarr; DOSE</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="26" y1="178" x2="214" y2="178" class="ax"/>
+          <line x1="26" y1="40" x2="26" y2="178" class="ax"/>
+          <!-- plume cone -->
+          <path d="M30 100 Q120 92 206 70 L206 130 Q120 108 30 108 Z" fill="#fdeef7" stroke="#e7b8d4"/>
+          <circle cx="30" cy="104" r="5" fill="var(--plasma)"/>
+          <!-- dose line falling -->
+          <path class="curve-a" d="M34 60 Q90 150 150 166 T214 174"/>
+          <line x1="26" y1="120" x2="214" y2="120" class="bound"/>
+          <text x="210" y="114" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">10 mSv PAG</text>
+          <text x="40" y="196" class="lbl" font-size="8.5">downwind distance &rarr;</text>
+          <text x="18" y="52" class="lbl" font-size="8" transform="rotate(-90 18 52)" text-anchor="middle">dose</text>
+        </g>
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (3) the EPZ decision -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE DECISION · EPZ</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="40" y1="186" x2="228" y2="186" class="ax"/>
+          <!-- generic LWR bar (16 km) tall grey -->
+          <rect class="zone" x="150" y="46" width="48" height="140" rx="2" fill="#eef2f8"/>
+          <text x="174" y="40" text-anchor="middle" class="lbl" font-size="8.5">16 km</text>
+          <text x="174" y="200" text-anchor="middle" class="lbl" font-size="7.5">generic LWR</text>
+          <!-- Kronos EPZ bar (0.69 km) short pink -->
+          <rect class="pool" x="60" y="168" width="40" height="18" rx="2"/>
+          <text x="80" y="162" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">0.69 km</text>
+          <text x="80" y="200" text-anchor="middle" class="lbl" font-size="7.5">this breeder</text>
+          <text x="40" y="92" class="lbl" font-size="8.5">EPZ radius</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The safety case as a chain. The plant tritium inventory is held in small
+    mobilizable pools, a <strong>4.8 g</strong> blanket extraction pool and a barrier-confined <strong>&asymp; 675 g</strong>
+    processing inventory, behind confinement barriers sized to a permeation-reduction factor of about <strong>2000</strong>, so
+    only a barrier-attenuated fraction, conservatively oxidized to tritiated water (HTO), reaches the atmosphere as the accident
+    source term. A ground-level Gaussian plume carries that source term downwind and the committed dose falls below the
+    <strong>10 mSv</strong> EPA evacuation guide within a short distance. Solving the dose contour fixes the
+    emergency-planning-zone radius at <strong>0.69 km</strong> for the realistic design-basis release under bounding weather, far
+    inside the <strong>16 km</strong> generic power-reactor zone. <span class="chart-note">Alt text: three linked panels, small
+    tritium pools behind two barrier plates feeding a thin escaping flow, a plume-and-dose panel whose dose curve drops below a
+    dashed 10 mSv line, and a bar panel in which a short 0.69 km zone stands beside a tall 16 km reference.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">Every fusion programme says, correctly, that its plants cannot melt down and leave only
+    low-level waste. A claim is not a safety case. A safety case has to name the hazard that actually exists, measure it with a
+    defensible model, follow it to the site fence, and turn the answer into a decision: how far, if at all, does emergency planning
+    need to reach. For a deuterium-tritium plant the hazard that matters is tritium, because tritium is volatile, moves through the
+    body as tritiated water, and is present in gram-to-kilogram amounts. This machine is built to keep that amount small. The
+    releasable blanket pool is only a few grams, and the larger processing inventory sits behind barriers. We take a realistic
+    accident release, carry it downwind with the same atmospheric model regulators use, and convert the airborne concentration to
+    a radiation dose. Solving for the dose at which authorities would advise people to leave, the planning zone comes out smaller
+    than a kilometre, and shrinks to inside the site fence in ordinary weather, against the sixteen-kilometre zone drawn around a
+    conventional power reactor. The machine also cannot run away: the plasma holds about the energy of a few kilograms of chemical
+    explosive, the reaction stops the instant control is lost, and the leftover heat afterwards sheds itself without any pumps or
+    operators. The structure that the neutrons activate cools to disposable levels within decades, with no long-lived material in
+    the qualified alloys. One item is left genuinely open, and is stated rather than hidden: a full parts-level inventory of the
+    plant's embodied carbon has not yet been done.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076 <span style="color:var(--muted)">(D&ndash;T)</span></td><td>BR-L1-A13</td></tr>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A13</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / &delta; = <b>&minus;0.30</b> <span style="color:var(--muted)">(&kappa; = 2.0)</span></td><td>BR-L1-A13</td></tr>
+      <tr><td>Specific activity of tritium</td><td><b>3.56 &times; 10<sup>14</sup> Bq g<sup>&minus;1</sup></b> <span style="color:var(--muted)">(t<sub>1/2</sub> = 12.32 yr)</span></td><td>BR-CX-17</td></tr>
+      <tr><td>Mobilizable pools (blanket / processing)</td><td><b>4.8 g</b> / &asymp; <b>675 g</b> <span style="color:var(--muted)">(startup charge &asymp; 1.07 kg; daily burn 13.1 g d<sup>&minus;1</sup>)</span></td><td>BR-CX-17 · BR-SX-17</td></tr>
+      <tr><td>Design-basis source term (4.8 g, oxidized)</td><td><b>1.71 &times; 10<sup>15</sup> Bq</b> <span style="color:var(--muted)">(conservative 67.5 g release: 2.40 &times; 10<sup>16</sup> Bq)</span></td><td>BR-CX-17</td></tr>
+      <tr><td>Emergency-planning-zone radius (10 mSv PAG)</td><td><b>0.69 km</b> (F/2) / <b>0.15 km</b> (D/5) <span style="color:var(--muted)">(generic power-reactor EPZ 16 km)</span></td><td>this paper</td></tr>
+      <tr><td>Plasma stored energy</td><td><b>16.06 MJ</b> <span style="color:var(--muted)">(&asymp; 3.8 kg TNT-equivalent; no meltdown mechanism)</span></td><td>ENV-A3</td></tr>
+      <tr><td>First-wall specific decay heat</td><td><b>56.0 W kg<sup>&minus;1</sup></b> at shutdown <span style="color:var(--muted)">(1.22 W kg<sup>&minus;1</sup> at 1 yr; &le; 62 W kg<sup>&minus;1</sup> one-year-cooled bound)</span></td><td>BR-L2-A23 · BR-L1-A9</td></tr>
+      <tr><td>Activation (first wall) / waste class</td><td><b>2.64 &times; 10<sup>14</sup> &rarr; 2.70 &times; 10<sup>7</sup> Bq kg<sup>&minus;1</sup></b> <span style="color:var(--muted)">(shutdown &rarr; 100 yr; 10 CFR 61 index &le; 2.6 &times; 10<sup>&minus;3</sup>, Class C)</span></td><td>BR-L2-A23</td></tr>
+      <tr><td>First-wall permeation / barrier target</td><td><b>0.082 g m<sup>&minus;2</sup> fpy<sup>&minus;1</sup></b> <span style="color:var(--muted)">(0.52&ndash;0.60% of implanted flux; PRF &asymp; 2000)</span></td><td>BR-L2-A25</td></tr>
+      <tr><td>Life-cycle greenhouse intensity</td><td>zero direct CO<sub>2</sub> / <b>10&ndash;30 g<sub>CO2e</sub> kWh<sup>&minus;1</sup></b> <span style="color:var(--muted)">(published fusion / fission / wind class)</span></td><td>ENV-A1</td></tr>
+      <tr><td>Burner contrast (D&ndash;<sup>3</sup>He, neutron-lean)</td><td>Q<sub>E</sub> = <b>1.318</b> · neutron fraction <b>5.44%</b> <span style="color:var(--muted)">(plug field 26.49 T; mobile HTO &asymp; 3.6 g, &asymp; 275&times; below D&ndash;T)</span></td><td>MV-CX-29</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>A safety case must bound, not assert</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Why a compact ST breeder is a favourable safety subject</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: source term, dispersion, dose and the EPZ</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Walk-away energetics and the activation-decay formalism</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Methods: the GPU-HPC safety chain</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The tritium inventory ledger and the accident source term</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Dispersion, off-site dose and EPZ sizing</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Walk-away decay heat, stored energy, activation and waste</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Permeation control and the environmental profile</span><span class="sn">§9</span></a></li>
+  <li><a href="#s10"><span>Limitations, the honest open item, and conclusion</span><span class="sn">§10</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#dose-cap">Off-site dose versus distance</a></li>
+  <li><span class="fn">Figure 2</span><a href="#epz-cap">EPZ radius versus released HTO mass</a></li>
+  <li><span class="fn">Figure 3</span><a href="#act-cap">Activation decay</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the reproduced
+  governing-equations result against a named regulatory threshold. <b>Honest finding</b> = a real, named item carried openly, not
+  a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The dominant hazard is named and bounded
+      <small>The off-site consequence is set by the mobilizable tritium inventory, not by the fusion power. The design keeps it to a 4.8 g blanket extraction pool and a barrier-confined &asymp; 675 g processing inventory; the realistic design-basis release, a fully oxidized 4.8 g blanket pool, is a source term of 1.71 &times; 10<sup>15</sup> Bq of HTO</small></div>
+    <div class="band"><span class="val">4.8 g HTO · 1.71 &times; 10<sup>15</sup> Bq</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The emergency-planning zone is sub-kilometre
+      <small>Solving the committed-dose contour for the US EPA 10 mSv evacuation protective-action guide gives an EPZ radius of 0.69 km for the design-basis release under bounding stable weather and 0.15 km under typical neutral weather, collapsing toward the site boundary; even a conservative 67.5 g release reaches only 3.62 km, far inside the 16 km generic power-reactor plume-exposure zone</small></div>
+    <div class="band"><span class="val">0.69 km (F/2) · 0.15 km (D/5)</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">No meltdown mechanism by construction
+      <small>The plasma stores only 16.06 MJ (&asymp; 3.8 kg TNT-equivalent), a component-damage event rather than an off-site hazard; the fusion rate scales as the product of density, temperature-dependent reactivity and confinement, so the loss of any one drives the power to zero on the confinement timescale. There is no critical mass and no chain reaction</small></div>
+    <div class="band"><span class="val">16.06 MJ · rate &rarr; 0 on loss of control</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Post-shutdown decay heat is passively rejected
+      <small>The structural decay power falls from about 1% of thermal at one second to the milliwatt-per-kilogram range within a year; the first-wall specific decay heat is 56.0 W kg<sup>&minus;1</sup> at shutdown and 1.22 W kg<sup>&minus;1</sup> at one year. The &asymp; 36 m<sup>2</sup> plasma-facing surface rejects this by radiation at or below 710 &deg;C, so the thermal time constant far exceeds any operator-action timescale and no active cooling is required</small></div>
+    <div class="band"><span class="val">&le; 62 W kg<sup>&minus;1</sup> (1 yr) · &le; 710 &deg;C</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Every structural stream is at or below Class C
+      <small>The 10 CFR 61 sum-of-fractions index stays &le; 2.6 &times; 10<sup>&minus;3</sup> in the first wall and breeder zone at all times, so nothing is greater-than-Class-C; the first-wall specific activity falls from 2.64 &times; 10<sup>14</sup> to 2.70 &times; 10<sup>7</sup> Bq kg<sup>&minus;1</sup> between shutdown and 100 years, and the qualified low-activation alloy set has a long-lived fraction of exactly zero</small></div>
+    <div class="band"><span class="val">10 CFR 61 index &le; 2.6 &times; 10<sup>&minus;3</sup></span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Zero direct carbon and a low life-cycle class
+      <small>The D&ndash;T breeder products are helium-4 and a neutron, with no carbon anywhere in the fuel cycle, so the plant emits zero direct CO<sub>2</sub>; the life-cycle greenhouse intensity sits in the published 10&ndash;30 g<sub>CO2e</sub> kWh<sup>&minus;1</sup> fusion, fission and wind class, dominated by embodied materials</small></div>
+    <div class="band"><span class="val">0 direct · 10&ndash;30 g<sub>CO2e</sub> kWh<sup>&minus;1</sup></span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The copper centrepost is a quantified exception
+      <small>The one impurity-limited stream is the copper centrepost, whose activation tail is not clearable even at 1000 years; it is handled honestly as a scheduled consumable cartridge within the low-level-waste class rather than as clearable structure, and its decommissioning consequence is developed in the companion activation and waste-routing record</small></div>
+    <div class="band"><span class="val">scheduled consumable (LLW)</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A large-release footprint and the life-cycle inventory are carried openly
+      <small>The low-dose footprint of a large HTO release is not negligible: the 1 mSv contour for the conservative 67.5 g release under bounding weather extends to 39 km, which is exactly why the design minimizes the mobilizable inventory and enforces the barriers rather than relying on distance. The embodied-carbon figure is supportable only at published-LCA-class fidelity until a bill-of-materials inventory is performed</small></div>
+    <div class="band"><span class="val">1 mSv &rarr; 39 km · BOM inventory open</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> A safety case must bound, not assert</h2>
+<p class="lead">Every fusion programme states, correctly, that its plants cannot melt down, hold no fission-product inventory, and
+  retire to low-level waste. These claims are true, and they are not a safety case. A safety case names the hazards that actually
+  exist, quantifies each with a defensible model, transports the dominant one to the fence line, and turns the answer into a
+  decision a regulator can make: how far, if at all, must emergency planning extend. This record builds that chain end to end for
+  the Hyperion compact spherical-tokamak breeder, a strategic 14 MeV neutron source for tritium breeding, helium-3 co-production
+  and medical-isotope manufacture, and closes the secondary hazards at the same frozen design point.</p>
+
+<p>For a deuterium-tritium fusion plant the dominant radiological hazard is unambiguous. It is the mobilizable tritium inventory,
+  because tritium is volatile, biologically mobile as tritiated water (HTO), and present in gram-to-kilogram quantities. Everything
+  else, the activation of the structure, the occupational dose, the stored energy, is a secondary or purely on-site concern. This
+  paper bounds the tritium hazard first, then closes the secondary hazards, then states the environmental profile. The contribution
+  is a single self-consistent chain for a specific compact breeder that takes the mobilizable source term from a frozen, reproduced
+  fuel-cycle model rather than a generic assumption, propagates it through an explicit dispersion-and-dose calculation, turns the
+  result into an emergency-planning-zone radius against a named protective-action guide, and closes decay heat, activation, waste
+  and the life cycle at the same design point. Every quantitative claim traces to a frozen result in the Kronos Physics De-Risking
+  Register through the serial identifiers cited inline (for example BR-CX-17), so each number is auditable and every public value
+  is held exactly to the frozen baseline.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Why a compact ST breeder is a favourable safety subject</h2>
+<p>Hyperion confines a plasma current of <strong>9.66 MA</strong> at a major radius of only <strong>1.20 m</strong> behind a
+  demountable, no-insulation REBCO centrepost peaking at <strong>16.84 T</strong>, in a negative-triangularity regime
+  (&delta; = <strong>&minus;0.30</strong>, elongation &kappa; = <strong>2.0</strong>, aspect ratio <strong>2.5</strong>,
+  on-axis field <strong>8.0 T</strong>), and produces <strong>85.04 MW</strong> of fusion power at a gain Q = <strong>3.076</strong>.
+  The compactness is a safety asset for three reasons. First, the fusion power is below 100 MW, so the neutron source strength, the
+  activation loading and the decay-heat inventory scale down with it. Second, the in-vessel fuel inventory is only seconds of burn,
+  so a loss of control extinguishes the plasma rather than escalating it. Third, the design closes the fuel cycle by direct internal
+  recycling rather than by a large buffered store, which is the single most important choice for minimizing the mobilizable source
+  term.</p>
+
+<p>The distinct D&ndash;<sup>3</sup>He tandem-mirror burner of the platform is more favourable still on radiological grounds. Its
+  reaction is neutron-lean, with a parasitic neutron fraction of only <strong>5.44%</strong>, an order of magnitude below D&ndash;T,
+  so its power-plant activation and tritium terms fall accordingly; its engineering gain is Q<sub>E</sub> = <strong>1.318</strong>
+  at a plug peak field of <strong>26.49 T</strong>, and its mobile HTO inventory is only <strong>&asymp; 3.6 g</strong>, roughly
+  <strong>275&times;</strong> smaller than a D&ndash;T machine of comparable output. The burner is a burner and the breeder is a
+  breeder; the two magnet systems, the breeder centrepost at 16.84 T and the separate burner plug coil, are distinct devices and
+  are never conflated. This record is the breeder safety case, with the burner carried only as the more favourable contrast where
+  it is relevant.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: source term, dispersion, dose and the EPZ</h2>
+<p><b>The mobilizable-tritium source term.</b> The plant tritium inventory is partitioned across compartments (plasma, first wall,
+  blanket pool, processing, storage), each governed by a fuel-cycle balance with inter-compartment flows, radioactive decay at the
+  tritium rate (t<sub>1/2</sub> = <strong>12.32 yr</strong>) and net sources. The steady solution is carried from the companion
+  fuel-cycle record as frozen inputs. For an accident what matters is not the total inventory but the fraction that can mobilize
+  into the atmosphere. The activity that reaches the environment through the confinement barriers is
+
+  <span class="eq">Q = A<sub>sp</sub> &middot; f<sub>R</sub> &middot; m<sup>mob</sup>,&emsp;&emsp;
+  f<sub>R</sub> = &prod;<sub>i</sub>(1 &minus; &eta;<sub>i</sub>),&emsp;&emsp;
+  A<sub>sp</sub> = &lambda;<sub>T</sub> N<sub>A</sub> / M<sub>T</sub> = <strong>3.56 &times; 10<sup>14</sup> Bq g<sup>&minus;1</sup></strong>,</span>
+
+  where A<sub>sp</sub> is the specific activity of tritium, &eta;<sub>i</sub> is the retention efficiency of the i-th of the
+  confinement barriers and f<sub>R</sub> is the aggregate release fraction. Two barriers dominate: permeation control at the
+  blanket-coolant boundary, with a required permeation-reduction factor PRF &asymp; <strong>2000</strong>, and the detritiated
+  secondary confinement of the tritium plant. The chemical form is decisive, because HTO is about <strong>10<sup>4</sup></strong>
+  times more radiotoxic on inhalation than elemental HT, so the released tritium is conservatively taken as fully oxidized to HTO.</p>
+
+<p><b>Atmospheric transport.</b> The dispersal of a passive scalar in a turbulent boundary-layer wind obeys the
+  advection-diffusion equation. For a steady ground-level release into a homogeneous mean wind, its Gaussian-plume solution
+  evaluated on the plume centreline gives a time-integrated air concentration at downwind distance x of
+
+  <span class="eq">TIC(x) = Q / [&pi; u &sigma;<sub>y</sub>(x) &sigma;<sub>z</sub>(x)],</span>
+
+  with u the wind speed and &sigma;<sub>y</sub>, &sigma;<sub>z</sub> the crosswind and vertical plume standard deviations from the
+  Briggs open-country parameterization. Stable class F with a low wind speed (u = 2 m s<sup>&minus;1</sup>) is the standard
+  conservative pairing for consequence assessment, with slow dilution and a narrow plume; neutral class D with u = 5 m s<sup>&minus;1</sup>
+  represents typical conditions.</p>
+
+<p><b>From air concentration to dose and the EPZ.</b> For HTO the committed effective dose from a plume passage is dominated by
+  inhalation and augmented by dermal absorption of water vapour. With adult reference breathing rate B, inhalation dose coefficient
+  e<sub>inh</sub> and a skin-absorption multiplier k<sub>skin</sub>, the committed effective dose is
+
+  <span class="eq">D(x) = TIC(x) &middot; B e<sub>inh</sub> k<sub>skin</sub>,&emsp;&emsp;
+  B e<sub>inh</sub> k<sub>skin</sub> = <strong>8.99 &times; 10<sup>&minus;15</sup></strong> Sv per Bq s m<sup>&minus;3</sup>,</span>
+
+  taking the ICRP member-of-public values e<sub>inh</sub> = 1.8 &times; 10<sup>&minus;11</sup> Sv Bq<sup>&minus;1</sup>,
+  k<sub>skin</sub> = 1.5 (dermal absorption adds about 50% to the inhalation dose) and B = 1.2 m<sup>3</sup> h<sup>&minus;1</sup>. The
+  emergency-planning-zone radius is the outermost distance at which the committed dose falls to a protective-action threshold,
+  r<sub>EPZ</sub> = sup{ x &gt; 0 : D(x) = D<sub>PAG</sub> }, with D<sub>PAG</sub> = <strong>10 mSv</strong> (the EPA early-phase
+  evacuation guide) and a secondary reference at the <strong>1 mSv</strong> public annual limit. Because the dose is monotone
+  decreasing beyond the near field, the EPZ equation has a unique root. Two conservatisms are built into this dose: a ground-level
+  release with no plume rise or building-wake dilution, and no credit for radioactive decay, deposition or plume depletion between
+  source and receptor, each of which would only reduce the computed dose.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Walk-away energetics and the activation-decay formalism</h2>
+<p><b>Why there is no meltdown.</b> The no-meltdown claim is an energy-balance statement, not an assertion, and two conditions
+  suffice. First, no self-sustaining energy source survives loss of control: the volumetric fusion power density scales as the
+  product of the fuel densities, the temperature-dependent reactivity and confinement, so the loss of any one drives the power to
+  zero on the confinement timescale. There is no critical mass and no chain reaction. Second, the residual decay heat must be
+  rejectable by passive means. Coolability requires that a component of mass m<sub>c</sub>, area A<sub>c</sub> and emissivity
+  &epsilon; reach a steady temperature T<sub>s</sub> satisfying the radiative balance
+  m<sub>c</sub> q&#775;(t) &le; &epsilon; &sigma;<sub>SB</sub> A<sub>c</sub> (T<sub>s</sub><sup>4</sup> &minus; T<sub>amb</sub><sup>4</sup>),
+  with q&#775;(t) the decay power per unit mass. The walk-away criterion is that the thermal time constant greatly exceed any
+  operator-action timescale, so that no active intervention is required.</p>
+
+<p><b>Activation decay and the waste index.</b> Neutron activation of a component produces a mixture of radionuclides whose
+  specific activity decays as A(t) = &sum;<sub>j</sub> A<sub>0j</sub> e<sup>&minus;&lambda;<sub>j</sub>t</sup>, so a material set
+  whose transmutation products all have short half-lives returns to hands-on or clearable levels in decades. Regulatory waste
+  classification under US NRC 10 CFR 61 is a sum-of-fractions index over the regulated nuclides,
+  &#8465;(t) = &sum;<sub>i</sub> C<sub>i</sub>(t) / C<sub>i</sub><sup>CL</sup> &le; 1 for Class C (near-surface disposable), with
+  the clearance criterion the analogous index against clearance limits. These are evaluated from the rigorous-two-step
+  transport-plus-inventory calculation of the methods below.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Methods: the GPU-HPC safety chain</h2>
+<p>The safety chain couples several solvers, each verified independently. The compartment source-term balance is integrated with an
+  implicit stiff solver, because the tritium decay rate and the fast processing flows differ by many orders of magnitude, and steady
+  states are confirmed by a tight residual on the throughput. The dispersion and dose equations are evaluated on a logarithmic
+  downwind grid spanning 10 m to 100 km, and the EPZ root is found by bisection on the monotone far-field branch; the Briggs
+  dispersion coefficients are validated against tabulated Pasquill-Gifford curves, and a Monte-Carlo meteorological ensemble draws
+  the stability class, wind speed and release fraction from their joint distribution to propagate the source-term and weather
+  uncertainty onto the EPZ radius, with the reported contours the bounding (F/2) and typical (D/5) cases of that ensemble.</p>
+
+<p>The activation source is a rigorous-two-step (R2S) coupling: a three-dimensional continuous-energy Monte-Carlo transport solve
+  on the CAD-faithful breeder model tallies a 175-group neutron spectrum in each cell, normalized to <strong>85.04 MW</strong> of
+  fusion power (gate BR-L2-A23), which drives a pointwise inventory and decay calculation for the space- and time-resolved specific
+  activity, decay heat and shutdown dose, with convergence checked by a tally statistical error below 5% in the first-wall and
+  breeder-zone cells and by halving the mesh. The steady tritium permeation flux is obtained from a McNabb-Foster diffusion-trapping
+  model with a Sieverts interface on the 0.5 mm tungsten over 2 mm RAFM first-wall stack (gate BR-L2-A25), verified against the exact
+  two-layer analytic steady solution. The transport-heavy layers run on a GPU high-performance-computing campaign, while the fast
+  analytic layers, the source-term balance, the dispersion and dose sweep and the walk-away balance, run on an in-house
+  digital-twin node. The GPU fleet is used purely as a physics accelerator; no cost or budget figure enters this analysis, and no
+  hardware model or vendor is named.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The tritium inventory ledger and the accident source term</h2>
+<p>The design deliberately keeps the mobilizable inventory small. The blanket extraction pool is only <strong>4.8 g</strong>, with a
+  helium-purge recovery of about 98% at a 700 &deg;C pebble residence (gate BR-CX-17), and the first-wall permeation is bounded at
+  <strong>0.082 g m<sup>&minus;2</sup> fpy<sup>&minus;1</sup></strong>, which is 0.00052 to 0.00060% of the implanted flux, with about 99.9995%
+  re-emitting to the plasma side (gate BR-L2-A25). The processing in-process inventory, <strong>&asymp; 675 g</strong>, and the
+  startup charge, <strong>&asymp; 1.07 kg</strong>, are the larger pools, but they sit behind the detritiated secondary confinement
+  and are mostly in bound or elemental (HT) form (gate BR-SX-17). The daily burn throughput is <strong>13.1 g d<sup>&minus;1</sup></strong>
+  against a net production of <strong>3.79 kg yr<sup>&minus;1</sup></strong> (gate BR-L1-A6); throughput is a flux, not an inventory,
+  and is not a standing source term. The burner's mobile HTO inventory is only <strong>&asymp; 3.6 g</strong>.</p>
+
+<p>The accident source term follows directly. With A<sub>sp</sub> = <strong>3.56 &times; 10<sup>14</sup> Bq g<sup>&minus;1</sup></strong>,
+  a released HTO mass of <strong>4.8 g</strong>, a fully oxidized blanket pool, is a source term of
+  Q = <strong>1.71 &times; 10<sup>15</sup> Bq</strong>, and a conservative <strong>67.5 g</strong> release, taken as 10% of the
+  processing inventory, is Q = <strong>2.40 &times; 10<sup>16</sup> Bq</strong>. A smaller <strong>0.48 g</strong> release, the
+  blanket pool at a 10% release fraction, is the lower design-basis anchor. These three source terms are the values transported in
+  the next section.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Dispersion, off-site dose and EPZ sizing</h2>
+<p>Figure 1 convolves the three source terms with the ground-level Gaussian plume and the HTO dose integral under the bounding
+  F/2 weather. For the fully oxidized <strong>4.8 g</strong> design-basis release the committed dose is <strong>18.0 mSv</strong> at
+  500 m, <strong>5.21 mSv</strong> at 1 km and <strong>0.92 mSv</strong> at 3 km; a <strong>0.48 g</strong> release is already below
+  the 10 mSv evacuation guide beyond about 200 m. The dose is steep in the near field and monotone decreasing beyond it, so the
+  dose contour has a single, well-defined crossing with any protective-action threshold.</p>
+
+<figure aria-labelledby="dose-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig1dose"
+         aria-label="Committed effective off-site dose versus downwind distance on log-log axes for three released-HTO source terms under bounding F-class, two metre per second weather. The conservative 67.5 gram release, the design-basis 4.8 gram release and the 0.48 gram release all fall monotonically with distance; the design-basis curve crosses the dashed ten millisievert evacuation guide at zero point six nine kilometres, and the dotted one millisievert reference lies lower. The near-field doses are high but fall rapidly.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Committed off-site dose vs distance (bounding F/2 weather)</text>
+        <text x="20" y="44" class="lbl">ground-level Gaussian plume, Briggs open-country coefficients; all tritium taken as HTO</text>
+        <!-- axes: x 20 m .. 10 km (log), y 0.02 .. 10000 mSv (log) -->
+        <line x1="96" y1="286" x2="724" y2="286" class="ax"/>
+        <line x1="96" y1="66" x2="96" y2="286" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="96" y="304">20 m</text><text x="222" y="304">100 m</text><text x="411" y="304">500 m</text><text x="505" y="304">1 km</text><text x="630" y="304">3 km</text><text x="724" y="304">10 km</text>
+        </g>
+        <text x="410" y="322" text-anchor="middle" class="lbl">downwind distance (log)</text>
+        <g class="lbl" text-anchor="end">
+          <text x="88" y="286">0.02</text><text x="88" y="232">1</text><text x="88" y="178">10</text><text x="88" y="124">100</text><text x="88" y="70">10<tspan baseline-shift="super" font-size="7">4</tspan></text>
+        </g>
+        <text x="40" y="176" class="lbl" transform="rotate(-90 40 176)" text-anchor="middle">committed dose (mSv)</text>
+        <!-- 10 mSv PAG line at y=178 -->
+        <line x1="96" y1="178" x2="724" y2="178" class="bound"/>
+        <text x="718" y="172" text-anchor="end" class="val" font-size="10.5" fill="#9b2f6e">10 mSv evacuation PAG</text>
+        <!-- 1 mSv reference at y=232 -->
+        <line x1="96" y1="232" x2="724" y2="232" class="dotref"/>
+        <text x="718" y="228" text-anchor="end" class="lbl" font-size="9">1 mSv public reference</text>
+        <!-- 67.5 g gold curve -->
+        <g class="barg" data-gate="this paper" data-cond="67.5 g (processing, 10% release): conservative source term 2.40e16 Bq. Dose 253 mSv at 500 m, 73.3 mSv at 1 km, 12.9 mSv at 3 km. EPZ 3.62 km at the 10 mSv PAG under F/2.">
+          <path class="curve-b" d="M150 96 L222 120 L320 140 L411 150 L505 162 L630 176 L724 190"/>
+          <text x="196" y="92" class="val" font-size="9" fill="#8a5a12">67.5 g (conservative)</text>
+        </g>
+        <!-- 4.8 g steel curve: crosses 10 mSv (y=178) near 1 km (x~490) -->
+        <g class="barg" data-gate="this paper" data-cond="4.8 g (blanket, oxidized): design-basis source term 1.71e15 Bq. Dose 395 mSv at 100 m, 18.0 mSv at 500 m, 5.21 mSv at 1 km, 0.92 mSv at 3 km. EPZ 0.69 km at the 10 mSv PAG under F/2.">
+          <path class="curve-a" d="M150 128 L222 150 L320 166 L411 174 L505 188 L630 206 L724 220"/>
+        </g>
+        <!-- EPZ crossing marker at the 10 mSv line, ~0.69 km (x~470) -->
+        <circle cx="470" cy="178" r="6" fill="var(--plasma)"/>
+        <text x="470" y="166" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">EPZ 0.69 km</text>
+        <!-- 0.48 g grey curve -->
+        <g class="barg" data-gate="this paper" data-cond="0.48 g (blanket, 10% release): lower design-basis anchor. Dose 39.5 mSv at 100 m, 1.80 mSv at 500 m, 0.52 mSv at 1 km. Below the 10 mSv guide beyond about 200 m; EPZ 0.20 km under F/2.">
+          <path class="curve-c" d="M150 162 L222 184 L320 200 L411 208 L505 222 L630 240 L724 254"/>
+          <text x="210" y="226" class="lbl" font-size="9">0.48 g (blanket, 10%)</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="dose-cap"><b>Figure 1. Off-site dose versus distance.</b> Committed effective dose for three released-HTO source
+    terms under bounding F/2 weather (this paper, source anchors BR-CX-17 and BR-SX-17). The design-basis 4.8 g release crosses the
+    10 mSv EPA evacuation guide at 0.69 km; the 0.48 g release is below the guide beyond about 200 m; the conservative 67.5 g
+    release crosses at 3.62 km. Hover a curve for its dose table. <span class="chart-note">Alt text: three descending dose-distance
+    curves on log-log axes, the design-basis curve crossing a dashed 10 mSv line at 0.69 km, marked, with a dotted 1 mSv reference
+    below.</span></figcaption>
+</figure>
+
+<p>Solving the dose contour for the 10 mSv evacuation guide gives the emergency-planning-zone radii of Figure 2. The headline result
+  is that the EPZ is sub-kilometre for the realistic design-basis release even under bounding stable weather: <strong>0.69 km</strong>
+  for the fully oxidized 4.8 g blanket pool, falling to <strong>0.20 km</strong> if only 10% of that pool (0.48 g) is released. Under
+  typical neutral weather the same releases give EPZ radii of <strong>0.15 km</strong> and about <strong>0.05 km</strong>, so the
+  plume-exposure zone collapses inside a nominal 100 m site boundary. Only the conservative 67.5 g release reaches a multi-kilometre
+  contour, <strong>3.62 km</strong> under bounding weather and 0.64 km under typical weather. In every case the EPZ is far inside
+  the <strong>16 km</strong> generic plume-exposure zone of a US light-water power reactor, which is the operational meaning of a
+  source term too small to require a large off-site zone.</p>
+
+<figure aria-labelledby="epz-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig2epz"
+         aria-label="Emergency-planning-zone radius versus released tritiated-water mass on log-log axes, for the ten millisievert evacuation guide under bounding F-class two metre per second and typical D-class five metre per second weather. Both curves rise with released mass but sit far below the sixteen kilometre generic power-reactor zone across the whole anchor range; the design-basis 4.8 gram release is marked at zero point six nine kilometres under bounding weather. Vertical guides mark the 0.48, 4.8 and 67.5 gram anchors and a dotted line marks the one hundred metre site boundary.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Emergency-planning-zone radius vs released HTO mass</text>
+        <text x="20" y="44" class="lbl">10 mSv evacuation PAG; the realistic design-basis release gives a sub-kilometre zone</text>
+        <!-- axes: x mass 0.05..160 g (log), y 0.02..30 km (log) -->
+        <line x1="96" y1="280" x2="724" y2="280" class="ax"/>
+        <line x1="96" y1="60" x2="96" y2="280" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="96" y="298">0.05 g</text><text x="250" y="298">0.5 g</text><text x="404" y="298">5 g</text><text x="558" y="298">50 g</text><text x="700" y="298">160 g</text>
+        </g>
+        <text x="410" y="316" text-anchor="middle" class="lbl">released HTO mass (log)</text>
+        <g class="lbl" text-anchor="end">
+          <text x="88" y="280">0.02</text><text x="88" y="214">0.1</text><text x="88" y="148">1</text><text x="88" y="92">10</text>
+        </g>
+        <text x="40" y="170" class="lbl" transform="rotate(-90 40 170)" text-anchor="middle">EPZ radius (km)</text>
+        <!-- 16 km generic LWR reference at y=76 -->
+        <line x1="96" y1="76" x2="724" y2="76" class="ref"/>
+        <text x="100" y="70" class="lbl" font-size="9.5">16 km generic power-reactor plume EPZ</text>
+        <!-- 0.1 km site boundary at y=214 -->
+        <line x1="96" y1="214" x2="724" y2="214" class="dotref"/>
+        <text x="100" y="209" class="lbl" font-size="9">0.1 km nominal site boundary</text>
+        <!-- vertical guides at 0.48, 4.8, 67.5 g -->
+        <line x1="247" y1="60" x2="247" y2="280" class="dotref"/>
+        <line x1="400" y1="60" x2="400" y2="280" class="dotref"/>
+        <line x1="571" y1="60" x2="571" y2="280" class="dotref"/>
+        <g class="lbl" font-size="8" text-anchor="middle"><text x="247" y="58">0.48 g</text><text x="400" y="58">4.8 g</text><text x="571" y="58">67.5 g</text></g>
+        <!-- F/2 curve (steel) -->
+        <g class="barg" data-gate="this paper" data-cond="10 mSv PAG, bounding F/2 weather: EPZ 0.20 km at 0.48 g, 0.69 km at 4.8 g, 3.62 km at 67.5 g. The 1 mSv contour for 67.5 g reaches 39 km, carried openly.">
+          <path class="curve-a" d="M150 212 L247 196 L340 180 L400 166 L480 150 L571 132 L660 118 L724 108"/>
+          <text x="610" y="128" class="val" font-size="9" fill="#1e3a6a">F/2 (bounding)</text>
+        </g>
+        <!-- D/5 curve (gold dashed) -->
+        <g class="barg" data-gate="this paper" data-cond="10 mSv PAG, typical D/5 weather: EPZ about 0.05 km at 0.48 g (inside site boundary), 0.15 km at 4.8 g, 0.64 km at 67.5 g.">
+          <path class="curve-b" d="M150 244 L247 228 L340 212 L400 200 L480 184 L571 166 L660 152 L724 142"/>
+          <text x="610" y="160" class="val" font-size="9" fill="#8a5a12">D/5 (typical)</text>
+        </g>
+        <!-- design-basis marker 4.8 g -> 0.69 km (F/2), y for 0.69 km ~ 166 -->
+        <circle cx="400" cy="166" r="6" fill="var(--plasma)"/>
+        <text x="400" y="156" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">0.69 km</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="epz-cap"><b>Figure 2. EPZ radius versus released HTO mass.</b> The emergency-planning-zone radius for the 10 mSv
+    evacuation guide under bounding (F/2) and typical (D/5) weather (this paper). Both curves sit far below the 16 km generic
+    power-reactor plume EPZ across the whole anchor range; the design-basis 4.8 g release is 0.69 km under bounding weather and
+    0.15 km under typical weather. Hover a curve for its EPZ table. <span class="chart-note">Alt text: two rising EPZ-radius curves
+    against released mass on log-log axes, both well below a dashed 16 km reference, with the 4.8 g design point marked at
+    0.69 km.</span></figcaption>
+</figure>
+
+<p>The low-dose footprint of a large release is carried openly rather than hidden. The <strong>1 mSv</strong> contour for the
+  conservative 67.5 g case under bounding weather does extend to <strong>39 km</strong>, which is precisely why the design minimizes
+  the mobilizable inventory and enforces the permeation and confinement barriers rather than relying on distance. The realistic
+  design-basis release, the one the barriers are sized to produce, is the 4.8 g pool, and its zone is sub-kilometre.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Walk-away decay heat, stored energy, activation and waste</h2>
+<p>The total structural decay power falls from about <strong>0.95 MW</strong> at one second, roughly 1% of the 95.2 MW thermal
+  power, to about 95 kW at one day and to the milliwatt-per-kilogram range within a year (gates BR-L1-A9, BR-L2-A23); the
+  &asymp; 36 m<sup>2</sup> plasma-facing surface rejects this passively at about 710 &deg;C at one second and about 280 &deg;C at
+  one day, both below damage thresholds, so the radiative balance is satisfied with no active cooling. The first-wall specific decay
+  heat is <strong>56.0 W kg<sup>&minus;1</sup></strong> at shutdown, falling to <strong>1.22 W kg<sup>&minus;1</sup></strong> at
+  one year, orders of magnitude below the decay heat of a fission core. The one caveat carried in the register is that the
+  &le; <strong>62 W kg<sup>&minus;1</sup></strong> figure is a one-year-cooled value, not a value at the instant of shutdown. The
+  breeder plasma stores only <strong>16.06 MJ</strong> (&asymp; <strong>3.8 kg</strong> TNT-equivalent, gate ENV-A3), a
+  component-damage event and not an off-site hazard. The dominant stored energy is magnetic, of order 0.3 GJ in the breeder coil set
+  and <strong>12.3 GJ</strong> in the burner central-cell field; magnet energy is a quench and arc engineering hazard, managed by
+  dump resistors and structural design, and is radiologically inert. Neither machine has a physical path to a runaway or a core
+  melt.</p>
+
+<p>Figure 3 shows the specific-activity trajectories from the R2S transport-plus-inventory calculation. The first wall, a
+  RAFM (Eurofer-class) steel, falls from <strong>2.64 &times; 10<sup>14</sup> Bq kg<sup>&minus;1</sup></strong> at shutdown to
+  <strong>7.13 &times; 10<sup>13</sup></strong> at one year and <strong>2.70 &times; 10<sup>7</sup></strong> at 100 years, and the
+  breeder zone follows the same trajectory (gate BR-L2-A23). The 10 CFR 61 Class-C index stays &le; <strong>2.6 &times; 10<sup>&minus;3</sup></strong>
+  in both zones at all times, so nothing is greater-than-Class-C and the structure is low-level waste. The qualified low-activation
+  alloy set moves from intermediate-level through low-level to clearable by 100 years, with a long-lived fraction of exactly zero,
+  because the composition screen excludes niobium, zirconium and molybdenum, whose activation products would otherwise fix a dirty
+  alloy at intermediate level indefinitely (gate ENV-A2). No isotope in the qualified material set has a half-life beyond a century.
+  The one exception, stated honestly, is the copper centrepost: its impurity-limited activation tail is not clearable even at 1000
+  years, so the centrepost is handled as a scheduled consumable cartridge within the low-level-waste class rather than as clearable
+  structure (gate BR-SX-11).</p>
+
+<figure aria-labelledby="act-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig3act"
+         aria-label="Specific-activity decay of the first wall and the low-activation alloy set versus time after shutdown on log-log axes, with shaded intermediate, low-level and clearable regime bands and a dashed century marker. The first-wall curve falls from about two point six times ten to the fourteen becquerel per kilogram at shutdown to about two point seven times ten to the seven at one hundred years; both curves reach the clearable band beyond a century, and the ten CFR sixty-one Class-C index stays at or below two point six times ten to the minus three.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Activation decay: no qualified isotope beyond a century</text>
+        <text x="20" y="44" class="lbl">R2S transport-plus-inventory; 10 CFR 61 Class-C index &le; 2.6 &times; 10<tspan baseline-shift="super" font-size="7">&minus;3</tspan> in both zones</text>
+        <!-- regime bands: x 0.002..1000 yr (log) over 96..724 ; intermediate/low <10, low-level 10-100, clearable >100 -->
+        <!-- decade positions: 0.002->96 ... per decade ~ 105; mark 1 yr, 10 yr, 100 yr -->
+        <rect class="bandI" x="96" y="60" width="454" height="220"/>
+        <rect class="bandL" x="550" y="60" width="86" height="220"/>
+        <rect class="bandC" x="636" y="60" width="88" height="220"/>
+        <text x="300" y="74" text-anchor="middle" class="lbl" font-size="9">intermediate / low-level</text>
+        <text x="593" y="74" text-anchor="middle" class="lbl" font-size="8.5">low-level</text>
+        <text x="680" y="74" text-anchor="middle" class="lbl" font-size="9" fill="#2f7a44">clearable</text>
+        <line x1="96" y1="280" x2="724" y2="280" class="ax"/>
+        <line x1="96" y1="60" x2="96" y2="280" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="201" y="298">1 day</text><text x="445" y="298">1 yr</text><text x="550" y="298">10 yr</text><text x="636" y="298">100 yr</text><text x="724" y="298">1000 yr</text>
+        </g>
+        <text x="410" y="316" text-anchor="middle" class="lbl">time after shutdown (log)</text>
+        <text x="40" y="170" class="lbl" transform="rotate(-90 40 170)" text-anchor="middle">specific activity (Bq kg<tspan baseline-shift="super" font-size="7">&minus;1</tspan>)</text>
+        <!-- century marker -->
+        <line x1="636" y1="60" x2="636" y2="280" class="bound"/>
+        <text x="632" y="268" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">a century</text>
+        <!-- first wall steel curve: shutdown (x~201,high y~96) -> 1 yr (x445,y~150) -> 100 yr (x636,y~236) -->
+        <g class="barg" data-gate="BR-L2-A23" data-cond="First wall (RAFM / Eurofer-class): 2.64e14 Bq/kg at shutdown, 7.13e13 at one year, 2.70e7 at 100 years; breeder zone follows the same trajectory. 10 CFR 61 Class-C index <= 2.6e-3 at all times.">
+          <path class="curve-a" d="M150 92 L201 98 L320 120 L445 150 L550 196 L636 236 L700 258"/>
+          <text x="214" y="112" class="val" font-size="9" fill="#1e3a6a">first wall (RAFM)</text>
+        </g>
+        <!-- HEA set gold dashed curve -->
+        <g class="barg" data-gate="ENV-A2" data-cond="Low-activation alloy set: intermediate-level near shutdown to low-level at ten years to clearable at 100 years; long-lived fraction exactly zero (composition screen excludes Nb, Zr, Mo).">
+          <path class="curve-b" d="M150 86 L201 90 L320 104 L445 130 L550 188 L636 244 L700 264"/>
+          <text x="330" y="100" class="val" font-size="9" fill="#8a5a12">low-activation alloy set</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="act-cap"><b>Figure 3. Activation decay.</b> Specific activity of the first wall (RAFM/Eurofer-class) and the
+    low-activation alloy set versus time after shutdown, from the R2S transport-plus-inventory calculation (gates BR-L2-A23,
+    ENV-A2). Both reach the clearable regime beyond a century; the 10 CFR 61 Class-C index stays &le; 2.6 &times; 10<sup>&minus;3</sup>
+    and the qualified-alloy long-lived fraction is exactly zero. Hover a curve for its basis. <span class="chart-note">Alt text:
+    two descending activity-decay curves on log-log axes crossing shaded intermediate, low-level and clearable bands, both clearable
+    beyond a dashed century marker.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Permeation control and the environmental profile</h2>
+<p>The first-wall permeation source term is bounded by the diffusion-trapping calculation. The steady flux is
+  <strong>5.16 &times; 10<sup>14</sup></strong> tritium atoms m<sup>&minus;2</sup> s<sup>&minus;1</sup>
+  (<strong>0.082 g m<sup>&minus;2</sup> fpy<sup>&minus;1</sup></strong>, 0.00052 to 0.00060% of the implanted flux) through the nominal
+  0.5 mm tungsten armour, scaling inversely with armour thickness so that a 3 mm armour would reduce it to about
+  1.0 &times; 10<sup>14</sup> atoms m<sup>&minus;2</sup> s<sup>&minus;1</sup> (gate BR-L2-A25). The permeation breakthrough time is
+  about <strong>190 s</strong> at 600 K and about <strong>30 s</strong> at 800 K, so permeation reaches steady state within minutes
+  of a burn start and is a small, well-characterized loss term for the fuel-cycle balance rather than a source-term surprise.
+  Permeation-barrier coatings and the liquid-lithium wall chemistry provide the required PRF &asymp; 2000 that keeps the processing
+  pool behind its barrier.</p>
+
+<p>Operationally the plant emits zero direct CO<sub>2</sub>: the D&ndash;T breeder products are helium-4 and a neutron, with no
+  carbon anywhere in the fuel cycle (gate ENV-A1). The life-cycle greenhouse intensity sits in the published fusion, fission and
+  wind class of <strong>10 to 30 g<sub>CO2e</sub> kWh<sup>&minus;1</sup></strong>, dominated by embodied materials at
+  reference-class material intensity. Fuel demand is trivially met: per unit the breeder consumes about
+  <strong>3.16 kg yr<sup>&minus;1</sup></strong> of deuterium and <strong>17.1 kg yr<sup>&minus;1</sup></strong> of lithium-6
+  (about 225 kg of natural lithium) against essentially unlimited resources (gate ENV-A4). The embodied-carbon figure is honest only
+  at published-LCA-class fidelity until a bill-of-materials inventory is performed for the actual design, which is the one genuinely
+  open engineering item of this record.</p>
+
+<h2 class="sec" id="s10"><span class="n">10</span> Limitations, the honest open item, and conclusion</h2>
+<p>This is a design-basis safety analysis, not a licensed safety analysis report, and three honest bounds apply. First, the
+  dispersion model is a bounding Gaussian plume: it takes no credit for plume rise, building-wake dilution, dry or wet deposition, or
+  plume depletion, and assumes the released tritium is fully oxidized to HTO; every one of these choices is conservative, and a
+  site-specific consequence assessment with a validated dispersion code and real meteorology would be required for a license.
+  Second, the accident source term is a barrier-attenuated fraction of a computed standing inventory, and the release fractions are
+  parametric bounds rather than the output of a plant-specific fault-tree and mobilization analysis, which is the natural next step.
+  Third, the one genuinely open engineering item, the embodied-carbon and materials life-cycle figure, is supportable only at
+  published-LCA-class fidelity until a bill-of-materials inventory is performed for the actual Kronos design.</p>
+
+<p>We have assembled an end-to-end environmental and safety chain for the Hyperion compact spherical-tokamak breeder, from a frozen
+  tritium inventory through an explicit atmospheric-dispersion and dose calculation to an emergency-planning-zone radius, and closed
+  the secondary hazards at the same design point. The dominant hazard is the mobilizable tritium inventory, which the design keeps
+  to a <strong>4.8 g</strong> blanket pool and a barrier-confined <strong>&asymp; 675 g</strong> processing inventory; the resulting
+  EPZ is sub-kilometre for the realistic design-basis release and collapses inside the site boundary under typical weather, always
+  far within the <strong>16 km</strong> generic power-reactor zone. There is no meltdown mechanism by construction: the plasma
+  stores only <strong>16.06 MJ</strong>, the fusion rate quenches on any loss of confinement, and post-shutdown decay heat is
+  passively rejected below damage temperatures. Activation keeps all structural streams at or below Class C with no qualified
+  isotope beyond a century's half-life, the copper centrepost handled honestly as a scheduled consumable; the plant emits zero
+  direct CO<sub>2</sub> and sits in the 10 to 30 g<sub>CO2e</sub> kWh<sup>&minus;1</sup> life-cycle class. Every headline number is a
+  frozen anchor in the de-risking register, and the single open item is stated, not hidden. The safety case is bounded, not
+  asserted. No net-electricity claim is made for the breeder, and no economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546756">The Medical-Isotope Mission of a Compact Spherical-Tokamak Breeder</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546760">Neoclassical Transport, Poloidal Flows, and Impurity Screening in a Compact Sp…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546761">The Negative-Triangularity Edge</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546764">Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokam…</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper&rsquo;s node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the environmental and safety case at the centre, linking to the tritium fuel-cycle model that supplies the inventory, the neutronics and activation twin that supplies the activation, the activation and waste-routing record, the permeation-barrier record, and the de-risking register.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="180" y="14" class="lbl">inventory</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="var(--kfe-navy)"/><text x="40" y="76" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="322" y="76" class="lbl">activation</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="92" y="216" class="lbl">waste</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="268" y="216" class="lbl">permeation</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">safety</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder environmental, safety and licensing case:</b> the end-to-end chain that names the
+  dominant hazard, the mobilizable tritium inventory, propagates a defensible accident source term through an explicit dispersion
+  and dose calculation, and sizes the emergency-planning zone against a named protective-action guide, then closes decay heat,
+  stored energy, activation, waste and the life cycle at the same frozen design point. Its inventory inputs are the tritium
+  fuel-cycle model (<a href="https://doi.org/10.5281/zenodo.24546844"><i>The Tritium Breeding Ladder</i></a>); its activation, decay-heat and shutdown-dose trajectories are the neutronics-and-activation twin
+ ; its waste routing and the copper-centrepost consumable are the activation and decommissioning record (<a href="https://doi.org/10.5281/zenodo.24546836"><i>Component Activation, Waste-Class Routing and Decommissioning</i></a>); its
+  barrier confinement is the permeation-barrier record; and its gate serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>).</p>
+<div class="gatechips">
+  <span class="gatechip">BR-CX-17 · blanket mobilizable pool</span>
+  <span class="gatechip">BR-SX-17 · processing inventory &amp; PRF</span>
+  <span class="gatechip">BR-L2-A23 · R2S activation &amp; decay heat</span>
+  <span class="gatechip">BR-L2-A25 · first-wall permeation</span>
+  <span class="gatechip">ENV-A2 · low-activation set</span>
+  <span class="gatechip">ENV-A3 · stored energy</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The frozen
+    14 MeV neutron spectrum, specific activity, decay heat and shutdown dose come from OpenMC coupled to CAD geometry through DAGMC
+    on a rigorous-two-step inventory and depletion calculation (gates BR-L2-A23, BR-L1-A10); the first-wall permeation source term
+    from a FESTIM/TMAP-class finite-element McNabb-Foster diffusion-trapping solver verified against the exact two-layer analytic
+    solution (gate BR-L2-A25); the tritium inventory ledger from the Kronos fuel-cycle toolkit compartment solver (gates BR-CX-17,
+    BR-SX-17, BR-L1-A6); and the dispersion, dose and emergency-planning-zone sizing from the deposited ground-level Gaussian-plume
+    and HTO-dose solver of this paper with its Monte-Carlo meteorological ensemble. The transport-heavy layers ran on a GPU
+    high-performance-computing campaign; the analytic source-term, dispersion and walk-away layers were evaluated on an in-house
+    digital-twin node, with no hardware model or vendor named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">OpenMC · DAGMC</span>
+    <span class="codechip">R2S inventory · depletion</span>
+    <span class="codechip">FESTIM · TMAP permeation</span>
+    <span class="codechip">fuel-cycle compartment ODE</span>
+    <span class="codechip">Gaussian plume · HTO dose · EPZ</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546966">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546966">10.5281/zenodo.24546966</a>) and mirrored to Harvard Dataverse. Code is
+    published at <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-114_package/</code>: the frozen public anchors, the tritium inventory ledger, the dose-versus-distance and
+    EPZ-versus-mass families, and the activation trajectories as data, the figure scripts, a reproduce notebook, and full
+    provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate serial, verified
+    against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), OpenMC with DAGMC on a rigorous-two-step
+    inventory and depletion calculation for the 14 MeV spectrum, specific activity, decay heat and shutdown dose (BR-L2-A23,
+    BR-L1-A10), a FESTIM/TMAP-class McNabb-Foster diffusion-trapping solver for the first-wall permeation verified against the exact
+    two-layer analytic solution (BR-L2-A25), the Kronos fuel-cycle compartment solver for the inventory ledger (BR-CX-17, BR-SX-17,
+    BR-L1-A6), and the ground-level Gaussian-plume and HTO-dose solver of this paper with a Monte-Carlo meteorological ensemble for
+    the dispersion, dose and EPZ. The transport-heavy layers ran on a GPU high-performance-computing campaign; the analytic layers
+    were evaluated on an in-house digital-twin node, with no hardware model or vendor named and no compute-cost figure reported.
+    Full provenance, the v1 to v2 changelog, and the reproduction steps are in <code>KFE-114_package/KFE-114_PROVENANCE.md</code>
+    and <code>KFE-114_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546966">10.5281/zenodo.24546966</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_107_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Environmental Profile, Accident Analysis and the Tritium Safety
+               Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion
+               and Emergency-Planning-Zone Sizing}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546966},
+  url       = {https://doi.org/10.5281/zenodo.24546966},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Environmental Profile, Accident Analysis and the Tritium Safety Case for a
+      Multi-Kilogram Breeder Plant: Source Terms, Dispersion and
+      Emergency-Planning-Zone Sizing
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546966
+UR  - https://doi.org/10.5281/zenodo.24546966
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Environmental Profile, Accident Analysis and the Tritium Safety Case for a
+  Multi-Kilogram Breeder Plant: Source Terms, Dispersion and
+  Emergency-Planning-Zone Sizing"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546966"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Tritium Breeding Ladder for a Compact Spherical-Tokamak Breeder: Per-Unit Inventory, Doubling Time and the Fleet Path to Tritium Self-Sufficiency.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546844">10.5281/zenodo.24546844</a>.</li>
+  <li>P. I. Ford. <i>A Neutronics and Activation Digital Twin with Rigorous-Two-Step Shutdown-Dose Mapping for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546851">10.5281/zenodo.24546851</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Component Activation, Waste-Class Routing, and Decommissioning of a Low-Activation Compact Spherical-Tokamak Breeder: No Long-Lived Activity Above Clearance-Relevant Levels.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546836">10.5281/zenodo.24546836</a>.</li>
+  <li>P. I. Ford. <i>Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak Breeder: The Liquid-Lithium-over-Tin Wall-Chemistry Choice.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546868">10.5281/zenodo.24546868</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>N. Taylor et al. Resolving safety issues for a demonstration fusion power plant. <i>Fusion Eng. Des.</i> <b>124</b> 1177 (2017). DOI <a href="https://doi.org/10.1016/j.fusengdes.2017.02.069">10.1016/j.fusengdes.2017.02.069</a>.</li>
+  <li>B. J. Merrill, P. W. Humrickhouse, R. L. Moore. A recent version of MELCOR for fusion safety applications. <i>Fusion Eng. Des.</i> <b>85</b> 1479 (2010). DOI <a href="https://doi.org/10.1016/j.fusengdes.2010.04.017">10.1016/j.fusengdes.2010.04.017</a>.</li>
+  <li>M. Abdou et al. Physics and technology considerations for the deuterium-tritium fuel cycle and conditions for tritium fuel self-sufficiency. <i>Nucl. Fusion</i> <b>61</b> 013001 (2021). DOI <a href="https://doi.org/10.1088/1741-4326/abbf35">10.1088/1741-4326/abbf35</a>.</li>
+  <li>M. R. Gilbert et al. Activation, decay heat, and waste classification of candidate fusion materials. <i>Nucl. Fusion</i> <b>57</b> 046015 (2017). DOI <a href="https://doi.org/10.1088/1741-4326/aa5bd7">10.1088/1741-4326/aa5bd7</a>.</li>
+  <li>J-C. Sublet et al. FISPACT-II: an advanced simulation system for activation, transmutation and material modelling. <i>Nucl. Data Sheets</i> <b>139</b> 77 (2017). DOI <a href="https://doi.org/10.1016/j.nds.2017.01.002">10.1016/j.nds.2017.01.002</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>R. Delaporte-Mathurin et al. Finite-element analysis of hydrogen transport and trapping in fusion materials with FESTIM. <i>Int. J. Hydrogen Energy</i> <b>63</b> 786 (2024). DOI <a href="https://doi.org/10.1016/j.ijhydene.2024.03.184">10.1016/j.ijhydene.2024.03.184</a>.</li>
+  <li>F. Pasquill. The estimation of the dispersion of windborne material. <i>Meteorol. Mag.</i> <b>90</b> 33 (1961).</li>
+  <li>G. A. Briggs. <i>Diffusion Estimation for Small Emissions.</i> Atmospheric Turbulence and Diffusion Laboratory report ATDL-79 (NOAA, 1973).</li>
+  <li>S. R. Hanna, G. A. Briggs, R. P. Hosker. <i>Handbook on Atmospheric Diffusion.</i> DOE/TIC-11223 (US Department of Energy, 1982).</li>
+  <li>International Commission on Radiological Protection. Compendium of dose coefficients based on ICRP Publication 60. <i>ICRP Publication 119</i>, Ann. ICRP <b>41</b>(Suppl.) (2012).</li>
+  <li>US Environmental Protection Agency. <i>PAG Manual: Protective Action Guides and Planning Guidance for Radiological Incidents.</i> EPA-400/R-17/001 (2017).</li>
+  <li>US Nuclear Regulatory Commission. Emergency planning and preparedness; 10 CFR 50.47 and Appendix E; NUREG-0396 basis for the 10-mile plume-exposure EPZ (1978).</li>
+  <li>L. El-Guebaly, S. Malang. Toward the ultimate goal of tritium self-sufficiency: technical issues and requirements imposed on ARIES advanced power plants. <i>Fusion Eng. Des.</i> <b>84</b> 2072 (2009). DOI <a href="https://doi.org/10.1016/j.fusengdes.2008.12.098">10.1016/j.fusengdes.2008.12.098</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546966">10.5281/zenodo.24546966</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-114_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-114_package/KFE-114_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-114_package/scripts/KFE-114_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: Committed effective off-site dose versus downwind distance for three rel</td><td><code>KFE-114_dose_distance.csv</code></td><td><code>KFE-114_make_figures.py</code></td></tr>
+<tr><td>fig2: Emergency-planning-zone radius versus released HTO mass for the 10 mSv P</td><td><code>KFE-114_epz.csv</code></td><td><code>KFE-114_make_figures.py</code></td></tr>
+<tr><td>fig3: Specific-activity decay of the first wall (RAFM/Eurofer-class) and the l</td><td><code>KFE-114_activation.csv</code></td><td><code>KFE-114_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546844"><div class="t">The Tritium Breeding Ladder</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546851"><div class="t">A Neutronics and Activation Digital Twin</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546836"><div class="t">Component Activation, Waste-Class Routing and Decommissioning</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546966</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b> · <b>0000-0001-5635-4906</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.107</dd>
+    <dt>Title</dt><dd>Environmental Profile, Accident Analysis and the Tritium Safety Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion and Emergency-Planning-Zone Sizing</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546966</b> · supersedes 10.5281/zenodo.22645754</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-114_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Environmental Profile, Accident Analysis and the Tritium Safety Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion and Emergency-Planning-Zone Sizing. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546966</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1dose","fig2epz","fig3act"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

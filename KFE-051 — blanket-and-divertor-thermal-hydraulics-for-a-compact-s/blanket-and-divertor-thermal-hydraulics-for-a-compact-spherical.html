@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="675cf62ccd76b81e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blanket and Divertor Thermal-Hydraulics for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy</title>
+<meta name="description" content="The coupled blanket-and-divertor thermal-hydraulic case for the compact negative-triangularity spherical-tokamak breeder: a helium-cooled blanket recovers 95.2 MW and a 91.7 kg/s coolant flow removes it exactly, the first-wall peak temperature is held inside the material envelope, the 27.4 GW/m2 parallel exhaust is brought under the 10 MW/m2 limit, and the machine walks away passively. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blanket and Divertor Thermal-Hydraulics for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy">
+<meta property="og:description" content="The heat path decides buildability. The helium-cooled blanket recovers 95.2 MW and removes it exactly, the first-wall peak holds under 710 C, the 27.4 GW/m2 exhaust is brought under the 10 MW/m2 limit, and the machine walks away passively.">
+<meta property="og:image" content="KFE-051_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Blanket and Divertor Thermal-Hydraulics for a Compact Spherical-Tokamak Breeder: Coolant Heat Removal, Peak-Temperature Margins, and the Walk-Away Safety Case">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546860">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546860">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Thermal-hydraulics; Breeding blanket; Helium cooling; First-wall heat transfer; Divertor detachment; Two-point model; Decay heat; Passive safety; Compact spherical tokamak; Tritium breeder">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Blanket and Divertor Thermal-Hydraulics for a Compact Spherical-Tokamak Breeder: Coolant Heat Removal, Peak-Temperature Margins, and the Walk-Away Safety Case",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546860",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .track{fill:var(--line);opacity:.5}
+.svgfig .bar-nuc{fill:#1e3a6a}
+.svgfig .bar-alpha{fill:var(--kfe-gold)}
+.svgfig .bar-rad{fill:var(--plasma)}
+.svgfig .bar-th{fill:var(--kfe-navy)}
+.svgfig .bar-rm{fill:#2f7a44}
+.svgfig .bar-r{fill:var(--kfe-gold)}
+.svgfig .bar-q{fill:var(--plasma)}
+.svgfig .thresh{stroke:var(--plasma);stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .decay{fill:none;stroke:var(--plasma);stroke-width:2.6}
+.svgfig .refline{stroke:#1e3a6a;stroke-width:1.3;stroke-dasharray:5 3}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m3 0h2m4 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m9 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m3 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h4m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h2m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m3 0h1m2 0h1m-20 1h1m5 0h1m1 0h2m1 0h3m1 0h3m2 0h3m2 0h3m-28 1h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h2m-28 1h3m1 0h1m1 0h4m2 0h1m2 0h4m1 0h1m1 0h1m-21 1h4m1 0h2m1 0h3m3 0h1m1 0h1m1 0h4m1 0h1m-26 1h1m5 0h1m1 0h2m1 0h5m3 0h1m2 0h2m4 0h1m-28 1h4m5 0h3m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-28 1h1m1 0h1m2 0h3m6 0h1m5 0h1m1 0h4m-27 1h1m3 0h2m2 0h1m2 0h2m1 0h1m4 0h1m6 0h1m1 0h1m-29 1h3m2 0h2m2 0h1m2 0h1m2 0h3m1 0h1m5 0h2m-27 1h2m3 0h1m7 0h1m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h3m2 0h6m4 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m3 0h2m1 0h1m5 0h1m1 0h1m2 0h1m2 0h3m-24 1h1m1 0h5m1 0h2m1 0h2m1 0h4m2 0h5m1 0h3m-21 1h1m1 0h3m1 0h7m3 0h2m-26 1h7m4 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m3 0h2m2 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h3m4 0h7m-28 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m1 0h4m3 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Blanket &amp; divertor thermal-hydraulics</div>
+  <h1 class="cover-title">The Breeder Heat Path, Closed End to End</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.44</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546860</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Blanket &amp; divertor thermal-hydraulics</div>
+  <h1 class="title">The Breeder Heat Path, Closed End to End</h1>
+  <p class="claim">Blanket and divertor thermal-hydraulics for a compact spherical-tokamak breeder: coolant heat
+    removal, peak-temperature margins, and the walk-away safety case.
+    <em>A compact machine concentrates its fusion power into a small volume, and the heat it makes must leave
+    through the same small surfaces, so whether the machine is buildable is decided at the heat path, not the
+    plasma. The helium-cooled blanket recovers 95.2 MW and a 91.7 kg/s coolant flow removes it exactly; the
+    first-wall peak holds inside the material envelope; the 27.4 GW/m² parallel exhaust is brought under the
+    10 MW/m² limit by a stacked cascade; and on loss of all active cooling the machine walks away passively.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Blanket &amp; coolant</span>
+    <span class="badge cross">Divertor exhaust</span>
+    <span class="badge cross">Passive safety</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.44</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546860</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645836</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="The breeder heat path in three steps: a small volume must shed a large thermal power and a severe parallel exhaust while holding the first wall inside its material limit; the helium coolant closes the balance exactly, the first-wall gate and the stacked divertor cascade hold the temperatures and the target load, and on loss of cooling the machine walks away passively below 710 degrees.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the requirement -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE REQUIREMENT</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="212" height="210" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="32" class="lbl" font-size="11">Heat out of a small volume</text>
+          <text x="16" y="58" class="val" font-size="12">P<tspan dy="3" font-size="9">th</tspan><tspan dy="-3"> = 95.2 MW to remove</tspan></text>
+          <text x="16" y="82" class="val" font-size="12">q<tspan dy="3" font-size="9">∥</tspan><tspan dy="-3"> = 27.4 GW/m² exhaust</tspan></text>
+          <text x="16" y="106" class="val" font-size="12">T<tspan dy="3" font-size="9">peak</tspan><tspan dy="-3"> &lt; 710 °C limit</tspan></text>
+          <text x="16" y="138" class="lbl" font-size="10.5">Unmitigated attached load</text>
+          <text x="16" y="162" class="val" font-size="15" fill="var(--plasma)">1370 MW/m²</text>
+          <text x="16" y="182" class="lbl" font-size="10.5">far above any bare-material</text>
+          <text x="16" y="197" class="lbl" font-size="10.5">limit; the heat path decides</text>
+        </g>
+        <!-- arrow -->
+        <path d="M244 150 H288" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <text x="266" y="140" text-anchor="middle" class="lbl" font-size="9">solve</text>
+        <!-- (2) the closure -->
+        <text x="302" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CLOSURE</text>
+        <g transform="translate(302,44)">
+          <rect x="0" y="0" width="232" height="210" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="32" class="lbl" font-size="11">Each stage closes with margin</text>
+          <text x="16" y="58" class="val" font-size="11">Coolant: ṁc<tspan dy="3" font-size="8">p</tspan><tspan dy="-3">ΔT = 95.2 MW</tspan></text>
+          <text x="16" y="80" class="val" font-size="11">First wall: ≤ 6 mm gate</text>
+          <text x="16" y="102" class="val" font-size="11">Argon seed: 6.4% → ≈0.5%</text>
+          <line x1="16" y1="116" x2="216" y2="116" stroke="#c9d2e0"/>
+          <text x="16" y="142" class="val" font-size="13">M<tspan dy="3" font-size="9">E</tspan><tspan dy="-3"> = 1.119</tspan></text>
+          <text x="16" y="166" class="lbl" font-size="10.5">balance closes to the first</text>
+          <text x="16" y="181" class="lbl" font-size="10.5">digit; target under 10 MW/m²</text>
+          <text x="16" y="200" class="lbl" font-size="10.5">on the stacked cascade</text>
+        </g>
+        <!-- arrow -->
+        <path d="M542 150 H586" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <text x="564" y="140" text-anchor="middle" class="lbl" font-size="9">shut off</text>
+        <!-- (3) the safety case -->
+        <text x="602" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE SAFETY CASE</text>
+        <g transform="translate(602,44)">
+          <rect x="0" y="0" width="234" height="210" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="32" class="lbl" font-size="10.5">Lose all active cooling</text>
+          <!-- descending decay rungs -->
+          <rect x="16" y="46" width="200" height="10" class="track" rx="3"/><rect x="16" y="46" width="200" height="10" class="bar-r" rx="3"/>
+          <text x="150" y="43" class="val" font-size="10">0.95 MW · 1 s</text>
+          <rect x="16" y="74" width="40" height="10" class="track" rx="3"/><rect x="16" y="74" width="40" height="10" class="bar-q" rx="3"/>
+          <text x="62" y="83" class="val" font-size="10">95 kW · 1 day</text>
+          <text x="16" y="116" class="val" font-size="15" fill="var(--plasma)">≤ 710 °C</text>
+          <text x="16" y="136" class="lbl" font-size="10.5">passive rejection bounds the</text>
+          <text x="16" y="151" class="lbl" font-size="10.5">structural temperature</text>
+          <text x="16" y="178" class="val" font-size="12">no powered cooling</text>
+          <text x="16" y="196" class="lbl" font-size="10.5">the machine walks away</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The heat path in three steps. A compact breeder must shed a
+    recoverable thermal power of 95.2 MW and a parallel exhaust of 27.4 GW/m² through small surfaces while holding
+    the first wall inside a 710 °C envelope, and the unmitigated attached target load of 1370 MW/m² is far above
+    any bare-material limit. Each stage then closes with margin: a 91.7 kg/s helium flow across a 200 K rise
+    removes the blanket power exactly (ṁc<sub>p</sub>ΔT = 95.2 MW, energy multiplication M<sub>E</sub> = 1.119),
+    a coolant-channel gate of 6 mm holds the first-wall peak, and a stacked divertor cascade walks the required argon seed from 6.4% to about 0.5% while holding the target load at or below the 10 MW/m² limit. On loss of all active
+    cooling the decay heat falls from 0.95 MW at one second to 95 kW at one day, and passive rejection holds
+    structural temperatures at or below 710 °C: the machine walks away.
+    <span class="chart-note">Alt text: a requirement panel (95.2 MW, 27.4 GW/m², under 710 °C, 1370 MW/m²), a closure panel (coolant balance closed, 6 mm gate, argon seed 6.4% to 0.5%, M_E 1.119), and a safety panel (0.95 MW to 95 kW, under 710 °C, no powered cooling).</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion machine makes heat, and that heat has to go somewhere. In a
+    small, powerful machine like the Kronos breeder the problem is sharp, because all the power is packed into a
+    small volume and has to leave through small surfaces. Two things have to work. First, the blanket wrapped
+    around the plasma soaks up the energy carried by the neutrons and hands it to a coolant without letting any
+    surface get too hot. We show that the blanket recovers about 95.2 megawatts of useful heat, and that a stream
+    of helium gas carries exactly that much away, so the books balance to the first digit. Keeping the wall cool
+    comes down to one design rule: make the cooling channel no deeper than six millimetres, and the hottest point
+    stays inside the limit of the metal. Second, the narrow jet of power that flows along the magnetic field to
+    the exhaust target is fierce, tens of gigawatts per square metre, far above what any surface can take bare.
+    Spreading and cooling that jet with a shaped divertor and a trace of radiating gas brings the load reaching
+    the target down from a few percent to about half a percent of the raw figure, under the engineering limit. The
+    part that matters most for safety is what happens when the power is cut: the leftover heat is only about one
+    percent of normal and fades by ten times within a day, so the structure cools itself and never passes about
+    710 degrees. No pumps, no operators, no net-electricity claim, and no economics in this record. The one step
+    still owed is a larger two-dimensional simulation of the exhaust, named openly.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Triangularity, δ (operating)</td><td><b>−0.30</b> <span style="color:var(--muted)">(ELM-free by construction)</span></td><td>BR-L1-A7</td></tr>
+      <tr><td>Plasma gain, Q / fusion power</td><td><b>3.076</b> / 85.04 MW</td><td>BR-L1-A1</td></tr>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>First-wall + blanket nuclear heating, P<sub>nuc</sub></td><td><b>74.6 MW</b> <span style="color:var(--muted)">(leakage 0.121, net TBR 1.026)</span></td><td>BR-L1-A5</td></tr>
+      <tr><td>Recoverable thermal power, P<sub>th</sub> / M<sub>E</sub></td><td><b>95.2 MW</b> / 1.119</td><td>BR-L1-A9</td></tr>
+      <tr><td>Helium coolant flow / rise, ṁ / ΔT</td><td><b>91.7 kg/s</b> / 200 K <span style="color:var(--muted)">(c<sub>p</sub> = 5193)</span></td><td>BR-L1-A9</td></tr>
+      <tr><td>Coolant removal check, ṁc<sub>p</sub>ΔT</td><td><b>95.2 MW</b> <span style="color:var(--muted)">(closes to P<sub>th</sub>)</span></td><td>BR-L1-A9</td></tr>
+      <tr><td>Total pumping power</td><td><b>5.8 MW</b> <span style="color:var(--muted)">(5.2% of P<sub>th</sub>)</span></td><td>BV-06</td></tr>
+      <tr><td>First-wall peak (helium/HCPB) / material limit</td><td><b>712 °C</b> / 710 °C <span style="color:var(--muted)">(≤ 6 mm channel gate)</span></td><td>BR-SX-15</td></tr>
+      <tr><td>Self-cooled-lithium variant peak</td><td><b>516 °C</b> <span style="color:var(--muted)">(+34 °C margin)</span></td><td>BR-SX-15</td></tr>
+      <tr><td>Heat-flux width, λ<sub>q</sub> / parallel flux, q<sub>∥</sub></td><td><b>0.21 mm</b> / 27.4 GW/m²</td><td>HX-14</td></tr>
+      <tr><td>Attached target load (single null / Super-X)</td><td><b>1370</b> / 171 MW/m² <span style="color:var(--muted)">(limit ≈ 10)</span></td><td>HX-14</td></tr>
+      <tr><td>Radiated fraction to limit (Super-X / conventional)</td><td><b>94.2%</b> / 99.3% <span style="color:var(--muted)">(window opens ≈ 91%)</span></td><td>HX-14b</td></tr>
+      <tr><td>Required argon seed (single null → stacked)</td><td><b>6.4% → ≈0.5%</b></td><td>BR-L2-A11-SUM</td></tr>
+      <tr><td>UEDGE target temperature scan</td><td><b>14.4 → 5.3 → 1.05 eV</b> <span style="color:var(--muted)">(n<sub>t</sub>/n<sub>u</sub> ≈ 31)</span></td><td>BR-L2-A21</td></tr>
+      <tr><td>Flowing-lithium handled surface flux</td><td><b>2.8 / 4.9 / 6.7 MW/m²</b> <span style="color:var(--muted)">(at 2 / 5 / 10 m/s)</span></td><td>HX-16</td></tr>
+      <tr><td>Walk-away decay heat (1 s → 1 day)</td><td><b>0.95 MW → 95 kW</b> <span style="color:var(--muted)">(P<sub>d</sub> ∝ t<sup>−0.203</sup>)</span></td><td>BR-L1-A9</td></tr>
+      <tr><td>Passive structural-temperature bound</td><td><b>≤ 710 °C</b> <span style="color:var(--muted)">(no active cooling)</span></td><td>BR-L1-A9</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The heat path decides buildability</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The formal thermal problem: governing equations</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Volumetric heating, energy multiplication and the coolant first law</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the GPU-accelerated thermal-hydraulic campaign</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The closed blanket coolant balance</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>First-wall peak-temperature margins and the channel gate</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The divertor mitigation cascade and detachment</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The flowing-lithium path, the pumping trade and the sensitivity ranking</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>The walk-away decay-heat transient</span><span class="sn">§9</span></a></li>
+  <li><a href="#s10"><span>What is not yet closed, and conclusion</span><span class="sn">§10</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#pb-cap">The closed coolant balance</a></li>
+  <li><span class="fn">Figure 2</span><a href="#casc-cap">The divertor mitigation cascade</a></li>
+  <li><span class="fn">Figure 3</span><a href="#decay-cap">The walk-away decay heat</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Requirement</b> = the
+  hard target the heat path must meet. <b>Met</b> = holds on the reproduced physics. <b>Honest finding</b> = a
+  real, named strengthening item carried openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The heat-path requirement
+      <small>A small volume must shed a recoverable thermal power of 95.2 MW and a parallel exhaust of 27.4 GW/m² (attached target 1370 MW/m²) while holding the first wall under its 710 °C limit and reaching a safe state without active cooling</small></div>
+    <div class="band"><span class="val">95.2 MW · 27.4 GW/m²</span><span class="pill req">Requirement</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The blanket coolant balance closes exactly
+      <small>The helium-cooled blanket recovers P<sub>th</sub> = 95.2 MW (energy multiplication M<sub>E</sub> = 1.119) and a 91.7 kg/s flow across a 200 K rise removes it, ṁc<sub>p</sub>ΔT = 95.2 MW (serial BR-L1-A9)</small></div>
+    <div class="band"><span class="val">ṁc<sub>p</sub>ΔT = 95.2 MW</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">First-wall peak temperature held by the channel gate
+      <small>The helium/HCPB wall reaches 712 °C at the as-configured depth; a coolant-channel gate of ≤ 6 mm keeps the peak below the 710 °C limit, and the self-cooled-lithium variant runs at 516 °C (serial BR-SX-15)</small></div>
+    <div class="band"><span class="val">≤ 6 mm · 516 °C (Li)</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The divertor exhaust is brought under the limit
+      <small>Stacking Super-X, double-null and snowflake geometries walks the required argon seed from 6.4% (conventional single null) to about 0.5%, with the target load held at or below the ≈ 10 MW/m² engineering limit (serial BR-L2-A11-SUM)</small></div>
+    <div class="band"><span class="val">6.4% → ≈0.5%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Detachment resolved in one dimension
+      <small>A UEDGE slab-SOL scan drives the target electron temperature through 14.4 → 5.3 → 1.05 eV, crossing the ≈ 5 eV detachment threshold, with a compression n<sub>t</sub>/n<sub>u</sub> ≈ 31; seeding is mandatory and sufficient (serial BR-L2-A21)</small></div>
+    <div class="band"><span class="val">14.4 → 1.05 eV</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The pumping-versus-temperature-rise trade is clean
+      <small>At the design point the coolant loops draw 5.8 MW (5.2% of P<sub>th</sub>); the exact balance makes ΔT a free design trade with P<sub>pump</sub> ∝ ΔT<sup>−3</sup> (serial BV-06)</small></div>
+    <div class="band"><span class="val">5.8 MW · 5.2%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The machine walks away passively
+      <small>On loss of all active cooling the decay heat falls from 0.95 MW at 1 s (≈ 1% of P<sub>th</sub>) to 95 kW at one day, and passive rejection holds structural temperatures at or below 710 °C with no operator action (serial BR-L1-A9)</small></div>
+    <div class="band"><span class="val">0.95 MW → 95 kW</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">2-D SOLPS-ITER detachment confirmation
+      <small>The one open gate (serial BR-L2-A11b-s3): the two-dimensional detachment solve was blocked by a grid-topology issue in the Carre2 chain and is anchored meanwhile by the 1-D UEDGE scan, the SD1D/BOUT++ cross-check and the stacked-lever portfolio. No two-dimensional detachment number is credited until it lands</small></div>
+    <div class="band"><span class="val">owed, in progress</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The heat path decides buildability</h2>
+<p class="lead">A spherical tokamak confines a large plasma current at low aspect ratio, which is exactly what
+  makes it an efficient 14 MeV neutron source and breeding platform, and, at the same time, what concentrates its
+  power into a small volume. The Hyperion breeder produces <strong>85.04 MW</strong> of fusion power at a gain
+  <strong>Q = 3.076</strong> behind a centrepost magnet at a peak field of 16.84 T, in a negative-triangularity
+  (δ = −0.30) regime whose quiet, edge-localised-mode-free edge is an operational asset for exhaust control. The
+  heat that this power makes has to leave through the same small surfaces, so whether the machine is buildable is
+  decided at the heat path, not at the plasma.</p>
+
+<p>Two coupled problems set that heat path, and they are fixed by the same operating point and share the same
+  geometry. The <strong>blanket</strong> must absorb the volumetric 14.06 MeV neutron heating and the recovered
+  surface loading and hand it to a coolant without exceeding a material temperature limit; the
+  <strong>divertor</strong> must accept the parallel power exhaust, which in a compact device is severe, without
+  eroding the target. The blanket thickness that governs tritium breeding also sets the depth over which the
+  neutron heating is deposited, so the two streams cannot be designed apart. This record closes the
+  thermal-hydraulic path end to end as a methods problem: it writes the governing equations of each stage, states
+  the numerical formulation and the solver chain, reports the closed coolant balance, the peak-temperature
+  margins, the divertor mitigation cascade, the flowing-lithium alternative and the walk-away transient as figures
+  and tables traced serial by serial to the register, and names the one honest open gate plainly. Every headline
+  quantity traces to a frozen serial in the Kronos Physics De-Risking Register, and the serial identifiers (for
+  example BR-L1-A9) are given inline so each number is auditable.</p>
+
+<p>Power and particle control for burning-plasma tokamaks is a mature discipline, and the pieces assembled here
+  are standard: the scrape-off-layer power-width scaling of Eich and co-workers, which finds the poloidal field to
+  be the dominant parameter and yields a millimetre-class fall-off length; the two-point model and its detachment
+  extensions as the analytic backbone; and impurity seeding as the established route to dissipate the exhaust
+  volumetrically before it reaches the target. On the blanket side the helium-cooled and liquid-metal
+  breeding-blanket strategies and their first-wall thermomechanical limits are set out for DEMO-class machines,
+  and the neutron-heating source is a Monte-Carlo transport problem. What the literature does not provide is a
+  single, closed thermal balance for this compact spherical-tokamak breeder in which the coolant flow, the
+  peak-temperature margins, the divertor mitigation cascade and the passive safety case are all grounded in one
+  frozen result set and reproduced by independent libraries. That closure is the contribution here.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The formal thermal problem: governing equations</h2>
+<p>Three stages carry the power, and each is a boundary condition for the next: the 14 MeV neutrons deposit their
+  energy volumetrically in the first wall and blanket; the blanket coolant collects that heat and the recovered
+  surface loading and rejects it; and, in parallel, the power crossing the separatrix flows along open field lines
+  onto the divertor target. Posing each stage as equations is what makes the heat-handling case auditable rather
+  than a scaling argument.</p>
+
+<p>For the deuterium-tritium reaction the released energy E<sub>fus</sub> = 17.59 MeV is split between the neutron
+  (E<sub>n</sub> = 14.06 MeV, a fraction f<sub>n</sub> = 0.799) and the alpha (E<sub>α</sub> = 3.52 MeV,
+  f<sub>α</sub> = 0.201), so the fusion power partitions as P<sub>n</sub> = f<sub>n</sub>P<sub>fus</sub> = 68.0 MW
+  and P<sub>α</sub> = 17.0 MW. The neutrons are transported through the first wall and blanket, where their energy
+  is deposited volumetrically following an attenuation law whose volume integral is evaluated by Monte-Carlo
+  transport. Because the tritium-breeding reaction Li-6(n, α)T is exothermic (Q = 4.78 MeV) and the beryllium
+  multiplier adds neutrons that subsequently breed and deposit, the recovered thermal power exceeds the incident
+  neutron power. Defining the blanket energy multiplication M<sub>E</sub> = P<sub>th</sub>/P<sub>fus</sub>, the
+  recoverable thermal power is P<sub>th</sub> = P<sub>nuc</sub> + f<sub>α</sub>P<sub>fus</sub> +
+  f<sub>rad</sub><sup>rec</sup>P<sub>rad</sub>, with each term carrying its gate serial in section 5.</p>
+
+<p>The blanket coolant is a control volume in steady state, and the first law reduces to a balance between the
+  deposited thermal power and the enthalpy rise of the coolant, ṁc<sub>p</sub>(T<sub>out</sub> − T<sub>in</sub>) =
+  P<sub>th</sub>, so that ṁ = P<sub>th</sub> / (c<sub>p</sub>ΔT). Heat is handed from the structure to the coolant
+  through a turbulent forced-convection film whose coefficient follows the Dittus-Boelter correlation,
+  Nu<sub>D</sub> = 0.023 Re<sub>D</sub><sup>4/5</sup> Pr<sup>2/5</sup>, and the pressure drop and the pumping power
+  follow from the Darcy-Weisbach relation with the Blasius smooth-tube friction factor. Since ṁ ∝ 1/ΔT at fixed
+  P<sub>th</sub> and Δp ∝ ṁ<sup>2</sup>, the pumping power scales as P<sub>pump</sub> ∝ ṁ<sup>3</sup> ∝
+  ΔT<sup>−3</sup>, a strong trade treated in section 8.</p>
+
+<p>The plasma-facing first wall carries a surface heat flux on its front face and the volumetric heating through
+  its thickness, and is cooled convectively on its back face. The steady one-dimensional conduction problem
+  integrates to a peak-temperature stack T<sub>peak</sub> − T<sub>cool</sub> = (q&Prime;<sub>s</sub>t<sub>w</sub> /
+  k<sub>w</sub> + q&prime;&Prime;t<sub>w</sub><sup>2</sup> / 2k<sub>w</sub>) + (q&Prime;<sub>s</sub> +
+  q&prime;&Prime;t<sub>w</sub>) / h, a conduction term plus a convective-film term. For a wide cooling channel the
+  hydraulic diameter is set by the channel depth d, at fixed mass flux the Reynolds number is independent of d,
+  and so h ∝ 1/d and the film drop grows linearly with d. Deepening the channel therefore raises T<sub>peak</sub>
+  linearly, and requiring the peak to stay inside the material envelope imposes a maximum channel depth, the ≤ 6 mm
+  gate of section 6.</p>
+
+<p>The power crossing the separatrix is channelled into a scrape-off layer of width λ<sub>q</sub> and flows along
+  field lines to the target, giving an upstream parallel heat flux q<sub>∥</sub> = P<sub>SOL</sub> /
+  (2π R<sub>u</sub>λ<sub>q</sub>) · B/B<sub>θ</sub>. With λ<sub>q</sub> from the Eich regression, λ<sub>q</sub> [mm]
+  ≈ 0.63 B<sub>θ</sub><sup>−1.19</sup>, the high poloidal field of a 9.66 MA spherical tokamak collapses the width
+  to <strong>λ<sub>q</sub> = 0.21 mm</strong> and drives <strong>q<sub>∥</sub> = 27.4 GW/m²</strong> (serial
+  HX-14). Parallel electron heat conduction is Spitzer-Harm, whose first integral along a field line of connection
+  length L is the upstream-target temperature relation of the two-point model, T<sub>u</sub><sup>7/2</sup> =
+  T<sub>t</sub><sup>7/2</sup> + (7/2) q<sub>∥</sub>L / κ<sub>0e</sub>. The perpendicular load delivered to the
+  target is set by the incidence angle, the poloidal flux expansion f<sub>x</sub>, and the fraction f<sub>rad</sub>
+  of the parallel power dissipated before the target, so the unmitigated attached loads follow directly: a
+  conventional leg delivers <strong>1370 MW/m²</strong> and a flux-expanding Super-X leg <strong>171 MW/m²</strong>
+  (serial HX-14), both far above the ≈ 10 MW/m² steady engineering limit of an actively cooled target. Detachment,
+  the collapse of the target temperature below about 5 eV with attendant momentum loss, is therefore required, and
+  the seed fraction needed to reach it is set by the Lengyel impurity-radiation integral.</p>
+
+<p>After shutdown the activation inventory continues to release power. The decay heat is a sum of decaying
+  activation channels, accurately represented over the first day by a power law P<sub>d</sub>(t) =
+  P<sub>d0</sub>(t/t<sub>0</sub>)<sup>−b</sup>; fitting the two frozen anchors P<sub>d</sub>(1 s) = 0.95 MW and
+  P<sub>d</sub>(1 day) = 95 kW gives b = ln(10)/ln(86400) = <strong>0.203</strong>. On loss of all active cooling a
+  lumped energy balance on a structural node, C<sub>th</sub> dT<sub>s</sub>/dt = P<sub>d</sub>(t) −
+  h<sub>pass</sub>A(T<sub>s</sub> − T<sub>∞</sub>) − εσA(T<sub>s</sub><sup>4</sup> − T<sub>∞</sub><sup>4</sup>),
+  has a right-hand side that is negative for all t once the structure reaches a modest elevation, because the decay
+  load is already only about 1% of P<sub>th</sub> and falls by a further order of magnitude within a day. The peak
+  structural temperature is bounded at or below 710 °C, and the machine walks away.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Volumetric heating, energy multiplication and the coolant first law</h2>
+<p>The neutron-heating source is evaluated by continuous-energy Monte-Carlo transport over the CAD-faithful
+  breeder geometry, which places the first-wall-plus-blanket nuclear heating at <strong>74.6 MW</strong> with a
+  clean particle balance (leakage 0.121, net tritium-breeding ratio 1.026 on the literal recipe, serial BR-L1-A5),
+  and the same run supplies the fast-flux normalisation used by the decay-heat depletion. The recoverable thermal
+  power then adds the alpha heating and the recovered surface radiation: P<sub>th</sub> = 74.6 + 17.0 + 3.6 =
+  <strong>95.2 MW</strong>, where the nuclear-heating term already carries the exothermic breeding uplift. The
+  resulting energy multiplication M<sub>E</sub> = 95.2 / 85.04 = <strong>1.119</strong> sits squarely inside the
+  1.1 to 1.2 range reported for solid-breeder helium-cooled blankets, so the blanket is neither anomalously hot
+  nor anomalously cold against the DEMO-class record.</p>
+
+<p>The coolant first law then fixes the flow. For helium at the blanket operating pressure the specific heat is
+  c<sub>p</sub> = 5193 J/kg/K, and with a design temperature rise ΔT = 200 K the required mass flow is ṁ = 95.2 ×
+  10<sup>6</sup> / (5193 × 200) = <strong>91.7 kg/s</strong>. The check closes the balance exactly: ṁc<sub>p</sub>ΔT
+  = 91.7 × 5193 × 200 = <strong>95.2 MW</strong>, equal to the deposited thermal power to the first digit (serial
+  BR-L1-A9). The convective film that hands the heat to this flow follows the Dittus-Boelter correlation, and the
+  pumping draw at the design point, from the Darcy-Weisbach relation with the Blasius friction factor, is 5.8 MW
+  across the three coolant loops, or 5.2% of P<sub>th</sub> (serial BV-06).</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the GPU-accelerated thermal-hydraulic campaign</h2>
+<p>Every number in the results was produced by a verification-first solver chain in which each governing equation
+  is solved by a production code, the anchor is frozen in the register, and a second, independent library
+  reproduces the gate. The volume integral of the neutron heating is evaluated by the OpenMC continuous-energy
+  Monte-Carlo transport code with the ENDF/B-VIII.0 library, tracking 1.2 × 10<sup>8</sup> source histories over
+  the CAD-faithful breeder geometry (serial BR-L1-A5). The coolant-loop balance is closed by a one-dimensional
+  thermofluid-network solver and refined by conjugate-heat computational fluid dynamics, with the finite-volume
+  discretisation following the standard collocated pressure-velocity coupling of the OpenFOAM-class solver; the
+  conjugate solid-fluid interface enforces continuity of temperature and heat flux, convergence is declared when
+  the scaled residuals of momentum, energy and continuity fall below 10<sup>−6</sup>, and mesh convergence was
+  verified by halving the near-wall cell size until the peak temperature changed by less than 1 K (serials BV-06,
+  BR-SX-15).</p>
+
+<p>The two-dimensional edge arbiter is SOLPS-ITER 3.2.1a with the B2.5 fluid solver and the EIRENE kinetic-neutral
+  solver, compiled from source and driving the geometry and grid chain from the free-boundary equilibrium
+  (configuration 22021) through the Carre2 grid generator (serial BR-L2-A11b-s3); its status is discussed in
+  section 10. The one-dimensional detachment scan is run in UEDGE with ADAS atomic data (serial BR-L2-A21), and
+  cross-checked against the SD1D/Hermes-3 transport model in the BOUT++ framework (serial HX-14b); the two
+  libraries agree on the physically load-bearing quantity, the seed fraction required for detachment. The
+  decay-heat transient is computed by activation depletion in the FISPACT-II class, normalised to the same
+  neutron source (serial BR-L1-A9). The computationally dominant Monte-Carlo transport and the edge-code sweeps
+  ran as batched workloads on a GPU high-performance-computing campaign, while the one-dimensional network solver,
+  the two-point and Lengyel engine and the analytic screening ran on commodity CPU so the fast screening never
+  contended with the two-dimensional queue. No result depends on a proprietary dataset; every input is a frozen
+  register anchor and every figure regenerates from the deposited generation script. No compute-cost figures are
+  reported.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The closed blanket coolant balance</h2>
+<p>The blanket recovers P<sub>th</sub> = 95.2 MW and the helium coolant removes it exactly. Figure 1 shows the
+  power budget: the nuclear heating of 74.6 MW, the alpha heating of 17.0 MW and the recovered radiation of 3.6 MW
+  sum to the recoverable 95.2 MW, and the coolant removal ṁc<sub>p</sub>ΔT = 95.2 MW closes it to the first digit
+  against a fusion power of 85.04 MW. The exactness matters beyond bookkeeping: because the energy balance is
+  closed, the design is free to trade coolant temperature against pumping power (section 8) without reopening it,
+  the same freedom that DEMO helium-cooled blanket studies exploit at a comparable multiplication M<sub>E</sub> ≈
+  1.1 to 1.2.</p>
+
+<figure aria-labelledby="pb-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 270" role="img" id="pbfig"
+         aria-label="The closed blanket coolant balance: nuclear heating 74.6, alpha heating 17.0 and recovered radiation 3.6 megawatts stack to the recoverable thermal power 95.2 megawatts, which the helium coolant removes exactly at 95.2 megawatts.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The blanket recovers 95.2 MW and the coolant removes it exactly</text>
+        <text x="20" y="44" class="lbl">Thermal power (MW); three contributions stack to P∥th, the helium flow removes the same power</text>
+        <!-- linear axis 0..100 MW maps x 250..720 (4.7 px/MW); value v -> x=250+v*4.7 -->
+        <line x1="250" y1="62" x2="250" y2="214" class="ax"/>
+        <line x1="250" y1="214" x2="720" y2="214" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="250" y="230">0</text><text x="367" y="230">25</text>
+          <text x="485" y="230">50</text><text x="602" y="230">75</text><text x="720" y="230">100</text>
+        </g>
+        <!-- P_fus reference line at 85.04 -> x=250+85.04*4.7=650 -->
+        <line x1="650" y1="58" x2="650" y2="214" class="refline"/>
+        <text x="646" y="70" text-anchor="end" class="lbl" font-size="10" fill="#1e3a6a">P_fus 85.04 MW</text>
+        <!-- stacked contributions row: nuclear 74.6, alpha 17.0, radiation 3.6 -->
+        <g class="barg" data-gate="BR-L1-A5" data-cond="First-wall and blanket nuclear heating from OpenMC Monte-Carlo transport: 74.6 MW, carrying the exothermic Li-6(n,alpha)T breeding uplift.">
+          <text x="240" y="92" text-anchor="end" class="lbl" font-size="11">Nuclear 74.6</text>
+          <rect x="250" y="80" width="351" height="18" class="bar-nuc" rx="3"/>
+          <text x="425" y="93" text-anchor="middle" class="val" font-size="10.5" fill="#fff">74.6 MW</text>
+        </g>
+        <g class="barg" data-gate="BR-L1-A5" data-cond="Alpha heating: f_alpha x P_fus = 0.201 x 85.04 = 17.0 MW, deposited in the plasma-facing surface.">
+          <rect x="601" y="80" width="80" height="18" class="bar-alpha" rx="3"/>
+          <text x="641" y="93" text-anchor="middle" class="val" font-size="10" fill="#1a1205">+17.0</text>
+        </g>
+        <g class="barg" data-gate="BR-L1-A9" data-cond="Recovered surface radiation: 3.6 MW of the radiated power recovered by the blanket.">
+          <rect x="681" y="80" width="17" height="18" class="bar-rad" rx="3"/>
+          <text x="708" y="93" class="val" font-size="10" fill="var(--plasma)">+3.6</text>
+        </g>
+        <!-- recoverable P_th 95.2 -> width 95.2*4.7=447 -->
+        <g class="barg" data-gate="BR-L1-A9" data-cond="Recoverable thermal power P_th = 74.6 + 17.0 + 3.6 = 95.2 MW; energy multiplication M_E = P_th/P_fus = 1.119.">
+          <text x="240" y="134" text-anchor="end" class="lbl" font-size="11">Recoverable P_th</text>
+          <rect x="250" y="122" width="447" height="18" class="bar-th" rx="3"/>
+          <text x="455" y="135" text-anchor="middle" class="val" font-size="10.5" fill="#fff">95.2 MW · M_E = 1.119</text>
+        </g>
+        <!-- coolant removal 95.2 -->
+        <g class="barg" data-gate="BR-L1-A9" data-cond="Coolant removal: 91.7 kg/s helium across a 200 K rise, c_p = 5193 J/kg/K; mdot cp dT = 95.2 MW, equal to P_th to the first digit.">
+          <text x="240" y="176" text-anchor="end" class="lbl" font-size="11">Coolant removal</text>
+          <rect x="250" y="164" width="447" height="18" class="bar-rm" rx="3"/>
+          <text x="455" y="177" text-anchor="middle" class="val" font-size="10.5" fill="#fff">ṁc_pΔT = 95.2 MW</text>
+        </g>
+        <text x="250" y="202" class="lbl" font-size="10.5">Removal equals recovery: the energy balance closes to the first digit (serial BR-L1-A9).</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="pb-cap"><b>Figure 1. The closed coolant balance.</b> The blanket power budget (serial BR-L1-A9;
+    nuclear heating BR-L1-A5). Nuclear heating (74.6 MW), alpha heating (17.0 MW) and recovered radiation (3.6 MW)
+    stack to the recoverable thermal power P<sub>th</sub> = 95.2 MW, an energy multiplication M<sub>E</sub> =
+    1.119 over the 85.04 MW fusion power, and a helium flow of 91.7 kg/s across a 200 K rise removes exactly that,
+    ṁc<sub>p</sub>ΔT = 95.2 MW. The balance closes to the first digit. Hover a bar for its gate and conditions.
+    <span class="chart-note">Alt text: stacked contributions 74.6 + 17.0 + 3.6 MW summing to 95.2 MW, with the coolant-removal bar matching at 95.2 MW and a dashed 85.04 MW fusion-power reference.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> First-wall peak-temperature margins and the channel gate</h2>
+<p>The conjugate-heat solve evaluates the peak-temperature stack of section 2 against the coolant-channel depth.
+  Because the convective film drop grows linearly with the channel depth, the as-configured helium/HCPB channel
+  reaches <strong>712 °C</strong>, at the edge of the material envelope, whereas holding the channel to
+  <strong>≤ 6 mm</strong> keeps the peak comfortably below the 710 °C limit (serial BR-SX-15). The channel depth
+  is thus the controlling design variable, and the gate is stated quantitatively rather than as a target. A
+  self-cooled-lithium blanket variant, whose liquid-metal film transfers heat far more effectively, runs at
+  <strong>516 °C</strong> in the reduced-activation ferritic-martensitic structure with a +34 °C margin, the
+  more comfortable of the two options on temperature alone. The structural consequences of this loading, creep,
+  fatigue and ratcheting under the same surface and volumetric fluxes, are carried by the companion thermomechanics
+  and fatigue analysis, so this record fixes the thermal gate and hands the mechanical life to its sibling.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The divertor mitigation cascade and detachment</h2>
+<p>No single measure tames a 27.4 GW/m² parallel exhaust. The Kronos solution stacks independent levers, each
+  attacking a different term in the target-load and seed relations, so their reductions multiply (serial
+  BR-L2-A11-SUM). A conventional single-null leg would need an argon seed of <strong>6.4%</strong> to radiate the exhaust down to a coolable target; a Super-X leg lengthens the connection and raises the flux expansion (required seed <strong>about 2.5%</strong>), double-null balancing splits the exhaust between two targets (<strong>about 1.0%</strong>), and a snowflake geometry flares the flux expansion further (<strong>about 0.5%</strong>, a core-tolerable seed, with the target load held at or below 10 MW/m²), with a full-power cassette at divertor loading fraction f<sub>div</sub> = 1.0
+  confirmed. Figure 2 tabulates the cascade. The lever inventory and its ranking against alternative geometries
+  are the subject of the companion portfolio and down-select papers; this record uses the cascade to set the
+  coolable target limit that the rest of the heat path depends on.</p>
+
+<figure aria-labelledby="casc-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 260" role="img" id="cascfig"
+         aria-label="The divertor mitigation cascade: stacking Super-X, double-null and snowflake levers walks the required argon seed from 6.4 percent for a conventional single null down to about 0.5 percent.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The required argon seed falls as levers stack</text>
+        <text x="20" y="44" class="lbl">Required core argon seed fraction (%); the term each lever acts on is annotated below</text>
+        <!-- y axis 0..7% maps 220..70 (21.4 px/%); bars at x 150,290,430,570 -->
+        <line x1="110" y1="220" x2="720" y2="220" class="ax"/>
+        <line x1="110" y1="64" x2="110" y2="220" class="ax"/>
+        <g class="lbl" text-anchor="end"><text x="102" y="220">0</text><text x="102" y="156">3</text><text x="102" y="92">6</text></g>
+        <!-- single null 6.4 -> h=137 -> y=83 -->
+        <g class="barg" data-gate="BR-L2-A11-SUM" data-cond="Conventional single null: the argon seed alone must supply the radiated fraction, requiring 6.4% through the Lengyel seed integral.">
+          <rect x="150" y="83" width="70" height="137" class="bar-r" rx="3"/>
+          <text x="185" y="75" text-anchor="middle" class="val" font-size="11">6.4%</text>
+          <text x="185" y="238" text-anchor="middle" class="lbl" font-size="10">single null</text>
+          <text x="185" y="252" text-anchor="middle" class="lbl" font-size="9">f_rad</text>
+        </g>
+        <!-- +Super-X 2.5 -> h=53 -> y=167 -->
+        <g class="barg" data-gate="BR-L2-A11-SUM" data-cond="Adding a Super-X leg lengthens the connection and raises the flux expansion f_x, lowering the required seed to about 2.5%.">
+          <rect x="290" y="167" width="70" height="53" class="bar-r" rx="3"/>
+          <text x="325" y="159" text-anchor="middle" class="val" font-size="11">≈2.5%</text>
+          <text x="325" y="238" text-anchor="middle" class="lbl" font-size="10">+ Super-X</text>
+          <text x="325" y="252" text-anchor="middle" class="lbl" font-size="9">f_x</text>
+        </g>
+        <!-- +double null 1.0 -> h=21 -> y=199 -->
+        <g class="barg" data-gate="BR-L2-A11-SUM" data-cond="Adding double-null balancing splits the exhaust between two targets, halving the per-target power and lowering the required seed to about 1.0%.">
+          <rect x="430" y="199" width="70" height="21" class="bar-q" rx="3"/>
+          <text x="465" y="191" text-anchor="middle" class="val" font-size="11">≈1.0%</text>
+          <text x="465" y="238" text-anchor="middle" class="lbl" font-size="10">+ double null</text>
+          <text x="465" y="252" text-anchor="middle" class="lbl" font-size="9">P_SOL split</text>
+        </g>
+        <!-- +snowflake 0.5 -> h=11 -> y=209 -->
+        <g class="barg" data-gate="BR-L2-A11-SUM" data-cond="Adding a snowflake geometry flares the flux expansion further, lowering the required seed to about 0.5%; a full-power cassette with f_div = 1.0 is confirmed.">
+          <rect x="570" y="209" width="70" height="11" class="bar-q" rx="3"/>
+          <text x="605" y="201" text-anchor="middle" class="val" font-size="11">≈0.5%</text>
+          <text x="605" y="238" text-anchor="middle" class="lbl" font-size="10">+ snowflake</text>
+          <text x="605" y="252" text-anchor="middle" class="lbl" font-size="9">f_x</text>
+        </g>
+        <!-- engineering-limit guide at ~1% equivalent note -->
+        <line x1="110" y1="199" x2="720" y2="199" class="thresh" opacity="0.6"/>
+        <text x="716" y="186" text-anchor="end" class="lbl" font-size="9.5" fill="var(--plasma)">≤ 1%: toward a core-tolerable seed</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="casc-cap"><b>Figure 2. The divertor mitigation cascade.</b> The required core argon seed fraction as independent levers are stacked (serial BR-L2-A11-SUM). A conventional single null needs 6.4%; a Super-X leg brings it to about 2.5%, a double-null power split to about 1.0%, and a snowflake flux expansion to about 0.5%, each acting on a different term so the reductions multiply. The stacked cascade holds the target load at or below the 10 MW/m² engineering limit with a core-tolerable seed at a full-power
+    cassette (f<sub>div</sub> = 1.0). Hover a bar for its gate and conditions.
+    <span class="chart-note">Alt text: four descending bars of required argon seed, 6.4%, about 2.5%, about 1.0%, about 0.5%, annotated by the term each lever acts on.</span></figcaption>
+</figure>
+
+<p>The detachment physics behind the argon seed is resolved directly rather than asserted. A UEDGE
+  slab-SOL scan (serial BR-L2-A21) drives the target electron temperature through <strong>14.4 → 5.3 → 1.05 eV</strong>
+  across the seeding scan, passing through the ≈ 5 eV detachment threshold and reaching the low-temperature,
+  high-recycling regime where the two-point model predicts pressure balance to break. The upstream-to-target
+  density ratio reaches n<sub>t</sub>/n<sub>u</sub> ≈ 31 against an analytic arbiter of ≈ 27, and the scan
+  establishes that impurity seeding is both mandatory and sufficient to reach detachment-relevant conditions.
+  Why both a flux-expanding geometry and detachment are required is transparent from the target-load relation: the
+  conventional leg, attached at 1370 MW/m², needs a radiated fraction of <strong>99.3%</strong> to fall below the
+  10 MW/m² limit, an impractically thin margin against radiative collapse, while the Super-X leg, attached at
+  171 MW/m² by virtue of its eightfold flux expansion, reaches the limit at <strong>94.2%</strong>, inside the
+  detachment window that opens near 91% (serial HX-14b). Neither geometry alone nor detachment alone is
+  sufficient, which is exactly why the cascade stacks the flux-expansion lever underneath the radiative one, and
+  the real-time regulation that holds the radiated fraction at the operating point without tipping into collapse
+  is the subject of the companion detachment-control paper.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search runs, codes, gates…" aria-label="Search the run ledger">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="stage">Stage / result <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="layer">Layer <span class="ar">▲▼</span></th>
+  <th data-sort="result">Key number <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-stage="power balance" data-code="kronos_toolkit" data-layer="l1" data-result="3.076" data-serial="BR-L1-A1"><td>0-D power &amp; particle balance</td><td>KRONOS_TOOLKIT</td><td>L1</td><td>Q = 3.076 at 85.04 MW</td><td>BR-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="neutron heating source" data-code="openmc" data-layer="l1" data-result="74.6" data-serial="BR-L1-A5"><td>Volumetric nuclear heating (Monte-Carlo)</td><td>OpenMC · ENDF/B-VIII.0</td><td>L1</td><td>74.6 MW · leakage 0.121 · TBR 1.026</td><td>BR-L1-A5</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="coolant balance" data-code="thermofluid" data-layer="l1" data-result="95.2" data-serial="BR-L1-A9"><td>Closed coolant balance</td><td>thermofluid network</td><td>L1</td><td>P<sub>th</sub> 95.2 MW · ṁ 91.7 kg/s · M<sub>E</sub> 1.119</td><td>BR-L1-A9</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="coolant loop pumping" data-code="cfd" data-layer="l2" data-result="5.8" data-serial="BV-06"><td>Coolant loop &amp; pumping (network to CFD)</td><td>conjugate-heat CFD</td><td>L2</td><td>5.8 MW (5.2% of P<sub>th</sub>)</td><td>BV-06</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="first wall temperature stack" data-code="cfd" data-layer="l2" data-result="712" data-serial="BR-SX-15"><td>First-wall peak-temperature stack</td><td>conjugate-heat CFD · RAFM/CuCrZr</td><td>L2</td><td>712 °C · ≤ 6 mm gate · Li 516 °C</td><td>BR-SX-15</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="heat flux width two point" data-code="kronos_toolkit" data-layer="l2" data-result="27.4" data-serial="HX-14"><td>Heat-flux width &amp; two-point model</td><td>two-point + Eich</td><td>L2</td><td>λ<sub>q</sub> 0.21 mm · q<sub>∥</sub> 27.4 GW/m² · 1370/171 MW/m²</td><td>HX-14</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="detachment cross check" data-code="sd1d" data-layer="l2" data-result="94.2" data-serial="HX-14b"><td>Radiated-fraction &amp; SD1D cross-check</td><td>SD1D · Hermes-3 · BOUT++</td><td>L2</td><td>Super-X 94.2% · conventional 99.3% · window ≈ 91%</td><td>HX-14b</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="uedge detachment scan" data-code="uedge" data-layer="l2" data-result="31" data-serial="BR-L2-A21"><td>UEDGE one-dimensional detachment scan</td><td>UEDGE · ADAS</td><td>L2</td><td>14.4 → 5.3 → 1.05 eV · n<sub>t</sub>/n<sub>u</sub> ≈ 31</td><td>BR-L2-A21</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="mitigation cascade" data-code="portfolio" data-layer="l2" data-result="0.5" data-serial="BR-L2-A11-SUM"><td>Divertor mitigation cascade (stacked)</td><td>portfolio synthesis</td><td>L2</td><td>required argon seed 6.4% → ≈0.5%</td><td>BR-L2-A11-SUM</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="flowing lithium" data-code="kronos_toolkit" data-layer="l2" data-result="6.7" data-serial="HX-16"><td>Flowing-lithium vapor-box handled flux</td><td>KRONOS_TOOLKIT</td><td>L2</td><td>handled 2.8/4.9/6.7 MW/m² at 2/5/10 m/s</td><td>HX-16</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-stage="walk away decay heat" data-code="openmc" data-layer="l1" data-result="0.95" data-serial="BR-L1-A9"><td>Walk-away decay-heat transient</td><td>OpenMC depletion / R2S</td><td>L1</td><td>0.95 MW → 95 kW · P<sub>d</sub> ∝ t<sup>−0.203</sup> · ≤ 710 °C</td><td>BR-L1-A9</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-stage="solps-iter 2-d" data-code="solps-iter" data-layer="l2" data-result="0" data-serial="BR-L2-A11b-s3"><td>2-D SOLPS-ITER detachment solve</td><td>SOLPS-ITER · B2.5-EIRENE</td><td>L2</td><td>deck built on config 22021; Carre2 topology blocked</td><td>BR-L2-A11b-s3</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The run ledger is sortable (click a column) and filterable. Every
+  row is a frozen gate; the serials resolve in the Physics De-Risking Register.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The flowing-lithium path, the pumping trade and the sensitivity ranking</h2>
+<p>A second, independent exhaust path replaces the seeded gas target with a flowing-lithium vapor-box divertor,
+  whose evaporation-limited surface can accept a fixed heat flux set by the film velocity. The handled surface
+  heat flux rises from <strong>2.8 to 4.9 to 6.7 MW/m²</strong> as the film velocity increases through 2, 5 and
+  10 m/s (serial HX-16), the same few-MW/m² class as the detached target load that the stacked cascade holds at or below 10 MW/m². The flowing-lithium option therefore provides an independent, seed-free second path at that load and a co-benefit of in-loop tritium
+  extraction; its full treatment, including the vapor-box redeposition requirement and its tritium-retention cost,
+  is the companion vapor-box divertor paper.</p>
+
+<p>Because the coolant flow is fixed by the first law, the choice of temperature rise trades pumping power against
+  coolant outlet temperature. The pumping follows P<sub>pump</sub> ∝ ΔT<sup>−3</sup> at fixed P<sub>th</sub>,
+  anchored to the BV-06 operating point of 200 K, 5.8 MW and 5.2% of P<sub>th</sub>: halving ΔT to 100 K would
+  raise pumping to 46 MW, while raising ΔT sharply cuts pumping at the cost of a hotter outlet and reduced
+  first-wall margin. The exact closure of the coolant balance is what makes this a clean design trade, because the
+  energy balance is not reopened as ΔT moves. A local sensitivity ranking of the peak-temperature margin, computed
+  from the analytic conduction, convection and two-point models, puts the divertor radiated fraction first by a
+  wide margin, followed by the coolant-channel depth, the coolant temperature rise and the surface heat flux, with
+  the wall conductivity and the convective coefficient entering more weakly. The ranking identifies where design
+  and control effort is best spent: on holding the radiated fraction and on the channel-depth gate.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> The walk-away decay-heat transient</h2>
+<p>The property that most simplifies the safety case is that the machine reaches a safe state passively. Figure 3
+  shows the decay heat falling from <strong>0.95 MW at 1 s</strong>, roughly 1% of the operating thermal power, to
+  <strong>95 kW at one day</strong>, following the fitted power law P<sub>d</sub>(t) = 0.95 (t/1 s)<sup>−0.203</sup>
+  MW (serial BR-L1-A9). Over this transient the passive-rejection balance holds structural temperatures at or
+  below 710 °C, inside the material limit, so no powered cooling is required to reach a safe state. This passive
+  walk-away is the input that most simplifies licensing for a compact, near-urban machine, and it feeds directly
+  into the plant-level accident and environmental case carried by a companion paper.</p>
+
+<figure aria-labelledby="decay-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 270" role="img" id="decayfig"
+         aria-label="The walk-away decay-heat transient on a logarithmic time axis: the passive load falls from 0.95 megawatts at one second to 95 kilowatts at one day along a power law, while passive rejection holds structural temperatures at or below 710 degrees.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">On loss of cooling the decay heat falls an order of magnitude in a day</text>
+        <text x="20" y="44" class="lbl">Decay heat (MW) versus time after shutdown (log axis, 1 s to 1 day); passive rejection holds ≤ 710 °C</text>
+        <!-- log-x axis 1s..1day (10^0..10^4.936) maps x 110..700; linear-y 0..1 MW maps 220..70 -->
+        <line x1="110" y1="220" x2="700" y2="220" class="ax"/>
+        <line x1="110" y1="64" x2="110" y2="220" class="ax"/>
+        <g class="lbl" text-anchor="end"><text x="102" y="223">0</text><text x="102" y="145">0.5</text><text x="102" y="74">1.0</text></g>
+        <text x="58" y="150" class="lbl" transform="rotate(-90 58,150)">Decay heat (MW)</text>
+        <!-- x gridlines: 1s(x=110),10s(x=229.5),100s(x=349),1000s(x=468.5),10000s(x=588),1day 86400s(x~699) ; 119.5 px/decade -->
+        <g class="lbl" text-anchor="middle">
+          <text x="110" y="236">1 s</text><text x="229" y="236">10 s</text><text x="349" y="236">100 s</text>
+          <text x="468" y="236">1000 s</text><text x="588" y="236">10⁴ s</text><text x="699" y="236">1 day</text>
+        </g>
+        <!-- decay curve points: (t, Pd) -> x=110+log10(t)*119.5, y=220-Pd*150
+             1s,0.95 -> 110,77.5 ; 10,0.595 -> 229.5,130.75 ; 100,0.373 -> 349,164.05 ; 1000,0.234 -> 468.5,184.9 ;
+             10000,0.147 -> 588,197.95 ; 86400,0.095 -> 699,205.75 -->
+        <polyline class="decay" points="110,77.5 229,130.8 349,164.1 468,184.9 588,198.0 699,205.8"/>
+        <!-- frozen anchor markers -->
+        <g class="barg" data-gate="BR-L1-A9" data-cond="Frozen anchor: decay heat 0.95 MW at 1 s, about 1 percent of the operating thermal power P_th.">
+          <circle cx="110" cy="77.5" r="5" fill="var(--plasma)"/>
+          <text x="118" y="73" class="val" font-size="11">0.95 MW · 1 s</text>
+          <text x="118" y="88" class="lbl" font-size="9.5">≈ 1% of P_th</text>
+        </g>
+        <g class="barg" data-gate="BR-L1-A9" data-cond="Frozen anchor: decay heat 95 kW at one day; the load has fallen by an order of magnitude and passive rejection holds structural temperatures at or below 710 C.">
+          <circle cx="699" cy="205.8" r="5" fill="var(--plasma)"/>
+          <text x="692" y="200" text-anchor="end" class="val" font-size="11">95 kW · 1 day</text>
+        </g>
+        <!-- structural bound note -->
+        <text x="360" y="118" class="lbl" font-size="10.5" fill="#1e3a6a">P_d(t) = 0.95 (t/1 s)^−0.203 MW · structure held ≤ 710 °C</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="decay-cap"><b>Figure 3. The walk-away decay heat.</b> The passive decay-heat transient on a
+    logarithmic time axis (serial BR-L1-A9). The load falls from 0.95 MW at one second, about 1% of the operating
+    thermal power, to 95 kW at one day along the fitted power law P<sub>d</sub>(t) = 0.95 (t/1 s)<sup>−0.203</sup>
+    MW, and passive rejection holds structural temperatures at or below 710 °C with no operator action. Hover an
+    anchor for its gate and conditions.
+    <span class="chart-note">Alt text: a decaying curve on a logarithmic time axis from 0.95 MW at 1 s to 95 kW at one day, with the two frozen anchors marked.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s10"><span class="n">10</span> What is not yet closed, and conclusion</h2>
+<p>One honest gate bounds the exhaust claim. The two-dimensional SOLPS-ITER detachment solve on this equilibrium
+  was blocked by a grid-topology issue in the Carre2 chain (serial BR-L2-A11b-s3), so the detachment operating
+  point is presently anchored by the one-dimensional UEDGE scan (BR-L2-A21), the SD1D/BOUT++ cross-check (HX-14b),
+  and the stacked-lever portfolio (BR-L2-A11-SUM) rather than by a converged two-dimensional number. Completing
+  the two-dimensional arbiter on the same built toolchain is the confirming calculation and is in progress; it
+  does not change the closed coolant balance or the walk-away result, both of which are independently anchored. We
+  credit no two-dimensional detachment number until it lands.</p>
+
+<p>The Hyperion breeder's heat path is closed and quantified. The helium-cooled blanket recovers P<sub>th</sub> =
+  95.2 MW at an energy multiplication M<sub>E</sub> = 1.119, and a 91.7 kg/s coolant flow across a 200 K rise
+  removes it exactly, ṁc<sub>p</sub>ΔT = 95.2 MW; the first-wall peak temperature is held inside the material
+  envelope by a ≤ 6 mm channel gate, with a self-cooled-lithium variant at 516 °C; the 27.4 GW/m² parallel exhaust
+  is brought below the 10 MW/m² target limit by a stacked cascade that walks the required argon seed down to about 0.5%, with
+  detachment resolved in one dimension and cross-checked in a second library; and the machine walks away passively,
+  decay heat falling to 95 kW within a day while passive rejection holds structural temperatures at or below
+  710 °C. Produced end to end on a GPU high-performance-computing campaign and reproduced by independent
+  libraries, the thermal-hydraulic design is buildable, its coolant balance is closed to the first digit, and its
+  safety case does not rely on active cooling. No economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546858">Plasma-Material Interaction in a Compact Spherical-Tokamak Breeder</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546861">Pellet Fueling, Particle Balance, and Helium-Ash Exhaust for Sustained Burn in…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546857">Collisional-Radiative Impurity-Radiation Modeling for a Compact Spherical-Toka…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546862">First-Principles Near-Neutral Low-Activation Refractory Alloys for Fusion Plas…</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the breeder blanket and divertor thermal-hydraulics at the centre, linking to the CAD-faithful neutronics source, the stacked detachment portfolio, the first-wall thermomechanics, the environmental and accident case, the register, and the breeder platform.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="180" y="14" class="lbl">neutronics</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="var(--kfe-navy)"/><text x="40" y="76" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="322" y="76" class="lbl">breeder</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="92" y="216" class="lbl">divertor</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">thermomech</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="9" fill="var(--kfe-gold)">heat path</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder thermal-hydraulic closure:</b> the blanket coolant, first-wall
+  temperature and divertor heat-removal layer of the breeder power-handling case. It takes the volumetric neutron
+  source from the CAD-faithful neutronics, draws the divertor cascade from the stacked detachment
+  portfolio with a seed-free alternative in the flowing-lithium companion, hands the
+  structural response to the thermomechanics and fatigue analysis (<a href="https://doi.org/10.5281/zenodo.24546859"><i>First-Wall Thermomechanics &amp; Fatigue Life</i></a>), feeds the passive walk-away into the
+  environmental and accident case, resolves its gate serials in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>), and serves the
+  breeder platform (<a href="https://doi.org/10.5281/zenodo.24546741"><i>Hyperion as a Strategic-Materials Platform</i></a>).</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L1-A9 · coolant balance &amp; walk-away</span>
+  <span class="gatechip">BR-L1-A5 · neutron heating 74.6 MW</span>
+  <span class="gatechip">BR-SX-15 · first-wall peak &amp; channel gate</span>
+  <span class="gatechip">HX-14 · two-point model &amp; target load</span>
+  <span class="gatechip">BR-L2-A11-SUM · mitigation cascade</span>
+  <span class="gatechip">BR-L2-A11b-s3 · 2-D SOLPS-ITER (owed)</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos
+    code family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard
+    community codes. The volumetric neutron heating and the decay-heat depletion come from OpenMC with
+    ENDF/B-VIII.0; the coolant balance and first-wall temperature stack from the KRONOS thermofluid network and a
+    conjugate-heat computational-fluid-dynamics solve; the two-point and Lengyel exhaust chain from the KRONOS
+    toolkit with ADAS atomic data; the one-dimensional detachment scan from UEDGE, cross-checked by SD1D on the
+    Hermes-3 and BOUT++ framework; and the owed two-dimensional confirmation from SOLPS-ITER with B2.5 and EIRENE.
+    The computationally dominant Monte-Carlo transport and the edge-code sweeps ran on a GPU
+    high-performance-computing campaign; the one-dimensional network, two-point and Lengyel engines ran on
+    commodity CPU.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">OpenMC · ENDF/B-VIII.0</span>
+    <span class="codechip">conjugate-heat CFD</span>
+    <span class="codechip">UEDGE · SD1D · Hermes-3 · BOUT++</span>
+    <span class="codechip">SOLPS-ITER · B2.5-EIRENE</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546860">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546860">10.5281/zenodo.24546860</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-051_package/</code>: the frozen public anchors, the power balance, the divertor mitigation
+    cascade, the walk-away decay-heat transient and the solver chain as data, the figure scripts, a reproduce
+    notebook, and full provenance, manifest, and checksums. The blanket and coolant-loop inputs, the first-wall
+    temperature stack, the two-point and Lengyel solver, the UEDGE detachment scan, and the decay-heat fit used
+    for the figures are archived with the deposit; any economic analysis is reported separately and is not
+    included in the public deposit.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate
+    serial, verified against the public canon freeze before publication. Codes: OpenMC with ENDF/B-VIII.0 for the
+    volumetric neutron heating (74.6 MW) and the decay-heat depletion (serials BR-L1-A5, BR-L1-A9); the KRONOS
+    thermofluid network and a conjugate-heat CFD solve for the coolant balance and the first-wall temperature
+    stack (serials BR-L1-A9, BV-06, BR-SX-15); the KRONOS two-point and Lengyel engine with ADAS for the parallel
+    exhaust and the mitigation cascade (serials HX-14, BR-L2-A11-SUM); UEDGE and the SD1D/Hermes-3 (BOUT++)
+    cross-check for the one-dimensional detachment (serials BR-L2-A21, HX-14b); and SOLPS-ITER with B2.5 and
+    EIRENE for the owed two-dimensional confirmation (serial BR-L2-A11b-s3), all on the config-22021 geometry. The
+    computationally dominant Monte-Carlo transport and the edge-code sweeps ran on a GPU high-performance-computing
+    campaign; the one-dimensional solves ran on commodity CPU. Full provenance, the v1 to v2 changelog, and the
+    reproduction steps are in <code>KFE-051_package/KFE-051_PROVENANCE.md</code> and
+    <code>KFE-051_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546860">10.5281/zenodo.24546860</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_44_2026,
+  author    = {Ford, P. I.},
+  title     = {{Blanket and Divertor Thermal-Hydraulics for a Compact
+               Spherical-Tokamak Breeder: Coolant Heat Removal,
+               Peak-Temperature Margins, and the Walk-Away Safety Case}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546860},
+  url       = {https://doi.org/10.5281/zenodo.24546860},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Blanket and Divertor Thermal-Hydraulics for a Compact Spherical-Tokamak
+      Breeder: Coolant Heat Removal, Peak-Temperature Margins, and the
+      Walk-Away Safety Case
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546860
+UR  - https://doi.org/10.5281/zenodo.24546860
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Blanket and Divertor Thermal-Hydraulics for a Compact Spherical-Tokamak
+  Breeder: Coolant Heat Removal, Peak-Temperature Margins, and the Walk-Away
+  Safety Case"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546860"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford and G. L. Kulcinski. <i>CAD-Faithful Neutronics for a Compact Spherical-Tokamak Breeder: STEP-to-DAGMC Monte-Carlo Transport Reproducing the 3-D Net Tritium-Breeding Ratio.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546830">10.5281/zenodo.24546830</a>.</li>
+  <li>P. I. Ford. <i>A Stacked Detachment Portfolio for a Compact Spherical-Tokamak Breeder: Super-X, Double-Null and Snowflake Geometries that Cut the Required Argon Seed Fraction.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546853">10.5281/zenodo.24546853</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>A Flowing-Lithium Vapor-Box Divertor with Molten-Salt In-Loop Tritium Extraction for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546855">10.5281/zenodo.24546855</a>.</li>
+  <li>P. I. Ford. <i>Real-Time Detachment Control for a Super-X Divertor in a Compact Spherical-Tokamak Breeder: Radiated-Power-Fraction Regulation with a Radiative-Collapse Guard.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546856">10.5281/zenodo.24546856</a>.</li>
+  <li>P. I. Ford. <i>First-Wall Thermomechanics and Fatigue Life of Plasma-Facing Components Under Combined Surface and Volumetric Loading in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546859">10.5281/zenodo.24546859</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Environmental Profile, Accident Analysis and the Tritium Safety Case for a Multi-Kilogram Breeder Plant: Source Terms, Dispersion and Emergency-Planning-Zone Sizing.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546966">10.5281/zenodo.24546966</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+  <li>B. N. Sorbom et al. ARC: a compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. <i>Fusion Eng. Des.</i> <b>100</b> 378 (2015). DOI <a href="https://doi.org/10.1016/j.fusengdes.2015.07.008">10.1016/j.fusengdes.2015.07.008</a>.</li>
+  <li>T. Eich et al. Scaling of the tokamak near the scrape-off layer H-mode power width and implications for ITER. <i>Nucl. Fusion</i> <b>53</b> 093031 (2013). DOI <a href="https://doi.org/10.1088/0029-5515/53/9/093031">10.1088/0029-5515/53/9/093031</a>.</li>
+  <li>A. Loarte et al. Chapter 4: Power and particle control. <i>Nucl. Fusion</i> <b>47</b> S203 (2007). DOI <a href="https://doi.org/10.1088/0029-5515/47/6/S04">10.1088/0029-5515/47/6/S04</a>.</li>
+  <li>P. C. Stangeby. <i>The Plasma Boundary of Magnetic Fusion Devices.</i> IOP Publishing, Bristol (2000).</li>
+  <li>S. I. Krasheninnikov, A. S. Kukushkin and A. A. Pshenov. Divertor plasma detachment. <i>Phys. Plasmas</i> <b>23</b> 055602 (2016). DOI <a href="https://doi.org/10.1063/1.4948273">10.1063/1.4948273</a>.</li>
+  <li>A. Kallenbach et al. Impurity seeding for tokamak power exhaust: from present devices via ITER to DEMO. <i>Plasma Phys. Control. Fusion</i> <b>55</b> 124041 (2013). DOI <a href="https://doi.org/10.1088/0741-3335/55/12/124041">10.1088/0741-3335/55/12/124041</a>.</li>
+  <li>S. Wiesen et al. The new SOLPS-ITER code package. <i>J. Nucl. Mater.</i> <b>463</b> 480 (2015). DOI <a href="https://doi.org/10.1016/j.jnucmat.2014.10.012">10.1016/j.jnucmat.2014.10.012</a>.</li>
+  <li>X. Bonnin et al. Presentation of the new SOLPS-ITER code package for tokamak plasma edge modelling. <i>Plasma Fusion Res.</i> <b>11</b> 1403102 (2016). DOI <a href="https://doi.org/10.1585/pfr.11.1403102">10.1585/pfr.11.1403102</a>.</li>
+  <li>D. Reiter, M. Baelmans and P. Borner. The EIRENE and B2-EIRENE codes. <i>Fusion Sci. Technol.</i> <b>47</b> 172 (2005). DOI <a href="https://doi.org/10.13182/FST47-172">10.13182/FST47-172</a>.</li>
+  <li>T. D. Rognlien, J. L. Milovich, M. E. Rensink and G. D. Porter. A fully implicit, time-dependent 2-D fluid code for modeling tokamak edge plasmas. <i>J. Nucl. Mater.</i> <b>196-198</b> 347 (1992). DOI <a href="https://doi.org/10.1016/S0022-3115(06)80058-9">10.1016/S0022-3115(06)80058-9</a>.</li>
+  <li>B. D. Dudson, M. V. Umansky, X. Q. Xu, P. B. Snyder and H. R. Wilson. BOUT++: a framework for parallel plasma fluid simulations. <i>Comput. Phys. Commun.</i> <b>180</b> 1467 (2009). DOI <a href="https://doi.org/10.1016/j.cpc.2009.03.008">10.1016/j.cpc.2009.03.008</a>.</li>
+  <li>A. Q. Kuang et al. Conceptual design study for heat exhaust management in the ARC fusion pilot plant. <i>Fusion Eng. Des.</i> <b>137</b> 221 (2018). DOI <a href="https://doi.org/10.1016/j.fusengdes.2018.09.007">10.1016/j.fusengdes.2018.09.007</a>.</li>
+  <li>R. J. Goldston, R. Myers and J. Schwartz. The lithium vapor box divertor. <i>Phys. Scr.</i> <b>T167</b> 014017 (2016). DOI <a href="https://doi.org/10.1088/0031-8949/T167/1/014017">10.1088/0031-8949/T167/1/014017</a>.</li>
+  <li>R. A. Pitts et al. Physics basis for the first ITER tungsten divertor. <i>Nucl. Mater. Energy</i> <b>20</b> 100696 (2019). DOI <a href="https://doi.org/10.1016/j.nme.2019.100696">10.1016/j.nme.2019.100696</a>.</li>
+  <li>G. Federici et al. An overview of the EU breeding blanket design strategy as an integral part of the DEMO design effort. <i>Fusion Eng. Des.</i> <b>141</b> 30 (2019). DOI <a href="https://doi.org/10.1016/j.fusengdes.2019.01.141">10.1016/j.fusengdes.2019.01.141</a>.</li>
+  <li>M. Abdou et al. Blanket/first wall challenges and required R&amp;D on the pathway to DEMO. <i>Fusion Eng. Des.</i> <b>100</b> 2 (2015). DOI <a href="https://doi.org/10.1016/j.fusengdes.2015.07.021">10.1016/j.fusengdes.2015.07.021</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>D. A. Brown et al. ENDF/B-VIII.0: the 8th major release of the nuclear reaction data library. <i>Nucl. Data Sheets</i> <b>148</b> 1 (2018). DOI <a href="https://doi.org/10.1016/j.nds.2018.02.001">10.1016/j.nds.2018.02.001</a>.</li>
+  <li>J-Ch. Sublet et al. FISPACT-II: an advanced simulation system for activation, transmutation and material modelling. <i>Nucl. Data Sheets</i> <b>139</b> 77 (2017). DOI <a href="https://doi.org/10.1016/j.nds.2017.01.002">10.1016/j.nds.2017.01.002</a>.</li>
+  <li>H. G. Weller, G. Tabor, H. Jasak and C. Fureby. A tensorial approach to computational continuum mechanics using object-oriented techniques. <i>Comput. Phys.</i> <b>12</b> 620 (1998). DOI <a href="https://doi.org/10.1063/1.168744">10.1063/1.168744</a>.</li>
+  <li>F. P. Incropera, D. P. DeWitt, T. L. Bergman and A. S. Lavine. <i>Fundamentals of Heat and Mass Transfer</i>, 7th edn. Wiley, New York (2011).</li>
+  <li>J. Wesson. <i>Tokamaks</i>, 4th edn. Oxford University Press, Oxford (2011).</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546860">10.5281/zenodo.24546860</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-051_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-051_package/KFE-051_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-051_package/scripts/KFE-051_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: The closed blanket coolant balance (serial BR-L1-A9; nuclear heating BR-</td><td><code>KFE-051_power_balance.csv</code></td><td><code>KFE-051_make_figures.py</code></td></tr>
+<tr><td>fig2: The divertor mitigation cascade (serial BR-L2-A11-SUM): stacking indepen</td><td><code>KFE-051_cascade.csv</code></td><td><code>KFE-051_make_figures.py</code></td></tr>
+<tr><td>fig3: The walk-away decay-heat transient (serial BR-L1-A9): the passive load f</td><td><code>KFE-051_decay_heat.csv</code></td><td><code>KFE-051_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546853"><div class="t">A Stacked Detachment Portfolio</div><div class="ln">Breeder · divertor cascade</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546859"><div class="t">First-Wall Thermomechanics &amp; Fatigue Life</div><div class="ln">Breeder · structural response</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546966"><div class="t">Environmental Profile &amp; Accident Analysis</div><div class="ln">Breeder · the safety case</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546860</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.44</dd>
+    <dt>Title</dt><dd>The Breeder Heat Path, Closed End to End</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546860</b> · supersedes 10.5281/zenodo.22645836</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-051_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). The Breeder Heat Path, Closed End to End. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546860</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["pbfig","cascfig","decayfig"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable run ledger ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" run"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

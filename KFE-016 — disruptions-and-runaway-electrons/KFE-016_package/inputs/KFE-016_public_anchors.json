@@ -1,0 +1,112 @@
+{
+  "_comment": "KFE-016 frozen public-canon anchor deck (breeder disruptions, runaway-electron avalanche & electromagnetic loads, canonical 2.9). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546766",
+  "canonical_number": "2.9",
+  "require_present": [
+    "9.66",
+    "9.62",
+    "85.04",
+    "3.076",
+    "16.84",
+    "1.20",
+    "0.48",
+    "2.5",
+    "8.0",
+    "1.40",
+    "2.6",
+    "119",
+    "140",
+    "10.9",
+    "345",
+    "0.31",
+    "1128",
+    "280",
+    "0.70",
+    "6.8",
+    "0.35",
+    "3.38",
+    "5.2"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L2-A10", "note": "design plasma current; no central solenoid" },
+    "I_p_equilibrium": { "value": 9.62, "unit": "MA", "gate": "BR-L2-A10", "note": "current read by the NIMROD free-boundary equilibrium on the same g-file" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L2-A10" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L2-A10" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L2-A10" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L2-A10" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L2-A10" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L2-A10" },
+    "a": { "value": 0.48, "unit": "m", "gate": "BR-L2-A10" },
+    "kappa": { "value": 2.0, "unit": "-", "gate": "BR-L2-A10" },
+    "delta": { "value": -0.30, "unit": "-", "gate": "BR-L2-A10", "note": "operating negative triangularity" },
+    "l_i": { "value": 1.40, "unit": "-", "gate": "BR-L2-A10", "note": "internal inductance l_i3 from FreeGS" },
+    "n_e": { "value": 4e20, "unit": "m^-3", "gate": "BR-L2-A10", "note": "about 0.30 of the Greenwald density" }
+  },
+  "energy": {
+    "L_p": { "value": 2.6, "unit": "uH", "gate": "BR-L2-A10", "note": "plasma self-inductance, large-aspect-ratio estimate" },
+    "W_mag": { "value": 119, "unit": "MJ", "gate": "BR-L2-A10", "note": "poloidal magnetic energy (1/2) L_p I_p^2" },
+    "W_th": { "value": 21, "unit": "MJ", "gate": "BR-L2-A10", "note": "plasma thermal energy 3 n <T> V_p" },
+    "W_total": { "value": 140, "unit": "MJ", "gate": "BR-L2-A10", "note": "total stored energy a mitigation system must radiate benignly" },
+    "V_p": { "value": 10.9, "unit": "m^3", "gate": "BR-L2-A10", "note": "plasma volume 2 pi^2 R_0 a^2 kappa" },
+    "T_avg": { "value": 10, "unit": "keV", "gate": "BR-L2-A10", "note": "volume-averaged temperature" },
+    "magnetic_to_thermal_ratio": { "value": 6, "unit": "-", "note": "magnetic energy dominates thermal roughly six to one" }
+  },
+  "current_quench": {
+    "tau_CQ_band_ms": { "value": [7, 19], "unit": "ms", "gate": "BR-L2-A10", "note": "L_p/R_p; fast end 7 ms is the binding mitigation deadline" },
+    "post_TQ_T_e_eV": { "value": [5, 10], "unit": "eV", "gate": "BR-L2-A10", "note": "implied by the tau_CQ band" },
+    "spitzer_coeff": { "value": 5.2e-5, "unit": "Ohm m", "gate": "BR-L2-A10", "note": "parallel Spitzer resistivity coefficient; tau_CQ scales as T_e^{3/2}" },
+    "Z_eff": { "value": [1, 2], "unit": "-", "note": "post-quench effective charge" }
+  },
+  "runaway": {
+    "E_par_V_per_m": { "value": 345, "unit": "V/m", "gate": "BR-L2-A10", "note": "induced parallel field at tau_CQ = 10 ms" },
+    "E_c_V_per_m": { "value": 0.31, "unit": "V/m", "gate": "BR-L2-A10", "note": "Connor-Hastie critical field at n_e = 4e20, lnLambda = 15" },
+    "E_par_over_E_c": { "value": 1128, "unit": "-", "gate": "BR-L2-A10", "note": "far into the avalanche-unstable regime" },
+    "Dreicer_over_E_c_preTQ": { "value": 30, "unit": "-", "note": "E_D ~ 30 E_c at T_e ~ 17 keV pre-thermal-quench" },
+    "radiative_factor": { "value": [3, 4], "unit": "-", "note": "Aleynikov-Breizman effective-field enhancement Delta_rad" },
+    "E_par_over_E_c_eff": { "value": 280, "unit": "-", "gate": "BR-L2-A10", "note": "ratio against the conservative radiative effective critical field" },
+    "lnLambda": { "value": 15, "unit": "-" },
+    "avalanche_efoldings": { "value": [20, 39], "unit": "-", "gate": "BR-L2-A10", "note": "N = integral dt/tau_a; gain e^20 to e^39" },
+    "f_RE": { "value": 0.70, "unit": "I_p", "gate": "BR-L2-A10", "note": "runaway-beam fraction of plasma current" },
+    "I_RE_MA": { "value": 6.8, "unit": "MA", "gate": "BR-L2-A10", "note": "0.70 x 9.66 MA" }
+  },
+  "electromagnetic_loads": {
+    "f_h": { "value": 0.35, "unit": "I_p", "gate": "BR-L2-A10", "note": "halo-current fraction" },
+    "I_h_MA": { "value": 3.38, "unit": "MA", "gate": "BR-L2-A10", "note": "0.35 x 9.66 MA" },
+    "B_phi_outboard_T": { "value": 5, "unit": "T", "note": "outboard toroidal field at the wall" },
+    "line_force_MN_per_m": { "value": 17, "unit": "MN/m", "gate": "BR-L2-A10", "note": "representative outboard line force I_h B_phi" }
+  },
+  "parameter_sweep": {
+    "T_e_range_eV": [3, 30],
+    "Z_eff_range": [1, 3],
+    "random_seed": 20260726,
+    "gate": "BR-L2-A10"
+  },
+  "equilibrium_basis": {
+    "grid": "129x129",
+    "gs_residual_below": 1e-3,
+    "code": "FreeGS -> NIMROD (nimeq)",
+    "gate": "BR-L2-A10",
+    "note": "config-22021 free-boundary state; NIMROD reads I_p 9.62 MA on the same g-file"
+  },
+  "mitigation_requirement": {
+    "statement": "Shattered-pellet (or equivalent massive-material) disruption mitigation is mandatory, triggered inside the current-quench window.",
+    "gate": "BR-L2-A10",
+    "note": "ITER-baseline approach; safe termination of multi-megaampere runaway beams demonstrated on JET"
+  },
+  "honest_finding": {
+    "verdict": "estimated",
+    "gate": "BR-L2-A10",
+    "note": "reduced-order estimates on a NIMROD-verified free-boundary equilibrium, not a converged dynamic disruption simulation; the converged dynamic current-quench run remained blocked on an equilibrium-initialisation / discrete-force-balance issue. The direction is robust across every model; the precise digits (tau_CQ band, e-folding count, halo peaking) are not final. The owed step is a converged NIMROD / M3D-C1 dynamic disruption with a DREAM-class kinetic runaway module and a self-consistent VDE / halo solve."
+  },
+  "codes": ["FreeGS", "NIMROD", "DREAM", "OpenMC", "M3D-C1", "JOREK", "Rosenbluth-Putvinski avalanche"],
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.22645834",
+    "10.5281/zenodo.22645838",
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "_comment": "KFE-102 frozen public-canon anchor deck (quantum chemistry beyond DFT for low-activation fusion alloys: ADAPT-VQE correlation energies for composition screening with fault-tolerant resource estimates, canonical 2.95). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546944",
+  "supersedes": "10.5281/zenodo.22645929",
+  "canonical_number": "2.95",
+  "kfe_id": "KFE-102",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "1.20",
+    "0.48",
+    "0.05",
+    "0.0022",
+    "0.0037",
+    "0.0008",
+    "0.00003",
+    "0.0475",
+    "2.0550466",
+    "2.0550505",
+    "3.9",
+    "300",
+    "1.6",
+    "238",
+    "2.2",
+    "4.7",
+    "2.9",
+    "10.5281/zenodo.24546944"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. Generic counts (the 24 mHa pool stall, the 4 to 14x depth factor) are too generic for a safe substring match and are omitted or lightly represented in require_present.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "BR-SX-07", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-SX-07", "note": "fusion gain; the breeder has a fuel mission and makes no net-electricity claim"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-SX-07", "note": "fusion power at the design point"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "BR-SX-07", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "BR-SX-07", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "BR-SX-07", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "BR-SX-07", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "BR-SX-07", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "BR-SX-07", "note": "on-axis field"},
+    "centrepost_peak_field": {"value": 16.84, "unit": "T", "gate": "BR-SX-07", "note": "breeder centrepost magnet"}
+  },
+  "adapt_vqe_chemistry": {
+    "chemical_accuracy_target_mHa": {"value": 1.6, "gate": "BR-SX-07", "note": "1 kcal mol^-1"},
+    "adapt_vqe_residual_mHa": {"value": "< 0.05", "gate": "BR-SX-07", "note": "against the correlated CASSCF/CCSD reference, all four 3d-alloy fragments"},
+    "fragments_mHa": {"TiH": 0.0022, "VH_plus": 0.0001, "VH_0": 0.0037, "CrH": 0.0008, "FeH": 0.00003, "CrH_CAS55": 0.0475, "gate": "BR-SX-07"},
+    "dft_xc_spread_mHa": {"value": 300, "note": "density-functional exchange-correlation functional spread the composition screen must contend with", "gate": "BR-SX-07"},
+    "well_posedness_ratio": {"value": "< 2e-4", "note": "epsilon_VQE / Delta_E_xc, with epsilon_VQE measured inside the active space; the fragment-level condition"},
+    "ansatz_depth_vs_uccsd": {"value": "4 to 14x shallower", "unit": "CNOT depth at equal accuracy", "gate": "BR-SX-07"},
+    "small_scale_anchor": {"vqe_Ha": -2.0550466, "exact_Ha": -2.0550505, "residual_Ha": 3.9e-6, "note": "four-qubit hydrogen-like VQE, about 400x inside chemical accuracy", "gate": "KX-L1-A17"},
+    "pool_stall_mHa": {"value": 24, "note": "single-determinant ADAPT pool on the multireference vacancy limit; a kept honest negative", "gate": "BR-SX-07"}
+  },
+  "fault_tolerant_extension": {
+    "alloy_qpe": {"logical_qubits": 238, "toffoli": "1e9", "runtime_days": 12, "throughput": "1 kHz logical-Toffoli", "note": "full-cell electronic-structure phase estimation; a fault-tolerant resource that does not yet exist", "gate": "KX-L3-A2"},
+    "literature_range": {"toffoli": "1e10 to 1e15", "note": "FeMoco/nitrogenase and cytochrome-P450 chemistry resource estimates; this estimate is at the favourable end"}
+  },
+  "offline_kernel_ladder": {
+    "alloy_chemistry_qpe": {"non_clifford": "1e9 Toffoli", "note": "the most tractable offline kernel", "gate": "BR-SX-07"},
+    "equilibrium_linear_solve": {"t_gates": "1e17", "note": "Harrow-Hassidim-Lloyd-class, read-in and read-out counted; a boundary, not a route", "gate": "KX-L3"},
+    "qubo_scheduling": {"t_gates": "1e19 to 1e23", "note": "operations/design scheduling; no measured advantage against classical simulated annealing", "gate": "BR-SX-06"}
+  },
+  "classical_frontier": {
+    "mps_L2_error": {"rank4": 4.7e-3, "rank8": 2.9e-6, "rank16": 2.2e-10, "gate": "KX-L1-A16"},
+    "mps_storage_fraction_rank8": {"value": 0.19, "note": "the classical tensor-network baseline any near-term quantum-advantage claim must beat"}
+  },
+  "candidate_space": {
+    "mlip_prescreen_compositions": {"value": "about 3,000", "note": "CHGNet machine-learning-interatomic-potential pre-screen of the candidate alloy space", "gate": "BR-SX-07"}
+  }
+}

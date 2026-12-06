@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="296bb5eff3bcd5e9">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner: Black-Start, Microgrid Load-Following, and the Lunar-Gated He-3 Symbiosis, Kronos Fusion Energy</title>
+<meta name="description" content="Aegis is the Kronos D–³He tandem-mirror burner packaged as a fixed, hardened installation. Because its reaction is largely neutron-lean and its output is taken from an electrostatic direct energy converter rather than a steam cycle, it is well matched to grid-forming, islanded operation. At the frozen operating point (Q_E 1.318, neutron fraction 5.44 percent, eta_DEC 0.70 (design basis; 0.49 floor)) the net output is near-linear in central-cell length, +104.2 / +850.0 / +2831.9 MWe at 55 / 440 / 1400 m, at a first-wall load of only 1.17 MW per square metre. A millisecond DEC trim gives a 0 to 104 MWe islanded load-following depth, a 246 MWe / 1.1 MWh buffer bridges the 8 s plasma lag, an 18.4 MWh store cold-starts the plant, and one year of autonomy is a roughly 1 t package. A breeder–burner helium-3 symbiosis seeds the fuel; burn-lean removes 60 percent of the neutron power for about 4 percent of fusion power; fleet-scale helium-3 is the one gated input, met from lunar supply. Burner (Aegis). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner, Kronos Fusion Energy">
+<meta property="og:description" content="A grid-independent fixed installation: net output near-linear in central-cell length (+104.2 to +2831.9 MWe), a 0 to 104 MWe islanded load-following depth with a millisecond DEC trim, an 18.4 MWh black-start store, a roughly 1 t one-year fuel package, and a breeder–burner helium-3 symbiosis with one gated input, lunar-supplied helium-3.">
+<meta property="og:image" content="KFE-072_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner: Black-Start, Microgrid Load-Following, and the Lunar-Gated He-3 Symbiosis">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546888">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546888">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Tandem mirror; Islanded operation; Microgrid load-following; Grid-forming power; Black-start; Direct energy conversion; Helium-3 fuel cycle; Breeder-burner symbiosis; Burn-lean neutron suppression; Forward-base power; D-3He fuel cycle; Low-neutron fusion; Fuel autonomy; Control-barrier function">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner: Black-Start, Microgrid Load-Following, and the Lunar-Gated He-3 Symbiosis",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546888",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h3m2 0h2m3 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m4 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m4 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m2 0h2m1 0h1m3 0h1m-21 1h1m2 0h6m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-29 1h6m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m2 0h2m1 0h2m-28 1h1m2 0h1m1 0h4m1 0h2m2 0h3m1 0h1m3 0h2m2 0h1m-27 1h1m1 0h1m2 0h1m1 0h1m3 0h1m5 0h2m1 0h2m3 0h1m2 0h1m-25 1h1m1 0h4m1 0h5m3 0h1m2 0h2m4 0h1m-29 1h1m2 0h1m4 0h1m1 0h1m1 0h4m2 0h1m1 0h3m1 0h5m-23 1h3m3 0h2m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m-26 1h1m5 0h3m2 0h1m4 0h1m6 0h1m1 0h1m-27 1h6m1 0h2m3 0h3m2 0h2m2 0h1m1 0h1m-26 1h2m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m4 0h1m1 0h2m-28 1h2m2 0h1m1 0h1m1 0h3m4 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h2m2 0h2m1 0h1m2 0h1m3 0h2m2 0h6m1 0h2m-27 1h2m4 0h2m3 0h5m1 0h1m1 0h9m-20 1h1m1 0h2m2 0h7m3 0h2m-26 1h7m1 0h1m1 0h2m2 0h2m3 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m7 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m4 0h2m5 0h1m1 0h1m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Burner (Aegis) · Islanded forward-base operation</div>
+  <h1 class="cover-title">Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.65</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546888</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Burner (Aegis) · Islanded forward-base operation</div>
+  <h1 class="title">Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner</h1>
+  <p class="claim">A fixed installation must form its own grid and run a long endurance on a small, self-carried fuel charge,
+    without a grid tie and without a steady fuel convoy. Aegis is the Kronos D–³He tandem-mirror burner packaged as that
+    installation.
+    <em>Because its reaction is largely neutron-lean and its output is taken from an electrostatic direct energy
+    converter (DEC) rather than a steam cycle, it is unusually well matched to grid-forming, islanded service. At the
+    frozen operating point (Q<sub>E</sub> = 1.318, neutron fraction f<sub>n</sub> = 5.44 percent, &#951;<sub>DEC</sub> =
+    0.70 (design basis; 0.49 floor)) the net electric output is near-linear in central-cell length, +104.2, +850.0 and +2831.9 MWe at 55, 440 and
+    1400 m, at a first-wall load of only q<sub>wall</sub> = 1.17 MW&#8201;m<sup>&#8722;2</sup>. Grid-independence closes
+    end to end: a millisecond-class DEC trim gives a 0 to 104 MWe islanded load-following depth, a 246 MWe / 1.1 MWh
+    buffer bridges the 8 s plasma-response lag under a certified stability bound, an 18.4 MWh black-start store
+    cold-starts the plant, and one year of autonomy is a roughly 1 t package (21.3 kg He-3 plus 30 kg D). The fuel closes
+    a breeder&#8211;burner helium-3 symbiosis, a burn-lean mode removes 60.0 percent of the neutron power for about 4
+    percent of fusion power, and fleet-scale helium-3 is the one gated input, met from lunar supply on a late-2030s
+    schedule.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge burner">Burner · Aegis</span>
+    <span class="badge burner">D–³He tandem mirror · neutron-lean</span>
+    <span class="badge cross">Grid-independent · islanded</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.65</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546888</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645862</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the machine is a neutron-lean D-3He tandem mirror whose charged power, about 95 percent of the fusion output, is taken electrostatically by a multi-stage direct energy converter at efficiency 0.49 onto a DC bus, with no rotating thermal mass in the primary electrical path; the lever is that electrostatic recovery, which has no thermal time constant, so the collector current trims at power-electronics speed, and a linear central cell whose length is chosen to set the power class; and the result is a grid-independent installation with a 0 to 104 megawatt-electric islanded load-following depth, a 246 megawatt-electric and 1.1 megawatt-hour buffer, an 18.4 megawatt-hour black-start store, a roughly one tonne one-year fuel package, and one gated input, fleet-scale helium-3 met from lunar supply.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the machine -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE MACHINE · NEUTRON-LEAN</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="16" y1="64" x2="150" y2="64" stroke="#9aa6b6" stroke-width="1"/>
+          <!-- central cell -->
+          <rect x="52" y="50" width="62" height="28" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="83" y="67" text-anchor="middle" class="lbl" font-size="8">central cell</text>
+          <!-- plug coils -->
+          <circle cx="36" cy="64" r="8" fill="#fdeef7" stroke="var(--plasma)"/>
+          <circle cx="130" cy="64" r="8" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="83" y="92" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">26.49 T plugs</text>
+          <!-- DEC + bus -->
+          <path d="M150 64 L164 54 M150 64 L164 74" stroke="var(--kfe-gold)" stroke-width="1.6" fill="none"/>
+          <rect x="166" y="48" width="54" height="32" rx="4" fill="#f7efdb" stroke="#e6d4a6"/>
+          <text x="193" y="61" text-anchor="middle" class="lbl" font-size="7.5">DEC</text>
+          <text x="193" y="72" text-anchor="middle" class="val" font-size="8" fill="#8a6a1e">&#951; 0.49</text>
+          <text x="20" y="112" class="lbl" font-size="8.5">charged fraction 1 &#8722; f_n = 94.6%</text>
+          <text x="20" y="126" class="lbl" font-size="8.5">D–³He proton 14.68 MeV, direct-</text>
+          <text x="20" y="136" class="lbl" font-size="8.5">converted onto a DC bus</text>
+          <line x1="16" y1="146" x2="220" y2="146" class="limline"/>
+          <rect x="16" y="156" width="204" height="44" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="118" y="173" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">f_n 5.44% neutrons only</text>
+          <text x="118" y="189" text-anchor="middle" class="lbl" font-size="8">no steam cycle in the electrical path</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the lever -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE LEVER · NO THERMAL TIME CONSTANT</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="22" width="200" height="30" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="36" text-anchor="middle" class="lbl" font-size="8.5">electrostatic recovery, not a turbine</text>
+          <text x="116" y="47" text-anchor="middle" class="lbl" font-size="7.5">no rotating thermal mass on the bus</text>
+          <path d="M116 52 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="30" y="64" width="172" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="80" text-anchor="middle" class="lbl" font-size="8">collector-current trim at ms speed</text>
+          <path d="M116 90 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="30" y="102" width="172" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="118" text-anchor="middle" class="lbl" font-size="8">deep, fast islanded load-following</text>
+          <path d="M116 128 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="40" y="140" width="152" height="46" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="116" y="157" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">linear central cell</text>
+          <text x="116" y="170" text-anchor="middle" class="lbl" font-size="8">P_net &#8776; 1.86 L^1.02; one archetype</text>
+          <text x="116" y="181" text-anchor="middle" class="lbl" font-size="8">spans base to utility scale</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · A GRID-INDEPENDENT PLANT</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="208" height="30" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="33" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">forms and holds its own grid</text>
+          <text x="120" y="45" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">0 to 104 MWe load-following</text>
+          <text x="16" y="70" class="lbl" font-size="9">buffer <tspan class="val" fill="#1e3a6a">246 MWe / 1.1 MWh</tspan></text>
+          <text x="16" y="86" class="lbl" font-size="9">black-start <tspan class="val" fill="#1e3a6a">18.4 MWh store</tspan></text>
+          <text x="16" y="102" class="lbl" font-size="9">one-year fuel <tspan class="val" fill="#1e3a6a">~1 t package</tspan></text>
+          <text x="16" y="118" class="lbl" font-size="9">burn-lean <tspan class="val" fill="#1e3a6a">234 to 93.5 MW</tspan></text>
+          <line x1="16" y1="130" x2="224" y2="130" class="limline"/>
+          <text x="16" y="148" class="lbl" font-size="8.5" fill="#9b2f6e">one gated input</text>
+          <rect x="16" y="156" width="208" height="44" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="120" y="172" text-anchor="middle" class="lbl" font-size="8">fleet-scale He-3: 170.2 kg/fpy net</text>
+          <text x="120" y="184" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">~45 to 190 breeders per burner</text>
+          <text x="120" y="195" text-anchor="middle" class="lbl" font-size="8">met from lunar supply, late-2030s</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The islanded case in three steps. The <b>machine</b> is a neutron-lean
+    D–³He tandem mirror: only f<sub>n</sub> = <b>5.44%</b> of the fusion power is carried by neutrons, and the charged
+    majority, principally the <b>14.68 MeV</b> proton, is recovered electrostatically by a multi-stage DEC
+    (&#951;<sub>DEC</sub> = <b>0.49</b>) onto a DC bus, with no steam cycle in the primary electrical path. The
+    <b>lever</b> is that electrostatic recovery: it has no thermal time constant, so the collector current trims at
+    power-electronics speed, and a linear central cell whose length is chosen sets the power class
+    (P<sub>net</sub> &#8776; <b>1.86</b>&#8201;L<sup>1.02</sup>). The <b>result</b> is a grid-independent installation,
+    a <b>0 to 104 MWe</b> islanded load-following depth, a <b>246 MWe / 1.1 MWh</b> buffer, an <b>18.4 MWh</b>
+    black-start store, a roughly <b>1 t</b> one-year fuel package, and one gated input, the fleet-scale helium-3
+    (<b>170.2 kg&#8201;fpy<sup>&#8722;1</sup></b> net) met from lunar supply.
+    <span class="chart-note">Alt text: a three-panel diagram, a neutron-lean tandem-mirror-to-DEC-to-DC-bus schematic;
+    a lever chain from electrostatic recovery with no thermal time constant through a millisecond trim to deep islanded
+    load-following, plus a linear central cell setting the power class; and the result, a grid-independent plant with a 0
+    to 104 MWe load-following depth, a 246 MWe / 1.1 MWh buffer, an 18.4 MWh black-start store, a roughly 1 t fuel
+    package, and one gated input, lunar-supplied helium-3.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A forward base has a hard problem a city power plant does not: it cannot count
+    on a wire from the grid, and it cannot count on fuel trucks arriving. Diesel generators solve the first problem only
+    by making the second one worse, because now a convoy has to keep coming, and that convoy is both a cost and a target.
+    The Kronos burner is built to remove that tail. It runs on a clean fuel, deuterium and helium-3, that gives up almost
+    all of its energy as charged particles rather than neutrons, and it turns those charged particles straight into
+    electricity with no steam, no turbine, and no spinning machinery between the plasma and the wires. That last point is
+    what makes it good at running an island on its own. Because there is no heavy rotating part to speed up or slow down,
+    the plant can follow a changing electrical demand almost instantly, so it can form and hold its own grid. The numbers
+    here answer the fair questions you would ask before trusting such a plant. Can it follow load on its own? Yes, across
+    its full output range, with a small battery buffer covering the few seconds the plasma itself takes to catch up. Can
+    it start from cold with no outside power? Yes, from an on-site store of about eighteen megawatt-hours that it
+    recharges from its own output in normal running. How much fuel does a year take? About a tonne, most of it inert
+    packaging; the thing that actually limits endurance is a slow trickle of makeup helium-3, about half a kilogram a
+    day, not a fuel farm. And where does that helium-3 come from? Partly from the plant itself and from a companion
+    breeder machine that banks it, and at full fleet scale from the Moon, which is the one honest dependency in the whole
+    case and is stated plainly rather than hidden. A separate knob lets the same machine dial its neutron output down by
+    sixty percent for a few percent of its power, which is exactly the freedom a plant near people needs.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Engineering gain (frozen operating point)</td><td>Q<sub>E</sub> = <b>1.318</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Neutron fraction / DEC efficiency</td><td>f<sub>n</sub> = <b>5.44%</b> / &#951;<sub>DEC</sub> = <b>0.70</b> (design basis; 0.49 floor)</td><td>AG-CX-14 · BU-SX-01</td></tr>
+      <tr><td>Net fraction to the bus / proton branch</td><td>1 &#8722; 1/Q<sub>E</sub> = <b>0.241</b> / <b>14.68 MeV</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Net output vs central-cell length</td><td>+<b>104.2</b> / +<b>850.0</b> / +<b>2831.9 MWe</b> at 55 / 440 / 1400 m</td><td>KX-L1-A9</td></tr>
+      <tr><td>First-wall heat load / power density</td><td>q<sub>wall</sub> = <b>1.17</b> MW&#8201;m<sup>&#8722;2</sup> / <b>4.20</b> MW&#8201;m<sup>&#8722;3</sup></td><td>KX-L1-A9</td></tr>
+      <tr><td>Near-linear scaling fit</td><td>P<sub>net</sub> &#8776; <b>1.86</b>&#8201;L<sub>cc</sub><sup><b>1.02</b></sup></td><td>KX-L1-A9</td></tr>
+      <tr><td>Islanded load-following depth</td><td><b>0 to 104 MWe</b>, ms-class DEC trim</td><td>AG-CX-20</td></tr>
+      <tr><td>Plasma-lag bridge buffer / plasma lag</td><td><b>246 MWe</b> / <b>1.1 MWh</b> / &#964;<sub>pl</sub> &#8776; <b>8 s</b></td><td>AG-CX-20</td></tr>
+      <tr><td>Black-start electrical store</td><td>&#8776;<b>18.4 MWh</b> ( = 8.0 / <b>0.435</b> ); &#8776;2.5&#215; the 7.4 MWh reference</td><td>AG-SX-01</td></tr>
+      <tr><td>One-year fuel autonomy (reactive charge)</td><td><b>21.3 kg</b> He-3 + <b>30 kg</b> D (&#8776;1 t)</td><td>AG-L1-A8</td></tr>
+      <tr><td>He-3 makeup / startup charge / storage volume</td><td>&#8776;<b>0.5</b> kg&#8201;day<sup>&#8722;1</sup> / &#8776;<b>0.3</b> g / &lt; <b>0.8</b> m<sup>3</sup></td><td>AG-CX-17 · AG-L1-A6</td></tr>
+      <tr><td>Plug field / companion breeder centrepost (distinct)</td><td><b>26.49 T</b> / <b>16.84 T</b>; e&#966;<sub>c</sub>/T<sub>e</sub> &#8776; <b>2.77</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Breeder banked He-3 / in-plasma co-production</td><td>&#8776;<b>0.9</b> kg&#8201;yr<sup>&#8722;1</sup> / &#8776;<b>154</b> g&#8201;yr<sup>&#8722;1</sup> per unit</td><td>BR-OUT-2 · BR-CX-16</td></tr>
+      <tr><td>Burner recycle / self-bred tritium</td><td>&#8776;<b>18.1%</b> / &#8776;<b>32</b> kg&#8201;fpy<sup>&#8722;1</sup> (31% burned in situ)</td><td>BR-OUT-2 · MV-CX-29</td></tr>
+      <tr><td>Tritium half-life / decay constant</td><td><b>12.32</b> yr / &#955;<sub>T</sub> = <b>0.0563</b> yr<sup>&#8722;1</sup></td><td>BR-OUT-2</td></tr>
+      <tr><td>Burn-lean neutron trade</td><td><b>234</b> &#8594; <b>93.5 MW</b> ( <b>60.0%</b> removed, &#8776;4% of fusion power )</td><td>AG-CX-16</td></tr>
+      <tr><td>Fleet closure (net He-3 demand) / lunar gate</td><td><b>170.2</b> kg&#8201;fpy<sup>&#8722;1</sup> &#8594; &#8776;<b>45 to 190</b> breeders per burner</td><td>BR-OUT-4</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. Two distinct magnets
+    appear: the 26.49 T plug coil of the burner and the separate 16.84 T centrepost of the companion Hyperion breeder.
+    The breeder is a fuel machine and makes no net-electricity claim; the burner (Aegis) is the power machine.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Grid-independence and the Aegis burner</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The formal problem: confinement, direct conversion, and the islanded system</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Methods: the codes and the GPU-HPC campaign</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The islanded operating envelope</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The breeder–burner helium-3 symbiosis</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Benchmarks, the honest gate, and conclusion</span><span class="sn">§6</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#sc-cap">Net-output scaling with central-cell length</a></li>
+  <li><span class="fn">Figure 2</span><a href="#lf-cap">The islanded power path and its two timescales</a></li>
+  <li><span class="fn">Figure 3</span><a href="#bs-cap">Black-start energy audit</a></li>
+  <li><span class="fn">Figure 4</span><a href="#sy-cap">The breeder&amp;#8211;burner helium-3 symbiosis</a></li>
+  <li><span class="fn">Figure 5</span><a href="#bl-cap">Burn-lean neutron suppression</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fl-cap">Fleet closure and the lunar gate</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced power balance, inventory model and dispatch simulation. <b>Honest finding</b> = a real, named gate carried
+  openly, not a completed field demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Net output near-linear in central-cell length
+      <small>At the fixed operating point (Q_E 1.318, q_wall 1.17 MW per square metre, 4.20 MW per cubic metre) the net electric output scales as P_net ~ 1.86 L^1.02, within 2 percent of linear, giving +104.2, +850.0 and +2831.9 MWe at 55, 440 and 1400 m; one archetype spans base-scale directed-energy loads through utility scale (KX-L1-A9)</small></div>
+    <div class="band"><span class="val">Q<sub>E</sub> 1.318 · +104.2 to +2831.9 MWe</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Deep, fast islanded load-following
+      <small>A millisecond-class DEC collector-current trim tracks demand across the full net range, delivering a 0 to 104 MWe islanded load-following depth without violating the burn-stability bound; because the electrostatic converter has no thermal time constant, the depth is set by the converter, not by a steam cycle (AG-CX-20)</small></div>
+    <div class="band"><span class="val">0 to 104 MWe · ms-class trim</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Plasma-lag bridge buffer sized and bounded
+      <small>A 246 MWe / 1.1 MWh buffer bridges the roughly 8 s plasma thermal-response lag; bridging a full-depth step needs about 104 MWe times 8 s, roughly 0.23 MWh, comfortably inside the 1.1 MWh capacity, and the throttle is held inside a control-barrier safe set (AG-CX-20)</small></div>
+    <div class="band"><span class="val">246 MWe / 1.1 MWh · 8 s lag</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Black-start without an external grid
+      <small>An adjudicated electrical store of 18.4 MWh (= 8.0 MWh delivered / wall-plug efficiency 0.435) cold-starts the plant with no grid tie; this is about 2.5 times an earlier 7.4 MWh reference that had counted delivered energy rather than the electrical store, a correction now folded into the sizing basis. The store recharges from the plant's own output (AG-SX-01)</small></div>
+    <div class="band"><span class="val">&#8776;18.4 MWh store</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">One-year fuel autonomy is a roughly 1 t package
+      <small>One year of autonomy is a reactive charge of 21.3 kg helium-3 plus 30 kg deuterium in a roughly 1 t package dominated by inert containment; the binding quantity is a makeup throughput of about 0.5 kg per day, about 18 percent of it offset by in-situ breeding, not storage volume (under 0.8 cubic metres), and the in-vessel startup charge is a trivial 0.3 g (AG-L1-A8, AG-CX-17, AG-L1-A6)</small></div>
+    <div class="band"><span class="val">21.3 kg He-3 + 30 kg D</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A breeder–burner helium-3 symbiosis seeds the fuel
+      <small>The Hyperion breeder banks about 0.9 kg per year of helium-3 per unit through tritium decay (half-life 12.32 yr) and co-produces about 154 g per year in its own plasma; the burner recycles about 18.1 percent of its helium-3 in-machine and self-breeds tritium at about 32 kg per full-power year, 31 percent of it burned in situ (BR-OUT-2, BR-CX-16, MV-CX-29)</small></div>
+    <div class="band"><span class="val">0.9 kg/yr banked · 18.1% recycle</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Burn-lean neutron siting knob
+      <small>Pumping bred tritium before it burns removes the D-T neutron contribution and leaves only the D-D 2.45 MeV floor, dropping the neutron power from 234 MW to 93.5 MW, a 60.0 percent reduction, for a fusion-power cost of only about 4 percent; a fixed installation can thus dial its neutron signature to fit a shielding and permitting envelope with no hardware change (AG-CX-16)</small></div>
+    <div class="band"><span class="val">234 to 93.5 MW (60.0%) for &#8776;4%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The one honest gate: fleet-scale helium-3 supply
+      <small>A plant-scale burner's 170.2 kg per full-power year net helium-3 demand requires about 45 to 190 breeders per burner across the plausible net breeding-ratio range (TBR 1.186 to 1.80), so the indigenous breeder-burner flows seed and partly sustain the loop but do not close it at single-unit scale; fleet-scale helium-3 is lunar-gated on a late-2030s schedule, and near-term units run on bankable, tritium-derived and self-bred helium-3 (BR-OUT-4)</small></div>
+    <div class="band"><span class="val">~45 to 190 breeders/burner, lunar-gated</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The islanded envelope is modelled; the plant-twin demonstration is next
+      <small>The islanded load-following envelope is a modelled, concept-class result built from the frozen envelope parameters; the DEC-trim, buffer-rating and black-start numbers are adjudicated gates, while the full closed-loop demonstration on the plant twin is the next verification step (AG-CX-20)</small></div>
+    <div class="band"><span class="val">closed-loop plant-twin demo is next</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Grid-independence and the Aegis burner</h2>
+<p class="lead">A fixed defense installation and a forward operating base share a constraint that civilian generation does
+  not: the power source cannot assume a grid tie, and cannot assume that fuel will keep arriving. Diesel and JP-8
+  generation solve the first problem only by importing the second, a logistics tail that is both a sustainment burden and
+  a target. A generation asset that runs a long endurance on a small, self-carried fuel charge, and that can form its own
+  grid, removes that tail. This paper asks a narrow, quantitative question: to what extent does the Kronos D–³He
+  tandem-mirror burner, packaged as the fixed <em>Aegis</em> installation, meet that requirement, and what fuel logic
+  supports it? Aegis is adjudicated as a fixed installation, not a mobile platform; the numbers below describe a sited,
+  grid-independent plant.</p>
+
+<p>Two architectural choices make the burner unusually suited to islanded service. First, the fuel is deuterium and
+  helium-3, which at the canonical fuel fraction is about 95 percent charged-particle: only f<sub>n</sub> =
+  <strong>5.44%</strong> of the fusion power emerges as neutrons, so the great majority of the output is carried by
+  charged particles, principally the <strong>14.68 MeV</strong> D–³He proton. Second, that charged power is recovered
+  <em>electrostatically</em> by a multi-stage direct energy converter at efficiency &#951;<sub>DEC</sub> =
+  <strong>0.49</strong>, with no rotating thermal mass between the plasma and the bus. An electrostatic converter has
+  essentially no mechanical time constant; its collector current can be trimmed at the timescale of the power
+  electronics, which is what makes deep, fast, islanded load-following physically available. A tandem mirror is moreover
+  a <em>linear</em> device whose central cell can be lengthened without changing the confinement physics, so a single
+  archetype spans base-scale directed-energy loads through to utility scale simply by choosing the central-cell length.</p>
+
+<p>The burner physics core, the Q<sub>E</sub> closure, the plug requirement and the mirror confinement, is established in
+  the companion studies and is not re-opened here; this paper adds the islanded operating envelope and the fuel-cycle
+  symbiosis that tie those results into a grid-independent installation. Every quantitative claim traces to a frozen
+  serial in the Kronos Physics De-Risking Register; serial identifiers (for example KX-L1-A9) are given inline
+  so each value is auditable. The de-risking programme spans the whole Kronos line, the breeder and both burners. The
+  breeder (Hyperion) appears in this paper only as the banked tritium-to-helium-3 source of the fuel symbiosis of
+  &sect;5; no net-electricity claim is made for the breeder, which is a separate machine with a fuel mission. The burner
+  (Aegis) is the power machine, and this paper is its islanded-operation slice.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The formal problem: confinement, direct conversion, and the islanded system</h2>
+<p>Grid-independence is credible only if it is posed as a coupled set of governing problems: a plugged tandem-mirror
+  power balance, a direct-conversion net-power model, a microgrid load-following control problem with a stability bound, a
+  black-start energy audit, and a fuel-cycle inventory system. This section states each in turn.</p>
+
+<p><strong>Tandem-mirror confinement and the operating point.</strong> The burner is a linear device: a long, low-field
+  central cell in which the D–³He plasma burns, plugged at each end by a high-field mirror. Two physics quantities set
+  the machine. The first is the magnetic mirror ratio R<sub>m</sub> = B<sub>max</sub>/B<sub>min</sub> and its loss cone,
+  sin&sup2;&#952;<sub>lc</sub> = 1/R<sub>m</sub>, so a particle whose pitch angle at the midplane lies inside
+  &#952;<sub>lc</sub> is unconfined; the <strong>26.49 T</strong> end plugs against a low-field central cell set a large
+  mirror ratio and a narrow loss cone. The second, and the machine's one true gate, is the ambipolar (Boltzmann)
+  confining potential &#966;<sub>c</sub> built by the plug over-density. Balancing the parallel electron flux against the
+  plug potential gives e&#966;<sub>c</sub>/T<sub>e</sub> &#8776; ln(n<sub>plug</sub>/n<sub>cell</sub>), and the frozen
+  design specifies a plug/cell density ratio of about 16, that is e&#966;<sub>c</sub>/T<sub>e</sub> &#8776;
+  <strong>2.77</strong>. Building and holding that potential requires the 26.49 T plug field; this is a distinct magnet
+  from the companion Hyperion breeder's <strong>16.84 T</strong> spherical-tokamak centrepost, and the two must not be
+  conflated. The central-cell ion confinement is then the Pastukhov-Cohen result, enhanced over the bare mirror by the
+  exponential of the normalised potential. The frozen zero-dimensional power balance (Pastukhov-plug, Mode-M) returns the
+  design point Q<sub>E</sub> = <strong>1.318</strong>, f<sub>n</sub> = <strong>5.44%</strong>.</p>
+
+<p><strong>Direct energy conversion and net electric power.</strong> Of the fusion power, a charged fraction
+  1 &#8722; f<sub>n</sub> is available to the electrostatic converter and a neutron fraction f<sub>n</sub> deposits in the
+  blanket. The gross electric power is dominated by the direct channel at &#951;<sub>DEC</sub> = <strong>0.49</strong>,
+  the composite multi-stage efficiency on the charged channel, with a modest thermal recovery on the neutron and radiated
+  power. Writing the recirculating power (plug drive, heating, cryogenics, balance of plant) as P<sub>rec</sub>, the
+  engineering gain and the net output are Q<sub>E</sub> = P<sub>gross</sub>/P<sub>rec</sub> and P<sub>net</sub> =
+  P<sub>gross</sub>(1 &#8722; 1/Q<sub>E</sub>). At Q<sub>E</sub> = 1.318 the net fraction is 1 &#8722; 1/Q<sub>E</sub> =
+  <strong>0.241</strong>: the plant delivers 24.1 percent of its gross electric output to the bus after recirculation.
+  This is the quantity a base actually receives, and the quantity the islanded controller dispatches.</p>
+
+<p><strong>Near-linear scaling of net output with central-cell length.</strong> Because the tandem mirror is linear and
+  the plug hardware is fixed, lengthening the central cell increases the burning volume in proportion, P<sub>fus</sub>
+  &#8733; L<sub>cc</sub>, while the fixed plug recirculation is amortised over a longer cell and the fractional end losses
+  fall slightly with length. The net output is therefore very nearly linear in L<sub>cc</sub>. Fitting the three frozen
+  operating points to a power law gives P<sub>net</sub> &#8776; <strong>1.86</strong>&#8201;L<sub>cc</sub><sup><strong>1.02</strong></sup>
+  (P<sub>net</sub> in MWe, L<sub>cc</sub> in m), an exponent within 2 percent of unity. A single archetype thus spans the
+  tens-of-MW directed-energy and sensor loads of a base (L<sub>cc</sub> = 55 m, <strong>+104.2 MWe</strong>) through
+  utility scale (L<sub>cc</sub> = 1400 m, <strong>+2831.9 MWe</strong>) at a fixed operating point and a fixed first-wall
+  load q<sub>wall</sub> = <strong>1.17</strong> MW&#8201;m<sup>&#8722;2</sup> and power density <strong>4.20</strong>
+  MW&#8201;m<sup>&#8722;3</sup>.</p>
+
+<p><strong>The islanded load-following control problem.</strong> Let the DEC collector-current trim be a fast actuator
+  with a time constant of order a millisecond, let the plasma power respond to the fuelling and heating actuator with a
+  slow lag &#964;<sub>pl</sub> &#8776; <strong>8 s</strong>, and let a buffer supply the difference. The DC-bus power
+  balance the islanded controller must satisfy sets the delivered DEC power plus the buffer power equal to the demand,
+  over the full net range 0 to <strong>104 MWe</strong>. The fast DEC trim tracks demand essentially instantly; the slow
+  plasma follows behind; the buffer supplies the mismatch during the lag. Because the trim is much faster than the plasma
+  lag, the buffer energy required to bridge a full-depth step is of order P<sub>net</sub><sup>max</sup>&#8201;&#964;<sub>pl</sub>
+  &#8776; 104 MWe &#215; 8 s &#8776; 0.23 MWh, comfortably inside the <strong>1.1 MWh</strong> capacity of a buffer rated
+  at <strong>246 MWe</strong>. The plasma throttle is not free: burn stability bounds how fast and how far the fusion
+  power may be driven, which is encoded as a control-barrier-function (CBF) constraint, so that any admissible actuation
+  keeps the state in a forward-invariant safe set. The islanded controller is thus a reference-governor and
+  model-predictive law that dispatches the DEC trim fast and the fuelling slowly subject to that bound, realised as the
+  demonstrated Kronos AI load-following controller behind a certified safety clamp. The resulting load-following depth is
+  the full 0 to 104 MWe net range.</p>
+
+<p><strong>Black-start energy audit.</strong> Cold-starting with no grid requires an on-site electrical store large
+  enough to bring the plant to a self-sustaining burn. The adjudicated audit separates <em>delivered</em> start energy
+  from the <em>electrical store</em> that must hold it: with delivered energy <strong>8.0 MWh</strong> and wall-plug
+  efficiency &#951;<sub>wp</sub> = <strong>0.435</strong>, the store is E<sub>store</sub> = 8.0 / 0.435 =
+  <strong>18.4 MWh</strong>. This is about 2.5 times an earlier <strong>7.4 MWh</strong> reference, which had counted
+  delivered energy rather than the electrical store; the correction is folded into the sizing basis. The store is charged
+  in normal operation from the plant's own output, so black-start capability is a standing property, not a consumable.</p>
+
+<p><strong>The breeder&#8211;burner helium-3 fuel-cycle system.</strong> The burner's fuel is where the two Kronos
+  machines become one system. Tritium beta-decays to helium-3 with half-life <strong>12.32 yr</strong>, that is a decay
+  constant &#955;<sub>T</sub> = ln&#8201;2 / t<sub>1/2</sub> = <strong>0.0563</strong> yr<sup>&#8722;1</sup>. A breeder's
+  banked surplus-tritium reservoir feeds a helium-3 accrual of about <strong>0.9 kg&#8201;yr<sup>&#8722;1</sup></strong>
+  per unit at fleet equilibrium, corresponding to an order-16 kg equilibrium banked-tritium reservoir; each breeder
+  additionally co-produces about <strong>154 g&#8201;yr<sup>&#8722;1</sup></strong> of helium-3 in its own plasma (41 g
+  from the D-D branch, 113 g from prompt tritium decay). On the burner side the in-machine recycle fraction is about
+  <strong>18.1%</strong> and the self-bred tritium rate is about <strong>32 kg&#8201;fpy<sup>&#8722;1</sup></strong>, of
+  which 31 percent is burned in situ and the remainder decays toward helium-3. The burner's <em>net</em> helium-3 demand
+  at plant scale is <strong>170.2 kg&#8201;fpy<sup>&#8722;1</sup></strong>. Closing that demand indigenously from
+  n<sub>br</sub> breeders, each banking a rate S<sub>br</sub>(TBR) per year, requires n<sub>br</sub> =
+  D<sub>net</sub>/S<sub>br</sub>(TBR), which the frozen banking rates do not satisfy at deployable ratios; the loop is
+  seeded and partly sustained indigenously but does not close at single-unit scale (&sect;5).</p>
+
+<p><strong>Burn-lean neutron suppression.</strong> Because the residual neutron output comes from the bred-tritium
+  sub-burn, it can be traded away deliberately. Pumping the bred tritium out before it burns, a burn-lean mode, removes
+  the D-T neutron contribution and leaves only the D-D 2.45 MeV floor: the neutron power falls from <strong>234 MW</strong>
+  to <strong>93.5 MW</strong>, a <strong>60.0%</strong> reduction, at a fusion-power cost of only about 4 percent. This is
+  a real siting knob: a fixed installation near people or sensitive equipment can be run neutron-lean at a small power
+  cost, tightening the shielding and permitting case without changing the machine.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Methods: the codes and the GPU-HPC campaign</h2>
+<p>Every number in this paper is a frozen output of a specific, reproducible computational campaign, and no economic
+  quantity enters the computation. Five model families contribute. A zero-dimensional tandem-mirror <em>power-balance
+  solver</em> (Pastukhov-plug, Mode-M) closes the confinement, direct-conversion and net-power relations
+  self-consistently and returns Q<sub>E</sub>, f<sub>n</sub> and the net-output points of the scaling. The Kronos toolkit
+  <em>fuel-cycle and inventory model</em> integrates the helium-3 and tritium reservoirs. <em>Monte-Carlo neutronics</em>
+  with CAD geometry supplies the neutron fraction, the neutron power, the burn-lean budget and the shielded-housing dose.
+  A <em>tritium-transport model</em> resolves in-vessel retention, permeation and the self-bred-tritium accountancy. And
+  a <em>microgrid dispatch and control simulator</em> integrates the islanded envelope, exercising the AI load-following
+  controller and the black-start sequencer against the plant twin under the certified control-barrier clamp.</p>
+
+<p>The offline multi-physics Monte-Carlo, the twin retraining and the model-discovery pipeline run on a GPU
+  high-performance-computing campaign; no hardware model or vendor is named, and no compute-cost information is part of
+  this record. The reduced-order and analytic layers, the 0-D power balance, the fuel-cycle inventory integration and the
+  microgrid dispatch simulation, run on an in-house computing node, so the fast control-loop evaluation never contends
+  with the training fleet. The 0-D power balance is solved as a fixed point in Q<sub>E</sub> by a damped Newton iteration
+  to a residual below 10<sup>&#8722;6</sup>, and the frozen root is 1.31812, quoted as <strong>1.318</strong>. The stiff
+  fuel-cycle system, spanning the tritium decay time of order 12 yr and the sub-second in-machine recycle time, is
+  integrated with an implicit backward-difference method at relative tolerance 10<sup>&#8722;8</sup>; equilibrium banking
+  rates are read at steady state. The Monte-Carlo neutronics is run to a statistical uncertainty below 1 percent on the
+  integrated neutron power and the tritium-breeding tallies, so f<sub>n</sub> = 5.44 percent and the burn-lean split are
+  converged tallies. The dispatch simulator integrates the first-order plasma lag and the buffer state with an exact
+  zero-order-hold update at a fixed control tick, verified numerically stable when the DEC time constant is much smaller
+  than the tick and the tick much smaller than the plasma lag. Each result is a stamped gate, and its register status,
+  reproduced, revised, or concept-class estimate, is carried with the serial; the figures of this paper are regenerated by
+  a single deposited script from these frozen values.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The islanded operating envelope</h2>
+<p>The central operating result is that net electric output is near-linear in central-cell length, so the same physics
+  core sizes to a base's directed-energy load or to utility scale by geometry alone, at a fixed and modest first-wall
+  load (Figure 1). Table 1 collects the full islanded envelope.</p>
+
+<figure aria-labelledby="sc-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig1scaling"
+         aria-label="A log-log chart of net electric output against central-cell length. Three reproduced points, 104.2 MWe at 55 m, 850.0 MWe at 440 m and 2831.9 MWe at 1400 m, lie on a near-linear power-law fit P_net 1.86 times L to the 1.02, at a fixed first-wall load of 1.17 megawatt per square metre.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Net output is near-linear in central-cell length</text>
+        <text x="20" y="44" class="lbl">net electric output vs central-cell length at the frozen operating point (KX-L1-A9); fit exponent 1.02</text>
+        <!-- axes -->
+        <line x1="90" y1="70" x2="90" y2="300" class="ax"/>
+        <line x1="90" y1="300" x2="710" y2="300" class="ax"/>
+        <!-- x ticks (log: 55, 100, 440, 1000, 1400) mapped -->
+        <text x="150" y="318" text-anchor="middle" class="lbl" font-size="9">55 m</text>
+        <text x="380" y="318" text-anchor="middle" class="lbl" font-size="9">440 m</text>
+        <text x="620" y="318" text-anchor="middle" class="lbl" font-size="9">1400 m</text>
+        <text x="400" y="340" text-anchor="middle" class="lbl">central-cell length L_cc (m, log)</text>
+        <text x="30" y="185" text-anchor="middle" class="lbl" transform="rotate(-90 30 185)">net electric output P_net (MWe, log)</text>
+        <text x="84" y="286" text-anchor="end" class="lbl" font-size="9">100</text>
+        <text x="84" y="196" text-anchor="end" class="lbl" font-size="9">850</text>
+        <text x="84" y="110" text-anchor="end" class="lbl" font-size="9">2832</text>
+        <line x1="90" y1="282" x2="710" y2="282" class="gridline"/>
+        <line x1="90" y1="192" x2="710" y2="192" class="gridline"/>
+        <line x1="90" y1="106" x2="710" y2="106" class="gridline"/>
+        <!-- fit line (through the three points) -->
+        <line x1="110" y1="300" x2="690" y2="92" class="limline"/>
+        <!-- points: (150,284)=104.2@55 ; (380,192)=850@440 ; (620,110)=2831.9@1400 -->
+        <circle cx="150" cy="284" r="8" fill="#12233f"/>
+        <text x="150" y="268" text-anchor="middle" class="val" font-size="9.5" fill="#12233f">+104.2 MWe</text>
+        <circle cx="380" cy="192" r="8" fill="#12233f"/>
+        <text x="392" y="184" class="val" font-size="9.5" fill="#12233f">+850.0 MWe</text>
+        <circle cx="620" cy="110" r="8" fill="#12233f"/>
+        <text x="608" y="100" text-anchor="end" class="val" font-size="9.5" fill="#12233f">+2831.9 MWe</text>
+        <rect x="470" y="248" width="230" height="44" rx="6" fill="#eef1f6" stroke="#c9d2e0"/>
+        <text x="585" y="266" text-anchor="middle" class="lbl" font-size="9">fit  P_net &#8776; 1.86 L^1.02</text>
+        <text x="585" y="281" text-anchor="middle" class="lbl" font-size="8.5">fixed Q_E 1.318; q_wall 1.17 MW/m2</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="sc-cap"><b>Figure 1. Net-output scaling with central-cell length.</b> (KX-L1-A9.) Net electric output
+    against central-cell length on log axes at the frozen operating point. The three reproduced points, <b>+104.2</b>,
+    <b>+850.0</b> and <b>+2831.9 MWe</b> at 55, 440 and 1400 m, lie on a near-linear power-law fit P<sub>net</sub> &#8776;
+    <b>1.86</b>&#8201;L<sup>1.02</sup>, exponent within 2 percent of unity, at a fixed first-wall load q<sub>wall</sub> =
+    <b>1.17</b> MW&#8201;m<sup>&#8722;2</sup>. One archetype spans base-scale loads through utility scale by geometry.
+    <span class="chart-note">Alt text: a log-log chart of net electric output against central-cell length, three points
+    at 55, 440 and 1400 m lying on a near-linear fit with slope close to one.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Islanded / forward-base operating envelope of a fixed Aegis installation. All values are frozen
+  register gates.</caption>
+<thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+<tbody>
+  <tr><td>net output vs cell length</td><td>+104.2 / +850.0 / +2831.9 MWe at 55 / 440 / 1400 m</td><td>KX-L1-A9</td></tr>
+  <tr><td>first-wall heat load / power density</td><td>q<sub>wall</sub> 1.17 MW&#8201;m<sup>&#8722;2</sup> / 4.20 MW&#8201;m<sup>&#8722;3</sup></td><td>KX-L1-A9</td></tr>
+  <tr><td>load-following depth (islanded)</td><td>0 to 104 MWe, ms-class DEC trim</td><td>AG-CX-20</td></tr>
+  <tr><td>plasma-lag bridge buffer</td><td>&#8776;246 MWe / 1.1 MWh (&#964;<sub>pl</sub> &#8776; 8 s)</td><td>AG-CX-20</td></tr>
+  <tr><td>black-start electrical store</td><td>&#8776;18.4 MWh ( = 8.0 / 0.435 )</td><td>AG-SX-01</td></tr>
+  <tr><td>one-year fuel autonomy</td><td>21.3 kg He-3 + 30 kg D (&#8776;1 t)</td><td>AG-L1-A8</td></tr>
+  <tr><td>He-3 makeup throughput</td><td>&#8776;0.5 kg&#8201;day<sup>&#8722;1</sup> per unit</td><td>AG-CX-17</td></tr>
+  <tr><td>in-vessel He-3 startup charge</td><td>&#8776;0.3 g</td><td>AG-CX-17</td></tr>
+  <tr><td>on-site He-3 storage volume</td><td>&lt; 0.8 m<sup>3</sup></td><td>AG-L1-A6</td></tr>
+</tbody></table></div>
+
+<p><strong>Islanded load-following.</strong> The dispatch simulator runs a demand step-down and step-up across the full
+  net range (Figure 2). The DEC delivered power tracks demand within its millisecond trim; the plasma thermal power slews
+  behind it on the roughly 8 s lag; the buffer supplies the transient mismatch, staying well inside its 246 MWe rating
+  and 1.1 MWh capacity. The controller therefore delivers the full 0 to 104 MWe load-following depth without violating
+  the burn-stability bound. There is no rotating thermal machine in the primary electrical path, which is what permits
+  the millisecond trim and the deep, grid-forming load-following.</p>
+
+<figure aria-labelledby="lf-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 820 320" role="img" id="fig2loadfollow"
+         aria-label="A schematic of the islanded power path. Charged power flows from the plasma through the direct energy converter at efficiency 0.49 to a DC bus serving the base loads. A 246 megawatt-electric and 1.1 megawatt-hour buffer bridges the roughly 8 second plasma lag, and an 18.4 megawatt-hour store provides black-start. The direct-energy-converter trim acts in milliseconds while the plasma follows on an 8 second lag, giving a 0 to 104 megawatt-electric load-following depth.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The islanded power path and its two timescales</text>
+        <text x="20" y="44" class="lbl">charged power to a DC bus; buffer bridges the plasma lag; a store cold-starts the plant (AG-CX-20, AG-SX-01)</text>
+        <!-- flow boxes -->
+        <rect x="24" y="78" width="120" height="58" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="84" y="102" text-anchor="middle" class="lbl" font-size="9">plasma</text>
+        <text x="84" y="116" text-anchor="middle" class="lbl" font-size="8">charged 94.6%</text>
+        <text x="84" y="128" text-anchor="middle" class="lbl" font-size="8">lag &#964;_pl &#8776; 8 s</text>
+        <path d="M144 107 H188" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M188 107 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <rect x="190" y="78" width="120" height="58" rx="8" fill="#f7efdb" stroke="#e6d4a6"/>
+        <text x="250" y="100" text-anchor="middle" class="lbl" font-size="9">DEC</text>
+        <text x="250" y="114" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">&#951; 0.49</text>
+        <text x="250" y="127" text-anchor="middle" class="lbl" font-size="8">trim ~ms</text>
+        <path d="M310 107 H354" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M354 107 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <rect x="356" y="78" width="120" height="58" rx="8" fill="#eaf3ec" stroke="#bcd8c2"/>
+        <text x="416" y="100" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">DC bus</text>
+        <text x="416" y="114" text-anchor="middle" class="lbl" font-size="8">base loads</text>
+        <text x="416" y="127" text-anchor="middle" class="lbl" font-size="8">0 to 104 MWe</text>
+        <!-- buffer + store below bus -->
+        <rect x="356" y="170" width="120" height="48" rx="8" fill="#eef1f6" stroke="#c9d2e0"/>
+        <text x="416" y="190" text-anchor="middle" class="lbl" font-size="8.5">buffer</text>
+        <text x="416" y="204" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">246 MWe / 1.1 MWh</text>
+        <path d="M416 170 V140" stroke="#9aa6b6" stroke-width="1.4"/><path d="M416 140 l-4 8 8 0 z" fill="#9aa6b6"/>
+        <rect x="356" y="236" width="120" height="44" rx="8" fill="#fdeef7" stroke="var(--plasma)"/>
+        <text x="416" y="256" text-anchor="middle" class="lbl" font-size="8.5">black-start store</text>
+        <text x="416" y="270" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">18.4 MWh</text>
+        <!-- timescale strip -->
+        <text x="536" y="84" class="lbl" font-weight="700" fill="var(--muted)" font-size="9">TWO TIMESCALES</text>
+        <line x1="540" y1="150" x2="780" y2="150" class="ax"/>
+        <text x="540" y="168" class="lbl" font-size="8">1 ms</text>
+        <text x="660" y="168" text-anchor="middle" class="lbl" font-size="8">0.1 s</text>
+        <text x="780" y="168" text-anchor="end" class="lbl" font-size="8">8 s</text>
+        <rect x="540" y="120" width="26" height="20" rx="3" fill="#f7efdb" stroke="#e6d4a6"/>
+        <text x="553" y="112" text-anchor="middle" class="lbl" font-size="8">DEC trim</text>
+        <rect x="748" y="120" width="32" height="20" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="764" y="112" text-anchor="middle" class="lbl" font-size="8">plasma</text>
+        <path d="M566 130 H744" stroke="#9aa6b6" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <rect x="540" y="196" width="244" height="92" rx="8" fill="var(--panel)" stroke="#c9d2e0"/>
+        <text x="662" y="216" text-anchor="middle" class="lbl" font-size="8.5">the buffer covers the gap between the</text>
+        <text x="662" y="229" text-anchor="middle" class="lbl" font-size="8.5">millisecond DEC trim and the 8 s plasma</text>
+        <text x="662" y="242" text-anchor="middle" class="lbl" font-size="8.5">lag; a full-depth step needs &#8776;0.23 MWh,</text>
+        <text x="662" y="255" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">well inside the 1.1 MWh capacity</text>
+        <text x="662" y="274" text-anchor="middle" class="lbl" font-size="8">throttle held in a control-barrier safe set</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="lf-cap"><b>Figure 2. The islanded power path and its two timescales.</b> <em>(Schematic.)</em> Charged
+    power is direct-converted (&#951;<sub>DEC</sub> = <b>0.49</b>) to a DC bus serving the base loads over the
+    <b>0 to 104 MWe</b> range. A <b>246 MWe / 1.1 MWh</b> buffer bridges the roughly <b>8 s</b> plasma lag, and an
+    <b>18.4 MWh</b> store provides black-start. Because the DEC trims in milliseconds while the plasma follows on the 8 s
+    lag, a full-depth step needs only about 0.23 MWh, well inside the buffer capacity, with the throttle held in a
+    control-barrier safe set (AG-CX-20, AG-SX-01).
+    <span class="chart-note">Alt text: a schematic of the islanded power path, plasma to direct energy converter to DC
+    bus, with a 246 MWe / 1.1 MWh buffer and an 18.4 MWh black-start store, and a timescale strip showing the
+    millisecond DEC trim against the 8 s plasma lag.</span></figcaption>
+</figure>
+
+<p><strong>Black-start.</strong> Figure 3 shows the adjudicated black-start audit: the roughly <strong>18.4 MWh</strong>
+  electrical store is about 2.5 times the earlier delivered-energy reference of 7.4 MWh, a correction now in the sizing
+  basis. The store cold-starts the plant with no external grid and is recharged from the plant's own output in normal
+  service, so it is a standing property rather than a consumable.</p>
+
+<figure aria-labelledby="bs-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 680 320" role="img" id="fig3blackstart"
+         aria-label="A bar chart of three energies. Delivered start energy 8.0 megawatt-hours, an earlier reference of 7.4 megawatt-hours, and the required electrical store of 18.4 megawatt-hours, which is the delivered energy divided by the wall-plug efficiency 0.435 and about 2.5 times the earlier reference.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Black-start: the electrical store, not the delivered energy</text>
+        <text x="20" y="44" class="lbl">E_store = E_deliv / eta_wp = 8.0 / 0.435 &#8776; 18.4 MWh (AG-SX-01)</text>
+        <line x1="150" y1="70" x2="150" y2="276" class="ax"/>
+        <line x1="150" y1="276" x2="650" y2="276" class="ax"/>
+        <text x="146" y="280" text-anchor="end" class="lbl" font-size="9">0</text>
+        <text x="146" y="211" text-anchor="end" class="lbl" font-size="9">8</text>
+        <text x="146" y="146" text-anchor="end" class="lbl" font-size="9">15</text>
+        <text x="146" y="103" text-anchor="end" class="lbl" font-size="9">20</text>
+        <line x1="150" y1="211" x2="650" y2="211" class="gridline"/>
+        <line x1="150" y1="146" x2="650" y2="146" class="gridline"/>
+        <text x="400" y="306" text-anchor="middle" class="lbl">energy (MWh)</text>
+        <!-- scale: 0 at y=276, 20 at y=103 -> 8.65 px per MWh -->
+        <rect x="200" y="212.1" width="90" height="63.9" rx="3" fill="#8ba6c8"/>
+        <text x="245" y="204" text-anchor="middle" class="val" font-size="10" fill="#12233f">8.0</text>
+        <text x="245" y="292" text-anchor="middle" class="lbl" font-size="8.5">delivered</text>
+        <rect x="330" y="212.1" width="90" height="63.9" rx="3" fill="#c6d3e6"/>
+        <text x="375" y="204" text-anchor="middle" class="val" font-size="10" fill="#1b2431">7.4</text>
+        <text x="375" y="292" text-anchor="middle" class="lbl" font-size="8.5">earlier reference</text>
+        <rect x="460" y="116.9" width="90" height="159.1" rx="3" fill="#2f7a44"/>
+        <text x="505" y="109" text-anchor="middle" class="val" font-size="10.5" fill="#2f6b43">18.4</text>
+        <text x="505" y="292" text-anchor="middle" class="lbl" font-size="8.5">electrical store</text>
+        <path d="M505 70 v16" stroke="var(--plasma)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="560" y="130" class="lbl" font-size="8.5" fill="#9b2f6e">&#8776;2.5&#215; the</text>
+        <text x="560" y="142" class="lbl" font-size="8.5" fill="#9b2f6e">earlier reference</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="bs-cap"><b>Figure 3. Black-start energy audit.</b> (AG-SX-01.) The required electrical store is the
+    delivered start energy divided by the wall-plug efficiency, <b>8.0</b> / <b>0.435</b> &#8776; <b>18.4 MWh</b>, about
+    2.5 times the earlier <b>7.4 MWh</b> reference that had counted delivered energy. The store cold-starts the plant with
+    no grid and recharges from its own output.
+    <span class="chart-note">Alt text: a bar chart of three energies, delivered 8.0 MWh, earlier reference 7.4 MWh, and
+    the required electrical store 18.4 MWh.</span></figcaption>
+</figure>
+
+<p><strong>Fuel autonomy.</strong> One year of autonomy is a reactive charge of <strong>21.3 kg</strong> helium-3 plus
+  <strong>30 kg</strong> deuterium, a roughly <strong>1 t</strong> package dominated by inert containment; the in-vessel
+  startup charge is a trivial <strong>0.3 g</strong>. The endurance-limiting quantity is therefore not on-site storage
+  volume (under <strong>0.8 m<sup>3</sup></strong>) but makeup throughput, about <strong>0.5 kg&#8201;day<sup>&#8722;1</sup></strong>
+  per unit, roughly 18 percent of which is offset by in-situ breeding. A base's endurance is set by the resupply cadence
+  of a small, dense package, not by a fuel farm.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The breeder–burner helium-3 symbiosis</h2>
+<p>The fuel closes a symbiosis between the two Kronos machines (Figure 4, Table 2). The Hyperion breeder banks about
+  <strong>0.9 kg&#8201;yr<sup>&#8722;1</sup></strong> of helium-3 per unit through tritium decay, against a US domestic
+  flow of order 1 to 2 kg&#8201;yr<sup>&#8722;1</sup>, and co-produces a further about <strong>154 g&#8201;yr<sup>&#8722;1</sup></strong>
+  in its own plasma. The burner is not a passive consumer: it recycles about <strong>18.1%</strong> of its helium-3
+  in-machine and self-breeds tritium at about <strong>32 kg&#8201;fpy<sup>&#8722;1</sup></strong>, of which about 31
+  percent is burned in situ. The choice of D–³He at the canonical fuel fraction is itself an optimum: it roughly halves
+  the neutron fraction relative to catalyzed D-D (5.44 percent against about 9.5 percent).</p>
+
+<figure aria-labelledby="sy-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig4symbiosis"
+         aria-label="A horizontal log-axis bar chart of helium-3 and tritium flows in the breeder-burner loop. The breeder co-produces 154 grams per year of helium-3 and banks 0.9 kilograms per year; the burner self-breeds 32 kilograms per full-power year of tritium against a burner net helium-3 demand of 170.2 kilograms per full-power year.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Indigenous helium-3 and tritium flows (log axis)</text>
+        <text x="20" y="44" class="lbl">breeder (Hyperion) banks and co-produces; burner (Aegis) recycles and self-breeds (BR-OUT-2, BR-CX-16, MV-CX-29, BR-OUT-4)</text>
+        <line x1="250" y1="66" x2="250" y2="250" class="ax"/>
+        <line x1="250" y1="250" x2="720" y2="250" class="ax"/>
+        <!-- log ticks: 0.1, 1, 10, 100 kg/yr mapped 250..720 -->
+        <text x="250" y="266" text-anchor="middle" class="lbl" font-size="8.5">0.1</text>
+        <text x="407" y="266" text-anchor="middle" class="lbl" font-size="8.5">1</text>
+        <text x="563" y="266" text-anchor="middle" class="lbl" font-size="8.5">10</text>
+        <text x="720" y="266" text-anchor="middle" class="lbl" font-size="8.5">100</text>
+        <text x="485" y="286" text-anchor="middle" class="lbl">flow (kg/yr; tritium in kg/fpy, log)</text>
+        <!-- bars: x0=250 ; px per decade=156.6 ; val->x = 250 + (log10(v)+1)*156.6 -->
+        <!-- 154 g/yr = 0.154 -> x=250+(log10(0.154)+1)*156.6=250+(0.1875)*156.6=279 -->
+        <rect x="250" y="78" width="29" height="26" rx="3" fill="#b8882e"/>
+        <text x="285" y="96" class="val" font-size="9" fill="#8a6a1e">154 g/yr breeder co-production</text>
+        <!-- 0.9 -> x=250+(log10(0.9)+1)*156.6=250+(0.954)*156.6=399 -->
+        <rect x="250" y="116" width="149" height="26" rx="3" fill="#b8882e"/>
+        <text x="405" y="134" class="val" font-size="9" fill="#8a6a1e">0.9 kg/yr breeder banked He-3</text>
+        <!-- 32 -> x=250+(log10(32)+1)*156.6=250+(2.505)*156.6=642 -->
+        <rect x="250" y="154" width="392" height="26" rx="3" fill="#1e3a6a"/>
+        <text x="636" y="172" text-anchor="end" class="val" font-size="9" fill="#fff">32 kg/fpy self-bred tritium</text>
+        <!-- 170.2 -> x=250+(log10(170.2)+1)*156.6=250+(3.231)*156.6=756 -> clip to 712 -->
+        <rect x="250" y="192" width="462" height="26" rx="3" fill="#12233f"/>
+        <text x="706" y="210" text-anchor="end" class="val" font-size="9" fill="#fff">170.2 kg/fpy burner net demand</text>
+        <text x="256" y="238" class="lbl" font-size="8">gold = breeder (Hyperion), a fuel machine &#183; navy = burner (Aegis), the power machine</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="sy-cap"><b>Figure 4. The breeder&#8211;burner helium-3 symbiosis.</b> (BR-OUT-2, BR-CX-16, MV-CX-29,
+    BR-OUT-4.) Indigenous flows on a log axis: the breeder banks <b>0.9 kg&#8201;yr<sup>&#8722;1</sup></b> of helium-3 and
+    co-produces <b>154 g&#8201;yr<sup>&#8722;1</sup></b>; the burner self-breeds <b>32 kg&#8201;fpy<sup>&#8722;1</sup></b>
+    of tritium and recycles about <b>18.1%</b> of its helium-3 in-machine, against a burner net helium-3 demand of
+    <b>170.2 kg&#8201;fpy<sup>&#8722;1</sup></b>. The indigenous flows seed the loop but do not close it at single-unit
+    scale.
+    <span class="chart-note">Alt text: a horizontal log-axis bar chart of helium-3 and tritium flows, breeder
+    co-production 154 g/yr, breeder banked 0.9 kg/yr, burner self-bred tritium 32 kg/fpy, and the burner net helium-3
+    demand 170.2 kg/fpy.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Indigenous helium-3 and tritium flows in the breeder&#8211;burner loop. Fleet-scale demand is met from
+  lunar supply on a late-2030s schedule (BR-OUT-4).</caption>
+<thead><tr><th>Flow</th><th>Value</th><th>Gate</th></tr></thead>
+<tbody>
+  <tr><td>breeder banked He-3 (equilibrium)</td><td>&#8776;0.9 kg&#8201;yr<sup>&#8722;1</sup> per unit</td><td>BR-OUT-2</td></tr>
+  <tr><td>breeder in-plasma He-3 co-production</td><td>&#8776;154 g&#8201;yr<sup>&#8722;1</sup> per unit</td><td>BR-CX-16</td></tr>
+  <tr><td>burner in-machine He-3 recycle</td><td>&#8776;18.1%</td><td>BR-OUT-2</td></tr>
+  <tr><td>burner self-bred tritium</td><td>&#8776;32 kg&#8201;fpy<sup>&#8722;1</sup> (31% burned in situ)</td><td>MV-CX-29</td></tr>
+  <tr><td>burner net He-3 demand (plant scale)</td><td>170.2 kg&#8201;fpy<sup>&#8722;1</sup></td><td>BR-OUT-4</td></tr>
+</tbody></table></div>
+
+<p><strong>The burn-lean siting knob.</strong> Figure 5 shows the burn-lean trade: pumping bred tritium before it burns
+  strips <strong>60.0%</strong> of the neutron power, from <strong>234 MW</strong> down to the <strong>93.5 MW</strong>
+  D-D 2.45 MeV floor, for a fusion-power cost of only about 4 percent. A fixed installation can thus dial its neutron
+  signature to fit a shielding and permitting envelope without a hardware change, which is exactly the freedom a base or
+  an urban-adjacent site needs.</p>
+
+<figure aria-labelledby="bl-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 680 300" role="img" id="fig5burnlean"
+         aria-label="A bar chart of neutron power in two modes. Standard operation is 234 megawatts; burn-lean is 93.5 megawatts, the D-D 2.45 million-electron-volt floor, a 60.0 percent reduction for about a 4 percent fusion-power cost.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Burn-lean neutron suppression: a siting knob</text>
+        <text x="20" y="44" class="lbl">pump bred tritium before it burns; neutron power 234 to 93.5 MW for &#8776;4% of fusion power (AG-CX-16)</text>
+        <line x1="150" y1="70" x2="150" y2="256" class="ax"/>
+        <line x1="150" y1="256" x2="640" y2="256" class="ax"/>
+        <text x="146" y="260" text-anchor="end" class="lbl" font-size="9">0</text>
+        <text x="146" y="188" text-anchor="end" class="lbl" font-size="9">100</text>
+        <text x="146" y="120" text-anchor="end" class="lbl" font-size="9">200</text>
+        <line x1="150" y1="188" x2="640" y2="188" class="gridline"/>
+        <line x1="150" y1="120" x2="640" y2="120" class="gridline"/>
+        <text x="395" y="286" text-anchor="middle" class="lbl">neutron power P_n (MW)</text>
+        <!-- scale: 0 at 256 ; 200 at 120 -> 0.68 px per MW -->
+        <rect x="220" y="97.9" width="110" height="158.1" rx="3" fill="#1e3a6a"/>
+        <text x="275" y="90" text-anchor="middle" class="val" font-size="11" fill="#1e3a6a">234 MW</text>
+        <text x="275" y="274" text-anchor="middle" class="lbl" font-size="8.5">standard (bred tritium burns)</text>
+        <rect x="430" y="192.4" width="110" height="63.6" rx="3" fill="#2f7a44"/>
+        <text x="485" y="184" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">93.5 MW</text>
+        <text x="485" y="274" text-anchor="middle" class="lbl" font-size="8.5">burn-lean (D-D 2.45 MeV floor)</text>
+        <path d="M330 120 C 380 120, 390 150, 430 180" stroke="#9b2f6e" stroke-width="1.8" fill="none"/>
+        <path d="M430 180 l-9 -2 3 8 z" fill="#9b2f6e"/>
+        <text x="392" y="140" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">60.0% removed</text>
+        <text x="392" y="153" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">for &#8776;4% fusion power</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="bl-cap"><b>Figure 5. Burn-lean neutron suppression.</b> (AG-CX-16.) Pumping bred tritium before it
+    burns drops the neutron power from <b>234 MW</b> to the <b>93.5 MW</b> D-D 2.45 MeV floor, removing <b>60.0%</b> of
+    the neutron power for a fusion-power cost of only about 4 percent. The installation can dial its neutron signature to
+    a shielding and permitting envelope with no hardware change.
+    <span class="chart-note">Alt text: a bar chart of neutron power, 234 MW standard and 93.5 MW burn-lean, with the 60.0
+    percent reduction marked.</span></figcaption>
+</figure>
+
+<p><strong>Fleet closure and the lunar gate.</strong> The indigenous closure is where the honest gate lives (Figure 6). A
+  plant-scale burner's <strong>170.2 kg&#8201;fpy<sup>&#8722;1</sup></strong> net helium-3 demand requires about
+  <strong>45 to 190</strong> breeders per burner across the plausible breeding-ratio range (TBR 1.186 to 1.80). The
+  indigenous flows therefore seed and partly sustain the loop but do not close it at deployable ratios; fleet-scale
+  helium-3 is lunar-gated on a late-2030s schedule, consistent with the strategic-supply canon. Near-term units run on
+  bankable, tritium-derived and self-bred helium-3.</p>
+
+<figure aria-labelledby="fl-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 700 340" role="img" id="fig6fleet"
+         aria-label="A line chart of breeders required per burner against the breeder net tritium-breeding ratio, falling from 191 at a ratio of 1.186, through 105 at 1.34, to 45 at 1.80. A shaded band marks that the indigenous loop does not close at single-unit scale, so fleet-scale helium-3 is lunar-gated.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Fleet closure: breeders per burner vs breeding ratio</text>
+        <text x="20" y="44" class="lbl">to meet the 170.2 kg/fpy net He-3 demand (BR-OUT-4)</text>
+        <line x1="90" y1="70" x2="90" y2="286" class="ax"/>
+        <line x1="90" y1="286" x2="670" y2="286" class="ax"/>
+        <text x="84" y="290" text-anchor="end" class="lbl" font-size="9">0</text>
+        <text x="84" y="222" text-anchor="end" class="lbl" font-size="9">100</text>
+        <text x="84" y="154" text-anchor="end" class="lbl" font-size="9">200</text>
+        <line x1="90" y1="222" x2="670" y2="222" class="gridline"/>
+        <line x1="90" y1="154" x2="670" y2="154" class="gridline"/>
+        <text x="380" y="316" text-anchor="middle" class="lbl">breeder net tritium-breeding ratio (TBR)</text>
+        <text x="30" y="178" text-anchor="middle" class="lbl" transform="rotate(-90 30 178)">breeders per burner</text>
+        <!-- x: TBR 1.186..1.80 mapped 130..630 ; y: 0..215 mapped 286..140 (0.68 px per unit) -->
+        <!-- 191 -> y=286-191*0.68=156 ; 105 -> y=286-71.4=215 ; 45 -> y=286-30.6=255 -->
+        <!-- x: 1.186->130 ; 1.34->333 ; 1.80->630 -->
+        <polyline points="130,156 333,215 630,255" fill="none" stroke="#12233f" stroke-width="2.2"/>
+        <circle cx="130" cy="156" r="7" fill="#12233f"/>
+        <text x="130" y="146" text-anchor="middle" class="val" font-size="10" fill="#12233f">191</text>
+        <text x="130" y="300" text-anchor="middle" class="lbl" font-size="8.5">TBR 1.186</text>
+        <circle cx="333" cy="215" r="7" fill="#12233f"/>
+        <text x="333" y="205" text-anchor="middle" class="val" font-size="10" fill="#12233f">105</text>
+        <text x="333" y="300" text-anchor="middle" class="lbl" font-size="8.5">TBR 1.34</text>
+        <circle cx="630" cy="255" r="7" fill="#12233f"/>
+        <text x="630" y="245" text-anchor="middle" class="val" font-size="10" fill="#12233f">45</text>
+        <text x="630" y="300" text-anchor="middle" class="lbl" font-size="8.5">TBR 1.80</text>
+        <rect x="360" y="150" width="300" height="56" rx="8" fill="#fdeef7" stroke="var(--plasma)"/>
+        <text x="510" y="170" text-anchor="middle" class="lbl" font-size="8.5">the indigenous loop does not close at</text>
+        <text x="510" y="183" text-anchor="middle" class="lbl" font-size="8.5">single-unit scale; fleet-scale He-3 is</text>
+        <text x="510" y="196" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">lunar-gated, late-2030s schedule</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fl-cap"><b>Figure 6. Fleet closure and the lunar gate.</b> (BR-OUT-4.) Breeders required per burner to
+    meet the <b>170.2 kg&#8201;fpy<sup>&#8722;1</sup></b> net helium-3 demand against the breeder net tritium-breeding
+    ratio, from <b>191</b> at TBR 1.186 through 105 at 1.34 to <b>45</b> at TBR 1.80. The indigenous loop does not close
+    at single-unit scale, so fleet-scale helium-3 is lunar-gated.
+    <span class="chart-note">Alt text: a line chart of breeders required per burner against the breeder net
+    tritium-breeding ratio, falling from 191 at 1.186 to 45 at 1.80.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Benchmarks, the honest gate, and conclusion</h2>
+<p>The islanded case sits within the published literature on each of its strands. The operating point sits in the physics
+  envelope established by the classical tandem-mirror program and revived by the simplified high-gain configuration of
+  Fowler, Moir and Simonen; the ambipolar-potential gate is squarely in the Pastukhov-Cohen regime, and the required plug
+  over-density is specified by the frozen design rather than assumed. The modern experimental context, the HTS
+  axisymmetric mirror and the sustained hot-electron confinement of the gas-dynamic trap, is what makes a high-field
+  plugged mirror credible. On the conversion side, the &#951;<sub>DEC</sub> = 0.49 composite efficiency on the 14.68 MeV
+  proton channel is consistent with the venetian-blind and multi-grid electrostatic converters analysed since Moir and
+  Barr; the operationally decisive point for islanded service is not the peak efficiency but the absence of a thermal
+  time constant, which is what makes the millisecond trim available. The islanded case is posed exactly as a grid-forming
+  microgrid problem, a dispatchable source, an energy buffer sized to the source's slowest actuator, and a black-start
+  store; posing the throttle bound as a control-barrier constraint inside a reference-governor law places the
+  load-following inside a certified safe set, in the same spirit as learned tokamak control but with an explicit
+  forward-invariance guarantee. The strategic reading of the fuel cycle follows Wittenberg, Santarius and Kulcinski:
+  terrestrial helium-3 is scarce, the breeder's banked tritium-derived helium-3 is a strategic co-product rather than a
+  closure mechanism, and fleet-scale demand is met from lunar supply.</p>
+
+<p><strong>The honest gate is carried plainly.</strong> One gate bounds the fleet case: fleet-scale helium-3 supply. The
+  indigenous breeder-burner flows seed and partly sustain the loop but do not close a plant-scale burner's
+  <strong>170.2 kg&#8201;fpy<sup>&#8722;1</sup></strong> net demand at any deployable breeder-to-burner ratio (about 45 to
+  190 breeders per burner across TBR 1.186 to 1.80); closure requires the lunar helium-3 supply on a late-2030s schedule.
+  Near-term units run on bankable, tritium-derived and self-bred helium-3, and the burn-lean mode and the light autonomy
+  package stand independently of the lunar schedule, but the utility-scale fleet case rests on that gated input.
+  Separately, the islanded load-following envelope is a modelled, concept-class result built from the frozen envelope
+  parameters: the DEC-trim, buffer-rating and black-start numbers are adjudicated gates, while the full closed-loop
+  demonstration on the plant twin is the next verification step. The full public gate roster follows; every row is a
+  frozen gate, and the serials resolve in the Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the burner gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="net-output scaling" data-value="2831.9" data-basis="power-class scaling" data-code="toolkit" data-serial="KX-L1-A9"><td>Net-output scaling with length</td><td>+104.2 / +850.0 / +2831.9 MWe at 55 / 440 / 1400 m; q<sub>wall</sub> 1.17 MW&#8201;m<sup>&#8722;2</sup>; fit 1.86 L^1.02</td><td>near-linear in central-cell length at a fixed operating point</td><td>KRONOS_TOOLKIT</td><td>KX-L1-A9</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="frozen operating point" data-value="1.318" data-basis="0-d power balance" data-code="toolkit" data-serial="BU-L1-A1"><td>Frozen operating point</td><td>Q<sub>E</sub> 1.318 · net fraction 1 &#8722; 1/Q<sub>E</sub> 0.241 · &#951;<sub>DEC</sub> 0.70 (design basis; 0.49 floor) · plug 26.49 T</td><td>Pastukhov-plug 0-D balance; damped-Newton root 1.31812</td><td>KRONOS_TOOLKIT</td><td>BU-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="neutron fraction" data-value="5.44" data-basis="fuel fraction" data-code="openmc" data-serial="AG-CX-14"><td>Neutron fraction (fuel-fraction optimum)</td><td>f<sub>n</sub> 5.44% at the canonical D–³He fraction; about half the catalyzed D-D value</td><td>Monte-Carlo neutronics; converged tally below 1%</td><td>Monte-Carlo neutronics</td><td>AG-CX-14</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="islanded load-following" data-value="104" data-basis="microgrid dispatch" data-code="dispatch" data-serial="AG-CX-20"><td>Islanded load-following envelope</td><td>0 to 104 MWe depth, ms-class DEC trim; 246 MWe / 1.1 MWh buffer; 8 s plasma lag</td><td>dispatch under a control-barrier clamp; adjudicated envelope</td><td>dispatch simulator</td><td>AG-CX-20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="black-start store" data-value="18.4" data-basis="energy audit" data-code="toolkit" data-serial="AG-SX-01"><td>Black-start electrical store</td><td>&#8776;18.4 MWh ( = 8.0 / 0.435 ); &#8776;2.5&#215; the earlier 7.4 MWh reference</td><td>adjudicated audit separating delivered energy from the electrical store</td><td>KRONOS_TOOLKIT</td><td>AG-SX-01</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="fuel autonomy" data-value="21.3" data-basis="inventory model" data-code="toolkit" data-serial="AG-L1-A8"><td>One-year fuel autonomy</td><td>21.3 kg He-3 + 30 kg D (&#8776;1 t); startup charge 0.3 g</td><td>reactive charge in a package dominated by inert containment</td><td>KRONOS_TOOLKIT</td><td>AG-L1-A8</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="makeup throughput" data-value="0.5" data-basis="inventory model" data-code="toolkit" data-serial="AG-CX-17"><td>He-3 makeup throughput</td><td>&#8776;0.5 kg&#8201;day<sup>&#8722;1</sup> per unit (the binding quantity), &#8776;18% offset by in-situ breeding</td><td>endurance set by makeup cadence, not storage volume</td><td>KRONOS_TOOLKIT</td><td>AG-CX-17</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="storage volume" data-value="0.8" data-basis="inventory model" data-code="toolkit" data-serial="AG-L1-A6"><td>On-site He-3 storage volume</td><td>&lt; 0.8 m<sup>3</sup></td><td>storage volume is not the binding quantity</td><td>KRONOS_TOOLKIT</td><td>AG-L1-A6</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="breeder banked he-3" data-value="0.9" data-basis="fuel-cycle inventory" data-code="toolkit" data-serial="BR-OUT-2"><td>Breeder banked He-3 and burner recycle</td><td>&#8776;0.9 kg&#8201;yr<sup>&#8722;1</sup> banked per unit; burner recycles &#8776;18.1% in-machine</td><td>stiff BDF integration of the tritium and helium-3 reservoirs</td><td>KRONOS_TOOLKIT</td><td>BR-OUT-2</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="breeder co-production" data-value="154" data-basis="fuel-cycle inventory" data-code="toolkit" data-serial="BR-CX-16"><td>Breeder in-plasma He-3 co-production</td><td>&#8776;154 g&#8201;yr<sup>&#8722;1</sup> per unit (41 g D-D + 113 g prompt decay)</td><td>co-production in the breeder plasma</td><td>KRONOS_TOOLKIT</td><td>BR-CX-16</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="self-bred tritium" data-value="32" data-basis="tritium transport" data-code="festim" data-serial="MV-CX-29"><td>Burner self-bred tritium</td><td>&#8776;32 kg&#8201;fpy<sup>&#8722;1</sup>, 31% burned in situ</td><td>tritium-transport accountancy of in-vessel breeding</td><td>tritium-transport model</td><td>MV-CX-29</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="burn-lean trade" data-value="93.5" data-basis="neutronics" data-code="openmc" data-serial="AG-CX-16"><td>Burn-lean neutron trade</td><td>234 to 93.5 MW (60.0% removed) for &#8776;4% fusion-power cost; a siting knob</td><td>bred tritium pumped before it burns; D-D 2.45 MeV floor</td><td>Monte-Carlo neutronics</td><td>AG-CX-16</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="fleet-scale he-3 supply" data-value="170.2" data-basis="lunar supply" data-code="fuel-cycle" data-serial="BR-OUT-4"><td>Fleet-scale helium-3 supply (the honest gate)</td><td>net demand 170.2 kg&#8201;fpy<sup>&#8722;1</sup> &#8594; &#8776;45 to 190 breeders per burner; does not close at single-unit scale</td><td>lunar-gated on a late-2030s schedule; near-term units run on banked and self-bred He-3</td><td>fuel-cycle inventory</td><td>BR-OUT-4</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="closed-loop demonstration" data-value="plant twin" data-basis="plant-twin demo" data-code="dispatch" data-serial="AG-CX-20"><td>Closed-loop islanded demonstration</td><td>full closed-loop demonstration on the plant twin</td><td>the envelope is a modelled, concept-class result; the demonstration is the next verification step</td><td>dispatch simulator</td><td>AG-CX-20</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the one honest
+  fleet-supply gate and the closed-loop plant-twin demonstration, named openly.</p>
+
+<p>Aegis operates as a grid-independent fixed installation, and the case is quantitative rather than aspirational. At the
+  frozen operating point (Q<sub>E</sub> = <strong>1.318</strong>, f<sub>n</sub> = <strong>5.44%</strong>,
+  &#951;<sub>DEC</sub> = <strong>0.70</strong> (design basis; 0.49 floor)) the net electric output is near-linear in central-cell length,
+  +104.2 / +850.0 / +2831.9 MWe at 55 / 440 / 1400 m, at a first-wall load of 1.17 MW&#8201;m<sup>&#8722;2</sup>.
+  Grid-independence closes end to end: a 0 to 104 MWe millisecond-class islanded load-following depth inside a certified
+  stability bound, a 246 MWe / 1.1 MWh buffer that bridges the 8 s plasma lag, an 18.4 MWh black-start store, and a
+  roughly 1 t one-year fuel package whose binding quantity is a 0.5 kg&#8201;day<sup>&#8722;1</sup> makeup throughput. The
+  fuel closes a breeder&#8211;burner helium-3 symbiosis, breeder-banked tritium decaying to helium-3
+  (&#8776;0.9 kg&#8201;yr<sup>&#8722;1</sup> per unit), about 18 percent in-machine recycle, and
+  &#8776;32 kg&#8201;fpy<sup>&#8722;1</sup> of self-bred tritium, seeded indigenously and scaled from lunar supply, and a
+  burn-lean mode removes 60.0 percent of the neutron power for about 4 percent of fusion power, giving a tunable neutron
+  signature. These properties follow directly from the neutron-lean, direct-conversion, linear-mirror architecture, and
+  together they constitute a defensible, auditable basis for grid-independent fusion power at a fixed installation. No
+  net-electricity claim is made for the breeder (Hyperion), which is a separate machine with a fuel mission; the economics
+  of either machine is reported separately and is not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546872">Velocity-Space Microstability at the DCLC Knee</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546911">A Real-Time Control Suite for a D-3He Tandem-Mirror Burner</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546859">First-Wall Thermomechanics and Fatigue Life of Plasma-Facing Components Under …</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546929">A Real-Time Optimization Backbone for Fusion Plasma Control</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the islanded operation of the Aegis burner at the centre, linking to the de-risking register, the Aegis burner physics core, the direct energy converter, the design-space map, the helium-3 fuel cycle, and the blanket tritium-breeding lever.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f7efdb" stroke="#e6d4a6"/><text x="180" y="14" class="lbl">Aegis</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="40" y="76" class="lbl">DEC</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="76" class="lbl">0-D map</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">He-3</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">islanded</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the burner islanded-operation case:</b> this paper runs the D–³He tandem-mirror burner
+  as a grid-independent fixed installation, showing net output near-linear in length, a deep islanded load-following
+  depth with a certified stability bound, a black-start audit, a light fuel-autonomy package, and a breeder-burner
+  helium-3 symbiosis with one gated input. Its gate serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the burner physics core it
+  operates is the Aegis forward-base burner; the electrostatic converter behind the millisecond trim is the
+  direct-energy-conversion study; the 0-D operating window it dispatches is the design-space map (<a href="https://doi.org/10.5281/zenodo.24546870"><i>Tandem-Mirror Design-Space Mapping</i></a>); the
+  burn-lean siting knob is developed in the neutron-lean siting case; the non-closing, lunar-gated fuel cycle is
+  the helium-3 study (<a href="https://doi.org/10.5281/zenodo.24546848"><i>The D-3He Fuel Cycle Does Not Close Indigenously</i></a>) and the breeding ratios are the blanket tritium-breeding lever (<a href="https://doi.org/10.5281/zenodo.24546825"><i>From Tritium Consumer to Breeding Fleet</i></a>); and the second
+  housing is the MetroVolt interface (<a href="https://doi.org/10.5281/zenodo.24546894"><i>The HVDC-Native Converter-to-Load Interface</i></a>).</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A9 · net-output scaling</span>
+  <span class="gatechip">AG-CX-20 · islanded load-following</span>
+  <span class="gatechip">AG-SX-01 · black-start store</span>
+  <span class="gatechip">AG-L1-A8 / AG-CX-17 · fuel autonomy</span>
+  <span class="gatechip">BR-OUT-2 / BR-CX-16 / MV-CX-29 · He-3 symbiosis</span>
+  <span class="gatechip">AG-CX-16 · burn-lean trade</span>
+  <span class="gatechip">BR-OUT-4 · fleet closure</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The frozen operating point and the net-output scaling come from the Kronos toolkit's 0-D tandem-mirror power-balance
+    solver (Pastukhov-plug, Mode-M), closing the confinement, direct-conversion and net-power relations by a damped Newton
+    iteration. The helium-3 and tritium flows come from the Kronos toolkit fuel-cycle and inventory model, integrated with
+    a stiff backward-difference method. The neutron fraction and the burn-lean budget come from Monte-Carlo neutronics
+    with CAD geometry; the self-bred-tritium accountancy from a tritium-transport model; and the islanded envelope, the
+    load-following depth and the black-start sequence from a microgrid dispatch and control simulator that exercises the
+    AI load-following controller and the black-start sequencer under a certified control-barrier clamp. The offline
+    multi-physics Monte-Carlo and the twin retraining ran on a GPU high-performance-computing campaign; no hardware model
+    or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">0-D tandem-mirror power balance (Mode-M)</span>
+    <span class="codechip">fuel-cycle &amp; inventory model</span>
+    <span class="codechip">Monte-Carlo neutronics (CAD geometry)</span>
+    <span class="codechip">tritium-transport model</span>
+    <span class="codechip">microgrid dispatch &amp; control simulator</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546888">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546888">10.5281/zenodo.24546888</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-072_package/</code>: the frozen public anchors, the net-output scaling, the islanded load-following
+    envelope, the black-start audit, the fuel-autonomy package, the helium-3 symbiosis flows, the burn-lean trade and the
+    fleet closure as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and checksums. The
+    official version of this record is at
+    <a href="https://www.kronosfusionenergy.com/publications/islanded-forward-base-operation-of-the-aegis-d-he-tande.html">kronosfusionenergy.com</a>.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen operating-point and islanded-envelope anchors, each
+    carrying its gate serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX)
+    0-D tandem-mirror power-balance solver (Pastukhov-plug, Mode-M) closing the confinement, direct-conversion and
+    net-power relations by a damped Newton solve (frozen root Q<sub>E</sub> 1.31812, quoted 1.318; net-output scaling
+    +104.2 / +850.0 / +2831.9 MWe); the Kronos toolkit fuel-cycle and inventory model integrated with a stiff
+    backward-difference method (banked He-3 0.9 kg&#8201;yr<sup>&#8722;1</sup>, recycle 18.1%, self-bred tritium
+    32 kg&#8201;fpy<sup>&#8722;1</sup>, net demand 170.2 kg&#8201;fpy<sup>&#8722;1</sup>); Monte-Carlo neutronics with CAD
+    geometry (f<sub>n</sub> 5.44%, burn-lean 234 to 93.5 MW); a tritium-transport model; and a microgrid dispatch and
+    control simulator for the islanded envelope (0 to 104 MWe depth, 246 MWe / 1.1 MWh buffer, 18.4 MWh black-start) under
+    a certified control-barrier clamp. The offline Monte-Carlo and the twin retraining ran on a GPU
+    high-performance-computing campaign, with no hardware model or vendor named and no economic quantity anywhere in the
+    campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-072_package/KFE-072_PROVENANCE.md</code> and <code>KFE-072_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546888">10.5281/zenodo.24546888</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_65_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Islanded Forward-Base Operation of the Aegis D--3He
+               Tandem-Mirror Burner: Black-Start, Microgrid
+               Load-Following, and the Lunar-Gated He-3 Symbiosis}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546888},
+  url       = {https://doi.org/10.5281/zenodo.24546888},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Islanded Forward-Base Operation of the Aegis D-3He Tandem-Mirror
+      Burner: Black-Start, Microgrid Load-Following, and the Lunar-Gated
+      He-3 Symbiosis
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546888
+UR  - https://doi.org/10.5281/zenodo.24546888
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Islanded Forward-Base Operation of the Aegis D-3He Tandem-Mirror
+  Burner: Black-Start, Microgrid Load-Following, and the Lunar-Gated
+  He-3 Symbiosis"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546888"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Aegis Forward-Base Burner: Q_E Closure, Plug Requirement, and Mirror Confinement in an Islanded Low-Neutron D–3He Tandem Mirror.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546742">10.5281/zenodo.24546742</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct Energy Conversion for a D–3He Tandem-Mirror Burner: Recovering Charged-Particle Power Directly Without a Thermal Cycle.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546749">10.5281/zenodo.24546749</a>.</li>
+  <li>P. I. Ford. <i>Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner: The Synchrotron-Limited Operating Point and the Carried-Open Plug Gate.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546884">10.5281/zenodo.24546884</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Neutron-Lean Siting Case for a D–³He Tandem-Mirror Burner: Parasitic D–D/D–T Neutron Budgets, Shielded Housing Dose, and Tritium-Suppressed Operation for Defense and Urban Deployment.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546885">10.5281/zenodo.24546885</a>.</li>
+  <li>P. I. Ford. <i>The D-3He Fuel Cycle Does Not Close Indigenously: Helium-3 Supply, the Lunar Gate on Burner-Scale Fuel, and the Breeder&#x27;s Strategic Co-Product.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546848">10.5281/zenodo.24546848</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>From Tritium Consumer to Breeding Fleet: Net Blanket TBR and the Cross-Library Case for Multi-Unit Tritium Export from a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546825">10.5281/zenodo.24546825</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner: An HVDC-Native Power-Electronics Path with Millisecond Load-Following.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546894">10.5281/zenodo.24546894</a>.</li>
+  <li>D. E. Baldwin and B. G. Logan. Improved tandem mirror fusion reactor. <i>Phys. Rev. Lett.</i> <b>43</b> 1318 (1979). DOI <a href="https://doi.org/10.1103/PhysRevLett.43.1318">10.1103/PhysRevLett.43.1318</a>.</li>
+  <li>R. F. Post. The magnetic mirror approach to fusion. <i>Nucl. Fusion</i> <b>27</b> 1579 (1987). DOI <a href="https://doi.org/10.1088/0029-5515/27/10/001">10.1088/0029-5515/27/10/001</a>.</li>
+  <li>V. P. Pastukhov. Collisional losses of electrons from an adiabatic trap in a plasma with a positive potential. <i>Nucl. Fusion</i> <b>14</b> 3 (1974). DOI <a href="https://doi.org/10.1088/0029-5515/14/1/001">10.1088/0029-5515/14/1/001</a>.</li>
+  <li>R. H. Cohen, M. E. Rensink, T. A. Cutler and A. A. Mirin. Collisional loss of electrostatically confined species in a magnetic mirror. <i>Nucl. Fusion</i> <b>18</b> 1229 (1978). DOI <a href="https://doi.org/10.1088/0029-5515/18/9/005">10.1088/0029-5515/18/9/005</a>.</li>
+  <li>T. K. Fowler, R. W. Moir and T. C. Simonen. A new simpler way to obtain high fusion power gain in tandem mirrors. <i>Nucl. Fusion</i> <b>57</b> 056014 (2017). DOI <a href="https://doi.org/10.1088/1741-4326/aa5e54">10.1088/1741-4326/aa5e54</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023). DOI <a href="https://doi.org/10.1017/S0022377823000806">10.1017/S0022377823000806</a>.</li>
+  <li>P. A. Bagryansky et al. Threefold increase of the bulk electron temperature of plasma discharges in a magnetic mirror device. <i>Phys. Rev. Lett.</i> <b>114</b> 205001 (2015). DOI <a href="https://doi.org/10.1103/PhysRevLett.114.205001">10.1103/PhysRevLett.114.205001</a>.</li>
+  <li>R. W. Moir and W. L. Barr. Venetian-blind direct energy converter for fusion reactors. <i>Nucl. Fusion</i> <b>13</b> 35 (1973). DOI <a href="https://doi.org/10.1088/0029-5515/13/1/005">10.1088/0029-5515/13/1/005</a>.</li>
+  <li>L. J. Wittenberg, J. F. Santarius and G. L. Kulcinski. Lunar source of helium-3 for commercial fusion power. <i>Fusion Technol.</i> <b>10</b> 167 (1986). DOI <a href="https://doi.org/10.13182/FST86-A24972">10.13182/FST86-A24972</a>.</li>
+  <li>L. J. Wittenberg, E. N. Cameron, G. L. Kulcinski et al. A review of helium-3 resources and acquisition for use as fusion fuel. <i>Fusion Technol.</i> <b>21</b> 2230 (1992).</li>
+  <li>N. Hatziargyriou, H. Asano, R. Iravani and C. Marnay. Microgrids. <i>IEEE Power Energy Mag.</i> <b>5</b>(4) 78 (2007). DOI <a href="https://doi.org/10.1109/MPAE.2007.376583">10.1109/MPAE.2007.376583</a>.</li>
+  <li>R. H. Lasseter, Z. Chen and D. Pattabiraman. Grid-forming inverters: a critical asset for the power grid. <i>IEEE J. Emerg. Sel. Topics Power Electron.</i> <b>8</b> 925 (2020). DOI <a href="https://doi.org/10.1109/JESTPE.2019.2959271">10.1109/JESTPE.2019.2959271</a>.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle and P. Tabuada. Control barrier function based quadratic programs for safety critical systems. <i>IEEE Trans. Autom. Control</i> <b>62</b> 3861 (2017). DOI <a href="https://doi.org/10.1109/TAC.2016.2638961">10.1109/TAC.2016.2638961</a>.</li>
+  <li>D. Q. Mayne, J. B. Rawlings, C. V. Rao and P. O. M. Scokaert. Constrained model predictive control: stability and optimality. <i>Automatica</i> <b>36</b> 789 (2000). DOI <a href="https://doi.org/10.1016/S0005-1098(99)00214-9">10.1016/S0005-1098(99)00214-9</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>R. Delaporte-Mathurin et al. Finite element analysis of hydrogen retention in ITER plasma facing components using FESTIM. <i>Nucl. Mater. Energy</i> <b>21</b> 100709 (2019). DOI <a href="https://doi.org/10.1016/j.nme.2019.100709">10.1016/j.nme.2019.100709</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546888">10.5281/zenodo.24546888</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-072_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-072_package/KFE-072_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-072_package/scripts/KFE-072_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: Islanded net electric output against central-cell length at the frozen o</td><td><code>KFE-072_scaling.csv</code></td><td><code>KFE-072_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Black-start energy audit (AG-SX-01)</td><td><code>KFE-072_blackstart.csv</code></td><td><code>KFE-072_make_figures.py</code></td></tr>
+<tr><td>Figure 4: Indigenous helium-3 and tritium flows in the breeder-burner loop on a lo</td><td><code>KFE-072_symbiosis.csv</code></td><td><code>KFE-072_make_figures.py</code></td></tr>
+<tr><td>Figure 5: Burn-lean neutron suppression (AG-CX-16)</td><td><code>KFE-072_burnlean.csv</code></td><td><code>KFE-072_make_figures.py</code></td></tr>
+<tr><td>Figure 6: Fleet closure (BR-OUT-4)</td><td><code>KFE-072_fleet.csv</code></td><td><code>KFE-072_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546742"><div class="t">The Aegis Forward-Base Burner</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546848"><div class="t">Helium-3 Fuel Cycle</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546885"><div class="t">The Neutron-Lean Siting Case</div><div class="ln">Burner</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546888</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b> · <b>0000-0001-5635-4906</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.65</dd>
+    <dt>Title</dt><dd>Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546888</b> · supersedes 10.5281/zenodo.22645862</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-072_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546888</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

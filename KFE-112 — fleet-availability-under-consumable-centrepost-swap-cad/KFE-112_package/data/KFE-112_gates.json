@@ -1,0 +1,61 @@
+{
+  "_comment": "KFE-112 public fleet-availability / RAMI gate roster (canonical 2.105). One object per register serial. Verdicts: 'reproduced' (re-run from frozen inputs and matched) or 'deferred' (a strengthening item named openly, not yet a completed production number). The breeder is a neutron source; capacity factor is a calendar-hours availability metric and no net-electricity claim is made.",
+  "gates": [
+    {
+      "serial": "AG-L1-A3",
+      "machine": "fleet",
+      "layer": "L1",
+      "domain": "availability-rami",
+      "title": "Mission-availability model: the eight-component-class series-system forced availability pinned to the frozen anchors 0.838 / 0.958 / 0.988 (first-of-a-kind to mature) by a single anchor-pinned scalar solve, the planned-outage overlay giving total availability 73.4% / 88.4% / 95.0%, and the calendar-weighted k-of-N coverage functional that sizes the fleet to 4 / 2 / 2 units for 99% baseload (k=1, C_1(4) = 0.9976 at first-of-a-kind) and 6 / 4 / 3 units for the surge duty (k=2). Plasma heating (share 0.215) and power conversion (share 0.200) set the forced-availability floor.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "HX-01",
+      "machine": "fleet",
+      "layer": "HX",
+      "domain": "capacity-factor-monte-carlo",
+      "title": "Post-freeze capacity-factor Monte-Carlo: an event-driven alternating-renewal simulation over the eight classes (M = 20,000 mission-years per scenario, seeded) recovers forced availabilities 0.833 / 0.957 / 0.988, agreeing with the analytic series product to better than 0.5 percentage points, and resolves the annual capacity-factor tenth-to-ninetieth percentile band at 68-78% / 86-90% / 94-96%. The running mean converges onto the frozen anchors with the standard M^-1/2 law.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "BR-L1-A1",
+      "machine": "breeder",
+      "layer": "L1",
+      "domain": "design-point",
+      "title": "Frozen reduced-order 0-D power and particle balance at the operating point that parameterises the fleet model: P_fus 85.04 MW, Q 3.076, I_p 9.66 MA, B_0 8.0 T, centrepost peak field 16.84 T, R_0 1.20 m, aspect ratio 2.5, delta -0.30, kappa 2.0. The source strength and burn rate fix the neutron loading of every subsystem.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "BR-L1-A13b",
+      "machine": "breeder",
+      "layer": "L1",
+      "domain": "centrepost-shield-trade",
+      "title": "Consumable-centrepost life versus inboard tungsten-carbide shield thickness from three-dimensional Monte-Carlo neutron transport: as the shield grows from 0 to 45 cm the fast fluence (E > 0.1 MeV) falls from 2.9e25 to 1.7e23 n/m2 per full-power-year and the coil life rises from 0.003 to 0.58 fpy, with the register recording 0.244 fpy at a ~31 cm tungsten shield. The design cartridge life of about 0.58 fpy sets the swap interval that paces the planned outage.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "BR-L1-A13b-QP",
+      "machine": "breeder",
+      "layer": "L1",
+      "domain": "quench-protection",
+      "title": "Fused quench-precursor protection for the consumable centrepost: a fused precursor gives about 47.2 ms of warning against 2.6 ms for terminal-voltage detection, at an area-under-ROC of 0.9998, averting the catastrophic-loss magnet failure mode so that the magnet class is addressed by faster, rarer interventions rather than by redundancy.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "AG-L1-A3-PRIORS",
+      "machine": "fleet",
+      "layer": "L1",
+      "domain": "reliability-priors",
+      "title": "Literature-class reliability priors (named strengthening item). Every per-class mean time between failures and mean time to repair is a representative fusion-plant RAMI value drawn from the reactor-study and failure-rate-database literature, not yet a Kronos-measured datum, because no Kronos hardware has yet accumulated operating hours. The envelope is a scenario bracket; the load-bearing outputs are the reproducible sizing rule and the stable sensitivity ranking, both robust across the bracket.",
+      "verdict": "deferred"
+    },
+    {
+      "serial": "AG-L1-A3-CCF",
+      "machine": "fleet",
+      "layer": "L1",
+      "domain": "common-cause",
+      "title": "Common-cause independence (named strengthening item). The coverage functional assumes statistically independent units; common-cause coupling across co-sited units (a shared cryoplant, a shared tritium plant, a shared grid connection) is unmodelled and any such coupling would raise the sized fleet. Quantifying it from the first multi-unit operating data, and replacing the literature priors with measured values, is the follow-on that turns the bracket into a specification.",
+      "verdict": "deferred"
+    }
+  ]
+}

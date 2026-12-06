@@ -1,0 +1,50 @@
+{
+  "_comment": "KFE-119 public-canon + public-nuclear-data anchor deck (byproduct-materials science of the tritium and helium-3 inventory as neutron-economy science, canonical 2.112). ORIGINAL paper, first published in the December 2026 Edition: there is no prior version. Public-safe subset only: no internal basis strings, no compute-environment hardware detail, no IP, no financials, no supply-chain specifics. Kronos performance values are public canon; all nuclear data are established public values cited to ENDF/B-VIII.0, the IAEA neutron cross-section standards, and the NNDC/DDEP decay evaluations. No Kronos-specific tritium inventory or breeding-ratio result is claimed anywhere; the neutron-economy budget is a clearly-labelled illustrative schematic from the open literature, and the source strength is an order-of-magnitude figure from public canon. Helium-3 and tritium are treated as neutron-economy science, never as a product, commodity, or revenue stream.",
+  "edition": "Dec 2026 Edition (v2 program; original paper)",
+  "freeze": "public canon (2026 frozen lineage); nuclear data from public libraries",
+  "doi": "10.5281/zenodo.24613592",
+  "canonical_number": "2.112",
+  "require_present": [
+    "85.04",
+    "3.076",
+    "9.66",
+    "67.79",
+    "14.1",
+    "12.32",
+    "18.6",
+    "940",
+    "4.78",
+    "2.47",
+    "5330",
+    "7.59",
+    "92.41",
+    "10.5281/zenodo.24613592"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The DT neutron energy 14.1 MeV, the breeding and helium-3 cross sections, the tritium decay data, and the order-of-magnitude source strength are public physics; the neutron-economy budget is a clearly-labelled illustrative schematic, not an internal performance value.",
+  "design_point": {
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A1", "note": "fusion power at the public Hyperion breeder design point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "fusion gain; the breeder has a fuel mission and makes no net-electricity claim"},
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "BR-L1-A1", "note": "plasma current at the frozen breeder operating point"},
+    "P_n": {"value": 67.79, "unit": "MW", "gate": "BR-OUT-3", "note": "neutron power, about 0.800 of fusion power, carried by 14.1 MeV DT neutrons"},
+    "E_n": {"value": 14.1, "unit": "MeV", "gate": "BR-OUT-3", "note": "DT fusion neutron birth energy; the source neutron that is the currency of the fuel cycle"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "negative triangularity"}
+  },
+  "nuclear_data": {
+    "t_half_T": {"value": 12.32, "unit": "yr", "source": "NNDC / DDEP (NIST 4500 d)", "note": "tritium half-life; the inventory converts to helium-3 at about 5.5 percent per year"},
+    "E_beta_max_T": {"value": 18.6, "unit": "keV", "source": "NNDC / DDEP", "note": "tritium beta endpoint energy; one of the lowest known"},
+    "E_beta_mean_T": {"value": 5.7, "unit": "keV", "source": "NNDC / DDEP", "note": "tritium mean beta energy"},
+    "sigma_6Li_nalpha_thermal": {"value": 940, "unit": "b", "source": "ENDF/B-VIII.0 / IAEA standards", "note": "6Li(n,alpha)t thermal cross section; the dominant low-energy breeding reaction, 1/v"},
+    "Q_6Li_nalpha": {"value": 4.78, "unit": "MeV", "source": "ENDF/B-VIII.0", "note": "6Li(n,alpha)t reaction Q-value; exothermic, works at any neutron energy"},
+    "E_th_7Li_nnalpha": {"value": 2.47, "unit": "MeV", "source": "ENDF/B-VIII.0", "note": "7Li(n,n'alpha)t reaction threshold; breeds and returns a neutron"},
+    "sigma_7Li_14MeV": {"value": 0.3, "unit": "b", "source": "ENDF/B-VIII.0", "note": "7Li(n,n'alpha)t cross section near 14 MeV"},
+    "sigma_3He_np_thermal": {"value": 5330, "unit": "b", "source": "ENDF/B-VIII.0 / IAEA standards", "note": "3He(n,p)t thermal cross section; helium-3 as a strong neutron-economy actor"},
+    "Q_3He_np": {"value": 0.764, "unit": "MeV", "source": "ENDF/B-VIII.0", "note": "3He(n,p)t reaction Q-value; re-converts helium-3 to tritium under a flux"},
+    "abundance_6Li": {"value": 7.59, "unit": "%", "source": "IUPAC", "note": "natural abundance of 6Li; blankets are isotopically enriched in 6Li"},
+    "abundance_7Li": {"value": 92.41, "unit": "%", "source": "IUPAC", "note": "natural abundance of 7Li"},
+    "abundance_3He_in_He": {"value": 1.37, "unit": "ppm", "source": "IUPAC / standard", "note": "helium-3 abundance in natural helium; terrestrially scarce"}
+  },
+  "conceptual_estimate": {
+    "source_strength": {"value": "about 3e19", "unit": "neutrons per second", "note": "order of magnitude; follows directly from the public canon fusion power 85.04 MW divided by 17.59 MeV per DT reaction. Not a measured Kronos yield."},
+    "required_TBR": {"value": "1.05 to 1.15", "unit": "-", "note": "required tritium breeding ratio from the open literature (Abdou, Sawan-Abdou); illustrative, not a Kronos-specific value. The neutron-economy budget figure uses illustrative open-literature multiplication and loss shares."}
+  }
+}

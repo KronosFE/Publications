@@ -1,0 +1,218 @@
+{
+  "_comment": "KFE-123 public-canon + public-nuclear-data anchor deck (production cross-sections and nuclear-data evaluation for fusion-neutron isotope routes, canonical 2.116). ORIGINAL paper, first published in the December 2026 Edition: there is no prior version. This record is ABOUT public evaluated nuclear data: every fast-channel cross section is ENDF/B-VIII.0 evaluated data read directly from the official NNDC files with the included scripts (2026-12-02), and the thermal capture values are quoted, never a fabricated or Kronos-specific measurement. The intercomparison against TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II is the next step and has not been performed in this edition. Public-safe subset only: no internal basis strings, no compute-environment hardware detail, no IP, no financials, no supply-chain specifics. Kronos performance values are public canon; the breeder is named strictly as a 14.1 MeV neutron source with a fuel mission and no net-electricity claim.",
+  "edition": "Dec 2026 Edition (v2 program; original paper)",
+  "freeze": "public canon (2026 frozen lineage); nuclear data from public evaluated libraries",
+  "doi": "10.5281/zenodo.24613602",
+  "canonical_number": "2.116",
+  "require_present": [
+    "85.04",
+    "3.076",
+    "9.66",
+    "67.79",
+    "14.1",
+    "ENDF/B-VIII.0",
+    "TENDL-2021",
+    "JEFF-3.3",
+    "JENDL-5",
+    "IRDFF-II",
+    "EXFOR",
+    "1.49",
+    "0.17",
+    "0.34",
+    "121",
+    "44 mb",
+    "0.13",
+    "10.5281/zenodo.24613602"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The DT neutron energy 14.1 MeV and all cross-section values are public ENDF/B-VIII.0 evaluated data or clearly-labelled quoted thermal values, never internal performance values.",
+  "design_point": {
+    "P_fus": {
+      "value": 85.04,
+      "unit": "MW",
+      "gate": "BR-L1-A1",
+      "note": "fusion power at the public Hyperion breeder design point"
+    },
+    "Q": {
+      "value": 3.076,
+      "unit": "-",
+      "gate": "BR-L1-A1",
+      "note": "fusion gain; the breeder has a fuel mission and makes no net-electricity claim"
+    },
+    "I_p": {
+      "value": 9.66,
+      "unit": "MA",
+      "gate": "BR-L1-A1",
+      "note": "plasma current at the frozen breeder operating point"
+    },
+    "P_n": {
+      "value": 67.79,
+      "unit": "MW",
+      "gate": "BR-OUT-3",
+      "note": "neutron power, about 0.800 of fusion power, carried by 14.1 MeV DT neutrons"
+    },
+    "E_n": {
+      "value": 14.1,
+      "unit": "MeV",
+      "gate": "BR-OUT-3",
+      "note": "DT fusion neutron birth energy; the fast spectrum these isotope routes exploit"
+    },
+    "delta": {
+      "value": -0.3,
+      "unit": "-",
+      "gate": "BR-L1-A7",
+      "note": "negative triangularity"
+    }
+  },
+  "public_libraries": {
+    "ENDF_B_VIII_0": {
+      "name": "ENDF/B-VIII.0",
+      "source": "Brown et al., Nucl. Data Sheets 148 (2018) 1",
+      "note": "US evaluated nuclear data library, general-purpose"
+    },
+    "TENDL_2021": {
+      "name": "TENDL-2021",
+      "source": "Koning et al., TALYS-based evaluated nuclear data library",
+      "note": "model-based (TALYS) library, broad channel coverage"
+    },
+    "JEFF_3_3": {
+      "name": "JEFF-3.3",
+      "source": "Plompen et al., Eur. Phys. J. A 56 (2020) 181",
+      "note": "European evaluated nuclear data library"
+    },
+    "JENDL_5": {
+      "name": "JENDL-5",
+      "source": "Iwamoto et al., J. Nucl. Sci. Technol. 60 (2023) 1",
+      "note": "Japanese evaluated nuclear data library"
+    },
+    "IRDFF_II": {
+      "name": "IRDFF-II",
+      "source": "Trkov, Griffin, Simakov et al., Nucl. Data Sheets 163 (2020) 1",
+      "note": "IAEA International Reactor Dosimetry and Fusion File; dosimetry reactions for neutron metrology, with covariances"
+    },
+    "EXFOR": {
+      "name": "EXFOR",
+      "source": "Otuka et al., Nucl. Data Sheets 120 (2014) 272",
+      "note": "IAEA/NEA experimental nuclear reaction database; the measurement backbone of every evaluation"
+    },
+    "IAEA_standards": {
+      "name": "IAEA neutron cross-section standards",
+      "source": "Carlson et al., Nucl. Data Sheets 148 (2018) 143",
+      "note": "neutron cross-section standards and reference cross sections, including 27Al(n,alpha)24Na as a 14 MeV reference"
+    },
+    "IAEA_medical": {
+      "name": "IAEA charged-particle and medical-isotope evaluations",
+      "source": "IAEA-TECDOC medical radioisotope production cross-section database",
+      "note": "recommended production cross sections for medical radionuclides"
+    }
+  },
+  "evaluated_cross_sections_14MeV": {
+    "_note": "ENDF/B-VIII.0 evaluated cross sections at 14.1 MeV, read directly from the official NNDC ENDF-6 files (MF3) with scripts/KFE-123_endf_read.py and KFE-123_endf_build.py on 2026-12-02. sigma_14p1 is the pointwise value; sigma_DT_avg is the average over a Gaussian DT line (FWHM 0.25 MeV). Single library: no cross-library spread or data-quality verdict is reported; the intercomparison against TENDL-2021, JEFF-3.3, JENDL-5 and IRDFF-II is pending.",
+    "Mo100_n2n_Mo99": {
+      "value": 1.4925,
+      "unit": "b",
+      "sigma_14p1_mb": 1492.5,
+      "sigma_DT_avg_mb": 1492.4,
+      "channel": "(n,2n)",
+      "MT": 16,
+      "product": "Mo-99 to Tc-99m",
+      "source": "ENDF/B-VIII.0 (n-042_Mo_100.endf)"
+    },
+    "Zr90_n2n_Zr89": {
+      "value": 0.6172,
+      "unit": "b",
+      "sigma_14p1_mb": 617.2,
+      "sigma_DT_avg_mb": 616.9,
+      "channel": "(n,2n)",
+      "MT": 16,
+      "product": "Zr-89 (PET)",
+      "source": "ENDF/B-VIII.0 (n-040_Zr_090.endf)"
+    },
+    "Ni58_np_Co58": {
+      "value": 0.3432,
+      "unit": "b",
+      "sigma_14p1_mb": 343.2,
+      "sigma_DT_avg_mb": 343.3,
+      "channel": "(n,p)",
+      "MT": 103,
+      "product": "Co-58",
+      "source": "ENDF/B-VIII.0 (n-028_Ni_058.endf)"
+    },
+    "Zn64_np_Cu64": {
+      "value": 0.1709,
+      "unit": "b",
+      "sigma_14p1_mb": 170.9,
+      "sigma_DT_avg_mb": 170.9,
+      "channel": "(n,p)",
+      "MT": 103,
+      "product": "Cu-64 (PET)",
+      "source": "ENDF/B-VIII.0 (n-030_Zn_064.endf)"
+    },
+    "S32_np_P32": {
+      "value": 0.2491,
+      "unit": "b",
+      "sigma_14p1_mb": 249.1,
+      "sigma_DT_avg_mb": 249.1,
+      "channel": "(n,p)",
+      "MT": 103,
+      "product": "P-32 (therapy)",
+      "source": "ENDF/B-VIII.0 (n-016_S_032.endf)"
+    },
+    "Ti47_np_Sc47": {
+      "value": 0.145,
+      "unit": "b",
+      "sigma_14p1_mb": 145.0,
+      "sigma_DT_avg_mb": 144.9,
+      "channel": "(n,p)",
+      "MT": 103,
+      "product": "Sc-47 (theranostic)",
+      "source": "ENDF/B-VIII.0 (n-022_Ti_047.endf)"
+    },
+    "Zn67_np_Cu67": {
+      "value": 0.0439,
+      "unit": "b",
+      "sigma_14p1_mb": 43.9,
+      "sigma_DT_avg_mb": 43.9,
+      "channel": "(n,p)",
+      "MT": 103,
+      "product": "Cu-67 (therapy)",
+      "source": "ENDF/B-VIII.0 (n-030_Zn_067.endf)"
+    },
+    "Al27_na_Na24": {
+      "value": 0.1212,
+      "unit": "b",
+      "sigma_14p1_mb": 121.2,
+      "sigma_DT_avg_mb": 121.1,
+      "channel": "(n,alpha)",
+      "MT": 107,
+      "product": "standard (reference)",
+      "source": "ENDF/B-VIII.0 (n-013_Al_027.endf)"
+    }
+  },
+  "thermal_capture_channels": {
+    "_note": "Radiative-capture (n,gamma) routes are thermal/epithermal: at 14.1 MeV the capture cross section is only of order a millibarn, so a fusion source must present a moderated field for these. Thermal values are quoted from the public libraries; they were not re-derived in this rebuild (no resonance reconstruction was performed).",
+    "Mo98_ng_Mo99": {
+      "thermal_b": 0.13,
+      "product": "Mo-99 (low specific activity)",
+      "verdict": "quoted thermal value; not re-derived in this rebuild",
+      "source": "ENDF/B-VIII.0"
+    },
+    "Lu176_ng_Lu177": {
+      "thermal_b": 2065,
+      "product": "Lu-177 (therapy)",
+      "verdict": "quoted thermal value; not re-derived in this rebuild",
+      "source": "ENDF/B-VIII.0, JENDL-5"
+    },
+    "W186_ng_W187": {
+      "thermal_b": 38.1,
+      "product": "W-187 to Re-188 generator",
+      "verdict": "quoted thermal value; not re-derived in this rebuild",
+      "source": "ENDF/B-VIII.0"
+    },
+    "Ho165_ng_Ho166": {
+      "thermal_b": 61.2,
+      "product": "Ho-166 (therapy)",
+      "verdict": "quoted thermal value; not re-derived in this rebuild",
+      "source": "ENDF/B-VIII.0"
+    }
+  }
+}

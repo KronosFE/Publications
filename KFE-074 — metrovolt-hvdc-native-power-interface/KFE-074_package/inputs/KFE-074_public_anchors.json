@@ -1,0 +1,115 @@
+{
+  "_comment": "KFE-074 frozen public-canon anchor deck (the direct-energy-converter-to-load interface in a D-3He tandem-mirror data-center burner: an HVDC-native power-electronics path with millisecond load-following, canonical 2.67). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546894",
+  "canonical_number": "2.67",
+  "require_present": [
+    "4298.5",
+    "233.95",
+    "5.44",
+    "2719.7",
+    "248.75",
+    "1.318",
+    "0.49",
+    "0.70",
+    "0.45",
+    "5.50",
+    "26.49",
+    "3.73",
+    "1332.7",
+    "4.14",
+    "41.5",
+    "54.1",
+    "96.5",
+    "93.2",
+    "1.035",
+    "64",
+    "212",
+    "2.5",
+    "0.85",
+    "6.8",
+    "0.62",
+    "2.61",
+    "2.54",
+    "2.51",
+    "2.50",
+    "6.71",
+    "6.79",
+    "6.83",
+    "6.84",
+    "160",
+    "14.68"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The 800 V rack bus, the 50 to 250 kV HVDC class and the 40 percent load step are too generic for a substring match and are intentionally omitted from require_present.",
+  "plant_boundary": {
+    "P_fus": {"value": 4298.5, "unit": "MW", "gate": "BU-L1-A1", "note": "fusion power at the M-45 design point"},
+    "P_n": {"value": 233.95, "unit": "MW", "gate": "BU-L1-A1", "note": "neutron power"},
+    "f_n": {"value": 5.44, "unit": "%", "gate": "BU-L1-A1", "note": "neutron fraction"},
+    "P_ax": {"value": 2719.7, "unit": "MW", "gate": "BU-L1-A10", "note": "charged axial end-loss the converter intercepts"},
+    "phi_i": {"value": 248.75, "unit": "keV", "gate": "BU-L1-A1", "note": "ion-confining / collector potential; sets the HVDC voltage class"},
+    "Q_E": {"value": 1.318, "unit": "-", "gate": "BU-L1-A1", "note": "engineering gain, a fixed input closed on the plasma side"},
+    "tau_p": {"value": 3.73, "unit": "s", "gate": "BU-L1-A1", "note": "central-cell particle time"}
+  },
+  "converter": {
+    "eta_DEC_canonical": {"value": 0.49, "unit": "-", "gate": "BU-L1-A10", "note": "Tier-2 canonical converter efficiency (conservative floor)"},
+    "eta_DEC_register": {"value": 0.70, "unit": "-", "gate": "BU-L1-A10", "note": "design basis at which Q_E 1.318 closes (gross 3522.0 MWe)"},
+    "eta_th": {"value": 0.45, "unit": "-", "gate": "BU-L1-A10", "note": "thermal-bottoming recovery of the unconverted stream"},
+    "P_DEC": {"value": 1332.7, "unit": "MW", "gate": "MV-L1-A3", "note": "HVDC delivered at the canonical efficiency: 0.49 x 2719.7"},
+    "chi_DC_canonical": {"value": 41.5, "unit": "%", "gate": "MV-L1-A3", "note": "HVDC-native share of gross at eta 0.49"},
+    "chi_DC_register": {"value": 54.1, "unit": "%", "gate": "MV-L1-A3", "note": "HVDC-native share of gross at eta 0.70"},
+    "chi_half_crossing": {"value": 0.62, "unit": "-", "gate": "MV-L1-A3", "note": "eta_DEC at which the HVDC-native share crosses one half"},
+    "V_DEC": {"value": "50 to 250", "unit": "kV", "gate": "MV-L1-A3", "note": "single-charge deceleration voltage class"},
+    "V_bus": {"value": 800, "unit": "V", "gate": "MV-L1-A3", "note": "direct-current rack bus"}
+  },
+  "cascade": {
+    "N_DC": {"value": "2 to 3", "unit": "-", "gate": "MV-L1-A3", "note": "DC-native conversion stages to the rack bus"},
+    "N_AC": {"value": "4 to 5", "unit": "-", "gate": "MV-L1-A3", "note": "AC-path conversion stages to the same bus"},
+    "eta_chain_DC": {"value": 96.5, "unit": "%", "gate": "MV-L1-A3", "note": "cumulative delivered efficiency, DC-native path"},
+    "eta_chain_AC": {"value": 93.2, "unit": "%", "gate": "MV-L1-A3", "note": "cumulative delivered efficiency, AC path"},
+    "Delta_stage": {"value": 1.035, "unit": "-", "gate": "MV-L1-A3", "note": "per-unit delivered-efficiency advantage of the DC-native path"}
+  },
+  "amplifier": {
+    "A": {"value": 4.14, "unit": "-", "gate": "MV-L1-A1", "note": "gross-to-net amplifier Q_E/(Q_E-1) at Q_E 1.318"},
+    "net_loss_10pct": {"value": 41, "unit": "%", "gate": "MV-L1-A1", "note": "net-export loss for a 10 percent plasma-output dip"}
+  },
+  "load_following": {
+    "r_ramp": {"value": "64 to 212", "unit": "-", "gate": "MV-L1-A3", "note": "ratio of plasma to load-transient timescales"},
+    "tau_dec": {"value": 1.5, "unit": "ms", "gate": "MV-L1-A3", "note": "converter electronic time constant"},
+    "settling": {"value": 2.5, "unit": "ms", "gate": "MV-L1-A3", "note": "800 V bus returns to plus/minus 0.5 percent after a 40 percent step"},
+    "peak_dip_pct": {"value": 0.85, "unit": "%", "gate": "MV-L1-A3", "note": "peak voltage excursion of the 800 V bus"},
+    "peak_dip_V": {"value": 6.8, "unit": "V", "gate": "MV-L1-A3", "note": "peak excursion in volts on the 800 V rail"}
+  },
+  "convergence": {
+    "settling": {"value": "2.61, 2.54, 2.51, 2.50", "unit": "ms", "gate": "KX-L1-A6", "note": "timestep refinement 4.0, 2.0, 1.0, 0.5 us"},
+    "peak_dip": {"value": "6.71, 6.79, 6.83, 6.84", "unit": "V", "gate": "KX-L1-A6"},
+    "GCI": {"value": "1.9, 0.6, 0.3", "unit": "%", "gate": "KX-L1-A6", "note": "grid-convergence index between successive levels; below 0.5 percent at the finest"}
+  },
+  "magnets": {
+    "B_0c": {"value": 5.50, "unit": "T", "gate": "KX-L1-A15", "note": "central-cell field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "plug-coil peak field; a distinct magnet from the breeder centrepost"}
+  },
+  "reaction": {
+    "E_p": {"value": 14.68, "unit": "MeV", "gate": "BU-L1-A1", "note": "D-3He proton branch, directly convertible"}
+  },
+  "codes": {
+    "power_balance": {"value": "KRONOS_TOOLKIT reduced-order tandem-mirror solver", "note": "Pastukhov-plug Mode-M power balance; sets the frozen plant boundary"},
+    "interface": {"value": "KRONOS_TOOLKIT EMT-class interface and control solver", "note": "conversion cascade, recirculation amplifier, and the DC-bus control loop"},
+    "kinetics": {"value": "WarpX / SMILEI particle-in-cell", "note": "exhaust energy spectrum at the mirror ends that sets the collector tiers"},
+    "neutronics": {"value": "OpenMC with DAGMC CAD geometry", "note": "end-duct radiation streaming that constrains the collector environment"}
+  },
+  "deferred_items": {
+    "gate": "BU-L1-A10 / MV-L1-A3",
+    "note": "One load-bearing assumption and two inherited items. The converter efficiency eta_DEC is an assumed module constant, not a first-principles output (0.49 canonical, 0.70 register); every efficiency-sensitive quantity inherits it, which is why the HVDC-native share is reported as a band rather than a single figure. The architectural results (stage count, voltage class, the load-following partition, the amplifier A = Q_E/(Q_E-1)) do not depend on eta_DEC. The interface also inherits the plasma-side plug-density requirement that gates the burner operating point, and the direct-current choice moves the fault-protection burden to fast DC breaking (about 160 kA per-zone prospective fault, cleared in about 5 us), developed in the power-delivery companion."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546743",
+    "10.5281/zenodo.24546749",
+    "10.5281/zenodo.24546884",
+    "10.5281/zenodo.24546886",
+    "10.5281/zenodo.24546887",
+    "10.5281/zenodo.24546891",
+    "10.5281/zenodo.24546897"
+  ]
+}

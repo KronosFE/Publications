@@ -1,0 +1,8 @@
+operation,layer,budget,budget_seconds,enforced_by
+sensor sample -> feature,L1->L2,< 1 us,1e-6,FPGA edge
+control command -> actuator,L1,< 10 us,1e-5,synchronised gate
+closed feedback loop,L1<->plant,< 1 ms,1e-3,hard real-time boundary
+supervisory MPC update (setpoint QP),L3->L4,~ ms,3e-3,GPU twin
+predictive-shadow lookahead (reduced basis),L3,50 to 100 ms,7.5e-2,predictive twin
+operator copilot query,L5,~ s,1,retrieval + language model
+batch twin retraining,L0,~ 12 h,43200,offline HPC

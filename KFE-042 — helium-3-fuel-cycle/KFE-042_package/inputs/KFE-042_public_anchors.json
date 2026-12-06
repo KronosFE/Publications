@@ -1,0 +1,125 @@
+{
+  "_comment": "KFE-042 frozen public-canon anchor deck (the D-3He fuel cycle does not close indigenously: helium-3 supply, the lunar gate on burner-scale fuel, and the breeder's strategic co-product, canonical 2.35). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage; research frozen 2024)",
+  "doi": "10.5281/zenodo.24546848",
+  "canonical_number": "2.35",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "85.04",
+    "3.076",
+    "1.318",
+    "5.44",
+    "26.49",
+    "4298.5",
+    "3868",
+    "18.35",
+    "170.2",
+    "207.9",
+    "1.315",
+    "0.181",
+    "12.32",
+    "0.0563",
+    "17.77",
+    "40.9",
+    "81.9",
+    "15.8",
+    "67.9",
+    "0.89",
+    "1.62",
+    "3.82",
+    "1.186",
+    "1.34",
+    "1.80",
+    "192",
+    "105",
+    "45",
+    "0.154",
+    "1.5"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12", "note": "breeder fusion power" }
+  },
+  "burner_point": {
+    "Q_E": { "value": 1.318, "unit": "-", "gate": "KX-L1-A5-BU", "note": "burner engineering gain" },
+    "Q_E_uq_mean": { "value": 1.317, "unit": "-", "gate": "KX-L1-A5-BU", "note": "global Monte-Carlo UQ mean, +/- 0.14, P(Q_E>1)=1.0 over a 4e4-sample ensemble" },
+    "f_n": { "value": 5.44, "unit": "%", "gate": "ENV-A4-BU", "note": "burner neutron fraction" },
+    "B_plug_peak": { "value": 26.49, "unit": "T", "gate": "ENV-A4-BU", "note": "tandem-mirror plug peak field; distinct from the breeder centrepost" },
+    "eta_DEC": { "value": 0.49, "unit": "-", "gate": "ENV-A4-BU", "note": "direct-conversion efficiency" },
+    "P_fus_burner": { "value": 4298.5, "unit": "MW", "gate": "ENV-A4-BU", "note": "reference burner total fusion power; the 4.30 GW-fusion reference burner" },
+    "P_D3He_branch": { "value": 3868.0, "unit": "MW", "gate": "ENV-A4-BU", "note": "D-3He branch power" },
+    "branch_DDn": { "value": 124.8, "unit": "MW", "gate": "ENV-A4-BU", "note": "D-D to He-3 + n branch" },
+    "branch_DDp": { "value": 129.7, "unit": "MW", "gate": "ENV-A4-BU", "note": "D-D to T + p branch" },
+    "branch_DT": { "value": 176.0, "unit": "MW", "gate": "ENV-A4-BU", "note": "bred-tritium D-T branch" }
+  },
+  "he3_balance": {
+    "Q_D3He": { "value": 18.35, "unit": "MeV", "gate": "ENV-A4-BU", "note": "D + 3He -> p (14.68 MeV) + 4He (3.67 MeV); the primary channel releases no neutron" },
+    "burn_rate_number": { "value": 1.315e21, "unit": "1/s", "gate": "BR-OUT-4", "note": "gross He-3 consumption rate; reproduces the frozen anchor to three significant figures" },
+    "gross_mass": { "value": 207.9, "unit": "kg/fpy", "gate": "BR-OUT-4", "note": "gross annual He-3 consumption at m_He3 = 3.016 u over a full-power year" },
+    "reseed_fraction": { "value": 0.181, "unit": "-", "gate": "BR-OUT-2", "note": "in-machine D-D reseed fraction, 18.1%" },
+    "net_demand": { "value": 170.2, "unit": "kg/fpy", "gate": "BR-OUT-4", "note": "net makeup He-3 demand, (1 - f_rec) times the gross consumption; the burner-side anchor of the closure problem" }
+  },
+  "decay_reservoir": {
+    "tritium_half_life": { "value": 12.32, "unit": "yr", "gate": "BR-OUT-4", "note": "tritium radioactive half-life" },
+    "decay_constant": { "value": 0.0563, "unit": "1/yr", "gate": "BR-OUT-4", "note": "decay constant lam = ln2 / t_half" },
+    "mean_life": { "value": 17.77, "unit": "yr", "gate": "BR-OUT-4", "note": "tritium mean life tau = 1/lam; sets the reservoir charging timescale" },
+    "t50": { "value": 12.3, "unit": "yr", "gate": "BR-OUT-4", "note": "time to reach half of equilibrium decay output" },
+    "t90": { "value": 40.9, "unit": "yr", "gate": "BR-OUT-4", "note": "time to reach ninety percent of equilibrium output" },
+    "t99": { "value": 81.9, "unit": "yr", "gate": "BR-OUT-4", "note": "time to reach ninety-nine percent of equilibrium output" },
+    "standing_inventory_low": { "value": 15.8, "unit": "kg", "gate": "BR-OUT-4", "note": "standing tritium bank at equilibrium at TBR 1.186" },
+    "standing_inventory_mid": { "value": 28.8, "unit": "kg", "gate": "BR-OUT-4", "note": "standing tritium bank at equilibrium at TBR 1.34" },
+    "standing_inventory_high": { "value": 67.9, "unit": "kg", "gate": "BR-OUT-4", "note": "standing tritium bank at equilibrium at TBR 1.80" }
+  },
+  "closure": {
+    "supply_low": { "value": 0.89, "unit": "kg/yr", "gate": "BR-OUT-1", "note": "equilibrium decay supply at TBR 1.186 (equals the surplus-tritium rate)" },
+    "supply_mid": { "value": 1.62, "unit": "kg/yr", "gate": "BR-OUT-1", "note": "equilibrium decay supply at TBR 1.34" },
+    "supply_high": { "value": 3.82, "unit": "kg/yr", "gate": "BR-OUT-1", "note": "equilibrium decay supply at TBR 1.80" },
+    "tbr_low": { "value": 1.186, "unit": "-", "gate": "BR-OUT-1", "note": "self-sufficiency threshold net TBR" },
+    "tbr_mid": { "value": 1.34, "unit": "-", "gate": "BR-OUT-1", "note": "mid-lever net TBR" },
+    "tbr_high": { "value": 1.80, "unit": "-", "gate": "BR-OUT-1", "note": "aggressive net TBR" },
+    "closure_ratio_low": { "value": 192, "unit": "-", "gate": "BR-OUT-4", "note": "breeders per burner at TBR 1.186 (formula gives 191; the frozen BR-OUT-4 anchor is 192)" },
+    "closure_ratio_mid": { "value": 105, "unit": "-", "gate": "BR-OUT-4", "note": "breeders per burner at TBR 1.34" },
+    "closure_ratio_high": { "value": 45, "unit": "-", "gate": "BR-OUT-4", "note": "breeders per burner at TBR 1.80" }
+  },
+  "co_product": {
+    "in_vessel_co_product": { "value": 0.154, "unit": "kg/yr", "gate": "BR-CX-16", "note": "per-unit in-vessel He-3 co-product (~41 g from the D-D branch, ~113 g from in-vessel tritium decay); a strategic co-product, not revenue and not bulk fuel" }
+  },
+  "benchmarks": {
+    "us_national_supply": { "value": 1.5, "unit": "kg/yr", "gate": "external", "note": "entire US annual He-3 supply (1 to 2 kg/yr) from legacy tritium decay; GAO 2011" },
+    "lunar_grade_low": { "value": 10, "unit": "wt-ppb", "gate": "external", "note": "lunar regolith He-3 grade, low" },
+    "lunar_grade_high": { "value": 20, "unit": "wt-ppb", "gate": "external", "note": "lunar regolith He-3 grade, high" },
+    "lunar_mined_area": { "value": 2.5, "unit": "km2/burner-yr", "gate": "external", "note": "schematic mined area to source one burner-year at 15 ppb to 3 m depth; from cited concentrations, not a Kronos result" },
+    "lunar_gate": { "value": "2038 to 2040", "unit": "yr", "gate": "external", "note": "program assumption from the lunar-resource literature; an external input, not a result of the balance" }
+  },
+  "codes": {
+    "fuel_cycle": { "value": "KRONOS_TOOLKIT fuel-cycle module", "note": "reaction-rate and inventory solver: integrates the Bosch-Hale reactivities over the burner profiles, advances the decay-reservoir ODE, and forms the closure functional" },
+    "reactivity": { "value": "Bosch-Hale R-matrix parameterisation", "note": "Maxwellian reactivities for the D-3He and D-D channels" },
+    "neutron_source": { "value": "OpenMC + DAGMC on ENDF/B-VIII.0", "note": "cross-checks the D-3He and D-D neutron source terms that fix f_n and the parasitic D-D budget" }
+  },
+  "honest_items": {
+    "note": "Two caveats are carried openly. First, the lunar-supply timeline (~2038 to 2040) is a program assumption drawn from the lunar-resource literature and mission planning, not a result of the mass balance; the balance establishes only that no indigenous terrestrial route closes the loop, leaving the lunar route as the residual supply and its schedule as an external input. Second, the lunar-scale sizing (~2.5 km2 per burner-year at 15 ppb) is a schematic estimate from cited regolith concentrations, not a Kronos result. Neither caveat affects the sign or the order of magnitude of the closure ratio, which is set by the two-order-of-magnitude gap between supply and demand."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546753",
+    "10.5281/zenodo.24546756",
+    "10.5281/zenodo.24546825",
+    "10.5281/zenodo.24546844",
+    "10.5281/zenodo.24546751",
+    "10.5281/zenodo.24546749"
+  ]
+}

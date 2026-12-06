@@ -1,0 +1,12 @@
+serial,machine,layer,domain,title,verdict
+BR-L1-A12,breeder,L1,equilibrium,"Design point: Q 3.076, P_fus 85.04 MW, I_p 9.66 MA, B_0 8.0 T, centrepost 16.84 T, R_0 1.20 m, aspect ratio 2.5, delta -0.30, kappa 2.0; the machine the transport twin emulates",reproduced
+BR-L2-A12,cross,L2,surrogate,"Demonstrated degree-three flux surrogate: held-out R2 0.998, RMSE 0.088 in Q over Q in [1.19, 12.44], anchor recovery 3.076 to 2.998, worst case 0.35, 500 train / 100 held-out, 20 monomials",reproduced
+BR-L2-A18,cross,L2,gyrokinetics,"Native linear-gyrokinetic (CGYRO) growth rate gamma = +0.318 c_s/a, the first-principles turbulence anchor the surrogate is tied to",reproduced
+BR-L2-A18b,cross,L2,reproducibility,"Byte-level reproducibility: out.cgyro.prec byte-identical to the bundled reference (reg01); eigenvalue omega -0.2384, gamma +0.3179 c_s/a reproduced",reproduced
+BR-L2-A18c,cross,L2,gyrokinetics,"Negative triangularity suppresses the linear drive by 31 to 60% across the resolved spectrum k_y rho_s in [0.1, 6.0]; k_y rho_s = 10 flagged under-resolved and excluded",reproduced
+BR-L2-A1/A13,cross,L2,gyrokinetics,"Reference nonlinear CGYRO: negative-triangularity turbulent-transport suppression ~40% ion scale (mass ratio 3672), ~80% electron scale, robust across a factor-of-sixteen collisionality span; operating gradient at the Dimits knee a/L_T ~ 2.0 to 2.3",reproduced
+BR-L1-A11,cross,L1,transport,"Flux-driven integrated (TGYRO) confinement: tau_E 0.410 s at effective H98 ~ 0.94, supporting the design point, against a companion analytic estimate 0.358",reproduced
+KX-L1-A11,cross,L1,equilibrium,"Physics-informed equilibrium operator: solver-grade poloidal-flux map in 0.87 ms, a 2877x speedup, at 0.139% RMS flux error, inside the 0.5% target and below an earlier 1.79%",reproduced
+BR-L2-A12-neural,cross,L2,surrogate,"Full-profile neural flux operator (NeuralCGYRO, DeepONet/FNO, feature KFE-CF-SH-026): acceptance flux NRMSE < 5% on held-out gyrokinetics at a shadow lead of at least 50 ms; pre-registered, differentiable end-to-end",deferred
+KX-L1-A11-neural,cross,L1,equilibrium,"Neural-operator equilibrium (feature KFE-CF-SH-031): RMS psi < 0.5% at kilohertz rates against the free-boundary solver; the kilohertz target beyond the demonstrated operator",deferred
+BR-L1-A11-limitcycle,cross,L1,transport,"Converge the negative-triangularity marginal-point flux-driven solve past its limit-cycle residual of 0.61 to machine tolerance; the tau_E anchor is reported as supported rather than converged",deferred

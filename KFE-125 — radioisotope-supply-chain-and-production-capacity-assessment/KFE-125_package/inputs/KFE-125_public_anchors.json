@@ -1,0 +1,46 @@
+{
+  "_comment": "KFE-125 public-canon + public-nuclear-data + public-supply-context anchor deck (a radioisotope supply-chain and production-capacity assessment for a fusion-neutron source, canonical 2.118). ORIGINAL paper, first published in the December 2026 Edition: there is no prior version. Public-safe subset only, and QUALITATIVE on capacity: no internal supply-chain or procurement data, no production-capacity figure, no named suppliers, no financials, no prices, no market size, no IP. Kronos performance values are public canon; nuclear data are established public values cited to ENDF/B-VIII.0, IRDFF-II, and the NNDC/DDEP decay evaluations; supply context is from the open OECD/NEA and National Academies reviews. The single derived figure is a clearly-labelled order-of-magnitude source strength that sets the physical setting only and is never converted to a capacity.",
+  "edition": "Dec 2026 Edition (v2 program; original paper)",
+  "freeze": "public canon (2026 frozen lineage); nuclear data from public libraries; supply context from open reviews",
+  "doi": "10.5281/zenodo.24613608",
+  "canonical_number": "2.118",
+  "require_present": [
+    "85.04",
+    "3.076",
+    "9.66",
+    "67.79",
+    "14.1",
+    "65.94",
+    "6.01",
+    "140.5",
+    "6.1",
+    "1.5",
+    "10.5281/zenodo.24613608"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The DT neutron energy 14.1 MeV, the (n,2n) peak cross section of order 1.5 barn, and the order-of-magnitude source strength are public physics or clearly-labelled estimates, not internal performance or capacity values. No production capacity, cost, price, market size, or supplier is stated anywhere.",
+  "design_point": {
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A1", "note": "fusion power at the public Hyperion breeder design point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "fusion gain; the breeder has a fuel mission and makes no net-electricity claim"},
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "BR-L1-A1", "note": "plasma current at the frozen breeder operating point"},
+    "P_n": {"value": 67.79, "unit": "MW", "gate": "BR-OUT-3", "note": "neutron power, about 0.800 of fusion power, carried by 14.1 MeV DT neutrons"},
+    "E_n": {"value": 14.1, "unit": "MeV", "gate": "BR-OUT-3", "note": "DT fusion neutron birth energy; the fast spectrum this assessment is about"}
+  },
+  "nuclear_data": {
+    "t_half_Mo99": {"value": 65.94, "unit": "h", "source": "NNDC / DDEP (BIPM-5)", "note": "molybdenum-99 half-life, 2.75 days; the material cannot be held in stock"},
+    "t_half_Tc99m": {"value": 6.01, "unit": "h", "source": "NNDC / DDEP (BIPM-5)", "note": "technetium-99m half-life, 6.0 hours"},
+    "E_gamma_Tc99m": {"value": 140.5, "unit": "keV", "source": "NNDC / DDEP (BIPM-5)", "note": "imaging gamma, near-ideal for gamma cameras"},
+    "sigma_n2n_14MeV": {"value": 1.5, "unit": "b", "source": "ENDF/B-VIII.0 / IRDFF-II", "note": "100Mo(n,2n)99Mo cross section near 14.1 MeV; threshold about 9 MeV; the cleanest public exemplar of the suited class"},
+    "sigma_ngamma_98Mo_thermal": {"value": 0.13, "unit": "b", "source": "ENDF/B-VIII.0", "note": "98Mo(n,gamma)99Mo thermal capture; the low-specific-activity reactor route"},
+    "fission_yield_mass99": {"value": 6.1, "unit": "%", "source": "ENDF/B-VIII.0 (235U thermal fission)", "note": "cumulative mass-99 chain yield; the incumbent no-carrier-added fission route"}
+  },
+  "supply_context": {
+    "concentration": {"value": "a small number of research reactors, several from the 1960s", "source": "OECD/NEA 2010, 2019; NAS 2016", "note": "qualitative; almost all molybdenum-99 is made by uranium fission in this fleet"},
+    "perishability": {"value": "just-in-time; cannot be held in stock", "source": "NNDC/DDEP half-life; OECD/NEA", "note": "the 65.94 h half-life means more than a tenth of the activity is lost a day"},
+    "heu_legacy": {"value": "historically HEU targets; push to non-HEU and fission-free", "source": "IAEA NF-T-5.4; NAS 2016", "note": "two decades of public policy"},
+    "shortages": {"value": "worldwide shortages in 2009 and 2010", "source": "OECD/NEA 2010, 2019", "note": "from simultaneous outages of major reactors"},
+    "resilience_argument": {"value": "diversify the production base by modality and geography", "source": "OECD/NEA 2019; NAS 2016", "note": "the open reviews argue for a mixed base rather than a single efficient one"}
+  },
+  "derived_figure": {
+    "source_strength": {"value": "about 3e19", "unit": "neutrons per second", "note": "order of magnitude; follows directly from the public canon fusion power 85.04 MW divided by 17.59 MeV per DT reaction. Used only to establish the physical setting. Not a measured Kronos yield and not a production capacity."}
+  }
+}
