@@ -1,0 +1,150 @@
+{
+  "_comment": "KFE-112 frozen public-canon anchor deck (fleet availability under consumable-centrepost swap cadence: a time-domain Monte-Carlo of capacity factor and RAMI across a four-unit spherical-tokamak breeder fleet, canonical 2.105). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials, no compute-spend. Each anchor carries its register serial. The breeder is a neutron source; capacity factor is a calendar-hours availability metric and no net-electricity claim is made.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546962",
+  "canonical_number": "2.105",
+  "require_present": [
+    "85.04",
+    "3.076",
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "2.0",
+    "0.838",
+    "0.958",
+    "0.988",
+    "73.4",
+    "88.4",
+    "95.0",
+    "1419",
+    "368",
+    "105",
+    "0.9976",
+    "0.9921",
+    "0.9989",
+    "0.493",
+    "0.153",
+    "0.077",
+    "45",
+    "28",
+    "14",
+    "20,000",
+    "0.215",
+    "0.200",
+    "0.140",
+    "336",
+    "0.244",
+    "0.58",
+    "2.9",
+    "1.7",
+    "0.003"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A1", "note": "D-T" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A1" },
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A1", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A1" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A1", "note": "REBCO, demountable consumable centrepost" },
+    "R_0": { "value": 1.2, "unit": "m", "gate": "BR-L1-A1" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A1" },
+    "delta_nominal": { "value": -0.3, "unit": "-", "gate": "BR-L1-A1", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A1" }
+  },
+  "availability_envelope": {
+    "forced_availability_FOAK": { "value": 0.838, "unit": "-", "gate": "AG-L1-A3", "note": "first-of-a-kind; series product of the eight component classes" },
+    "forced_availability_NOAK": { "value": 0.958, "unit": "-", "gate": "AG-L1-A3", "note": "nominal" },
+    "forced_availability_mature": { "value": 0.988, "unit": "-", "gate": "AG-L1-A3", "note": "mature" },
+    "total_availability_FOAK": { "value": 73.4, "unit": "%", "gate": "AG-L1-A3", "note": "incl. planned outage" },
+    "total_availability_NOAK": { "value": 88.4, "unit": "%", "gate": "AG-L1-A3" },
+    "total_availability_mature": { "value": 95.0, "unit": "%", "gate": "AG-L1-A3" },
+    "forced_outage_h_FOAK": { "value": 1419, "unit": "h fpy^-1", "gate": "AG-L1-A3" },
+    "forced_outage_h_NOAK": { "value": 368, "unit": "h fpy^-1", "gate": "AG-L1-A3" },
+    "forced_outage_h_mature": { "value": 105, "unit": "h fpy^-1", "gate": "AG-L1-A3" },
+    "planned_outage_d_FOAK": { "value": 45, "unit": "d fpy^-1", "gate": "AG-L1-A3", "note": "paced by the centrepost-cartridge swap" },
+    "planned_outage_d_NOAK": { "value": 28, "unit": "d fpy^-1", "gate": "AG-L1-A3" },
+    "planned_outage_d_mature": { "value": 14, "unit": "d fpy^-1", "gate": "AG-L1-A3" }
+  },
+  "capacity_factor": {
+    "cf_p10_p90_FOAK": { "value": "68-78", "unit": "%", "gate": "HX-01", "note": "tenth-to-ninetieth percentile, event-driven Monte-Carlo" },
+    "cf_p10_p90_NOAK": { "value": "86-90", "unit": "%", "gate": "HX-01" },
+    "cf_p10_p90_mature": { "value": "94-96", "unit": "%", "gate": "HX-01" },
+    "mc_mission_years": { "value": 20000, "unit": "mission-years", "gate": "HX-01", "note": "per scenario; seeded alternating-renewal simulation" },
+    "mc_recovered_af": { "value": "0.833 / 0.957 / 0.988", "unit": "-", "gate": "HX-01", "note": "independent post-freeze re-run; agrees with the analytic anchors to better than 0.5 percentage points" },
+    "two_method_agreement": { "value": 0.5, "unit": "percentage points", "gate": "HX-01", "note": "analytic series product vs event-driven Monte-Carlo" }
+  },
+  "fleet_sizing": {
+    "coverage_target": { "value": 0.99, "unit": "-", "gate": "AG-L1-A3", "note": "coverage target C-star" },
+    "baseload_fleet_FOAK": { "value": 4, "unit": "units", "gate": "AG-L1-A3", "note": "k=1 baseload; 99% coverage at first-of-a-kind reliability" },
+    "baseload_fleet_NOAK": { "value": 2, "unit": "units", "gate": "AG-L1-A3" },
+    "baseload_fleet_mature": { "value": 2, "unit": "units", "gate": "AG-L1-A3" },
+    "surge_fleet_FOAK": { "value": 6, "unit": "units", "gate": "AG-L1-A3", "note": "k=2 concurrent units; defense-duty surge profile" },
+    "surge_fleet_NOAK": { "value": 4, "unit": "units", "gate": "AG-L1-A3" },
+    "surge_fleet_mature": { "value": 3, "unit": "units", "gate": "AG-L1-A3" },
+    "achieved_coverage_FOAK": { "value": 0.9976, "unit": "-", "gate": "AG-L1-A3", "note": "C_1(4) at first-of-a-kind" },
+    "achieved_coverage_NOAK": { "value": 0.9921, "unit": "-", "gate": "AG-L1-A3", "note": "C_1(2)" },
+    "achieved_coverage_mature": { "value": 0.9989, "unit": "-", "gate": "AG-L1-A3", "note": "C_1(2)" },
+    "stagger_weight_FOAK": { "value": 0.493, "unit": "-", "gate": "AG-L1-A3", "note": "calendar weight w at N* = 4; a unit in planned outage nearly half the year" },
+    "stagger_weight_NOAK": { "value": 0.153, "unit": "-", "gate": "AG-L1-A3" },
+    "stagger_weight_mature": { "value": 0.077, "unit": "-", "gate": "AG-L1-A3" }
+  },
+  "component_classes": {
+    "_note": "Eight statistically-independent plant component classes. Unavailability shares s_i sum to 1. Fixed repair time MTTR_i is held across regimes; the class availability A_i in each regime comes from the single anchor-pinned scalar solve. Representative fusion-plant RAMI figures; the frozen quantity is the series product, not the individual entries.",
+    "plasma_heating_share": { "value": 0.215, "unit": "-", "gate": "AG-L1-A3", "note": "largest unavailability share; sets the forced-availability floor with power conversion" },
+    "power_conversion_share": { "value": 0.200, "unit": "-", "gate": "AG-L1-A3" },
+    "magnet_cryo_share": { "value": 0.140, "unit": "-", "gate": "AG-L1-A3", "note": "longest repair time (336 h); a floor-setter through outage duration" },
+    "magnet_cryo_MTTR_h": { "value": 336, "unit": "h", "gate": "AG-L1-A3", "note": "fortnight-scale cryogenic intervention" },
+    "lowest_class_availability_band": { "value": "0.962-0.998", "unit": "-", "gate": "AG-L1-A3", "note": "plasma heating and power conversion, first-of-a-kind to mature" }
+  },
+  "centrepost_cadence": {
+    "shield_max": { "value": 45, "unit": "cm", "gate": "BR-L1-A13b", "note": "inboard tungsten-carbide shield thickness" },
+    "fluence_unshielded": { "value": 2.9e+25, "unit": "n m^-2 fpy^-1", "gate": "BR-L1-A13b", "note": "fast fluence (E>0.1 MeV) at zero inboard shield" },
+    "fluence_shielded": { "value": 1.7e+23, "unit": "n m^-2 fpy^-1", "gate": "BR-L1-A13b", "note": "fast fluence at 45 cm shield" },
+    "life_unshielded": { "value": 0.003, "unit": "fpy", "gate": "BR-L1-A13b" },
+    "life_shielded": { "value": 0.58, "unit": "fpy", "gate": "BR-L1-A13b", "note": "design cartridge life; approaches a one-fpy swap cadence and sets the planned-outage interval" },
+    "life_register_point": { "value": 0.244, "unit": "fpy", "gate": "BR-L1-A13b", "note": "register point at a ~31 cm tungsten inboard shield" },
+    "shield_register_point": { "value": 31, "unit": "cm", "gate": "BR-L1-A13b" }
+  },
+  "burner_context": {
+    "_note": "The separate mirror-burner product carries a distinct, higher-field plug coil and a different duty cycle; it is the origin of the surge (k=2) profile. The breeder centrepost and the burner plug coil are never conflated.",
+    "plug_field_peak": { "value": 26.49, "unit": "T", "gate": "AG-L1-A3", "note": "burner plug coil; distinct from the 16.84 T breeder centrepost" },
+    "Q_E": { "value": 1.318, "unit": "-", "gate": "AG-L1-A3", "note": "burner engineering gain" },
+    "neutron_fraction": { "value": 5.44, "unit": "%", "gate": "AG-L1-A3", "note": "burner neutron fraction f_n" },
+    "dec_efficiency": { "value": 0.49, "unit": "-", "gate": "AG-L1-A3", "note": "direct-energy-conversion efficiency" }
+  },
+  "verification": {
+    "fused_precursor_warning": { "value": 47.2, "unit": "ms", "gate": "BR-L1-A13b", "note": "fused quench-precursor warning averting the catastrophic-loss magnet failure mode" },
+    "terminal_voltage_warning": { "value": 2.6, "unit": "ms", "gate": "BR-L1-A13b", "note": "terminal-voltage detection, for comparison" },
+    "precursor_auroc": { "value": 0.9998, "unit": "-", "gate": "BR-L1-A13b", "note": "area under the ROC of the fused quench precursor" }
+  },
+  "codes": {
+    "transport": "OpenMC + DAGMC on ENDF/B-VIII.0 (three-dimensional Monte-Carlo neutron transport behind the centrepost life-limit that paces the planned outage)",
+    "balance": "KRONOS_TOOLKIT (KODEX) reduced-order 0-D power and particle balance at the frozen operating point (BR-L1-A1)",
+    "fleet_model": "anchor-pinned series-system solve, event-driven alternating-renewal Monte-Carlo, and calendar-weighted k-of-N coverage functional; a seeded, reproducible model run on an in-house verification node (AG-L1-A3, HX-01)",
+    "toolkit": "KRONOS_TOOLKIT (KODEX)"
+  },
+  "lifetime_note": {
+    "mission": { "value": "strategic neutron source for tritium breeding, helium-3 co-production and medical-isotope manufacture", "note": "the breeder is a neutron source; capacity factor is the fraction of calendar hours a unit operates and delivers that mission. No net-electricity claim is made." }
+  },
+  "deferred_strengthening": {
+    "primary": {
+      "gate": "AG-L1-A3",
+      "note": "Literature-class reliability priors. Every MTBF_i and MTTR_i in the component-class basis is a representative fusion-plant RAMI value drawn from the reactor-study and failure-rate-database literature, not yet a Kronos-measured datum, because no Kronos hardware has yet accumulated operating hours. The envelope is a scenario bracket; the load-bearing outputs are the reproducible sizing rule and the stable sensitivity ranking, both robust across the bracket."
+    },
+    "secondary": {
+      "gate": "AG-L1-A3",
+      "note": "Common-cause independence. The coverage functional assumes statistically independent units; common-cause coupling across co-sited units (shared cryoplant, tritium plant, grid connection) is unmodelled and would raise the sized fleet. Quantifying it from the first multi-unit operating data, and replacing the literature priors with measured values, is the follow-on that turns the bracket into a specification."
+    }
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546959",
+    "10.5281/zenodo.24546831",
+    "10.5281/zenodo.24546951",
+    "10.5281/zenodo.24546927",
+    "10.5281/zenodo.24546825"
+  ]
+}

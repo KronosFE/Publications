@@ -1,0 +1,109 @@
+{
+  "_comment": "KFE-108 public red-team gate roster (canonical 2.101). One object per de-risking-register serial. Verdicts: 'reproduced' (re-run from frozen inputs and matched), 'screening-bound' (a conservative reduced-order bound promoted to high-fidelity validation, not a banked result), 'open' (a gate the analysis opens rather than closes). The ruled-out higher-field plug coil is recorded in KFE-108_plug_alt.csv, not here (no register serial).",
+  "gates": [
+    {
+      "serial": "BR-CX-07",
+      "machine": "breeder",
+      "layer": "CX",
+      "domain": "current-drive",
+      "title": "W1 binding gate: the solenoid-free current-drive burden P_CD = 118.5 MW exceeds the fusion power P_fus = 85.04 MW at the low-bootstrap baseline (f_bs = 0.155). The honest negative, located by the min-max as the hardest-binding breeder gate (normalised margin 0.72).",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "BR-L2-A19",
+      "machine": "breeder",
+      "layer": "L2",
+      "domain": "current-drive-beta-headroom",
+      "title": "W1 closure: an advanced operating point inside the unused Troyon headroom lifts the bootstrap fraction to about 0.45 and raises the current-drive efficiency, dropping P_CD to 50 MW (-58%, below fusion power) while the 14 MeV source rises 1.68x; the point uses 49% of the Troyon ceiling and the external-kink margin stays at 1.15 to 1.31x.",
+      "verdict": "screening-bound"
+    },
+    {
+      "serial": "BR-L1-A5",
+      "machine": "breeder",
+      "layer": "L1",
+      "domain": "tritium",
+      "title": "W2 binding gate: the literal frozen blanket recipe breeds net TBR = 1.026 (3-D leakage 0.121), marginal against the 1.05 self-sufficiency threshold and fragile against the beryllium-multiplier fraction.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "BR-L2-A11h",
+      "machine": "breeder",
+      "layer": "L2",
+      "domain": "tritium-closure",
+      "title": "W2 closure: stacking four multiplier-independent levers (outboard thickness, a sacrificial inboard liner, lithium-6 enrichment, a reflector) lifts closure to a sub-additive upper bound TBR <= 1.204, above the 1.05 threshold; consistent with the blanket-thickness scan (1.2407 at 65 cm).",
+      "verdict": "screening-bound"
+    },
+    {
+      "serial": "BR-SX-12",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "tritium-neutronics",
+      "title": "W2 consistency: a CAD-faithful centrepost scan gives net TBR = 1.0537 at a centrepost life of 0.199 fpy, bracketing the closure from the engineered-geometry side.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "BR-SX-02",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "materials-testing",
+      "title": "W3: the wall-loading-anchored first-wall displacement rate is 18.85 dpa/fpy (audited 19.66), and a reduced-standoff re-entrant test port reaches about 19.7 dpa/fpy on the conservative n=1 geometric bound with no change to mission power; the device is a high-fluence volume source, not a point source.",
+      "verdict": "screening-bound"
+    },
+    {
+      "serial": "AG-CX-02",
+      "machine": "burner",
+      "layer": "CX",
+      "domain": "plug-density",
+      "title": "Burner entry gate: the plug-to-central density ratio n_p/n_c = 16 from the Boltzmann relation exp(e phi_i / T_e). The ion-confining potential saturates near 249 keV by R about 16 (a robust knee), while the gain Q_E rides a steep cliff only beyond it (1.32, 2.7, 23 at R = 16, 20, 24).",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "AG-CX-05",
+      "machine": "burner",
+      "layer": "CX",
+      "domain": "plug-thermal-barrier",
+      "title": "Burner closure: a hot-electron thermal barrier (T_b/T_e about 2.2) lowers the required density ratio from 16 to about 3.5; holding the central electron temperature at about 90 keV is independently worth +2.8x in Q_E (0.47 to 1.318).",
+      "verdict": "screening-bound"
+    },
+    {
+      "serial": "AG-DR-03",
+      "machine": "burner",
+      "layer": "DR",
+      "domain": "plug-centrifugal",
+      "title": "Burner alternative: a centrifugal rotating mirror supplies axial confinement by supersonic ExB rotation and removes the density-ratio gate entirely (n_p/n_c to 1.0), at the cost of a new reactor-scale rotational (interchange) stability question (central beta 0.55, a factor 1.82 below the beta = 1 limit; unrotated central-cell scale a/rho about 144).",
+      "verdict": "open"
+    },
+    {
+      "serial": "BR-L2-A1c",
+      "machine": "breeder",
+      "layer": "L2",
+      "domain": "confinement",
+      "title": "Confinement basis for W1: nonlinear gyrokinetics confirms the negative-triangularity turbulence suppression (ion-scale 38 to 42%, electron-scale 79 to 80%, 56 to 66% across the collisionality scan), so the higher-pressure advanced point is not bought with a turbulence penalty.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "HX-17",
+      "machine": "breeder",
+      "layer": "L2",
+      "domain": "confinement-verify",
+      "title": "Verification: a quasilinear TGLF cross-check reproduces the negative-triangularity suppression (36.8% mean, up to 60%); the linear gyrokinetic spectrum is byte-identical to the bundled reference.",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "KX-L1-A5",
+      "machine": "cross-cutting",
+      "layer": "L1",
+      "domain": "sensitivity",
+      "title": "Sensitivity: first-order and total Sobol indices on a 40,000-sample design rank the levers; on the burner the plug-density ratio drives Q_E (S_1 = 0.41) and interacts strongly with the central beta (S_T = 0.87); on the breeder confinement controls the gain variance (S_1 = 0.885).",
+      "verdict": "reproduced"
+    },
+    {
+      "serial": "KX-L1-A15",
+      "machine": "cross-cutting",
+      "layer": "L1",
+      "domain": "magnets",
+      "title": "The breeder centrepost (16.84 T) and the burner plug (26.49 T) are two distinct magnets and are never conflated.",
+      "verdict": "reproduced"
+    }
+  ]
+}

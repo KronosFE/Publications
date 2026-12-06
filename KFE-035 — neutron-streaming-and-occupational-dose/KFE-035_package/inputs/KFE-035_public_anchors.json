@@ -1,0 +1,112 @@
+{
+  "_comment": "KFE-035 frozen public-canon anchor deck (neutron streaming, duct and port penetrations, and occupational dose around a 14 MeV compact spherical-tokamak breeder, canonical 2.28). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546835",
+  "canonical_number": "2.28",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "85.04",
+    "3.076",
+    "3.009",
+    "67.8",
+    "0.121",
+    "74.6",
+    "1.014",
+    "1.026",
+    "1.12",
+    "1.07",
+    "1.05",
+    "0.719",
+    "0.720",
+    "0.15",
+    "6.5",
+    "2.64",
+    "7.13",
+    "56.0",
+    "1.22",
+    "5.628",
+    "1.89"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" }
+  },
+  "neutron_balance": {
+    "source_rate": { "value": "3.009e19", "unit": "1/s", "gate": "BR-OUT-3", "note": "14 MeV deuterium-tritium source rate at the design point" },
+    "neutron_power": { "value": 67.8, "unit": "MW", "gate": "BR-OUT-3", "note": "neutron power carried by the 14 MeV source" },
+    "global_leakage_fraction": { "value": 0.121, "unit": "-", "gate": "BR-L1-A5", "note": "closed three-dimensional balance" },
+    "first_wall_fast_flux": { "value": "7.0e14", "unit": "n/cm2/s", "gate": "BR-L1-A5", "note": "first-wall fast flux" },
+    "nuclear_heating": { "value": 74.6, "unit": "MW", "gate": "BR-L1-A5", "note": "first-wall + blanket nuclear heating" },
+    "net_tbr_frozen_recipe": { "value": 1.026, "unit": "-", "gate": "BR-L1-A5", "note": "net TBR of the literal frozen recipe" },
+    "monte_carlo_histories": { "value": "1.2e8", "unit": "-", "gate": "BR-L1-A5", "note": "source histories for the closed balance" },
+    "bremsstrahlung": { "value": 3.12, "unit": "MW", "gate": "KX-L1-A3", "note": "bremsstrahlung channel, radiated to the first wall" },
+    "synchrotron": { "value": 1.55, "unit": "MW", "gate": "KX-L1-A3", "note": "synchrotron channel, radiated to the first wall" }
+  },
+  "breeding_fidelity": {
+    "tbr_cad_faithful": { "value": 1.014, "unit": "-", "gate": "BR-L2-A22", "note": "tritium-production rate on CAD-faithful DAGMC geometry; uncertainty 0.004" },
+    "tbr_cad_faithful_sigma": { "value": 0.004, "unit": "-", "gate": "BR-L2-A22" },
+    "tbr_realistic_arbiter_low": { "value": 1.15, "unit": "-", "gate": "BR-L2-A7b", "note": "realistic three-dimensional arbiter with a dedicated breeding layer, lower end" },
+    "tbr_realistic_arbiter_high": { "value": 1.20, "unit": "-", "gate": "BR-L2-A7b", "note": "realistic arbiter, upper end" },
+    "net_tbr_ports_single_null": { "value": 1.12, "unit": "-", "gate": "BV-05B", "note": "net TBR with real ports and penetrations, single-null" },
+    "net_tbr_ports_double_null": { "value": 1.07, "unit": "-", "gate": "BV-05B", "note": "net TBR with real ports and penetrations, double-null" },
+    "design_floor": { "value": 1.05, "unit": "-", "gate": "BV-05B", "note": "design floor; both with-ports values exceed it" }
+  },
+  "port_budget": {
+    "port_area_budget": { "value": 0.719, "unit": "m2", "gate": "BOM-06", "note": "available port-area budget" },
+    "port_area_demand": { "value": 0.720, "unit": "m2", "gate": "BOM-06", "note": "total port-area demand; a saturated, port-area-limited layout" },
+    "neutral_beam_share_pct": { "value": 67, "unit": "%", "gate": "BOM-06", "note": "neutral-beam injection share of the ports" },
+    "streaming_tbr_penalty_pct": { "value": -0.4, "unit": "%", "gate": "BOM-06", "note": "breeding penalty of the penetrated area with a dog-leg plus 40 cm shield; TBR 0.742 to 0.739 on the coverage-derated basis" },
+    "inboard_streaming_shield": { "value": 40, "unit": "cm", "gate": "BOM-06", "note": "inboard streaming shield backing the beam-line dog-leg" }
+  },
+  "streaming_mitigation": {
+    "tungsten_plug_dose_factor": { "value": 0.15, "unit": "x", "gate": "register", "note": "tungsten penetration plug in the widest 1.0 m straight duct; dose factor versus open duct" },
+    "tungsten_plug_reduction": { "value": 6.5, "unit": "x", "gate": "register", "note": "reduction; about 1.9 mean free paths of tungsten after buildup" },
+    "widest_duct_diameter": { "value": 1.0, "unit": "m", "gate": "register", "note": "the widest straight end duct, which cannot be bent" },
+    "attenuation_efold": { "value": 0.16, "unit": "m", "gate": "register", "note": "reference e-fold length of the composite shield behind the plug" },
+    "dogleg_suppression": { "value": "1e2-1e3", "unit": "x", "gate": "BOM-06", "note": "dog-leg suppression of order the inverse fast-neutron albedo squared" }
+  },
+  "activation_dose": {
+    "first_wall_total_flux": { "value": "5.628e14", "unit": "n/cm2/s", "gate": "BR-L2-A23", "note": "first-wall total neutron flux, 175-group VITAMIN-J tally" },
+    "first_wall_above_10MeV_frac_pct": { "value": 19.0, "unit": "%", "gate": "BR-L2-A23", "note": "fraction of the first-wall flux above 10 MeV" },
+    "breeder_zone_flux": { "value": "1.302e14", "unit": "n/cm2/s", "gate": "BR-L2-A23", "note": "breeder-zone total neutron flux" },
+    "uncollided_cross_check": { "value": "8.390e13", "unit": "n/cm2/s", "gate": "BR-L2-A23", "note": "uncollided-current cross-check at the 1.89 MW/m2 wall load" },
+    "wall_load": { "value": 1.89, "unit": "MW/m2", "gate": "BR-L2-A23", "note": "first-wall neutron wall load" },
+    "fw_activity_shutdown": { "value": "2.64e14", "unit": "Bq/kg", "gate": "BR-L2-A23", "note": "first-wall specific activity at shutdown; Mn-56 / V-52 dominated" },
+    "fw_activity_1y": { "value": "7.13e13", "unit": "Bq/kg", "gate": "BR-L2-A23", "note": "first-wall specific activity at one year; Fe-55 / Mn-54 dominated" },
+    "fw_activity_100y": { "value": "2.70e7", "unit": "Bq/kg", "gate": "BR-L2-A23", "note": "first-wall specific activity at 100 years; H-3 / Mn-53 residue" },
+    "breeder_activity_shutdown": { "value": "2.34e14", "unit": "Bq/kg", "gate": "BR-L2-A23", "note": "breeder-zone specific activity at shutdown" },
+    "fw_decay_heat_shutdown": { "value": 56.0, "unit": "W/kg", "gate": "BR-L2-A23", "note": "first-wall decay heat at shutdown" },
+    "fw_decay_heat_1y": { "value": 1.22, "unit": "W/kg", "gate": "BR-L2-A23", "note": "first-wall decay heat at one year; walk-away after-heat basis" },
+    "breeder_decay_heat_shutdown": { "value": 29.2, "unit": "W/kg", "gate": "BR-L2-A23", "note": "breeder-zone decay heat at shutdown" }
+  },
+  "waste_class": {
+    "class_c_index": { "value": "2.6e-3", "unit": "-", "gate": "BR-L2-A23", "note": "10 CFR 61 Class-C concentration-ratio index, at or below this in both zones at all times; C-14 driver" },
+    "class_a_index_fw": { "value": 2.52, "unit": "-", "gate": "BR-L2-A23", "note": "first-wall Class-A index, tritium-dominated, falling to 9.5e-3 at 100 years" },
+    "waste_class": { "value": "LLW (not GTCC)", "gate": "BR-L2-A23", "note": "low-level waste at discharge; tritium management, not activation, sets the handling class" },
+    "first_wall_material": { "value": "Eurofer-97, 3 cm", "gate": "BR-L2-A23", "note": "reduced-activation ferritic-martensitic first wall" },
+    "breeder_zone_material": { "value": "Eurofer / Be / Li4SiO4, 50 cm, 90% Li-6", "gate": "BR-L2-A23", "note": "ceramic breeder in a beryllium multiplier bed" }
+  },
+  "deferred_strengthening": {
+    "gate": "BR-L2-A23",
+    "note": "The location-specific occupational dose rate at each named maintenance position, the final dose rate at every workstation, is the staged product of the same DAGMC/OpenMC photon-transport step on the built layout. It is computed on the identical geometry and source term reported here; what remains is to enumerate the receptor positions of the final maintenance plan and tabulate the per-position rates. No new physics or code is required, only the frozen layout."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546751",
+    "10.5281/zenodo.24546813",
+    "10.5281/zenodo.24546756"
+  ]
+}

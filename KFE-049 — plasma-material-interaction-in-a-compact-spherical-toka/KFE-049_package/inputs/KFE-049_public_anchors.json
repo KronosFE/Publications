@@ -1,0 +1,99 @@
+{
+  "_comment": "KFE-049 frozen public-canon anchor deck (plasma-material interaction in a compact spherical-tokamak breeder: sputtering, net erosion and redeposition setting the plasma-facing-surface lifetime, canonical 2.42). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546858",
+  "canonical_number": "2.42",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "85.04",
+    "3.076",
+    "2.0",
+    "1.885",
+    "5.63",
+    "36",
+    "1.35",
+    "213",
+    "147",
+    "114",
+    "8.92",
+    "1.44",
+    "8.68",
+    "43",
+    "53",
+    "6.31",
+    "6.13",
+    "1.58",
+    "1.2",
+    "0.9",
+    "20260726",
+    "BR-L2-A27"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12", "note": "minor radius a = 0.48 m" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" },
+    "neutron_wall_load": { "value": 1.885, "unit": "MW/m2", "gate": "BR-L1-A12", "note": "first-wall neutron wall load" },
+    "first_wall_neutron_flux": { "value": 5.63e18, "unit": "m-2 s-1", "gate": "BR-L1-A12" }
+  },
+  "sputter_matrix": {
+    "n_cases": { "value": 36, "unit": "-", "gate": "BR-L2-A27", "note": "3 species (D, T, He) x 3 energies (100, 300, 1000 eV) x 2 angles (0, 60 deg) x 2 targets (W, alloy)" },
+    "Y_DW_peak": { "value": 0.0135, "unit": "atoms/ion", "gate": "BR-L2-A27", "note": "deuterium-on-tungsten peak at 1000 eV, 60 deg; matches literature order 1e-2" },
+    "Y_W_peak": { "value": 0.0892, "unit": "atoms/ion", "gate": "BR-L2-A27", "note": "all-species tungsten peak at the helium 1000 eV, 60 deg corner" },
+    "Y_alloy_peak": { "value": 0.144, "unit": "atoms/ion", "gate": "BR-L2-A27", "note": "divertor-alloy peak at the helium 1000 eV, 60 deg corner; light Ti and V carried" },
+    "Y_alloy_D_100eV": { "value": 6.6e-4, "unit": "atoms/ion", "gate": "BR-L2-A27", "note": "alloy still sputters at 100 eV entirely through Ti and V" },
+    "angular_enhancement": { "value": "1.1-2.0", "unit": "-", "gate": "BR-L2-A27", "note": "Y(60 deg)/Y(0 deg) across the matrix" }
+  },
+  "thresholds": {
+    "Eth_D_W": { "value": 213, "unit": "eV", "gate": "BR-L2-A27", "note": "analytic deuterium-on-tungsten threshold; the code 100 eV zeros coincide" },
+    "Eth_T_W": { "value": 147, "unit": "eV", "gate": "BR-L2-A27" },
+    "Eth_He_W": { "value": 114, "unit": "eV", "gate": "BR-L2-A27" },
+    "Eth_D_Ti": { "value": 43, "unit": "eV", "gate": "BR-L2-A27", "note": "light constituent far below the operating energy" },
+    "Eth_D_V": { "value": 53, "unit": "eV", "gate": "BR-L2-A27" },
+    "Es_W": { "value": 8.68, "unit": "eV", "gate": "BR-L2-A27", "note": "tungsten surface binding energy" }
+  },
+  "erosion_budget": {
+    "n_W": { "value": 6.31e28, "unit": "m-3", "gate": "BR-L2-A27", "note": "tungsten atomic number density" },
+    "n_alloy": { "value": 6.13e28, "unit": "m-3", "gate": "BR-L2-A27", "note": "alloy atomic number density" },
+    "n_ML": { "value": 1.58e19, "unit": "m-2", "gate": "BR-L2-A27", "note": "tungsten monolayer areal density" },
+    "Phi_ML": { "value": 1.2e21, "unit": "m-2", "gate": "BR-L2-A27", "note": "per-pulse fluence that erodes one monolayer at the peak deuterium yield" },
+    "R": { "value": 0.9, "unit": "-", "gate": "BR-L2-A27", "note": "prompt redeposition fraction, conservative reactor-typical lower bound" },
+    "Gamma_ion": { "value": 1e20, "unit": "m-2 s-1", "gate": "BR-L2-A27", "note": "representative first-wall ion flux used in the recession budget" }
+  },
+  "partial_yields_alloy_peak": {
+    "Ta": { "value": 0.037, "unit": "atoms/ion", "gate": "BR-L2-A27" },
+    "Ti": { "value": 0.033, "unit": "atoms/ion", "gate": "BR-L2-A27" },
+    "Re": { "value": 0.030, "unit": "atoms/ion", "gate": "BR-L2-A27" },
+    "V": { "value": 0.023, "unit": "atoms/ion", "gate": "BR-L2-A27" },
+    "W": { "value": 0.021, "unit": "atoms/ion", "gate": "BR-L2-A27" }
+  },
+  "provenance": {
+    "seed": { "value": 20260726, "unit": "-", "gate": "BR-L2-A27", "note": "fixed pseudo-random seed; the matrix is regenerable byte-for-byte" },
+    "solver": { "value": "RustBCA (binary-collision approximation)", "note": "high-performance Monte-Carlo BCA code" },
+    "alloy": { "value": "Ta32Re26W18Ti14V10", "note": "candidate low-activation refractory divertor alloy" }
+  },
+  "codes": {
+    "bca": { "value": "RustBCA", "note": "binary-collision sputter-yield matrix" },
+    "analytic": { "value": "Bohdansky-Yamamura + Sigmund threshold laws", "note": "analytic yield, threshold and angular reductions for verification" },
+    "toolkit": { "value": "KRONOS_TOOLKIT (KODEX)", "note": "erosion-budget and sheath-closure post-processing" }
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546840",
+    "10.5281/zenodo.24546854",
+    "10.5281/zenodo.24546856",
+    "10.5281/zenodo.24546862"
+  ]
+}

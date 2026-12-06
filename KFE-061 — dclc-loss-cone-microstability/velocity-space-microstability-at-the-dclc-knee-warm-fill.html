@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="545e982069c0a9e1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity-Space Microstability at the DCLC Knee: Warm-Fill Requirements and Residual AIC Activity in a D–³He Tandem-Mirror Burner, Kronos Fusion Energy</title>
+<meta name="description" content="A D–³He tandem-mirror plug confines the central-cell ions behind a large ambipolar potential, but the loss-cone distribution that builds that potential drives the drift-cyclotron loss-cone (DCLC) instability. Mapping the marginal boundary over the warm-ion fill fraction and the plug-edge gradient scale, warm-plasma streaming stabilizes DCLC through a sharp, monotonic boundary; the design 6.25 percent warm fill (=1/16) sits on the knee at L_n/rho_i 25.3, a marginal pass reported as such. A weak anisotropy-driven AIC residual at gamma/Omega_ci 0.037 persists flat across the warm fill, an order of magnitude below the DCLC rate, in a grid-based kinetic dispersion solver and two independent particle-in-cell codes, and an energetic kinetic stabilizer removes it. The burner neutron fraction 5.44 percent is independent of this gate. Burner (Aegis). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Velocity-Space Microstability at the DCLC Knee, Kronos Fusion Energy">
+<meta property="og:description" content="The plug microstability gate of the Kronos D–³He tandem-mirror burner: warm-plasma streaming stabilizes DCLC through a sharp boundary and the design 6.25% warm fill sits on the knee at L_n/rho_i 25.3, a marginal pass reported as such, with a weak residual AIC branch at gamma/Omega_ci 0.037 that an energetic kinetic stabilizer removes.">
+<meta property="og:image" content="KFE-061_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Velocity-Space Microstability at the DCLC Knee: Warm-Fill Requirements and Residual AIC Activity in a D–³He Tandem-Mirror Burner">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546872">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546872">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Tandem mirror; Magnetic mirror; Drift-cyclotron loss-cone instability; DCLC; Alfven ion cyclotron instability; AIC; Loss-cone microstability; Warm-plasma stabilization; Velocity-space instability; Particle-in-cell; Bi-Maxwellian anisotropy; Pastukhov plug; D-3He fuel cycle; High-beta plasma; Advanced fuel">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Velocity-Space Microstability at the DCLC Knee: Warm-Fill Requirements and Residual AIC Activity in a D–³He Tandem-Mirror Burner",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546872",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h2m1 0h1m4 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h7m3 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m5 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m5 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m6 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m2 0h1m2 0h1m3 0h1m-21 1h1m2 0h6m1 0h1m4 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-29 1h1m4 0h1m2 0h4m3 0h3m1 0h2m2 0h2m1 0h2m-28 1h2m4 0h3m1 0h7m1 0h1m3 0h2m2 0h1m-26 1h3m1 0h1m1 0h2m1 0h1m6 0h2m1 0h2m3 0h1m2 0h1m-28 1h1m1 0h2m1 0h2m1 0h7m3 0h1m2 0h2m4 0h1m-28 1h4m4 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h5m-29 1h1m2 0h2m1 0h2m1 0h1m3 0h1m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m-29 1h6m1 0h2m1 0h3m1 0h1m4 0h1m6 0h1m1 0h1m-25 1h3m1 0h1m2 0h1m2 0h3m2 0h2m2 0h1m1 0h1m-26 1h1m2 0h3m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m4 0h1m1 0h2m-28 1h2m1 0h1m2 0h1m1 0h1m1 0h2m3 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h2m7 0h1m1 0h2m1 0h2m2 0h6m1 0h2m-27 1h4m2 0h2m5 0h3m1 0h1m1 0h9m-20 1h2m1 0h1m2 0h7m3 0h2m-26 1h7m1 0h1m2 0h1m2 0h2m3 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h5m1 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m7 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m1 0h1m3 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m4 0h3m1 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h2m3 0h2m5 0h1m1 0h1m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror plug microstability</div>
+  <h1 class="cover-title">Velocity-Space Microstability at the DCLC Knee</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.54</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546872</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror plug microstability</div>
+  <h1 class="title">Velocity-Space Microstability at the DCLC Knee</h1>
+  <p class="claim">A tandem-mirror plug holds the central-cell ions behind a large positive ambipolar potential, but the
+    loss-cone ion distribution that builds that potential is also the free-energy source for the drift-cyclotron
+    loss-cone (DCLC) instability, the mode that limited mirror plugs historically.
+    <em>This record resolves, quantitatively, whether the Kronos burner plug is DCLC-stable at its frozen operating
+    point, and it measures the residual anisotropy-driven Alfv&eacute;n-ion-cyclotron (AIC) activity that a warm fill does
+    not remove. Mapping the marginal boundary over the warm-ion fill fraction and the plug-edge density-gradient scale,
+    warm-plasma streaming stabilizes DCLC through a sharp, monotonic boundary; the design <b>6.25%</b> warm fill
+    (= 1/16) sits on the knee at (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = <b>25.3</b>, a marginal pass reported as
+    such. A weak AIC residual at &#947;/&#937;<sub>ci</sub> &#8776; <b>0.037</b> persists flat across the warm fill,
+    roughly an order of magnitude below the DCLC rate, in both a grid-based kinetic dispersion solver and two independent
+    particle-in-cell codes, and an energetic kinetic stabilizer removes it. The boundary is mapped, the stabilizing lever
+    is identified, and the design's distance from its microstability limit is now a single measured number.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge burner">Burner · Aegis</span>
+    <span class="badge burner">D–³He tandem mirror · plug microstability</span>
+    <span class="badge cross">DCLC knee · (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> 25.3</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.54</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546872</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645714</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the plug holds a hot, anisotropic, loss-cone ion distribution at perpendicular temperature 90 keV and anisotropy two in a 17 tesla, high-beta mirror cell, and the population inversion in perpendicular velocity drives the drift-cyclotron loss-cone instability; the lever is a warm plasma streamed through the loss cone at a 6.25 percent fill that supplies Landau damping and quenches the drift-cyclotron loss-cone mode; and the result is that the design fill sits on the stabilization knee at a gradient scale of 25.3 ion gyroradii, a marginal pass, with a weak residual Alfven-ion-cyclotron branch at growth rate 0.037 of the cyclotron frequency that an energetic kinetic stabilizer removes.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the plug and its free energy -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PLUG · A LOSS-CONE FREE-ENERGY SOURCE</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- velocity-space axes -->
+          <line x1="28" y1="150" x2="208" y2="150" stroke="#9aa6b6" stroke-width="1"/>
+          <line x1="118" y1="36" x2="118" y2="150" stroke="#9aa6b6" stroke-width="1"/>
+          <text x="204" y="164" class="lbl" font-size="8">v&#8741;</text>
+          <text x="104" y="44" class="lbl" font-size="8">v&#8869;</text>
+          <!-- loss-cone wedges about the v-parallel axis (half-angle 27.76 deg) -->
+          <path d="M118 150 L208 103 M118 150 L208 150 Z" fill="#fdeef7" stroke="var(--plasma)" stroke-width="1" opacity="0.8"/>
+          <path d="M118 150 L28 103 M118 150 L28 150 Z" fill="#fdeef7" stroke="var(--plasma)" stroke-width="1" opacity="0.8"/>
+          <line x1="118" y1="150" x2="208" y2="103" class="limline"/>
+          <line x1="118" y1="150" x2="28" y2="103" class="limline"/>
+          <text x="150" y="140" class="lbl" font-size="7">loss cone</text>
+          <text x="150" y="130" class="val" font-size="7.5" fill="#9b2f6e">&#952;<tspan baseline-shift="sub" font-size="6">LC</tspan> = 27.76&deg;</text>
+          <!-- anisotropic hot distribution (taller in v_perp) -->
+          <ellipse cx="118" cy="118" rx="40" ry="26" fill="#e7ecf4" stroke="#1e3a6a" stroke-width="1.4"/>
+          <text x="118" y="104" text-anchor="middle" class="lbl" font-size="7.5">hot ions</text>
+          <text x="118" y="114" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">T&#8869;/T&#8741; = 2</text>
+          <text x="118" y="178" text-anchor="middle" class="lbl" font-size="8">B = 17 T · R<tspan baseline-shift="sub" font-size="6">m</tspan> = 4.61</text>
+          <text x="118" y="190" text-anchor="middle" class="lbl" font-size="8">&#946;<tspan baseline-shift="sub" font-size="6">&#8869;</tspan> = 0.52 · &#969;<tspan baseline-shift="sub" font-size="6">pi</tspan>/&#937;<tspan baseline-shift="sub" font-size="6">ci</tspan> = 73.7</text>
+          <text x="118" y="204" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">population inversion drives DCLC</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the lever -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE LEVER · WARM-PLASMA STREAMING</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="22" width="200" height="30" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="36" text-anchor="middle" class="lbl" font-size="8.5">warm fill f<tspan baseline-shift="sub" font-size="6">w</tspan> = 6.25% (= 1/16)</text>
+          <text x="116" y="47" text-anchor="middle" class="lbl" font-size="7.5">a cold 9 keV population in the loss cone</text>
+          <path d="M116 52 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="30" y="64" width="172" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="80" text-anchor="middle" class="lbl" font-size="8" textLength="216.0" lengthAdjust="spacingAndGlyphs">cold ions fill the cone, supply Landau damping</text>
+          <path d="M116 90 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="30" y="102" width="172" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="118" text-anchor="middle" class="lbl" font-size="8">damping overcomes the loss-cone drive</text>
+          <path d="M116 128 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="40" y="140" width="152" height="34" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="116" y="156" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">DCLC quenched</text>
+          <text x="116" y="168" text-anchor="middle" class="lbl" font-size="8">the 2XIIB stabilization mechanism</text>
+          <text x="116" y="196" text-anchor="middle" class="lbl" font-size="8">the lever is the warm fill, not the geometry</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · ON THE KNEE, BOUNDED</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="208" height="30" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="120" y="33" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">on the stabilization knee</text>
+          <text x="120" y="45" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">(L<tspan baseline-shift="sub" font-size="7">n</tspan>/&#961;<tspan baseline-shift="sub" font-size="7">i</tspan>)<tspan baseline-shift="sub" font-size="7">c</tspan> = 25.3</text>
+          <text x="16" y="70" class="lbl" font-size="9">clears DCLC for <tspan class="val" fill="#2f6b43">L<tspan baseline-shift="sub" font-size="6.5">n</tspan>/&#961;<tspan baseline-shift="sub" font-size="6.5">i</tspan> &#8805; 25.3</tspan></text>
+          <text x="16" y="86" class="lbl" font-size="9">on-knee residual <tspan class="val" fill="#1e3a6a">&#8776; 0.034 &#937;<tspan baseline-shift="sub" font-size="6.5">ci</tspan></tspan></text>
+          <text x="16" y="102" class="lbl" font-size="9">cross-checked by <tspan class="val" fill="#1e3a6a">PIC: 5.9% &#8594; 6.25%</tspan></text>
+          <text x="16" y="118" class="lbl" font-size="9">neutron fraction <tspan class="val" fill="#1e3a6a">f<tspan baseline-shift="sub" font-size="6.5">n</tspan> 5.44% (independent)</tspan></text>
+          <line x1="16" y1="130" x2="224" y2="130" class="limline"/>
+          <text x="16" y="148" class="lbl" font-size="8.5" fill="#9b2f6e">one managed residual</text>
+          <rect x="16" y="156" width="208" height="44" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="172" text-anchor="middle" class="lbl" font-size="8">AIC residual &#947;/&#937;<tspan baseline-shift="sub" font-size="6.5">ci</tspan> &#8776; 0.037</text>
+          <text x="120" y="184" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">removed by an energetic stabilizer</text>
+          <text x="120" y="195" text-anchor="middle" class="lbl" font-size="8">f<tspan baseline-shift="sub" font-size="6.5">s</tspan> &#8776; 0.3 to 0.45</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The plug microstability case in three steps. The <b>plug</b> holds a
+    hot, anisotropic (T<sub>&#8869;</sub>/T<sub>&#8741;</sub> = 2), loss-cone ion distribution in a <b>17 T</b>,
+    high-&#946; mirror cell (&#946;<sub>&#8869;</sub> = <b>0.52</b>, &#969;<sub>pi</sub>/&#937;<sub>ci</sub> =
+    <b>73.7</b>); the population inversion in v<sub>&#8869;</sub> is the free energy that drives DCLC. The <b>lever</b> is
+    a warm plasma streamed through the loss cone at a <b>6.25%</b> fill, supplying the Landau damping that quenches the
+    mode, the mechanism demonstrated on 2XIIB. The <b>result</b> is that the design fill sits on the stabilization knee
+    at (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = <b>25.3</b>, a marginal pass with an on-knee residual of about
+    <b>0.034</b>&#8201;&#937;<sub>ci</sub>, cross-checked by first-principles particle-in-cell, with one managed residual,
+    a weak AIC branch at &#947;/&#937;<sub>ci</sub> &#8776; <b>0.037</b> that an energetic kinetic stabilizer removes.
+    <span class="chart-note">Alt text: a three-panel diagram, a loss-cone velocity-space schematic with a depleted cone
+    of half-angle 27.76 degrees and an anisotropic hot-ion distribution driving DCLC; a lever chain from a 6.25 percent
+    warm fill through Landau damping to a quenched DCLC mode; and the result, the design fill on the knee at L_n/rho_i
+    25.3, an on-knee residual near 0.034 of the cyclotron frequency, and a managed residual AIC branch at 0.037 removed
+    by an energetic stabilizer.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A tandem mirror is a straight magnetic bottle, open at both ends, that holds
+    its fuel by parking a very strong, very dense magnetic plug at each end. That plug raises an electrical hill the fuel
+    ions must climb to escape, and a deep enough hill holds them in for seconds rather than microseconds. To build that
+    hill the plug has to run a lopsided population of ions, most of them circling fast across the field and few moving
+    along it, which leaves a hole in the pattern of ion speeds. That hole is useful, because it is what makes the plug
+    work, and it is dangerous, because it is exactly the kind of imbalance a plasma likes to turn into a wave. The
+    particular wave is called the drift-cyclotron loss-cone instability, and in the mirror machines of the 1970s it was
+    the thing that wrecked the plug. The fix found then, and used here, is to leak a small amount of cold plasma into the
+    hole so the pattern is smooth enough that the wave cannot grow. This paper asks a sharp question of the Kronos plug:
+    does the small amount of cold fill the design carries actually stabilize it, and by how much margin? We mapped the
+    exact line between stable and unstable, and the answer is honest: the design fill sits right on that line, not
+    comfortably inside it. It is stable as long as the edge of the plug is not too steep, and how steep that edge is
+    turns out to be set by a separate piece of physics the plug design does not fix here. There is also a second, weaker
+    wave, driven by the lopsidedness itself rather than by the hole, that the cold fill does not touch; it is about ten
+    times quieter than the first, and a different knob, an energetic particle population rather than a cold one, turns it
+    off. None of this changes what the machine makes: its neutron output is set elsewhere and does not depend on where
+    the plug sits against this line. What this paper delivers is the line itself, measured rather than guessed, so the
+    plug can be designed and controlled against a known boundary.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plug midplane field / effective mirror ratio</td><td><b>17 T</b> / R<sub>m</sub> = <b>4.61</b></td><td>BU-L2-A5</td></tr>
+      <tr><td>Hot-ion density / perpendicular, parallel temperature</td><td><b>4.16&#215;10<sup>21</sup> m<sup>&#8722;3</sup></b> / <b>90 keV</b>, 45 keV</td><td>BU-L2-A5</td></tr>
+      <tr><td>Temperature anisotropy / electron temperature</td><td>A = <b>2.0</b> / T<sub>e</sub> = <b>89.7 keV</b></td><td>BU-L2-A5</td></tr>
+      <tr><td>Loss-cone half-angle / plug density ratio</td><td>&#952;<sub>LC</sub> = <b>27.76&deg;</b> / n<sub>p</sub>/n<sub>c</sub> = <b>16</b></td><td>BU-L2-A5</td></tr>
+      <tr><td>Deuteron cyclotron frequency / frequency ratio</td><td>f<sub>ci</sub> = <b>129.6 MHz</b> / &#969;<sub>pi</sub>/&#937;<sub>ci</sub> = <b>73.7</b></td><td>BU-L2-A5</td></tr>
+      <tr><td>Perpendicular ion beta / thermal gyroradius</td><td>&#946;<sub>&#8869;</sub> = <b>0.52</b> / &#961;<sub>i</sub> = <b>3.6 mm</b></td><td>BU-L2-A5</td></tr>
+      <tr><td>Warm-fill temperature / design warm fill</td><td>T<sub>w</sub> = <b>9 keV</b> / f<sub>w</sub> = <b>6.25%</b> (= 1/16)</td><td>BU-L2-A5</td></tr>
+      <tr><td>DCLC knee gradient scale / physical scale</td><td>(L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = <b>25.3</b> / L<sub>n</sub> &#8776; <b>9.1 cm</b></td><td>BU-L2-A5</td></tr>
+      <tr><td>Critical warm fraction at L<sub>n</sub>/&#961;<sub>i</sub> 26 / 30 / 50</td><td><b>5.96%</b> / <b>4.73%</b> / <b>1.67%</b></td><td>BU-L2-A5</td></tr>
+      <tr><td>Residual AIC growth / flatness of fit</td><td>&#947;/&#937;<sub>ci</sub> &#8776; <b>0.037</b> / R<sup>2</sup> &#8805; 0.987</td><td>BU-L2-A7</td></tr>
+      <tr><td>Energetic-stabilizer quench (f<sub>s</sub> 0 &#8594; 0.45)</td><td><b>0.037 &#8594; 0.024 &#8594; 0.011 &#8594;</b> suppressed</td><td>AG-CX-03</td></tr>
+      <tr><td>Cross-code DCLC threshold (dispersion vs PIC)</td><td><b>5.9%</b> reproduces <b>6.25%</b> (= 1/16)</td><td>BU-L2-A5</td></tr>
+      <tr><td>Plug-coil peak field / burner neutron fraction</td><td>B<sub>plug</sub> = <b>26.49 T</b> / f<sub>n</sub> = <b>5.44%</b></td><td>BU-L1-A1</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The loss-cone geometry
+    is set by the 17 T mirror throat; the plug field itself is raised by the separate 26.49 T plug coil.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The plug, its free energy, and the microstability question</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The frozen plug operating point</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: the DCLC and AIC dispersion relations</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the dispersion solver, the PIC cross-check, and the GPU-HPC campaign</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The marginal-stability boundary and the knee</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The residual AIC branch and the stabilizer actuator</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Against the mirror record, and the burner gate roster</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Limitations, the honest gate, and conclusion</span><span class="sn">§8</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#bd-cap">The DCLC &amp;#947; = 0 stabilization boundary</a></li>
+  <li><span class="fn">Figure 2</span><a href="#aic-cap">Warm fill quenches DCLC but not the AIC branch</a></li>
+  <li><span class="fn">Figure 3</span><a href="#st-cap">An energetic kinetic stabilizer quenches the AIC residual</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced dispersion solver and its first-principles PIC cross-check. <b>Honest finding</b> = a real, named gate
+  carried openly: a marginal pass on the stabilization knee, a gradient input the stability analysis does not fix, and a
+  managed residual branch.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Warm-plasma streaming stabilizes DCLC
+      <small>The loss-cone drift-cyclotron mode is quenched by streaming a cold warm plasma through the loss cone, the mechanism demonstrated on 2XIIB: the bare undriven plug is violently unstable (peak growth 0.4 to 0.54 of the cyclotron frequency across the gradient range), and the design warm fill collapses that growth to zero for broad-enough plug-edge gradients (BU-L2-A5)</small></div>
+    <div class="band"><span class="val">warm fill quenches DCLC</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The stabilization boundary is mapped, not asserted
+      <small>A dense two-dimensional scan over the warm-ion fill fraction and the plug-edge gradient scale locates the exact gamma = 0 crossing at each gradient; the design 6.25% fill crosses at (L_n/rho_i)_c = 25.3, so the design's distance from its microstability limit is a single measured number rather than an order-of-magnitude expectation (BU-L2-A5)</small></div>
+    <div class="band"><span class="val">(L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = 25.3</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The warm-fill requirement matches the mirror record
+      <small>The required critical warm fraction is f_crit = 5.96 to 6.78 percent across the demanding gradient range, squarely in the few-percent band that converted a violently DCLC-unstable plug into a quiescent one on 2XIIB; the mechanism, the gradient-scale dependence, and the sharpness of the boundary all match the classical Post-Rosenbluth and Baldwin picture (BU-L2-A5)</small></div>
+    <div class="band"><span class="val">f<sub>crit</sub> 5.96 to 6.78%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Cross-checked against first-principles particle-in-cell
+      <small>The reduced-order grid-based dispersion solver returns a DCLC gamma = 0 warm-fill threshold of 5.9 percent, reproducing the dispersion-plus-PIC result 6.25 percent (= 1/16) within model accuracy; the AIC residual agrees between two independent PIC codes at gamma/Omega_ci 0.037; and for a pure Maxwellian the solver reproduces the analytic susceptibility to 1.2e-6 with no growing root (BU-L2-A5, BU-L2-A7)</small></div>
+    <div class="band"><span class="val">5.9% reproduces 6.25%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The residual AIC branch has a physics-based actuator
+      <small>Because the AIC drive is the temperature anisotropy rather than the loss cone, an energetic near-isotropic kinetic stabilizer quenches it monotonically where cold fill cannot: gamma/Omega_ci 0.037 to 0.024 to 0.011 to suppressed at stabilizer fraction 0 to 0.45, with the saturated amplitude falling from 145 to 3 times the thermal level; a stabilizer fraction of about 0.3 to 0.45 removes the residual entirely (AG-CX-03)</small></div>
+    <div class="band"><span class="val">f<sub>s</sub> 0.3 to 0.45 removes it</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Separable from the burner neutron-source performance
+      <small>The plug microstability gate binds the plug-potential route to axial confinement, not the fusion output: the burner neutron fraction f_n = 5.44 percent and its engineering gain do not depend on where the plug sits relative to its DCLC boundary, so the neutron-source mission is independent of this gate (BU-L1-A1)</small></div>
+    <div class="band"><span class="val">f<sub>n</sub> 5.44% · independent</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The DCLC pass is marginal, on the knee
+      <small>The design 6.25% warm fill does not clear DCLC comfortably; it sits exactly on the stabilization knee at (L_n/rho_i)_c = 25.3, clearing DCLC only for plug-edge gradients broader than 25.3 and leaving an on-knee residual of about 0.034 Omega_ci at the demanding gradient (L_n/rho_i about 25). It is reported as marginal, not as comfortably stable (BU-L2-A5)</small></div>
+    <div class="band"><span class="val">on-knee residual &#8776; 0.034 &#937;<sub>ci</sub></span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The plug-edge gradient is an input, not an output
+      <small>The normalised plug-edge density-gradient scale L_n/rho_i is not fixed by the plug design; it is set by edge-transport profiles that a separate transport calculation must supply, and is therefore the scanned free parameter. The design's marginal pass is conditional on that gradient being broad enough, L_n/rho_i greater than or equal to 25.3 (BU-L2-A5)</small></div>
+    <div class="band"><span class="val">conditional on L<sub>n</sub>/&#961;<sub>i</sub> &#8805; 25.3</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A residual AIC branch, and a separate plug-potential gate
+      <small>A weak anisotropy-driven AIC residual at gamma/Omega_ci 0.037 persists flat across the warm fill (a factor about 13 in saturated amplitude below the DCLC rate): a managed caveat removed by an energetic stabilizer, not a showstopper. Separately, the plug-potential requirement that the plug can raise a sufficient ambipolar potential is a distinct binding gate, not addressed or retired here</small></div>
+    <div class="band"><span class="val">AIC 0.037 · plug-potential gate separate</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The plug, its free energy, and the microstability question</h2>
+<p class="lead">A tandem mirror confines a long, low-field central cell between two high-field end plugs. Each plug raises
+  a large positive electrostatic potential that electrostatically confines the warmer central-cell ions, so that axial
+  confinement is set by the plug potential rather than by the magnetic mirror ratio of the central cell alone. The
+  Kronos burner adopts this architecture: a D–³He central cell operated at a plug-to-central-cell density ratio
+  n<sub>p</sub>/n<sub>c</sub> = <strong>16</strong>, with the plug ion population held at a perpendicular temperature of
+  about <strong>90 keV</strong> to build the confining potential.</p>
+
+<p>The physics that makes the plug work is also the physics that threatens it. To hold a large potential the plug must
+  sustain a strongly anisotropic, loss-cone ion distribution: ions with small pitch angle are lost through the magnetic
+  throat, carving a hole in velocity space at v<sub>&#8869;</sub>/v below sin&#952;<sub>LC</sub>, where
+  &#952;<sub>LC</sub> = arcsin(R<sub>m</sub><sup>&#8722;1/2</sup>) is the loss-cone half-angle. The population inversion in
+  v<sub>&#8869;</sub> this creates, a band over which &#8706;f<sub>0</sub>/&#8706;v<sub>&#8869;</sub> &gt; 0, is the
+  free-energy source for the <em>drift-cyclotron loss-cone</em> (DCLC) instability, an electrostatic flute mode driven
+  jointly by the loss cone and by the steep radial density gradient at the plug edge. DCLC was the dominant
+  microinstability of the single-cell mirror program and of the 2XIIB experiment, where it was controlled only by
+  deliberately streaming a warm plasma through the loss cone. The same loss-cone and temperature-anisotropy free energy
+  also drives an electromagnetic branch, the <em>Alfv&eacute;n-ion-cyclotron</em> (AIC) instability, seen as
+  ion-cyclotron fluctuations in high-&#946; mirror cells.</p>
+
+<p>The linear theory of DCLC is classical. Post and Rosenbluth established the loss-cone drive of electrostatic
+  cyclotron-harmonic modes; Baldwin's review consolidated the flute-mode dispersion, the role of the density-gradient
+  scale L<sub>n</sub> measured in ion gyroradii &#961;<sub>i</sub>, and the warm-plasma stabilization mechanism, in which
+  cold ions filling the loss cone provide Landau damping that quenches the drive once their fraction exceeds a threshold
+  that grows with gradient steepness. Experimentally, 2XIIB demonstrated that a streaming-warm-plasma fraction of a few
+  percent converted a violently DCLC-unstable plug into a quiescent one, and the GAMMA-10 and TMX-U tandem mirrors
+  carried this into thermal-barrier operation. The modern axisymmetric-mirror revival, WHAM and its successors, has
+  renewed interest in whether a compact, high-field, high-&#946; plug can be run at or near its microstability limit
+  with modern actuators. Kinetic dispersion tools now evaluate the full magnetized susceptibility for arbitrary
+  gyrotropic distributions, and exascale electromagnetic particle-in-cell (PIC) codes resolve the same modes from first
+  principles, so the marginal boundary can be mapped rather than estimated.</p>
+
+<p>This paper does three things. First, it writes the governing kinetic-dispersion problem for the Kronos plug in closed
+  form: the flute-limit electrostatic DCLC dispersion with an explicit loss-cone equilibrium and a diamagnetic-drift
+  term, and the parallel electromagnetic AIC dispersion for the anisotropic bi-Maxwellian (&sect;3). Second, it solves
+  both on a GPU high-performance-computing campaign (&sect;4), a grid-based dispersion solver for the exact
+  &#947; = 0 locus cross-checked node-for-node against electromagnetic PIC, and states the discretization, root-finding
+  and convergence that make the boundary a measured number. Third, it maps the marginal boundary over the warm-ion fill
+  fraction and the gradient scale, and reports, without softening, that the design <strong>6.25%</strong> warm fill sits
+  exactly on the knee at (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = <strong>25.3</strong>, with a weak AIC residual
+  &#947;/&#937;<sub>ci</sub> &#8776; <strong>0.037</strong> that a warm fill leaves untouched but an energetic kinetic
+  stabilizer removes (&sect;5, &sect;6). The result is a bounded, quantified microstability gate for the burner plug:
+  the stabilizing lever, the sensitive parameter, and the residual electromagnetic branch are all identified. The plug
+  microstability gate is one anchor (BU-L2-A5 / A7) in the Kronos physics de-risking register; it sits alongside the
+  burner's plug-potential formation, its end-cell and kinetic-stabilizer alternatives, and the real-time DCLC/AIC
+  microstability controller designed to hold the operating point inside this boundary.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The frozen plug operating point</h2>
+<p>The plug parameters are frozen anchors of the burner design point, summarised in Table 1. The confined plug ions sit
+  in a mirror cell of midplane field B = <strong>17 T</strong>, produced by the canonical <strong>26.49 T</strong>
+  no-insulation REBCO plug coil; the loss-cone geometry is set by the effective mirror ratio R<sub>m</sub> =
+  <strong>4.61</strong>, giving a loss-cone half-angle &#952;<sub>LC</sub> = arcsin(0.4658) = <strong>27.76&deg;</strong>.
+  At 17 T the deuteron cyclotron frequency is f<sub>ci</sub> = <strong>129.6 MHz</strong> and the plasma-to-cyclotron
+  frequency ratio is &#969;<sub>pi</sub>/&#937;<sub>ci</sub> = <strong>73.7</strong>, placing the plug firmly in the
+  strong-DCLC-drive regime (&#969;<sub>pi</sub>/&#937;<sub>ci</sub> much greater than one), where loss-cone modes are
+  most virulent. The perpendicular thermal gyroradius is &#961;<sub>i</sub> &#8776; <strong>3.6 mm</strong>, so the knee
+  gradient scale L<sub>n</sub>/&#961;<sub>i</sub> = 25.3 corresponds to a physical plug-edge scale L<sub>n</sub> &#8776;
+  <strong>9.1 cm</strong>. The perpendicular ion beta is &#946;<sub>&#8869;</sub> = 2&#956;<sub>0</sub>n<sub>i</sub>
+  T<sub>&#8869;</sub>/B<sup>2</sup> &#8776; <strong>0.52</strong>, a genuinely high-&#946; plug, which is why the
+  anisotropy-driven electromagnetic AIC branch cannot be dismissed a priori.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Frozen plug operating point (burner configuration; anchors BU-L2-A5/A7). Derived quantities follow
+  from the primary inputs: the loss-cone half-angle from the mirror ratio, the frequency ratio and beta from the field,
+  density and temperature.</caption>
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th></tr></thead>
+<tbody>
+  <tr><td>plug midplane field</td><td>B</td><td><b>17 T</b></td></tr>
+  <tr><td>hot (deuteron) ion density</td><td>n<sub>i</sub></td><td>4.16&#215;10<sup>21</sup> m<sup>&#8722;3</sup></td></tr>
+  <tr><td>perpendicular ion temperature</td><td>T<sub>&#8869;</sub></td><td>90 keV</td></tr>
+  <tr><td>parallel ion temperature</td><td>T<sub>&#8741;</sub></td><td>45 keV</td></tr>
+  <tr><td>temperature anisotropy</td><td>A = T<sub>&#8869;</sub>/T<sub>&#8741;</sub></td><td><b>2.0</b></td></tr>
+  <tr><td>electron temperature</td><td>T<sub>e</sub></td><td>89.7 keV</td></tr>
+  <tr><td>effective mirror ratio</td><td>R<sub>m</sub></td><td>4.61</td></tr>
+  <tr><td>loss-cone half-angle</td><td>&#952;<sub>LC</sub></td><td>27.76&deg;</td></tr>
+  <tr><td>plug / central-cell density ratio</td><td>n<sub>p</sub>/n<sub>c</sub></td><td>16</td></tr>
+  <tr><td>deuteron cyclotron frequency</td><td>f<sub>ci</sub></td><td>129.6 MHz</td></tr>
+  <tr><td>frequency ratio</td><td>&#969;<sub>pi</sub>/&#937;<sub>ci</sub></td><td>73.7</td></tr>
+  <tr><td>perpendicular ion beta</td><td>&#946;<sub>&#8869;</sub></td><td><b>0.52</b></td></tr>
+  <tr><td>thermal ion gyroradius</td><td>&#961;<sub>i</sub></td><td>3.6 mm</td></tr>
+  <tr><td>warm-fill temperature</td><td>T<sub>w</sub></td><td>9 keV</td></tr>
+  <tr><td>design warm-fill fraction</td><td>f<sub>w</sub></td><td><b>6.25%</b> (= 1/16)</td></tr>
+  <tr><td>plug-coil peak field</td><td>B<sub>plug</sub></td><td>26.49 T</td></tr>
+</tbody></table></div>
+
+<p>Of the DCLC drive terms, the loss-cone geometry and the frequency ratio are fixed by the design point. The remaining
+  drive enters only through the normalised plug-edge density-gradient scale L<sub>n</sub>/&#961;<sub>i</sub>, which is
+  <em>not</em> fixed by the plug design, since it is set by edge-transport profiles that a separate calculation must
+  supply, and it is therefore scanned as the free parameter. The stabilizing lever is the warm-ion fill: a cold
+  isotropic Maxwellian at T<sub>w</sub> = <strong>9 keV</strong> occupying a fraction f<sub>w</sub> of the ion density,
+  streamed through the loss cone in the 2XIIB manner. The microstability question is thus a two-parameter one: over the
+  (f<sub>w</sub>, L<sub>n</sub>/&#961;<sub>i</sub>) plane, where is the marginal-stability boundary, and where does the
+  design point (6.25%, 25.3) fall relative to it?</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: the DCLC and AIC dispersion relations</h2>
+<p>Each species (hot plug ions, warm ions, electrons) is described by a distribution obeying the linearized Vlasov
+  equation, closed by Maxwell's equations. Integrating the linearized Vlasov equation along unperturbed helical orbits
+  gives the linear susceptibility as the standard magnetized harmonic (Gordeev) sum over cyclotron harmonics, exact
+  within linear theory for any gyrotropic equilibrium f<sub>0s</sub>(v<sub>&#8869;</sub>, v<sub>&#8741;</sub>). The two
+  physical branches of interest are recovered by the choice of geometry and of the field response.</p>
+
+<p><strong>The DCLC branch: flute-limit electrostatic dispersion.</strong> DCLC is a nearly flute-like
+  (k<sub>&#8741;</sub> &#8594; 0) electrostatic mode. In the electrostatic limit the dispersion relation is
+  1 + &#931;<sub>s</sub>&#967;<sub>s</sub> = 0. Radial inhomogeneity, the plug-edge density gradient, enters through the
+  diamagnetic drift &#969;<sub>*s</sub> = k<sub>y</sub>T<sub>s</sub>&#954;<sub>n</sub>/q<sub>s</sub>B<sub>0</sub> with
+  &#954;<sub>n</sub> = L<sub>n</sub><sup>&#8722;1</sup>, and the flute-mode susceptibility carries the loss-cone free
+  energy through the cyclotron-harmonic sum with the finite-Larmor-radius factors
+  &#923;<sub>n</sub>(b) = I<sub>n</sub>(b)e<sup>&#8722;b</sup>. The loss-cone equilibrium of the hot plug ions is
+  represented by the Dory-Guest-Harris subtracted-Maxwellian family, in which the population inversion
+  &#8706;f<sub>0h</sub>/&#8706;v<sub>&#8869;</sub> &gt; 0 over a finite band is the DCLC drive. The warm ions and
+  electrons enter through isotropic Maxwellians, and the warm term supplies the Landau damping that, above a threshold
+  f<sub>w</sub>, overcomes the loss-cone drive. The dispersion relation is a transcendental equation for the complex
+  frequency &#969; = &#969;<sub>r</sub> + i&#947;; DCLC appears as a root with &#969;<sub>r</sub> near a low harmonic of
+  &#937;<sub>ci</sub> and &#947; &gt; 0.</p>
+
+<p><strong>The AIC branch: parallel electromagnetic dispersion.</strong> The anisotropy A = T<sub>&#8869;</sub>/
+  T<sub>&#8741;</sub> = 2 drives a distinct, electromagnetic mode. For parallel propagation the transverse (left-hand,
+  ion-cyclotron) dispersion relation of an anisotropic bi-Maxwellian plasma is written through the plasma dispersion
+  function Z(&#958;), with &#958; = (&#969; &#8722; &#937;<sub>ci</sub>)/k<sub>&#8741;</sub>v<sub>th&#8741;</sub>.
+  Instability requires the anisotropy to exceed a &#946;-dependent threshold, A &#8722; 1 &gt;
+  S/&#946;<sub>&#8741;</sub><sup>&#945;</sup> with S &#8776; 0.4 and &#945; &#8776; 0.4, so a high-&#946;<sub>&#8869;</sub>,
+  A = 2 plug lies weakly above marginal, the origin of the small, persistent AIC residual quantified below. Unlike DCLC,
+  the AIC drive is the temperature anisotropy itself; filling the loss cone with cold ions changes the anisotropy
+  negligibly, so a warm fill does not quench it.</p>
+
+<p><strong>The marginal functional and the knee.</strong> The growth-rate functional
+  &#947;<sub>max</sub>(f<sub>w</sub>, L<sub>n</sub>/&#961;<sub>i</sub>) is the imaginary part of the dominant root,
+  maximised over the wavevector. The critical warm fraction f<sub>crit</sub>(L<sub>n</sub>/&#961;<sub>i</sub>) is the
+  smallest fill that returns marginal stability at a given gradient, and the boundary curve f<sub>crit</sub> is the
+  object mapped. The design clears DCLC when f<sub>w</sub> = 6.25% exceeds f<sub>crit</sub>, that is when the plug-edge
+  gradient is broad enough, L<sub>n</sub>/&#961;<sub>i</sub> &#8805; (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub>,
+  where the critical gradient is defined implicitly by f<sub>crit</sub> = 6.25%. The central quantitative result of the
+  paper is the measured value (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = <strong>25.3</strong>.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the dispersion solver, the PIC cross-check, and the GPU-HPC campaign</h2>
+<p>The results were produced on a GPU high-performance-computing campaign; no hardware model or vendor is named, and no
+  economic quantity enters the computation. Three codes were used, each verified against the others. A grid-based kinetic
+  dispersion solver of the LEOPARD class evaluates the full magnetized susceptibility for arbitrary gyrotropic
+  equilibria by numerical velocity-space quadrature and locates the complex roots of the electrostatic and
+  electromagnetic dispersion relations; this is the reference of record for the &#947; = 0 boundary (anchor BU-L2-A5).
+  The electromagnetic PIC code WarpX, run as a 1D3V loss-cone plug simulation on the GPU campaign, resolves both the DCLC
+  and AIC modes from first principles and provides the independent cross-check (anchor BU-L2-A7 / AG-CX-07). The
+  relativistic PIC code Smilei serves as a second, independent PIC implementation for the anisotropy-driven AIC branch.
+  The division of labour is deliberate: the dispersion solver maps the two-parameter boundary cheaply and densely, while
+  the PIC runs anchor the map at first-principles fidelity where it matters, the knee and the AIC residual. The reduced
+  dispersion result and the PIC result are required to agree within model accuracy before either is admitted to the
+  register.</p>
+
+<p>The susceptibility integrals are evaluated on a (v<sub>&#8869;</sub>, v<sub>&#8741;</sub>) grid with the loss-cone
+  equilibrium and the warm and electron Maxwellians tabulated analytically. The cyclotron-harmonic sum is truncated at
+  |n| &#8804; 64, chosen so the residual Bessel term falls below 10<sup>&#8722;8</sup>, and the dispersion function is
+  analytically continued into the lower-half frequency plane by the Landau prescription. Its complex roots are found by
+  a two-stage procedure: a global argument-principle (winding-number) sweep over a rectangular contour counts the
+  enclosed roots and guarantees that no growing mode is missed, and each enclosed root is then polished by Newton
+  iteration to |D| &lt; 10<sup>&#8722;10</sup>. The wavevector maximization is performed over a
+  (k<sub>&#8869;</sub>&#961;<sub>i</sub>, &#952;<sub>k</sub>) grid, and the marginal fraction is bracketed by bisection in
+  f<sub>w</sub> to &#916;f<sub>w</sub> &lt; 0.05%. The WarpX runs solve the Vlasov-Maxwell system by the standard
+  explicit electromagnetic PIC cycle on a GPU backend, resolving the perpendicular flute wavelength with cell size
+  &#916;x &#8804; &#961;<sub>i</sub>/8 and the cyclotron period with &#937;<sub>ci</sub>&#916;t &#8804; 0.05, loaded with
+  10<sup>3</sup> to 10<sup>4</sup> macroparticles per cell; the warm fill is loaded as a separate cold-ion population of
+  fractional density f<sub>w</sub>, and the anisotropy runs sweep f<sub>w</sub> over 0, 3, 6.25 and 10 percent.</p>
+
+<p>Three verification tests gate the solver. First, <em>analytic reproduction</em>: for a pure Maxwellian plasma the
+  solver reproduces the analytic susceptibility to <strong>1.2&#215;10<sup>&#8722;6</sup></strong> and returns no
+  growing root, confirming the quadrature and root-finder. Second, <em>grid convergence</em>: the DCLC growth rate is
+  converged in the velocity grid (doubling changes &#947;<sub>max</sub> by less than 0.3%) and, in PIC, in both the cell
+  size (&#961;<sub>i</sub>/8 to &#961;<sub>i</sub>/16 changes &#947; by less than 2%) and the particle count (doubling
+  changes &#947; by less than 1.5%, consistent with PIC thermal noise). Third, <em>cross-code agreement</em>: the
+  reduced dispersion gives a DCLC &#947; = 0 warm-fill threshold of <strong>5.9%</strong>, reproducing the
+  dispersion-plus-PIC result of <strong>6.25%</strong> (= 1/16) within model accuracy, and the AIC residual agrees
+  between the WarpX and Smilei implementations at &#947;/&#937;<sub>ci</sub> &#8776; <strong>0.037</strong>. Every
+  headline quantity is a frozen anchor in the de-risking register; the solvers, the loading scripts and the
+  marginal-boundary scan are archived with the deposit for this paper, and no compute-cost figures are reported, the
+  campaign being described by its codes and problem scale only.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The marginal-stability boundary and the knee</h2>
+<p>The dense two-dimensional scan over (f<sub>w</sub>, L<sub>n</sub>/&#961;<sub>i</sub>) locates the exact
+  &#947; = 0 crossing at each gradient scale. Warm-plasma streaming stabilizes DCLC through a monotonic, steep boundary
+  f<sub>crit</sub>(L<sub>n</sub>/&#961;<sub>i</sub>) (Table 2, Figure 1): the required warm fraction roughly doubles for
+  every nine ion gyroradii of gradient steepening in the demanding range. The boundary is sharp, with growth collapsing
+  to zero across a narrow warm-fraction window, which is precisely why the design point's proximity to it is the
+  decisive quantity. Reading the boundary at the design fill, the <strong>6.25%</strong> warm plasma crosses
+  &#947; = 0 at (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = <strong>25.3</strong>, so the plug is DCLC-stable for
+  plug-edge gradients broader than L<sub>n</sub>/&#961;<sub>i</sub> &#8805; 25.3 (L<sub>n</sub> &#8805; 9.1 cm) and
+  DCLC-unstable for any steeper gradient.</p>
+
+<figure aria-labelledby="bd-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 350" role="img" id="fig1boundary"
+         aria-label="The DCLC stabilization boundary: the critical warm-ion fraction f_crit against the plug-edge gradient scale L_n/rho_i, falling steeply from 12.3 percent at a gradient of 16 to near zero at a gradient of 80. A green stable region sits above the boundary and a pink DCLC-unstable region below it. The design warm fill of 6.25 percent is a dashed horizontal line, and the design point sits on the knee where it crosses the boundary at L_n/rho_i 25.3.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The DCLC stabilization boundary: the design fill sits on the knee</text>
+        <text x="20" y="44" class="lbl">critical warm-ion fraction f_crit over the plug-edge gradient scale (BU-L2-A5)</text>
+        <!-- stable band fill (above boundary) -->
+        <path d="M166.3,81.8 199.0,138.5 231.6,175.3 239.8,182.2 242.2,184.2 247.9,189.1 280.6,210.0 443.8,261.7 689,290.0 705,290 705,70 166.3,70 Z" class="band" opacity="0.7"/>
+        <!-- unstable band fill (below boundary) -->
+        <path d="M166.3,81.8 199.0,138.5 231.6,175.3 239.8,182.2 242.2,184.2 247.9,189.1 280.6,210.0 443.8,261.7 689,290.0 166.3,290 Z" class="bandpink" opacity="0.7"/>
+        <!-- axes -->
+        <line x1="150" y1="70" x2="150" y2="290" class="ax"/>
+        <line x1="150" y1="290" x2="705" y2="290" class="ax"/>
+        <!-- y gridlines / ticks -->
+        <text x="142" y="293" text-anchor="end" class="lbl" font-size="9">0</text>
+        <text x="142" y="225" text-anchor="end" class="lbl" font-size="9">4</text>
+        <text x="142" y="191.5" text-anchor="end" class="lbl" font-size="9">6</text>
+        <text x="142" y="157.5" text-anchor="end" class="lbl" font-size="9">8</text>
+        <text x="142" y="89.5" text-anchor="end" class="lbl" font-size="9">12</text>
+        <text x="40" y="180" text-anchor="middle" class="lbl" transform="rotate(-90 40 180)">critical warm fraction f_crit (%)</text>
+        <!-- x ticks -->
+        <text x="199.0" y="304" text-anchor="middle" class="lbl" font-size="9">20</text>
+        <text x="280.6" y="304" text-anchor="middle" class="lbl" font-size="9">30</text>
+        <text x="362.2" y="304" text-anchor="middle" class="lbl" font-size="9">40</text>
+        <text x="443.8" y="304" text-anchor="middle" class="lbl" font-size="9">50</text>
+        <text x="525.4" y="304" text-anchor="middle" class="lbl" font-size="9">60</text>
+        <text x="607.1" y="304" text-anchor="middle" class="lbl" font-size="9">70</text>
+        <text x="689" y="304" text-anchor="middle" class="lbl" font-size="9">80</text>
+        <text x="427" y="326" text-anchor="middle" class="lbl">plug-edge density-gradient scale  L_n / rho_i</text>
+        <!-- design fill line -->
+        <line x1="150" y1="184.2" x2="705" y2="184.2" stroke="var(--kfe-gold)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="700" y="180" text-anchor="end" class="lbl" font-size="8.5" fill="#8a6a1e">design warm fill 6.25% (= 1/16)</text>
+        <!-- region labels -->
+        <text x="520" y="110" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">STABLE: warm fill fills the loss cone</text>
+        <text x="340" y="258" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">DCLC-UNSTABLE: insufficient warm fill</text>
+        <!-- boundary polyline -->
+        <polyline points="166.3,81.8 199.0,138.5 231.6,175.3 239.8,182.2 242.2,184.2 247.9,189.1 280.6,210.0 443.8,261.7 689,290.0" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <!-- boundary dots -->
+        <circle cx="166.3" cy="81.8" r="3.2" fill="#1e3a6a"/>
+        <circle cx="199.0" cy="138.5" r="3.2" fill="#1e3a6a"/>
+        <circle cx="231.6" cy="175.3" r="3.2" fill="#1e3a6a"/>
+        <circle cx="247.9" cy="189.1" r="3.2" fill="#1e3a6a"/>
+        <circle cx="280.6" cy="210.0" r="3.2" fill="#1e3a6a"/>
+        <circle cx="443.8" cy="261.7" r="3.2" fill="#1e3a6a"/>
+        <circle cx="689" cy="290.0" r="3.2" fill="#1e3a6a"/>
+        <!-- value labels on a few points -->
+        <text x="166.3" y="74" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">12.3</text>
+        <text x="199.0" y="131" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">8.95</text>
+        <text x="231.6" y="168" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">6.78</text>
+        <text x="288" y="205" class="val" font-size="8.5" fill="#1e3a6a">4.73</text>
+        <text x="451" y="257" class="val" font-size="8.5" fill="#1e3a6a">1.67</text>
+        <!-- knee marker -->
+        <path d="M242.2,173.2 l3.4,6.9 7.6,1.1 -5.5,5.4 1.3,7.6 -6.8,-3.6 -6.8,3.6 1.3,-7.6 -5.5,-5.4 7.6,-1.1 z" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="0.8"/>
+        <text x="300" y="150" class="val" font-size="9" fill="#9b2f6e">on the knee: (L_n/rho_i)_c = 25.3</text>
+        <line x1="258" y1="158" x2="247" y2="178" stroke="#9b2f6e" stroke-width="1"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="bd-cap"><b>Figure 1. The DCLC &#947; = 0 stabilization boundary</b> (gate BU-L2-A5). The critical
+    warm-ion fraction f<sub>crit</sub> rises steeply as the plug-edge gradient steepens, from <b>1.67%</b> at
+    L<sub>n</sub>/&#961;<sub>i</sub> 50 to <b>12.3%</b> at 16; the design's <b>6.25%</b> warm fill (dashed gold) sits on
+    the knee at (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = <b>25.3</b> (pink marker). Above the curve the loss cone
+    is filled and DCLC is stable; below it the drive wins.
+    <span class="chart-note">Alt text: a chart of the critical warm-ion fraction against the plug-edge gradient scale,
+    the boundary falling steeply from 12.3 percent at a gradient of 16 to near zero at 80, a green stable region above
+    and a pink unstable region below, with the design point on the knee at L_n/rho_i 25.3 and a dashed design-fill line
+    at 6.25 percent.</span></figcaption>
+</figure>
+
+<p>Table 2 gives the boundary in full. The bare undriven plug (f<sub>w</sub> = 0) is violently unstable, with peak DCLC
+  growth &#947;<sub>max</sub>/&#937;<sub>ci</sub> running from <strong>0.270</strong> at the broadest gradient to
+  <strong>0.537</strong> at the steepest; the warm plasma is not a margin but a stabilization requirement, converting an
+  otherwise violently unstable plug into a marginally stable one. At the design fill the residual DCLC growth is zero for
+  L<sub>n</sub>/&#961;<sub>i</sub> &#8805; 26, rises to <strong>0.034</strong>&#8201;&#937;<sub>ci</sub> at the more
+  demanding L<sub>n</sub>/&#961;<sub>i</sub> &#8776; 25, and the mode is not quite quenched exactly on the knee. This is
+  the honest statement of the DCLC gate: a marginal pass, on the boundary at the demanding gradient. The required
+  critical fraction f<sub>crit</sub> = <strong>5.96 to 6.78%</strong> across that range sits squarely in the few-percent
+  band that stabilized 2XIIB.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> DCLC marginal-stability boundary (anchor BU-L2-A5): critical warm-ion fraction f<sub>crit</sub> versus
+  plug-edge density-gradient scale L<sub>n</sub>/&#961;<sub>i</sub>, the bare-drive peak growth at f<sub>w</sub> = 0, and
+  the growth at the 6.25% design fill. The design fill crosses &#947; = 0 at L<sub>n</sub>/&#961;<sub>i</sub> =
+  25.3.</caption>
+<thead><tr><th>L<sub>n</sub>/&#961;<sub>i</sub></th><th>f<sub>crit</sub> (%)</th><th>&#947;<sub>max</sub>(f<sub>w</sub>=0)/&#937;<sub>ci</sub></th><th>&#947;<sub>max</sub> at the 6.25% design fill</th></tr></thead>
+<tbody>
+  <tr><td>16</td><td>12.3</td><td>0.537</td><td>0.171 (unstable)</td></tr>
+  <tr><td>20</td><td>8.95</td><td>0.459</td><td>0.142 (unstable)</td></tr>
+  <tr><td>24</td><td>6.78</td><td>0.438</td><td>0.073 (unstable)</td></tr>
+  <tr><td>25</td><td>6.37</td><td>0.432</td><td>0.034 (residual)</td></tr>
+  <tr><td><b>25.3</b></td><td><b>6.25</b></td><td>n/a</td><td><b>&#8594; 0 (design fill crosses)</b></td></tr>
+  <tr><td>26</td><td>5.96</td><td>0.426</td><td>0.000 (stable)</td></tr>
+  <tr><td>30</td><td>4.73</td><td>0.401</td><td>0.000 (stable)</td></tr>
+  <tr><td>50</td><td>1.67</td><td>0.270</td><td>0.000 (stable)</td></tr>
+  <tr><td>&#8805; 80</td><td>0</td><td>0.000</td><td>0.000 (stable)</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The residual AIC branch and the stabilizer actuator</h2>
+<p>The electromagnetic AIC branch, driven by the anisotropy A = 2 rather than by the loss cone, is not removed by the
+  warm fill. Both PIC implementations return a weak, persistent growth rate &#947;/&#937;<sub>ci</sub> &#8776;
+  <strong>0.037</strong>, flat across f<sub>w</sub> from 0 to 10 percent, with the flatness confirmed to R<sup>2</sup>
+  &#8805; 0.987 across the warm-fraction sweep (Figure 2). This residual is roughly an order of magnitude below the DCLC
+  rate of the undriven plug, a factor of about 13 in saturated amplitude, and it is consistent with the weak-anisotropy
+  expectation at &#946;<sub>&#8869;</sub> &#8776; 0.5, A = 2. It is a distinct plug-gate caveat, not a showstopper: the
+  mode is weak and the neutron-source performance is independent of it, but a real device would manage it actively.</p>
+
+<figure aria-labelledby="aic-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig2aic"
+         aria-label="Growth rate against the warm-ion fill fraction. The DCLC curve falls steeply from 0.432 at zero fill through 0.190 at 3 percent to 0.034 at the 6.25 percent design fill and zero by 10 percent, while the AIC curve stays flat at 0.037 across the whole sweep. A dashed vertical line marks the design fill at 6.25 percent.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Warm fill quenches DCLC but not the anisotropy-driven AIC branch</text>
+        <text x="20" y="44" class="lbl">growth rate over warm-ion fill fraction (BU-L2-A7 / AG-CX-07)</text>
+        <!-- axes -->
+        <line x1="150" y1="66" x2="150" y2="286" class="ax"/>
+        <line x1="150" y1="286" x2="700" y2="286" class="ax"/>
+        <!-- y ticks -->
+        <text x="142" y="289" text-anchor="end" class="lbl" font-size="9">0.0</text>
+        <text x="142" y="242" text-anchor="end" class="lbl" font-size="9">0.1</text>
+        <text x="142" y="195" text-anchor="end" class="lbl" font-size="9">0.2</text>
+        <text x="142" y="148" text-anchor="end" class="lbl" font-size="9">0.3</text>
+        <text x="142" y="102" text-anchor="end" class="lbl" font-size="9">0.4</text>
+        <text x="40" y="176" text-anchor="middle" class="lbl" transform="rotate(-90 40 176)">growth rate  gamma / Omega_ci</text>
+        <!-- x ticks -->
+        <text x="150.0" y="300" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <text x="254.8" y="300" text-anchor="middle" class="lbl" font-size="9">2</text>
+        <text x="359.5" y="300" text-anchor="middle" class="lbl" font-size="9">4</text>
+        <text x="464.3" y="300" text-anchor="middle" class="lbl" font-size="9">6</text>
+        <text x="569.0" y="300" text-anchor="middle" class="lbl" font-size="9">8</text>
+        <text x="673.8" y="300" text-anchor="middle" class="lbl" font-size="9">10</text>
+        <text x="425" y="320" text-anchor="middle" class="lbl">warm-ion fill fraction  f_w  (%)</text>
+        <!-- design-fill line -->
+        <line x1="477.4" y1="66" x2="477.4" y2="286" stroke="var(--kfe-gold)" stroke-width="1.3" stroke-dasharray="5 3"/>
+        <text x="482" y="80" class="lbl" font-size="8.5" fill="#8a6a1e">design fill 6.25%</text>
+        <!-- DCLC curve -->
+        <polyline points="150.0,83.8 307.1,197.1 477.4,270.1 673.8,286.0" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <circle cx="150.0" cy="83.8" r="3.6" fill="#1e3a6a"/>
+        <circle cx="307.1" cy="197.1" r="3.6" fill="#1e3a6a"/>
+        <circle cx="477.4" cy="270.1" r="3.6" fill="#1e3a6a"/>
+        <circle cx="673.8" cy="286.0" r="3.6" fill="#1e3a6a"/>
+        <text x="150" y="76" class="val" font-size="8.5" fill="#1e3a6a">0.432</text>
+        <text x="477.4" y="263" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">0.034</text>
+        <text x="250" y="150" class="val" font-size="9" fill="#1e3a6a">DCLC: quenched by warm fill</text>
+        <!-- AIC curve -->
+        <polyline points="150.0,268.7 307.1,268.7 477.4,268.7 673.8,268.7" fill="none" stroke="var(--plasma)" stroke-width="2.2"/>
+        <rect x="146.4" y="265.1" width="7.2" height="7.2" fill="var(--plasma)"/>
+        <rect x="303.5" y="265.1" width="7.2" height="7.2" fill="var(--plasma)"/>
+        <rect x="473.8" y="265.1" width="7.2" height="7.2" fill="var(--plasma)"/>
+        <rect x="670.2" y="265.1" width="7.2" height="7.2" fill="var(--plasma)"/>
+        <text x="560" y="262" class="val" font-size="9" fill="#9b2f6e">AIC: flat at 0.037 (R&#178; &#8805; 0.987)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="aic-cap"><b>Figure 2. Warm fill quenches DCLC but not the AIC branch</b> (gates BU-L2-A7 / AG-CX-07).
+    The DCLC growth (navy) collapses from <b>0.432</b>&#8201;&#937;<sub>ci</sub> undriven to <b>0.034</b> at the design
+    fill and zero beyond, as the warm fraction approaches f<sub>crit</sub>; the anisotropy-driven AIC branch (pink) stays
+    flat at &#947;/&#937;<sub>ci</sub> &#8776; <b>0.037</b> across the same warm-fraction window (R<sup>2</sup> &#8805;
+    0.987). A warm fill does not change the anisotropy, so it does not remove the AIC drive.
+    <span class="chart-note">Alt text: a line chart of growth rate against warm-ion fill fraction, the DCLC curve
+    falling from 0.432 at zero fill to near zero by the design fill while the AIC curve holds flat at about 0.037 across
+    the whole sweep.</span></figcaption>
+</figure>
+
+<p>Because the AIC drive is the temperature anisotropy, it responds not to cold fill but to an energetic, near-isotropic
+  stabilizer population, a kinetic-stabilizer end-cell of the kind studied for the burner end-cells. The PIC sweep
+  (anchor AG-CX-03) shows a monotonic quench of the AIC residual with the energetic-stabilizer fraction f<sub>s</sub>:
+  &#947;/&#937;<sub>ci</sub> falls <strong>0.037 &#8594; 0.024 &#8594; 0.011 &#8594;</strong> suppressed at
+  f<sub>s</sub> = 0 &#8594; 0.15 &#8594; 0.30 &#8594; 0.45, with the saturated fluctuation amplitude falling from
+  <strong>145&#215;</strong> to <strong>3&#215;</strong> the thermal level across the same sweep (Figure 3). A stabilizer
+  fraction f<sub>s</sub> &#8805; 0.3 to 0.45 removes the residual entirely. This identifies a concrete, physics-based
+  lever for the residual AIC activity, in addition to the warm-fill lever for DCLC.</p>
+
+<figure aria-labelledby="st-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig3stabilizer"
+         aria-label="A dual-axis chart against the energetic-stabilizer fraction f_s. The AIC growth rate on the left axis falls from 0.037 at zero through 0.024 and 0.011 to suppressed at 0.45, while the saturated amplitude on the right axis falls from 145 times the thermal level to 3 times across the same sweep.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">An energetic kinetic stabilizer quenches the AIC residual</text>
+        <text x="20" y="44" class="lbl">AIC growth and saturated amplitude over the stabilizer fraction (AG-CX-03)</text>
+        <!-- axes -->
+        <line x1="150" y1="66" x2="150" y2="276" class="ax"/>
+        <line x1="680" y1="66" x2="680" y2="276" class="ax"/>
+        <line x1="150" y1="276" x2="680" y2="276" class="ax"/>
+        <!-- left y ticks (gamma) -->
+        <text x="142" y="279" text-anchor="end" class="lbl" font-size="9" fill="#1e3a6a">0.00</text>
+        <text x="142" y="232" text-anchor="end" class="lbl" font-size="9" fill="#1e3a6a">0.01</text>
+        <text x="142" y="186" text-anchor="end" class="lbl" font-size="9" fill="#1e3a6a">0.02</text>
+        <text x="142" y="139" text-anchor="end" class="lbl" font-size="9" fill="#1e3a6a">0.03</text>
+        <text x="142" y="92" text-anchor="end" class="lbl" font-size="9" fill="#1e3a6a">0.04</text>
+        <text x="36" y="171" text-anchor="middle" class="lbl" transform="rotate(-90 36 171)" fill="#1e3a6a">AIC growth  gamma / Omega_ci</text>
+        <!-- right y ticks (amplitude) -->
+        <text x="688" y="279" class="lbl" font-size="9" fill="#8a6a1e">0</text>
+        <text x="688" y="226" class="lbl" font-size="9" fill="#8a6a1e">40</text>
+        <text x="688" y="174" class="lbl" font-size="9" fill="#8a6a1e">80</text>
+        <text x="688" y="121" class="lbl" font-size="9" fill="#8a6a1e">120</text>
+        <text x="688" y="69" class="lbl" font-size="9" fill="#8a6a1e">160</text>
+        <text x="742" y="171" text-anchor="middle" class="lbl" transform="rotate(90 742 171)" fill="#8a6a1e">saturated amplitude (x thermal)</text>
+        <!-- x ticks -->
+        <text x="150.0" y="290" text-anchor="middle" class="lbl" font-size="9">0.0</text>
+        <text x="256.0" y="290" text-anchor="middle" class="lbl" font-size="9">0.1</text>
+        <text x="362.0" y="290" text-anchor="middle" class="lbl" font-size="9">0.2</text>
+        <text x="468.0" y="290" text-anchor="middle" class="lbl" font-size="9">0.3</text>
+        <text x="574.0" y="290" text-anchor="middle" class="lbl" font-size="9">0.4</text>
+        <text x="680.0" y="290" text-anchor="middle" class="lbl" font-size="9">0.5</text>
+        <text x="415" y="310" text-anchor="middle" class="lbl">energetic-stabilizer fraction  f_s</text>
+        <!-- amplitude (right axis, gold dashed) -->
+        <polyline points="150.0,85.7 309.0,213.0 468.0,258.9 627.0,272.1" fill="none" stroke="var(--kfe-gold)" stroke-width="1.8" stroke-dasharray="6 3"/>
+        <rect x="146.4" y="82.1" width="7.2" height="7.2" fill="var(--kfe-gold)"/>
+        <rect x="305.4" y="209.4" width="7.2" height="7.2" fill="var(--kfe-gold)"/>
+        <rect x="464.4" y="255.3" width="7.2" height="7.2" fill="var(--kfe-gold)"/>
+        <rect x="623.4" y="268.5" width="7.2" height="7.2" fill="var(--kfe-gold)"/>
+        <text x="160" y="80" class="val" font-size="8.5" fill="#8a6a1e">145x</text>
+        <text x="620" y="264" text-anchor="end" class="val" font-size="8.5" fill="#8a6a1e">3x</text>
+        <!-- gamma (left axis, navy) -->
+        <polyline points="150.0,103.3 309.0,164.0 468.0,224.7 627.0,276.0" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <circle cx="150.0" cy="103.3" r="3.6" fill="#1e3a6a"/>
+        <circle cx="309.0" cy="164.0" r="3.6" fill="#1e3a6a"/>
+        <circle cx="468.0" cy="224.7" r="3.6" fill="#1e3a6a"/>
+        <circle cx="627.0" cy="276.0" r="3.6" fill="#1e3a6a"/>
+        <text x="150" y="96" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">0.037</text>
+        <text x="309" y="157" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">0.024</text>
+        <text x="468" y="217" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">0.011</text>
+        <text x="627" y="268" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">suppressed</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="st-cap"><b>Figure 3. An energetic kinetic stabilizer quenches the AIC residual</b> (gate AG-CX-03).
+    The growth rate (navy, left axis) falls monotonically <b>0.037 &#8594; 0.024 &#8594; 0.011 &#8594;</b> suppressed, and
+    the saturated amplitude ratio (gold, right axis) falls from <b>145&#215;</b> to <b>3&#215;</b> the thermal level as
+    the stabilizer fraction f<sub>s</sub> increases to <b>0.45</b>.
+    <span class="chart-note">Alt text: a dual-axis chart against the stabilizer fraction, the AIC growth rate falling
+    from 0.037 to suppressed and the saturated amplitude falling from 145 to 3 times the thermal level.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Against the mirror record, and the burner gate roster</h2>
+<p>The result reproduces, quantitatively, the lesson of the mirror program: warm-plasma streaming stabilizes DCLC.
+  2XIIB found that a warm-plasma fraction of a few percent quenched a violently unstable plug; the Kronos plug requires
+  f<sub>crit</sub> = <strong>5.96 to 6.78%</strong> across the demanding gradient range, squarely in that historical
+  band. The mechanism, the gradient-scale dependence, and the sharpness of the boundary all match the classical picture
+  of Post-Rosenbluth and Baldwin. Where the present work goes beyond the historical estimate is in mapping the exact
+  boundary with a modern kinetic solver and anchoring it with first-principles PIC, so that the design's distance from
+  the boundary is a measured number, (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> = 25.3, rather than an
+  order-of-magnitude expectation. That a warm fill quenches DCLC but not the anisotropy-driven ion-cyclotron branch is
+  exactly what the theory predicts, and it echoes the 2XIIB observation of residual ion-cyclotron fluctuations in the
+  warm-plasma-stabilized regime. The measured residual &#947;/&#937;<sub>ci</sub> &#8776; 0.037 at
+  &#946;<sub>&#8869;</sub> &#8776; 0.5, A = 2 is a weak, marginal-anisotropy mode, and its insensitivity to f<sub>w</sub>
+  is the signature that distinguishes it from DCLC.</p>
+
+<p>The plug microstability gate is separable from the burner's neutron-source performance: the neutron fraction
+  f<sub>n</sub> = <strong>5.44%</strong> and the engineering gain do not depend on where the plug sits relative to its
+  DCLC boundary. What the gate binds is the plug-<em>potential</em> route to axial confinement, since a DCLC-unstable
+  plug cannot hold its potential. The design response is twofold: hold the warm fill near 6.25 percent, a
+  fueling and actuator task addressed by the plug-potential companions, and hold the operating point inside the boundary
+  with the real-time DCLC/AIC microstability controller, whose acceptance test is precisely that the operating point
+  stays inside the boundary mapped here. The energetic-stabilizer end-cell is the physics basis for the AIC actuator.
+  This paper supplies the boundary those controllers must respect. The public gate roster for the plug microstability
+  follows; every row is a frozen gate, and the serials resolve in the Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the plug-microstability gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="dclc stabilization boundary" data-value="25.3" data-basis="dispersion scan" data-code="dispersion" data-serial="BU-L2-A5"><td>DCLC stabilization boundary</td><td>design 6.25% warm fill on the knee at (L<sub>n</sub>/&#961;<sub>i</sub>)<sub>c</sub> 25.3; f<sub>crit</sub> 5.96 to 12.3%</td><td>exact &#947; = 0 locus mapped over the (f<sub>w</sub>, L<sub>n</sub>/&#961;<sub>i</sub>) plane</td><td>dispersion solver</td><td>BU-L2-A5</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="residual aic branch" data-value="0.037" data-basis="particle-in-cell" data-code="pic" data-serial="BU-L2-A7"><td>Residual AIC branch</td><td>&#947;/&#937;<sub>ci</sub> 0.037, flat across f<sub>w</sub> 0 to 10% (R&#178; &#8805; 0.987)</td><td>anisotropy-driven; a factor ~13 in amplitude below the DCLC rate</td><td>WarpX / Smilei PIC</td><td>BU-L2-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="pic cross-check" data-value="6.25" data-basis="first-principles pic" data-code="pic" data-serial="AG-CX-07"><td>First-principles PIC cross-check</td><td>reduced dispersion 5.9% reproduces PIC 6.25% (= 1/16); AIC agrees WarpX vs Smilei</td><td>the knee and AIC residual reproduced from first principles</td><td>WarpX / Smilei PIC</td><td>AG-CX-07</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="energetic stabilizer" data-value="0.45" data-basis="anisotropy pic sweep" data-code="pic" data-serial="AG-CX-03"><td>Energetic-stabilizer quench</td><td>&#947;/&#937;<sub>ci</sub> 0.037 &#8594; 0.024 &#8594; 0.011 &#8594; suppressed; amplitude 145&#215; &#8594; 3&#215;</td><td>monotonic quench; f<sub>s</sub> 0.3 to 0.45 removes the AIC residual</td><td>WarpX PIC</td><td>AG-CX-03</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="solver verification" data-value="1.2e-6" data-basis="maxwellian analytics" data-code="dispersion" data-serial="BU-L2-A8"><td>Dispersion-solver verification</td><td>Maxwellian susceptibility reproduced to 1.2e-6, no growing root; grid-converged to &lt; 0.3%</td><td>quadrature and root-finder confirmed against analytics</td><td>dispersion solver</td><td>BU-L2-A8</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="neutron-source independence" data-value="5.44" data-basis="power balance" data-code="toolkit" data-serial="BU-L1-A1"><td>Independent of neutron-source performance</td><td>burner f<sub>n</sub> 5.44% and gain do not depend on this gate</td><td>the gate binds the plug-potential route, not the fusion output</td><td>KRONOS_TOOLKIT</td><td>BU-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="on-knee marginal pass" data-value="0.034" data-basis="on-knee residual" data-code="dispersion" data-serial="BU-L2-A5"><td>On-knee DCLC marginal pass</td><td>residual &#8776; 0.034 &#937;<sub>ci</sub> at the demanding gradient (L<sub>n</sub>/&#961;<sub>i</sub> &#8776; 25)</td><td>reported as marginal, on the knee, not comfortably stable</td><td>dispersion solver</td><td>BU-L2-A5</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="plug-edge gradient input" data-value="25.3" data-basis="edge transport" data-code="transport" data-serial="BU-L2-A5"><td>Plug-edge gradient is an input</td><td>marginal pass conditional on L<sub>n</sub>/&#961;<sub>i</sub> &#8805; 25.3</td><td>the gradient is set by edge transport, not by this stability analysis</td><td>transport (companion)</td><td>BU-L2-A5</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="aic actuator required" data-value="AIC" data-basis="managed residual" data-code="pic" data-serial="BU-L2-A7"><td>Residual AIC requires an actuator</td><td>a managed plug-gate caveat, removed by an energetic stabilizer</td><td>not removed by cold fill; needs the energetic-stabilizer end-cell</td><td>WarpX PIC</td><td>BU-L2-A7</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="plug-potential gate" data-value="phi_p" data-basis="separate gate" data-code="companion" data-serial="BU-L1-A1"><td>Plug-potential requirement (separate gate)</td><td>that the plug can raise a sufficient ambipolar potential</td><td>a distinct binding gate, not addressed or retired here</td><td>companion</td><td>BU-L1-A1</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the on-knee
+  marginal pass, the gradient input, the managed AIC residual, and the separate plug-potential gate, named openly.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Limitations, the honest gate, and conclusion</h2>
+<p>The dispersion analysis is linear and local: it identifies marginal stability, not the nonlinear saturated state, and
+  does not resolve finite-k<sub>&#8741;</sub> or geometric-mirror effects beyond the flute limit. The full
+  six-dimensional velocity-space eigenmode is captured by the PIC cross-check but not by the reduced dispersion scan. The
+  gradient scale L<sub>n</sub>/&#961;<sub>i</sub> is treated as a free parameter because it is set by plug-edge profiles
+  that a transport calculation, not this stability calculation, must supply; the honest single open gate is that the
+  plug-edge gradient at which the plug actually operates is an input to, not an output of, this analysis, and the
+  design's marginal pass is conditional on L<sub>n</sub>/&#961;<sub>i</sub> &#8805; 25.3. The warm-fill fraction is
+  likewise a model input; delivering and sustaining 6.25 percent is an actuator question left to the plug engineering.
+  Finally, the plug-<em>potential</em> requirement itself, the separate binding gate that the plug can raise a
+  sufficient potential, is not addressed here and is not claimed retired.</p>
+
+<p>Warm-plasma streaming stabilizes the DCLC loss-cone mode of the Kronos D–³He tandem-mirror burner plug through a
+  sharp, monotonic boundary, and the burner's <strong>6.25%</strong> warm fill sits exactly on that knee, clearing DCLC
+  only for plug-edge gradients L<sub>n</sub>/&#961;<sub>i</sub> &#8805; <strong>25.3</strong> and leaving an on-knee
+  residual of about <strong>0.034</strong>&#8201;&#937;<sub>ci</sub> at the demanding gradient. A weak,
+  anisotropy-driven AIC residual at &#947;/&#937;<sub>ci</sub> &#8776; <strong>0.037</strong> persists flat across the
+  warm fill in both the electrostatic dispersion solver and two independent PIC codes, roughly an order of magnitude
+  below the DCLC rate, and is quenched monotonically by an energetic kinetic stabilizer. The plug microstability is
+  therefore marginal but bounded, and quantified against a definitive stability boundary, a single measured number,
+  rather than asserted. The stabilizing lever, the sensitive parameter, and the residual electromagnetic branch are all
+  identified, and the design's distance from its microstability boundary is now a controllable quantity. The
+  neutron-source performance of the burner (f<sub>n</sub> = 5.44%) is independent of this gate; the plug microstability
+  is the binding physics question, and this record measures exactly how close the design sits to its boundary. No
+  net-electricity claim is made for the breeder, which is a separate machine with a fuel mission; the burner is the
+  power machine, and the economics of either is reported separately and is not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546859">First-Wall Thermomechanics and Fatigue Life of Plasma-Facing Components Under …</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546888">Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546843">Breeding-Blanket and Neutron-Multiplier Concept Down-Select for a Compact Sphe…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546911">A Real-Time Control Suite for a D-3He Tandem-Mirror Burner</a><span class="d">BURNER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the plug velocity-space microstability study at the centre, linking to the de-risking register, the Aegis forward-base burner, the tandem-mirror design-space map, the 26.49 T plug coil, the real-time control suite, and the end-cell and plug alternatives.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f7efdb" stroke="#e6d4a6"/><text x="180" y="14" class="lbl">design space</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="40" y="76" class="lbl">plug coil</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="76" class="lbl">controller</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="268" y="216" class="lbl">stabilizer</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">microstability</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the burner plug gate:</b> this paper maps the DCLC stabilization boundary of the D–³He
+  tandem-mirror plug, places the design fill on the knee, and identifies the actuator for the residual AIC branch. Its
+  gate serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the housing whose plug must be microstable is the Aegis burner
+ ; the overview whose plug microstability gate this is, is the design-space map (<a href="https://doi.org/10.5281/zenodo.24546870"><i>Tandem-Mirror Design-Space Mapping</i></a>); the magnet that
+  produces the mirror field is the 26.49 T plug-coil study; the plug potential the loss cone builds is the
+  sloshing-ion study; the energetic-stabilizer end-cell that removes the AIC residual is the end-cell
+  alternatives study (<a href="https://doi.org/10.5281/zenodo.24546881"><i>Tandem-Mirror End-Cell and Plug Alternatives for a D–³He Burner</i></a>); and the controller that holds the operating point inside this boundary is the real-time
+  control suite.</p>
+<div class="gatechips">
+  <span class="gatechip">BU-L2-A5 · DCLC boundary</span>
+  <span class="gatechip">BU-L2-A7 · residual AIC</span>
+  <span class="gatechip">AG-CX-07 · PIC cross-check</span>
+  <span class="gatechip">AG-CX-03 · energetic stabilizer</span>
+  <span class="gatechip">BU-L2-A8 · solver verification</span>
+  <span class="gatechip">BU-L1-A1 · neutron-source independence</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The DCLC and AIC marginal boundary comes from a grid-based kinetic dispersion solver of the LEOPARD class, which
+    evaluates the full magnetized susceptibility for arbitrary gyrotropic distributions and locates the complex roots of
+    the electrostatic flute-mode and parallel electromagnetic dispersion relations by a global argument-principle sweep
+    and Newton polishing to |D| below 10<sup>&#8722;10</sup>. The first-principles cross-check comes from the
+    electromagnetic particle-in-cell code WarpX, run as a 1D3V loss-cone plug simulation, with the relativistic PIC code
+    Smilei as a second, independent implementation for the anisotropy-driven AIC branch. The dispersion solver maps the
+    two-parameter boundary densely; the PIC runs anchor the knee and the AIC residual at first-principles fidelity. The
+    dispersion and PIC solves ran on a GPU high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">grid-based kinetic dispersion solver (LEOPARD-class)</span>
+    <span class="codechip">WarpX electromagnetic PIC (DCLC / AIC)</span>
+    <span class="codechip">Smilei PIC (AIC cross-check)</span>
+    <span class="codechip">argument-principle root finder</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546872">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546872">10.5281/zenodo.24546872</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-061_package/</code>: the frozen plug operating point, the DCLC marginal boundary, the residual-AIC
+    sweep, the energetic-stabilizer quench and the verification ledger as data, the figure scripts, a reproduce
+    notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen microstability anchors, each carrying its gate serial,
+    verified against the public canon freeze before publication. Codes: a grid-based kinetic dispersion solver of the
+    LEOPARD class evaluating the full magnetized susceptibility and locating the complex roots by a global
+    argument-principle sweep and Newton polishing to |D| below 10<sup>&#8722;10</sup> (DCLC &#947; = 0 threshold 5.9%,
+    knee L<sub>n</sub>/&#961;<sub>i</sub> 25.3), the electromagnetic particle-in-cell code WarpX for the first-principles
+    DCLC and AIC cross-check (AIC residual &#947;/&#937;<sub>ci</sub> 0.037, energetic-stabilizer quench 0.037 to
+    suppressed), and the relativistic PIC code Smilei as a second AIC implementation. For a pure Maxwellian the solver
+    reproduces the analytic susceptibility to 1.2&#215;10<sup>&#8722;6</sup> with no growing root. The dispersion and PIC
+    solves ran on a GPU high-performance-computing campaign, with no hardware model or vendor named and no economic
+    quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-061_package/KFE-061_PROVENANCE.md</code> and <code>KFE-061_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546872">10.5281/zenodo.24546872</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_54_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Velocity-Space Microstability at the DCLC Knee: Warm-Fill
+               Requirements and Residual AIC Activity in a D--3He
+               Tandem-Mirror Burner}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546872},
+  url       = {https://doi.org/10.5281/zenodo.24546872},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Velocity-Space Microstability at the DCLC Knee: Warm-Fill Requirements
+      and Residual AIC Activity in a D-3He Tandem-Mirror Burner
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546872
+UR  - https://doi.org/10.5281/zenodo.24546872
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Velocity-Space Microstability at the DCLC Knee: Warm-Fill Requirements
+  and Residual AIC Activity in a D-3He Tandem-Mirror Burner"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546872"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Aegis Forward-Base Burner: Q_E Closure, Plug Requirement, and Mirror Confinement in an Islanded Low-Neutron D–3He Tandem Mirror.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546742">10.5281/zenodo.24546742</a>.</li>
+  <li>P. I. Ford. <i>Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Engineering the 26.49 T Plug Coil of a D–³He Tandem-Mirror Burner: Three-Dimensional Structural FEA, No-Insulation REBCO Quench Margin and Throat-Conductor Stress.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546820">10.5281/zenodo.24546820</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Sloshing-Ion Ambipolar-Potential Formation in a D–³He Tandem-Mirror Burner: The Density-Ratio–Potential Pareto and Non-Maxwellian Tail Control.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546875">10.5281/zenodo.24546875</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Tandem-Mirror End-Cell and Plug Alternatives for a D–³He Burner: Kinetic-Stabilizer End-Cells, the Mirror-Ratio-End-Loss Optimum, and Expander Flux-Expansion Trades.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546881">10.5281/zenodo.24546881</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>A Real-Time Control Suite for a D-3He Tandem-Mirror Burner: Plug-Potential, Sloshing-Ion, DCLC/AIC-Microstability, and Direct-Energy-Converter Dispatch Controllers.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546911">10.5281/zenodo.24546911</a>.</li>
+  <li>P. I. Ford. <i>Verification-First Fusion Modeling: Frozen Anchors, Independent-Library Gate Reproduction, and a Byte-for-Byte Computational-Provenance Catalog for a Breeder-and-Burner Design Register.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546948">10.5281/zenodo.24546948</a>.</li>
+  <li>R. F. Post and M. N. Rosenbluth. Electrostatic instabilities in finite mirror-confined plasmas. <i>Phys. Fluids</i> <b>9</b> 730 (1966). DOI <a href="https://doi.org/10.1063/1.1761740">10.1063/1.1761740</a>.</li>
+  <li>D. E. Baldwin. End-loss processes from mirror machines. <i>Rev. Mod. Phys.</i> <b>49</b> 317 (1977). DOI <a href="https://doi.org/10.1103/RevModPhys.49.317">10.1103/RevModPhys.49.317</a>.</li>
+  <li>F. H. Coensgen, W. F. Cummins, B. G. Logan et al. Stabilization of a neutral-beam-sustained, mirror-confined plasma. <i>Phys. Rev. Lett.</i> <b>35</b> 1501 (1975). DOI <a href="https://doi.org/10.1103/PhysRevLett.35.1501">10.1103/PhysRevLett.35.1501</a>.</li>
+  <li>D. E. Baldwin, H. L. Berk and L. D. Pearlstein. Turbulent lifetimes in mirror machines. <i>Phys. Rev. Lett.</i> <b>36</b> 1051 (1976). DOI <a href="https://doi.org/10.1103/PhysRevLett.36.1051">10.1103/PhysRevLett.36.1051</a>.</li>
+  <li>M. Inutake et al. Thermal barrier formation and plasma confinement in the axisymmetrized tandem mirror GAMMA-10. <i>Phys. Rev. Lett.</i> <b>55</b> 939 (1985). DOI <a href="https://doi.org/10.1103/PhysRevLett.55.939">10.1103/PhysRevLett.55.939</a>.</li>
+  <li>R. C. Davidson and J. M. Ogden. Electromagnetic ion cyclotron instability driven by ion energy anisotropy in high-beta plasmas. <i>Phys. Fluids</i> <b>18</b> 1045 (1975).</li>
+  <li>T. A. Casper and G. R. Smith. Observation and analysis of the Alfv&eacute;n ion-cyclotron instability in the 2XIIB mirror experiment. <i>Phys. Rev. Lett.</i> <b>48</b> 1015 (1982).</li>
+  <li>S. P. Gary and M. A. Lee. The ion-cyclotron anisotropy instability and the marginal stability constraint. <i>J. Geophys. Res.</i> <b>99</b> 11297 (1994).</li>
+  <li>P. Astfalk and F. Jenko. LEOPARD: a grid-based dispersion relation solver for arbitrary gyrotropic distributions. <i>J. Geophys. Res. Space Physics</i> <b>122</b> 89 (2017). DOI <a href="https://doi.org/10.1002/2016JA023522">10.1002/2016JA023522</a>.</li>
+  <li>J.-L. Vay et al. Warp-X: a new exascale computing platform for beam-plasma simulations. <i>Nucl. Instrum. Methods Phys. Res. A</i> <b>909</b> 476 (2018). DOI <a href="https://doi.org/10.1016/j.nima.2018.01.035">10.1016/j.nima.2018.01.035</a>.</li>
+  <li>J. Derouillat et al. SMILEI: a collaborative, open-source, multi-purpose particle-in-cell code for plasma simulation. <i>Comput. Phys. Commun.</i> <b>222</b> 351 (2018). DOI <a href="https://doi.org/10.1016/j.cpc.2017.09.024">10.1016/j.cpc.2017.09.024</a>.</li>
+  <li>S. P. Gary. <i>Theory of Space Plasma Microinstabilities.</i> Cambridge University Press (1993).</li>
+  <li>T. H. Stix. <i>Waves in Plasmas.</i> American Institute of Physics (1992).</li>
+  <li>B. D. Fried and S. D. Conte. <i>The Plasma Dispersion Function.</i> Academic Press (1961).</li>
+  <li>C. K. Birdsall and A. B. Langdon. <i>Plasma Physics via Computer Simulation.</i> McGraw-Hill (1985).</li>
+  <li>R. F. Post. The magnetic mirror approach to fusion. <i>Nucl. Fusion</i> <b>27</b> 1579 (1987). DOI <a href="https://doi.org/10.1088/0029-5515/27/10/001">10.1088/0029-5515/27/10/001</a>.</li>
+  <li>T. K. Fowler, R. W. Moir and T. C. Simonen. A new simpler way to obtain high fusion power gain in tandem mirrors. <i>Nucl. Fusion</i> <b>57</b> 056014 (2017). DOI <a href="https://doi.org/10.1088/1741-4326/aa5e54">10.1088/1741-4326/aa5e54</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023). DOI <a href="https://doi.org/10.1017/S0022377823000806">10.1017/S0022377823000806</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546872">10.5281/zenodo.24546872</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-061_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-061_package/KFE-061_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-061_package/scripts/KFE-061_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: The DCLC gamma=0 stabilization boundary (BU-L2-A5)</td><td><code>KFE-061_boundary.csv</code></td><td><code>KFE-061_make_figures.py</code></td></tr>
+<tr><td>Figure 2: Warm fill quenches DCLC but not the anisotropy-driven AIC branch (BU-L2-</td><td><code>KFE-061_aic.csv</code></td><td><code>KFE-061_make_figures.py</code></td></tr>
+<tr><td>Figure 3: An energetic kinetic stabilizer quenches the AIC residual (AG-CX-03)</td><td><code>KFE-061_stabilizer.csv</code></td><td><code>KFE-061_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546870"><div class="t">Tandem-Mirror Design-Space Mapping</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546911"><div class="t">A Real-Time Control Suite</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546881"><div class="t">End-Cell and Plug Alternatives</div><div class="ln">Burner</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546872</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.54</dd>
+    <dt>Title</dt><dd>Velocity-Space Microstability at the DCLC Knee</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546872</b> · supersedes 10.5281/zenodo.22645714</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-061_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Velocity-Space Microstability at the DCLC Knee. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546872</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

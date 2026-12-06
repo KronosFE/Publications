@@ -1,0 +1,121 @@
+{
+  "_comment": "KFE-032 frozen public-canon anchor deck (CAD-faithful neutronics for a compact spherical-tokamak breeder, canonical 2.25). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial. Values are reported per source neutron unless a unit says otherwise.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546830",
+  "canonical_number": "2.25",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "85.04",
+    "3.076",
+    "1.120",
+    "1.072",
+    "1.05",
+    "1.262",
+    "0.142",
+    "0.190",
+    "0.404",
+    "0.716",
+    "0.396",
+    "1.0145",
+    "12.63",
+    "0.1505",
+    "1.000",
+    "1.161",
+    "1.118",
+    "1.026",
+    "1.062"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12", "note": "the centrepost is a shield, not a breeding region" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" },
+    "E_fus": { "value": 17.6, "unit": "MeV", "gate": "BR-L1-A12", "note": "total energy per D-T reaction" },
+    "neutron_birth_energy": { "value": 14.06, "unit": "MeV", "gate": "BR-L1-A12", "note": "D(T,n)4He birth peak; the 14 MeV plasma source" },
+    "source_rate": { "value": 3.02e19, "unit": "n/s", "gate": "BR-L1-A12", "note": "S_n = P_fus / E_fus; every extensive result is reported per source neutron and is independent of this normalisation" }
+  },
+  "self_sufficiency": {
+    "required_TBR": { "value": 1.05, "unit": "-", "gate": "BR-L2-A7b", "note": "acceptance gate after fuel-cycle losses, decay, extraction, retention and a start-up reserve" },
+    "net_TBR_single_null": { "value": 1.120, "unit": "-", "gate": "BV-05B", "note": "preferred configuration, real ports and divertor penetrations resolved; clears the gate in full 3-D geometry" },
+    "net_TBR_double_null": { "value": 1.072, "unit": "-", "gate": "BV-05B", "note": "resolved ports; also clears the gate" },
+    "single_null_margin_over_double": { "value": 0.048, "unit": "-", "gate": "BV-05B", "note": "single-null breeds higher by keeping more outboard blanket intact" },
+    "surplus_over_unity_pct": { "value": 12, "unit": "%", "gate": "BV-05B", "note": "single-null breeds a ~12% surplus over unity after the port leakage is paid; closes for self-sufficiency, not sized as a single-unit exporter" }
+  },
+  "port_penalty": {
+    "intact_torus_TBR": { "value": 1.262, "unit": "-", "gate": "BV-05B", "note": "port-free reference against which the leakage penalty is measured" },
+    "leakage_penalty_single_null": { "value": 0.142, "unit": "-", "gate": "BV-05B", "note": "L_port, single-null; the first-order term a 1-D coverage factor must guess and a CAD model measures" },
+    "leakage_penalty_double_null": { "value": 0.190, "unit": "-", "gate": "BV-05B", "note": "L_port, double-null; the second divertor removes outboard breeding area near the upper X-point" }
+  },
+  "breeding_decomposition": {
+    "inboard_single_null": { "value": 0.404, "unit": "-", "gate": "BV-05B", "note": "inboard breeder contribution per source neutron, single-null" },
+    "outboard_single_null": { "value": 0.716, "unit": "-", "gate": "BV-05B", "note": "outboard breeder contribution per source neutron, single-null" },
+    "inboard_double_null": { "value": 0.382, "unit": "-", "gate": "BV-05B", "note": "inboard, double-null" },
+    "outboard_double_null": { "value": 0.690, "unit": "-", "gate": "BV-05B", "note": "outboard, double-null" },
+    "outboard_fraction_pct": { "value": 64, "unit": "%", "gate": "BV-05B", "note": "the outboard blanket does ~64% of the breeding, as expected for a shield-dominated inboard build" },
+    "be_multiplication_single_null": { "value": 0.396, "unit": "-", "gate": "BV-05B", "note": "M - 1, beryllium (n,2n) multiplication neutrons per source neutron, single-null" },
+    "be_multiplication_double_null": { "value": 0.395, "unit": "-", "gate": "BV-05B", "note": "M - 1, double-null" },
+    "available_single_null": { "value": 1.396, "unit": "-", "gate": "BV-05B", "note": "M = 1 + 0.396 available per source neutron, single-null" },
+    "parasitic_plus_leakage_single_null": { "value": 0.276, "unit": "-", "gate": "BV-05B", "note": "M - TBR = 0.276 to parasitic absorption and leakage combined, single-null" },
+    "be_n2n_threshold": { "value": 1.85, "unit": "MeV", "gate": "BV-05B", "note": "9Be(n,2n)2alpha threshold; converts one fast neutron into two" }
+  },
+  "verification_solid": {
+    "serial": "BR-L2-A22",
+    "volume_ratio": { "value": 1.000, "unit": "-", "gate": "BR-L2-A22", "note": "faceted / analytic breeder volume on the torus-shell verification solid; the conversion is volume-exact" },
+    "per_source_breeding_ratio": { "value": 1.0145, "unit": "-", "gate": "BR-L2-A22", "note": "per-source breeding ratio on a 40 cm lithium shell; verification only, not the breeder canon" },
+    "per_source_breeding_uncertainty": { "value": 0.0039, "unit": "-", "gate": "BR-L2-A22", "note": "Monte-Carlo 1-sigma at N = 1e5" },
+    "nuclear_heating": { "value": 12.63, "unit": "MeV per source neutron", "gate": "BR-L2-A22", "note": "verification-solid nuclear heating; closes an energy balance" },
+    "leakage_fraction": { "value": 0.1505, "unit": "-", "gate": "BR-L2-A22", "note": "leakage fraction of the open-bore verification shell" },
+    "leakage_fraction_uncertainty": { "value": 0.0013, "unit": "-", "gate": "BR-L2-A22" },
+    "geometry_file_size": { "value": 0.31, "unit": "MB", "gate": "BR-L2-A22", "note": "compact DAGMC .h5m geometry file" },
+    "cad_generation_time": { "value": 14.7, "unit": "s", "gate": "BR-L2-A22" },
+    "mesh_conversion_time": { "value": 3.0, "unit": "s", "gate": "BR-L2-A22" },
+    "transport_time": { "value": 71.8, "unit": "s", "gate": "BR-L2-A22" },
+    "pipeline_total_time": { "value": 89.5, "unit": "s", "gate": "BR-L2-A22", "note": "CAD generation + mesh conversion + 1e5-particle verification transport; fast enough to re-run per design revision" },
+    "verification_rel_error_pct": { "value": 0.38, "unit": "%", "gate": "BR-L2-A22", "note": "relative error at N = 1e5 (0.0039 / 1.0145)" }
+  },
+  "production_run": {
+    "serial": "BV-05B",
+    "batches": { "value": 40, "unit": "-", "gate": "BV-05B", "note": "B = 40 independent batches" },
+    "histories_per_batch": { "value": 2e6, "unit": "-", "gate": "BV-05B" },
+    "histories_total": { "value": 8e7, "unit": "-", "gate": "BV-05B", "note": "N = 8e7 per configuration" },
+    "production_rel_error_order": { "value": 1e-4, "unit": "-", "gate": "BV-05B", "note": "relative error of order 1e-4 on the ratio, far below the ~0.14 port-penalty signal" },
+    "li6_enrichment": { "value": 0.90, "unit": "-", "gate": "BV-05B", "note": "6Li enrichment of the production blanket" }
+  },
+  "breeding_ladder": {
+    "as_drawn_low_be": { "value": 1.026, "unit": "-", "gate": "BR-L2-A7", "note": "as-drawn blanket, Be 9.6 vol%, 6Li 0.65" },
+    "as_drawn_high_be": { "value": 1.062, "unit": "-", "gate": "BR-L2-A7", "note": "as-drawn blanket, Be 11.8 vol%, 6Li 0.80" },
+    "dedicated_be_layer_low": { "value": 1.18, "unit": "-", "gate": "BR-L2-A7", "note": "lower bound with a dedicated 5 cm solid-beryllium multiplier layer" },
+    "dedicated_be_layer_high": { "value": 1.20, "unit": "-", "gate": "BR-L2-A7", "note": "upper bound with a dedicated 5 cm solid-beryllium multiplier layer" },
+    "realistic_arbiter_low": { "value": 1.15, "unit": "-", "gate": "BR-L2-A7b", "note": "realistic 3-D fleet-set self-sufficiency, lower bound" },
+    "realistic_arbiter_high": { "value": 1.20, "unit": "-", "gate": "BR-L2-A7b", "note": "realistic 3-D fleet-set self-sufficiency, upper bound" },
+    "csg_cross_check_single_null": { "value": 1.161, "unit": "-", "gate": "P3-NEUT", "note": "full ENDF/B-VIII.0 constructive-solid cross-check, single-null; sits above the CAD value by ~the port leakage it cannot represent" },
+    "csg_cross_check_double_null": { "value": 1.118, "unit": "-", "gate": "P3-NEUT", "note": "full ENDF/B-VIII.0 constructive-solid cross-check, double-null" }
+  },
+  "deferred_strengthening": {
+    "gate": "BR-L2-A7b",
+    "note": "The reported TBR is a beginning-of-life ratio. Lithium-6 burnup over the operating life depletes the breeder and lowers the TBR with fluence; that time integration is the one open item. It is bounded, not ignored: the enrichment and packing headroom in the breeding ladder (the 1.18 to 1.20 reachable with a dedicated multiplier layer and higher 6Li enrichment) is the reserve against burnup, and the time-resolved depletion is carried by the real-time tritium-accountancy twin."
+  },
+  "two_magnets_note": {
+    "breeder_centrepost": { "value": 16.84, "unit": "T", "note": "the centrepost of the BREEDER (Hyperion) is a dedicated radiation shield, not a breeding region" },
+    "burner_plug_coil": { "value": 26.49, "unit": "T", "note": "the D-3He tandem-mirror BURNER plug coil is a distinct magnet in a distinct device, separated throughout the register and named by function" }
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546813",
+    "10.5281/zenodo.24546825",
+    "10.5281/zenodo.24546841",
+    "10.5281/zenodo.24546844"
+  ]
+}

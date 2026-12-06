@@ -1,0 +1,149 @@
+{
+  "_comment": "KFE-078 frozen public-canon anchor deck (sub-millisecond neural equilibrium reconstruction robust to sensor dropout: a virtual-sensor mesh for radiation-degraded diagnostics in a compact spherical-tokamak breeder, canonical 2.71). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546903",
+  "canonical_number": "2.71",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "1.20",
+    "0.48",
+    "2877",
+    "0.87",
+    "0.139",
+    "1.79",
+    "4.39",
+    "0.32",
+    "20.6",
+    "129",
+    "0.396",
+    "0.384",
+    "0.354",
+    "0.917",
+    "0.977",
+    "0.980",
+    "0.992",
+    "0.852",
+    "0.729",
+    "0.683",
+    "0.350",
+    "0.640",
+    "0.126",
+    "0.394",
+    "0.435",
+    "0.99166",
+    "0.99165",
+    "47.2",
+    "2.6",
+    "3.38",
+    "2.00",
+    "2.78",
+    "0.189",
+    "125",
+    "28.03",
+    "39",
+    "0.95",
+    "3.847",
+    "1.34",
+    "8.51",
+    "85.5",
+    "0.60"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The 129x129 grid, the 40,000-sample envelope, the 1 percent acceptance target and the on-axis field 8 T are too generic for a substring match and are intentionally omitted or lightly represented in require_present.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L1-A11", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "KX-L1-A5", "note": "fusion gain; sits inside the 40,000-sample uncertainty band"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "KX-L1-A5", "note": "fusion power at the design point"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "KX-L1-A11", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "KX-L1-A11", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "KX-L1-A11", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "KX-L1-A11", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "KX-L1-A11", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "KX-L1-A11", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A11", "note": "centrepost peak field; a distinct magnet from the burner plug coil"}
+  },
+  "reconstruction": {
+    "RMS_psi": {"value": 0.139, "unit": "%", "gate": "KX-L1-A11", "note": "RMS flux error of range vs the free-boundary FreeGS reference"},
+    "RMS_prior": {"value": 1.79, "unit": "%", "gate": "KX-L1-A11", "note": "prior PINN/GNN attempt"},
+    "target_C1": {"value": 1.0, "unit": "%", "gate": "KX-L1-A11", "note": "acceptance target C1"},
+    "max_psi": {"value": 4.39, "unit": "%", "gate": "KX-L1-A11", "note": "maximum flux error, localised at the X-point"},
+    "res_GS": {"value": 0.32, "unit": "%", "gate": "KX-L1-A11", "note": "discretised Grad-Shafranov operator residual on the interior"},
+    "tau_infer": {"value": 0.87, "unit": "ms", "gate": "KX-L1-A11", "note": "single-reconstruction inference latency"},
+    "tau_ref": {"value": 2.5, "unit": "s", "gate": "KX-L1-A11", "note": "free-boundary Picard reference solve"},
+    "speedup": {"value": 2877, "unit": "x", "gate": "KX-L1-A11", "note": "inference vs reference"},
+    "t_train": {"value": 20.6, "unit": "s", "gate": "KX-L1-A11", "note": "surrogate training time on one accelerator of the GPU fleet"}
+  },
+  "mesh": {
+    "NRMSE": {"value": 0.396, "unit": "-", "gate": "KX-L1-A12", "note": "graph virtual-sensor mesh field reconstruction"},
+    "NRMSE_lin": {"value": 0.384, "unit": "-", "gate": "KX-L1-A12", "note": "linear-interpolation baseline"},
+    "NRMSE_mmse": {"value": 0.354, "unit": "-", "gate": "KX-L1-A12", "note": "ridge / linear-MMSE floor"}
+  },
+  "detection": {
+    "AUC_strain": {"value": 0.917, "unit": "-", "gate": "KX-L1-A20", "note": "fibre-Bragg strain-rate matched filter"},
+    "AUC_mag": {"value": 0.977, "unit": "-", "gate": "KX-L1-A20", "note": "magnetization matched filter"},
+    "AUC_GNN": {"value": 0.980, "unit": "-", "gate": "KX-L1-A12", "note": "learned GNN state estimator"},
+    "AUC_fused": {"value": 0.992, "unit": "-", "gate": "KX-L1-A20", "note": "quadrature fusion of strain-rate and magnetization"},
+    "TPR_fused_1pct": {"value": 0.852, "unit": "-", "gate": "KX-L1-A20", "note": "fused true-positive rate at 1 percent false-positive rate"},
+    "TPR_GNN_1pct": {"value": 0.729, "unit": "-", "gate": "KX-L1-A12"},
+    "TPR_mag_1pct": {"value": 0.683, "unit": "-", "gate": "KX-L1-A20"},
+    "TPR_strain_1pct": {"value": 0.350, "unit": "-", "gate": "KX-L1-A20"},
+    "TPR_fused_0p1pct": {"value": 0.640, "unit": "-", "gate": "KX-L1-A20"},
+    "reproduction": {"value": "0.99166 vs 0.99165", "unit": "-", "gate": "KX-L1-A20", "note": "cross-implementation fused matched filter, five significant figures"}
+  },
+  "lead_time": {
+    "t_warn": {"value": 47.2, "unit": "ms", "gate": "KX-L1-A20", "note": "fused precursor warning before the quench"},
+    "t_tv": {"value": 2.6, "unit": "ms", "gate": "KX-L1-A20", "note": "terminal-voltage detection warning"},
+    "margin": {"value": 18, "unit": "x", "gate": "KX-L1-A20", "note": "lead-time margin"},
+    "SNR_fused": {"value": 3.38, "unit": "-", "gate": "KX-L1-A20", "note": "fused window-statistic SNR, quadrature sum of 2.00 and 2.78"},
+    "SNR_strain": {"value": 2.00, "unit": "-", "gate": "KX-L1-A20"},
+    "SNR_mag": {"value": 2.78, "unit": "-", "gate": "KX-L1-A20"}
+  },
+  "nv_sensor": {
+    "gamma_NV": {"value": 28.03, "unit": "GHz/T", "gate": "KX-L1-A22", "note": "NV electron-spin gyromagnetic ratio"},
+    "deltaB": {"value": 0.189, "unit": "pT Hz^-1/2", "gate": "KX-L1-A22", "note": "shot-noise-limited sensitivity"},
+    "BW": {"value": 125, "unit": "kHz", "gate": "KX-L1-A22", "note": "4 us Ramsey shot"},
+    "deltaB_step": {"value": 100, "unit": "mT", "gate": "KX-L1-A22", "note": "quench field step at 2 mm standoff"},
+    "SNR": {"value": "1.5e9", "unit": "-", "gate": "KX-L1-A22", "note": "per-shot signal-to-noise ratio"}
+  },
+  "radiation": {
+    "AUC_floor": {"value": 0.95, "unit": "-", "gate": "SH-037", "note": "fused-AUC retention floor"},
+    "kappa_reach": {"value": 39, "unit": "x", "gate": "SH-037", "note": "NV degradation the fused precursor tolerates while holding the floor; acceptance-gated target"}
+  },
+  "uncertainty": {
+    "N_UQ": {"value": 40000, "unit": "-", "gate": "KX-L1-A5", "note": "joint Monte-Carlo envelope"},
+    "Q_mean": {"value": 3.847, "unit": "-", "gate": "KX-L1-A5", "note": "envelope mean gain"},
+    "Q_band": {"value": "1.34 to 8.51", "unit": "-", "gate": "KX-L1-A5", "note": "5th/95th percentile band, contains the frozen 3.076"},
+    "P_fus_mean": {"value": 85.5, "unit": "MW", "gate": "KX-L1-A5", "note": "envelope mean fusion power, consistent with 85.04"},
+    "H98_corr": {"value": 0.60, "unit": "-", "gate": "KX-L1-A5", "note": "dominant driver of the spread"},
+    "coverage": {"value": 90, "unit": "%", "gate": "KX-L1-A14", "note": "nominal 1-alpha conformal operating point"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A11", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost"}
+  },
+  "codes": {
+    "reference": {"value": "FreeGS-family free-boundary Grad-Shafranov solver", "note": "ground-truth equilibria on the 129x129 grid; the about 2.5 s solve the surrogate replaces"},
+    "surrogate": {"value": "PyTorch physics-informed neural surrogate", "note": "Fourier-feature embedding; Grad-Shafranov residual and field derivatives by automatic differentiation"},
+    "mesh": {"value": "PyTorch message-passing graph estimator", "note": "seeded-dropout objective; matched-filter detector and ROC/AUC in NumPy/SciPy"},
+    "nv": {"value": "analytic NV shot-noise model (NumPy/SciPy)", "note": "sensitivity, bandwidth, quench-step SNR and the radiation-retention curve"}
+  },
+  "deferred_items": {
+    "gate": "SH-037 / SH-043",
+    "note": "One honest limitation and two registered extensions. The surrogate is demonstrated as a single-configuration reconstruction of the frozen breeder operating point; the parametric generalisation across (beta_p, I_p, shape) is the open modelling item. The graph estimator's reconstruction advantage is unproven on real non-Gaussian signals (the synthetic set is jointly-Gaussian, where linear-MMSE is optimal), and the in-winding NV sensor's neutron tolerance, the 39x retention of criterion C5, is an acceptance target whose confirming irradiation-plus-charge-state study (SH-037) is the follow-on. None bears on the demonstrated core."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.24546816",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546906",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546916",
+    "10.5281/zenodo.24546926"
+  ]
+}

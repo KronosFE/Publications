@@ -1,0 +1,90 @@
+{
+  "_comment": "KFE-093 frozen public-canon anchor deck (the human-machine layer for autonomous fusion operation: natural-language-supervised control, autonomous root-cause analysis and a digital operator logbook, canonical 2.86). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546928",
+  "canonical_number": "2.86",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "1.20",
+    "0.48",
+    "2.5",
+    "2.0",
+    "-0.30",
+    "1.532",
+    "16.06",
+    "0.358",
+    "3.5",
+    "4.200",
+    "3.500",
+    "1.061",
+    "1.250",
+    "4.2",
+    "5.5",
+    "2309"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The 100-trajectory / 100-step ensemble, the beta_N<=3.5 bound and the on-axis field 8 T are too generic for a substring match and are lightly represented in require_present.",
+  "design_point": {
+    "Q": {"value": 3.076, "unit": "-", "gate": "KX-L1-A13", "note": "fusion gain at the frozen Hyperion breeder operating point"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "KX-L1-A13", "note": "fusion power at the design point"},
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L1-A13", "note": "plasma current"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "KX-L1-A13", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "KX-L1-A13", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "KX-L1-A13", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "KX-L1-A13", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "KX-L1-A13", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "KX-L1-A13", "note": "on-axis field"},
+    "betaN_design": {"value": 1.532, "unit": "-", "gate": "KX-L1-A13", "note": "design-point normalised beta"},
+    "W": {"value": 16.06, "unit": "MJ", "gate": "KX-L1-A13", "note": "stored energy at the anchored equilibrium"},
+    "tau_E": {"value": 0.358, "unit": "s", "gate": "KX-L1-A13", "note": "energy confinement time at the anchored equilibrium"}
+  },
+  "clamp": {
+    "betaN_max": {"value": 3.5, "unit": "-", "gate": "KX-L1-A13", "note": "certified normalised-beta bound"},
+    "betaN_greedy": {"value": 4.200, "unit": "-", "gate": "KX-L1-A13", "note": "unclamped greedy peak normalised beta"},
+    "betaN_clamped": {"value": 3.500, "unit": "-", "gate": "KX-L1-A13", "note": "CBF-clamped peak normalised beta, exactly at the bound"},
+    "viol_greedy": {"value": 50, "unit": "/100", "gate": "KX-L1-A13", "note": "unclamped forward-invariance violations over 100 trajectories"},
+    "viol_clamped": {"value": 0, "unit": "/100", "gate": "KX-L1-A13", "note": "clamped forward-invariance violations over 100 trajectories"},
+    "h_min": {"value": 0.000, "unit": "-", "gate": "KX-L1-A13", "note": "minimum barrier value under the clamp; forward invariance held"},
+    "u_band": {"value": "1.061 to 1.250", "unit": "-", "gate": "KX-L1-A13", "note": "applied control multiplier band; never reaches the u=0.5 floor"},
+    "u_floor": {"value": 0.5, "unit": "-", "gate": "KX-L1-A13", "note": "authority floor; untouched, so the certificate is not authority-limited"},
+    "N_traj": {"value": 100, "unit": "-", "gate": "KX-L1-A13", "note": "Monte-Carlo trajectories"},
+    "N_step": {"value": 100, "unit": "-", "gate": "KX-L1-A13", "note": "explicit-Euler integration steps per trajectory"},
+    "seed": {"value": 20260726, "unit": "-", "gate": "KX-L1-A13", "note": "fixed random seed for exact regeneration"}
+  },
+  "headroom_ladder": {
+    "betaN_design": {"value": 1.532, "unit": "-", "gate": "KX-L1-A13", "note": "design point"},
+    "betaN_clamp": {"value": 3.5, "unit": "-", "gate": "KX-L1-A13", "note": "certified clamp bound"},
+    "betaN_nowall": {"value": 4.2, "unit": "-", "gate": "KX-L1-A13", "note": "ideal no-wall beta limit"},
+    "betaN_rwm": {"value": 5.5, "unit": "-", "gate": "KX-L1-A13", "note": "resistive-wall-mode beta limit"}
+  },
+  "layer": {
+    "copilots": {"value": 3, "unit": "-", "gate": "SH-082/083", "note": "safety-critical domain copilots: plasma, engineering, operations"},
+    "orchestrator": {"value": "SH-086", "unit": "-", "gate": "SH-086", "note": "cross-copilot routing and handoff"},
+    "logbook": {"value": "SH-063", "unit": "-", "gate": "SH-063", "note": "hash-chained digital operator logbook"},
+    "N_jet_disruptions": {"value": 2309, "unit": "-", "gate": "KX-L1-A13", "note": "JET disruptions surveyed by de Vries et al.; human error was the second-largest root-cause category"}
+  },
+  "codes": {
+    "clamp": {"value": "control-analysis CBF-QP solver", "note": "builds the reduced state-space plant, synthesises the barrier and solves the control-barrier quadratic program over the 100-trajectory, 100-step Monte-Carlo ensemble; closed-form per-step projection"},
+    "copilots": {"value": "retrieval-augmented generation pipeline with a hard verification gate and a conformal abstention wrapper", "note": "grounded, cited copilot answers; do-calculus root-cause ranking with Shapley attribution for the engineering copilot"},
+    "logbook": {"value": "append-only hash chain with a Merkle commitment", "note": "tamper-evident operating record; O(log n) inclusion proofs"}
+  },
+  "deferred_items": {
+    "gate": "SH-082 / SH-083 / SH-086 / SH-197/198/199",
+    "note": "One honest gate. The clamp is the single demonstrated component (0 of 100 violations, h_min +0.000, bounded control effort); the copilots' scripted-scenario task-success and the cross-copilot handoff metrics are specified acceptance tests whose measured results are still being logged, and admitting a copilot to operational use is gated behind those measurements and the maturity ladder. The clamp certificate is stated at the fidelity of a design-point-anchored normalised-beta surrogate; the confirming step to full-plant authority is a hardware-in-the-loop bench. None of this bears on the demonstrated clamp or the no-bypass theorem that propagates from it."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546908",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546915",
+    "10.5281/zenodo.24546916",
+    "10.5281/zenodo.24546920",
+    "10.5281/zenodo.24546921",
+    "10.5281/zenodo.24546927"
+  ]
+}

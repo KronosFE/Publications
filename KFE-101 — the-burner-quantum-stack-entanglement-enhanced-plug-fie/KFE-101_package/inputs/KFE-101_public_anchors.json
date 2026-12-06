@@ -1,0 +1,116 @@
+{
+  "_comment": "KFE-101 frozen public-canon anchor deck (the burner quantum stack: entanglement-enhanced plug-field magnetometry and a quantum kinetic solver for D-3He tandem-mirror burn control, canonical 2.94). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546943",
+  "canonical_number": "2.94",
+  "require_present": [
+    "1.318",
+    "4298.5",
+    "5.44",
+    "248.75",
+    "89.72",
+    "0.49",
+    "5.50",
+    "17.0",
+    "26.49",
+    "3.09",
+    "4.61",
+    "16.84",
+    "28.03",
+    "0.189",
+    "0.1386",
+    "0.00077",
+    "3868.0",
+    "176.0",
+    "129.7",
+    "124.8",
+    "1.317",
+    "0.14",
+    "0.93",
+    "0.03",
+    "0.817",
+    "0.691",
+    "0.992",
+    "44 logical",
+    "238 logical",
+    "19 days",
+    "12 days"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The surface-code overhead, the Carleman order K, the 8 T breeder on-axis field and generic small integers (N=100, R=16, the 125 kHz bandwidth) are too generic for a substring match and are intentionally lightly represented in require_present.",
+  "burn_operating_point": {
+    "Q_E": {"value": 1.318, "unit": "-", "gate": "BU-L1-A1", "note": "burner engineering gain, recirculation-resolved"},
+    "P_fus": {"value": 4298.5, "unit": "MW", "gate": "BU-L1-A1", "note": "total fusion power at the burn operating point"},
+    "f_n": {"value": 5.44, "unit": "%", "gate": "BU-L1-A1", "note": "neutron fraction; the burn is predominantly charged-particle"},
+    "phi_i": {"value": 248.75, "unit": "keV", "gate": "BU-L1-A1", "note": "plug ambipolar potential at R=16"},
+    "T_e": {"value": 89.72, "unit": "keV", "gate": "KX-L1-A3-BU", "note": "self-consistent electron temperature"},
+    "eta_DEC": {"value": 0.49, "unit": "-", "gate": "KX-L1-A3-BU", "note": "direct-conversion efficiency"},
+    "R": {"value": 16, "unit": "-", "gate": "KX-L1-A18-BU", "note": "plug density ratio n_plug/n_c; the robust knee"}
+  },
+  "magnetic_architecture": {
+    "B_0c": {"value": 5.50, "unit": "T", "gate": "KX-L1-A18-BU", "note": "central-cell field; low end of the diagnostic range"},
+    "B_m": {"value": 17.0, "unit": "T", "gate": "KX-L1-A18-BU", "note": "mirror-throat field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A18-BU", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost"},
+    "R_vac": {"value": 3.09, "unit": "-", "gate": "KX-L1-A18-BU", "note": "vacuum mirror ratio"},
+    "R_mc": {"value": 4.61, "unit": "-", "gate": "KX-L1-A18-BU", "note": "mid-plane mirror ratio"},
+    "B_cp_breeder": {"value": 16.84, "unit": "T", "gate": "BR-SX-06", "note": "breeder centrepost peak field; a distinct magnet, cited only to keep the two separate"}
+  },
+  "sensing": {
+    "gamma_NV": {"value": 28.03, "unit": "GHz/T", "gate": "KX-L1-A22", "note": "NV gyromagnetic ratio"},
+    "nv_sensitivity": {"value": 0.189, "unit": "pT Hz^-1/2", "gate": "KX-L1-A22", "note": "demonstrated NV-ensemble sensitivity"},
+    "bandwidth": {"value": 125, "unit": "kHz", "gate": "KX-L1-A22", "note": "readout bandwidth from a 4 us Ramsey shot"},
+    "sql_floor": {"value": "5.7e-7", "unit": "T", "gate": "KX-L1-A18", "note": "standard-quantum-limit floor at N=100, tau=1 us"},
+    "hl_floor": {"value": "5.7e-8", "unit": "T", "gate": "KX-L1-A18", "note": "Heisenberg floor at N=100, tau=1 us"},
+    "sigma_knee": {"value": 0.1386, "unit": "-", "gate": "BR-SX-08", "note": "normalised diagnostic-noise knee above which entanglement pays"},
+    "subknee_gain": {"value": 0.00077, "unit": "AUC", "gate": "BR-SX-08", "note": "measured sub-knee entanglement classification gain, indistinguishable from zero"},
+    "qml_auc_hi": {"value": 0.817, "unit": "AUC", "gate": "BR-SX-08", "note": "QML surrogate AUC at 4 qubits"},
+    "qml_auc_lo": {"value": 0.691, "unit": "AUC", "gate": "BR-SX-08", "note": "QML surrogate AUC at 8 qubits under kernel concentration"}
+  },
+  "fuel_branches": {
+    "P_DHe3": {"value": 3868.0, "unit": "MW", "gate": "ENV-A4-BU", "note": "D-3He charged-particle branch power"},
+    "P_DT": {"value": 176.0, "unit": "MW", "gate": "ENV-A4-BU", "note": "parasitic D-T channel power"},
+    "P_DDp": {"value": 129.7, "unit": "MW", "gate": "ENV-A4-BU", "note": "D-D proton channel power"},
+    "P_DDn": {"value": 124.8, "unit": "MW", "gate": "ENV-A4-BU", "note": "D-D neutron channel power"}
+  },
+  "uncertainty": {
+    "Q_E_mean": {"value": 1.317, "unit": "-", "gate": "KX-L1-A5-BU", "note": "global-UQ mean engineering gain"},
+    "Q_E_sigma": {"value": 0.14, "unit": "-", "gate": "KX-L1-A5-BU", "note": "global-UQ standard deviation"},
+    "P_QE_gt1": {"value": 1.0, "unit": "-", "gate": "KX-L1-A5-BU", "note": "probability the engineering gain exceeds unity across the design ranges"},
+    "beta_corr": {"value": 0.93, "unit": "-", "gate": "KX-L1-A5-BU", "note": "central-beta correlation, the dominant driver"},
+    "n_samples": {"value": "4e4", "unit": "samples", "gate": "KX-L1-A5-BU", "note": "Saltelli/Sobol Monte-Carlo sample count"}
+  },
+  "quantum_solver": {
+    "qubits": {"value": "log2 N", "unit": "logical qubits", "gate": "BR-SX-06", "note": "amplitude-encoded register grows only logarithmically in the velocity-grid size"},
+    "tcount_lo": {"value": "1e19", "unit": "T-gates", "gate": "BR-SX-06", "note": "lower end of the bounded fault-tolerant gate envelope for a control-relevant instance"},
+    "tcount_hi": {"value": "1e23", "unit": "T-gates", "gate": "BR-SX-06", "note": "upper end of the bounded fault-tolerant gate envelope"},
+    "surface_overhead": {"value": "1e3 to 1e4", "unit": "physical per logical", "gate": "BR-SX-06", "note": "surface-code overhead per logical qubit"},
+    "readout_residual": {"value": "1e-8", "unit": "-", "gate": "BU-L1-A1", "note": "Newton/Picard relative-residual tolerance of the classical implicit solve"}
+  },
+  "ftqc_anchors": {
+    "hhl_tcount": {"value": "1e17", "unit": "T-gates", "gate": "KX-L3-A1", "note": "HHL-class equilibrium linear solve non-Clifford count (A.9.27)"},
+    "kinetic_qubits": {"value": 44, "unit": "logical qubits", "gate": "KX-L3-A1", "note": "six-dimensional kinetic Hamiltonian simulation logical-qubit count"},
+    "kinetic_runtime": {"value": 19, "unit": "days", "gate": "KX-L3-A1", "note": "six-dimensional kinetic Hamiltonian simulation error-corrected runtime"},
+    "materials_qubits": {"value": 238, "unit": "logical qubits", "gate": "KX-L3-A2", "note": "materials electronic-structure QPE logical-qubit count"},
+    "materials_runtime": {"value": 38, "unit": "days", "gate": "KX-L3-A2", "note": "materials electronic-structure QPE error-corrected runtime"}
+  },
+  "sensor_engineering": {
+    "neutron_degradation": {"value": 39, "unit": "x", "gate": "KFE-CF-SH-037", "note": "demonstrated diamond tolerance relative to required in-service fluence; the open engineering item"},
+    "fused_precursor_auc": {"value": 0.992, "unit": "AUC", "gate": "KFE-CF-SH-037", "note": "model-fusion backup precursor detector, independent of NV neutron tolerance"}
+  },
+  "readiness": {
+    "twin_testable": {"value": "single-NV sensor; tensor-network solver", "gate": "KX-L3-A7", "note": "methods runnable now on the owned GPU platform"},
+    "horizon": {"value": "quantum kinetic solver (BU-QX-02)", "gate": "KX-L3-A7", "note": "fault-tolerant-quantum method with a stated classical baseline, calibration-only"}
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546939",
+    "10.5281/zenodo.24546941",
+    "10.5281/zenodo.24546942",
+    "10.5281/zenodo.24546945",
+    "10.5281/zenodo.24546870",
+    "10.5281/zenodo.24546875",
+    "10.5281/zenodo.24546820",
+    "10.5281/zenodo.24546749"
+  ]
+}

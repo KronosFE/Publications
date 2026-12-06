@@ -1,0 +1,120 @@
+{
+  "_comment": "KFE-114 frozen public-canon anchor deck (environmental profile, accident analysis and the tritium safety case for a multi-kilogram breeder plant: source terms, dispersion and emergency-planning-zone sizing, canonical 2.107). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial. require_present lists values that MUST appear in the paper HTML; forbidden-value enforcement lives only in _BUILD/firewall_check.py and is intentionally absent here.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546966",
+  "supersedes": "10.5281/zenodo.22645754",
+  "canonical_number": "2.107",
+  "require_present": [
+    "3.076",
+    "85.04",
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "2.0",
+    "5.44",
+    "1.318",
+    "26.49",
+    "4.8",
+    "675",
+    "1.07",
+    "13.1",
+    "3.79",
+    "0.082",
+    "2000",
+    "3.6",
+    "275",
+    "3.56",
+    "12.32",
+    "1.71",
+    "2.40",
+    "67.5",
+    "0.48",
+    "8.99",
+    "0.69",
+    "0.15",
+    "3.62",
+    "16",
+    "39",
+    "16.06",
+    "3.8",
+    "56.0",
+    "1.22",
+    "62",
+    "12.3",
+    "2.64",
+    "7.13",
+    "2.70",
+    "2.6",
+    "5.16",
+    "190",
+    "30"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A13", "note": "D-T"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A13"},
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "BR-L1-A13", "note": "no central solenoid"},
+    "B_0": {"value": 8.0, "unit": "T", "gate": "BR-L1-A13"},
+    "B_centrepost_peak": {"value": 16.84, "unit": "T", "gate": "BR-L1-A13", "note": "REBCO, demountable"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "BR-L1-A13"},
+    "A": {"value": 2.5, "unit": "-", "gate": "BR-L1-A13"},
+    "delta_nominal": {"value": -0.30, "unit": "-", "gate": "BR-L1-A13", "note": "operating negative triangularity"},
+    "kappa_nominal": {"value": 2.0, "unit": "-", "gate": "BR-L1-A13"}
+  },
+  "burner_contrast": {
+    "Q_E": {"value": 1.318, "unit": "-", "gate": "MV-CX-29", "note": "D-3He tandem-mirror burner"},
+    "neutron_fraction": {"value": 5.44, "unit": "%", "gate": "MV-CX-29", "note": "parasitic; neutron-lean, an order of magnitude below D-T"},
+    "plug_peak_field": {"value": 26.49, "unit": "T", "gate": "MV-CX-29"},
+    "mobile_HTO": {"value": 3.6, "unit": "g", "gate": "MV-CX-29", "note": "~275x below a D-T machine of comparable output"}
+  },
+  "tritium_inventory": {
+    "A_sp": {"value": 3.56e14, "unit": "Bq/g", "gate": "BR-CX-17", "note": "specific activity of tritium; t_1/2 = 12.32 yr"},
+    "blanket_pool": {"value": 4.8, "unit": "g", "gate": "BR-CX-17", "note": "mobilizable HTO; He-purge recovery ~98%"},
+    "processing_inventory": {"value": 675, "unit": "g", "gate": "BR-SX-17", "note": "mostly bound/elemental HT behind secondary confinement"},
+    "startup_charge": {"value": 1.07, "unit": "kg", "gate": "BR-SX-17"},
+    "daily_burn": {"value": 13.1, "unit": "g/d", "gate": "BR-SX-17", "note": "flux, not inventory"},
+    "net_production": {"value": 3.79, "unit": "kg/yr", "gate": "BR-L1-A6"},
+    "required_PRF": {"value": 2000, "unit": "-", "gate": "BR-SX-17"}
+  },
+  "source_term": {
+    "Q_blanket_oxidized": {"value": 1.71e15, "unit": "Bq", "gate": "BR-CX-17", "note": "4.8 g fully oxidized to HTO"},
+    "Q_processing_10pct": {"value": 2.40e16, "unit": "Bq", "gate": "BR-SX-17", "note": "67.5 g conservative release"},
+    "lumped_dose_factor": {"value": 8.99e-15, "unit": "Sv per Bq s m^-3", "gate": "this paper", "note": "B * e_inh * k_skin (HTO, ICRP, +50% dermal)"}
+  },
+  "epz": {
+    "r_blanket_F2": {"value": 0.69, "unit": "km", "gate": "this paper", "note": "4.8 g, 10 mSv PAG, bounding F/2"},
+    "r_blanket_D5": {"value": 0.15, "unit": "km", "gate": "this paper", "note": "4.8 g, 10 mSv PAG, typical D/5"},
+    "r_processing_F2": {"value": 3.62, "unit": "km", "gate": "this paper", "note": "67.5 g, 10 mSv PAG, bounding F/2"},
+    "r_1mSv_processing_F2": {"value": 39, "unit": "km", "gate": "this paper", "note": "honest flag: 1 mSv contour, 67.5 g, F/2"},
+    "r_generic_LWR": {"value": 16, "unit": "km", "gate": "NUREG-0396", "note": "generic power-reactor plume-exposure EPZ, reference"}
+  },
+  "walk_away": {
+    "plasma_stored_energy": {"value": 16.06, "unit": "MJ", "gate": "ENV-A3", "note": "~3.8 kg TNT-equivalent"},
+    "q_fw_shutdown": {"value": 56.0, "unit": "W/kg", "gate": "BR-L2-A23"},
+    "q_fw_1yr": {"value": 1.22, "unit": "W/kg", "gate": "BR-L2-A23"},
+    "q_bound_1yr": {"value": 62, "unit": "W/kg", "gate": "BR-L1-A9", "note": "one-year-cooled bound, not a t=0 bound"},
+    "magnetic_breeder": {"value": 0.3, "unit": "GJ", "gate": "ENV-A3", "note": "radiologically inert"},
+    "magnetic_burner_field": {"value": 12.3, "unit": "GJ", "gate": "ENV-A3", "note": "radiologically inert"}
+  },
+  "activation": {
+    "A_fw_shutdown": {"value": 2.64e14, "unit": "Bq/kg", "gate": "BR-L2-A23"},
+    "A_fw_1yr": {"value": 7.13e13, "unit": "Bq/kg", "gate": "BR-L2-A23"},
+    "A_fw_100yr": {"value": 2.70e7, "unit": "Bq/kg", "gate": "BR-L2-A23"},
+    "cfr61_index": {"value": 2.6e-3, "unit": "-", "gate": "BR-L2-A23", "note": "<= Class C in both zones at all times"},
+    "long_lived_fraction": {"value": 0, "unit": "-", "gate": "ENV-A2", "note": "qualified alloys exclude Nb, Zr, Mo"}
+  },
+  "permeation": {
+    "J_perm": {"value": 0.082, "unit": "g/m2/fpy", "gate": "BR-L2-A25", "note": "0.52-0.60% of the implanted flux"},
+    "breakthrough_600K": {"value": 190, "unit": "s", "gate": "BR-L2-A25"},
+    "breakthrough_800K": {"value": 30, "unit": "s", "gate": "BR-L2-A25"}
+  },
+  "environment": {
+    "direct_CO2": {"value": 0, "unit": "-", "gate": "ENV-A1"},
+    "lifecycle_intensity": {"value": "10-30", "unit": "gCO2e/kWh", "gate": "ENV-A1"},
+    "deuterium_demand": {"value": 3.16, "unit": "kg/yr", "gate": "ENV-A4"},
+    "li6_demand": {"value": 17.1, "unit": "kg/yr", "gate": "ENV-A4"}
+  }
+}

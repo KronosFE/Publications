@@ -1,0 +1,112 @@
+{
+  "_comment": "KFE-012 frozen public-canon anchor deck (breeder neoclassical transport, canonical 2.5). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546760",
+  "canonical_number": "2.5",
+  "require_present": [
+    "9.66",
+    "2.5",
+    "8.0",
+    "0.30",
+    "0.811",
+    "0.843",
+    "0.873",
+    "83",
+    "0.012",
+    "0.685",
+    "0.727",
+    "1.17",
+    "1.042",
+    "4.05",
+    "5.7",
+    "1.45",
+    "61.9",
+    "0.19",
+    "0.155",
+    "8.2"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file.",
+  "design_point": {
+    "delta": { "value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "operating negative triangularity" },
+    "kappa": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "q95": { "value": 3.0, "unit": "-", "gate": "BR-L1-A7" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "22021" },
+    "a": { "value": 0.48, "unit": "m", "gate": "22021" },
+    "A": { "value": 2.5, "unit": "-", "gate": "22021" },
+    "n_e": { "value": 4.0e20, "unit": "m^-3", "gate": "22021", "note": "flat density, Greenwald fraction 0.30" },
+    "T_core": { "value": 15, "unit": "keV", "gate": "22021", "note": "parabolic temperature profile on axis" }
+  },
+  "bootstrap": {
+    "neo_to_sauter": {
+      "r_a": [0.5, 0.6, 0.7],
+      "ratio": [0.811, 0.843, 0.873],
+      "register_anchor_pct": 83,
+      "reduction_pct": 17,
+      "gate": "BR-L2-A16",
+      "note": "drift-kinetic NEO vs Sauter analytic; reproduces the register ~83%-of-Sauter anchor from first principles"
+    },
+    "collisionality": {
+      "nu_star_e_core": 0.012,
+      "nu_1": [1.40e-2, 1.90e-2, 2.96e-2],
+      "regime": "banana",
+      "note": "ratio climbs monotonically toward unity as collisionality rises outward"
+    },
+    "current_density_code_units": {
+      "r_a": [0.5, 0.6, 0.7],
+      "j_neo": [7.21e-3, 1.042e-2, 1.522e-2],
+      "j_sauter": [8.89e-3, 1.236e-2, 1.743e-2],
+      "over_prediction_band_pct": [15, 19]
+    },
+    "analytic_model_bracket_r_a_0p6": {
+      "hirshman_hinton_banana": 4.05e-3,
+      "neo": 1.042e-2,
+      "modified_sauter": 1.155e-2,
+      "koh": 1.235e-2,
+      "sauter": 1.236e-2,
+      "spread_factor": 2.5,
+      "neo_pins_to_pct": 5,
+      "gate": "BR-L2-A16"
+    },
+    "integrated_fraction": {
+      "f_bs": 0.155,
+      "I_bs_MA": 1.5,
+      "external_drive_MA": 8.2,
+      "local_integral_estimate": [0.075, 0.087],
+      "gate": "BR-L2-A6",
+      "verdict": "deferred",
+      "note": "absolute magnitude awaits a full-profile multi-species NEO run from a converged free-boundary equilibrium"
+    }
+  },
+  "trapped_fraction": {
+    "r_a_0p6": 0.685,
+    "r_a_0p7": 0.727,
+    "gate": "BR-L2-A16",
+    "note": "computed from the Miller flux-surface field distribution; large at A=2.5, kappa=2.0, above the circular estimate"
+  },
+  "poloidal_flow": {
+    "k_i_banana": 1.17,
+    "gate": "BR-L2-A16",
+    "note": "classical banana-regime main-ion poloidal-flow coefficient; flow set by the ion temperature gradient"
+  },
+  "impurity_screening": {
+    "H_sign_banana": "positive",
+    "regime": "banana (screening-favorable)",
+    "tungsten_cooling_W_m3_15keV": 5.7e-32,
+    "tungsten_mean_charge": 61.9,
+    "argon_cooling_W_m3_15keV": 1.45e-33,
+    "tungsten_sensitivity_MW_per_ppm": 0.19,
+    "tungsten_ceiling_ppm": 3,
+    "tungsten_addon_MW_at_ceiling": 0.6,
+    "gate": "BR-L2-A29",
+    "note": "ADAS collisional-radiative cooling curves (radas); tungsten radiates ~40x harder per ion than argon in the core"
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546774",
+    "10.5281/zenodo.24546857",
+    "10.5281/zenodo.24546453"
+  ]
+}

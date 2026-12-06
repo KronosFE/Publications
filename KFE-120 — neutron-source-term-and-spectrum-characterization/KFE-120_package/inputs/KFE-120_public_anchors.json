@@ -1,0 +1,45 @@
+{
+  "_comment": "KFE-120 public-canon + public-nuclear-data anchor deck (Neutron Source-Term and Spectrum Characterization of the Hyperion Breeder as an Isotope Driver, canonical 2.113). ORIGINAL paper, first published in the December 2026 Edition: there is no prior version. Public-safe subset only: no internal neutronics results-as-measured, no absolute Kronos in-vessel flux, no compute-environment hardware detail, no IP, no financials, no supply-chain specifics. Kronos performance values are public canon; all nuclear and spectral physics are established public values cited to DT reaction kinematics, Brysk (1973), ENDF/B-VIII.0, the IRDFF-II dosimetry library, the FENDL fusion library, and the IAEA evaluations. No Kronos-specific measured flux or spectrum is claimed anywhere; the source strength is an order-of-magnitude figure from public canon and the representative spectra and position trend are clearly-labelled conceptual estimates from public physics.",
+  "edition": "Dec 2026 Edition (v2 program; original paper)",
+  "freeze": "public canon (2026 frozen lineage); nuclear and spectral data from public libraries and standard fusion-neutron physics",
+  "doi": "10.5281/zenodo.24613594",
+  "canonical_number": "2.113",
+  "require_present": [
+    "85.04",
+    "3.076",
+    "9.66",
+    "67.79",
+    "14.1",
+    "17.59",
+    "0.800",
+    "3.5",
+    "177",
+    "10.5281/zenodo.24613594"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The DT neutron energy 14.1 MeV, the 17.59 MeV reaction Q-value, the 0.800 neutron power fraction, the Brysk broadening coefficient 177, the order-of-magnitude source strength and the representative in-vessel spectra and position trend are public physics or clearly-labelled conceptual estimates, not internal performance values.",
+  "design_point": {
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A1", "note": "fusion power at the public Hyperion breeder design point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "fusion gain; the breeder has a fuel mission and makes no net-electricity claim"},
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "BR-L1-A1", "note": "plasma current at the frozen breeder operating point"},
+    "P_n": {"value": 67.79, "unit": "MW", "gate": "BR-OUT-3", "note": "neutron power, about 0.800 of fusion power, carried by 14.1 MeV DT neutrons"},
+    "E_n": {"value": 14.1, "unit": "MeV", "gate": "BR-OUT-3", "note": "DT fusion neutron birth energy; the defining line of the source spectrum"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "negative triangularity"}
+  },
+  "source_physics": {
+    "Q_DT": {"value": 17.59, "unit": "MeV", "source": "DT reaction kinematics", "note": "total energy released per D + T reaction, shared as a 3.5 MeV alpha and a 14.1 MeV neutron"},
+    "E_alpha": {"value": 3.5, "unit": "MeV", "source": "DT reaction kinematics", "note": "alpha-particle energy; retained in the plasma, not part of the neutron source"},
+    "neutron_fraction": {"value": 0.800, "unit": "-", "source": "DT reaction kinematics", "note": "14.1 / 17.59; fraction of fusion power carried by the neutron"},
+    "brysk_coeff": {"value": 177, "unit": "keV per sqrt(keV)", "source": "Brysk (1973)", "note": "FWHM of the Doppler-broadened DT birth line is about 177 times the square root of the ion temperature in keV; of order 0.5 to 0.8 MeV for an ion temperature of order 10 to 20 keV. A general DT-fusion relation, not a Kronos measurement."}
+  },
+  "reaction_windows": {
+    "n_gamma": {"threshold_MeV": 0.0, "peak_region": "thermal and epithermal", "source": "ENDF/B-VIII.0", "note": "radiative capture; exothermic, 1/v at low energy. Reactor and moderated-fusion window."},
+    "n_p_n_alpha": {"threshold_MeV": "about 1 to 5", "peak_region": "fast, MeV", "source": "ENDF/B-VIII.0 / IRDFF-II", "note": "charged-particle-out channels; nuclide-dependent thresholds of order a few MeV."},
+    "n_2n": {"threshold_MeV": "about 8 to 11", "peak_region": "13 to 15 MeV", "source": "ENDF/B-VIII.0 / FENDL", "note": "neutron-multiplying channel; peaks on the DT line. Closed to thermal and fission-spectrum sources."},
+    "n_3n": {"threshold_MeV": "about 11 to 15", "peak_region": "above 14 MeV", "source": "ENDF/B-VIII.0 / FENDL", "note": "reachable only at and above the DT peak energy."}
+  },
+  "conceptual_estimate": {
+    "source_strength": {"value": "about 3e19", "unit": "neutrons per second", "note": "order of magnitude; follows directly from the public canon fusion power 85.04 MW divided by 17.59 MeV per DT reaction. Not a measured Kronos yield."},
+    "in_vessel_spectrum": {"value": "representative", "unit": "flux per unit lethargy (arbitrary)", "note": "a representative DT in-vessel spectral shape from public transport physics: a 14 MeV peak, an inelastic and elastic shoulder, a 1/E slowing-down tail, and a position-dependent thermal component. A clearly-labelled conceptual shape, not a measured Kronos flux spectrum."},
+    "spectral_tailoring": {"value": "monotonic softening with depth", "unit": "flux fractions (illustrative)", "note": "the fraction of flux in the 14 MeV peak falls and the thermal fraction grows with distance from the source, so the irradiation position selects the available reaction window. A conceptual trend, not an absolute position-flux map."}
+  }
+}

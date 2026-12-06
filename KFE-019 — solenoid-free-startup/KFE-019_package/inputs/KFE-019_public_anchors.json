@@ -1,0 +1,138 @@
+{
+  "_comment": "KFE-019 frozen public-canon anchor deck (breeder solenoid-free startup & disruption-free current ramp, canonical 2.12). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546783",
+  "canonical_number": "2.12",
+  "require_present": [
+    "9.66",
+    "85.04",
+    "3.076",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "0.48",
+    "2.0",
+    "1.53",
+    "0.358",
+    "0.30",
+    "3.0",
+    "0.8",
+    "0.40",
+    "14.5",
+    "5.8",
+    "20.3",
+    "19.3",
+    "8.16",
+    "1.50",
+    "0.331",
+    "0.155",
+    "118.5",
+    "42",
+    "0.22",
+    "1.4",
+    "3.3",
+    "1.1",
+    "0.80",
+    "224",
+    "4.8",
+    "8.2",
+    "30",
+    "31",
+    "47.2",
+    "8.5"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity sign is written with a Unicode minus in the paper; the unsigned magnitude 0.30 is used in require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A7", "note": "non-inductive flat-top; no central solenoid" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A7" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A7" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A7" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A7", "note": "demountable REBCO centrepost; breeder magnet" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A7" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A7" },
+    "a": { "value": 0.48, "unit": "m", "gate": "BR-L1-A7" },
+    "delta": { "value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "operating negative triangularity" },
+    "kappa": { "value": 2.0, "unit": "-", "gate": "BR-L1-A7" },
+    "beta_N": { "value": 1.53, "unit": "-", "gate": "BR-L1-A7" },
+    "tau_E": { "value": 0.358, "unit": "s", "gate": "BR-L1-A7", "note": "at H_98 = 1.0" },
+    "H_98": { "value": 1.0, "unit": "-", "gate": "BR-L1-A7" },
+    "W_stored": { "value": 16.06, "unit": "MJ", "gate": "BR-L1-A7" },
+    "q_95_flattop": { "value": 3.0, "unit": "-", "gate": "BR-L1-A7", "note": "held above the resonant q=2 surface throughout the ramp" }
+  },
+  "flux_budget": {
+    "Psi_external_inductive": { "value": 14.5, "unit": "Wb", "gate": "BR-CX-07" },
+    "Psi_internal_inductive": { "value": 5.8, "unit": "Wb", "gate": "BR-CX-07" },
+    "Psi_inductive_total": { "value": 20.3, "unit": "Wb", "gate": "BR-CX-07", "note": "matches register anchor Psi_p ~ 20 Wb" },
+    "Psi_resistive_ejima": { "value": 5.8, "unit": "Wb", "gate": "BR-CX-07", "note": "C_E mu_0 R_0 I_p, Ejima coefficient C_E = 0.40" },
+    "ejima_cross_check": { "value": 19.3, "unit": "Wb", "gate": "BR-CX-07", "note": "2.0 Wb/MA Doublet-III rule times 9.66; within 5%" },
+    "l_i": { "value": 0.8, "unit": "-", "gate": "BR-CX-07", "note": "internal inductance in the volt-second balance" },
+    "C_E": { "value": 0.40, "unit": "-", "gate": "BR-CX-07", "note": "empirical Ejima coefficient" }
+  },
+  "current_balance": {
+    "I_CD": { "value": 8.16, "unit": "MA", "gate": "BOM-07", "note": "neutral-beam driven current" },
+    "P_CD": { "value": 118.5, "unit": "MW", "gate": "BOM-07", "note": "1 MeV negative-ion deuterium beams, eight beamlines" },
+    "gamma_CD": { "value": 0.331, "unit": "-", "gate": "BOM-07", "note": "current-drive figure of merit; inside the 0.20-0.40 ST band" },
+    "I_bs": { "value": 1.50, "unit": "MA", "gate": "BR-L2-A6", "note": "bootstrap current, Sauter formulation" },
+    "f_bs": { "value": 0.155, "unit": "-", "gate": "BR-L2-A6", "note": "bootstrap fraction; machine is current-drive-dominated" },
+    "driven_fraction_pct": { "value": 85, "unit": "%", "gate": "BOM-07", "note": "I_CD + I_bs = 8.16 + 1.50 = 9.66 MA closes exactly" }
+  },
+  "ramp": {
+    "tau_ramp_to_95pct": { "value": 42, "unit": "s", "gate": "BR-CX-07", "note": "register CD-limited ~43 s" },
+    "ramp_rate": { "value": 0.22, "unit": "MA/s", "gate": "BR-CX-07", "note": "disruption-benign" },
+    "loop_voltage_below": { "value": 1.4, "unit": "V", "gate": "BR-CX-07", "note": "inductive V_loop = L_p dI_p/dt" },
+    "tau_skin": { "value": 12, "unit": "s", "gate": "BR-CX-07", "note": "reduced current-diffusion model" },
+    "non_inductive_fixed_point": { "value": 9.66, "unit": "MA", "gate": "BR-CX-07", "note": "I_CD/(1 - f_bs) = 8.16/0.845" }
+  },
+  "density_and_q": {
+    "f_Greenwald": { "value": 0.30, "unit": "-", "gate": "BR-CX-07", "note": "a factor 3.3 below the Greenwald limit" },
+    "greenwald_margin": { "value": 3.3, "unit": "x", "gate": "BR-CX-07" },
+    "q_0_flattop": { "value": 1.1, "unit": "-", "gate": "BR-L1-A7", "note": "axis held above q=1; avoids a low-order rational on axis" }
+  },
+  "pre_ionization": {
+    "omega_pe_over_omega_ce_core": { "value": 0.80, "unit": "-", "gate": "BOM-08", "note": "underdense core; O-mode absorbed" },
+    "f_ce_at_8T": { "value": 224, "unit": "GHz", "gate": "BOM-08", "note": "fundamental electron-cyclotron frequency" },
+    "gyrotron_count": { "value": 15, "unit": "x 1 MW", "gate": "BOM-08", "note": "approximate; EBW via O-X-B conversion into the overdense edge" }
+  },
+  "runaway_precursor": {
+    "plateau_band_low": { "value": 4.8, "unit": "MA", "gate": "BR-SX-10", "note": "runaway-electron avalanche plateau band lower bound" },
+    "plateau_band_high": { "value": 8.2, "unit": "MA", "gate": "BR-SX-10", "note": "upper bound" },
+    "spi_requirement": { "value": 30, "unit": "ms", "gate": "BR-SX-10", "note": "shattered-pellet-injection warning-lead requirement" },
+    "precursor_physics_informed": { "value": 31, "unit": "ms", "gate": "BR-CX-31", "note": "clears the 30 ms requirement" },
+    "precursor_fused_magnet": { "value": 47.2, "unit": "ms", "gate": "BR-CX-31", "note": "clears the requirement" },
+    "gnn_warning": { "value": 8.5, "unit": "ms", "gate": "BR-CX-31", "note": "below the requirement; corroborating, not sole trigger" }
+  },
+  "honest_gates": [
+    {
+      "id": "ramp-open-loop",
+      "statement": "The ramp is a quantified strategy with a bounded volt-second and current-drive budget, not a demonstrated closed-loop controlled sequence.",
+      "owed_to": "the real-time ramp controller companion (acceptance test: reaches 9.66 MA flat-top in simulation without a solenoid)",
+      "gate": "BR-CX-07"
+    },
+    {
+      "id": "bootstrap-spread",
+      "statement": "The bootstrap fraction carries a model-to-model spread that is reported, not averaged away: the Sauter formulation gives f_bs = 0.155, while an independent drift-kinetic integration and a 0-D scaling place it lower (0.056-0.075 at reduced-order geometry).",
+      "direction": "consistent (all agree the machine is current-drive-dominated) and favourable to the startup case; a full-profile bootstrap reconciliation is a named open work item.",
+      "gate": "BR-L2-A16"
+    }
+  ],
+  "codes": ["KRONOS_TOOLKIT", "FreeGS / FreeGSNKE", "RAPTOR/TSC-class flux-diffusion solver", "NEO", "Sauter", "TGLF/TGYRO", "ASCOT5", "DREAM", "CGYRO", "physics-informed / graph-neural precursor networks"],
+  "gate_serials": {
+    "BR-L1-A7": "negative-triangularity (delta = -0.30) design re-anchor & audit (flat-top balance I_CD + I_bs = I_p)",
+    "BR-CX-07": "flux-budget partition and ramp trajectory (volt-second, ramp time, loop voltage, Greenwald corridor)",
+    "BOM-07": "neutral-beam current-drive architecture (8.16 MA at gamma_CD 0.331)",
+    "BOM-08": "ECH/EBW pre-ionization access (224 GHz, O-mode core / EBW edge)",
+    "BR-L2-A6": "bootstrap current / neoclassical (NEO, Sauter): f_bs 0.155",
+    "BR-L2-A16": "neoclassical bootstrap & flows first-principles flag (model-to-model spread)",
+    "BR-SX-10": "runaway-electron avalanche plateau band 4.8-8.2 MA",
+    "BR-CX-31": "physics-informed ramp-to-limit precursor (warning lead)"
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.22645724",
+    "10.5281/zenodo.22645758"
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "_comment": "KFE-075 frozen public-canon anchor deck (power-delivery topologies for a D-3He tandem-mirror data-center burner: SST vs direct-DC, grid-forming control, and DC-bus fault-ride-through, canonical 2.68). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546897",
+  "canonical_number": "2.68",
+  "require_present": [
+    "1.318",
+    "0.49",
+    "5.44",
+    "26.49",
+    "16.84",
+    "88.39",
+    "85.43",
+    "2.96",
+    "15.81",
+    "98.85",
+    "49.373",
+    "49.900",
+    "0.527",
+    "49.885",
+    "49.37304",
+    "49.90009",
+    "0.52705",
+    "316.2",
+    "248",
+    "0.032",
+    "10.666",
+    "12.5",
+    "2.5",
+    "3.3",
+    "200"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The 800 V rack bus, the 50 kA grid fault and the 40 percent class figures that are too generic for a substring match are omitted from require_present.",
+  "operating_point": {
+    "Q_E": {
+      "value": 1.318,
+      "unit": "-",
+      "gate": "MV-CX-04",
+      "note": "engineering gain, a fixed plasma-side input carried to the bus"
+    },
+    "f_dir": {
+      "value": 0.49,
+      "unit": "-",
+      "gate": "MV-CX-04",
+      "note": "direct-conversion fraction, carried fixed"
+    },
+    "f_n": {
+      "value": 5.44,
+      "unit": "%",
+      "gate": "BU-L1-A1",
+      "note": "parasitic-neutron fraction"
+    },
+    "B_plug": {
+      "value": 26.49,
+      "unit": "T",
+      "gate": "KX-L1-A15",
+      "note": "mirror plug confining the central cell"
+    },
+    "B_centrepost": {
+      "value": 16.84,
+      "unit": "T",
+      "gate": "KX-L1-A15",
+      "note": "breeder centrepost; a distinct magnet in a distinct machine"
+    }
+  },
+  "decision_i_sst": {
+    "eta_DEC": {
+      "value": 88.39,
+      "unit": "%",
+      "gate": "MV-CX-04",
+      "note": "DEC-direct source-to-chip cascade"
+    },
+    "eta_SST": {
+      "value": 85.43,
+      "unit": "%",
+      "gate": "MV-CX-04",
+      "note": "SST-fed source-to-chip cascade"
+    },
+    "d_eta": {
+      "value": 2.96,
+      "unit": "points",
+      "gate": "MV-CX-04",
+      "note": "cascade advantage of the DEC-direct path, one fewer stage"
+    },
+    "f_star": {
+      "value": 15.81,
+      "unit": "kHz",
+      "gate": "MV-CX-04",
+      "note": "DAB arithmetic-geometric-mean loss optimum"
+    },
+    "eta_DAB": {
+      "value": 98.85,
+      "unit": "%",
+      "gate": "MV-CX-04",
+      "note": "DAB efficiency at the optimum"
+    }
+  },
+  "decision_ii_gridforming": {
+    "f_follow": {
+      "value": 49.373,
+      "unit": "Hz",
+      "gate": "MV-CX-10",
+      "note": "grid-following nadir, below the 49.5 Hz load-shed line"
+    },
+    "f_form": {
+      "value": 49.9,
+      "unit": "Hz",
+      "gate": "MV-CX-10",
+      "note": "grid-forming nadir, clear of load-shed"
+    },
+    "d_f": {
+      "value": 0.527,
+      "unit": "Hz",
+      "gate": "MV-CX-10",
+      "note": "nadir gain"
+    },
+    "f_arrest": {
+      "value": 49.885,
+      "unit": "Hz",
+      "gate": "MV-CX-10",
+      "note": "analytic synthetic-damping arrest, brackets the simulation"
+    },
+    "event": {
+      "value": "6% loss, 1 GVA, H 3 s",
+      "unit": "-",
+      "gate": "MV-CX-10"
+    },
+    "ffr": {
+      "value": "50 MW, 8 ms",
+      "unit": "-",
+      "gate": "MV-CX-10",
+      "note": "fast-frequency response capacity and latency"
+    }
+  },
+  "decision_iii_fault": {
+    "I_pk": {
+      "value": 316.2,
+      "unit": "kA",
+      "gate": "MV-CX-05",
+      "note": "undamped resonant peak, reached only if never interrupted"
+    },
+    "t_pk": {
+      "value": 248,
+      "unit": "us",
+      "gate": "MV-CX-05"
+    },
+    "let_through_2us": {
+      "value": 4.0,
+      "unit": "kA",
+      "gate": "MV-CX-05",
+      "note": "SSCB let-through at 2 us, 1.3% of the peak"
+    },
+    "I2t_2us": {
+      "value": 10.666,
+      "unit": "A^2 s",
+      "gate": "MV-CX-05",
+      "note": "action integral, closed form and quadrature agree"
+    },
+    "Zc": {
+      "value": 0.032,
+      "unit": "ohm",
+      "gate": "MV-CX-05"
+    },
+    "source_vs_grid": {
+      "value": "3 vs 50 (17x)",
+      "unit": "kA",
+      "gate": "MV-CX-05",
+      "note": "converter current-limited vs grid tie"
+    }
+  },
+  "decision_iv_ridethrough": {
+    "m_IT": {
+      "value": 12.5,
+      "unit": "t",
+      "gate": "MV-CX-25",
+      "note": "full-IT bridge, not carried"
+    },
+    "m_crit": {
+      "value": 2.5,
+      "unit": "t",
+      "gate": "MV-CX-25",
+      "note": "critical-set bridge, carried"
+    },
+    "m_bs": {
+      "value": 3.3,
+      "unit": "t",
+      "gate": "MV-CX-25",
+      "note": "black-start battery, carried"
+    },
+    "rho_E": {
+      "value": 200,
+      "unit": "Wh/kg",
+      "gate": "MV-CX-25"
+    }
+  },
+  "codes": {
+    "cascade_dab": {
+      "value": "KRONOS_TOOLKIT closed-form cascade and DAB optimum",
+      "note": "AM-GM loss optimum and multiplicative conversion cascade"
+    },
+    "circuit_control": {
+      "value": "KRONOS_TOOLKIT EMT-class circuit-and-control solver",
+      "note": "forward-Euler swing equation and analytic LC fault transient"
+    },
+    "sweeps": {
+      "value": "GPU array / automatic-differentiation sweep (CuPy / JAX)",
+      "note": "design-space exploration around each anchor"
+    }
+  },
+  "deferred_items": {
+    "gate": "MV-CX-25 / MV-CX-04 / MV-CX-10",
+    "note": "One open item carried by choice and two scope caveats. The full-IT ride-through (12.5 t) is not carried; the design sheds to the 2.5 t critical set, a workload-orchestration decision rather than a physical limit. The DAB loss coefficients are a representative SiC model, so eta_DAB carries about +/-0.3 points while f_star is robust. The swing nadir uses lumped island parameters, so the robust claim is the ordering (fast FFR raises the nadir above load-shed), confirmed across the GPU ensemble, not the exact 0.527 Hz; a weak-grid, multi-inverter impedance-based small-signal certification is a follow-on."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546743",
+    "10.5281/zenodo.24546749",
+    "10.5281/zenodo.24546886",
+    "10.5281/zenodo.24546888",
+    "10.5281/zenodo.24546891",
+    "10.5281/zenodo.24546894",
+    "10.5281/zenodo.24546911"
+  ]
+}

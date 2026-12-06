@@ -1,0 +1,116 @@
+{
+  "_comment": "KFE-090 frozen public-canon anchor deck (MLOps for a safety-critical fusion control stack: versioned lineage, gated model promotion, and physics-balanced multi-GPU training for a compact spherical-tokamak breeder, canonical 2.83). Public-safe subset: no internal basis strings, no compute-environment hardware model or vendor, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546923",
+  "canonical_number": "2.83",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "26.49",
+    "1.20",
+    "0.48",
+    "0.139",
+    "1.79",
+    "0.32",
+    "2877",
+    "0.87",
+    "0.917",
+    "0.977",
+    "0.980",
+    "0.9917",
+    "0.729",
+    "0.683",
+    "0.350",
+    "0.852",
+    "1.007",
+    "0.030",
+    "8.316",
+    "61.37",
+    "200"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The 19 frozen anchors, the on-axis field 8 T, the elongation 2.0 and the aspect ratio 2.5 are too generic for a substring match and are intentionally omitted from require_present.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L1-A10", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "KX-L1-A14", "note": "fusion gain; a frozen anchor the gate protects, recovered by the Bayesian-optimisation calibration"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "KX-L1-A14", "note": "fusion power at the design point"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "KX-L1-A10", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "KX-L1-A10", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "KX-L1-A10", "note": "aspect ratio; a frozen anchor"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "KX-L1-A10", "note": "elongation; a frozen anchor"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "KX-L1-A10", "note": "negative triangularity, edge-localised-mode-free edge"},
+    "B_0": {"value": 8, "unit": "T", "gate": "KX-L1-A10", "note": "on-axis field; a frozen anchor"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A10", "note": "breeder centrepost peak on-conductor field; a distinct magnet from the burner plug coil"}
+  },
+  "gate": {
+    "n_anchors": {"value": 19, "unit": "-", "gate": "KX-L1-A10", "note": "frozen anchors in the promotion gate; a single shift falsifies the conjunction"},
+    "anchors_reproduced": {"value": "19/19", "unit": "-", "gate": "KX-L1-A10", "note": "reduced-order engine reproduces every anchor"},
+    "vv_cleared": {"value": "19/19", "unit": "-", "gate": "KX-L1-A6", "note": "independent formal MMS/GCI/Sobol/PCMM verification suite clears the same set, byte-for-byte"},
+    "environments": {"value": 3, "unit": "-", "gate": "KX-L1-A10", "note": "bit-stable across the in-house HPC node, the GPU HPC campaign and a cold-reproduction environment built from the manifest alone"},
+    "config_breeder": {"value": "22021", "unit": "-", "gate": "KX-L1-A10", "note": "breeder reduced-order configuration identifier"},
+    "config_burner": {"value": "M-45", "unit": "-", "gate": "KX-L1-A10", "note": "burner reduced-order configuration identifier"},
+    "seed": {"value": 20260726, "unit": "-", "gate": "KX-L1-A10", "note": "deterministic seed pinning the training and sweep map"}
+  },
+  "surrogate": {
+    "RMS_psi": {"value": 0.139, "unit": "%", "gate": "KX-L1-A11", "note": "physics-loss-balanced equilibrium surrogate RMS flux error of range vs a free-boundary solver"},
+    "RMS_prior": {"value": 1.79, "unit": "%", "gate": "KX-L1-A11", "note": "prior unbalanced attempt, before the physics-loss balancer"},
+    "target_C1": {"value": 1.0, "unit": "%", "gate": "KX-L1-A11", "note": "RMS acceptance target"},
+    "res_GS": {"value": 0.32, "unit": "%", "gate": "KX-L1-A11", "note": "discretised Grad-Shafranov operator residual on the interior; consistency band < 1%"},
+    "tau_infer": {"value": 0.87, "unit": "ms", "gate": "KX-L1-A11", "note": "single-reconstruction inference latency"},
+    "tau_ref": {"value": 2.5, "unit": "s", "gate": "KX-L1-A11", "note": "free-boundary Picard reference solve"},
+    "speedup": {"value": 2877, "unit": "x", "gate": "KX-L1-A11", "note": "inference vs reference"}
+  },
+  "detection": {
+    "AUC_strain": {"value": 0.917, "unit": "-", "gate": "KX-L1-A12", "note": "single strain-rate matched-filter channel"},
+    "AUC_mag": {"value": 0.977, "unit": "-", "gate": "KX-L1-A12", "note": "single magnetization matched-filter channel"},
+    "AUC_GNN": {"value": 0.980, "unit": "-", "gate": "KX-L1-A12", "note": "learned graph-neural-network ensemble estimator"},
+    "AUC_fusion": {"value": 0.9917, "unit": "-", "gate": "KX-L1-A12", "note": "matched-filter fusion ceiling"},
+    "TPR_strain_1pct": {"value": 0.350, "unit": "-", "gate": "KX-L1-A12", "note": "true-positive rate at 1 percent false-positive rate"},
+    "TPR_mag_1pct": {"value": 0.683, "unit": "-", "gate": "KX-L1-A12"},
+    "TPR_GNN_1pct": {"value": 0.729, "unit": "-", "gate": "KX-L1-A12"},
+    "TPR_fusion_1pct": {"value": 0.852, "unit": "-", "gate": "KX-L1-A12"},
+    "NRMSE_recon": {"value": 0.396, "unit": "-", "gate": "KX-L1-A12", "note": "graph reconstructor field reconstruction on the frozen study"}
+  },
+  "calibration": {
+    "n_eval": {"value": 200, "unit": "-", "gate": "KX-L1-A14", "note": "Bayesian-optimisation evaluations"},
+    "H98_mean": {"value": 1.007, "unit": "-", "gate": "KX-L1-A14", "note": "ABC-calibrated confinement posterior mean"},
+    "H98_sd": {"value": 0.030, "unit": "-", "gate": "KX-L1-A14", "note": "posterior standard deviation; recovers the anchor H98 about 1"},
+    "ESS": {"value": "26/120", "unit": "-", "gate": "KX-L1-A14", "note": "effective sample size of the ABC posterior"},
+    "BO_Q": {"value": 8.316, "unit": "-", "gate": "KX-L1-A14", "note": "Bayesian-optimisation corner gain; a bound-limited prior artifact, not a new design point"},
+    "BO_Pfus": {"value": 61.37, "unit": "MW", "gate": "KX-L1-A14", "note": "fusion power at the BO corner; lower than the 85.04 anchor, so the corner is flagged not promoted"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A10", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost, both in the 19-anchor set"}
+  },
+  "codes": {
+    "reference_eq": {"value": "FreeGS / FreeGSNKE free-boundary Grad-Shafranov solver", "note": "ground-truth equilibria the surrogate learns and is gated against"},
+    "reference_transport": {"value": "CGYRO Eulerian gyrokinetic solver", "note": "transport reference"},
+    "reference_neutronics": {"value": "OpenMC Monte-Carlo neutronics", "note": "breeding and activation anchors"},
+    "engine": {"value": "KRONOS toolkit reduced-order engine (KX-L1-A11/A12)", "note": "the anchor map the gate evaluates; physics-informed surrogate and graph estimator"},
+    "verify": {"value": "KRONOS-toolkit verify (KX-L1-A6)", "note": "formal MMS/GCI/Sobol/PCMM verification suite"},
+    "uq": {"value": "KRONOS-toolkit uq (KX-L1-A14)", "note": "Gaussian-process Bayesian optimisation and approximate-Bayesian calibration"}
+  },
+  "deferred_items": {
+    "gate": "on-plant integration / roadmap",
+    "note": "One honest gate and a roadmap frontier. The promotion pipeline and every component that feeds it are demonstrated on the campaign and in simulation; on-plant integration with the operational-technology network (live-diagnostic ingest, a canary on real pulse data, fleet-scale scheduling) is the one remaining step, and it inherits the frozen-anchor gate, the bit-stability requirement and the drift/rollback loop unchanged rather than re-opening the safety argument. Three fleet-scale extensions are stated as roadmap rather than result: fleet learning by federated averaging, certified adversarial robustness as an additional promotion conjunct, and an independent replication-and-red-team program. None is load-bearing for the demonstrated gate."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546903",
+    "10.5281/zenodo.24546906",
+    "10.5281/zenodo.24546907",
+    "10.5281/zenodo.24546908",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546915",
+    "10.5281/zenodo.24546920",
+    "10.5281/zenodo.24546926",
+    "10.5281/zenodo.24546929",
+    "10.5281/zenodo.24546948"
+  ]
+}

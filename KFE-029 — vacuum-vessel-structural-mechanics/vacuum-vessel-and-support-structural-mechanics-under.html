@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="254a6766ccf01b17">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Current, and Seismic Loads, Kronos Fusion Energy</title>
+<meta name="description" content="The vacuum vessel and support of a compact spherical-tokamak breeder carry the whole electromagnetic, thermal, disruption and seismic load path into the ground, closed against a single 800 MPa allowable. The impulsive disruption load (halo envelope about 23 MN), not the steady field or a 0.2 MN seismic base shear, governs the support; the cryogenic 316LN jacket is leak-before-break; the binding constraint is neutron lifetime, not stress. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Current, and Seismic Loads">
+<meta property="og:description" content="The vessel and support close every load case against one 800 MPa allowable: the disruption halo envelope governs (about 115x the seismic base shear), the 316LN jacket is leak-before-break, and the binding constraint is neutron lifetime, not stress.">
+<meta property="og:image" content="KFE-029_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Current, and Seismic Loads for a Compact Spherical-Tokamak Breeder">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546821">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546821">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Structural mechanics; Vacuum vessel; Disruption halo current; Eddy current and electromagnetic loads; Thermoelasticity and quench transient; Seismic response spectrum; Leak-before-break fracture mechanics; REBCO magnet and centre stack; Finite-element analysis; Compact spherical tokamak">
+<meta name="dc.subject" content="arXiv: cond-mat.supr-con">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Current, and Seismic Loads for a Compact Spherical-Tokamak Breeder",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546821",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .allow{stroke:#1e3a6a;stroke-width:1.6;stroke-dasharray:6 4}
+.svgfig .bar-em{fill:#1e3a6a}
+.svgfig .bar-fast{fill:var(--kfe-gold)}
+.svgfig .bar-unmit{fill:#9aa6b6}
+.svgfig .bar-jacket{fill:var(--plasma)}
+.svgfig .bar-seis{fill:#9aa6b6}
+.svgfig .bar-halo{fill:var(--plasma)}
+.svgfig .bar-vde{fill:#12233f}
+.svgfig .bar-eddy{fill:#1e3a6a}
+.svgfig .bar-side{fill:var(--kfe-gold)}
+.svgfig .curve{fill:none;stroke:#1e3a6a;stroke-width:2.6}
+.svgfig .thr{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .mk{stroke:var(--plasma);stroke-width:1.6}
+.svgfig .vessel{fill:none;stroke:#1e3a6a;stroke-width:2.4}
+.svgfig .post{fill:var(--kfe-gold);opacity:.22;stroke:var(--kfe-gold);stroke-width:1.6}
+.svgfig .force{stroke:var(--plasma);stroke-width:2.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m5 0h3m4 0h1m2 0h7m-29 1h1m5 0h1m3 0h1m1 0h1m2 0h1m2 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m4 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h4m1 0h1m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m2 0h1m2 0h2m2 0h1m-20 1h1m1 0h5m2 0h1m2 0h2m1 0h3m2 0h1m1 0h5m-25 1h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-26 1h1m2 0h2m1 0h2m4 0h4m1 0h1m1 0h1m-22 1h2m6 0h3m2 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-25 1h1m2 0h2m2 0h1m4 0h3m2 0h1m4 0h2m-27 1h1m2 0h3m5 0h2m5 0h2m2 0h1m1 0h1m3 0h1m-23 1h4m1 0h1m3 0h1m5 0h1m1 0h4m-25 1h1m1 0h2m3 0h1m1 0h2m2 0h2m2 0h4m4 0h1m-27 1h1m4 0h1m1 0h3m4 0h3m1 0h1m5 0h2m-27 1h2m1 0h2m3 0h1m1 0h1m2 0h1m3 0h3m1 0h4m1 0h1m1 0h1m-29 1h1m1 0h7m1 0h2m1 0h3m1 0h1m5 0h1m2 0h1m-27 1h1m1 0h1m5 0h4m1 0h1m4 0h1m3 0h2m3 0h1m-28 1h1m1 0h1m3 0h1m2 0h1m2 0h1m1 0h4m2 0h5m1 0h3m-21 1h2m1 0h1m5 0h4m3 0h5m-29 1h7m2 0h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h2m4 0h1m1 0h1m3 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m8 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m3 0h2m1 0h1m3 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h2m4 0h7m-28 1h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h2m1 0h1m1 0h2m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Vessel &amp; support structural mechanics</div>
+  <h1 class="cover-title">Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Current, and Seismic Loads</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.22</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546821</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Vessel &amp; support structural mechanics</div>
+  <h1 class="title">Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Current, and Seismic Loads</h1>
+  <p class="claim">How a compact spherical-tokamak breeder carries its whole load path into the ground, closed against a single structural allowable.
+    <em>The vessel and its support take every load the machine generates, the steady electromagnetic self-load of the
+    magnets, the thermal excursions of cooldown and quench, the impulsive forces of a disruption, and the seismic base
+    excitation of the site, into the ground. In a high-power-density device the impulsive disruption load, not the
+    steady field or the seismic base excitation, sets the design: the halo envelope of about 23 MN stands roughly 115
+    times above a design-basis seismic base shear of about 0.2 MN. Every load case closes below an
+    800 MPa allowable, the cryogenic jacket is leak-before-break, and the binding constraint on the structure is
+    neutron lifetime, not stress.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Structural mechanics</span>
+    <span class="badge cross">Disruption · halo · seismic</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.22</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546821</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645838</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="The vessel and support carry the electromagnetic, disruption and seismic loads; superposed, every load case stays below the 800 megapascal allowable; and the disruption halo case, not the seismic case, governs the support, leaving neutron lifetime as the binding constraint.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the loads: the load path -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE LOADS · ONE LOAD PATH</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- vessel ring -->
+          <ellipse class="vessel" cx="118" cy="104" rx="82" ry="70"/>
+          <!-- centrepost -->
+          <rect class="post" x="104" y="34" width="28" height="140" rx="4"/>
+          <text x="118" y="196" text-anchor="middle" class="lbl" font-size="9.5">vessel · bucked-and-wedged support</text>
+          <!-- EM self-load arrows (outward) -->
+          <path class="force" d="M132 104 H170" marker-end=""/>
+          <path class="force" d="M104 104 H66"/>
+          <text x="150" y="98" class="val" font-size="9" fill="#9b2f6e">J×B</text>
+          <!-- halo vertical force -->
+          <path class="force" d="M118 44 V20" stroke-width="2.6"/>
+          <text x="124" y="30" class="val" font-size="9" fill="#9b2f6e">F_z 23 MN</text>
+          <!-- seismic base -->
+          <line x1="40" y1="182" x2="196" y2="182" stroke="#9aa6b6" stroke-width="2"/>
+          <text x="40" y="208" class="lbl" font-size="9">seismic base excitation</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (2) the ladder: superposed vs allowable -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">SUPERPOSED · ONE ALLOWABLE</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="26" y1="178" x2="214" y2="178" class="ax"/>
+          <!-- allowable line at 800 -> y 44 -->
+          <line x1="26" y1="44" x2="214" y2="44" class="allow"/>
+          <text x="210" y="38" text-anchor="end" class="lbl" font-size="9" fill="#1e3a6a">800 MPa allowable</text>
+          <!-- bars: 84,245,476,579 scaled so 800->134px (178-44) -->
+          <rect class="bar-em" x="40" y="164" width="28" height="14" rx="2"/>
+          <text x="54" y="158" text-anchor="middle" class="val" font-size="9">84</text>
+          <rect class="bar-fast" x="86" y="137" width="28" height="41" rx="2"/>
+          <text x="100" y="131" text-anchor="middle" class="val" font-size="9">245</text>
+          <rect class="bar-unmit" x="132" y="98" width="28" height="80" rx="2"/>
+          <text x="146" y="92" text-anchor="middle" class="val" font-size="9">476</text>
+          <rect class="bar-jacket" x="178" y="81" width="28" height="97" rx="2"/>
+          <text x="192" y="75" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">579</text>
+          <text x="30" y="206" class="lbl" font-size="9.5">von Mises (MPa): EM · quench · jacket</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (3) the result: disruption governs -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · DISRUPTION GOVERNS</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="30" y1="178" x2="222" y2="178" class="ax"/>
+          <!-- log-ish: halo tall, seismic short -->
+          <rect class="bar-halo" x="56" y="44" width="40" height="134" rx="2"/>
+          <text x="76" y="38" text-anchor="middle" class="val" font-size="10.5" fill="#9b2f6e">23</text>
+          <rect class="bar-seis" x="150" y="150" width="40" height="28" rx="2"/>
+          <text x="170" y="144" text-anchor="middle" class="val" font-size="10.5">0.2</text>
+          <text x="76" y="196" text-anchor="middle" class="lbl" font-size="9.5">halo MN</text>
+          <text x="170" y="196" text-anchor="middle" class="lbl" font-size="9.5">seismic MN</text>
+          <path d="M100 92 H146" stroke="#9b2f6e" stroke-width="1.4" fill="none"/>
+          <text x="123" y="86" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">~115×</text>
+          <text x="30" y="214" class="lbl" font-size="10">binding constraint: neutron lifetime</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The structural case in three steps. The vacuum vessel and its
+    bucked-and-wedged support carry the electromagnetic self-load of the magnets, the impulsive disruption halo force,
+    and the seismic base excitation into the ground through one load path. Superposed against a single 800 MPa
+    allowable, every load case holds below the line: the electromagnetic self-field at 84 MPa, the fast-detected
+    quench transient at 245 MPa, the highest-fidelity real-CAD jacket at 579 MPa. The hierarchy inverts that of a
+    large fission plant: the disruption halo envelope of about 23 MN governs the support, standing about 115 times
+    above a design-basis seismic base shear of about 0.2 MN, and the binding constraint on the structure is neutron
+    lifetime, not stress. <span class="chart-note">Alt text: a vessel-and-support schematic with the load classes feeds a bar panel showing the load cases below an allowable line, which feeds a bar panel contrasting a tall disruption halo load with a short seismic load.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion machine has to stand up. The vacuum vessel is the sealed steel
+    shell around the plasma, and together with its support it carries every force the machine makes, down into the
+    ground. Those forces come in four kinds: the steady squeeze of the magnets on themselves, the thermal shrink of
+    cooling to near absolute zero and the sudden heat of a magnet quench, the violent millisecond kick of a plasma
+    disruption, and the shaking of an earthquake. This paper writes each of those as an engineering load and checks
+    them all against one strength limit. Two results stand out. First, in a small, high-current machine the
+    disruption is the force that sizes the structure, roughly a hundred times larger than the earthquake case that
+    sizes a large fission plant, so the usual order of worries is turned on its head. Second, the cryogenic steel is
+    chosen so that any crack large enough to matter would leak first and be caught long before it could break the
+    part, a property engineers call leak-before-break. Fast detection of a magnet quench is shown to be a structural
+    safety margin in its own right, because a quench caught quickly stays cool and stays strong. With margin at every
+    load case, the real limit on the structure turns out to be how long the innermost steel lasts under the neutron
+    flux, not how strong it is. One confirming calculation, the full three-dimensional model of the whole vessel and
+    support, is named openly as still in progress.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / δ = <b>−0.30</b> <span style="color:var(--muted)">(κ = 2.0)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076</td><td>BR-L1-A12</td></tr>
+      <tr><td>Structural allowable</td><td><b>800 MPa</b> <span style="color:var(--muted)">(steel-fraction members)</span></td><td>QS-09</td></tr>
+      <tr><td>Electromagnetic self-field von Mises</td><td><b>84 MPa</b> (9.5×) <span style="color:var(--muted)">(113 MPa magnetic pressure → near-hydrostatic −190 MPa)</span></td><td>QS-09</td></tr>
+      <tr><td>Combined thermal-EM transient</td><td><b>245 MPa</b> (3.3×) fast <span style="color:var(--muted)">· 476 MPa (1.7×) unmitigated</span></td><td>QS-11</td></tr>
+      <tr><td>Real-CAD jacket / conductor</td><td><b>579 MPa</b> (1.38×) · ε<sub>hoop</sub> <b>0.151%</b> (2.65×)</td><td>P3-FEA-01</td></tr>
+      <tr><td>Precompression winding</td><td>peak REBCO hoop strain <b>−52.4%</b> <span style="color:var(--muted)">(profile 4.8× flatter)</span></td><td>SC-BR-4</td></tr>
+      <tr><td>Disruption halo / eddy envelope</td><td><b>23 MN</b> vertical <span style="color:var(--muted)">(halo ≈ 2.9 MA, 7–19 ms quench)</span></td><td>QS-14</td></tr>
+      <tr><td>Governing-load hierarchy</td><td>halo <b>≈ 115×</b> the design-basis seismic base shear <span style="color:var(--muted)">(≈ 0.2 MN)</span></td><td>QS-14</td></tr>
+      <tr><td>Leak-before-break (316LN at 4 K)</td><td>critical flaw <b>333 mm</b> vs 2 mm inspection <span style="color:var(--muted)">(K<sub>IC</sub> 170 MPa·m<sup>1/2</sup>)</span></td><td>QS-16</td></tr>
+      <tr><td>Two distinct magnets</td><td>centrepost 181 MPa (6×) · plug coil 26.49 T at <b>0.66×</b></td><td>BR-SX-16 · BU-L1-A2</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The vessel and support carry the whole load path</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Three features that make the compact-ST structure distinct</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: the coupled thermo-electro-mechanical problem</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the GPU-HPC finite-element campaign</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The electromagnetic self-load and the near-hydrostatic state</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The load-case ladder: detection speed is structural margin</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The disruption halo envelope governs the support</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Leak-before-break and the two distinct magnets</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Synthesis, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#ladder-cap">Every rung stays below the allowable</a></li>
+  <li><span class="fn">Figure 2</span><a href="#hier-cap">The disruption case governs</a></li>
+  <li><span class="fn">Figure 3</span><a href="#frac-cap">The jacket leaks before it breaks</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced load case and its structural metrics. <b>Honest finding</b> = a real, named strengthening item carried
+  openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Electromagnetic self-load margin
+      <small>The 16.84 T centrepost field produces a 113 MPa magnetic pressure, carried as a near-hydrostatic −190 MPa compression that holds the von Mises stress to 84 MPa against the 800 MPa allowable</small></div>
+    <div class="band"><span class="val">84 MPa · 9.5×</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Detection speed is structural margin
+      <small>Fast quench detection caps the hot-spot at 63 K and the combined thermal-electromagnetic transient at 245 MPa (3.3×); an unmitigated 200 K hot-spot reaches 476 MPa (1.7×)</small></div>
+    <div class="band"><span class="val">245 MPa · 3.3×</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Real-CAD structural jacket
+      <small>The highest-fidelity finite-element model on the real centrepost CAD, with the graded preload, keeps the structural jacket von Mises to 579 MPa at the canonical magnet dimensions</small></div>
+    <div class="band"><span class="val">579 MPa · 1.38×</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Real-CAD conductor hoop strain
+      <small>The same model holds the no-insulation REBCO conductor peak hoop strain to 0.151% at a 2.65× margin against the strain limit</small></div>
+    <div class="band"><span class="val">0.151% · 2.65×</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Engineered precompression winding
+      <small>A graded per-turn precompression cuts the peak REBCO hoop strain by 52.4% (0.595% to 0.283%) and flattens the radial strain profile by a factor 4.8</small></div>
+    <div class="band"><span class="val">−52.4%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Disruption governs the support
+      <small>The disruption halo/eddy envelope of about 23 MN vertical (halo ≈ 2.9 MA over a 7–19 ms current quench) stands about 115 times above a design-basis seismic base shear of about 0.2 MN</small></div>
+    <div class="band"><span class="val">~115×</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Leak-before-break jacket
+      <small>The 316LN jacket at 4 K (K<sub>IC</sub> 170 MPa·m<sup>1/2</sup>) has a critical flaw of 333 mm at operating stress against a 2 mm inspection threshold, with a Paris-law fatigue life of order 10<sup>8</sup> cycles</small></div>
+    <div class="band"><span class="val">333 mm</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Plug coil, a distinct magnet
+      <small>The burner plug coil at 26.49 T (a magnet separate from the breeder centrepost) returns a three-dimensional finite-element stress ratio of 0.66× against its reinforced allowable, a structural pass</small></div>
+    <div class="band"><span class="val">0.66×</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Full 3D vessel-and-support FEA
+      <small>The confirming full three-dimensional vessel-and-support finite-element analysis under the 40.5 MN vertical-displacement-event/halo load, extending the closed centrepost envelope to the complete vessel, is in progress</small></div>
+    <div class="band"><span class="val">in progress</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The vessel and support carry the whole load path</h2>
+<p class="lead">The vacuum vessel is the pressure and vacuum boundary, the first structural ring outside the plasma,
+  and the member that carries every load the machine generates into the support and the ground. In a compact
+  spherical-tokamak breeder those loads are the steady electromagnetic self-load of the magnets, the thermal
+  excursions of cooldown and of a quench, the impulsive forces of a plasma disruption, and the seismic base
+  excitation of the site, while a 14 MeV neutron flux slowly consumes the material of the innermost members. The
+  question this paper answers is which of those loads sizes the structure, and by how much margin each is closed.</p>
+
+<p>The answer inverts the intuition carried over from large light-water fission plants. There, the seismic case sizes
+  the support. Here, in a high-power-density device that holds a large plasma current in a small volume, the
+  impulsive disruption load, not the steady field and not the seismic base excitation, sets the design. The halo and
+  eddy forces of a disruption reach the order of tens of meganewtons in milliseconds, while the seismic base shear of
+  a compact machine is only a fraction of a meganewton. Quantifying that hierarchy, and closing every load case
+  against a single allowable, is the purpose of this record. Every headline number is a frozen anchor in the Kronos
+  Physics De-Risking Register, carried with its serial identifier so each value is auditable, and the one confirming
+  calculation still in progress is named plainly rather than buried.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Three features that make the compact-ST structure distinct</h2>
+<p>A spherical tokamak confines a large plasma current in a small volume, which is what makes it an attractive
+  neutron source and breeder platform and, at the same time, what concentrates its mechanical loads. The Hyperion
+  breeder holds a plasma current of <strong>9.66 MA</strong> at a major radius of only <strong>1.20 m</strong> and
+  aspect ratio <strong>2.5</strong>, behind a demountable centrepost at a peak field of <strong>16.84 T</strong> and
+  an on-axis field of <strong>8.0 T</strong>, in a negative-triangularity (δ = <strong>−0.30</strong>, elongation
+  κ = 2.0) regime. The design point carries a fusion power of <strong>85.04 MW</strong> at a gain
+  Q = <strong>3.076</strong>. Three features make the structural problem distinct from that of a conventional
+  aspect-ratio tokamak.</p>
+
+<p>First, the compactness that gives the spherical tokamak its high power density leaves little radial room for
+  structure precisely where the field and the current density are highest, so the vessel and its support cannot be
+  sized by strength margin alone; they must be reconciled with a tight radial budget. Second, the high plasma current
+  in a small volume makes the disruption the governing mechanical event: at 9.66 MA a vertical displacement event
+  drives halo currents of mega-ampere scale through the vessel and the support in milliseconds, and the resulting
+  Lorentz forces dwarf the steady loads. Third, the small seismic mass of a compact machine makes the seismic base
+  shear small in absolute terms, so the seismic case, which sizes the support of a large light-water reactor, is here
+  a subdominant check rather than the governing load.</p>
+
+<p>Tokamak vessel and support structural mechanics is a mature engineering discipline, and the present case builds on
+  it. The ITER vacuum vessel is a double-walled, code-qualified structure whose design and construction are
+  documented in detail, and the disruption electromagnetic-load basis for large tokamaks is codified in the ITER
+  Physics Basis and in the disruption-mitigation strategy that follows from it. Halo currents, the poloidal currents
+  that flow through the plasma scrape-off layer and close through the conducting vessel during a vertical
+  displacement event, have been characterized experimentally, notably on the National Spherical Torus Experiment,
+  where their toroidal asymmetry and rotation set the local force peaking, and the vertical forces they generate in
+  an ITER-scale plasma have been quantified with three-dimensional magneto-hydrodynamic modelling. The structural
+  design of a spherical-tokamak centre stack under combined electromagnetic, thermal and structural loading was
+  worked out in detail for the NSTX-Upgrade ohmic-heating coil and centre stack, and the cryogenic structural
+  materials that carry these loads, austenitic stainless steels at 4 K, have an established fracture-toughness and
+  fatigue database. What the literature did not yet provide, for a compact high-field spherical-tokamak breeder, is a
+  single continuum formulation that writes the electromagnetic, thermal, halo and seismic loads as one coupled
+  problem against one allowable, ranks those load cases so the governing case is identified rather than assumed, and
+  closes the fracture-mechanics argument that makes the cryogenic structure leak-before-break. This paper contributes
+  that formulation and its solution.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: the coupled thermo-electro-mechanical problem</h2>
+<p>The vessel and support are treated as a thermoelastic continuum occupying a domain Ω. Writing <b>u</b> for the
+  displacement field, <b>σ</b> for the Cauchy stress and ρ<sub>m</sub> for the mass density, the balance of linear
+  momentum is ∇·<b>σ</b> + <b>f</b><sub>b</sub> = ρ<sub>m</sub> ∂²<b>u</b>/∂t², with <b>f</b><sub>b</sub> the
+  body-force density. For the steady and quasi-static cases the inertial term is dropped; it is retained for the
+  seismic case. The material is isotropic and thermoelastic, so the constitutive law couples mechanical strain and a
+  temperature excursion ΔT through the thermal-expansion coefficient α. The scalar quantity that drives yielding is
+  the von Mises equivalent stress σ<sub>vM</sub>, and qualification requires σ<sub>vM</sub> ≤ σ<sub>allow</sub> with
+  σ<sub>allow</sub> = <strong>800 MPa</strong> for the steel-fraction structural members (QS-09). A near-hydrostatic
+  stress state is benign: when the three principal stresses are nearly equal the deviator vanishes and the von Mises
+  stress goes to zero regardless of the pressure magnitude.</p>
+
+<p><b>Electromagnetic body force.</b> The steadiest load is the magnet field acting on its own current. In the
+  magnetoquasistatic limit the body force is the Lorentz density <b>f</b><sub>b</sub> = <b>J</b> × <b>B</b>, which is
+  the divergence of the Maxwell stress tensor. The normal traction it exerts across a surface tangent to the field is
+  the magnetic pressure p<sub>mag</sub> = B²/2μ<sub>0</sub>, which at the centrepost peak field evaluates to
+  p<sub>mag</sub>(16.84 T) = <strong>113 MPa</strong> (QS-09). Because the centrepost is held in compression by a
+  bucked-and-wedged support, the resulting stress state is near-hydrostatic, a <strong>−190 MPa</strong> compression,
+  so the equivalent stress is only σ<sub>vM</sub> = <strong>84 MPa</strong>, far below the allowable. The
+  electromagnetic self-load is not the binding case; it establishes the compressive baseline on which the thermal and
+  disruption cases superpose.</p>
+
+<p><b>Thermoelastic stress and the detection-speed coupling.</b> The temperature excursion has two sources: the
+  steady cooldown from ambient to the 4.5 K operating point, and the transient hot-spot of a quench. The hot-spot
+  temperature is set by the adiabatic heat balance during the detection-and-dump delay, through the current-density
+  time integral (the MIITs integral), which is monotone in the delay: a faster detection produces a lower hot-spot
+  temperature, a lower thermoelastic stress, and a lower combined von Mises by superposition on the electromagnetic
+  baseline. Concretely (QS-11), an unmitigated quench that lets the hot-spot reach 200 K produces a 550 MPa thermal
+  stress and drives the combined von Mises to <strong>476 MPa</strong> (1.7×), whereas fast detection that caps the
+  hot-spot at 63 K holds the combined von Mises to <strong>245 MPa</strong> (3.3×). Detection speed is therefore not
+  a diagnostic nicety but a direct structural margin, and it ties the structural case to the demonstrated
+  quench-precursor detection of the magnet twin.</p>
+
+<p><b>Support, preload and the demountable joint.</b> The compressive baseline is maintained by an engineered preload.
+  The bucked-and-wedged support carries a demountable joint whose electrical resistance is contact-pressure-limited;
+  requiring the joint resistivity sets a minimum contact pressure of about 91 MPa, equivalently a clamp force of at
+  least <strong>93 MN</strong>, which exceeds the vertical-share stress of about 83 MPa that the joint must react, so
+  the joint never gaps and the electromagnetic load stays compressive through the entire thermal and disruption cycle
+  (QS-13). In the negative-triangularity configuration a flared centrepost relieves the ends, the magnetic pressure
+  at the flared end being about 42% lower at the same current, while the throat governs at 81 MPa; the ohmic-solenoid
+  stack (251 MPa hoop) bucks outward against the toroidal-field set, and the two are mutually relieving (QS-15). At
+  the conductor scale, an engineered per-turn precompression winding redistributes the hoop strain that the Lorentz
+  force drives into the no-insulation REBCO pack, cutting the peak REBCO hoop strain by <strong>52.4%</strong> (from
+  0.595% to 0.283%) and reducing the strain-profile peaking factor by a factor 4.8 (SC-BR-4).</p>
+
+<p><b>Disruption halo and eddy forces.</b> The impulsive load is a plasma disruption. During a vertical displacement
+  event the plasma current partially converts to a halo current that flows through the scrape-off layer and closes
+  through the conducting vessel and support; at 9.66 MA the envelope halo current is about
+  <strong>2.9 MA</strong> (halo fraction about 0.30). The net force on a conducting member is the volume integral of
+  the Lorentz density over the halo path, whose vertical component sets the design envelope, with a second
+  contribution from the eddy currents induced by the collapsing poloidal field during the current quench. For a
+  current-quench window of <strong>7 to 19 ms</strong> the reduced electromagnetic force envelope on the centrepost
+  and vessel is about <strong>23 MN</strong> vertical, 19 MN sideways and 16 MN eddy-induced, the vertical component
+  setting the design envelope (QS-14).</p>
+
+<p><b>Seismic base excitation.</b> The seismic load is a base excitation applied through the support. Discretizing the
+  momentum balance in space gives the structural equation of motion; the free-vibration modes solve the generalized
+  eigenproblem, and the peak effective modal base shear is read from a design response spectrum and combined by the
+  complete-quadratic-combination rule. For a stiff, compact structure dominated by a single fundamental mode the base
+  shear reduces to the supported seismic mass times the spectral acceleration. The physical point is that the small
+  seismic mass of a compact machine makes the base shear two orders of magnitude below the halo envelope.</p>
+
+<p><b>Fracture and leak-before-break.</b> Yielding is a necessary but not sufficient qualification for a cryogenic
+  pressure boundary; the structure must also tolerate the largest flaw that could escape inspection. Linear elastic
+  fracture mechanics gives the critical flaw size a<sub>c</sub> = (1/π)(K<sub>IC</sub>/Yσ)², scaling as σ<sup>−2</sup>.
+  For the 316LN jacket at 4 K, with K<sub>IC</sub> = <strong>170 MPa·m<sup>1/2</sup></strong>, the critical flaw is
+  <strong>333 mm</strong> at the 151 MPa operating stress and 12 mm even at the full 800 MPa allowable, both far
+  above the <strong>2 mm</strong> non-destructive-inspection threshold (QS-16). Because the critical flaw at
+  operating stress vastly exceeds the wall thickness, a growing flaw penetrates the wall and leaks a detectable
+  signal before it reaches the length for unstable fracture: the structure is leak-before-break. Sub-critical growth
+  under cyclic load follows the Paris law, which integrates from a 2 mm flaw to the critical size in of order
+  10<sup>8</sup> cycles, orders of magnitude beyond service. The governing controls are therefore the 2 mm
+  inspection standard and weld-residual-stress management, not raw strength.</p>
+
+<p><b>Load combination.</b> The load cases are superposed following the stress-category logic of nuclear
+  pressure-vessel practice: the electromagnetic self-load is a primary membrane stress, the thermal excursion a
+  secondary self-limiting stress, and the halo/eddy envelope and the seismic base shear are faulted primary loads.
+  The results below evaluate each term of the service combination and show that it stays below the allowable with
+  margin at every load case, the disruption term dominating the two faulted contributions.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the GPU-HPC finite-element campaign</h2>
+<p>The boundary-value problem of §3 is solved by the finite-element method. Multiplying the equilibrium form by a
+  test displacement and integrating by parts gives the weak form, discretized in quadratic (20-node) hexahedral shape
+  functions into a linear system whose stiffness matrix assembles the electromagnetic body force, the
+  cooldown-plus-quench thermal vector, the halo/eddy vector, and the seismic modal contribution. The engineered
+  per-turn precompression enters as an initial-stress field added turn by turn, so the graded preload is applied
+  across the winding.</p>
+
+<p>Three solver classes were run. The steady and transient structural cases on the real centrepost CAD were solved
+  with the open-source three-dimensional structural finite-element program CalculiX (ccx), which assembles and
+  factorizes the system with a graded per-turn preload (P3-FEA-01). The conductor-scale precompression-winding
+  mechanics, the thick-wall REBCO-pack strain redistribution, were solved with the Python finite-element library
+  SfePy (SC-BR-4). The analytic magnet-mechanics envelope, including the thick-wall relations used to cross-check the
+  finite-element anchors, was evaluated in a NumPy code (HX-11). For the large sparse systems the linear solve was
+  carried by a preconditioned conjugate-gradient iteration whose sparse matrix-vector product and preconditioner
+  apply are the dominant cost; the modal eigenproblem was solved by a shift-and-invert Lanczos iteration. Mesh
+  convergence was established by uniform refinement until the peak von Mises changed by less than 1% between the two
+  finest meshes, and the reported 579 MPa jacket stress and 0.151% conductor strain are the converged values.</p>
+
+<p>The parametric load-case sweeps, the grid of field, quench-detection-time and current-quench-time combinations
+  that map the load-case ladder and the halo envelope, are embarrassingly parallel across accelerators, and the
+  per-case sparse linear solve is accelerated by a GPU-resident preconditioned conjugate-gradient kernel. The results
+  were produced on a GPU high-performance-computing campaign, organized in three latency tiers: a microsecond edge
+  tier for protective logic, a millisecond tier for the digital-twin surrogates, and an hours-scale back end for the
+  offline multi-physics finite-element runs that produced the structural anchors of this paper. No hardware model or
+  vendor is named, and no compute-cost figure is reported; the methodological point is that the GPU campaign made the
+  converged, real-CAD, multi-load-case structural qualification tractable at the fidelity reported here.</p>
+
+<p>The campaign is verification-first. Each frozen structural anchor is reproduced against an independent route: the
+  analytic thick-wall envelope reproduces the finite-element magnet-mechanics anchors exactly (HX-11), and the
+  electromagnetic, thermal, halo and fracture results are cross-checked between the closed-form relations of §3 and
+  the finite-element solution. Every anchor is regenerable from the archived finite-element decks through a byte-exact
+  cold-start reproduction runbook, so the claim on each number is to re-run it rather than to trust it. The
+  verification status of each governing quantity, with its primary code, cross-check and serial, is collected in the
+  provenance record deposited with this paper.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The electromagnetic self-load and the near-hydrostatic state</h2>
+<p>The electromagnetic self-field stress state at 16.84 T is the compressive baseline of the structural case. The
+  magnetic pressure is <strong>113 MPa</strong>; the bucked-and-wedged support converts it into a near-hydrostatic
+  <strong>−190 MPa</strong> compression, and the deviatoric part that the von Mises measure sees is only
+  <strong>84 MPa</strong>, a 9.5× margin against the 800 MPa allowable. The electromagnetic self-load is the
+  compressive baseline, not the binding case: it establishes the state on which the thermal and disruption cases
+  superpose. The burner plug coil, a distinct magnet treated separately in §8, reaches a magnetic pressure of 279 MPa
+  at its 26.49 T peak field by the same relation and is qualified against its own allowable.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The load-case ladder: detection speed is structural margin</h2>
+<p>Superposing the thermal excursion of §3 on the electromagnetic baseline produces the load-case ladder of Figure 1.
+  The governing von Mises rises from the electromagnetic self-field case (84 MPa) through the combined
+  thermal-plus-electromagnetic transient to the highest-fidelity real-CAD structural jacket (579 MPa), all held below
+  the allowable. The transient rung is where detection speed enters: an unmitigated quench (200 K hot-spot) reaches
+  <strong>476 MPa</strong> at 1.7×, while fast detection (63 K hot-spot) holds it to <strong>245 MPa</strong> at
+  3.3×. The reduction is the direct structural consequence of the monotone MIITs relation: faster detection, lower
+  hot-spot temperature, lower thermal stress, higher margin.</p>
+
+<figure aria-labelledby="ladder-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig1ladder"
+         aria-label="The centrepost structural load-case ladder: vertical bars for the electromagnetic self-load at 84, the fast-detected quench at 245, the unmitigated quench at 476, and the real-CAD jacket at 579 megapascals, all below the dashed 800 megapascal allowable line.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Centrepost structural load-case ladder against the 800 MPa allowable</text>
+        <text x="20" y="44" class="lbl">von Mises equivalent stress by load case; fast quench detection holds the transient rung well below the unmitigated case</text>
+        <!-- frame: baseline y=250, allowable 800 -> y=67 ; px/MPa = (250-55)/850 = 0.229 -->
+        <line x1="120" y1="250" x2="710" y2="250" class="ax"/>
+        <line x1="120" y1="55" x2="120" y2="250" class="ax"/>
+        <g class="lbl" text-anchor="end"><text x="112" y="250">0</text><text x="112" y="204">200</text><text x="112" y="158">400</text><text x="112" y="112">600</text></g>
+        <text x="48" y="150" class="lbl" transform="rotate(-90 48 150)" text-anchor="middle">von Mises (MPa)</text>
+        <!-- allowable line at 800 -> y = 250 - 800*0.229 = 67 -->
+        <line x1="120" y1="67" x2="710" y2="67" class="allow"/>
+        <text x="706" y="61" text-anchor="end" class="lbl" font-size="11" fill="#1e3a6a">800 MPa structural allowable</text>
+        <!-- bars: x centers 215,360,505,650 ; width 86 -->
+        <g class="barg" data-gate="QS-09" data-cond="Electromagnetic self-field: 113 MPa magnetic pressure carried as a near-hydrostatic -190 MPa compression holds the von Mises to 84 MPa, a 9.5x margin. The compressive baseline, not the binding case.">
+          <rect class="bar-em" x="172" y="231" width="86" height="19" rx="2"/>
+          <text x="215" y="223" text-anchor="middle" class="val" font-size="11">84 MPa</text>
+          <text x="215" y="246" text-anchor="middle" class="val" font-size="11" fill="#ffffff">9.5×</text>
+          <text x="215" y="268" text-anchor="middle" class="lbl" font-size="10">EM self-field</text>
+        </g>
+        <g class="barg" data-gate="QS-11" data-cond="Fast-detected quench (63 K hot-spot): the combined thermal-electromagnetic transient is held to 245 MPa at a 3.3x margin. Detection speed is structural margin.">
+          <rect class="bar-fast" x="317" y="194" width="86" height="56" rx="2"/>
+          <text x="360" y="186" text-anchor="middle" class="val" font-size="11">245 MPa</text>
+          <text x="360" y="226" text-anchor="middle" class="val" font-size="11" fill="#ffffff">3.3×</text>
+          <text x="360" y="268" text-anchor="middle" class="lbl" font-size="10">fast quench (63 K)</text>
+        </g>
+        <g class="barg" data-gate="QS-11" data-cond="Unmitigated quench (200 K hot-spot): a 550 MPa thermal stress drives the combined von Mises to 476 MPa at a 1.7x margin. This is the rung fast detection removes.">
+          <rect class="bar-unmit" x="462" y="141" width="86" height="109" rx="2"/>
+          <text x="505" y="133" text-anchor="middle" class="val" font-size="11">476 MPa</text>
+          <text x="505" y="200" text-anchor="middle" class="val" font-size="11" fill="#ffffff">1.7×</text>
+          <text x="505" y="268" text-anchor="middle" class="lbl" font-size="10">unmitigated (200 K)</text>
+        </g>
+        <g class="barg" data-gate="P3-FEA-01" data-cond="Highest-fidelity real-CAD structural jacket: CalculiX on the real centrepost CAD with the graded preload keeps the jacket von Mises to 579 MPa at 1.38x, at the canonical magnet dimensions.">
+          <rect class="bar-jacket" x="607" y="117" width="86" height="133" rx="2"/>
+          <text x="650" y="109" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">579 MPa</text>
+          <text x="650" y="190" text-anchor="middle" class="val" font-size="11" fill="#ffffff">1.38×</text>
+          <text x="650" y="268" text-anchor="middle" class="lbl" font-size="10">real-CAD jacket</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ladder-cap"><b>Figure 1. Every rung stays below the allowable.</b> The centrepost structural
+    load-case ladder against the 800 MPa allowable (dashed). Fast quench detection (63 K hot-spot, 3.3×) holds the
+    combined transient well below the unmitigated case (200 K, 1.7×), and the highest-fidelity real-CAD jacket
+    (P3-FEA-01) governs at 1.38×. Safety factors (allowable / von Mises) are annotated in white. Hover a bar for its
+    gate and conditions. Gates QS-09, QS-11, P3-FEA-01. <span class="chart-note">Alt text: four vertical bars rising
+    from 84 to 579 megapascals, all below a dashed 800 megapascal line, with safety factors on each bar.</span></figcaption>
+</figure>
+
+<p>At the highest fidelity, the finite-element model on the real centrepost CAD keeps the structural jacket to
+  <strong>579 MPa</strong> (1.38×) and the conductor hoop strain to <strong>0.151%</strong> (2.65×), with the
+  canonical magnet dimensions unchanged. Flattening the Lorentz strain at the conductor scale is what lets the model
+  hold the conductor to that strain margin: the engineered per-turn precompression winding cuts the peak REBCO hoop
+  strain by <strong>52.4%</strong> and reduces its radial-profile peaking factor by a factor 4.8 (SC-BR-4). The full
+  roster of structural load cases, with the code that produced each and its register serial, is tabulated below.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search load cases, codes, gates…" aria-label="Search the structural load-case ledger">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="mode">Load case <span class="ar">▲▼</span></th>
+  <th data-sort="metric">Governing quantity <span class="ar">▲▼</span></th>
+  <th data-sort="margin">Value / margin <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="electromagnetic self-field" data-metric="von mises" data-margin="9.5" data-code="analytic+fe" data-serial="QS-09"><td>Electromagnetic self-field</td><td>von Mises</td><td>84 MPa (9.5×)</td><td>analytic + FE</td><td>QS-09</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="magnetic pressure" data-metric="pressure" data-margin="113" data-code="maxwell" data-serial="QS-09"><td>Magnetic pressure at 16.84 T</td><td>magnetic pressure</td><td>113 MPa</td><td>Maxwell stress</td><td>QS-09</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="fast-detected quench" data-metric="combined von mises" data-margin="3.3" data-code="quench/stress fe" data-serial="QS-11"><td>Fast-detected quench (63 K hot-spot)</td><td>combined von Mises</td><td>245 MPa (3.3×)</td><td>quench/stress FE</td><td>QS-11</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="unmitigated quench" data-metric="combined von mises" data-margin="1.7" data-code="quench/stress fe" data-serial="QS-11"><td>Unmitigated quench (200 K hot-spot)</td><td>combined von Mises</td><td>476 MPa (1.7×)</td><td>quench/stress FE</td><td>QS-11</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="support preload" data-metric="clamp force" data-margin="93" data-code="analytic" data-serial="QS-13"><td>Bucked-and-wedged joint preload</td><td>clamp force</td><td>≥ 93 MN (no gapping)</td><td>analytic</td><td>QS-13</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="real-cad jacket" data-metric="von mises" data-margin="1.38" data-code="calculix ccx" data-serial="P3-FEA-01"><td>Real-CAD structural jacket</td><td>von Mises</td><td>579 MPa (1.38×)</td><td>CalculiX ccx</td><td>P3-FEA-01</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="real-cad conductor" data-metric="hoop strain" data-margin="2.65" data-code="calculix ccx" data-serial="P3-FEA-01"><td>Real-CAD conductor</td><td>peak hoop strain</td><td>0.151% (2.65×)</td><td>CalculiX ccx</td><td>P3-FEA-01</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="precompression winding" data-metric="peak strain reduction" data-margin="52.4" data-code="sfepy" data-serial="SC-BR-4"><td>Engineered precompression winding</td><td>peak REBCO hoop strain</td><td>−52.4% (4.8× flatter)</td><td>SfePy</td><td>SC-BR-4</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="disruption halo envelope" data-metric="vertical force" data-margin="23" data-code="quench/stress fe" data-serial="QS-14"><td>Disruption halo/eddy envelope</td><td>vertical force</td><td>≈ 23 MN (7–19 ms quench)</td><td>quench/stress FE</td><td>QS-14</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="seismic base shear" data-metric="base shear" data-margin="0.2" data-code="response spectrum" data-serial="this-work"><td>Design-basis seismic base shear</td><td>base shear</td><td>≈ 0.2 MN (~115× below halo)</td><td>response spectrum</td><td>this work</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="leak-before-break" data-metric="critical flaw" data-margin="333" data-code="lefm" data-serial="QS-16"><td>Leak-before-break (316LN at 4 K)</td><td>critical flaw</td><td>333 mm vs 2 mm inspection</td><td>LEFM</td><td>QS-16</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="burner" data-verdict="reproduced" data-mode="plug coil distinct magnet" data-metric="stress ratio" data-margin="0.66" data-code="analytic/fea" data-serial="BU-L1-A2"><td>Plug coil (distinct magnet, 26.49 T)</td><td>stress ratio</td><td>0.66× (pass)</td><td>analytic / FEA</td><td>BU-L1-A2</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="centrepost integrity" data-metric="stress" data-margin="6" data-code="synthesis" data-serial="BR-SX-16"><td>Centrepost integrity synthesis</td><td>stress</td><td>181 MPa (6×); neutron-lifetime bound</td><td>synthesis</td><td>BR-SX-16</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-mode="full 3d vessel fea" data-metric="vde/halo load" data-margin="40.5" data-code="vessel fe" data-serial="BV-02"><td>Full 3D vessel-and-support FEA</td><td>VDE/halo load</td><td>40.5 MN envelope; in progress</td><td>vessel FE</td><td>BV-02</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The structural load-case ledger is sortable (click a column) and
+  filterable. Every row is a frozen gate; the serials resolve in the Physics De-Risking Register.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The disruption halo envelope governs the support</h2>
+<p>The impulsive case governs. At 9.66 MA the vertical-displacement-event halo current is about
+  <strong>2.9 MA</strong>, and the reduced electromagnetic force envelope is <strong>23 MN</strong> vertical, 19 MN
+  sideways and 16 MN eddy-induced, the vertical component setting the design envelope over the 7 to 19 ms current
+  quench (QS-14). Figure 2 places the three faulted mechanical loads on a common logarithmic axis: the design-basis
+  seismic base shear (about <strong>0.2 MN</strong>), the halo vertical envelope (23 MN), and the full
+  vessel-and-support vertical-displacement-event/halo load (<strong>40.5 MN</strong>) that the confirming
+  three-dimensional analysis carries (BV-02).</p>
+
+<figure aria-labelledby="hier-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="fig2hier"
+         aria-label="On a logarithmic axis the design-basis seismic base shear of about 0.2 meganewtons is about 115 times below the disruption halo envelope of 23 meganewtons, and the full vessel-and-support load is 40.5 meganewtons.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Governing-load hierarchy on the support</text>
+        <text x="20" y="44" class="lbl">faulted mechanical load (log scale, MN); the disruption case, not the seismic case, governs the support</text>
+        <!-- log axis 0.1..80 ; x(v) = 180 + (log10(v)+1)*182.6 ; baseline x0 at 0.1 -> 180 -->
+        <line x1="180" y1="250" x2="180" y2="70" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="180" y="266">0.1</text><text x="362" y="266">1</text><text x="545" y="266">10</text>
+        </g>
+        <text x="420" y="284" text-anchor="middle" class="lbl">faulted mechanical load on the support (MN)</text>
+        <!-- bars (height 26, gap). y positions top to bottom -->
+        <!-- full VDE 40.5 -> x=656 -->
+        <g class="barg" data-gate="BV-02" data-cond="Full vessel-and-support VDE/halo load: 40.5 MN. The three-dimensional envelope the confirming analysis carries, extending the closed centrepost envelope to the complete vessel.">
+          <rect class="bar-vde" x="180" y="78" width="476" height="24" rx="2"/>
+          <text x="664" y="95" class="val" font-size="11">40.5 MN</text>
+          <text x="186" y="94" class="lbl" font-size="10" fill="#ffffff">full vessel-and-support VDE/halo</text>
+        </g>
+        <!-- halo vertical 23 -> x=611 -->
+        <g class="barg" data-gate="QS-14" data-cond="Disruption halo vertical envelope: ~23 MN over a 7-19 ms current quench (halo ~2.9 MA). The vertical component sets the centrepost-and-vessel design envelope and governs the support.">
+          <rect class="bar-halo" x="180" y="112" width="431" height="24" rx="2"/>
+          <text x="619" y="129" class="val" font-size="11" fill="#9b2f6e">23 MN</text>
+          <text x="186" y="128" class="lbl" font-size="10" fill="#ffffff">disruption halo vertical envelope</text>
+        </g>
+        <!-- sideways 19 -> x=596 ; eddy 16 -> x=582 -->
+        <g class="barg" data-gate="QS-14" data-cond="Disruption sideways force ~19 MN and eddy-induced force ~16 MN; the toroidally peaked and induced components, below the vertical envelope.">
+          <rect class="bar-side" x="180" y="146" width="416" height="24" rx="2"/>
+          <text x="604" y="163" class="val" font-size="11">19 MN</text>
+          <text x="186" y="162" class="lbl" font-size="10" fill="#ffffff">disruption sideways · eddy (16 MN)</text>
+        </g>
+        <!-- seismic 0.20 -> x=235 -->
+        <g class="barg" data-gate="this-work" data-cond="Design-basis seismic base shear ~0.2 MN: single-mode estimate at 0.30 g zero-period acceleration, 5% damping, for a representative siting envelope. Design-basis engineering input, not a register-frozen anchor.">
+          <rect class="bar-seis" x="180" y="214" width="55" height="24" rx="2"/>
+          <text x="243" y="231" class="val" font-size="11">0.2 MN</text>
+          <text x="186" y="208" class="lbl" font-size="10">design-basis seismic base shear</text>
+        </g>
+        <!-- 115x bracket between seismic(235) and halo(611) at y~190 -->
+        <path d="M235 196 H611" stroke="#9b2f6e" stroke-width="1.4" fill="none"/>
+        <path d="M235 190 V202 M611 190 V202" stroke="#9b2f6e" stroke-width="1.4"/>
+        <text x="423" y="190" text-anchor="middle" class="val" font-size="12" fill="#9b2f6e">~115×</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="hier-cap"><b>Figure 2. The disruption case governs.</b> The three faulted mechanical loads on a
+    logarithmic axis. The design-basis seismic base shear (about 0.2 MN) is about 115 times below the disruption halo
+    envelope (23 MN, QS-14); the full vessel-and-support vertical-displacement-event/halo load (40.5 MN, BV-02) is the
+    envelope the confirming three-dimensional analysis carries. The electromagnetic disruption case, not the seismic
+    case, governs the support of a compact spherical-tokamak breeder, inverting the load hierarchy of a large
+    light-water reactor. Hover a bar for its gate and conditions. <span class="chart-note">Alt text: horizontal
+    log-scale bars with a very short seismic bar near 0.2 and tall disruption bars from 16 to 40.5 meganewtons, with a
+    115-times bracket between seismic and halo.</span></figcaption>
+</figure>
+
+<p>The seismic base shear is thus about 115 times below the halo envelope, so the electromagnetic disruption case,
+  not the seismic case, governs the support design of a compact spherical-tokamak breeder, inverting the load
+  hierarchy of a large light-water reactor where seismic sizes the support. The physical origin is the compactness
+  that gives the spherical tokamak its high power density: a small machine has a small seismic mass, and so a
+  proportionally small seismic load. The seismic inputs here are design-basis engineering values for a representative
+  siting envelope (a hard-rock zero-period acceleration of 0.30 g at 5% damping, a fundamental frequency of about
+  18 Hz), not register-frozen anchors; a site-specific spectrum and a full modal model would replace the single-mode
+  estimate, though the two-order-of-magnitude margin over the halo envelope leaves ample headroom for any realistic
+  site. The practical consequence is that the support is sized by a millisecond electromagnetic transient with
+  disruption mitigation as the primary control, and the seismic qualification is a readily met subordinate check.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Leak-before-break and the two distinct magnets</h2>
+<p>The cryogenic jacket is leak-before-break. Figure 3 shows the critical flaw size, which scales as σ<sup>−2</sup>:
+  anchored to the register values, it is <strong>333 mm</strong> at the 151 MPa operating stress and 12 mm at the
+  full 800 MPa allowable, both far above the <strong>2 mm</strong> inspection threshold (QS-16). Paris-law growth
+  from a 2 mm flaw to the critical size takes of order <strong>10<sup>8</sup></strong> cycles, orders of magnitude
+  beyond service. The jacket is not flaw-limited; the governing controls are the 2 mm inspection standard and
+  weld-residual-stress management. The fracture toughness used, K<sub>IC</sub> = 170 MPa·m<sup>1/2</sup> for 316LN at
+  4 K, is within the established austenitic-stainless cryogenic database and above the ITER magnet-structure
+  requirement.</p>
+
+<figure aria-labelledby="frac-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="fig3frac"
+         aria-label="On log-log axes the critical flaw size falls as the inverse square of stress, from 333 millimetres at the 151 megapascal operating stress to 12 millimetres at the 800 megapascal allowable, both far above the 2 millimetre inspection threshold.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Leak-before-break of the 316LN jacket at 4 K</text>
+        <text x="20" y="44" class="lbl">critical flaw size a_c vs remote stress (log-log); a_c scales as stress to the minus two</text>
+        <!-- x log 95..900 : x=120+(log10(s)-1.978)*594 ; y log 1..1100 : y=250-log10(a)*64.1 -->
+        <line x1="120" y1="250" x2="710" y2="250" class="ax"/>
+        <line x1="120" y1="55" x2="120" y2="250" class="ax"/>
+        <g class="lbl" text-anchor="middle"><text x="133" y="266">100</text><text x="357" y="266">300</text><text x="669" y="266">800</text></g>
+        <text x="415" y="284" text-anchor="middle" class="lbl">remote stress σ (MPa)</text>
+        <g class="lbl" text-anchor="end"><text x="112" y="250">1</text><text x="112" y="186">10</text><text x="112" y="122">100</text><text x="112" y="62">1000</text></g>
+        <text x="46" y="150" class="lbl" transform="rotate(-90 46 150)" text-anchor="middle">critical flaw a_c (mm)</text>
+        <!-- curve straight on log-log from (120,62) to (700,188) -->
+        <path class="curve" d="M120 62 L700 188"/>
+        <!-- 2 mm inspection threshold at y=231 -->
+        <line x1="120" y1="231" x2="710" y2="231" class="thr"/>
+        <text x="128" y="226" class="lbl" font-size="10" fill="#6b7686">2 mm inspection threshold</text>
+        <!-- operating point (151,333) -> x=239,y=88 -->
+        <g class="barg" data-gate="QS-16" data-cond="At the 151 MPa operating stress the critical flaw is 333 mm, more than two orders of magnitude above the 2 mm inspection threshold. The jacket is leak-before-break.">
+          <circle cx="239" cy="88" r="7" fill="var(--plasma)"/>
+          <text x="252" y="78" class="val" font-size="10.5" fill="#9b2f6e">333 mm at 151 MPa</text>
+          <path class="mk" d="M239 95 V225" fill="none"/>
+        </g>
+        <!-- allowable point (800,12) -> x=669,y=181 -->
+        <g class="barg" data-gate="QS-16" data-cond="Even at the full 800 MPa allowable the critical flaw is 12 mm, still far above the 2 mm inspection threshold. Sub-critical Paris-law growth from 2 mm takes of order 1e8 cycles.">
+          <rect x="662" y="174" width="14" height="14" rx="2" fill="var(--kfe-gold)"/>
+          <text x="656" y="168" text-anchor="end" class="val" font-size="10.5" fill="var(--kfe-gold)">12 mm at 800 MPa</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="frac-cap"><b>Figure 3. The jacket leaks before it breaks.</b> The critical flaw size of the 316LN
+    structural jacket at 4 K on log-log axes, scaling as σ<sup>−2</sup>. It is 333 mm at the 151 MPa operating stress
+    and 12 mm at the 800 MPa allowable, both far above the 2 mm inspection threshold, so a growing flaw penetrates and
+    leaks a detectable signal before it reaches the length for unstable fracture. Hover a mark for its gate and
+    conditions. Gate QS-16. <span class="chart-note">Alt text: a falling critical-flaw line against stress on log-log
+    axes with a pink marker at 333 millimetres and a gold marker at 12 millimetres, both well above a dashed 2
+    millimetre threshold line.</span></figcaption>
+</figure>
+
+<p>The breeder centrepost at 16.84 T and the burner plug coil at 26.49 T are treated throughout as the two distinct
+  magnets they are, and are never conflated. The integrated centrepost-integrity synthesis finds the centrepost
+  stress at <strong>181 MPa</strong> with a 6× margin and concludes that the centrepost is neutron-lifetime bound,
+  not stress-bound (BR-SX-16). The burner plug coil is a distinct magnet with its own structural case: it operates at
+  26.49 T, where the magnetic pressure reaches 279 MPa; a thick-wall analysis gives a required wall of 0.48 m against
+  a 667 MPa allowable, and the three-dimensional finite-element analysis returns a <strong>0.66×</strong> stress
+  ratio, a structural pass (BU-L1-A2), with the analytic envelope reproducing the finite-element anchors
+  (115 / 279 / 358 MPa at 17 / 26.49 / 30 T) exactly (HX-11). Keeping the centrepost and the plug coil as separate
+  analyses, with separate allowables and separate margins, is a load-bearing element of the integrity case.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Synthesis, the honest gate, and conclusion</h2>
+<p>The vessel-and-support structural case is consistent with the established tokamak engineering literature. The ITER
+  vacuum vessel is a code-qualified double-walled structure carrying comparable disruption electromagnetic loads, and
+  the NSTX-Upgrade centre-stack analysis worked out exactly the combined electromagnetic, thermal and structural
+  qualification of a spherical-tokamak centre column that this record reproduces at higher field. The distinctive
+  element of the present case is the near-hydrostatic compressive state engineered by the bucked-and-wedged preload,
+  which keeps the equivalent stress low despite the 113 MPa magnetic pressure, the same design philosophy as
+  demountable-magnet high-field concepts, applied to a compact breeder. The halo-current magnitudes are consistent
+  with the measured mega-ampere-scale halo currents on NSTX and the ITER-scale vertical-force analyses, scaled to the
+  compact spherical-tokamak geometry, and the leak-before-break argument rests on the fracture toughness of
+  austenitic stainless steel at 4 K and the same inspection and weld-residual controls that govern the ITER
+  magnet-structure fracture case.</p>
+
+<p>One honest gate bounds the claims and is carried plainly. The disruption forces reported here are the analytic and
+  reduced halo-eddy envelope on the centrepost and vessel (QS-14), closed at about 23 MN. The confirming calculation
+  is the full three-dimensional vessel-and-support finite-element analysis under the 40.5 MN vertical-displacement
+  -event/halo load (BV-02), which extends the closed centrepost envelope to the complete vessel with its ports,
+  supports and passive conductors, and which is in progress on the same finite-element toolchain. The seismic result
+  is likewise a design-basis analysis with representative siting inputs; a site-specific spectrum and a full modal
+  model would replace the single-mode estimate, though the two-order-of-magnitude margin over the halo envelope
+  leaves ample headroom for any realistic site. These are strengthening items, not open questions on the conclusion.</p>
+
+<p>The vacuum vessel and support of the Hyperion breeder are structurally qualified across electromagnetic, combined
+  thermal-electromagnetic, disruption halo/eddy and seismic loads, closed against a single 800 MPa allowable. The
+  electromagnetic self-load leaves the centrepost near-hydrostatically compressed at 84 MPa; fast quench detection
+  holds the combined transient to 245 MPa (3.3×), so detection speed is structural margin; the highest-fidelity
+  real-CAD model keeps the jacket at 579 MPa (1.38×) and the conductor strain at 2.65×, with an engineered
+  precompression winding cutting the peak REBCO hoop strain by 52.4%; the disruption halo envelope of about 23 MN
+  dominates the support design, standing about 115 times above a design-basis seismic base shear of about 0.2 MN; and
+  the cryogenic 316LN jacket is leak-before-break, with a 333 mm critical flaw and a fatigue life of order
+  10<sup>8</sup> cycles. The electromagnetic disruption case, not the seismic case, governs the support of a compact
+  spherical-tokamak breeder, and the binding constraint on the structure is neutron lifetime, not stress. The burner
+  plug coil at 26.49 T is a distinct magnet, qualified separately at a 0.66× stress ratio. Structurally, the vessel
+  and support are a solved problem with margin at every load case, and the engineering attention they earn is
+  directed at inspection standards and weld-residual control rather than at raw strength. No net-electricity claim is
+  made, and no economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546741">Hyperion as a Strategic-Materials Platform</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546819">Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Sph…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546816">Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamon…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546825">From Tritium Consumer to Breeding Fleet</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546815">First-Principles Radiation Tolerance of Centrepost REBCO in a Compact Spherica…</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the vessel-and-support structural-mechanics study at the centre, linking to the magnets paper, the disruptions paper, the equilibrium paper, the register, and the breeder platform.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="180" y="14" class="lbl">magnets</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#fdeef7" stroke="#f3c6e0"/><text x="40" y="76" class="lbl">disruptions</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="322" y="76" class="lbl">equilibrium</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">breeder</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="9" fill="var(--kfe-gold)">vessel &amp; support</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder structural-integrity case:</b> the vessel-and-support layer that carries
+  every electromagnetic, thermal, disruption and seismic load into the ground and closes each against one allowable.
+  Its gate serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the electromagnetic load follows from the magnets (<a href="https://doi.org/10.5281/zenodo.24546746"><i>The REBCO High-Field Superconductor Basis</i></a>) and
+  the equilibrium field map (<a href="https://doi.org/10.5281/zenodo.24546764"><i>Free-Boundary Equilibrium and Ideal-MHD Stability</i></a>), the governing disruption load from the halo-current basis (<a href="https://doi.org/10.5281/zenodo.24546766"><i>Disruptions and Runaway Electrons</i></a>), and the
+  structure holds the breeder platform (<a href="https://doi.org/10.5281/zenodo.24546741"><i>Hyperion as a Strategic-Materials Platform</i></a>).</p>
+<div class="gatechips">
+  <span class="gatechip">QS-09 · electromagnetic self-load</span>
+  <span class="gatechip">QS-11 · detection speed as margin</span>
+  <span class="gatechip">QS-14 · disruption halo/eddy envelope</span>
+  <span class="gatechip">QS-16 · leak-before-break fracture</span>
+  <span class="gatechip">P3-FEA-01 · real-CAD structural FEA</span>
+  <span class="gatechip">BU-L1-A2 · plug-coil structural pass</span>
+  <span class="gatechip">BV-02 · full 3D vessel FEA (in progress)</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community
+    codes. The real-CAD structural solve comes from CalculiX (ccx); the conductor-scale precompression-winding
+    mechanics from the SfePy finite-element library; the analytic thick-wall magnet-mechanics envelope, which
+    cross-checks the finite-element anchors, from a NumPy code; the halo/eddy and quench-transient envelopes from the
+    quench-and-stress finite-element layer; and the seismic base shear from a modal response-spectrum evaluation. The
+    named confirming step is the full three-dimensional vessel-and-support finite-element analysis under the 40.5 MN
+    vertical-displacement-event/halo load. The parametric load-case sweeps and the sparse linear solves ran on a GPU
+    high-performance-computing campaign; the analytic envelope and the closed-form cross-checks were evaluated on an
+    in-house verification node.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">CalculiX · ccx</span>
+    <span class="codechip">SfePy</span>
+    <span class="codechip">analytic thick-wall · NumPy</span>
+    <span class="codechip">quench/stress FE</span>
+    <span class="codechip">modal response spectrum</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546821">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546821">10.5281/zenodo.24546821</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-029_package/</code>: the frozen public anchors, the load-case ladder, the governing-load
+    hierarchy and the leak-before-break fracture curve as data, the figure scripts, a reproduce notebook, and full
+    provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate
+    serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), CalculiX
+    (ccx, real-CAD structural finite-element solve), SfePy (conductor-scale precompression-winding mechanics), a
+    NumPy analytic thick-wall magnet-mechanics envelope (cross-check), a quench-and-stress finite-element layer (the
+    combined thermal-electromagnetic transient and the halo/eddy envelope), and a modal response-spectrum evaluation
+    (the seismic base shear). Mesh convergence was established to better than 1% between the two finest meshes, and
+    the analytic envelope reproduces the finite-element magnet-mechanics anchors exactly. The parametric load-case
+    sweeps and the sparse solves ran on a GPU high-performance-computing campaign; the analytic and closed-form
+    cross-checks were evaluated on an in-house verification node, with no hardware model or vendor named. Full
+    provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-029_package/KFE-029_PROVENANCE.md</code> and <code>KFE-029_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546821">10.5281/zenodo.24546821</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_22_2026,
+  author    = {Ford, P. I.},
+  title     = {{Vacuum-Vessel and Support Structural Mechanics Under
+               Electromagnetic, Halo-Current, and Seismic Loads for a
+               Compact Spherical-Tokamak Breeder}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546821},
+  url       = {https://doi.org/10.5281/zenodo.24546821},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic,
+      Halo-Current, and Seismic Loads for a Compact Spherical-Tokamak Breeder
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546821
+UR  - https://doi.org/10.5281/zenodo.24546821
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic,
+  Halo-Current, and Seismic Loads for a Compact Spherical-Tokamak Breeder"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546821"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>The REBCO High-Field Superconductor Basis: Conductor, Winding, and the Field Envelope for the Breeder Centrepost and Burner Plug.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546746">10.5281/zenodo.24546746</a>.</li>
+  <li>P. I. Ford. <i>Disruptions, Runaway-Electron Avalanche and Electromagnetic Loads in a Compact Spherical-Tokamak Breeder: The Design Case for Shattered-Pellet Mitigation.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546766">10.5281/zenodo.24546766</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokamak Breeder: Troyon, Mercier, Ballooning and External-Kink Margins with a Vertical-Stability Flag.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546764">10.5281/zenodo.24546764</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+  <li>B. N. Sorbom et al. ARC: a compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. <i>Fusion Eng. Des.</i> <b>100</b> 378 (2015). DOI <a href="https://doi.org/10.1016/j.fusengdes.2015.07.008">10.1016/j.fusengdes.2015.07.008</a>.</li>
+  <li>K. Ioki et al. ITER vacuum vessel design and construction. <i>Fusion Eng. Des.</i> <b>87</b> 828 (2012). DOI <a href="https://doi.org/10.1016/j.fusengdes.2012.02.023">10.1016/j.fusengdes.2012.02.023</a>.</li>
+  <li>T. C. Hender et al. Chapter 3: MHD stability, operational limits and disruptions. <i>Nucl. Fusion</i> <b>47</b> S128 (2007). DOI <a href="https://doi.org/10.1088/0029-5515/47/6/S03">10.1088/0029-5515/47/6/S03</a>.</li>
+  <li>M. Lehnen et al. Disruptions in ITER and strategies for their control and mitigation. <i>J. Nucl. Mater.</i> <b>463</b> 39 (2015). DOI <a href="https://doi.org/10.1016/j.jnucmat.2014.10.075">10.1016/j.jnucmat.2014.10.075</a>.</li>
+  <li>A. H. Boozer. Theory of tokamak disruptions. <i>Phys. Plasmas</i> <b>19</b> 058101 (2012). DOI <a href="https://doi.org/10.1063/1.3703327">10.1063/1.3703327</a>.</li>
+  <li>S. P. Gerhardt. Dynamics of the disruption halo current toroidal asymmetry in NSTX. <i>Nucl. Fusion</i> <b>53</b> 023005 (2013). DOI <a href="https://doi.org/10.1088/0029-5515/53/2/023005">10.1088/0029-5515/53/2/023005</a>.</li>
+  <li>C. F. Clauser, S. C. Jardin, N. M. Ferraro. Vertical forces during vertical displacement events in an ITER plasma and the role of halo currents. <i>Nucl. Fusion</i> <b>59</b> 126037 (2019). DOI <a href="https://doi.org/10.1088/1741-4326/ab440a">10.1088/1741-4326/ab440a</a>.</li>
+  <li>A. F. Battey et al. Design of passive and structural conductors for tokamaks using thin-wall eddy current modeling. <i>Nucl. Fusion</i> <b>64</b> 016010 (2024). DOI <a href="https://doi.org/10.1088/1741-4326/ad0bcf">10.1088/1741-4326/ad0bcf</a>.</li>
+  <li>A. Zolfaghari, P. Titus et al. Analysis of NSTX Upgrade OH magnet and center stack. <i>Fusion Sci. Technol.</i> <b>60</b> 736 (2011). DOI <a href="https://doi.org/10.13182/FST11-A12459">10.13182/FST11-A12459</a>.</li>
+  <li>K. Ilin, K. A. Yagotintsev, C. Zhou et al. Experiments and FE modeling of stress-strain state in ReBCO tape under tensile, torsional and transverse load. <i>Supercond. Sci. Technol.</i> <b>28</b> 055006 (2015). DOI <a href="https://doi.org/10.1088/0953-2048/28/5/055006">10.1088/0953-2048/28/5/055006</a>.</li>
+  <li>S. Hahn et al. 45.5-tesla direct-current magnetic field generated with a high-temperature superconducting magnet. <i>Nature</i> <b>570</b> 496 (2019). DOI <a href="https://doi.org/10.1038/s41586-019-1293-1">10.1038/s41586-019-1293-1</a>.</li>
+  <li>S. Hahn et al. No-insulation multi-width winding technique for high temperature superconducting magnet. <i>Appl. Phys. Lett.</i> <b>103</b> 173511 (2013). DOI <a href="https://doi.org/10.1063/1.4826217">10.1063/1.4826217</a>.</li>
+  <li>E. L. Wilson, A. Der Kiureghian, E. P. Bayo. A replacement for the SRSS method in seismic analysis. <i>Earthquake Eng. Struct. Dyn.</i> <b>9</b> 187 (1981). DOI <a href="https://doi.org/10.1002/eqe.4290090207">10.1002/eqe.4290090207</a>.</li>
+  <li>N. M. Newmark and W. J. Hall. <i>Earthquake Spectra and Design.</i> Earthquake Engineering Research Institute, Berkeley (1982).</li>
+  <li>American Society of Civil Engineers. <i>Seismic Design Criteria for Structures, Systems, and Components in Nuclear Facilities</i> (ASCE/SEI 43-05). Reston, Virginia (2005).</li>
+  <li>P. C. Paris and F. Erdogan. A critical analysis of crack propagation laws. <i>J. Basic Eng.</i> <b>85</b> 528 (1963). DOI <a href="https://doi.org/10.1115/1.3656900">10.1115/1.3656900</a>.</li>
+  <li>T. L. Anderson. <i>Fracture Mechanics: Fundamentals and Applications,</i> 4th edn. CRC Press, Boca Raton (2017).</li>
+  <li>S. P. Timoshenko and J. N. Goodier. <i>Theory of Elasticity,</i> 3rd edn. McGraw-Hill, New York (1970).</li>
+  <li>G. Dhondt. <i>The Finite Element Method for Three-Dimensional Thermomechanical Applications</i> (CalculiX). Wiley, Chichester (2004).</li>
+  <li>R. Cimrman, V. Lukeš, E. Rohan. Multiscale finite element calculations in Python using SfePy. <i>Adv. Comput. Math.</i> <b>45</b> 1897 (2019). DOI <a href="https://doi.org/10.1007/s10444-019-09666-0">10.1007/s10444-019-09666-0</a>.</li>
+  <li>A. J. Creely et al. Overview of the SPARC tokamak. <i>J. Plasma Phys.</i> <b>86</b> 865860502 (2020). DOI <a href="https://doi.org/10.1017/S0022377820001257">10.1017/S0022377820001257</a>.</li>
+  <li>J. P. Freidberg. <i>Ideal Magnetohydrodynamics.</i> Plenum Press, New York (1987).</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546821">10.5281/zenodo.24546821</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-029_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-029_package/KFE-029_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-029_package/scripts/KFE-029_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: Centrepost structural load-case ladder against the 800 MPa allowable; fa</td><td><code>KFE-029_loadcases.csv</code></td><td><code>KFE-029_make_figures.py</code></td></tr>
+<tr><td>fig2: Governing-load hierarchy on the support on a logarithmic axis; the desig</td><td><code>KFE-029_hierarchy.csv</code></td><td><code>KFE-029_make_figures.py</code></td></tr>
+<tr><td>fig3: Leak-before-break of the 316LN structural jacket at 4 K; the critical fl</td><td><code>KFE-029_fracture.csv</code></td><td><code>KFE-029_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546746"><div class="t">High-Field Demountable Magnets for the Breeder</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546766"><div class="t">Disruptions and Runaway Electrons</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546453"><div class="t">The Physics De-Risking Register</div><div class="ln">Register</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546821</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.22</dd>
+    <dt>Title</dt><dd>Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Current, and Seismic Loads</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546821</b> · supersedes 10.5281/zenodo.22645838</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-029_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Current, and Seismic Loads. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546821</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1ladder","fig2hier","fig3frac"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable structural load-case ledger ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" case"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

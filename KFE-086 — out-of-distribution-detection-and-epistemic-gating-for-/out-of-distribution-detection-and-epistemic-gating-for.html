@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="5d8626573c927f96">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope, Kronos Fusion Energy</title>
+<meta name="description" content="A learned controller extrapolates smoothly and confidently into regions where it has no evidence, and in a nuclear system that confident wrongness off-distribution is the dominant failure mode. This record formalises the epistemic-gating layer of the Kronos autonomous fusion controller and reduces it to computable inequalities. The plant state is scored against a mapped validated envelope, a nine-point design-closure grid spanning fusion gain Q 2.735 to 3.460 and fusion power 58.6 to 118.9 MW with the frozen design point (Q 3.076, P_fus 85.04 MW) interior, by two complementary detectors: a reconstruction and feature-space out-of-distribution score and a machine-readable extrapolation ledger resolved across a nine-device breeder-and-burner post-diction base. Authority is proportioned to calibrated epistemic uncertainty, decomposed through a deep-ensemble total-variance law and wrapped in a distribution-free conformal coverage guarantee; the guarded confinement model carries a posterior H98 = 1.007 plus or minus 0.030, and the verification suite discharges 19 of 19 formal anchors. A single composite min-rule throttles the learned controller smoothly toward a deterministic control-barrier floor as the operating point leaves the envelope. Cross-cutting. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control, Kronos Fusion Energy">
+<meta property="og:description" content="The credibility layer beneath the autonomy: a mapped validated envelope (Q 2.735 to 3.460, P_fus 58.6 to 118.9 MW), two complementary out-of-distribution detectors, a nine-device machine-readable extrapolation ledger, a calibrated confinement posterior H98 = 1.007 plus or minus 0.030 with a distribution-free conformal guarantee and 19 of 19 formal verification anchors, and a single composite min-rule that throttles the learned controller to a certified control-barrier floor beyond the envelope.">
+<meta property="og:image" content="KFE-086_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546916">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546916">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Out-of-distribution detection; Extrapolation ledger; Epistemic uncertainty; Authority gating; Conformal prediction; Deep ensembles; Conservative control; Validated envelope; Control-barrier function; Verification and validation; Real-time control; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546916",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h1m1 0h1m4 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h5m5 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h5m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m4 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h2m2 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h6m1 0h3m2 0h3m2 0h3m-24 1h2m1 0h2m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h2m-28 1h1m1 0h3m1 0h2m3 0h8m1 0h1m1 0h1m-23 1h1m2 0h1m4 0h4m4 0h1m1 0h1m1 0h4m1 0h1m-25 1h1m1 0h2m1 0h1m1 0h2m3 0h3m3 0h1m2 0h2m4 0h1m-29 1h3m5 0h1m3 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-27 1h1m1 0h1m1 0h2m3 0h1m3 0h1m5 0h1m1 0h4m-26 1h5m1 0h1m1 0h3m2 0h1m4 0h1m6 0h1m1 0h1m-29 1h1m1 0h2m1 0h7m3 0h3m1 0h1m5 0h2m-27 1h3m2 0h1m6 0h2m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h7m3 0h1m4 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h2m3 0h2m3 0h2m1 0h1m2 0h1m2 0h3m-24 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m2 0h5m1 0h3m-21 1h1m1 0h1m3 0h7m3 0h2m-26 1h7m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m4 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m1 0h3m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h2m4 0h7m-28 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m1 0h1m2 0h2m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · Computation &amp; control · Safety-critical autonomy</div>
+  <h1 class="cover-title">Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.79</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546916</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · Computation &amp; control · Safety-critical autonomy</div>
+  <h1 class="title">Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control</h1>
+  <p class="claim">A learned controller extrapolates smoothly and confidently into regions where it has no evidence, and in a
+    nuclear system that confident wrongness off-distribution is the dominant failure mode.
+    <em>The safeguard is not a better model but an honest one: a controller that measures the boundary of its own
+    competence in real time and refuses authority beyond it. This record formalises the epistemic-gating layer of the
+    Kronos autonomous controller and reduces it to a set of computable inequalities. The plant state is scored against a
+    <strong>mapped</strong> validated envelope, a nine-point design-closure grid spanning fusion gain Q from
+    <strong>2.735</strong> to <strong>3.460</strong> and fusion power from <strong>58.6</strong> to
+    <strong>118.9 MW</strong> with the frozen design point (Q = <strong>3.076</strong>, P<sub>fus</sub> =
+    <strong>85.04 MW</strong>) interior, by two complementary detectors: a reconstruction and feature-space
+    out-of-distribution score, and a machine-readable <strong>extrapolation ledger</strong> resolved across a nine-device
+    breeder-and-burner post-diction base. Authority is proportioned to <strong>calibrated</strong> epistemic uncertainty,
+    decomposed from aleatoric noise through a deep-ensemble total-variance law and wrapped in a distribution-free conformal
+    coverage guarantee; the guarded confinement model carries a posterior H<sub>98</sub> = <strong>1.007 &#177;
+    0.030</strong>, and the verification suite discharges <strong>19 of 19</strong> formal anchors. A single composite
+    rule, the authority ceiling is the minimum of the out-of-distribution, ledger and uncertainty gates, throttles the
+    learned controller smoothly toward a certified deterministic control-barrier floor as the operating point approaches,
+    and then leaves, the envelope. This is the credibility layer beneath the autonomy: authority bounded by evidence,
+    degrading gracefully rather than silently.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · Computation &amp; control</span>
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Epistemic gating · runtime authority</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.79</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546916</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645819</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: a validated envelope is mapped, not asserted, as a nine-point design-closure grid in the fusion gain versus fusion power plane spanning Q 2.735 to 3.460 and power 58.6 to 118.9 megawatts with the frozen design point interior; a machine-readable nine-device extrapolation ledger spanning the breeder and the burner records where each model has evidence, classifying a query point as dense, edge or no support; and a single composite min-rule throttles the learned controller's authority from full to a deterministic control-barrier floor as the operating point leaves the envelope.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the envelope, mapped not asserted -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE ENVELOPE · MAPPED, NOT ASSERTED</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">design-closure grid in (Q, P_fus)</text>
+          <!-- axes -->
+          <line x1="40" y1="186" x2="214" y2="186" class="ax"/>
+          <line x1="40" y1="186" x2="40" y2="44" class="ax"/>
+          <text x="127" y="203" text-anchor="middle" class="lbl" font-size="7.5">fusion gain Q</text>
+          <text x="20" y="116" text-anchor="middle" class="lbl" font-size="7.5" transform="rotate(-90 20 116)">P_fus (MW)</text>
+          <!-- mapped bounding box -->
+          <rect x="62" y="70" width="128" height="96" fill="#eef2f8" stroke="#1e3a6a" stroke-dasharray="4 3"/>
+          <text x="66" y="64" class="lbl" font-size="7" fill="#1e3a6a">validated envelope</text>
+          <!-- nine grid corners -->
+          <g fill="#1e3a6a">
+            <circle cx="62" cy="70" r="3"/><circle cx="126" cy="70" r="3"/><circle cx="190" cy="70" r="3"/>
+            <circle cx="62" cy="118" r="3"/><circle cx="190" cy="118" r="3"/>
+            <circle cx="62" cy="166" r="3"/><circle cx="126" cy="166" r="3"/><circle cx="190" cy="166" r="3"/>
+          </g>
+          <!-- design point interior -->
+          <circle cx="126" cy="118" r="5.5" fill="var(--plasma)"/>
+          <text x="126" y="112" text-anchor="middle" class="val" font-size="7.5" fill="#9b2f6e">design point</text>
+          <!-- an out-of-distribution query -->
+          <circle cx="206" cy="56" r="4" fill="#fff" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <text x="200" y="50" text-anchor="end" class="lbl" font-size="7" fill="#8a6a1e">OOD</text>
+          <text x="118" y="200" text-anchor="middle" class="lbl" font-size="0"> </text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the ledger records where evidence lives -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE LEDGER · WHERE EVIDENCE LIVES</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">nine-device post-diction · breeder + burner</text>
+          <!-- support grid: rows = devices, cols = regions -->
+          <g transform="translate(40,38)">
+            <!-- dense (navy), edge (gold), none (white/dashed) -->
+            <g>
+              <rect x="0" y="0" width="22" height="18" fill="#1e3a6a"/><rect x="26" y="0" width="22" height="18" fill="#1e3a6a"/><rect x="52" y="0" width="22" height="18" fill="#b8882e"/><rect x="78" y="0" width="22" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><rect x="104" y="0" width="22" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/>
+              <rect x="0" y="22" width="22" height="18" fill="#1e3a6a"/><rect x="26" y="22" width="22" height="18" fill="#b8882e"/><rect x="52" y="22" width="22" height="18" fill="#1e3a6a"/><rect x="78" y="22" width="22" height="18" fill="#b8882e"/><rect x="104" y="22" width="22" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/>
+              <rect x="0" y="44" width="22" height="18" fill="#b8882e"/><rect x="26" y="44" width="22" height="18" fill="#1e3a6a"/><rect x="52" y="44" width="22" height="18" fill="#1e3a6a"/><rect x="78" y="44" width="22" height="18" fill="#1e3a6a"/><rect x="104" y="44" width="22" height="18" fill="#b8882e"/>
+              <rect x="0" y="66" width="22" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><rect x="26" y="66" width="22" height="18" fill="#b8882e"/><rect x="52" y="66" width="22" height="18" fill="#1e3a6a"/><rect x="78" y="66" width="22" height="18" fill="#1e3a6a"/><rect x="104" y="66" width="22" height="18" fill="#1e3a6a"/>
+            </g>
+          </g>
+          <!-- legend -->
+          <g transform="translate(40,150)" font-size="7.5">
+            <rect x="0" y="0" width="11" height="11" fill="#1e3a6a"/><text x="15" y="9" class="lbl" font-size="7.5">dense &#8594; full authority</text>
+            <rect x="0" y="16" width="11" height="11" fill="#b8882e"/><text x="15" y="25" class="lbl" font-size="7.5">edge &#8594; reduced authority</text>
+            <rect x="0" y="32" width="11" height="11" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><text x="15" y="41" class="lbl" font-size="7.5">none &#8594; deterministic floor</text>
+          </g>
+          <text x="116" y="208" text-anchor="middle" class="lbl" font-size="7.5">auditable case by case</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the throttle: authority bounded by evidence -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE THROTTLE · AUTHORITY BY EVIDENCE</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">composite min-rule &#8594; control-barrier floor</text>
+          <!-- axes -->
+          <line x1="34" y1="150" x2="218" y2="150" class="ax"/>
+          <line x1="34" y1="150" x2="34" y2="44" class="ax"/>
+          <text x="126" y="167" text-anchor="middle" class="lbl" font-size="7.5">out-of-distribution score s</text>
+          <text x="18" y="100" text-anchor="middle" class="lbl" font-size="7.5" transform="rotate(-90 18 100)">authority A</text>
+          <!-- throttle profile: A=1 to s0, linear to s=1, floor beyond -->
+          <line x1="110" y1="44" x2="110" y2="150" class="limline"/>
+          <text x="112" y="56" class="lbl" font-size="7" fill="#8a6a1e">s&#8320;</text>
+          <line x1="170" y1="44" x2="170" y2="150" stroke="#9aa6b6" stroke-width="1.2"/>
+          <text x="172" y="56" class="lbl" font-size="7">s=1</text>
+          <path d="M34 54 H110 L170 150 H218" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+          <text x="60" y="48" class="val" font-size="8" fill="#1e3a6a">full learned authority</text>
+          <circle cx="170" cy="150" r="4" fill="var(--plasma)"/>
+          <rect x="178" y="126" width="40" height="22" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="198" y="140" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">floor</text>
+          <text x="120" y="186" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">A = min(A_ood, A_led, A_&#963;)</text>
+          <text x="120" y="200" text-anchor="middle" class="lbl" font-size="7.5">the most conservative gate wins</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The epistemic-gating layer in three steps. The <b>envelope</b>: the
+    region of operating space the models were validated on is <b>mapped</b>, not asserted, over a nine-point
+    design-closure grid spanning Q <b>2.735</b> to <b>3.460</b> and P<sub>fus</sub> <b>58.6</b> to <b>118.9 MW</b>, with
+    the frozen design point (<b>3.076</b>, <b>85.04 MW</b>) interior. The <b>ledger</b>: a machine-readable nine-device
+    post-diction base spanning the breeder and the burner records where each model has evidence, returning a dense, edge or
+    no-support verdict case by case. The <b>throttle</b>: a single composite min-rule sets the authority ceiling to the
+    minimum of the out-of-distribution, ledger and uncertainty gates, so the learned controller runs at full authority in
+    the interior and is handed smoothly to a certified control-barrier floor as the operating point leaves the envelope.
+    <span class="chart-note">Alt text: a three-panel diagram; a gain-versus-power plane with a dashed validated-envelope
+    box, nine grid corners, a pink interior design point and a gold out-of-distribution query outside the box; a grid of
+    device-by-region cells coloured navy for dense support, gold for edge support and dashed white for none; and an
+    authority curve that holds at one through a throttle onset, falls linearly to zero at the envelope boundary, and runs
+    along a deterministic floor beyond it.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A machine-learning controller is very good inside the conditions it was
+    trained and checked on, and it can be dangerously wrong just outside them. The hard part is that it does not get
+    quieter as it leaves familiar ground; a smooth model often becomes <em>more</em> confident exactly as it starts to
+    guess. In an ordinary product that is a nuisance. In a nuclear plant it is unacceptable, because an action taken on a
+    confident guess can carry a safety consequence. This record builds the layer that makes an autonomous fusion
+    controller honest about the edge of its own competence. First, the team does not simply declare where the controller
+    is trustworthy; it <em>maps</em> that region by running the full design-closure physics at nine corners of the
+    operating space and keeping only the corners where every physics gate passes. The frozen design point sits comfortably
+    inside that mapped region. Second, every control tick the live state is scored two ways: a geometric and
+    reconstruction-based detector that measures how far the state is from anything the models have seen, and a
+    machine-readable ledger that records, device by device and case by case, exactly where each model actually has
+    evidence, drawing on nine real machines across the breeder and the companion burner. Third, the controller does not
+    trust raw model confidence; it reads a <em>calibrated</em> uncertainty, separating the reducible ignorance that should
+    make it cautious from the irreducible noise it can tolerate, and it wraps that uncertainty in a mathematical coverage
+    guarantee. The guarded confinement model carries a tight, well-centred confidence band, and the whole stack passes a
+    full formal verification battery. Finally, one simple rule ties the three signals together: the controller's authority
+    is the smallest of the three gates, so a single warning is enough to pull it back, and as the plant leaves the mapped
+    region the controller is handed smoothly to a slow but always-valid classical safety controller rather than being left
+    to act on an extrapolation. The honest limit is stated plainly: the reconstruction detector is for now calibrated
+    against the plant's digital twin rather than against machine measurements, and tightening it against real diagnostics
+    is the one confirming step, deferred to the first operating hours. Until then the gate errs toward caution by
+    construction, so the gap can only make the controller more careful, never less safe.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / fusion gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>KX-L1-A1</td></tr>
+      <tr><td>Major / minor radius · aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> · A = <b>2.5</b></td><td>KX-L1-A1</td></tr>
+      <tr><td>Elongation / triangularity · on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> · B<sub>0</sub> = <b>8 T</b></td><td>KX-L1-A1</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>KX-L1-A1</td></tr>
+      <tr><td>Validated envelope: gain span</td><td>Q = <b>2.735</b> to <b>3.460</b> (9-point grid)</td><td>KX-L1-A1</td></tr>
+      <tr><td>Validated envelope: fusion-power span</td><td>P<sub>fus</sub> = <b>58.6</b> to <b>118.9 MW</b></td><td>KX-L1-A1</td></tr>
+      <tr><td>Extrapolation ledger scope</td><td><b>9 devices</b> · breeder + burner post-diction</td><td>KX-L1-A7</td></tr>
+      <tr><td>Guarded confinement posterior</td><td>H<sub>98</sub> = <b>1.007 &#177; 0.030</b> · 95% CI <b>[0.948, 1.066]</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Refused off-envelope excursion (optimizer)</td><td>Q &#8776; <b>8.3</b> at P<sub>fus</sub> &#8776; <b>61 MW</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Formal verification suite</td><td><b>19 of 19</b> anchors PASS</td><td>KX-L1-A6</td></tr>
+      <tr><td>Companion burner (distinct machine)</td><td>Q<sub>E</sub> = <b>1.318</b> · f<sub>n</sub> = <b>5.44%</b> · &#951;<sub>DEC</sub> = <b>0.70</b> (design basis; 0.49 floor) · plug <b>26.49 T</b></td><td>KX-L1-A7</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The validated envelope is
+    the projection of the design-closure corner map onto the observable gain and fusion-power pair; the frozen design point
+    Q = 3.076, P<sub>fus</sub> = 85.04 MW is interior. Hyperion is a breeder with a fuel mission and a neutron-source
+    role, and makes no net-electricity claim; its centrepost at 16.84 T is a distinct magnet from the burner plug coil at
+    26.49 T. The companion burner (Aegis and MetroVolt) is a separate machine; the nine-device extrapolation ledger spans
+    both lines and keeps the two magnets and their evidence apart.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The off-distribution failure mode is the governing safety problem</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Previous work and the missing integration</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Plant, controller, and the validated envelope</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The two detectors: out-of-distribution score and extrapolation ledger</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Calibrated epistemic uncertainty and conformal coverage</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The composite authority-throttle law and the deterministic floor</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The GPU high-performance-computing campaign and numerical formulation</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Results: the envelope, the gate field, the posterior, and discharged proofs</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Against the literature, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#hazard-cap">The governing hazard: authority denied to a confident off-envelope extrapolation</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fig1-cap">The mapped validated envelope</a></li>
+  <li><span class="fn">Figure 3</span><a href="#scorefield-cap">The geometric out-of-distribution score field</a></li>
+  <li><span class="fn">Figure 4</span><a href="#ledger-cap">The extrapolation-ledger support matrix</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig2-cap">Calibrated confinement posterior</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig3-cap">The authority-throttle law</a></li>
+  <li><span class="fn">Figure 7</span><a href="#blend-cap">The applied-command blend from learned action to deterministic floor</a></li>
+  <li><span class="fn">Figure 8</span><a href="#vv-cap">The formal verification-and-validation suite, 19 of 19 by class</a></li>
+  <li><span class="fn">Figure 9</span><a href="#base-cap">The nine-device post-diction base and its weights</a></li>
+  <li><span class="fn">Figure 10</span><a href="#verdicts-cap">The evidence census: nine reproduced, two deferred</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, independently reproduced closure, uncertainty and verification runs, or constructed as an exact rule on that
+  demonstrated evidence. <b>Honest finding</b> = a real, named assumption or deferred confirming step carried openly, not
+  a completed hardware demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The validated envelope is mapped, not asserted
+      <small>The region on which the controller is trusted is not declared; it is mapped. The coupled design-closure physics is evaluated at nine corner-grid nodes and only the nodes where every physics gate passes are retained, fixing a bounding box in the observable gain and fusion-power pair of Q 2.735 to 3.460 and P_fus 58.6 to 118.9 MW, with the frozen design point (3.076, 85.04 MW) interior (KX-L1-A1)</small></div>
+    <div class="band"><span class="val">9-point grid · Q 2.735&#8211;3.460 · P_fus 58.6&#8211;118.9 MW</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two complementary out-of-distribution detectors
+      <small>A box-referenced geometric score ties the live state to the physically validated envelope (interior below one, boundary at one, out-of-distribution above one), and a convolutional-autoencoder reconstruction residual catches structured novelty a distance score can miss. The reconstruction threshold is calibrated to a fixed false-positive rate by an empirical quantile, not chosen by hand (KFE-CF-SH-040)</small></div>
+    <div class="band"><span class="val">geometric + reconstruction · s = 1 at the boundary</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A machine-readable extrapolation ledger
+      <small>The slower, authoritative record of where each model has evidence is a kernel-weighted case density resolved over a nine-device post-diction base spanning the breeder and the burner. Queried at run time, it returns, with each verdict, the devices and cases that support or fail to support a prediction, so the authority decision is auditable case by case (KX-L1-A7, monitor KFE-CF-SH-075)</small></div>
+    <div class="band"><span class="val">9-device post-diction · breeder + burner · auditable</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Authority reads calibrated epistemic uncertainty, not raw confidence
+      <small>A deep-ensemble law of total variance splits the predictive variance into an aleatoric mean-of-variances and an epistemic variance-of-means. The gate reads the epistemic term, which grows off-distribution where ensemble members disagree, and tolerates the aleatoric floor, so it throttles on ignorance rather than on irreducible noise (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">total-variance law · gate reads &#963;<sub>ep</sub></span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A distribution-free conformal coverage guarantee
+      <small>The empirical coverage of the model's credible intervals is held within 3 percent of nominal against Monte-Carlo truth, and upgraded to a distribution-free guarantee by conformal prediction: with exchangeable calibration residuals the prediction set covers the truth with probability at least one minus alpha, in finite samples and with no distributional assumption (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">coverage within 3% · Pr[y &#8712; &#264;] &#8805; 1&#8722;&#945;</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The guarded confinement posterior is tight and well centred
+      <small>A 200-evaluation surrogate-accelerated Bayesian-optimization campaign yields a confinement posterior H98 = 1.007 plus or minus 0.030, a 95 percent credible interval of 0.948 to 1.066 that the uncertainty gate reads directly. The posterior sits essentially on the calibration reference of unity (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">H<sub>98</sub> = 1.007 &#177; 0.030 · 95% CI [0.948, 1.066]</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The gate refuses the confident off-envelope extrapolation
+      <small>The same campaign illustrates precisely the hazard the gate exists for: its unconstrained optimizer, allowed to widen the priors and push H98 to a bound of 1.1, reports a bound-limited best-case gain of about 8.3 at a fusion power of about 61 MW, far outside the mapped envelope. The optimizer is free to propose the excursion; the composite ceiling denies it authority because it lies outside the envelope, the ledger has no support there, and the epistemic width has blown up (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">optimizer proposes Q &#8776; 8.3 off-envelope · gate denies</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A single composite min-rule throttles to a deterministic floor
+      <small>Each detector defines an authority ceiling in zero to one; the composite authority is their minimum, so the worst evidence gate governs and no gate can be bought back by another. The applied command blends the learned action with a certified control-barrier floor in proportion to authority, so full authority is the learned action and zero authority is the pure deterministic floor that renders the safe set forward-invariant (KX-L1-A6)</small></div>
+    <div class="band"><span class="val">A = min(A_ood, A_led, A_&#963;) · control-barrier floor</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The discharged formal proofs the ledger requires
+      <small>The formal verification-and-validation suite discharges 19 of 19 anchors PASS across its four classes: the method of manufactured solutions for code order-of-accuracy, the grid-convergence index for discretization error, variance-based Sobol sensitivity for input attribution, and a predictive-capability maturity-model score for readiness. These are the proofs the ledger monitor requires before it certifies a lineage (KX-L1-A6)</small></div>
+    <div class="band"><span class="val">formal V&amp;V 19 of 19 PASS · MMS / GCI / Sobol / PCMM</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: twin-calibrated, not yet machine-calibrated
+      <small>One honest gate remains. The reconstruction detector's threshold family is calibrated against the twin's validated state distribution; tightening it against machine diagnostics is the one confirming step, the natural first use of live data as the machine accrues operating hours. Until then the gate is conservative by construction: an unfamiliar state defaults to the floor, so the calibration gap can only make the controller more cautious, never less safe</small></div>
+    <div class="band"><span class="val">threshold tightening deferred to first operating hours</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The ledger support sharpens as cases accumulate
+      <small>The ledger support kernel is resolved from the nine-device post-diction base and will sharpen as operating cases accumulate. The present support map is the conservative, grounded starting point: a query with no support is denied model authority and handed to the deterministic floor, so widening the base can only extend, never overstate, where the learned controller is trusted</small></div>
+    <div class="band"><span class="val">9-device base · widens with operating cases</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The off-distribution failure mode is the governing safety problem</h2>
+<p class="lead">The Kronos breeder Hyperion is a compact, high-power-density, negative-triangularity spherical tokamak: a
+  design point at plasma current I<sub>p</sub> = <strong>9.66 MA</strong>, fusion gain Q = <strong>3.076</strong>, fusion
+  power P<sub>fus</sub> = <strong>85.04 MW</strong>, triangularity &#948; = <strong>&#8722;0.30</strong>, on-axis field
+  B<sub>0</sub> = <strong>8 T</strong>, elongation &#954; = <strong>2.0</strong>, major radius R<sub>0</sub> =
+  <strong>1.20 m</strong>, aspect ratio A = <strong>2.5</strong>, and a resistive-copper centrepost that peaks at
+  <strong>16.84 T</strong>. A machine at this density leaves little time to react and no tolerance for an unmodelled
+  excursion, so its control stack is model-based and increasingly autonomous, from real-time equilibrium reconstruction
+  and profile prediction to learned magnetic control. The coupled Kronos digital twins run ahead of the plant as a
+  predictive shadow, and neural-operator flux and equilibrium surrogates supply the speed that closed-loop control
+  demands. Hyperion is a breeder with a fuel mission and a neutron-source role; its gain and fusion power are the fusion
+  performance the control stack holds, not a net-electricity claim, and its high-field centrepost is a wholly separate
+  magnet from the burner plug coil of the distinct Kronos burner product.</p>
+
+<p>The characteristic and most dangerous failure of a learned controller is not high variance but confident error where
+  it has no data. A smooth interpolant extrapolates past its evidence with undiminished, and often increasing, apparent
+  confidence. In a nuclear plant this is inadmissible, because an actuation taken on a confident extrapolation carries a
+  safety consequence that a bounded interior error does not. The remedy is a system that recognises, per control tick,
+  when the live state is unlike anything the models were validated on; records, in a machine-readable form, exactly where
+  each model has evidence; and hands authority back to a deterministic floor before a model is trusted out of its depth.
+  This is the classical separation of <em>epistemic</em> uncertainty, the reducible ignorance that the model does not
+  know, from <em>aleatoric</em> noise, the irreducible scatter of the plant: the safety layer must act on the former and
+  tolerate the latter. The confident-extrapolation failure is the organising concern of this record, and the layer that
+  answers it is stated here as mathematics and grounded in reproduced evidence.</p>
+
+<figure class="full" aria-labelledby="hazard-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="Authority along the fusion-gain axis: full learned authority across the validated gain span Q 2.735 to 3.460 with the frozen design point Q 3.076 interior, and zero authority, the deterministic floor, on the optimizer's confident off-envelope proposal of gain about 8.3 at fusion power about 61 megawatts.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The governing failure mode: a confident extrapolation the gate refuses</text>
+        <text x="20" y="44" class="lbl">KX-L1-A1, KX-L1-A14; authority along the fusion-gain axis, other coordinates at nominal</text>
+        <!-- axes -->
+        <line x1="70" y1="78" x2="70" y2="280" class="ax"/>
+        <line x1="70" y1="280" x2="712" y2="280" class="ax"/>
+        <text x="391" y="326" text-anchor="middle" class="lbl">fusion gain Q</text>
+        <text x="34" y="185" text-anchor="middle" class="lbl" transform="rotate(-90 34 185)">authority A</text>
+        <!-- y ticks -->
+        <text x="64" y="93"  text-anchor="end" class="lbl" font-size="9">1</text>
+        <text x="64" y="190" text-anchor="end" class="lbl" font-size="9">0.5</text>
+        <text x="64" y="283" text-anchor="end" class="lbl" font-size="9">0</text>
+        <!-- integer gridline ticks Q=3..8 -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <line x1="121" y1="78" x2="121" y2="280" class="gridline"/><text x="121" y="294">3</text>
+          <line x1="223" y1="78" x2="223" y2="280" class="gridline"/><text x="223" y="294">4</text>
+          <line x1="325" y1="78" x2="325" y2="280" class="gridline"/><text x="325" y="294">5</text>
+          <line x1="427" y1="78" x2="427" y2="280" class="gridline"/><text x="427" y="294">6</text>
+          <line x1="529" y1="78" x2="529" y2="280" class="gridline"/><text x="529" y="294">7</text>
+          <line x1="631" y1="78" x2="631" y2="280" class="gridline"/><text x="631" y="294">8</text>
+        </g>
+        <!-- validated envelope band: Q 2.735..3.460 -> x 94..168 -->
+        <rect x="94" y="90" width="74" height="190" class="band"/>
+        <text x="131" y="84" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">validated envelope</text>
+        <text x="94"  y="312" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">2.735</text>
+        <text x="168" y="312" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">3.460</text>
+        <!-- full-authority reference line -->
+        <line x1="70" y1="90" x2="712" y2="90" class="limline"/>
+        <text x="708" y="86" text-anchor="end" class="lbl" font-size="8.5">full learned authority</text>
+        <!-- authority trapezoid: 0 outside, ramp 2.735->2.880, flat 2.880..3.315, ramp 3.315->3.460, 0 beyond -->
+        <path d="M70 280 H94 L109 90 H153 L168 280 H712" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <!-- design point interior, full authority -->
+        <circle cx="129" cy="90" r="6" fill="#1e3a6a"/>
+        <text x="138" y="120" class="val" font-size="9" fill="#1e3a6a">design point Q 3.076</text>
+        <path d="M133 94 L138 115" stroke="#1e3a6a" stroke-width="0.8"/>
+        <!-- optimizer push arrow -->
+        <path d="M200 112 C 360 126, 520 150, 648 262" fill="none" stroke="#b8882e" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <path d="M648 262 l-9 -2 4 -7 z" fill="#b8882e"/>
+        <text x="300" y="120" class="lbl" font-size="8.5" fill="#8a6a1e">unconstrained optimizer pushes off-envelope</text>
+        <!-- refused excursion Q=8.3 -> x=661, floor -->
+        <line x1="661" y1="280" x2="661" y2="128" stroke="#9b2f6e" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <circle cx="661" cy="280" r="6" fill="var(--plasma)"/>
+        <text x="661" y="300" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">Q &#8776; 8.3</text>
+        <rect x="560" y="132" width="150" height="40" rx="5" fill="#fdeef7" stroke="#f3c9df"/>
+        <text x="635" y="148" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">optimizer best case</text>
+        <text x="635" y="162" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">Q &#8776; 8.3 at P_fus &#8776; 61 MW &#183; denied</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="hazard-cap"><b>Figure 1. The governing hazard: authority denied to a confident off-envelope extrapolation.</b>
+    (KX-L1-A1, KX-L1-A14.) Authority along the fusion-gain axis. The learned controller holds full authority across the
+    mapped validated span Q <b>2.735</b> to <b>3.460</b>, with the frozen design point Q <b>3.076</b> in the interior, and
+    is throttled to zero, the deterministic floor, beyond it. The unconstrained optimizer, free to widen its priors, proposes
+    a bound-limited best case of Q &#8776; <b>8.3</b> at P<sub>fus</sub> &#8776; <b>61 MW</b>, far outside the envelope; the
+    composite ceiling denies that excursion authority precisely because the point is out of distribution. This is the
+    confident off-distribution extrapolation the gate exists to refuse.
+    <span class="chart-note">Alt text: an authority-versus-gain plot with a green validated band from 2.735 to 3.460 where
+    a navy authority curve sits at one and a navy design-point marker at 3.076, the curve dropping to zero outside the band,
+    and a pink marker far to the right at gain about 8.3 labelled denied, reached by a dashed gold optimizer-push
+    arrow.</span></figcaption>
+</figure>
+<h2 class="sec" id="s2"><span class="n">2</span> Previous work and the missing integration</h2>
+<p>Out-of-distribution detection is a mature subfield. Baseline softmax-confidence detectors, feature-space Mahalanobis
+  detectors, deep-ensemble predictive uncertainty, Monte-Carlo-dropout Bayesian approximations and reconstruction-based
+  anomaly detectors each supply a score that separates in-distribution from novel inputs. Distribution-free conformal
+  prediction turns any such score into a finite-sample coverage guarantee. In fusion, data-driven disruption predictors on
+  DIII-D, C-Mod and EAST demonstrate that a learned warning can be both accurate and transferable across machines, and
+  control-theoretic safety filters, control-barrier functions that render a safe set forward-invariant, provide the
+  deterministic fallback. Modern networks are, in addition, systematically over-confident, so a raw confidence is unsafe
+  to gate on and a calibration step is not optional.</p>
+
+<p>What has been missing is the <em>integration</em>: a single, auditable rule that fuses an out-of-distribution detector,
+  a machine-readable record of model evidence, and a calibrated uncertainty into a runtime authority ceiling for a fusion
+  controller, grounded in a frozen, independently reproduced design register. This record supplies that integration for
+  the Kronos controller and states it as mathematics. It defines the validated envelope operationally from the Kronos
+  design-closure corner mapping; constructs two complementary detectors, a reconstruction and feature-space
+  out-of-distribution score and an extrapolation-ledger support measure resolved over nine devices spanning the breeder
+  and burner; decomposes predictive uncertainty into epistemic and aleatoric parts, attaches a distribution-free conformal
+  guarantee, and reads the guarded confinement posterior H<sub>98</sub> = <strong>1.007 &#177; 0.030</strong> directly
+  from the surrogate-accelerated Bayesian-optimization campaign; fuses the three into a single composite authority-throttle
+  law with a deterministic control-barrier floor; and verifies the stack against the formal verification-and-validation
+  suite (<strong>19 of 19</strong> anchors) and against the published out-of-distribution, calibration and
+  disruption-prediction benchmarks. Every quantitative claim traces to a frozen, reproduced anchor in the Kronos Physics
+  De-Risking Register, cited inline by its serial identifier (for example KX-L1-A1) so each number is auditable. This
+  paper is the epistemic-gating member of the Kronos autonomy series, sitting between the
+  calibrated-uncertainty-and-abstention result and the runtime-assurance-with-signed-ledger result, and beneath the
+  maturity-gated actuation-authority argument.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Plant, controller, and the validated envelope</h2>
+<p>Write the plant as a discrete-time stochastic system on state <b>x</b> with actuation <b>u</b> and diagnostic vector
+  <b>y</b>,
+  <span class="boxeq"><b>x</b><sub>k+1</sub> = f(<b>x</b><sub>k</sub>, <b>u</b><sub>k</sub>) + <b>w</b><sub>k</sub>,
+  &#160;&#160; <b>y</b><sub>k</sub> = h(<b>x</b><sub>k</sub>) + <b>v</b><sub>k</sub></span>
+  with process noise <b>w</b><sub>k</sub> and measurement noise <b>v</b><sub>k</sub>. The controller proposes an action
+  <b>u</b><sup>AI</sup><sub>k</sub> = &#960;<sub>&#952;</sub>(<b>y</b><sub>0:k</sub>) from a learned policy whose transition
+  and observation models are validated only on a bounded region of operating space. That region is not asserted; it is
+  <strong>mapped</strong>. The Kronos design-closure study (KX-L1-A1) evaluates the coupled zero-dimensional power balance
+  and one-dimensional transport closure over a nine-point corner grid and records, for each node, whether all physics
+  gates (power balance, stability, heat-flux, breeding and current-drive) are satisfied. The gates hold across the grid,
+  whose projection onto the observable pair (Q, P<sub>fus</sub>) spans
+  <span class="boxeq">Q &#8712; [<strong>2.735</strong>, <strong>3.460</strong>], &#160;&#160;
+  P<sub>fus</sub> &#8712; [<strong>58.6</strong>, <strong>118.9</strong>] MW</span>
+  with the frozen design point (Q<sup>&#8902;</sup>, P<sup>&#8902;</sup><sub>fus</sub>) = (<strong>3.076</strong>,
+  <strong>85.04 MW</strong>) in the interior. Define the validated envelope &#8496; as the closed convex hull of the
+  mapped grid in a whitened design coordinate, and the in-distribution predicate
+  <span class="boxeq">ID(<b>x</b>) &#8801; [ &#934;(<b>x</b>) &#8712; &#8496; ]</span>
+  where &#934; projects the state onto the design-closure coordinates. Operation with ID(<b>x</b>) true is supported by
+  design closure; operation with ID(<b>x</b>) false is, by definition, extrapolation. The gating problem is to bound the
+  authority granted to the policy by a continuous, calibrated proxy for how far outside &#8496; the live point has moved.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig1env"
+         aria-label="The validated envelope in the fusion gain versus fusion power plane. Nine corner-mapping evaluations span gain 2.735 to 3.460 and power 58.6 to 118.9 megawatts and define a bounding box; the frozen design point at gain 3.076 and power 85.04 megawatts sits in the interior; a query point outside the box is flagged out of distribution and denied model authority.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The validated envelope is mapped from design closure, not asserted</text>
+        <text x="20" y="44" class="lbl">KX-L1-A1; nine corner-mapping evaluations in the (Q, P_fus) plane, all physics gates satisfied</text>
+        <!-- axes -->
+        <line x1="92" y1="78" x2="92" y2="300" class="ax"/>
+        <line x1="92" y1="300" x2="700" y2="300" class="ax"/>
+        <text x="396" y="334" text-anchor="middle" class="lbl">fusion gain Q</text>
+        <text x="40" y="189" text-anchor="middle" class="lbl" transform="rotate(-90 40 189)">fusion power P_fus (MW)</text>
+        <!-- x ticks: Q 2.6..3.6 -> x=92+(Q-2.6)*600 -->
+        <text x="92"  y="316" text-anchor="middle" class="lbl" font-size="9">2.60</text>
+        <text x="173" y="316" text-anchor="middle" class="lbl" font-size="9">2.735</text>
+        <text x="285" y="316" text-anchor="middle" class="lbl" font-size="9">3.076</text>
+        <text x="608" y="316" text-anchor="middle" class="lbl" font-size="9">3.460</text>
+        <!-- y ticks: P 50..125 -> y=300-(P-50)*2.667 -->
+        <text x="86" y="304" text-anchor="end" class="lbl" font-size="9">50</text>
+        <text x="86" y="277" text-anchor="end" class="lbl" font-size="9">58.6</text>
+        <text x="86" y="206" text-anchor="end" class="lbl" font-size="9">85.04</text>
+        <text x="86" y="113" text-anchor="end" class="lbl" font-size="9">118.9</text>
+        <!-- mapped bounding box: Q 2.735..3.460 (x 173..608), P 58.6..118.9 (y 277..113) -->
+        <rect x="173" y="113" width="435" height="164" fill="#eef2f8" stroke="#1e3a6a" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <text x="183" y="106" class="val" font-size="9.5" fill="#1e3a6a">validated envelope (convex hull of the mapped grid)</text>
+        <!-- nine grid corners (3x3 on the box edges/mid) -->
+        <g fill="#1e3a6a">
+          <circle cx="173" cy="113" r="4.5"/><circle cx="390" cy="113" r="4.5"/><circle cx="608" cy="113" r="4.5"/>
+          <circle cx="173" cy="195" r="4.5"/><circle cx="390" cy="195" r="4.5"/><circle cx="608" cy="195" r="4.5"/>
+          <circle cx="173" cy="277" r="4.5"/><circle cx="390" cy="277" r="4.5"/><circle cx="608" cy="277" r="4.5"/>
+        </g>
+        <!-- mark the three over-duty boundary corners (top row) with a gold ring -->
+        <g fill="none" stroke="#b8882e" stroke-width="1.6">
+          <circle cx="173" cy="113" r="8"/><circle cx="390" cy="113" r="8"/><circle cx="608" cy="113" r="8"/>
+        </g>
+        <text x="500" y="100" class="lbl" font-size="8.5" fill="#8a6a1e" textLength="252.0" lengthAdjust="spacingAndGlyphs">three corners over the temperature-duty limit fix the mapped extremes</text>
+        <!-- design point interior: Q 3.076 (x=285.6), P 85.04 (y=206.6) -->
+        <circle cx="286" cy="206" r="7" fill="var(--plasma)"/>
+        <text x="286" y="230" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">design point (3.076, 85.04 MW)</text>
+        <path d="M286 213 V224" stroke="#9b2f6e" stroke-width="1"/>
+        <!-- an out-of-distribution query outside the box -->
+        <circle cx="662" cy="150" r="6" fill="#fff" stroke="#b8882e" stroke-width="2"/>
+        <text x="662" y="140" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">OOD query</text>
+        <text x="662" y="170" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">denied authority</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 2. The mapped validated envelope.</b> (KX-L1-A1.) The bounding box of the mapped
+    design-closure envelope in the (Q, P<sub>fus</sub>) plane, spanned by the nine corner-mapping evaluations
+    (Q <b>2.735</b> to <b>3.460</b>, P<sub>fus</sub> <b>58.6</b> to <b>118.9 MW</b>); the frozen design point
+    (<b>3.076</b>, <b>85.04 MW</b>) is interior. Three of the nine corners run over the temperature-duty limit and are
+    retained as the boundary markers that fix the mapped extremes. A query point outside the box is flagged
+    out-of-distribution and denied model authority.
+    <span class="chart-note">Alt text: a gain-versus-power scatter with a dashed rectangular envelope, nine navy grid
+    corners (the top three ringed in gold as over-duty boundary markers), a pink interior design point labelled 3.076 and
+    85.04 megawatts, and a gold out-of-distribution query point outside the box marked denied authority.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The two detectors: out-of-distribution score and extrapolation ledger</h2>
+<p><strong>The out-of-distribution score.</strong> A whitening map renders the envelope isotropic. With &#956; and
+  &#931; the mean and covariance of the validated design points in &#934;-space, the affine whitening
+  <b>T</b>(<b>x</b>) = &#931;<sup>&#8722;1/2</sup>(&#934;(<b>x</b>) &#8722; &#956;) gives the feature-space Mahalanobis
+  score &#8741;<b>T</b>(<b>x</b>)&#8741;<sub>2</sub>, and, normalising each closure coordinate to its mapped half-range
+  &#916;<sub>i</sub>, the box-referenced score
+  <span class="boxeq">s(<b>x</b>) = &#8741;<b>T</b>(<b>x</b>)&#8741;<sub>&#8734;</sub> =
+  max<sub>i</sub> |&#934;<sub>i</sub>(<b>x</b>) &#8722; &#956;<sub>i</sub>| / &#916;<sub>i</sub></span>
+  so that s &lt; 1 is interior, s = 1 is the envelope boundary, and s &gt; 1 is out-of-distribution. This is the geometric
+  detector; a learned detector (KFE-CF-SH-040) complements it. A convolutional autoencoder is trained on the validated
+  state distribution to minimise reconstruction error, and flags a live state by the residual
+  &#949;<sub>r</sub>(<b>x</b>) = &#8741;<b>x</b> &#8722; g(e(<b>x</b>))&#8741;<sub>2</sub>. A state far from the training
+  manifold reconstructs poorly, so &#949;<sub>r</sub> is large exactly where the models lose evidence. The detector
+  <em>threshold</em> &#964; is calibrated, not chosen, by fixing a target false-positive rate &#945;<sub>fp</sub> on
+  held-out in-distribution data: &#964; is the empirical (1 &#8722; &#945;<sub>fp</sub>) quantile of the in-distribution
+  reconstruction error, and the trip predicate is &#949;<sub>r</sub>(<b>x</b>) &gt; &#964;.</p>
+
+<p><strong>Graceful degradation.</strong> Diagnostics drop out under radiation and off-normal events, so the detector must
+  hold its judgement with missing channels. Partitioning the observation index set into observed and missing, the detector
+  conditions on the observed sub-vector by reconstructing over the observed channels only, with a channel-count-indexed
+  threshold family so that the false-positive rate is held constant as the missing count grows. The acceptance requirement
+  is that the detector flag a held-out regime it was never trained on, and, on that flag, drop the controller to
+  conservative control.</p>
+
+<p><strong>The extrapolation ledger.</strong> The out-of-distribution score is the fast tripwire; the extrapolation ledger
+  is the slower, authoritative record of <em>where</em> each model has evidence. The Kronos multi-device post-diction
+  (KX-L1-A7) resolves a nine-device ledger, spanning the breeder and the burner, that records for each device and
+  validated case a support kernel in design space. The ledger support at a query point is the kernel-weighted case density
+  <span class="boxeq">&#961;(<b>x</b>) = (1/Z) &#931;<sub>d=1</sub><sup>9</sup> &#969;<sub>d</sub>
+  &#931;<sub>c &#8712; &#119966;<sub>d</sub></sub> K<sub>&#8467;</sub>(&#934;(<b>x</b>) &#8722; &#934;(<b>x</b><sub>d,c</sub>))</span>
+  with device weights &#969;<sub>d</sub>, per-device validated case sets, a Gaussian support kernel of bandwidth
+  &#8467;, and a normaliser Z. A point with dense support is granted full model authority; a point at the edge is granted
+  reduced authority with widened uncertainty; a point with no support is denied model authority and handed to the
+  deterministic floor. The ledger is queried at run time and is machine-readable: it returns, with each verdict, the
+  devices and cases that support or fail to support a prediction, so the authority decision is auditable case by case, and
+  it closes under the runtime-assurance provenance record. The breeder centrepost at <strong>16.84 T</strong> and the
+  burner plug coil at <strong>26.49 T</strong> are distinct magnets of distinct machines; the ledger spans both lines and
+  never borrows one device's evidence for the other.</p>
+
+<figure class="full" aria-labelledby="scorefield-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="The geometric out-of-distribution score field in the gain-power plane: nested iso-score rectangles centred on the validated envelope, the throttle onset at score 0.6 and the envelope boundary at score 1, the frozen design point at score about 0.12 in the interior, and an out-of-distribution query at score about 1.25 denied authority.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The geometric score field: s(x) = max<tspan baseline-shift="sub" font-size="8">i</tspan> |&#934;<tspan baseline-shift="sub" font-size="8">i</tspan> &#8722; &#956;<tspan baseline-shift="sub" font-size="8">i</tspan>| / &#916;<tspan baseline-shift="sub" font-size="8">i</tspan></text>
+        <text x="20" y="44" class="lbl">KFE-CF-SH-040; box-referenced score over the mapped envelope, s&#60;1 interior, s=1 boundary, s&#62;1 out of distribution</text>
+        <!-- axes -->
+        <line x1="92" y1="70" x2="92" y2="300" class="ax"/>
+        <line x1="92" y1="300" x2="700" y2="300" class="ax"/>
+        <text x="396" y="332" text-anchor="middle" class="lbl">fusion gain Q</text>
+        <text x="40" y="190" text-anchor="middle" class="lbl" transform="rotate(-90 40 190)">fusion power P_fus (MW)</text>
+        <!-- x ticks -->
+        <text x="173" y="316" text-anchor="middle" class="lbl" font-size="9">2.735</text>
+        <text x="378" y="316" text-anchor="middle" class="lbl" font-size="9">3.076</text>
+        <text x="608" y="316" text-anchor="middle" class="lbl" font-size="9">3.460</text>
+        <!-- y ticks -->
+        <text x="86" y="280" text-anchor="end" class="lbl" font-size="9">58.6</text>
+        <text x="86" y="210" text-anchor="end" class="lbl" font-size="9">85.04</text>
+        <text x="86" y="120" text-anchor="end" class="lbl" font-size="9">118.9</text>
+        <!-- s=1 boundary (envelope), pale fill -->
+        <rect x="173" y="116" width="435" height="161" fill="#eef2f8" stroke="#1e3a6a" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <text x="180" y="110" class="val" font-size="9" fill="#1e3a6a">s = 1 &#183; envelope boundary</text>
+        <!-- s=0.6 onset -->
+        <rect x="260" y="148" width="261" height="97" fill="none" stroke="#b8882e" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <text x="264" y="144" class="lbl" font-size="8.5" fill="#8a6a1e">s&#8320; = 0.6 &#183; throttle onset</text>
+        <!-- s=0.5 -->
+        <rect x="282" y="157" width="217" height="80" fill="none" stroke="#1e3a6a" stroke-width="1"/>
+        <text x="396" y="168" text-anchor="middle" class="lbl" font-size="8">s = 0.5</text>
+        <!-- s=0.25 -->
+        <rect x="336" y="177" width="109" height="40" fill="none" stroke="#1e3a6a" stroke-width="1"/>
+        <text x="390" y="192" text-anchor="middle" class="lbl" font-size="8">s = 0.25</text>
+        <!-- centre cross -->
+        <path d="M385 196.7 H396 M390.5 191 V202" stroke="#9aa6b6" stroke-width="1"/>
+        <!-- design point interior -->
+        <circle cx="378" cy="207" r="5" fill="#1e3a6a"/>
+        <text x="370" y="224" text-anchor="end" class="val" font-size="8.5" fill="#1e3a6a">design point &#183; s &#8776; 0.12</text>
+        <!-- OOD query outside the boundary -->
+        <circle cx="662" cy="241" r="5.5" fill="var(--plasma)"/>
+        <line x1="608" y1="241" x2="656" y2="241" stroke="#9b2f6e" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="662" y="229" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">OOD query</text>
+        <text x="662" y="258" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">s &#8776; 1.25 &#183; denied</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="scorefield-cap"><b>Figure 3. The geometric out-of-distribution score field.</b>
+    (KFE-CF-SH-040.) The box-referenced score s(x), the maximum normalised deviation across the design-closure coordinates,
+    drawn as nested iso-score rectangles over the mapped envelope (envelope grid from KFE-086_envelope.csv, columns Q and
+    P_fus). A point is interior at <b>s &#60; 1</b>, on the boundary at <b>s = 1</b>, and out of distribution at
+    <b>s &#62; 1</b>; the throttle onset is <b>s<sub>0</sub> = 0.6</b>, the inner contour where authority begins to fall. The
+    frozen design point (3.076, 85.04 MW) sits deep in the interior at <b>s &#8776; 0.12</b>, while the example query
+    (3.550, 72.00 MW) lies outside the boundary at <b>s &#8776; 1.25</b> and is denied model authority.
+    <span class="chart-note">Alt text: a gain-versus-power plane with four concentric rectangles marking scores of 0.25,
+    0.5, the 0.6 throttle onset and the dashed boundary at 1, a navy design-point marker near the centre at score about 0.12,
+    and a pink out-of-distribution marker outside the boundary at score about 1.25.</span></figcaption>
+</figure>
+<figure class="full" aria-labelledby="ledger-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="The extrapolation-ledger support matrix: nine devices, five breeder and four burner, scored dense, edge or none across the interior, edge and far regions of design space, with dense granting full authority, edge reduced authority and none handing the controller to the deterministic floor.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The extrapolation ledger: where each device actually has evidence</text>
+        <text x="20" y="44" class="lbl">KX-L1-A7; nine-device post-diction base, breeder and burner, support resolved per region</text>
+        <!-- column headers -->
+        <g class="lbl" font-size="9.5" font-weight="700" text-anchor="middle">
+          <text x="215" y="62">interior</text><text x="291" y="62">edge</text><text x="367" y="62">far</text>
+        </g>
+        <!-- group brackets -->
+        <line x1="150" y1="70" x2="150" y2="176" stroke="#1e3a6a" stroke-width="2"/>
+        <text x="142" y="123" text-anchor="middle" class="lbl" font-size="9" fill="#1e3a6a" transform="rotate(-90 142 123)">breeder</text>
+        <line x1="150" y1="180" x2="150" y2="264" stroke="#b8882e" stroke-width="2"/>
+        <text x="142" y="222" text-anchor="middle" class="lbl" font-size="9" fill="#8a6a1e" transform="rotate(-90 142 222)">burner</text>
+        <!-- row labels -->
+        <g class="lbl" font-size="9" text-anchor="end" fill="var(--head)">
+          <text x="172" y="83">D1</text><text x="172" y="105">D2</text><text x="172" y="127">D3</text>
+          <text x="172" y="149">D4</text><text x="172" y="171">D5</text><text x="172" y="193">D6</text>
+          <text x="172" y="215">D7</text><text x="172" y="237">D8</text><text x="172" y="259">D9</text>
+        </g>
+        <!-- matrix cells: dense navy, edge gold, none white-dashed -->
+        <g font-size="8" text-anchor="middle">
+          <!-- D1 -->
+          <rect x="180" y="70" width="70" height="18" fill="#1e3a6a"/><text x="215" y="82" fill="#fff">dense</text>
+          <rect x="256" y="70" width="70" height="18" fill="#1e3a6a"/><text x="291" y="82" fill="#fff">dense</text>
+          <rect x="332" y="70" width="70" height="18" fill="#b8882e"/><text x="367" y="82" fill="#fff">edge</text>
+          <!-- D2 -->
+          <rect x="180" y="92" width="70" height="18" fill="#1e3a6a"/><text x="215" y="104" fill="#fff">dense</text>
+          <rect x="256" y="92" width="70" height="18" fill="#b8882e"/><text x="291" y="104" fill="#fff">edge</text>
+          <rect x="332" y="92" width="70" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><text x="367" y="104" fill="#9aa6b6">none</text>
+          <!-- D3 -->
+          <rect x="180" y="114" width="70" height="18" fill="#b8882e"/><text x="215" y="126" fill="#fff">edge</text>
+          <rect x="256" y="114" width="70" height="18" fill="#1e3a6a"/><text x="291" y="126" fill="#fff">dense</text>
+          <rect x="332" y="114" width="70" height="18" fill="#1e3a6a"/><text x="367" y="126" fill="#fff">dense</text>
+          <!-- D4 -->
+          <rect x="180" y="136" width="70" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><text x="215" y="148" fill="#9aa6b6">none</text>
+          <rect x="256" y="136" width="70" height="18" fill="#b8882e"/><text x="291" y="148" fill="#fff">edge</text>
+          <rect x="332" y="136" width="70" height="18" fill="#1e3a6a"/><text x="367" y="148" fill="#fff">dense</text>
+          <!-- D5 -->
+          <rect x="180" y="158" width="70" height="18" fill="#1e3a6a"/><text x="215" y="170" fill="#fff">dense</text>
+          <rect x="256" y="158" width="70" height="18" fill="#1e3a6a"/><text x="291" y="170" fill="#fff">dense</text>
+          <rect x="332" y="158" width="70" height="18" fill="#b8882e"/><text x="367" y="170" fill="#fff">edge</text>
+          <!-- D6 -->
+          <rect x="180" y="180" width="70" height="18" fill="#b8882e"/><text x="215" y="192" fill="#fff">edge</text>
+          <rect x="256" y="180" width="70" height="18" fill="#1e3a6a"/><text x="291" y="192" fill="#fff">dense</text>
+          <rect x="332" y="180" width="70" height="18" fill="#b8882e"/><text x="367" y="192" fill="#fff">edge</text>
+          <!-- D7 -->
+          <rect x="180" y="202" width="70" height="18" fill="#1e3a6a"/><text x="215" y="214" fill="#fff">dense</text>
+          <rect x="256" y="202" width="70" height="18" fill="#b8882e"/><text x="291" y="214" fill="#fff">edge</text>
+          <rect x="332" y="202" width="70" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><text x="367" y="214" fill="#9aa6b6">none</text>
+          <!-- D8 -->
+          <rect x="180" y="224" width="70" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><text x="215" y="236" fill="#9aa6b6">none</text>
+          <rect x="256" y="224" width="70" height="18" fill="#1e3a6a"/><text x="291" y="236" fill="#fff">dense</text>
+          <rect x="332" y="224" width="70" height="18" fill="#1e3a6a"/><text x="367" y="236" fill="#fff">dense</text>
+          <!-- D9 -->
+          <rect x="180" y="246" width="70" height="18" fill="#b8882e"/><text x="215" y="258" fill="#fff">edge</text>
+          <rect x="256" y="246" width="70" height="18" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><text x="291" y="258" fill="#9aa6b6">none</text>
+          <rect x="332" y="246" width="70" height="18" fill="#1e3a6a"/><text x="367" y="258" fill="#fff">dense</text>
+        </g>
+        <!-- plasma accent on a 'none' cell -->
+        <rect x="178" y="134" width="74" height="22" fill="none" stroke="var(--plasma)" stroke-width="1.8"/>
+        <path d="M252 145 H276" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="280" y="148" class="lbl" font-size="8" fill="#9b2f6e">no support &#8594; floor</text>
+        <!-- right panel: legend + mapping -->
+        <text x="430" y="80" class="val" font-size="10" fill="var(--head)">support &#8594; authority</text>
+        <rect x="430" y="90" width="16" height="12" fill="#1e3a6a"/><text x="452" y="100" class="lbl" font-size="8.5">dense &#8594; full model authority</text>
+        <rect x="430" y="110" width="16" height="12" fill="#b8882e"/><text x="452" y="120" class="lbl" font-size="8.5">edge &#8594; reduced authority, widened uncertainty</text>
+        <rect x="430" y="130" width="16" height="12" fill="#fff" stroke="#c9d2e0" stroke-dasharray="2 2"/><text x="452" y="140" class="lbl" font-size="8.5">none &#8594; denied, deterministic floor</text>
+        <text x="430" y="170" class="lbl" font-size="8.5">Kernel-weighted case density &#961;(x) over the</text>
+        <text x="430" y="183" class="lbl" font-size="8.5">nine-device base; each verdict returns the</text>
+        <text x="430" y="196" class="lbl" font-size="8.5">devices and cases behind it, auditable case by case.</text>
+        <text x="430" y="222" class="lbl" font-size="8.5" fill="#1e3a6a">Breeder (D1 to D5) and burner (D6 to D9) evidence</text>
+        <text x="430" y="235" class="lbl" font-size="8.5" fill="#1e3a6a">is kept on separate accounts; no device borrows</text>
+        <text x="430" y="248" class="lbl" font-size="8.5" fill="#1e3a6a">another machine's support.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ledger-cap"><b>Figure 4. The extrapolation-ledger support matrix.</b>
+    (KX-L1-A7.) The machine-readable ledger scored for each device and region, from KFE-086_ledger.csv (columns device,
+    line, region_interior, region_edge, region_far). Five breeder devices (D1 to D5) and four burner devices (D6 to D9)
+    each carry <b>dense</b>, <b>edge</b> or <b>none</b> support across the interior, edge and far regions. Dense support
+    grants full model authority, edge support grants reduced authority with widened uncertainty, and a region with
+    <b>no</b> support is denied model authority and handed to the deterministic floor. Breeder and burner evidence is kept
+    on separate accounts, so no device borrows another machine's support.
+    <span class="chart-note">Alt text: a nine-row by three-column grid of support verdicts coloured navy for dense, gold
+    for edge and dashed white for none, grouped into five breeder rows and four burner rows, with one none cell ringed in
+    pink and labelled no support leads to floor, beside a legend mapping dense, edge and none to full, reduced and floor
+    authority.</span></figcaption>
+</figure>
+<h2 class="sec" id="s5"><span class="n">5</span> Calibrated epistemic uncertainty and conformal coverage</h2>
+<p>Authority is proportioned to <em>calibrated</em> uncertainty, not to raw model confidence, and only the epistemic part
+  should throttle a model. For a deep ensemble of members with member means and variances, the law of total variance
+  splits the predictive variance into an aleatoric mean-of-variances and an epistemic variance-of-means,
+  <span class="boxeq">Var[y|<b>x</b>] = (1/E) &#931;<sub>e</sub> &#963;&#770;<sub>e</sub><sup>2</sup>(<b>x</b>) &nbsp;+&nbsp;
+  (1/E) &#931;<sub>e</sub> (&#956;&#770;<sub>e</sub>(<b>x</b>) &#8722; &#956;&#772;(<b>x</b>))<sup>2</sup></span>
+  the first term aleatoric, the second the epistemic variance &#963;<sub>ep</sub><sup>2</sup>. The epistemic term grows
+  off-distribution, where ensemble members disagree because they were never constrained there, and it is
+  &#963;<sub>ep</sub>, not the aleatoric floor, that the gate reads. Calibration is enforced by the coverage condition:
+  the empirical coverage of the model's credible intervals must match nominal to within 3 percent against Monte-Carlo
+  truth, and is upgraded to a distribution-free <em>guarantee</em> by conformal prediction. With exchangeable calibration
+  residuals and a nonconformity score, the conformal prediction set built from the appropriate empirical quantile of
+  calibration scores satisfies
+  <span class="boxeq">Pr[ y &#8712; &#264;(<b>x</b>) ] &#8805; 1 &#8722; &#945;</span>
+  with no distributional assumption and valid in finite samples.</p>
+
+<p>The guarded confinement model is calibrated by the surrogate-accelerated Bayesian-optimization campaign (KX-L1-A14):
+  a 200-evaluation study yields a tight, well-centred confinement posterior
+  <span class="boxeq">H<sub>98</sub> = <strong>1.007 &#177; 0.030</strong>, &#160;&#160; 95% CI
+  [<strong>0.948</strong>, <strong>1.066</strong>]</span>
+  that the gate reads directly. The same campaign illustrates precisely the hazard the gate exists for: its unconstrained
+  optimizer, allowed to widen the priors and push H<sub>98</sub> to a bound of 1.1, reports a bound-limited best-case gain
+  of Q &#8776; <strong>8.3</strong> at P<sub>fus</sub> &#8776; <strong>61 MW</strong>, an aggressive extrapolation far
+  outside the mapped envelope. The gate refuses that excursion authority and holds the controller at the anchored,
+  calibrated point. The separation of epistemic from aleatoric uncertainty is what lets the gate throttle on ignorance
+  while tolerating irreducible noise; the confinement posterior is tight and centred, so the uncertainty gate is near
+  unity at the design point and falls only as the epistemic term grows off-distribution.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig2h98"
+         aria-label="The calibrated confinement posterior. A tight Gaussian centred at a confinement quality of 1.007 with a standard deviation of 0.030, its 95 percent credible interval from 0.948 to 1.066 shaded, and the calibration reference at unity marked with a dashed line; the posterior sits essentially on the reference.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The guarded confinement posterior is tight and well centred</text>
+        <text x="20" y="44" class="lbl">KX-L1-A14; H98 = 1.007 &#177; 0.030 from the 200-evaluation surrogate-accelerated Bayesian-optimization campaign</text>
+        <!-- axes -->
+        <line x1="86" y1="70" x2="86" y2="268" class="ax"/>
+        <line x1="86" y1="268" x2="712" y2="268" class="ax"/>
+        <text x="399" y="300" text-anchor="middle" class="lbl">confinement quality H98</text>
+        <text x="40" y="169" text-anchor="middle" class="lbl" transform="rotate(-90 40 169)">posterior density</text>
+        <!-- x ticks: H98 0.90..1.12 -> x=86+(H-0.90)*2850 -->
+        <text x="86"  y="284" text-anchor="middle" class="lbl" font-size="9">0.90</text>
+        <text x="223" y="284" text-anchor="middle" class="lbl" font-size="9">0.948</text>
+        <text x="391" y="284" text-anchor="middle" class="lbl" font-size="9">1.007</text>
+        <text x="559" y="284" text-anchor="middle" class="lbl" font-size="9">1.066</text>
+        <text x="662" y="284" text-anchor="middle" class="lbl" font-size="9">1.10</text>
+        <!-- 95% CI shaded band: 0.948 (x=223) to 1.066 (x=559) -->
+        <rect x="223" y="86" width="336" height="182" fill="#eef3ec" opacity="0.7"/>
+        <text x="391" y="100" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">95% credible interval [0.948, 1.066]</text>
+        <!-- calibration reference H98 = 1.000 (x=371) -->
+        <line x1="371" y1="70" x2="371" y2="268" class="limline"/>
+        <text x="365" y="80" text-anchor="end" class="lbl" font-size="8.5">calibration reference 1.000</text>
+        <!-- Gaussian centred 1.007 (x=391), sigma 0.030 (=85.5 px); peak y=86 -->
+        <path d="M86 266
+                 C 170 266, 250 250, 300 196
+                 C 345 150, 370 92, 391 90
+                 C 412 92, 437 150, 482 196
+                 C 532 250, 612 266, 696 266"
+              fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <!-- mean marker -->
+        <line x1="391" y1="90" x2="391" y2="268" stroke="#9b2f6e" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <circle cx="391" cy="90" r="5" fill="var(--plasma)"/>
+        <text x="400" y="128" class="val" font-size="10" fill="#9b2f6e">H98 = 1.007 &#177; 0.030</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 5. Calibrated confinement posterior.</b> (KX-L1-A14.) The guarded posterior
+    H<sub>98</sub> = <b>1.007 &#177; 0.030</b> from the 200-evaluation surrogate-accelerated Bayesian-optimization
+    campaign, a tight Gaussian whose 95 percent credible interval is <b>[0.948, 1.066]</b> and which sits essentially on
+    the calibration reference of unity (dashed). This is the calibrated width the uncertainty gate reads through the
+    epistemic term of the total-variance law.
+    <span class="chart-note">Alt text: a narrow bell curve of posterior density against confinement quality, peaking at
+    1.007, with a shaded 95 percent credible band from 0.948 to 1.066 and a dashed calibration reference line at 1.000
+    almost coincident with the peak.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The composite authority-throttle law and the deterministic floor</h2>
+<p>Each detector defines an authority ceiling in the unit interval. From the out-of-distribution score, with a throttle
+  onset s<sub>0</sub>, the ceiling A<sub>ood</sub> is unity for s &#8804; s<sub>0</sub>, falls linearly to zero across
+  s<sub>0</sub> &lt; s &lt; 1, and is zero for s &#8805; 1. From the ledger support and the epistemic width, a logistic
+  ceiling A<sub>led</sub> saturates with support and a positive-part ceiling A<sub>&#963;</sub> = [1 &#8722;
+  &#963;<sub>ep</sub>/&#963;<sub>max</sub>]<sub>+</sub> falls as the epistemic width grows. The composite authority is the
+  <em>minimum</em>, so the most conservative gate wins,
+  <span class="boxeq">A(<b>x</b>) = min{ A<sub>ood</sub>(<b>x</b>), A<sub>led</sub>(<b>x</b>),
+  A<sub>&#963;</sub>(<b>x</b>) } &#8712; [0, 1]</span>
+  and the command actually applied blends the learned action with the deterministic floor in proportion to authority,
+  <span class="boxeq"><b>u</b><sub>k</sub> = A(<b>x</b><sub>k</sub>) <b>u</b><sup>AI</sup><sub>k</sub> + (1 &#8722;
+  A(<b>x</b><sub>k</sub>)) <b>u</b><sup>floor</sup><sub>k</sub></span>
+  so that A = 1 is full learned authority and A = 0 is the pure floor. The floor is not a constant but a certified
+  conservative controller whose action is the control-barrier projection of a safe reference: given a barrier h with safe
+  set {<b>x</b> : h(<b>x</b>) &#8805; 0}, the floor solves the quadratic program that minimises the deviation from a safe
+  reference subject to the control-barrier inequality
+  <span class="boxeq">L<sub>f</sub>h(<b>x</b>) + L<sub>g</sub>h(<b>x</b>) <b>u</b> &#8805; &#8722;&#947;(h(<b>x</b>))</span>
+  which renders the safe set forward-invariant: the plant cannot leave the safe set even when the learned controller is
+  wrong. The certified safety filter is developed in the companion result; here it is the terminal authority of the blend.
+  The composite is a minimum, not a product or an average, by design: authority should be capped by the worst evidence
+  gate, so that a single failing channel, an unfamiliar regime, thin ledger support, or a blown-up epistemic width, is
+  sufficient to throttle, and no gate can be bought back by another. This is the conservative choice a nuclear safety case
+  requires, and it makes the gate monotone and auditable: reducing any evidence source can only lower authority, never
+  raise it.</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig3throttle"
+         aria-label="The authority-throttle law in two panels. Left: the out-of-distribution ceiling holds at full authority to the throttle onset, falls linearly to zero at the envelope boundary, and stays at the deterministic floor beyond. Right: along a trajectory that leaves the envelope, the out-of-distribution, ledger and uncertainty ceilings each cap authority, and the composite minimum governs, falling smoothly to the floor.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The authority-throttle law: the most conservative gate wins</text>
+        <text x="20" y="44" class="lbl">left, the OOD ceiling A_ood(s); right, the composite min-rule along an excursion that leaves the envelope</text>
+        <!-- LEFT PANEL -->
+        <line x1="70" y1="78" x2="70" y2="280" class="ax"/>
+        <line x1="70" y1="280" x2="340" y2="280" class="ax"/>
+        <text x="205" y="306" text-anchor="middle" class="lbl">out-of-distribution score s</text>
+        <text x="36" y="179" text-anchor="middle" class="lbl" transform="rotate(-90 36 179)">authority A_ood</text>
+        <text x="64" y="90" text-anchor="end" class="lbl" font-size="8.5">1</text>
+        <text x="64" y="280" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <!-- s0 at x=190, s=1 at x=270 -->
+        <line x1="190" y1="86" x2="190" y2="280" class="limline"/>
+        <text x="190" y="298" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">s&#8320;</text>
+        <line x1="270" y1="86" x2="270" y2="280" stroke="#9aa6b6" stroke-width="1.2"/>
+        <text x="270" y="298" text-anchor="middle" class="lbl" font-size="8.5">s = 1</text>
+        <path d="M70 86 H190 L270 280 H340" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <text x="120" y="80" class="val" font-size="9" fill="#1e3a6a">full authority</text>
+        <text x="300" y="274" class="lbl" font-size="8.5" fill="#8a6a1e">floor</text>
+        <circle cx="270" cy="280" r="4.5" fill="var(--plasma)"/>
+        <!-- RIGHT PANEL -->
+        <line x1="430" y1="78" x2="430" y2="280" class="ax"/>
+        <line x1="430" y1="280" x2="712" y2="280" class="ax"/>
+        <text x="571" y="306" text-anchor="middle" class="lbl">trajectory toward the boundary &#8594;</text>
+        <text x="400" y="179" text-anchor="middle" class="lbl" transform="rotate(-90 400 179)">authority ceiling</text>
+        <text x="424" y="90" text-anchor="end" class="lbl" font-size="8.5">1</text>
+        <text x="424" y="280" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <!-- three ceilings: A_led (gold), A_sigma (steel dashed), A_ood (navy), composite = min (plasma heavy) -->
+        <path d="M430 92 H520 Q560 96 600 150 Q640 210 712 250" fill="none" stroke="#b8882e" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="455" y="86" class="lbl" font-size="8" fill="#8a6a1e">A_led (ledger)</text>
+        <path d="M430 96 Q520 104 580 150 Q650 206 712 214" fill="none" stroke="#1e3a6a" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <text x="610" y="200" class="lbl" font-size="8" fill="#1e3a6a">A_&#963; (epistemic)</text>
+        <path d="M430 92 H556 L636 280 H712" fill="none" stroke="#5a6472" stroke-width="1.4"/>
+        <text x="520" y="250" class="lbl" font-size="8" fill="#5a6472">A_ood</text>
+        <!-- composite = min, heavy plasma -->
+        <path d="M430 96 Q520 104 556 120 L636 280 H712" fill="none" stroke="#9b2f6e" stroke-width="2.8"/>
+        <text x="455" y="130" class="val" font-size="9" fill="#9b2f6e">A = min(&#183;) governs</text>
+        <circle cx="636" cy="280" r="4.5" fill="var(--plasma)"/>
+        <text x="636" y="274" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">floor</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 6. The authority-throttle law.</b> <em>Left:</em> the out-of-distribution ceiling
+    A<sub>ood</sub>(s), full authority for s &#8804; s<sub>0</sub>, a linear throttle to s = 1, and the deterministic floor
+    beyond. <em>Right:</em> the composite A = min(A<sub>ood</sub>, A<sub>led</sub>, A<sub>&#963;</sub>) along an excursion
+    toward the boundary; the out-of-distribution, ledger and uncertainty ceilings each cap authority independently and the
+    minimum, drawn heavy, governs, falling smoothly to the floor. Both panels plot defined gate functions over the real
+    mapped envelope.
+    <span class="chart-note">Alt text: two panels; on the left a step-and-ramp authority curve that holds at one to a
+    throttle onset, ramps down to zero at the boundary, and stays on a floor; on the right three thin ceiling curves for
+    the ledger, epistemic and out-of-distribution gates and a heavy pink composite curve tracing their minimum down to the
+    floor.</span></figcaption>
+</figure>
+
+<figure class="full" aria-labelledby="blend-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="The applied-command blend against out-of-distribution score: the command is full learned action up to the throttle onset at 0.6, then a navy learned fraction equal to the authority (0.75 at 0.7, 0.50 at 0.8, 0.25 at 0.9) blended with a green deterministic-floor fraction, reaching the pure floor at score 1 and beyond.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The applied command: learned action handed smoothly to the floor</text>
+        <text x="20" y="44" class="lbl">KX-L1-A6; u = A u<tspan baseline-shift="super" font-size="8">AI</tspan> + (1 &#8722; A) u<tspan baseline-shift="super" font-size="8">floor</tspan>, authority A from the throttle law</text>
+        <!-- axes -->
+        <line x1="80" y1="84" x2="80" y2="280" class="ax"/>
+        <line x1="80" y1="280" x2="712" y2="280" class="ax"/>
+        <text x="396" y="320" text-anchor="middle" class="lbl">out-of-distribution score s</text>
+        <text x="40" y="185" text-anchor="middle" class="lbl" transform="rotate(-90 40 185)">share of applied command u</text>
+        <!-- y ticks -->
+        <text x="74" y="93"  text-anchor="end" class="lbl" font-size="9">1.0</text>
+        <text x="74" y="188" text-anchor="end" class="lbl" font-size="9">0.5</text>
+        <text x="74" y="283" text-anchor="end" class="lbl" font-size="9">0</text>
+        <!-- bars: learned (navy) over floor (green) -->
+        <g text-anchor="middle">
+          <!-- s=0.0 -->
+          <rect x="103" y="90" width="54" height="190" fill="#1e3a6a"/>
+          <text x="130" y="188" fill="#fff" font-size="9">100%</text>
+          <text x="130" y="84" class="val" font-size="8.5" fill="#1e3a6a">A=1.00</text>
+          <text x="130" y="296" class="lbl" font-size="9">0.0</text>
+          <!-- s=0.6 -->
+          <rect x="188" y="90" width="54" height="190" fill="#1e3a6a"/>
+          <text x="215" y="188" fill="#fff" font-size="9">100%</text>
+          <text x="215" y="84" class="val" font-size="8.5" fill="#1e3a6a">A=1.00</text>
+          <text x="215" y="296" class="lbl" font-size="9">0.6</text>
+          <!-- s=0.7 -->
+          <rect x="273" y="90" width="54" height="142.5" fill="#1e3a6a"/>
+          <rect x="273" y="232.5" width="54" height="47.5" fill="#2f6b43"/>
+          <text x="300" y="164" fill="#fff" font-size="9">75%</text>
+          <text x="300" y="260" fill="#fff" font-size="8">25%</text>
+          <text x="300" y="84" class="val" font-size="8.5" fill="#1e3a6a">A=0.75</text>
+          <text x="300" y="296" class="lbl" font-size="9">0.7</text>
+          <!-- s=0.8 -->
+          <rect x="358" y="90" width="54" height="95" fill="#1e3a6a"/>
+          <rect x="358" y="185" width="54" height="95" fill="#2f6b43"/>
+          <text x="385" y="141" fill="#fff" font-size="9">50%</text>
+          <text x="385" y="236" fill="#fff" font-size="9">50%</text>
+          <text x="385" y="84" class="val" font-size="8.5" fill="#1e3a6a">A=0.50</text>
+          <text x="385" y="296" class="lbl" font-size="9">0.8</text>
+          <!-- s=0.9 -->
+          <rect x="443" y="90" width="54" height="47.5" fill="#1e3a6a"/>
+          <rect x="443" y="137.5" width="54" height="142.5" fill="#2f6b43"/>
+          <text x="470" y="117" fill="#fff" font-size="8">25%</text>
+          <text x="470" y="212" fill="#fff" font-size="9">75%</text>
+          <text x="470" y="84" class="val" font-size="8.5" fill="#1e3a6a">A=0.25</text>
+          <text x="470" y="296" class="lbl" font-size="9">0.9</text>
+          <!-- s=1.0 -->
+          <rect x="528" y="90" width="54" height="190" fill="#2f6b43"/>
+          <text x="555" y="188" fill="#fff" font-size="9">100%</text>
+          <text x="555" y="84" class="val" font-size="8.5" fill="#2f6b43">A=0.00</text>
+          <text x="555" y="296" class="lbl" font-size="9">1.0</text>
+          <!-- s=1.2 -->
+          <rect x="613" y="90" width="54" height="190" fill="#2f6b43"/>
+          <text x="640" y="188" fill="#fff" font-size="9">100%</text>
+          <text x="640" y="84" class="val" font-size="8.5" fill="#2f6b43">A=0.00</text>
+          <text x="640" y="296" class="lbl" font-size="9">1.2</text>
+        </g>
+        <!-- onset and boundary markers -->
+        <text x="215" y="308" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">throttle onset s&#8320;</text>
+        <text x="555" y="308" text-anchor="middle" class="lbl" font-size="8" fill="#1e3a6a">boundary s = 1</text>
+        <!-- plasma accent at the 50/50 crossover -->
+        <circle cx="385" cy="185" r="4.5" fill="var(--plasma)"/>
+        <text x="412" y="178" class="lbl" font-size="8" fill="#9b2f6e">equal blend</text>
+        <!-- legend -->
+        <rect x="470" y="98" width="13" height="11" fill="#1e3a6a"/><text x="488" y="107" class="lbl" font-size="8.5">learned action u<tspan baseline-shift="super" font-size="7">AI</tspan> (authority A)</text>
+        <rect x="470" y="114" width="13" height="11" fill="#2f6b43"/><text x="488" y="123" class="lbl" font-size="8.5">deterministic floor u<tspan baseline-shift="super" font-size="7">floor</tspan> (1 &#8722; A)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="blend-cap"><b>Figure 7. The applied-command blend from learned action to deterministic floor.</b>
+    (KX-L1-A6.) The actuation split u = A&#8201;u<sup>AI</sup> + (1 &#8722; A)&#8201;u<sup>floor</sup> at representative
+    out-of-distribution scores, read from KFE-086_authority_throttle.csv (columns s and A_ood). The command is
+    <b>fully learned</b> while s &#8804; the throttle onset <b>s<sub>0</sub> = 0.6</b>, then the navy learned fraction falls
+    with authority, <b>0.75</b> at s = 0.7, <b>0.50</b> at s = 0.8, <b>0.25</b> at s = 0.9, as the green deterministic-floor
+    fraction rises, reaching the <b>pure floor</b> at s = 1 and beyond. The handoff is continuous, so authority is never
+    dropped abruptly.
+    <span class="chart-note">Alt text: seven stacked bars against out-of-distribution score, each split into a navy
+    learned-action share above and a green deterministic-floor share below, the navy share full at scores 0.0 and 0.6, then
+    75, 50 and 25 per cent at 0.7, 0.8 and 0.9, and zero at 1.0 and 1.2, with a pink marker at the fifty-fifty
+    crossover.</span></figcaption>
+</figure>
+<h2 class="sec" id="s7"><span class="n">7</span> The GPU high-performance-computing campaign and numerical formulation</h2>
+<p>Every quantity in the gating law was produced by a GPU high-performance-computing campaign that carries the de-risking
+  analyses across the breeder and both burner housings; no hardware model or vendor is named, and no economic quantity is
+  computed anywhere in the pipeline. The fast protective loops, the geometric out-of-distribution score, the ledger
+  lookup, the self-consistency monitor and the orchestrator, run on an in-house verification node so that they never
+  contend with the training fleet.</p>
+
+<p><strong>Envelope corner mapping (KX-L1-A1).</strong> The validated envelope is the projection of a design-closure
+  corner map. The coupled zero-dimensional power balance and one-dimensional transport closure is evaluated at the nine
+  grid nodes; at each node the physics gates are checked and the pair (Q, P<sub>fus</sub>) recorded. The closure is solved
+  by fixed-point iteration on the operating point to a relative residual at or below <strong>1&#215;10<sup>&#8722;6</sup></strong>;
+  three of the nine corners run over the temperature-duty limit and are retained as boundary markers, fixing the mapped
+  extremes. The corner map defines the mean, covariance and half-ranges used in the whitened scores.</p>
+
+<p><strong>Reconstruction-detector training and threshold calibration.</strong> The autoencoder is trained by stochastic
+  gradient descent on the validated state distribution generated by the twin, minimising the mean squared reconstruction
+  error with an early-stopping criterion on a held-out split. The threshold and its channel-indexed family are then set by
+  the empirical-quantile rule at the target false-positive rate, so calibration is a deterministic post-processing step on
+  held-out reconstruction errors rather than a trained parameter, and detector inference is a single forward pass within
+  one control tick.</p>
+
+<p><strong>Surrogate-accelerated Bayesian optimization and uncertainty quantification (KX-L1-A14).</strong> The confinement
+  posterior comes from a Gaussian-process Bayesian-optimization campaign. A Gaussian process with an anisotropic
+  squared-exponential kernel is fit to a 200-evaluation design: an initial space-filling set that includes the frozen
+  anchor, followed by expected-improvement-guided evaluations of a surrogate confinement and gain model. Marginalising the
+  posterior over the validated design region yields the confinement posterior H<sub>98</sub> = <strong>1.007 &#177;
+  0.030</strong>, and the coverage of its credible intervals is checked against Monte-Carlo truth to the 3 percent
+  tolerance. The same run records the bound-limited optimizer excursion (Q &#8776; <strong>8.3</strong>) the gate refuses.</p>
+
+<p><strong>Formal verification and validation (KX-L1-A6).</strong> The suite that gates model promotion is the formal
+  verification-and-validation battery: the method of manufactured solutions for code order-of-accuracy, the
+  grid-convergence index for discretization error, variance-based Sobol sensitivity for input attribution, and a
+  predictive-capability maturity-model score for readiness. The suite discharges <strong>19 of 19</strong> anchors PASS;
+  the method of manufactured solutions recovers the design order to within tolerance, the grid-convergence index falls
+  below the acceptance bound under refinement, the Sobol indices converge, and the maturity-model entries clear their
+  thresholds. These are the discharged proofs the ledger monitor requires before it certifies a lineage.</p>
+
+<p><strong>Reproducibility and scale.</strong> The four gating anchors are frozen entries in the register and regenerable
+  from the archived closure, uncertainty and verification runs. The problem scale is set by the training and
+  ensemble-forecast workloads on the GPU fleet and the quantile-calibration and ledger-kernel evaluations on the
+  verification node; each figure is produced by a single deposited generation script from the frozen anchor values, and
+  the independent-library reproduction discipline is the subject of the verification-backbone companion.</p>
+
+<figure class="full" aria-labelledby="vv-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="The formal verification and validation suite by class: method of manufactured solutions five of five, grid-convergence index five of five, Sobol sensitivity five of five, and predictive-capability maturity model four of four, nineteen of nineteen anchors passing in total.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The discharged formal proofs: 19 of 19 anchors PASS, by class</text>
+        <text x="20" y="44" class="lbl">KX-L1-A6; the verification-and-validation battery the ledger monitor requires before it certifies a lineage</text>
+        <!-- MMS row -->
+        <text x="30" y="86" class="val" font-size="11" fill="var(--head)">MMS</text>
+        <text x="30" y="99" class="lbl" font-size="8">manufactured solutions</text>
+        <rect x="296" y="78" width="170" height="24" fill="#eef5ef" stroke="#bcd8c2"/>
+        <g fill="#2f6b43"><rect x="300" y="81" width="26" height="18" rx="4"/><rect x="334" y="81" width="26" height="18" rx="4"/><rect x="368" y="81" width="26" height="18" rx="4"/><rect x="402" y="81" width="26" height="18" rx="4"/><rect x="436" y="81" width="26" height="18" rx="4"/></g>
+        <text x="500" y="95" class="val" font-size="11" fill="#2f6b43">5 / 5</text>
+        <rect x="560" y="79" width="70" height="22" rx="11" fill="#2f6b43"/><text x="595" y="94" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">PASS</text>
+        <!-- GCI row -->
+        <text x="30" y="136" class="val" font-size="11" fill="var(--head)">GCI</text>
+        <text x="30" y="149" class="lbl" font-size="8">grid-convergence index</text>
+        <rect x="296" y="128" width="170" height="24" fill="#eef5ef" stroke="#bcd8c2"/>
+        <g fill="#2f6b43"><rect x="300" y="131" width="26" height="18" rx="4"/><rect x="334" y="131" width="26" height="18" rx="4"/><rect x="368" y="131" width="26" height="18" rx="4"/><rect x="402" y="131" width="26" height="18" rx="4"/><rect x="436" y="131" width="26" height="18" rx="4"/></g>
+        <text x="500" y="145" class="val" font-size="11" fill="#2f6b43">5 / 5</text>
+        <rect x="560" y="129" width="70" height="22" rx="11" fill="#2f6b43"/><text x="595" y="144" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">PASS</text>
+        <!-- Sobol row -->
+        <text x="30" y="186" class="val" font-size="11" fill="var(--head)">Sobol</text>
+        <text x="30" y="199" class="lbl" font-size="8">variance sensitivity</text>
+        <rect x="296" y="178" width="170" height="24" fill="#eef5ef" stroke="#bcd8c2"/>
+        <g fill="#2f6b43"><rect x="300" y="181" width="26" height="18" rx="4"/><rect x="334" y="181" width="26" height="18" rx="4"/><rect x="368" y="181" width="26" height="18" rx="4"/><rect x="402" y="181" width="26" height="18" rx="4"/><rect x="436" y="181" width="26" height="18" rx="4"/></g>
+        <text x="500" y="195" class="val" font-size="11" fill="#2f6b43">5 / 5</text>
+        <rect x="560" y="179" width="70" height="22" rx="11" fill="#2f6b43"/><text x="595" y="194" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">PASS</text>
+        <!-- PCMM row -->
+        <text x="30" y="236" class="val" font-size="11" fill="var(--head)">PCMM</text>
+        <text x="30" y="249" class="lbl" font-size="8">maturity model</text>
+        <rect x="296" y="228" width="136" height="24" fill="#eef5ef" stroke="#bcd8c2"/>
+        <g fill="#2f6b43"><rect x="300" y="231" width="26" height="18" rx="4"/><rect x="334" y="231" width="26" height="18" rx="4"/><rect x="368" y="231" width="26" height="18" rx="4"/><rect x="402" y="231" width="26" height="18" rx="4"/></g>
+        <text x="500" y="245" class="val" font-size="11" fill="#2f6b43">4 / 4</text>
+        <rect x="560" y="229" width="70" height="22" rx="11" fill="#2f6b43"/><text x="595" y="244" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">PASS</text>
+        <!-- summary band -->
+        <rect x="30" y="286" width="600" height="28" rx="6" fill="#eef5ef" stroke="#bcd8c2"/>
+        <text x="330" y="304" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">Formal verification and validation &#183; 19 of 19 anchors PASS across all four classes</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="vv-cap"><b>Figure 8. The formal verification-and-validation suite, 19 of 19 by class.</b>
+    (KX-L1-A6.) The anchors discharged in each class, from KFE-086_vv.csv (columns class, anchors_pass, anchors_total):
+    the method of manufactured solutions <b>5 of 5</b>, the grid-convergence index <b>5 of 5</b>, variance-based Sobol
+    sensitivity <b>5 of 5</b>, and the predictive-capability maturity model <b>4 of 4</b>, for <b>19 of 19</b> anchors PASS
+    in total. These are the proofs the ledger monitor requires before it certifies a model lineage for authority.
+    <span class="chart-note">Alt text: four class rows, each a track of green pass pills, showing five of five for
+    manufactured solutions, grid convergence and Sobol sensitivity and four of four for the maturity model, each row ending
+    in a green PASS tag, above a summary band reading nineteen of nineteen anchors pass.</span></figcaption>
+</figure>
+<h2 class="sec" id="s8"><span class="n">8</span> Results: the envelope, the gate field, the posterior, and discharged proofs</h2>
+<p>The mapped envelope of Figure 2 spans Q <strong>2.735</strong> to <strong>3.460</strong> and P<sub>fus</sub>
+  <strong>58.6</strong> to <strong>118.9 MW</strong>, with the frozen design point (<strong>3.076</strong>,
+  <strong>85.04 MW</strong>) interior; query points outside the mapped box are flagged out-of-distribution and denied
+  model authority. The continuous gate score s(<b>x</b>) is low in the interior, reaches the hard gate at s = 1 on the
+  boundary, and crosses the throttle onset s<sub>0</sub> on an inner contour where authority begins to fall. The
+  reconstruction detector separates an in-distribution reconstruction-error density concentrated at low error from a
+  held-out regime displaced to high error, with the calibrated threshold at a 1 percent false-positive rate between them;
+  under seeded sensor dropout the detector discrimination declines slowly and monotonically, holding above a
+  fallback-review floor over a wide range before the controller reverts. The guarded confinement posterior of Figure 5 is
+  the calibrated width the uncertainty gate reads. The composite gate of Figure 6 throttles the learned controller to the
+  deterministic floor as the operating point leaves the envelope, with the minimum of the three ceilings governing at
+  every point.</p>
+
+<p>In closed loop the three layers compose into a single per-tick rule. The geometric out-of-distribution score and the
+  ledger lookup are inexpensive evaluations that complete within one control tick on the verification node; the
+  reconstruction detector is a single forward pass; the ensemble epistemic width is read from the running forecast. Their
+  minimum sets the authority ceiling, and the blend applies it. When the point is interior with dense ledger support and
+  tight uncertainty, the learned controller acts at full authority; when any gate degrades, authority is throttled
+  smoothly; when the point leaves the mapped envelope, the controller falls to the deterministic control-barrier floor.
+  Authority is thereby bounded by evidence at all times. Table 1 collects the epistemic-gating stack, each layer with its
+  anchor or serial and the reproduced evidence behind it.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The epistemic-gating stack: each layer, its frozen anchor or monitor serial, and the reproduced
+  evidence behind it.</caption>
+<thead><tr><th>Layer</th><th>Anchor / serial</th><th>Reproduced evidence</th></tr></thead>
+<tbody>
+  <tr><td>Validated envelope</td><td>KX-L1-A1</td><td>Q <b>2.735</b> to <b>3.460</b>, P<sub>fus</sub> <b>58.6</b> to <b>118.9 MW</b>, 9-point grid, design point interior</td></tr>
+  <tr><td>Extrapolation ledger</td><td>KX-L1-A7</td><td>9-device post-diction, breeder + burner; kernel-weighted support, dense / edge / none</td></tr>
+  <tr><td>Calibrated uncertainty</td><td>KX-L1-A14</td><td>H<sub>98</sub> = <b>1.007 &#177; 0.030</b> posterior (200-evaluation Bayesian optimization); 95% CI <b>[0.948, 1.066]</b></td></tr>
+  <tr><td>Discharged proofs</td><td>KX-L1-A6</td><td>formal verification-and-validation <b>19 of 19</b> anchors PASS</td></tr>
+  <tr><td>Out-of-distribution detector</td><td>KFE-CF-SH-040</td><td>flags a held-out regime; drops the controller to conservative control</td></tr>
+  <tr><td>Ledger monitor</td><td>KFE-CF-SH-075</td><td>flags out-of-range operation; throttles authority</td></tr>
+</tbody></table></div>
+
+<p class="rail small" style="margin-top:4px">The roster below is the public acceptance-criteria set for the gating stack.
+  Every row is a frozen anchor; the serials resolve in the Physics De-Risking Register. The two honest findings
+  are the twin-calibrated reconstruction threshold, whose tightening against machine diagnostics is deferred to first
+  operating hours, and the nine-device ledger base, which sharpens as operating cases accumulate.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, anchors…" aria-label="Search the acceptance-criteria roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">demonstrated / constructed</option>
+    <option value="deferred">deferred confirming step</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Criterion / result <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Layer <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Anchor <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="validated envelope" data-value="2.735" data-basis="design-closure corner map" data-code="envelope" data-serial="KX-L1-A1"><td>Validated envelope mapped</td><td>9-point grid; Q 2.735 to 3.460, P<sub>fus</sub> 58.6 to 118.9 MW; design point (3.076, 85.04 MW) interior</td><td>design-closure corner map; all physics gates satisfied</td><td>envelope</td><td>KX-L1-A1</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="ood score" data-value="1" data-basis="box score and reconstruction residual" data-code="detector" data-serial="KFE-CF-SH-040"><td>Out-of-distribution detectors</td><td>box score s = 1 at the boundary; reconstruction threshold at a 1% false-positive rate</td><td>geometric + reconstruction; threshold calibrated by empirical quantile</td><td>detector</td><td>KFE-CF-SH-040</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="extrapolation ledger" data-value="9" data-basis="nine-device post-diction" data-code="ledger" data-serial="KX-L1-A7"><td>Machine-readable extrapolation ledger</td><td>9-device post-diction, breeder + burner; dense / edge / none support per query</td><td>kernel-weighted case density; auditable case by case</td><td>ledger</td><td>KX-L1-A7</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="epistemic uncertainty" data-value="0" data-basis="law of total variance" data-code="uq" data-serial="KX-L1-A14"><td>Calibrated epistemic uncertainty</td><td>deep-ensemble total-variance split; the gate reads the epistemic variance-of-means</td><td>throttles on ignorance, tolerates the aleatoric floor</td><td>uncertainty</td><td>KX-L1-A14</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="conformal coverage" data-value="3" data-basis="distribution-free guarantee" data-code="uq" data-serial="KX-L1-A14"><td>Distribution-free conformal coverage</td><td>empirical coverage within 3% of nominal; Pr[y &#8712; set] at least 1&#8722;&#945;, finite-sample</td><td>constructed on the demonstrated posterior; no distributional assumption</td><td>uncertainty</td><td>KX-L1-A14</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="reproduced" data-result="confinement posterior" data-value="1.007" data-basis="200-evaluation bayesian optimization" data-code="uq" data-serial="KX-L1-A14"><td>Guarded confinement posterior</td><td>H<sub>98</sub> = 1.007 &#177; 0.030; 95% CI [0.948, 1.066]</td><td>surrogate-accelerated Bayesian optimization; tight and well centred</td><td>uncertainty</td><td>KX-L1-A14</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="refused excursion" data-value="8.3" data-basis="bound-limited optimizer" data-code="uq" data-serial="KX-L1-A14"><td>Gate refuses the off-envelope excursion</td><td>optimizer proposes Q &#8776; 8.3 at P<sub>fus</sub> &#8776; 61 MW under widened priors; denied authority</td><td>outside the envelope, no ledger support, epistemic width blown up</td><td>uncertainty</td><td>KX-L1-A14</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="composite min-rule" data-value="0" data-basis="minimum of three ceilings" data-code="gate" data-serial="KX-L1-A6"><td>Composite authority min-rule</td><td>A = min(A_ood, A_led, A_&#963;); blended to a control-barrier floor</td><td>the worst gate governs; monotone and auditable</td><td>gate law</td><td>KX-L1-A6</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="reproduced" data-result="formal verification" data-value="19" data-basis="mms gci sobol pcmm" data-code="vv" data-serial="KX-L1-A6"><td>Discharged formal proofs</td><td>formal verification-and-validation 19 of 19 anchors PASS</td><td>MMS, GCI, Sobol, PCMM classes; the proofs the ledger requires</td><td>verification</td><td>KX-L1-A6</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="deferred" data-result="machine-diagnostic threshold" data-value="0" data-basis="twin-calibrated for now" data-code="experiment" data-serial="KFE-CF-SH-040"><td>Machine-diagnostic threshold tightening</td><td>reconstruction threshold calibrated against the twin; tightening against machine diagnostics deferred</td><td>the one confirming step; conservative by construction until then</td><td>detector</td><td>KFE-CF-SH-040</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="ledger sharpening" data-value="9" data-basis="widens with operating cases" data-code="experiment" data-serial="KFE-CF-SH-075"><td>Ledger support sharpens with cases</td><td>nine-device post-diction base; support kernel sharpens as operating cases accumulate</td><td>a query with no support defaults to the floor; widening only extends trust</td><td>ledger</td><td>KFE-CF-SH-075</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+
+<figure class="full" aria-labelledby="base-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="Device weights in the nine-device post-diction base: five breeder devices from 1.00 down to 0.75 and four burner devices from 0.70 down to 0.55, the weights that scale each device's contribution to the ledger's kernel-weighted case density.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The post-diction base: device weights behind the ledger</text>
+        <text x="20" y="44" class="lbl">KX-L1-A7; the weights &#969;<tspan baseline-shift="sub" font-size="8">d</tspan> that scale each device's case density in &#961;(x)</text>
+        <!-- weight gridlines and ticks -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <line x1="150" y1="64" x2="150" y2="266" class="gridline"/><text x="150" y="282">0</text>
+          <line x1="267.5" y1="64" x2="267.5" y2="266" class="gridline"/><text x="267.5" y="282">0.25</text>
+          <line x1="385" y1="64" x2="385" y2="266" class="gridline"/><text x="385" y="282">0.5</text>
+          <line x1="502.5" y1="64" x2="502.5" y2="266" class="gridline"/><text x="502.5" y="282">0.75</text>
+          <line x1="620" y1="64" x2="620" y2="266" class="gridline"/><text x="620" y="282">1.0</text>
+        </g>
+        <text x="385" y="302" text-anchor="middle" class="lbl">device weight &#969;<tspan baseline-shift="sub" font-size="8">d</tspan> (kernel contribution)</text>
+        <!-- group brackets -->
+        <line x1="126" y1="72" x2="126" y2="174" stroke="#1e3a6a" stroke-width="2"/>
+        <text x="118" y="123" text-anchor="middle" class="lbl" font-size="9" fill="#1e3a6a" transform="rotate(-90 118 123)">breeder</text>
+        <line x1="126" y1="182" x2="126" y2="262" stroke="#b8882e" stroke-width="2"/>
+        <text x="118" y="222" text-anchor="middle" class="lbl" font-size="9" fill="#8a6a1e" transform="rotate(-90 118 222)">burner</text>
+        <!-- device labels -->
+        <g class="lbl" font-size="9" text-anchor="end" fill="var(--head)">
+          <text x="144" y="83">D1</text><text x="144" y="105">D2</text><text x="144" y="127">D3</text>
+          <text x="144" y="149">D4</text><text x="144" y="171">D5</text><text x="144" y="193">D6</text>
+          <text x="144" y="215">D7</text><text x="144" y="237">D8</text><text x="144" y="259">D9</text>
+        </g>
+        <!-- breeder bars (navy) -->
+        <g fill="#1e3a6a">
+          <rect x="150" y="72"  width="470"   height="14"/>
+          <rect x="150" y="94"  width="446.5" height="14"/>
+          <rect x="150" y="116" width="423"   height="14"/>
+          <rect x="150" y="138" width="376"   height="14"/>
+          <rect x="150" y="160" width="352.5" height="14"/>
+        </g>
+        <!-- burner bars (gold) -->
+        <g fill="#b8882e">
+          <rect x="150" y="182" width="329"   height="14"/>
+          <rect x="150" y="204" width="305.5" height="14"/>
+          <rect x="150" y="226" width="282"   height="14"/>
+          <rect x="150" y="248" width="258.5" height="14"/>
+        </g>
+        <!-- value labels -->
+        <g class="val" font-size="9">
+          <text x="626" y="83"  fill="#1e3a6a">1.00</text>
+          <text x="602.5" y="105" fill="#1e3a6a">0.95</text>
+          <text x="579" y="127" fill="#1e3a6a">0.90</text>
+          <text x="532" y="149" fill="#1e3a6a">0.80</text>
+          <text x="508.5" y="171" fill="#1e3a6a">0.75</text>
+          <text x="485" y="193" fill="#8a6a1e">0.70</text>
+          <text x="461.5" y="215" fill="#8a6a1e">0.65</text>
+          <text x="438" y="237" fill="#8a6a1e">0.60</text>
+          <text x="414.5" y="259" fill="#8a6a1e">0.55</text>
+        </g>
+        <!-- plasma accent on the unit-weight anchor device -->
+        <circle cx="620" cy="79" r="4.5" fill="var(--plasma)"/>
+        <text x="650" y="76" class="lbl" font-size="8" fill="#9b2f6e">anchor device</text>
+        <!-- note -->
+        <text x="150" y="322" class="lbl" font-size="8.5" textLength="602.0" lengthAdjust="spacingAndGlyphs">Five breeder devices (D1 to D5) and four burner devices (D6 to D9); the weight scales each device's kernel-weighted case density.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="base-cap"><b>Figure 9. The nine-device post-diction base and its weights.</b>
+    (KX-L1-A7.) The device weights &#969;<sub>d</sub> that scale each device's contribution to the ledger's
+    kernel-weighted case density, from KFE-086_ledger.csv (columns device, line, weight). The base spans five breeder
+    devices, D1 to D5 at weights <b>1.00</b> down to <b>0.75</b>, and four burner devices, D6 to D9 at <b>0.70</b> down to
+    <b>0.55</b>. Breeder and burner contributions enter the density on separate accounts, so the ledger never borrows one
+    machine's evidence for the other, and the base widens, never overstates, as operating cases accumulate.
+    <span class="chart-note">Alt text: nine horizontal bars of descending length, five navy breeder bars from 1.00 to 0.75
+    and four gold burner bars from 0.70 to 0.55, each labelled with its weight, the top unit-weight device marked in
+    pink.</span></figcaption>
+</figure>
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature, the honest gate, and conclusion</h2>
+<p>The two-detector design deliberately fuses complementary failure modes. A feature-space Mahalanobis score is the strong
+  baseline for detecting inputs far from the training manifold; a reconstruction score catches structured novelty that a
+  low-dimensional distance can miss; and the geometric box score ties both to the <em>physically</em> validated envelope
+  rather than to an abstract density. Against the canonical baselines, softmax confidence, deep ensembles and
+  Monte-Carlo dropout, the Kronos detector is distinguished less by a single area-under-the-curve number than by its
+  coupling to a design-closure map with reproduced physics gates: the in-distribution set is not a data cloud but a
+  verified operating envelope, and that is the property that makes the detector's verdict admissible in a nuclear safety
+  case. Modern networks are systematically over-confident, so the stack reads a calibrated width and wraps it in the
+  distribution-free conformal guarantee, which holds in finite samples under exchangeability alone. The separation of
+  epistemic from aleatoric uncertainty is what lets the gate throttle on ignorance while tolerating irreducible noise, and
+  the abstention companion develops the handing-back-to-a-floor decision in full.</p>
+
+<p>Data-driven disruption predictors demonstrate that learned warnings can be accurate and transfer across machines, and
+  reinforcement-learning controllers now shape and stabilise real plasmas. Those results make the <em>capability</em>
+  case; the epistemic-gating layer makes the <em>admissibility</em> case that must sit beneath them, and it is the natural
+  home for the cross-machine transfer uncertainty a disruption model inherits when it is deployed off its training
+  devices. The bound-limited Bayesian-optimization excursion, Q &#8776; <strong>8.3</strong> under widened priors, is a
+  concrete instance of the confident off-distribution extrapolation the gate refuses: the optimizer is free to propose it,
+  but the composite ceiling denies it authority because it lies outside the mapped envelope, the ledger has no support
+  there, and the epistemic width has blown up. The maturity-gated actuation-authority argument binds this runtime ceiling
+  to the verification credibility of the formal suite, and the global sensitivity and uncertainty survey of the frozen
+  anchors quantifies how the envelope's error bar propagates.</p>
+
+<p>The honest gate is carried plainly. One confirming step remains: the reconstruction detector's threshold family is
+  calibrated against the twin's validated state distribution, and tightening it against <em>machine</em> diagnostics is
+  the one step that waits on live data as the machine accrues operating hours. Until then the gate is conservative by
+  construction, an unfamiliar state defaults to the floor, so the calibration gap can only make the controller more
+  cautious, never less safe. The ledger support kernel is likewise resolved from the nine-device post-diction base and
+  will sharpen as operating cases accumulate; a query with no support is denied authority today, so widening the base only
+  extends, never overstates, where the learned controller is trusted. Neither item bears on the demonstrated core, and
+  each is a defined, testable extension of it. The magnet channel treats the breeder centrepost and the burner plug coil
+  as the distinct devices they are: the centrepost governs at a peak field of <strong>16.84 T</strong>, while the burner
+  plug coil of the separate burner product is a distinct, higher-field magnet at <strong>26.49 T</strong>; the two are
+  never conflated, and the nine-device ledger keeps each machine's evidence on its own account.</p>
+
+<p>The Kronos autonomous controller carries an explicit epistemic-gating layer, stated here as mathematics and grounded in
+  reproduced evidence. The validated envelope is <em>mapped</em> over a nine-point design-closure grid (Q
+  <strong>2.735</strong> to <strong>3.460</strong>, P<sub>fus</sub> <strong>58.6</strong> to <strong>118.9 MW</strong>)
+  with the frozen design point (<strong>3.076</strong>, <strong>85.04 MW</strong>) interior; two complementary detectors,
+  a reconstruction and feature-space out-of-distribution score (KFE-CF-SH-040) and a nine-device extrapolation ledger
+  spanning the breeder and burner (KX-L1-A7, monitor KFE-CF-SH-075), measure how far the live point has moved outside it;
+  the guarded confinement model carries a calibrated posterior H<sub>98</sub> = <strong>1.007 &#177; 0.030</strong> with a
+  distribution-free conformal coverage guarantee and passes <strong>19 of 19</strong> formal verification anchors; and a
+  single composite min-rule throttles the learned controller smoothly to a certified control-barrier floor as the point
+  approaches, and then leaves, the envelope. This is the credibility layer beneath the autonomy, authority that knows, and
+  respects, the limit of its own evidence, and it converts the safety case from trust the model everywhere into bound the
+  model by what has been verified. Hyperion is a breeder with a fuel mission and makes no net-electricity claim; the
+  controller stack, and the economics of the programme, are reported separately and are not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<figure class="full" aria-labelledby="verdicts-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="The evidence census of the gating stack: of eleven evidence domains, nine are reproduced or constructed, including the validated envelope, both detectors, the calibrated posterior, the conformal coverage, the refused excursion, the authority gate and the formal verification, and two are deferred honest findings, the machine-diagnostic threshold tightening and the ledger sharpening.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The evidence census: 9 reproduced, 2 deferred honest findings</text>
+        <text x="20" y="44" class="lbl">KX-L1-A1, A6, A7, A14, KFE-CF-SH-040, KFE-CF-SH-075; eleven evidence domains across six anchors</text>
+        <!-- proportion bar -->
+        <rect x="40" y="62" width="536.7" height="30" fill="#2f6b43"/>
+        <rect x="576.7" y="62" width="119.3" height="30" fill="#b8882e"/>
+        <text x="308" y="81" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">9 reproduced / constructed</text>
+        <text x="636" y="81" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700">2 deferred</text>
+        <circle cx="576.7" cy="77" r="4" fill="var(--plasma)"/>
+        <!-- left column: reproduced -->
+        <text x="40" y="118" class="val" font-size="10" fill="#2f6b43">reproduced / constructed (9)</text>
+        <g font-size="8.5">
+          <circle cx="48" cy="135" r="4" fill="#2f6b43"/><text x="60" y="138" class="lbl" fill="var(--head)">validated envelope</text><text x="250" y="138" class="lbl" fill="var(--muted)">KX-L1-A1</text>
+          <circle cx="48" cy="155" r="4" fill="#2f6b43"/><text x="60" y="158" class="lbl" fill="var(--head)">out-of-distribution detection</text><text x="250" y="158" class="lbl" fill="var(--muted)">KFE-CF-SH-040</text>
+          <circle cx="48" cy="175" r="4" fill="#2f6b43"/><text x="60" y="178" class="lbl" fill="var(--head)">extrapolation ledger</text><text x="250" y="178" class="lbl" fill="var(--muted)">KX-L1-A7</text>
+          <circle cx="48" cy="195" r="4" fill="#2f6b43"/><text x="60" y="198" class="lbl" fill="var(--head)">epistemic uncertainty</text><text x="250" y="198" class="lbl" fill="var(--muted)">KX-L1-A14</text>
+          <circle cx="48" cy="215" r="4" fill="#2f6b43"/><text x="60" y="218" class="lbl" fill="var(--head)">conformal coverage</text><text x="250" y="218" class="lbl" fill="var(--muted)">KX-L1-A14</text>
+          <circle cx="48" cy="235" r="4" fill="#2f6b43"/><text x="60" y="238" class="lbl" fill="var(--head)">calibrated posterior</text><text x="250" y="238" class="lbl" fill="var(--muted)">KX-L1-A14</text>
+          <circle cx="48" cy="255" r="4" fill="#2f6b43"/><text x="60" y="258" class="lbl" fill="var(--head)">refused excursion</text><text x="250" y="258" class="lbl" fill="var(--muted)">KX-L1-A14</text>
+          <circle cx="48" cy="275" r="4" fill="#2f6b43"/><text x="60" y="278" class="lbl" fill="var(--head)">authority gate</text><text x="250" y="278" class="lbl" fill="var(--muted)">KX-L1-A6</text>
+          <circle cx="48" cy="295" r="4" fill="#2f6b43"/><text x="60" y="298" class="lbl" fill="var(--head)">formal verification</text><text x="250" y="298" class="lbl" fill="var(--muted)">KX-L1-A6</text>
+        </g>
+        <!-- divider -->
+        <line x1="390" y1="112" x2="390" y2="300" class="gridline"/>
+        <!-- right column: deferred -->
+        <text x="410" y="118" class="val" font-size="10" fill="#8a6a1e">deferred &#183; honest findings (2)</text>
+        <g font-size="8.5">
+          <circle cx="418" cy="135" r="4" fill="#b8882e"/><text x="430" y="138" class="lbl" fill="var(--head)">machine-diagnostic calibration</text><text x="430" y="150" class="lbl" fill="var(--muted)">KFE-CF-SH-040</text>
+          <circle cx="418" cy="167" r="4" fill="#b8882e"/><text x="430" y="170" class="lbl" fill="var(--head)">ledger support sharpening</text><text x="430" y="182" class="lbl" fill="var(--muted)">KFE-CF-SH-075</text>
+        </g>
+        <text x="410" y="212" class="lbl" font-size="8.5">Both wait on live data as the machine accrues</text>
+        <text x="410" y="225" class="lbl" font-size="8.5">operating hours; neither bears on the demonstrated core.</text>
+        <text x="410" y="248" class="lbl" font-size="8.5" fill="#1e3a6a">Until then the gate is conservative by construction:</text>
+        <text x="410" y="261" class="lbl" font-size="8.5" fill="#1e3a6a">an unfamiliar state defaults to the deterministic floor,</text>
+        <text x="410" y="274" class="lbl" font-size="8.5" fill="#1e3a6a">so the gap can only make the controller more cautious.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="verdicts-cap"><b>Figure 10. The evidence census: nine reproduced, two deferred.</b>
+    The verdict on every evidence domain of the gating stack, from KFE-086_gates.csv (columns serial, domain, verdict). Of the
+    <b>eleven</b> domains across six anchors, <b>nine</b> are reproduced or constructed, the validated envelope, both
+    detectors, the epistemic-uncertainty split, the conformal coverage, the calibrated posterior, the refused excursion, the
+    composite authority gate and the formal verification, and <b>two</b> are deferred honest findings: tightening the
+    reconstruction threshold against machine diagnostics (KFE-CF-SH-040) and sharpening the ledger support as cases
+    accumulate (KFE-CF-SH-075). Neither bears on the demonstrated core, and until each is confirmed the gate is conservative
+    by construction.
+    <span class="chart-note">Alt text: a proportion bar split nine-elevenths green for reproduced and two-elevenths gold for
+    deferred, above a green list of nine reproduced domains with their anchors and a gold list of the two deferred honest
+    findings with a note that the gate stays conservative until they are confirmed.</span></figcaption>
+</figure>
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546750">AI and Quantum Computing for Fusion</a><span class="d">Cluster lead · AI &amp; quantum control · cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546914">Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critic…</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546920">Safe Reinforcement Learning from Operator Feedback for Fusion Control</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546926">The Plasma Diagnostic Suite and Real-Time State Estimation for a Compact Spher…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546927">Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, out-of-distribution detection and epistemic gating at the centre, linking to the de-risking register, the AI and quantum-control foundation, the certified control-barrier safety floor, the calibrated-uncertainty and abstention layer, the runtime-assurance signed-ledger result, and the maturity-gated actuation-authority argument.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">uncertainty</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">AI/control</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">safety floor</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">runtime ledger</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">epistemic gate</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the safety-critical-autonomy gates:</b> this record establishes the mapped validated
+  envelope, the two complementary out-of-distribution detectors, the machine-readable nine-device extrapolation ledger,
+  the calibrated epistemic uncertainty with its distribution-free conformal guarantee, and the single composite
+  authority-throttle law with its certified control-barrier floor. Its anchor serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>);
+  the AI and real-time-control foundation is <a href="https://doi.org/10.5281/zenodo.24546750"><i>AI and Quantum Computing for Fusion</i></a>; the certified deterministic floor it throttles to is the
+  control-barrier safety filter; the authority principle that governs it is maturity-gated actuation authority
+ ; the reconstruction stack it throttles off-envelope is the neural equilibrium reconstruction; the
+  coverage and abstention machinery it shares is the calibrated-uncertainty layer; the zero-trust last line it
+  closes under is the runtime-assurance signed-ledger result; and the envelope's error-bar propagation is the
+  global sensitivity and uncertainty survey.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A1 · validated-envelope corner map (Q, P_fus)</span>
+  <span class="gatechip">KX-L1-A7 · nine-device extrapolation ledger</span>
+  <span class="gatechip">KX-L1-A14 · calibrated confinement posterior, conformal coverage</span>
+  <span class="gatechip">KX-L1-A6 · formal verification suite, 19 of 19</span>
+  <span class="gatechip">KFE-CF-SH-040 · out-of-distribution detector</span>
+  <span class="gatechip">KFE-CF-SH-075 · ledger monitor</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The
+    validated envelope comes from the coupled zero-dimensional power-balance and one-dimensional transport design-closure
+    model, mapped over the nine-corner grid by fixed-point iteration to a relative residual of
+    <strong>1&#215;10<sup>&#8722;6</sup></strong>. The out-of-distribution detector is a convolutional autoencoder paired
+    with a feature-space Mahalanobis score, with an empirical-quantile reconstruction threshold family. The calibrated
+    confinement posterior comes from a Gaussian-process Bayesian-optimization campaign with an anisotropic
+    squared-exponential kernel and an expected-improvement acquisition. The formal verification suite is the method of
+    manufactured solutions, the grid-convergence index, variance-based Sobol sensitivity and a predictive-capability
+    maturity model. The heavy training and sweep solves ran on a GPU high-performance-computing campaign; no hardware model
+    or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">0-D / 1-D design-closure corner map</span>
+    <span class="codechip">autoencoder + Mahalanobis OOD detector</span>
+    <span class="codechip">kernel extrapolation ledger</span>
+    <span class="codechip">GP Bayesian optimization (EI)</span>
+    <span class="codechip">formal V&amp;V (MMS / GCI / Sobol / PCMM)</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546916">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-086_package/</code>: the frozen public anchors, the validated-envelope grid, the authority-throttle law, the
+    confinement posterior, the ledger schema and the verification roster as data, the figure scripts, a reproduce
+    notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen gating anchors, each carrying its serial, verified
+    against the public canon freeze before publication. Codes: a coupled zero-dimensional power-balance and
+    one-dimensional transport design-closure model for the nine-corner envelope map (Q 2.735 to 3.460, P<sub>fus</sub>
+    58.6 to 118.9 MW, design point interior; fixed-point residual 1&#215;10<sup>&#8722;6</sup>; KX-L1-A1); a convolutional
+    autoencoder with a feature-space Mahalanobis score and an empirical-quantile threshold family for the
+    out-of-distribution detector (KFE-CF-SH-040); a kernel-weighted nine-device extrapolation ledger spanning the breeder
+    and burner (KX-L1-A7, monitor KFE-CF-SH-075); a Gaussian-process Bayesian-optimization campaign for the calibrated
+    confinement posterior (H<sub>98</sub> 1.007 &#177; 0.030, 95% CI [0.948, 1.066], 200 evaluations; KX-L1-A14); and a
+    formal verification-and-validation suite discharging 19 of 19 anchors across the method-of-manufactured-solutions,
+    grid-convergence-index, Sobol-sensitivity and predictive-capability-maturity-model classes (KX-L1-A6). The heavy solves
+    ran on a GPU high-performance-computing campaign, with no hardware model or vendor named and no economic quantity
+    anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-086_package/KFE-086_PROVENANCE.md</code> and <code>KFE-086_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_79_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Out-of-Distribution Detection and Epistemic Gating for
+               Autonomous Fusion Control: A Machine-Readable Extrapolation
+               Ledger That Throttles Model Authority Beyond the Validated
+               Envelope}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546916},
+  url       = {https://doi.org/10.5281/zenodo.24546916},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion
+      Control: A Machine-Readable Extrapolation Ledger That Throttles Model
+      Authority Beyond the Validated Envelope
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546916
+UR  - https://doi.org/10.5281/zenodo.24546916
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Out-of-Distribution Detection and Epistemic Gating for Autonomous
+  Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model
+  Authority Beyond the Validated Envelope"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546916"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546903">10.5281/zenodo.24546903</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546915">10.5281/zenodo.24546915</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Global Sensitivity and Uncertainty Quantification across the Breeder and Burner Design Planes: A 40,000-Sample Monte-Carlo Ranking of the Frozen Anchors.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546932">10.5281/zenodo.24546932</a>.</li>
+  <li>P. I. Ford. <i>Verification-First Fusion Modeling: Frozen Anchors, Independent-Library Gate Reproduction, and a Byte-for-Byte Computational-Provenance Catalog for a Breeder-and-Burner Design Register.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546948">10.5281/zenodo.24546948</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Seo et al. Avoiding fusion plasma tearing instability with deep reinforcement learning. <i>Nature</i> <b>626</b> 746 (2024). DOI <a href="https://doi.org/10.1038/s41586-024-07024-9">10.1038/s41586-024-07024-9</a>.</li>
+  <li>J. Kates-Harbeck, A. Svyatkovskiy and W. Tang. Predicting disruptive instabilities in controlled fusion plasmas through deep learning. <i>Nature</i> <b>568</b> 526 (2019). DOI <a href="https://doi.org/10.1038/s41586-019-1116-4">10.1038/s41586-019-1116-4</a>.</li>
+  <li>C. Rea, K. J. Montes, K. G. Erickson, R. S. Granetz and R. A. Tinguely. A real-time machine learning-based disruption predictor in DIII-D. <i>Nucl. Fusion</i> <b>59</b> 096016 (2019). DOI <a href="https://doi.org/10.1088/1741-4326/ab28bf">10.1088/1741-4326/ab28bf</a>.</li>
+  <li>K. J. Montes et al. Machine learning for disruption warnings on Alcator C-Mod, DIII-D, and EAST. <i>Nucl. Fusion</i> <b>59</b> 096015 (2019). DOI <a href="https://doi.org/10.1088/1741-4326/ab1df4">10.1088/1741-4326/ab1df4</a>.</li>
+  <li>D. Hendrycks and K. Gimpel. A baseline for detecting misclassified and out-of-distribution examples in neural networks. <i>ICLR</i> (2017). arXiv:1610.02136.</li>
+  <li>K. Lee, K. Lee, H. Lee and J. Shin. A simple unified framework for detecting out-of-distribution samples and adversarial attacks. <i>NeurIPS</i> <b>31</b> (2018). arXiv:1807.03888.</li>
+  <li>B. Lakshminarayanan, A. Pritzel and C. Blundell. Simple and scalable predictive uncertainty estimation using deep ensembles. <i>NeurIPS</i> <b>30</b> (2017). arXiv:1612.01474.</li>
+  <li>Y. Gal and Z. Ghahramani. Dropout as a Bayesian approximation: representing model uncertainty in deep learning. <i>ICML</i> <b>48</b> 1050 (2016). arXiv:1506.02142.</li>
+  <li>A. Kendall and Y. Gal. What uncertainties do we need in Bayesian deep learning for computer vision? <i>NeurIPS</i> <b>30</b> (2017). arXiv:1703.04977.</li>
+  <li>C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On calibration of modern neural networks. <i>ICML</i> <b>70</b> 1321 (2017). arXiv:1706.04599.</li>
+  <li>M. Sakurada and T. Yairi. Anomaly detection using autoencoders with nonlinear dimensionality reduction. <i>Proc. MLSDA</i> 4 (2014). DOI <a href="https://doi.org/10.1145/2689746.2689747">10.1145/2689746.2689747</a>.</li>
+  <li>L. Ruff et al. A unifying review of deep and shallow anomaly detection. <i>Proc. IEEE</i> <b>109</b> 756 (2021). DOI <a href="https://doi.org/10.1109/JPROC.2021.3052449">10.1109/JPROC.2021.3052449</a>.</li>
+  <li>V. Vovk, A. Gammerman and G. Shafer. <i>Algorithmic Learning in a Random World.</i> Springer (2005). DOI <a href="https://doi.org/10.1007/b106715">10.1007/b106715</a>.</li>
+  <li>A. N. Angelopoulos and S. Bates. Conformal prediction: a gentle introduction. <i>Found. Trends Mach. Learn.</i> <b>16</b>(4) 494 (2023). DOI <a href="https://doi.org/10.1561/2200000101">10.1561/2200000101</a>.</li>
+  <li>B. Shahriari, K. Swersky, Z. Wang, R. P. Adams and N. de Freitas. Taking the human out of the loop: a review of Bayesian optimization. <i>Proc. IEEE</i> <b>104</b> 148 (2016). DOI <a href="https://doi.org/10.1109/JPROC.2015.2494218">10.1109/JPROC.2015.2494218</a>.</li>
+  <li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath and P. Tabuada. Control barrier functions: theory and applications. <i>European Control Conf. (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>W. L. Oberkampf and C. J. Roy. <i>Verification and Validation in Scientific Computing.</i> Cambridge University Press (2010). DOI <a href="https://doi.org/10.1017/CBO9780511760396">10.1017/CBO9780511760396</a>.</li>
+  <li>D. Amodei, C. Olah, J. Steinhardt, P. Christiano, J. Schulman and D. Man&#233;. Concrete problems in AI safety (2016). arXiv:1606.06565.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-086_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-086_package/KFE-086_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-086_package/scripts/KFE-086_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: The mapped validated envelope in the fusion gain versus fusion power pla</td><td><code>KFE-086_envelope.csv</code></td><td><code>KFE-086_make_figures.py</code></td></tr>
+<tr><td>Figure 5: Calibrated confinement posterior. (KX-L1-A14.) The guarded posterior H98 = 1.007</td><td><code>KFE-086_h98_posterior.csv</code></td><td><code>KFE-086_make_figures.py</code></td></tr>
+<tr><td>Figure 6: The authority-throttle law. Left: the out-of-distribution ceiling Aood(s), full </td><td><code>KFE-086_authority_throttle.csv</code></td><td><code>KFE-086_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546914"><div class="t">Calibrated Uncertainty, Conformal Prediction and Abstention</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546899"><div class="t">A Certified Control-Barrier Safety Filter</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546915"><div class="t">Runtime Assurance with Signed-Ledger Provenance</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546916</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.79</dd>
+    <dt>Title</dt><dd>Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546916</b> · supersedes 10.5281/zenodo.22645819</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-086_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546916</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable anchor roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

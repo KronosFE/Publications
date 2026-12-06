@@ -1,0 +1,143 @@
+{
+  "_comment": "KFE-044 frozen public-canon anchor deck (breeder divertor / stacked-detachment portfolio, canonical 2.37). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546853",
+  "canonical_number": "2.37",
+  "require_present": [
+    "3.076",
+    "85.04",
+    "9.66",
+    "16.84",
+    "0.30",
+    "0.337",
+    "27.4",
+    "6.4",
+    "1370",
+    "171",
+    "4000",
+    "95",
+    "52",
+    "4.4",
+    "1.9",
+    "0.16",
+    "278"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file.",
+  "design_point": {
+    "delta": { "value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "operating negative triangularity; ELM-free by construction" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "22021" },
+    "a": { "value": 0.48, "unit": "m", "gate": "22021" },
+    "A": { "value": 2.5, "unit": "-", "gate": "22021" },
+    "kappa": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "driven, sub-ignition design-point target" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A1" }
+  },
+  "exhaust_requirement": {
+    "heat_flux_width_design": {
+      "lambda_q_mm": 0.337,
+      "method": "negative-triangularity edge analysis (companion ntedge)",
+      "gate": "HX-14",
+      "note": "design-basis heat-flux width"
+    },
+    "heat_flux_width_conservative": {
+      "lambda_q_mm": 0.21,
+      "method": "reduced two-point-model solve",
+      "gate": "HX-14",
+      "note": "the conservative bracket; strengthens the case"
+    },
+    "parallel_heat_flux_design_GWm2": 12,
+    "parallel_heat_flux_conservative_GWm2": 27.4,
+    "target_engineering_limit_MWm2": 10,
+    "target_limit_basis": "water-cooled CuCrZr, serial BV-06",
+    "sheath_transmission_gamma": "7 to 8",
+    "spitzer_harm_kappa0e": "about 2000 W/m/eV^7/2",
+    "single_null_argon_seed_pct": 6.4,
+    "attached_target_conventional_MWm2": 1370,
+    "attached_target_superx_MWm2": 171,
+    "superx_flux_expansion": 8,
+    "radiated_fraction_to_ceiling_pct": 94,
+    "detachment_onset_frad_pct": 91,
+    "detachment_onset_Tt_eV": 5,
+    "gate": "HX-14"
+  },
+  "seed_ladder": {
+    "gate": "BR-L2-A11-SUM",
+    "single_null_pct": 6.4,
+    "superx_pct": "2 to 3",
+    "superx_double_null_pct": 1.0,
+    "stacked_snowflake_pct": 0.5,
+    "g_stack_single": 1,
+    "g_stack_superx": 8,
+    "g_stack_superx_dn": 14,
+    "g_stack_stacked": "18 to 20",
+    "note": "the required argon seed falls as the square of the target-directed flux; three geometric levers compose multiplicatively in flux and quadratically in seed"
+  },
+  "monte_carlo_closure": {
+    "gate": "BR-SX-09",
+    "N": 4000,
+    "superx_closure_pct": 0,
+    "superx_double_null_closure_pct": 52,
+    "stacked_closure_pct": 95,
+    "threshold": "c_Ar <= 0.5 percent argon",
+    "note": "the double-null power split is the decisive lever; the snowflake converts a marginal 52 percent into a robust 95 percent"
+  },
+  "double_null_split": {
+    "gate": "BR-CX-02",
+    "code": "FreeGS",
+    "steady_flux_before_MWm2": 8.0,
+    "steady_flux_after_MWm2": 4.4,
+    "factor": 1.8,
+    "note": "sharing the exhaust over two targets; the dominant seed-reducing lever"
+  },
+  "cross_method": {
+    "gate": "HX-14b / BR-L2-A21 / HX-15",
+    "sd1d_N_pct": "< 0.5",
+    "sd1d_throat_GWm2": 5,
+    "self_written_N_pct": 1.0,
+    "self_written_q_par_GWm2": 27,
+    "lengyel_N_pct": 0.8,
+    "lengyel_q_par_GWm2": 27,
+    "uedge_states": ["attached", "marginal", "detachment onset"],
+    "uedge_T_e_t_eV": [14.4, 5.3, 1.05],
+    "uedge_compression_n_t_over_n_u": 31,
+    "uedge_arbiter_1d": 27,
+    "sd1d_full_detachment_Tt_eV": 1.9,
+    "sd1d_full_detachment_qperp_MWm2": 10,
+    "eirene_recycling": 0.99,
+    "eirene_ionization_mfp_mm": 0.95,
+    "note": "four independent one-dimensional treatments agree: seeding is mandatory and a sub-one-percent seed detaches"
+  },
+  "second_path_flowing_lithium": {
+    "gate": "HX-16 / BR-SX-09",
+    "handled_flux_MWm2": [2.8, 4.9, 6.7],
+    "film_velocity_ms": [2, 5, 10],
+    "vapor_box_incident_MWm2": 31,
+    "vapor_box_wall_MWm2": 0.16,
+    "note": "a distinct, parallel closing path that caps the handled surface flux at the lithium evaporation limit; its tritium-retention cost is a separate trade"
+  },
+  "cfd_cassette": {
+    "gate": "P3-CFD-02",
+    "cuCrZr_interface_C": 278,
+    "margin_C": 72,
+    "note": "a CFD solve on the real cassette geometry confirms a 0.5 percent argon detached solution is necessary and sufficient"
+  },
+  "open_confirmation": {
+    "gate": "BR-L2-A11 / BR-L2-A11b-s3",
+    "code": "SOLPS-ITER (B2.5-EIRENE, 2-D)",
+    "note": "the decisive two-dimensional edge-transport calculation; was blocked by the absence of a divertor-legged equilibrium, now unblocked by a free-boundary Super-X null with a genuine X-point (config 22021). No two-dimensional detachment number is credited until the run lands."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546761",
+    "10.5281/zenodo.24546854",
+    "10.5281/zenodo.24546855",
+    "10.5281/zenodo.24546856",
+    "10.5281/zenodo.24546857",
+    "10.5281/zenodo.24546860"
+  ]
+}

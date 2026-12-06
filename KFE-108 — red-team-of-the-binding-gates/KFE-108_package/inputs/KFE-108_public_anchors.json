@@ -1,0 +1,140 @@
+{
+  "_comment": "KFE-108 frozen public-canon anchor deck (red-teaming the frozen design point: current-drive and beta-headroom margins for a spherical-tokamak breeder and thermal-barrier versus centrifugal plug alternatives for the mirror burner, canonical 2.101). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its de-risking-register serial. Every headline is a conservative reduced-order screening bound, not a banked high-fidelity result.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546954",
+  "canonical_number": "2.101",
+  "require_present": [
+    "3.076",
+    "85.04",
+    "9.66",
+    "16.84",
+    "1.20",
+    "26.49",
+    "1.318",
+    "5.44",
+    "118.5",
+    "1.68",
+    "0.371",
+    "0.155",
+    "1.026",
+    "1.204",
+    "1.05",
+    "18.85",
+    "19.7",
+    "249",
+    "3.5",
+    "0.49"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "breeder_design_point": {
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "fusion gain (D-T)" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A1", "note": "fusion power" },
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A1", "note": "solenoid-free plasma current" },
+    "delta_nominal": { "value": -0.3, "unit": "-", "gate": "BR-L1-A7", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A7" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A7", "note": "on-axis field" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A7", "note": "aspect ratio" },
+    "R_0": { "value": 1.2, "unit": "m", "gate": "BR-L1-A7", "note": "major radius" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "KX-L1-A15", "note": "breeder centrepost peak field (a distinct magnet from the burner plug)" },
+    "f_bs_baseline": { "value": 0.155, "unit": "-", "gate": "BR-L2-A6", "note": "baseline bootstrap fraction" },
+    "beta_p_baseline": { "value": 0.371, "unit": "-", "gate": "BR-L1-A12", "note": "baseline poloidal beta" }
+  },
+  "burner_design_point": {
+    "Q_E": { "value": 1.318, "unit": "-", "gate": "BU-L1-A1", "note": "engineering gain of the D-3He tandem-mirror burner" },
+    "f_n": { "value": 5.44, "unit": "%", "gate": "ENV-A2-BU", "note": "neutron fraction (low-neutron, sited operation)" },
+    "B_plug_peak": { "value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug peak field (a distinct magnet from the breeder centrepost)" },
+    "eta_DEC": { "value": 0.49, "unit": "-", "gate": "ADJ3", "note": "direct-energy-conversion efficiency" },
+    "P_fus_burner": { "value": 4298.5, "unit": "MW", "gate": "BU-L1-A1", "note": "burner fusion power" },
+    "P_n_burner": { "value": 233.95, "unit": "MW", "gate": "BU-L1-A1", "note": "burner neutron power" }
+  },
+  "w1_current_drive": {
+    "P_CD_baseline": { "value": 118.5, "unit": "MW", "gate": "BR-CX-07", "note": "solenoid-free NBCD burden at the low-bootstrap baseline; exceeds P_fus (the honest negative)" },
+    "P_CD_advanced": { "value": 50, "unit": "MW", "gate": "BR-L2-A19", "note": "current-drive burden at the advanced beta-headroom operating point; below fusion power" },
+    "P_CD_reduction": { "value": -58, "unit": "%", "gate": "BR-L2-A19", "note": "reduction from baseline to advanced point" },
+    "P_CD_ratio": { "value": 0.42, "unit": "-", "gate": "BR-L2-A19", "note": "advanced/baseline current-drive-power ratio from the bootstrap, efficiency and density levers" },
+    "f_bs_advanced": { "value": 0.45, "unit": "-", "gate": "BR-L2-A19", "note": "bootstrap fraction lifted into the Troyon headroom" },
+    "gamma_cd_gain": { "value": 1.6, "unit": "x", "gate": "BR-L2-A19", "note": "current-drive-efficiency gain at the hotter advanced point" },
+    "density_gain": { "value": 1.15, "unit": "x", "gate": "BR-L2-A19", "note": "density gain at the advanced point" },
+    "source_gain": { "value": 1.68, "unit": "x", "gate": "BR-L2-A19", "note": "14 MeV neutron-source gain at the advanced point" },
+    "beta_ceiling_use": { "value": 49, "unit": "%", "gate": "BR-L2-A19", "note": "fraction of the Troyon beta ceiling used at the advanced point" },
+    "troyon_no_wall": { "value": 2.8, "unit": "-", "gate": "BR-L2-A19", "note": "no-wall Troyon normalised-beta value the advanced point stays below" },
+    "kink_margin": { "value": "1.15-1.31", "unit": "x", "gate": "BR-L2-A19", "note": "binding external-kink margin" }
+  },
+  "w2_tritium": {
+    "TBR_literal": { "value": 1.026, "unit": "-", "gate": "BR-L1-A5", "note": "net breeding ratio of the literal frozen recipe; fragile against the beryllium-multiplier fraction" },
+    "TBR_upper_bound": { "value": 1.204, "unit": "-", "gate": "BR-L2-A11h", "note": "multiplier-independent sub-additive upper bound" },
+    "TBR_threshold": { "value": 1.05, "unit": "-", "gate": "BR-L1-A5", "note": "self-sufficiency threshold with inventory and recycling" },
+    "TBR_thickness_scan": { "value": 1.2407, "unit": "-", "gate": "BR-L2-A11h", "note": "blanket-thickness scan at 65 cm" },
+    "TBR_cad_centrepost": { "value": 1.0537, "unit": "-", "gate": "BR-SX-12", "note": "CAD-faithful centrepost scan" },
+    "cad_centrepost_life": { "value": 0.199, "unit": "fpy", "gate": "BR-SX-12" },
+    "leakage": { "value": 0.121, "unit": "-", "gate": "BR-L1-A5", "note": "3-D neutron leakage of the literal recipe" },
+    "blanket_thickness": { "value": 65, "unit": "cm", "gate": "BR-L2-A11h" }
+  },
+  "w3_materials_test": {
+    "rate_first_wall": { "value": 18.85, "unit": "dpa fpy^-1", "gate": "BR-L1-A13", "note": "wall-loading-anchored first-wall displacement rate" },
+    "rate_first_wall_corrected": { "value": 19.66, "unit": "dpa fpy^-1", "gate": "BR-SX-02", "note": "flux-normalisation-audited wall value" },
+    "rate_reentrant_port": { "value": 19.7, "unit": "dpa fpy^-1", "gate": "BR-SX-02", "note": "reduced-standoff re-entrant test port on the conservative n=1 geometric bound; no change to mission power" },
+    "geo_exponent_conservative": { "value": 1, "unit": "-", "gate": "BR-SX-02", "note": "line/volume-source geometric exponent (conservative bound)" },
+    "geo_exponent_point": { "value": 2, "unit": "-", "gate": "BR-SX-02", "note": "point-source geometric exponent (upper bracket)" }
+  },
+  "burner_plug_gate": {
+    "ratio_frozen": { "value": 16, "unit": "-", "gate": "AG-CX-02", "note": "plug-to-central density ratio n_p/n_c set by the Boltzmann relation exp(e phi_i / T_e)" },
+    "ratio_thermal_barrier": { "value": 3.5, "unit": "-", "gate": "AG-CX-05", "note": "required ratio after a hot-electron thermal barrier" },
+    "ratio_centrifugal": { "value": 1.0, "unit": "-", "gate": "AG-DR-03", "note": "a centrifugal rotating mirror removes the density-ratio gate entirely" },
+    "Tb_over_Te": { "value": 2.2, "unit": "-", "gate": "AG-CX-05", "note": "barrier-to-central electron-temperature ratio ln(16)/ln(3.5) that lowers the requirement from 16 to 3.5" },
+    "phi_i_saturation": { "value": 249, "unit": "keV", "gate": "AG-CX-02", "note": "ion-confining potential saturates near this value by R about 16 (robust knee)" },
+    "Te_central_barrier": { "value": 90, "unit": "keV", "gate": "AG-CX-05", "note": "central electron temperature the barrier holds; worth about +2.8x in Q_E (0.47 to 1.318)" },
+    "QE_cliff": { "value": "1.32,2.7,23", "unit": "-", "gate": "AG-CX-02", "note": "Q_E over the ratio cliff R = 16, 20, 24" },
+    "beta_c": { "value": 0.55, "unit": "-", "gate": "AG-DR-03", "note": "central beta of the centrifugal alternative; a factor 1.82 below the beta = 1 hard limit" },
+    "a_over_rho": { "value": 144, "unit": "-", "gate": "AG-DR-03", "note": "unrotated central-cell interchange scale" }
+  },
+  "sensitivity": {
+    "plug_ratio_S1": { "value": 0.41, "unit": "-", "gate": "KX-L1-A5", "note": "first-order Sobol index of the plug-density ratio on Q_E" },
+    "plug_ratio_ST": { "value": 0.87, "unit": "-", "gate": "KX-L1-A5", "note": "total Sobol index (strong interaction with central beta)" },
+    "breeder_confinement_S1": { "value": 0.885, "unit": "-", "gate": "HX-03", "note": "confinement controls the breeder gain variance" },
+    "mc_samples": { "value": 40000, "unit": "-", "gate": "KX-L1-A5", "note": "Monte-Carlo design size for the Sobol indices" }
+  },
+  "high_fidelity_anchors": {
+    "cgyro_ion_scale": { "value": "38-42", "unit": "%", "gate": "BR-L2-A1c", "note": "nonlinear-gyrokinetic negative-triangularity ion-scale turbulence suppression" },
+    "cgyro_etg": { "value": "79-80", "unit": "%", "gate": "REG-P13", "note": "electron-scale (ETG) suppression" },
+    "cgyro_collisionality": { "value": "56-66", "unit": "%", "gate": "BR-L2-A13", "note": "suppression across the collisionality scan" },
+    "tglf_cross": { "value": 36.8, "unit": "%", "gate": "HX-17", "note": "quasilinear TGLF cross-check mean (up to 60%)" },
+    "cgyro_linear_gamma": { "value": 0.3179, "unit": "a-units", "gate": "BR-L2-A18b", "note": "byte-identical linear growth rate against the bundled reference" }
+  },
+  "method": {
+    "feasibility": { "value": "intersection of gate half-spaces g_k >= 0", "gate": "BR-CX-07" },
+    "binding_margin": { "value": "m = min_k g_k ; k* = argmin_k g_k", "gate": "BR-CX-07" },
+    "minmax": { "value": "m* = max_p min_k g_k s.t. mission anchors fixed", "gate": "BR-CX-07" },
+    "screening_bound": { "value": "g_RO <= g (conservative): a surrogate pass is sufficient for a true-gate pass", "gate": "BR-CX-07" }
+  },
+  "codes": {
+    "evaluator": "KRONOS_TOOLKIT (KODEX) reduced-order gate evaluator: 0-D/1-D breeder power-particle balance (fixed-point, Picard residual < 1e-6) and 0-D tandem-mirror Pastukhov-plug balance",
+    "search": "adversarial min-max bottleneck ascent (Latin-hypercube plus Sobol/Saltelli seeding, derivative-free Nelder-Mead with a margin-equalisation schedule)",
+    "cgyro": "nonlinear gyrokinetics (negative-triangularity turbulence suppression, confinement basis for W1)",
+    "openmc": "OpenMC/DAGMC Monte-Carlo neutron transport (tritium anchors for W2)",
+    "warpx": "particle-in-cell plug microstability (DCLC loss-cone mode at the burner plug operating point)",
+    "freegs": "free-boundary equilibrium (poloidal-beta, Troyon and external-kink margins for W1 beta headroom)",
+    "tglf": "quasilinear cross-check of the negative-triangularity suppression",
+    "toolkit": "KRONOS_TOOLKIT (KODEX) frozen design-point anchors"
+  },
+  "scope": {
+    "value": "Every headline is a conservative reduced-order screening bound and a ranked alternative, not a banked high-fidelity result; each promoted path is a candidate for validation. No net-electricity claim is made for the breeder; economics is reported separately and is not part of this deposit. The breeder centrepost (16.84 T) and the burner plug (26.49 T) are two distinct magnets and are never conflated."
+  },
+  "open_gate": {
+    "value": "The one gate the analysis opens rather than closes is the rotational (interchange) stability of the centrifugal alternative at reactor scale: removing the electrostatic plug by supersonic rotation trades a known gate for a new one, which a reduced-order model cannot resolve.",
+    "gate": "AG-DR-03"
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546774",
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.24546825",
+    "10.5281/zenodo.24546874",
+    "10.5281/zenodo.24546875",
+    "10.5281/zenodo.24546949",
+    "10.5281/zenodo.24546948",
+    "10.5281/zenodo.24546950"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "_comment": "KFE-065 frozen public-canon anchor deck (central-cell radial transport and interchange/ballooning MHD stability in a D-3He tandem-mirror burner: the sideways-loss and stability gates, canonical 2.58). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546876",
+  "canonical_number": "2.58",
+  "require_present": [
+    "0.55",
+    "1.82",
+    "4.61",
+    "5.50",
+    "27.8",
+    "0.037",
+    "2.77",
+    "248.75",
+    "26.49",
+    "5.44",
+    "6.25",
+    "5.9",
+    "0.93",
+    "0.35",
+    "144",
+    "1.318",
+    "1.317",
+    "1.000",
+    "0.987"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The plug density ratio 16, the central-cell ion temperature 90 keV and the mirror-throat field 17 T are too generic for a substring match and are intentionally omitted from require_present.",
+  "mhd_gate": {
+    "beta_c": { "value": 0.55, "unit": "-", "gate": "AG-DR-03", "note": "MHD operating pressure; a factor 1.82 below the hard beta=1 ideal limit" },
+    "margin_to_ideal": { "value": 1.82, "unit": "x", "gate": "AG-DR-03", "note": "factor below beta=1" },
+    "gdt_demonstrated": { "value": 0.60, "unit": "-", "gate": "AG-DR-03", "note": "experimentally demonstrated gas-dynamic-trap value" },
+    "aspect_parameter": { "value": 144, "unit": "-", "gate": "BU-L2-A6", "note": "a/rho_i; long and thin, so the FLR window is only weakly open" },
+    "stabilisation": { "value": "min-B anchor + sloshing ions", "unit": "-", "gate": "AG-DR-03" }
+  },
+  "microstability": {
+    "dclc_threshold_dispersion": { "value": 5.9, "unit": "%", "gate": "BU-L2-A5", "note": "reduced kinetic-dispersion zero-growth crossing" },
+    "dclc_threshold_pic": { "value": 6.25, "unit": "%", "gate": "BU-L2-A5", "note": "PIC value, = 1/16; a marginal threshold, a stabilisation requirement" },
+    "aic_growth_rate": { "value": 0.037, "unit": "-", "gate": "BU-L2-A7", "note": "gamma/omega_ci, flat across 0 to 10% warm fill" },
+    "aic_uncertainty": { "value": 0.003, "unit": "-", "gate": "BU-L2-A7" },
+    "aic_fit_quality": { "value": 0.987, "unit": "-", "gate": "BU-L2-A7", "note": "minimum R-squared across the four PIC fits" }
+  },
+  "ambipolar_potential": {
+    "e_phi_c_over_T_e": { "value": 2.77, "unit": "-", "gate": "BU-L1-A1", "note": "ln(n_plug/n_c) = ln 16" },
+    "n_plug_over_n_c": { "value": 16, "unit": "-", "gate": "BU-L1-A1", "note": "plug density ratio" },
+    "phi_i": { "value": 248.75, "unit": "keV", "gate": "BU-L1-A1", "note": "plug design potential" },
+    "B_plug": { "value": 26.49, "unit": "T", "gate": "BU-L1-A1", "note": "plug-coil peak field; a distinct magnet" }
+  },
+  "geometry": {
+    "B_0c": { "value": 5.50, "unit": "T", "gate": "KX-L1-A18-BU", "note": "central-cell field" },
+    "R_mc": { "value": 4.61, "unit": "-", "gate": "KX-L1-A18-BU", "note": "mirror-cell ratio" },
+    "theta_lc": { "value": 27.8, "unit": "deg", "gate": "KX-L1-A18-BU", "note": "loss-cone half-angle; sin^2 theta_lc = 1/R_mc" },
+    "T_i": { "value": 90, "unit": "keV", "gate": "KX-L1-A18-BU", "note": "central-cell ion temperature" }
+  },
+  "global_uq": {
+    "samples": { "value": 40000, "unit": "-", "gate": "KX-L1-A5-BU" },
+    "Q_E_mean": { "value": 1.317, "unit": "-", "gate": "KX-L1-A5-BU", "note": "global-UQ engineering gain" },
+    "Q_E_spread": { "value": 0.14, "unit": "-", "gate": "KX-L1-A5-BU" },
+    "P_netgain": { "value": 1.000, "unit": "-", "gate": "KX-L1-A5-BU", "note": "P(Q_E > 1); zero failed evaluations" },
+    "dominant_driver_correlation": { "value": 0.93, "unit": "-", "gate": "KX-L1-A5-BU", "note": "rank correlation of beta_c, the dominant driver" },
+    "design_anchor_Q_E": { "value": 1.318, "unit": "-", "gate": "BU-L1-A1", "note": "frozen design-point engineering gain" },
+    "f_n": { "value": 5.44, "unit": "%", "gate": "BU-L1-A1", "note": "neutron fraction; an order of magnitude below a D-T system" }
+  },
+  "sideways_budget": {
+    "tau_perp_gB": { "value": 0.35, "unit": "s", "gate": "BU-L2-A6", "note": "gyro-Bohm sideways confinement time; about 0.1 of the 3.73 s axial confinement time, an open loss" },
+    "tau_perp_B": { "value": 0.002, "unit": "s", "gate": "BU-L2-A6", "note": "Bohm sideways confinement time; pessimistic bound (about 2 ms)" },
+    "a": { "value": 1.60, "unit": "m", "gate": "BU-L2-A6", "note": "design minor radius, a = 144 rho_i" },
+    "rho_star": { "value": "1/144", "unit": "-", "gate": "BU-L2-A6", "note": "rho_i/a; opens a two-order gap between Bohm and gyro-Bohm" }
+  },
+  "codes": {
+    "microstability": { "value": "electromagnetic particle-in-cell (WarpX-class)", "note": "DCLC and AIC velocity-space branches" },
+    "dispersion": { "value": "kinetic-dispersion solver", "note": "DCLC zero-growth warm-fill threshold" },
+    "radial_transport": { "value": "bounce-averaged Fokker-Planck / gyrokinetic mirror solver", "note": "central-cell cross-field transport" },
+    "mhd": { "value": "burner de-risk reduced-MHD chain", "note": "interchange flute integral and ballooning eigenproblem" },
+    "uq": { "value": "KRONOS_TOOLKIT UQ driver on the 0-D mirror balance", "note": "40,000-sample Monte-Carlo; P(Q_E>1) and Sobol/rank-correlation ranking" }
+  },
+  "deferred_items": {
+    "gate": "BU-L2-A6 / BU-L2-A7 / AG-DR-03",
+    "note": "One item is open by design: the central-cell radial (cross-field) transport model is a reduced gyro-Bohm/Bohm closure, not a converged nonlinear turbulence calculation, and is deliberately excluded from the global UQ; it is being finalised against the central-cell radial-transport controller (BU-L2-A6). Two secondary caveats follow the same line: the central-cell beta_c 0.55 that drives the gain is a stabilised input held by the anchor rather than a fully MHD-solved equilibrium at every excursion, and the warm fill that stabilises the DCLC loss-cone leaves the residual AIC branch mapped flat at 0.037, a plug-gate caveat, not a showstopper."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546742",
+    "10.5281/zenodo.24546872",
+    "10.5281/zenodo.24546875",
+    "10.5281/zenodo.24546878",
+    "10.5281/zenodo.24546820",
+    "10.5281/zenodo.24546870",
+    "10.5281/zenodo.24546932"
+  ]
+}

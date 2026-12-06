@@ -1,0 +1,126 @@
+{
+  "kfe_id": "KFE-092",
+  "canonical_number": "2.85",
+  "title": "Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost: A Dual-Channel Fluence-Driven Framework Scheduling Cartridge Replacement in a Spherical-Tokamak Breeder",
+  "product_line": "BREEDER (Hyperion)",
+  "doi": "10.5281/zenodo.24546927",
+  "concept_supersedes_doi": "10.5281/zenodo.22645788",
+  "edition": "Kronos Fusion Energy, Dec 2026 Edition (v2)",
+  "freeze_year": 2024,
+  "design_point": {
+    "P_fus_MW": 85.04,
+    "Q": 3.076,
+    "I_p_MA": 9.66,
+    "I_p_design_MA": 9.656,
+    "B0_T": 8.0,
+    "centrepost_peak_field_T": 16.84,
+    "R0_m": 1.20,
+    "aspect_ratio": 2.5,
+    "elongation_kappa": 2.0,
+    "triangularity_delta": -0.30
+  },
+  "centrepost_life": {
+    "resolved_fpy": 0.58,
+    "resolved_shield_cm": 45,
+    "resolved_gate": "BR-L1-A13b",
+    "spread_fpy_low": 0.0003,
+    "spread_fpy_high": 0.765,
+    "displacement_rate_dpa_per_fpy_low": 0.0093,
+    "displacement_rate_dpa_per_fpy_high": 0.0104
+  },
+  "fluence_shield_life": [
+    {"shield_cm": 0,  "fluence_rate_per_m2_fpy": 2.9e25,  "life_fpy": 0.003,  "note": "bare, inadmissible"},
+    {"shield_cm": 30, "fluence_rate_per_m2_fpy": 1.768e23, "life_fpy": 0.221, "ci_low": 0.195, "ci_high": 0.253},
+    {"shield_cm": 40, "fluence_rate_per_m2_fpy": 1.9e23,  "life_fpy": 0.370,  "note": "TBR 1.046"},
+    {"shield_cm": 45, "fluence_rate_per_m2_fpy": 1.7e23,  "life_fpy": 0.58,   "note": "register MEASURED / resolved"}
+  ],
+  "life_bases": [
+    {"basis": "bare midplane (HC-A)",            "life_fpy": 0.003, "serial": "BR-L1-A13b", "class": "inadmissible"},
+    {"basis": "raw worst-case disk",             "life_fpy": 0.01,  "serial": "register",   "class": "inadmissible"},
+    {"basis": "3-D design scan",                 "life_fpy": 0.199, "serial": "BR-SX-12",   "class": "intermediate"},
+    {"basis": "lifetime synthesis (design)",     "life_fpy": 0.21,  "serial": "BR-SX-16",   "class": "intermediate"},
+    {"basis": "30 cm WC shield",                 "life_fpy": 0.221, "serial": "register",   "class": "intermediate"},
+    {"basis": "40 cm WC shield",                 "life_fpy": 0.370, "serial": "register",   "class": "intermediate"},
+    {"basis": "lifetime synthesis (mid-current)","life_fpy": 0.46,  "serial": "BR-SX-16",   "class": "intermediate"},
+    {"basis": "45 cm WC (resolved)",             "life_fpy": 0.58,  "serial": "BR-L1-A13b", "class": "resolved"},
+    {"basis": "idealised (1e23 basis)",          "life_fpy": 0.765, "serial": "CS-D / P3-NEUT", "class": "idealised"}
+  ],
+  "conductor_breakeven": [
+    {"tape": "APC-pinned",  "breakeven_fluence_per_m2": 3.82e22, "serial": "BR-SX-04"},
+    {"tape": "un-doped (recommended)", "breakeven_fluence_per_m2": 5.64e22, "serial": "BR-SX-04", "budget_ratio_vs_apc": 1.48}
+  ],
+  "current_window": {
+    "serial": "KX-L1-A21",
+    "points": [
+      {"q95": 3.30, "I_p_MA": 8.779,  "dpa_per_fpy": 15.58, "life_fpy": 0.46,  "P_fus_MW": 70.28, "label": "mid-current (lower bound, MHD q95=3.3)"},
+      {"q95": 3.076,"I_p_MA": 9.656,  "dpa_per_fpy": 18.85, "life_fpy": 0.21,  "P_fus_MW": 85.04, "label": "design point"},
+      {"q95": 2.70, "I_p_MA": 10.729, "dpa_per_fpy": 23.28, "life_fpy": 0.12,  "P_fus_MW": 99.0,  "label": "upper (damage-ceiling side)"}
+    ]
+  },
+  "scheduling": {
+    "swap_cadence_per_fpy_design": 5,
+    "swap_cadence_30cm": 4.5,
+    "swap_cadence_3d_scan": 4.9,
+    "swap_outage_days": 21.5,
+    "thermal_cycling_fraction": 0.40,
+    "availability_design_low": 0.582,
+    "availability_design_high": 0.590,
+    "availability_midcurrent_low": 0.638,
+    "availability_midcurrent_high": 0.648,
+    "cf_baseline": 0.69,
+    "tier_III_life_fpy": 0.41,
+    "tier_IV_life_fpy": 0.78,
+    "serial": "BR-SX-18"
+  },
+  "structural_quench_nonbinding": {
+    "von_mises_MPa": 181,
+    "von_mises_fea_basis_T": 26.49,
+    "von_mises_fea_basis_note": "plug-relevant FEA stress basis of the separate D-3He burner plug coil; distinct device from the breeder centrepost",
+    "stress_margin_x": 6,
+    "winding_pack_strain_pct": -0.15,
+    "strain_margin_x": 3.3,
+    "serials": ["BR-SX-13", "QS-10"]
+  },
+  "estimator": {
+    "alpha_cone": 0.20,
+    "conformal_coverage": "1-alpha",
+    "ood_serial": "SH-040",
+    "conformal_serial": "SH-073",
+    "dropout_robust_serial": "SH-043",
+    "observable_serial": "KX-L1-A15",
+    "cartridge_feature_serial": "KFE-CF-BR-107",
+    "duty_scheduler_serial": "KFE-CF-BR-019"
+  },
+  "honest_open_items": [
+    {"item": "in-winding observable neutron tolerance", "gap_x": 39, "vs": "demonstrated diamond-sensor state of the art", "serials": ["BR-SX-14", "BR-SXD-05"], "containment": "Mahalanobis gate flags loss of support; estimator falls back to the conservative physics bound"},
+    {"item": "winding-plus-shield radial-budget overrun", "value_cm": 2, "serial": "BR-SXD-06", "carried_in": "swap-logistics paper"},
+    {"item": "model-form demonstration", "note": "alpha-lambda accuracy demonstrated on a synthetic run; data-channel fidelity, OOD threshold and conformal calibration to be validated on a coil-prototype hardware-in-the-loop bench before runtime authority"}
+  ],
+  "competing_interests": "The authors declare no competing financial interests.",
+  "require_present": [
+    "85.04 MW",
+    "3.076",
+    "9.66 MA",
+    "16.84 T",
+    "1.20 m",
+    "0.58",
+    "45 cm",
+    "1.7 &times; 10<sup>23</sup>",
+    "1.768 &times; 10<sup>23</sup>",
+    "0.221",
+    "5.64 &times; 10<sup>22</sup>",
+    "3.82 &times; 10<sup>22</sup>",
+    "8.779 to 9.656 MA",
+    "18.85 dpa",
+    "0.46",
+    "70.28 MW",
+    "39&times;",
+    "KFE-092",
+    "canonical 2.85",
+    "10.5281/zenodo.24546927",
+    "10.5281/zenodo.22645788",
+    "R. J. Weggel",
+    "R. J. Weggel"
+  ],
+  "verification_note": "Values are frozen design-point anchors, verified against the public canon freeze before publication. v2 is a presentation and packaging release with minor corrections, not a re-derivation."
+}

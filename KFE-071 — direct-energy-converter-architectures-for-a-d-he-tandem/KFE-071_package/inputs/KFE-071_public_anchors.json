@@ -1,0 +1,287 @@
+{
+  "_comment": "KFE-071 frozen public-canon anchor deck (direct-energy-converter architectures for a D-3He tandem-mirror burner: Venetian-blind, traveling-wave, and periodic-electrostatic-plug collectors compared on efficiency, grid erosion, and lifetime, canonical 2.64). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546887",
+  "canonical_number": "2.64",
+  "require_present": [
+    "248.7",
+    "428.5",
+    "262",
+    "845",
+    "0.30",
+    "0.727",
+    "0.834",
+    "0.93",
+    "0.78",
+    "0.57",
+    "0.80",
+    "0.18",
+    "0.49",
+    "2719.7",
+    "1903.8",
+    "1618.2",
+    "3522.0",
+    "2672.0",
+    "54.1",
+    "0.640",
+    "88.4",
+    "85.4",
+    "98.2",
+    "235.1",
+    "68.7",
+    "1.318",
+    "5.44",
+    "26.49",
+    "14.68"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The module efficiency 0.70, the efficiency floor 0.49, the routing fraction 0.495 and the central-cell ion temperature 90 keV are generic and are carried in the prose; only distinctive composite values are listed in require_present.",
+  "end_loss_spectrum": {
+    "ion_confining_potential": {
+      "value": 248.7,
+      "unit": "keV",
+      "gate": "BV-10",
+      "note": "barrier the end-loss ion must surmount; phi_i"
+    },
+    "ion_temperature": {
+      "value": 90,
+      "unit": "keV",
+      "gate": "BV-10",
+      "note": "central-cell ion temperature T_i"
+    },
+    "mean_energy": {
+      "value": 428.5,
+      "unit": "keV",
+      "gate": "BV-10",
+      "note": "flux-weighted Maxwellian mean <E> = q phi_i + 2 T_i"
+    },
+    "percentile_1": {
+      "value": 262.0,
+      "unit": "keV",
+      "gate": "BV-10"
+    },
+    "percentile_99": {
+      "value": 845.4,
+      "unit": "keV",
+      "gate": "BV-10"
+    },
+    "raw_fractional_spread": {
+      "value": 0.30,
+      "unit": "-",
+      "gate": "BV-10",
+      "note": "(E_99 - E_1) / <E>; the single input all architectures are scored against"
+    }
+  },
+  "electrostatic_collector": {
+    "canonical_efficiency": {
+      "value": 0.70,
+      "unit": "-",
+      "gate": "BV-10",
+      "note": "frozen module conversion efficiency eta_DEC"
+    },
+    "eta_3_stages": {
+      "value": 0.727,
+      "unit": "-",
+      "gate": "BV-10",
+      "note": "energy-optimal spacing clears 0.70 at three stages"
+    },
+    "eta_6_stages": {
+      "value": 0.834,
+      "unit": "-",
+      "gate": "BV-10"
+    },
+    "grid_transparency_ceiling": {
+      "value": 0.93,
+      "unit": "-",
+      "gate": "BV-10",
+      "note": "eta_grid; the hard ceiling eta_DEC <= eta_grid"
+    },
+    "grid_transparency_floor": {
+      "value": 0.78,
+      "unit": "-",
+      "gate": "BV-10",
+      "note": "the 0.70 target survives down to this net grid transparency"
+    },
+    "monte_carlo_N": {
+      "value": 400000,
+      "unit": "ions",
+      "gate": "BV-10",
+      "note": "statistical error ~1.6e-3"
+    }
+  },
+  "traveling_wave": {
+    "eta_max": {
+      "value": 0.80,
+      "unit": "-",
+      "gate": "AG-CX-12",
+      "note": "on-resonance extraction efficiency"
+    },
+    "sigma_acc": {
+      "value": 0.18,
+      "unit": "-",
+      "gate": "AG-CX-12",
+      "note": "fractional velocity acceptance of the structure"
+    },
+    "eta_at_raw_spread": {
+      "value": 0.57,
+      "unit": "-",
+      "gate": "AG-CX-12",
+      "note": "eta_TW(0.30) = 0.80 exp(-0.30^2/(8 x 0.18^2)) = 0.565; below the electrostatic baseline"
+    }
+  },
+  "stage_strategy": {
+    "optimal_stage_count": {
+      "value": 3,
+      "unit": "stages",
+      "gate": "MV-CX-27",
+      "note": "energy-optimal (quantile) spacing meets 0.70"
+    },
+    "uniform_stage_count": {
+      "value": 13,
+      "unit": "stages",
+      "gate": "MV-CX-27",
+      "note": "uniform-voltage spacing needs about this many for the same target"
+    },
+    "throttled_potential": {
+      "value": 235.1,
+      "unit": "keV",
+      "gate": "MV-CX-27",
+      "note": "phi_i at 16 percent load (about 5 percent shift from 248.7)"
+    },
+    "throttled_efficiency": {
+      "value": 68.7,
+      "unit": "%",
+      "gate": "MV-CX-27",
+      "note": "fixed-stage eta_DEC at 16 percent load, from 70.0 percent"
+    }
+  },
+  "downstream_conversion": {
+    "hvdc_native_direct": {
+      "value": 88.4,
+      "unit": "%",
+      "gate": "MV-CX-01",
+      "note": "DEC-direct end-to-end in three stages"
+    },
+    "solid_state_transformer": {
+      "value": 85.4,
+      "unit": "%",
+      "gate": "MV-CX-04",
+      "note": "solid-state-transformer-fed path in four stages"
+    },
+    "two_stage_dec_to_bus": {
+      "value": 98.2,
+      "unit": "%",
+      "gate": "MV-CX-01"
+    }
+  },
+  "power_balance": {
+    "routing_fraction": {
+      "value": 0.495,
+      "unit": "-",
+      "gate": "BU-L1-A10",
+      "note": "f_dir, the charged fraction of exhaust routed to direct conversion (0.4945)"
+    },
+    "axial_endloss_power": {
+      "value": 2719.7,
+      "unit": "MW",
+      "gate": "BU-L1-A10"
+    },
+    "dec_electric": {
+      "value": 1903.8,
+      "unit": "MWe",
+      "gate": "BU-L1-A10",
+      "note": "eta_DEC P_ax; 54.1 percent of gross"
+    },
+    "thermal_recovery": {
+      "value": 1618.2,
+      "unit": "MWe",
+      "gate": "BU-L1-A10",
+      "note": "eta_th 0.45 on the unconverted charged power plus radiation and neutron power"
+    },
+    "gross_output": {
+      "value": 3522.0,
+      "unit": "MWe",
+      "gate": "BU-L1-A10"
+    },
+    "recirculating_input": {
+      "value": 2672.0,
+      "unit": "MWe",
+      "gate": "BU-L1-A10"
+    },
+    "net_output": {
+      "value": 850,
+      "unit": "MWe",
+      "gate": "BU-L1-A10"
+    },
+    "engineering_gain": {
+      "value": 1.318,
+      "unit": "-",
+      "gate": "BU-L1-A10"
+    },
+    "exhaust_to_electric": {
+      "value": 0.640,
+      "unit": "-",
+      "gate": "BU-L1-A10"
+    }
+  },
+  "reference_operating_point": {
+    "Q_E": {
+      "value": 1.318,
+      "unit": "-",
+      "gate": "BU-L1-A1"
+    },
+    "f_n": {
+      "value": 5.44,
+      "unit": "%",
+      "gate": "BU-L1-A1"
+    },
+    "B_plug": {
+      "value": 26.49,
+      "unit": "T",
+      "gate": "BU-L1-A1",
+      "note": "plug-coil peak field; a distinct magnet from the breeder centrepost"
+    },
+    "E_p": {
+      "value": 14.68,
+      "unit": "MeV",
+      "gate": "BU-L1-A1",
+      "note": "D-3He proton branch, directly convertible"
+    }
+  },
+  "codes": {
+    "mirror": {
+      "value": "KRONOS_TOOLKIT solve_mirror",
+      "note": "0-D Pastukhov-Fowler power balance; reconstructs phi_i 248.7 keV over T_i 90 keV that seeds the spectrum"
+    },
+    "electrostatic": {
+      "value": "Monte-Carlo retarding-field collector optimiser",
+      "note": "N=4e5 ions over the spectrum; energy-quantile grid placement; the module-efficiency curve and the eta_DEC <= eta_grid bound"
+    },
+    "traveling_wave": {
+      "value": "TWDEC velocity-acceptance model",
+      "note": "closed-form Gaussian phase-slip law eta_TW(sigma_E)"
+    },
+    "neutronics": {
+      "value": "OpenMC/DAGMC Monte-Carlo transport",
+      "note": "neutron penetration-streaming through the DEC end duct; sizes the tungsten penetration plug (0.15x the straight-duct dose)"
+    },
+    "materials": {
+      "value": "Quantum ESPRESSO (PAW-PBE vc-relax) on GPU",
+      "note": "relaxes the tantalum- and rhenium-free refractory electrode composition Cr2Ti5V1W8 (formation energy -0.015 eV/atom)"
+    }
+  },
+  "deferred_items": {
+    "gate": "AG-CX-10 / BV-10",
+    "note": "The one open engineering item is grid erosion and lifetime under the sustained 428 keV end-loss flux (AG-CX-10): it sets the collector maintenance interval and the electrode-material choice and is the next scheduled run, a GPU-fleet velocity-space particle-in-cell of the grids (WarpX or Smilei) coupled to the electrode-alloy sputtering response. It refines the module power density and thermal handling, not the module efficiency validated here, and does not change the architecture selection. The Venetian-blind (AG-CX-09) and periodic-electrostatic-plug (AG-CX-13) collectors are carried as staged builds rather than measured points."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546742",
+    "10.5281/zenodo.24546749",
+    "10.5281/zenodo.24546886",
+    "10.5281/zenodo.24546866",
+    "10.5281/zenodo.24546878",
+    "10.5281/zenodo.24546881",
+    "10.5281/zenodo.24546894"
+  ]
+}

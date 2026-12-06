@@ -1,0 +1,119 @@
+{
+  "_comment": "KFE-021 frozen public-canon anchor deck (breeder Greenwald-fraction density limit & the radiative boundary, canonical 2.14). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546809",
+  "canonical_number": "2.14",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "0.48",
+    "1.33",
+    "0.35",
+    "4.7",
+    "2.9",
+    "3.076",
+    "85.04",
+    "67.79",
+    "3.009",
+    "1.885",
+    "2.735",
+    "3.460",
+    "58.6",
+    "118.9",
+    "0.6",
+    "94",
+    "31",
+    "3.865",
+    "0.967",
+    "14.4",
+    "5.28",
+    "1.05",
+    "26.49",
+    "5.44"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A2", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A2" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A2" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A2" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A2" },
+    "a": { "value": 0.48, "unit": "m", "gate": "BR-L1-A2", "note": "a = R_0 / A" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A2", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A2" }
+  },
+  "greenwald": {
+    "n_GW": { "value": 1.33e21, "unit": "m^-3", "gate": "BR-L1-A2", "note": "I_p/(pi a^2); 13.35e20" },
+    "f_G_operating": { "value": 0.35, "unit": "-", "gate": "BR-L1-A2" },
+    "n_e_bar": { "value": 4.7e20, "unit": "m^-3", "gate": "BR-L1-A2" },
+    "density_headroom_factor": { "value": 2.9, "unit": "x", "gate": "BR-L1-A2", "note": "1/f_G" }
+  },
+  "power_balance": {
+    "Q_design": { "value": 3.076, "unit": "-", "gate": "BR-L1-A2" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A2" },
+    "P_n": { "value": 67.79, "unit": "MW", "gate": "BR-L1-A2" },
+    "S_n": { "value": 3.009e19, "unit": "1/s", "gate": "BR-L1-A2" },
+    "Gamma_wall": { "value": 1.885, "unit": "MW/m^2", "gate": "BR-L1-A2" },
+    "E_fus": { "value": 17.6, "unit": "MeV", "note": "D-T 50:50 fuel" }
+  },
+  "gain_window": {
+    "grid": "nine-point corner grid (3x3 in f_G x T_i0 at fixed delta)",
+    "Q_window": [2.735, 3.460],
+    "P_fus_window_MW": [58.6, 118.9],
+    "design_point_enclosed": true,
+    "position_pct": { "Q": 47, "P_fus": 44 },
+    "over_breeding_corners": 3,
+    "deterministic_seed": "20260726",
+    "gate": "KX-L1-A1"
+  },
+  "mission_points": {
+    "design": { "f_G": 0.35, "S_n_factor": 1.000, "Gamma_wall": 1.885, "Q": 3.076, "duty": "on-duty" },
+    "low_T_neighbour": { "f_G": 0.35, "T_i0_keV": 13, "S_n_factor": 0.967, "Gamma_wall": 1.823, "Q": 3.865, "duty": "on-duty" },
+    "hot_dense_peak": { "f_G": 0.35, "T_i0_keV": 17, "S_n_1e19": 5.388, "S_n_factor": 1.790, "Gamma_wall": 3.373, "duty": "off-duty" },
+    "gate": "BR-L1-A2"
+  },
+  "edge_detachment": {
+    "detachment_onset_f_G": { "value": 0.6, "unit": "n_GW", "gate": "BR-L2-A21", "note": "seeded; density-only detachment would require above n_GW" },
+    "seed_concentration_pct": { "value": 1, "unit": "%", "gate": "HX-14b", "note": "sub-one-percent nitrogen seed" },
+    "SOL_radiated_fraction_pct": { "value": 94, "unit": "%", "gate": "HX-14" },
+    "n_t_over_n_u": { "value": 31, "unit": "-", "gate": "BR-L2-A21", "note": "divertor/upstream density ratio at onset; ~27 by the 1D arbiter (within ~15%)" },
+    "target_temp_eV": { "attached": 14.4, "marginal": 5.28, "detached": 1.05, "threshold": 5.0, "gate": "BR-L2-A21" },
+    "two_point_scaling": "T_e,t ~ n^-1.7 steepening to n^-2.8 near onset",
+    "target_heat_flux_MW_m2": { "value": 10, "note": "detached, plasma-facing-component-safe" },
+    "target_temp_detached_feedback_eV": { "value": 1.9, "gate": "HX-14" }
+  },
+  "walls": {
+    "g1_greenwald_density": "f_G <= 1 (operates at 0.35)",
+    "g2_fusion_gain": "Q >= 1 (window 2.735-3.460)",
+    "g3_radiative_collapse_floor": "f_rad < f_rad_max (satisfied; favourable NT impurity screening)",
+    "g4_detachment_access": "f_G <= 0.6 at c_z < 1% (above the operating point)",
+    "beta_limit": "ideal-MHD Troyon-type beta_N limit bracketed as a passive gate (certified in the companion equilibrium/stability study)"
+  },
+  "deferred_strengthening": {
+    "gate": "BR-L2-A21-FF",
+    "note": "full-flux two-dimensional SOLPS-ITER edge solve for config-22021 at the full design parallel heat flux; the 1D SD1D/Hermes-3 integrator was stiff at the full exhaust flux and was run at an ITER-class throat, with the full-flux detachment confirmed by a self-written solver and the analytic Lengyel model"
+  },
+  "burner_contrast": {
+    "_note": "cited only to show the design-inside-the-window discipline is common to both product lines; the breeder (16.84 T centrepost) and the burner (26.49 T plug) are two distinct devices and are never conflated",
+    "machine": "D-3He tandem mirror (burner line)",
+    "Q_E_design": 1.318,
+    "neutron_fraction_pct": 5.44,
+    "eta_DEC": 0.49,
+    "plug_field_T": 26.49
+  },
+  "literature_context": {
+    "greenwald_scaling": "n_GW [1e20 m^-3] = I_p [MA] / (pi a^2 [m^2]); depends on current and minor radius alone",
+    "power_balance_limit": "Gates & Delgado-Aparicio, Zanca et al., Giacomin et al.: a power-balance boundary that increases with heating power"
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546761",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546766",
+    "10.5281/zenodo.24546453"
+  ]
+}

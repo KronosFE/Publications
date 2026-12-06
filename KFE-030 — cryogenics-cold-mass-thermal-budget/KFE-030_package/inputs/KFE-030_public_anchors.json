@@ -1,0 +1,118 @@
+{
+  "_comment": "KFE-030 frozen public-canon anchor deck (cryogenics and the cold-mass thermal budget of a high-field spherical-tokamak breeder, canonical 2.23). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546824",
+  "canonical_number": "2.23",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "85.04",
+    "3.076",
+    "48",
+    "282",
+    "56",
+    "39",
+    "263",
+    "10.5",
+    "16.9",
+    "63",
+    "245",
+    "800",
+    "105",
+    "0.44",
+    "333"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "BR-L1-A12" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" },
+    "I_TF_linking_post": { "value": 48, "unit": "MA", "gate": "BR-CX-22", "note": "total toroidal-field current linking the centrepost" },
+    "magnet_stored_energy": { "value": 1.85, "unit": "GJ", "gate": "BR-CX-22", "note": "approximate stored magnetic energy" }
+  },
+  "conductor_choice": {
+    "resistive_centrepost_dissipation": { "value": 282, "unit": "MW", "gate": "BR-CX-22", "note": "fully-resistive copper centrepost ohmic dissipation; the reason the post is superconducting" },
+    "hts_cryogenic_load": { "value": 5, "unit": "MW", "gate": "BR-CX-22", "note": "fully-superconducting REBCO centrepost cryogenic load referred across a staged shield system" },
+    "hts_refrigeration_input_80K": { "value": 55, "unit": "MW", "gate": "BR-CX-22", "note": "5 MW x 11 W/W, all intercepted at 80 K" },
+    "hts_refrigeration_input_4K": { "value": 1315, "unit": "MW", "gate": "BR-CX-22", "note": "5 MW x 263 W/W, all lifted at 4.5 K" },
+    "max_4K_fraction_vs_resistive": { "value": 0.18, "unit": "-", "gate": "BR-CX-22", "note": "5 (11 + 252 f) = 282 MW with the balance at 80 K" },
+    "hybrid_resistive_fraction_pct": { "value": 12, "unit": "%", "gate": "BR-CX-22", "note": "thin resistive innermost layer retained as a radiation-immune sacrificial element" },
+    "hybrid_resistive_dissipation": { "value": 39, "unit": "MW", "gate": "BR-CX-22", "note": "localized dissipation of the hybrid sacrificial innermost layer" }
+  },
+  "cold_mass_budget": {
+    "parasitic_subtotal_4p5K": { "value": 0.05, "unit": "MW", "gate": "BR-CX-22", "note": "conduction + MLI radiation + current leads + demountable joints + steady AC, referred to 4.5 K; well below 0.1 MW" },
+    "parasitic_envelope_4p5K": { "value": 0.1, "unit": "MW", "gate": "BR-CX-22", "note": "classical parasitic leaks close to below 0.1 MW at 4.5 K" },
+    "uncooled_lead_optimum": { "value": 47, "unit": "W/kA", "gate": "BR-CX-22", "note": "McFee geometry-independent uncooled conduction-lead minimum heat leak, 300 K to 4.5 K" },
+    "hts_binary_lead_leak": { "value": 0.1, "unit": "W/kA", "gate": "BR-CX-22", "note": "HTS binary current lead cold-end heat leak" },
+    "joint_area_resistivity": { "value": 11, "unit": "nOhm cm2", "gate": "QS-13", "note": "demountable-joint contact area-resistivity at a ~91 MPa clamp" },
+    "joint_clamp_pressure": { "value": 91, "unit": "MPa", "gate": "QS-13", "note": "clamp preload that keeps the joint interface compressive" },
+    "nuclear_heating_envelope": { "value": 5, "unit": "MW", "gate": "BR-CX-23", "note": "centrepost nuclear heating; the single open item, bounded by the register envelope, 3-D fidelity queued" }
+  },
+  "refrigeration": {
+    "carnot_penalty_4p5K": { "value": 263, "unit": "W/W", "gate": "BR-CX-22", "note": "real specific input power at 4.5 K (eta2 = 0.25); ideal penalty 65.7" },
+    "carnot_penalty_20K": { "value": 56, "unit": "W/W", "gate": "BR-CX-22", "note": "real specific input power at the 20 K shield; ideal 14.0" },
+    "carnot_penalty_80K": { "value": 11, "unit": "W/W", "gate": "BR-CX-22", "note": "real specific input power at the 80 K shield; ideal 2.75" },
+    "interception_advantage_80K": { "value": 24, "unit": "x", "gate": "BR-CX-22", "note": "intercepting a watt at 80 K is ~24x cheaper in wall-plug than at 4.5 K" },
+    "carnot_cop_4p5K": { "value": 0.0152, "unit": "-", "gate": "BR-CX-22" },
+    "carnot_cop_20K": { "value": 0.0714, "unit": "-", "gate": "BR-CX-22" },
+    "carnot_cop_80K": { "value": 0.364, "unit": "-", "gate": "BR-CX-22" },
+    "eta2_fraction_of_carnot": { "value": 0.25, "unit": "-", "gate": "BR-CX-22", "note": "fraction of Carnot attained by a large 4.5 K plant" }
+  },
+  "quench": {
+    "nzpv_rebco": { "value": 10.5, "unit": "cm/s", "gate": "QS-02", "note": "adiabatic normal-zone propagation velocity in REBCO" },
+    "nzpv_ratio_below_lts": { "value": 48, "unit": "x", "gate": "QS-02", "note": "~48x below a low-temperature superconductor; why detection must be spatial" },
+    "voltage_only_detection": { "value": 16.9, "unit": "s", "gate": "QS-01", "note": "voltage-only detection time; ~52x over the hot-spot budget" },
+    "fibre_detection": { "value": 52, "unit": "ms", "gate": "QS-01", "note": "co-wound Rayleigh fibre spatial detection" },
+    "acoustic_confirmation": { "value": 6, "unit": "ms", "gate": "QS-01", "note": "acoustic confirmation channel" },
+    "hotspot_budget_200K": { "value": 1.10, "unit": "s", "gate": "QS-03", "note": "200 K hot-spot MIITs budget at the winding-pack current density" },
+    "sectioned_dump": { "value": "N=6 at 10 kV", "gate": "QS-04", "note": "chosen six-section dump" },
+    "resulting_hotspot": { "value": 63, "unit": "K", "gate": "QS-03", "note": "adiabatic hot-spot with fibre detection plus the sectioned dump" }
+  },
+  "relief": {
+    "deposit_energy": { "value": 105, "unit": "kJ", "gate": "QS-07", "note": "quench energy deposit into the channel helium" },
+    "helium_mass": { "value": 0.43, "unit": "kg", "gate": "QS-07", "note": "channel helium mass" },
+    "relief_diameter": { "value": 5, "unit": "mm", "gate": "QS-07", "note": "relief-passage diameter that holds the design pressure" },
+    "relief_mass_flow": { "value": 0.44, "unit": "kg/s", "gate": "QS-07", "note": "relief mass-flow rate" },
+    "design_pressure": { "value": 20, "unit": "MPa", "gate": "QS-07", "note": "channel design pressure, held by the relief" },
+    "unrelieved_pressure": { "value": 27, "unit": "MPa", "gate": "QS-07", "note": "unrelieved channel pressure, above the design limit" },
+    "dry_winding_note": { "value": "conduction-cooled dry winding removes the helium-expulsion hazard entirely", "gate": "QS-07" }
+  },
+  "structure": {
+    "em_self_field_pressure": { "value": 113, "unit": "MPa", "gate": "QS-09", "note": "magnetic pressure B^2/2mu0 at 16.84 T" },
+    "em_von_mises": { "value": 84, "unit": "MPa", "gate": "QS-09", "note": "electromagnetic self-field von Mises in near-hydrostatic compression" },
+    "von_mises_200K_hotspot": { "value": 476, "unit": "MPa", "gate": "QS-11", "note": "combined thermal + EM von Mises at a 200 K hot-spot; safety factor 1.7" },
+    "safety_factor_200K": { "value": 1.7, "unit": "-", "gate": "QS-11", "note": "against the 800 MPa allowable" },
+    "von_mises_63K_hotspot": { "value": 245, "unit": "MPa", "gate": "QS-11", "note": "combined thermal + EM von Mises when the hot-spot is capped at 63 K by fast detection" },
+    "safety_factor_63K": { "value": 3.3, "unit": "-", "gate": "QS-11", "note": "against the 800 MPa allowable" },
+    "allowable_stress": { "value": 800, "unit": "MPa", "gate": "QS-11", "note": "structural allowable" },
+    "fracture_toughness_4p5K": { "value": 170, "unit": "MPa m^0.5", "gate": "QS-16", "note": "316LN jacket fracture toughness at 4.5 K" },
+    "critical_flaw_operating": { "value": 333, "unit": "mm", "gate": "QS-16", "note": "LEFM critical flaw size at the operating stress; leak-before-break" },
+    "critical_flaw_allowable": { "value": 12, "unit": "mm", "gate": "QS-16", "note": "LEFM critical flaw size at the 800 MPa allowable" },
+    "nde_threshold": { "value": 2, "unit": "mm", "gate": "QS-16", "note": "non-destructive-examination flaw threshold; both a_c are far above it" }
+  },
+  "deferred_strengthening": {
+    "gate": "BR-CX-23",
+    "note": "centrepost nuclear heating at full three-dimensional CAD-faithful fidelity and its split across temperature stages. This term dominates the cold-mass balance and, through the 4.5 K load fraction, sets the cryoplant wall-plug; it is bounded by the ~5 MW register envelope within which the parasitic budget already closes with two orders of magnitude to spare."
+  },
+  "two_magnets_note": {
+    "breeder_centrepost": { "value": 16.84, "unit": "T", "note": "the cold-mass case here is for the BREEDER centrepost" },
+    "burner_plug_coil": { "value": 26.49, "unit": "T", "note": "the D-3He tandem-mirror BURNER plug coil is a distinct magnet in a distinct device, separated throughout the register" }
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546746",
+    "10.5281/zenodo.24546813",
+    "10.5281/zenodo.24546821"
+  ]
+}

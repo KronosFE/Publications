@@ -1,0 +1,114 @@
+{
+  "_comment": "KFE-086 frozen public-canon anchor deck (out-of-distribution detection and epistemic gating for autonomous fusion control: a machine-readable extrapolation ledger that throttles model authority beyond the validated envelope, canonical 2.79). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546916",
+  "canonical_number": "2.79",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "1.20",
+    "0.48",
+    "2.735",
+    "3.460",
+    "58.6",
+    "118.9",
+    "1.007",
+    "0.030",
+    "0.948",
+    "1.066",
+    "8.3",
+    "26.49",
+    "1.318",
+    "5.44",
+    "0.49"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The nine-point grid, the nine-device ledger, the 200-evaluation campaign, the 19/19 verification count, the 3 percent coverage tolerance and the 1 percent false-positive rate are too generic for a substring match and are intentionally omitted from require_present.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L1-A1", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "KX-L1-A1", "note": "fusion gain at the frozen design point; interior to the validated envelope"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "KX-L1-A1", "note": "fusion power at the design point; interior to the validated envelope"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "KX-L1-A1", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "KX-L1-A1", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "KX-L1-A1", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "KX-L1-A1", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "KX-L1-A1", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "KX-L1-A1", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A1", "note": "centrepost peak field; a distinct magnet from the burner plug coil"}
+  },
+  "envelope": {
+    "n_grid": {"value": 9, "unit": "-", "gate": "KX-L1-A1", "note": "design-closure corner grid; all physics gates satisfied"},
+    "Q_lo": {"value": 2.735, "unit": "-", "gate": "KX-L1-A1", "note": "lower bound of the mapped envelope in gain"},
+    "Q_hi": {"value": 3.460, "unit": "-", "gate": "KX-L1-A1", "note": "upper bound of the mapped envelope in gain"},
+    "Pfus_lo": {"value": 58.6, "unit": "MW", "gate": "KX-L1-A1", "note": "lower bound of the mapped envelope in fusion power"},
+    "Pfus_hi": {"value": 118.9, "unit": "MW", "gate": "KX-L1-A1", "note": "upper bound of the mapped envelope in fusion power"},
+    "closure_residual": {"value": "1e-6", "unit": "-", "gate": "KX-L1-A1", "note": "fixed-point relative residual at each corner"},
+    "boundary_corners": {"value": 3, "unit": "-", "gate": "KX-L1-A1", "note": "three of nine corners run over the temperature-duty limit and fix the mapped extremes"}
+  },
+  "ood_detector": {
+    "serial": {"value": "KFE-CF-SH-040", "unit": "-", "gate": "KX-L1-A1", "note": "reconstruction / feature-space out-of-distribution monitor"},
+    "s_interior": {"value": 1, "unit": "-", "gate": "KX-L1-A1", "note": "box-referenced score s<1 interior, s=1 envelope boundary, s>1 out of distribution"},
+    "alpha_fp": {"value": 1, "unit": "%", "gate": "KFE-CF-SH-040", "note": "target false-positive rate at which the reconstruction threshold is calibrated"},
+    "threshold": {"value": "empirical (1-alpha_fp) quantile", "unit": "-", "gate": "KFE-CF-SH-040", "note": "threshold tau is calibrated, not chosen; a channel-indexed family holds the false-positive rate as channels drop"}
+  },
+  "ledger": {
+    "serial": {"value": "KFE-CF-SH-075", "unit": "-", "gate": "KX-L1-A7", "note": "extrapolation-ledger monitor"},
+    "n_devices": {"value": 9, "unit": "-", "gate": "KX-L1-A7", "note": "multi-device post-diction base, spanning the breeder and the burner"},
+    "support_classes": {"value": "dense / edge / none", "unit": "-", "gate": "KX-L1-A7", "note": "kernel-weighted case density: full authority, reduced authority, deterministic floor"}
+  },
+  "uncertainty": {
+    "H98": {"value": 1.007, "unit": "-", "gate": "KX-L1-A14", "note": "guarded confinement posterior, tight and well centred on the calibration reference"},
+    "H98_sigma": {"value": 0.030, "unit": "-", "gate": "KX-L1-A14", "note": "posterior standard deviation"},
+    "CI_lo": {"value": 0.948, "unit": "-", "gate": "KX-L1-A14", "note": "95 percent credible interval lower bound"},
+    "CI_hi": {"value": 1.066, "unit": "-", "gate": "KX-L1-A14", "note": "95 percent credible interval upper bound"},
+    "n_eval": {"value": 200, "unit": "-", "gate": "KX-L1-A14", "note": "surrogate-accelerated Bayesian-optimization evaluations"},
+    "coverage_tol": {"value": 3, "unit": "%", "gate": "KX-L1-A14", "note": "empirical coverage held within this tolerance of nominal against Monte-Carlo truth"},
+    "Q_excursion": {"value": 8.3, "unit": "-", "gate": "KX-L1-A14", "note": "bound-limited best-case gain the unconstrained optimizer proposes under widened priors; refused authority because it lies outside the mapped envelope"},
+    "Pfus_excursion": {"value": 61, "unit": "MW", "gate": "KX-L1-A14", "note": "fusion power at the refused excursion"},
+    "H98_bound": {"value": 1.1, "unit": "-", "gate": "KX-L1-A14", "note": "the widened-prior bound the optimizer is allowed to push to"}
+  },
+  "verification": {
+    "serial": {"value": "KX-L1-A6", "unit": "-", "gate": "KX-L1-A6", "note": "formal verification-and-validation suite"},
+    "anchors": {"value": "19/19", "unit": "-", "gate": "KX-L1-A6", "note": "anchors PASS across the method of manufactured solutions, grid-convergence index, variance-based Sobol sensitivity and predictive-capability maturity-model classes"}
+  },
+  "gate_law": {
+    "composite": {"value": "A = min(A_ood, A_led, A_sigma)", "unit": "-", "gate": "KX-L1-A1", "note": "the most conservative gate wins; A in [0,1]"},
+    "blend": {"value": "u = A u_AI + (1-A) u_floor", "unit": "-", "gate": "KX-L1-A1", "note": "A=1 full learned authority, A=0 pure deterministic floor"},
+    "floor": {"value": "control-barrier projection", "unit": "-", "gate": "KX-L1-A6", "note": "a certified conservative controller that renders the safe set forward-invariant"}
+  },
+  "burner": {
+    "Q_E": {"value": 1.318, "unit": "-", "gate": "KX-L1-A7", "note": "companion burner (Aegis / MetroVolt) engineering gain; a separate machine"},
+    "f_n": {"value": 5.44, "unit": "%", "gate": "KX-L1-A7", "note": "burner neutron power fraction"},
+    "eta_DEC": {"value": 0.49, "unit": "-", "gate": "KX-L1-A7", "note": "burner direct-energy-converter efficiency"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A7", "note": "burner high-field superconducting plug peak field; a distinct magnet from the breeder centrepost"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A1", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A7", "note": "burner plug-coil peak field; a distinct magnet from the breeder centrepost"}
+  },
+  "codes": {
+    "closure": {"value": "coupled 0-D / 1-D design-closure model", "note": "nine-corner envelope map; fixed-point iteration to a relative residual of 1e-6 (KX-L1-A1)"},
+    "detector": {"value": "convolutional autoencoder + feature-space Mahalanobis score", "note": "reconstruction residual with an empirical-quantile threshold family (KFE-CF-SH-040)"},
+    "bo": {"value": "Gaussian-process Bayesian optimization", "note": "anisotropic squared-exponential kernel, expected-improvement acquisition; the 200-evaluation confinement posterior (KX-L1-A14)"},
+    "verification": {"value": "formal V&V suite (MMS, GCI, Sobol, PCMM)", "note": "the 19/19 discharged proofs the ledger monitor requires (KX-L1-A6)"}
+  },
+  "deferred_items": {
+    "gate": "KFE-CF-SH-040",
+    "note": "One honest gate remains. The reconstruction detector's threshold family is calibrated against the twin's validated state distribution; tightening it against machine diagnostics is the one confirming step, the natural first use of live data as the machine accrues operating hours. Until then the gate is conservative by construction: an unfamiliar state defaults to the deterministic floor, so the calibration gap can only make the controller more cautious, never less safe. The ledger support kernel is likewise resolved from the nine-device post-diction base and sharpens as operating cases accumulate."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546899",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546903",
+    "10.5281/zenodo.24546906",
+    "10.5281/zenodo.24546907",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546915",
+    "10.5281/zenodo.24546932",
+    "10.5281/zenodo.24546948"
+  ]
+}

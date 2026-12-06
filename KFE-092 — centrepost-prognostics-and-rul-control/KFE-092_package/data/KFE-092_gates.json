@@ -1,0 +1,133 @@
+{
+  "_comment": "KFE-092 public consumable-centrepost prognostics and remaining-useful-life gate roster (canonical 2.85). One object per gate serial. Status: 'frozen anchor' (a measured de-risking gate the estimator is calibrated to), 'target' (a pre-registered bar for the real-time layer), or 'open item' (a named open item carried openly). Every number is public-baseline canon; the serials resolve in the Physics De-Risking Register (KFE-001).",
+  "gates": [
+    {
+      "serial": "BR-L1-A13b",
+      "machine": "breeder",
+      "layer": "L1",
+      "domain": "fluence-shield-life",
+      "title": "Consumable-centrepost life versus inboard tungsten-carbide shield thickness. As the shield grows the fast-neutron fluence (E > 0.1 MeV) falls from 2.9e25 /m2/fpy bare (life 0.003 fpy, inadmissible) through 1.768e23 at 30 cm (life 0.221 fpy, CI 0.195 to 0.253) to 1.7e23 at 45 cm (resolved life 0.58 fpy, register MEASURED). The estimator's physics channel is calibrated to the resolved 0.58 fpy design life.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "BR-SX-04",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "conductor-break-even",
+      "title": "REBCO conductor break-even fluence that fixes the end-of-life criterion: 5.64e22 /m2 for the un-doped tape and 3.82e22 /m2 for the artificial-pinning-centre tape; the un-doped-tape rule the campaign recommends buys about a 1.48x larger fluence budget. Set by a DFT+U chain-oxygen-vacancy and YBCO displacement-cascade molecular-dynamics chain, robust across 4000 Monte-Carlo samples.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "BR-SX-12",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "3-D-fluence-dpa",
+      "title": "Full-height, twenty-axial-bin three-dimensional OpenMC fluence and displacement scan at the centrepost on ENDF/B-VIII.0. The shielded-centrepost displacement rate is only 0.0093 to 0.0104 dpa/fpy, far from any structural limit, so the fluence-to-critical-current channel binds rather than displacement damage; the 3-D design-scan life is 0.199 fpy.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "BR-SX-13",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "structural-fea",
+      "title": "Finite-element elasticity on the real centrepost CAD with graded per-turn pre-compression. The peak von Mises stress is 181 MPa on the plug-relevant 26.49 T finite-element basis, a 6x margin. A non-binding guard channel: the crack channel would take over only under an off-nominal cyclic-load excursion.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "QS-10",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "winding-strain",
+      "title": "Winding-pack operating strain -0.15 pct on the reversible critical-current plateau, a 3.3x margin to the irreversible limit; with the adiabatic quench and MIITs budget (QS-09) this places the mechanical and thermal channels well inside their limits, which is why the fluence channel binds.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "BR-SX-16",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "lifetime-synthesis",
+      "title": "Lifetime-constrained operating-window synthesis. Running mid-current roughly doubles the life, 0.46 fpy against 0.21 fpy at the design point, at the cost of fusion power, 70.28 MW against 85.04 MW. The mid-current recovery lever the scheduler pulls.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "BR-SX-18",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "swap-cadence-availability",
+      "title": "Cartridge-swap cadence of order five swaps per full-power year at the design point, with a 21.5-day critical-path swap outage (40 pct of it thermal cycling), setting the single-unit availability. N+1 availability tiers at coil life >= 0.41 fpy (Tier III) and >= 0.78 fpy (Tier IV); swap cadence pulls availability below the CF-0.69 baseline at the design point, and mid-current operation is the recovery.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "KX-L1-A21",
+      "machine": "breeder",
+      "layer": "L1",
+      "domain": "current-window",
+      "title": "Admissible plasma-current window 8.779 to 9.656 MA. The lower bound is MHD-set at q95 = 3.3 (8.779 MA, 15.58 dpa/fpy); the design point is 9.656 MA (18.85 dpa/fpy, the centrepost damage ceiling); a q95 = 2.70 reference point sits at 10.729 MA (23.28 dpa/fpy) beyond the window. The operating point is a control on life.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "KX-L1-A15",
+      "machine": "breeder",
+      "layer": "L1",
+      "domain": "in-winding-observable",
+      "title": "In-winding cartridge-coil condition observable for the data channel. The breeder centrepost peak field is 16.84 T; the plug coil of the separate D-helium-3 tandem-mirror burner is a distinct, higher-field magnet at 26.49 T and is never conflated with the centrepost.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "SH-040",
+      "machine": "breeder",
+      "layer": "SH",
+      "domain": "ood-regime-detector",
+      "title": "Out-of-distribution regime detector. A Mahalanobis regime score admits the data channel only while d_M <= tau; out of distribution the estimator abstains and the served remaining-useful-life follows the conservative physics fluence bound, a runtime-assurance switch to a certified baseline in the Simplex sense.",
+      "status": "target"
+    },
+    {
+      "serial": "SH-073",
+      "machine": "breeder",
+      "layer": "SH",
+      "domain": "conformal-coverage",
+      "title": "Distribution-free conformal wrapper that guarantees finite-sample marginal coverage of the served interval at level 1 minus alpha without any distributional assumption, from the empirical quantile of held-out nonconformity residuals.",
+      "status": "target"
+    },
+    {
+      "serial": "SH-043",
+      "machine": "breeder",
+      "layer": "SH",
+      "domain": "dropout-robust",
+      "title": "Dropout-robust Kalman-and-particle estimator for the sensor-loss case, so the remaining-useful-life degrades gracefully under sensor loss rather than failing.",
+      "status": "target"
+    },
+    {
+      "serial": "KFE-CF-BR-107",
+      "machine": "breeder",
+      "layer": "CF",
+      "domain": "cartridge-condition-feature",
+      "title": "Cartridge-coil condition feature the data channel consumes: current-sharing-margin drift, joint resistance, or a strain-and-magnetization signature mapped to a sharper but potentially drifting remaining-useful-life estimate.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "KFE-CF-BR-019",
+      "machine": "breeder",
+      "layer": "CF",
+      "domain": "duty-scheduler",
+      "title": "Duty-scheduler gate mapping the remaining-useful-life posterior to the cartridge-swap cadence and weighing the current life-recovery lever explicitly.",
+      "status": "frozen anchor"
+    },
+    {
+      "serial": "BR-SX-14",
+      "machine": "breeder",
+      "layer": "SX",
+      "domain": "observable-neutron-tolerance",
+      "title": "Honest open item. The leading in-winding observable, an in-winding diamond sensor, carries an open neutron-tolerance item: its required in-service fluence tolerance is about 39x above the demonstrated diamond-sensor state of the art (with BR-SXD-05). The framework is designed so the protective function survives it by falling back to the physics bound.",
+      "status": "open item"
+    },
+    {
+      "serial": "BR-SXD-06",
+      "machine": "breeder",
+      "layer": "SXD",
+      "domain": "radial-budget",
+      "title": "Honest open item. A roughly 2 cm radial-budget overrun of the winding-plus-shield stack against the inboard envelope bounds how much shield, and therefore how much life, is available to the physics channel; a geometry item carried in the swap-logistics companion.",
+      "status": "open item"
+    }
+  ]
+}

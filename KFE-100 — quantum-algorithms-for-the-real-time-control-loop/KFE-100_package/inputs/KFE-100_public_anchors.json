@@ -1,0 +1,112 @@
+{
+  "_comment": "KFE-100 frozen public-canon anchor deck (quantum algorithms for the real-time control loop: HHL equilibrium reconstruction, disruption state-estimation, and edge-turbulence simulation with resource-honest advantage accounting, canonical 2.93). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546942",
+  "canonical_number": "2.93",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "1.20",
+    "0.48",
+    "0.817",
+    "0.691",
+    "0.14",
+    "0.57",
+    "44",
+    "238",
+    "21.2",
+    "1.30",
+    "0.189",
+    "125",
+    "26.49"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. Generic tokens (the 11 to 19 logical-qubit band, the 1.6 amplitude-amplification prefactor, the surface-code distance 27) are too generic for a reliable substring match and are lightly represented in require_present.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L3", "note": "plasma current at the frozen Hyperion breeder operating point the control loop serves"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "KX-L3", "note": "fusion gain; a fusion-performance figure, never net electricity"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "KX-L3", "note": "fusion power at the design point"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "KX-L3", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "KX-L3", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "KX-L3", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "KX-L3", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "KX-L3", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "KX-L3", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L3", "note": "centrepost peak field; a distinct magnet from the burner plug coil"},
+    "aLT": {"value": 1.30, "unit": "-", "gate": "KX-L3-A7", "note": "normalised ion-temperature gradient a/L_T at the operating point, inside the Dimits quiet basin"}
+  },
+  "qml_characterization": {
+    "AUC_4q": {"value": 0.817, "unit": "-", "gate": "BR-SX-08", "note": "quantum-ML classifier area under the ROC at four qubits"},
+    "AUC_8q": {"value": 0.691, "unit": "-", "gate": "BR-SX-08", "note": "quantum-ML classifier AUC at eight qubits; discrimination degrades with scale"},
+    "alpha": {"value": 0.14, "unit": "per qubit", "gate": "BR-SX-08", "note": "calibrated per-qubit kernel-variance decay rate, exponential concentration"},
+    "rel_var_8q": {"value": 0.57, "unit": "-", "gate": "BR-SX-08", "note": "relative kernel variance at eight qubits, normalised to the four-qubit value"},
+    "rel_shots_8q": {"value": 1.8, "unit": "-", "gate": "BR-SX-08", "note": "relative shots to resolve an informative off-diagonal Gram entry at eight qubits"},
+    "ft_slowdown": {"value": "9 to 11", "unit": "orders of magnitude", "gate": "BR-SX-08", "note": "a fault-tolerant kernel evaluation is 9 to 11 orders of magnitude slower than the classical route for this problem"},
+    "rows_recomputed": {"value": "50 of 50", "unit": "-", "gate": "KX-L3-A6", "note": "resource-estimator register rows recomputed with zero failures"}
+  },
+  "resource_estimates": {
+    "linear_kinetics_qubits": {"value": "11 to 19", "unit": "logical qubits", "gate": "KX-L3-A6", "note": "linearised kinetic instance at the core of the edge-turbulence simulation"},
+    "kinetic6d_qubits": {"value": 44, "unit": "logical qubits", "gate": "KX-L3-A1", "note": "six-dimensional kinetic encoding (edge / scrape-off-layer)"},
+    "kinetic6d_runtime": {"value": 19, "unit": "days", "gate": "KX-L3-A1", "note": "single-instance fault-tolerant runtime for the six-dimensional kinetic case"},
+    "alloy_qpe_qubits": {"value": 238, "unit": "logical qubits", "gate": "KX-L3-A2", "note": "alloy-chemistry quantum-phase-estimation reference instance, shown for scale"},
+    "alloy_qpe_runtime": {"value": 38, "unit": "days", "gate": "KX-L3-A2", "note": "single-instance runtime for the alloy-chemistry QPE reference case"},
+    "gs_tgate": {"value": "about 1e17", "unit": "Toffoli-equivalent T-gates", "gate": "KX-L3", "note": "absolute fault-tolerant cost of a full-field Grad-Shafranov equilibrium solve"},
+    "N_iter_prefactor": {"value": 1.6, "unit": "-", "gate": "KX-L3-A6", "note": "amplitude-amplification iteration count N_iter = 1.6 * sqrt(2^n)"},
+    "code_distance": {"value": 27, "unit": "-", "gate": "KX-L3-A6", "note": "surface-code distance used for the physical-qubit count n_log * 2 d^2"},
+    "fleet_grover": {"value": "about 1.8e18", "unit": "iterations", "gate": "KX-L3-A7", "note": "fleet Grover-type search iteration count; placed never"}
+  },
+  "advantage": {
+    "qml_orders": {"value": "9 to 11", "unit": "orders of magnitude", "gate": "BR-SX-08", "note": "measured quantum-to-classical slowdown for the quantum-ML surrogate"},
+    "gs_orders": {"value": "twelve", "unit": "orders of magnitude", "gate": "KX-L3", "note": "the full-field Grad-Shafranov wall-clock (1e9 s at 1e8 T-states per second) sits twelve orders above the sub-millisecond loop budget"},
+    "advantage_bar": {"value": 1, "unit": "ratio", "gate": "BR-QX-01", "note": "the advantage inequality admits a quantum route only when the quantum-to-classical time ratio falls below 1"}
+  },
+  "classical_frontier": {
+    "tensor_network_speedup": {"value": 21.2, "unit": "x", "gate": "KX-L1-A16", "note": "quantum-inspired matrix-product-state kinetic solver acceleration at bond dimension 7"},
+    "svd_rank4": {"value": "4.7e-3", "unit": "-", "gate": "KX-L1-A16", "note": "singular-value-rank error at rank 4"},
+    "svd_rank8": {"value": "2.9e-6", "unit": "-", "gate": "KX-L1-A16", "note": "singular-value-rank error at rank 8"},
+    "multigrid": {"value": "O(N_dof)", "unit": "-", "gate": "KX-L3", "note": "geometric multigrid solves the sparse elliptic equilibrium system in work linear in the degrees of freedom"}
+  },
+  "nv_sensor": {
+    "deltaB": {"value": 0.189, "unit": "pT Hz^-1/2", "gate": "KX-L1-A22", "note": "in-winding NV-diamond shot-noise-limited sensitivity; the demonstrated near-term quantum contribution (a sensor, not a solver)"},
+    "BW": {"value": 125, "unit": "kHz", "gate": "KX-L1-A22", "note": "measurement bandwidth"},
+    "step": {"value": 100, "unit": "mT", "gate": "KX-L1-A22", "note": "conductor-scale quench field step"},
+    "SNR": {"value": "about 1e9", "unit": "-", "gate": "KX-L1-A22", "note": "per-shot signal-to-noise ratio"}
+  },
+  "sensing_threshold": {
+    "sigma_thresh": {"value": 0.14, "unit": "-", "gate": "KX-L3-A5", "note": "entanglement-enhanced sensing helps only above a noise threshold that all Kronos diagnostics sit below"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L3", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug-coil peak field; a distinct magnet of the separate burner product"}
+  },
+  "roadmap": {
+    "present": {"value": "NV sensor demonstrated; QML no-advantage characterized", "gate": "KX-L3-A7", "note": "the present quantum content"},
+    "early_ft": {"value": "about 2029", "unit": "+/- 2 yr", "gate": "KX-L3-A7", "note": "early fault-tolerant linear kinetics placement"},
+    "first_plasma": {"value": "about 2030 to 2031", "gate": "KX-L3-A7", "note": "classical loop authoritative through first plasma"},
+    "nonlinear": {"value": "beyond 2035", "gate": "KX-L3-A7", "note": "nonlinear five-dimensional gyrokinetics placement"}
+  },
+  "codes": {
+    "qml_char": {"value": "GPU state-vector emulation of the feature-map circuits; classical SVM over the fidelity Gram matrix", "note": "quantum-ML classifier characterization (BR-SX-08)"},
+    "resource_estimator": {"value": "fault-tolerant resource estimator", "note": "recomputes logical-qubit and gate budgets from the surface-code formulas; 50 of 50 register rows, 0 failures (KX-L3-A6)"},
+    "classical_baselines": {"value": "free-boundary Grad-Shafranov solver; CGYRO gyrokinetic operator; quantum-inspired tensor-network kinetic solver (KX-L1-A16)", "note": "the classical frontier the quantum routes are judged against"},
+    "nv": {"value": "analytic NV-diamond shot-noise model", "note": "the demonstrated in-winding quantum sensor (KX-L1-A22)"}
+  },
+  "deferred_items": {
+    "gate": "BR-QX-01 / BR-QX-03 / BR-QX-05",
+    "note": "One honest gate bounds the solver-class claims. The HHL equilibrium reconstruction, the disruption state-estimation, and the edge-turbulence Hamiltonian simulation all require fault-tolerant quantum hardware at a logical-qubit scale (tens for the kinetic instances) that does not yet exist, so they remain resource-scoped designs rather than running components. The one component measured today, the quantum-ML surrogate, is shown not to help. The classical high-performance-computing loop and the demonstrated NV sensor carry the control function in the interim, and each quantum route is admitted only on the explicit latency-and-fidelity advantage inequality."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546766",
+    "10.5281/zenodo.24546816",
+    "10.5281/zenodo.24546819",
+    "10.5281/zenodo.24546903",
+    "10.5281/zenodo.24546907",
+    "10.5281/zenodo.24546939",
+    "10.5281/zenodo.24546940",
+    "10.5281/zenodo.24546941"
+  ]
+}

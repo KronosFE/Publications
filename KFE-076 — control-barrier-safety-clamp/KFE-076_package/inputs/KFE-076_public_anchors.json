@@ -1,0 +1,127 @@
+{
+  "_comment": "KFE-076 frozen public-canon anchor deck (a certified control-barrier safety filter for fusion control: forward-invariance guarantees, calibrated uncertainty, and an honest PINN negative for a compact spherical-tokamak breeder, canonical 2.69). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546899",
+  "canonical_number": "2.69",
+  "require_present": [
+    "3.076",
+    "85.04",
+    "9.66",
+    "1.532",
+    "16.84",
+    "0.358",
+    "2.90",
+    "0.45",
+    "3.5",
+    "2.2",
+    "4.200",
+    "3.500",
+    "1.061",
+    "1.250",
+    "0.5",
+    "3000",
+    "150,000",
+    "0.055",
+    "47.2",
+    "0.992",
+    "0.976",
+    "0.921",
+    "0.987",
+    "1.4%",
+    "0.084",
+    "0.166",
+    "0.333",
+    "1.15",
+    "1.31"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The disturbance bound W, the class-K gain and the actuator-box bounds other than the floor are too generic for a substring match and are intentionally omitted from require_present.",
+  "design_point_anchor": {
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "fusion gain at the breeder design point" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A1", "note": "fusion power" },
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A1", "note": "plasma current" },
+    "beta_N_0": { "value": 1.532, "unit": "-", "gate": "KX-L1-A13", "note": "design-point normalised-pressure anchor; well inside the cap" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A1", "note": "major radius" },
+    "B_centrepost": { "value": 16.84, "unit": "T", "gate": "BR-L1-A1", "note": "peak centrepost field" },
+    "delta": { "value": -0.30, "unit": "-", "gate": "BR-L1-A1", "note": "negative-triangularity regime" },
+    "tau_E": { "value": 0.358, "unit": "s", "gate": "KX-L1-A13", "note": "energy confinement time at the anchor" },
+    "q_95": { "value": 2.90, "unit": "-", "gate": "BR-L1-A12", "note": "edge safety factor anchor from the free-boundary equilibrium" }
+  },
+  "operational_barriers": {
+    "f_G_cap": { "value": 0.45, "unit": "-", "gate": "BR-CX-09", "note": "Greenwald gas-limit cap; the first-wall neutron load binds density near f_G 0.36, below this" },
+    "beta_N_cap": { "value": 3.5, "unit": "-", "gate": "BR-L2-A19", "note": "no-wall normalised-pressure cap carried through the ideal-MHD stability analysis" },
+    "q_min": { "value": 2.2, "unit": "-", "gate": "BR-L2-A19", "note": "q-kink margin floor" }
+  },
+  "certified_clamp": {
+    "unfiltered_max_beta_N": { "value": 4.200, "unit": "-", "gate": "KX-L1-A13", "note": "greedy unfiltered controller (u 1.25) overshoots the cap" },
+    "unfiltered_min_h": { "value": -0.20, "unit": "-", "gate": "KX-L1-A13", "note": "barrier value goes negative (outside the safe set)" },
+    "unfiltered_violations": { "value": "50 of 100", "unit": "-", "gate": "KX-L1-A13" },
+    "filtered_max_beta_N": { "value": 3.500, "unit": "-", "gate": "KX-L1-A13", "note": "CBF-filtered controller holds the cap exactly" },
+    "filtered_min_h": { "value": 0.000, "unit": "-", "gate": "KX-L1-A13", "note": "barrier rides the boundary, non-negative" },
+    "filtered_violations": { "value": "0 of 100", "unit": "-", "gate": "KX-L1-A13" },
+    "applied_control_lo": { "value": 1.061, "unit": "-", "gate": "KX-L1-A13", "note": "equilibrium control that holds the state on the boundary u_eq(beta_N_cap)" },
+    "applied_control_hi": { "value": 1.250, "unit": "-", "gate": "KX-L1-A13", "note": "the nominal greedy command" },
+    "actuator_floor": { "value": 0.5, "unit": "-", "gate": "KX-L1-A13", "note": "the applied control never approaches the floor; the certificate is not an artefact of saturation" },
+    "closed_form_vs_qp": { "value": "2.2×10^-16", "unit": "-", "gate": "KX-L1-A13", "note": "the closed-form projection matches a general QP solver to machine precision" }
+  },
+  "adversarial_campaign": {
+    "actions_caught": { "value": "3000 of 3000", "unit": "-", "gate": "KX-L1-A13", "note": "every deliberately unsafe proposed action projected back into the safe set" },
+    "escapes": { "value": 0, "unit": "-", "gate": "KX-L1-A13" },
+    "filtered_steps": { "value": "150,000", "unit": "-", "gate": "KX-L1-A13", "note": "barrier non-negative throughout" }
+  },
+  "latency_split": {
+    "software_tier": { "value": 42, "unit": "us", "gate": "KX-L1-A13", "note": "full filter in the real-time control task; enforcement latency, not throughput or cost" },
+    "hardware_lut": { "value": 0.055, "unit": "us", "gate": "KX-L1-A13", "note": "certified floor; latches the safe command before the actuator" },
+    "edge_protection": { "value": "sub-10", "unit": "us", "gate": "KX-L1-A13", "note": "independent hard interlock beneath both" }
+  },
+  "provenance_conditioning": {
+    "with_integrity_gate": { "value": "10 of 10", "unit": "-", "gate": "KX-L1-A13", "note": "forward invariance preserved when the calibration feed passes the signed-lineage gate" },
+    "without_gate": { "value": "1 of 10", "unit": "-", "gate": "KX-L1-A13", "note": "the deterministic proof rests on a data-integrity precondition" }
+  },
+  "precursor_ensemble": {
+    "auc_fused": { "value": 0.992, "unit": "-", "gate": "KX-L1-A20", "note": "confidence-weighted majority vote of three channels" },
+    "auc_magnetization": { "value": 0.976, "unit": "-", "gate": "KX-L1-A20" },
+    "auc_strain": { "value": 0.921, "unit": "-", "gate": "KX-L1-A20" },
+    "lead_fused": { "value": 47.2, "unit": "ms", "gate": "KX-L1-A20", "note": "time the clamp has to relax the command along the certified envelope" }
+  },
+  "derisking_layer": {
+    "bo_surrogate_R2": { "value": 0.987, "unit": "-", "gate": "KX-L1-A14", "note": "leave-one-out coefficient of determination; pilot design, caveat carried" },
+    "tensor_train_L2": { "value": "1.0×10^-4", "unit": "-", "gate": "KX-L1-A14", "note": "transport surrogate relative-L2 error at large compression" },
+    "quench_lead": { "value": "10 / 5 / 2.5", "unit": "ms", "gate": "KX-L1-A15", "note": "fused-precursor lead at progressively hotter initiation" },
+    "centrepost_rul": { "value": "0.084 / 0.166 / 0.333", "unit": "fpy", "gate": "KX-L1-A15", "note": "p10/p50/p90 cartridge-replacement life over a 20,000-sample Monte-Carlo" },
+    "pinn_native_solver_L2": { "value": 1.4, "unit": "%", "gate": "KX-L1-A14", "note": "pre-registered honest negative; misses the 1.0% acceptance target and is reported as a miss" },
+    "pinn_target_L2": { "value": 1.0, "unit": "%", "gate": "KX-L1-A14", "note": "acceptance target for the native-solver ambition" }
+  },
+  "upstream_caps": {
+    "external_kink_margin_lo": { "value": 1.15, "unit": "x", "gate": "BR-L2-A19", "note": "ideal-MHD external-kink margin that fixes the no-wall pressure cap" },
+    "external_kink_margin_hi": { "value": 1.31, "unit": "x", "gate": "BR-L2-A19" },
+    "freegs_grid": { "value": "129 x 129", "unit": "-", "gate": "BR-L1-A12", "note": "Grad-Shafranov free-boundary solve reproducing the anchor" },
+    "openmc_batches": { "value": "2×10^4-history", "unit": "-", "gate": "BR-CX-09", "note": "Monte-Carlo transport fixing the first-wall-load density cap" }
+  },
+  "codes": {
+    "filter": { "value": "KRONOS_TOOLKIT CBF safety filter (closed-form separable projection)", "note": "three scalar comparisons and a clip; verified exact against a general QP solver to machine precision" },
+    "qp_crosscheck": { "value": "operator-splitting QP solver (OSQP-class)", "note": "general-solver cross-check certifying the closed form" },
+    "equilibrium": { "value": "FreeGS free-boundary Grad-Shafranov solver", "note": "fixes the q-kink geometry and the Troyon reference" },
+    "stability": { "value": "reduced-metric free-boundary + DCON/GPEC-class ideal-MHD", "note": "Mercier, ballooning and external-kink margins fixing the no-wall pressure cap" },
+    "gyrokinetics": { "value": "CGYRO nonlinear gyrokinetics", "note": "the negative-triangularity quiet basin that makes the anchor operable" },
+    "neutronics": { "value": "OpenMC Monte-Carlo transport", "note": "first-wall-load density cap binding the Greenwald barrier" }
+  },
+  "honest_findings": {
+    "gate": "KX-L1-A13 / KX-L1-A14",
+    "note": "Two findings carried openly rather than smoothed. (1) The certificate is provenance-conditioned: forward invariance held on 10 of 10 barrier-preservation trials with a calibration-integrity gate and on only 1 of 10 without it, so calibration lineage is load-bearing for safety rather than an audit convenience. (2) A pre-registered negative: a physics-informed neural network intended as a fast native equilibrium solver reaches only 1.4% relative-L2 error, missing its 1.0% acceptance target; it is reported as a miss and does not affect the safety guarantee, which does not depend on the PINN. The guarantee is scoped to the reduced-order operating-envelope model and the declared disturbance bound; elevating it to a plant guarantee requires validating the model against higher-fidelity core-transport, neoclassical and disruption simulation."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546764",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546908",
+    "10.5281/zenodo.24546920",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546915",
+    "10.5281/zenodo.24546916",
+    "10.5281/zenodo.24546929",
+    "10.5281/zenodo.24546927",
+    "10.5281/zenodo.24546750"
+  ]
+}

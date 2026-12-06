@@ -1,0 +1,115 @@
+{
+  "_comment": "KFE-034 frozen public-canon anchor deck (nuclear-data uncertainty quantification for the tritium breeding ratio of a compact spherical-tokamak breeder, canonical 2.27). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its gate serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546834",
+  "canonical_number": "2.27",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "2.5",
+    "1.20",
+    "2.0",
+    "3.076",
+    "85.04",
+    "14.06",
+    "301.32",
+    "102.00",
+    "66.1",
+    "485.10",
+    "217.66",
+    "55.1",
+    "2090.6",
+    "1766.8",
+    "15.5",
+    "72.3",
+    "0.86",
+    "95",
+    "0.3",
+    "1.189",
+    "1.05",
+    "1.026",
+    "0.121",
+    "74.6"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "BR-L1-A12" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "BR-L1-A12" },
+    "A": { "value": 2.5, "unit": "-", "gate": "BR-L1-A12" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "BR-L1-A12", "note": "operating negative triangularity" },
+    "kappa_nominal": { "value": 2.0, "unit": "-", "gate": "BR-L1-A12" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "BR-L1-A12" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "BR-L1-A12" },
+    "source_energy": { "value": 14.06, "unit": "MeV", "gate": "BR-L2-A28", "note": "D-T reaction energy; the monoenergetic fusion source" }
+  },
+  "channel_spread": {
+    "_gate": "BR-L2-A28",
+    "_note": "TALYS default-model versus ENDF/B-VIII.0 cross-sections at 14.06 MeV, processed identically through NJOY21. Deviation d = (TALYS - ENDF)/ENDF. The two breeding-relevant light channels dominate the model-form spread.",
+    "Li7_nnt": {
+      "role": "tritium (light)", "class": "load-bearing",
+      "talys_mb": 102.00, "endf_mb": 301.32, "deviation_pct": -66.1, "gate": "BR-L2-A28",
+      "note": "Li-7(n,n't) triton production; threshold reaction near 2.8 MeV; the largest model-form spread"
+    },
+    "Be9_n2n": {
+      "role": "multiplier (light)", "class": "load-bearing",
+      "talys_mb": 217.66, "endf_mb": 485.10, "deviation_pct": -55.1, "gate": "BR-L2-A28",
+      "note": "Be-9(n,2n) neutron multiplier; breakup channel with a low (~1.57 MeV) threshold"
+    },
+    "W184_n2n": {
+      "role": "multiplier (structural)", "class": "structural",
+      "talys_mb": 1766.8, "endf_mb": 2090.6, "deviation_pct": -15.5, "gate": "BR-L2-A28",
+      "note": "W-184(n,2n) heavy structural multiplier; a compound-regime channel a global model handles to ~15%"
+    },
+    "W184_ngamma": {
+      "role": "capture (trace)", "class": "trace",
+      "talys_mb": 1.220, "endf_mb": 0.708, "deviation_pct": 72.3, "gate": "BR-L2-A28",
+      "note": "W-184(n,gamma) capture; a large relative spread on a ~1 mb cross-section that does not propagate"
+    }
+  },
+  "variance_partition": {
+    "_gate": "BR-L2-A28",
+    "light_channels_variance_share_pct": { "value": 95, "unit": "%", "gate": "BR-L2-A28", "note": "Li-7(n,n't) and Be-9(n,2n) together own about 95% of the model-form variance on the TBR" },
+    "structural_variance_share_pct": { "value": 5, "unit": "%", "gate": "BR-L2-A28", "note": "the heavy structural W-184(n,2n) contributes the residual few per cent" },
+    "light_channel_spread_low_pct": { "value": 55, "unit": "%", "gate": "BR-L2-A28", "note": "lower bound of the light-channel model-form spread band" },
+    "light_channel_spread_high_pct": { "value": 66, "unit": "%", "gate": "BR-L2-A28", "note": "upper bound of the light-channel model-form spread band" },
+    "structural_spread_pct": { "value": 15, "unit": "%", "gate": "BR-L2-A28", "note": "the heavy structural multiplier model-form spread" },
+    "Li6_nt_sensitivity": { "value": 0.86, "unit": "-", "gate": "BR-L2-A28", "note": "representative TBR sensitivity of Li-6(n,t), the single largest tritium producer; an evaluated standard of low spread" }
+  },
+  "tolerance_bands": {
+    "_gate": "BR-L2-A28",
+    "cross_library_spread_pct": { "value": 0.3, "unit": "%", "gate": "BR-L2-A28", "note": "ENDF/B-VIII.0 versus FENDL-3.2 reproduction of the net TBR through the identical NJOY21/OpenMC path; proves the code path is not the source of the band" },
+    "evaluated_band_pct": { "value": 3, "unit": "%", "gate": "BR-L2-A28", "note": "the usable nuclear-data band on the TBR from evaluated covariances (few-per-cent class for the light standards)" },
+    "model_only_band_pct": { "value": 50, "unit": "%", "gate": "BR-L2-A28", "note": "the no-evaluation model-form band; an unusable tolerance an order of magnitude wider than the evaluated band" },
+    "canon_anchor_TBR": { "value": 1.189, "unit": "-", "gate": "BR-L2-A28", "note": "the canon-anchor net TBR at 90% blanket coverage on the solid-beryllium lever (companion net-TBR analysis); this paper supplies its tolerance" },
+    "literal_recipe_TBR": { "value": 1.026, "unit": "-", "gate": "BR-L2-A28", "note": "net TBR for the literal blanket recipe before the beryllium and Li-6 levers" },
+    "self_sufficiency_floor": { "value": 1.05, "unit": "-", "gate": "BR-L2-A28", "note": "the self-sufficiency floor the margin must clear" }
+  },
+  "transport": {
+    "_gate": "BR-L2-A28",
+    "source_histories": { "value": "1.2e8", "unit": "-", "gate": "BR-L2-A28", "note": "reference OpenMC TBR tally convergence" },
+    "leakage_fraction": { "value": 0.121, "unit": "-", "gate": "BR-L2-A28", "note": "neutron leakage fraction at tally-balance closure" },
+    "first_wall_fast_flux": { "value": "7.0e14", "unit": "n cm^-2 s^-1", "gate": "BR-L2-A28", "note": "first-wall fast flux at the design point" },
+    "neutron_heating": { "value": 74.6, "unit": "MW", "gate": "BR-L2-A28", "note": "neutron heating for the literal blanket recipe" },
+    "njoy_reconr_tolerance_pct": { "value": 0.1, "unit": "%", "gate": "BR-L2-A28", "note": "RECONR pointwise reconstruction fractional tolerance" }
+  },
+  "physics": {
+    "_gate": "BR-L2-A28",
+    "Be9_n2n_threshold": { "value": 1.85, "unit": "MeV", "gate": "BR-L2-A28", "note": "Be-9(n,2n) reaction opening near 1.85 MeV" },
+    "Li7_nnt_threshold": { "value": 2.8, "unit": "MeV", "gate": "BR-L2-A28", "note": "Li-7(n,n't) threshold near 2.8 MeV" },
+    "structural_model_class_pct": { "value": 15, "unit": "%", "gate": "BR-L2-A28", "note": "statistical-model adequacy class for A >= 20 structural nuclei" }
+  },
+  "deferred_strengthening": {
+    "gate": "BR-L2-A28",
+    "note": "the honest gate on this analysis is that the TALYS-versus-ENDF spread is a model-form proxy, not a full covariance propagation. A complete uncertainty budget would sample the evaluated covariance matrices of ENDF/B-VIII.0 directly, either by the deterministic sandwich rule with the full block covariance or by Total-Monte-Carlo random sampling of the data, and would resolve the cross-channel covariance terms the proxy neglects. The proxy does not change the central value, which remains the ENDF/B-VIII.0 transport result."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546825",
+    "10.5281/zenodo.24546830",
+    "10.5281/zenodo.24546841",
+    "10.5281/zenodo.24546932"
+  ]
+}

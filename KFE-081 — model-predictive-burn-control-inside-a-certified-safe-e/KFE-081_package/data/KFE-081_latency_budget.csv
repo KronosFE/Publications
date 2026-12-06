@@ -1,0 +1,10 @@
+stage,tier,budget,note
+sensor acquisition + DAQ,L1 edge,<= 5 us,PTP-synchronised deterministic capture
+fast state estimate,L1 edge,<= 20 us,compact estimator; full reconstruction in the ms tier
+CBF safety-clamp projection,L1 edge,<= 10 us,"hardware-enforced, non-preemptible; the single closed-form division"
+actuator command via diode,L1 edge,<= 5 us,one-way write; no upstream path in the fast loop
+fast-loop total (WCET),L1 edge,<= 50 us,"no hypervisor, no garbage collection"
+predictive-twin shadow,L3,1 to 10 ms,runs 50 to 100 ms ahead of the plant
+MPC / optimisation step,L3/L5,5 to 50 ms,receding-horizon solve on the reduced model
+model inference (serving),L3,1 to 20 ms,"accelerator serving, batched where safe"
+retraining / promotion,L0,offline (hours),through the validation gate; never blocks operations

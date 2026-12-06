@@ -1,0 +1,58 @@
+{
+  "_comment": "KFE-024 frozen public-canon anchor deck for REBCO Conductor and Stabilizer Materials Under Neutron Irradiation (canonical 2.17). These are the public baseline values the record verifies against. Public-safe subset only: no compute environment, no supply chain, no IP, no financials. Each anchor carries its gate serial. Numbers are design targets, model outputs, or inferences from public REBCO-irradiation literature; none is a Kronos measurement.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026-08-27 lineage); research frozen 2024",
+  "doi": "10.5281/zenodo.24546814",
+  "concept_doi": "10.5281/zenodo.22645779",
+  "require_present": ["16.84", "26.49", "9.66", "85.04", "3.076", "1.20", "0.30", "5.64", "3.82", "3.9", "1.48", "78", "1.23", "1.80", "1.30", "2907.082", "160", "3.67", "63", "0.089", "39", "10.5", "20"],
+  "host_design_point": {
+    "breeder_Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A1"},
+    "breeder_P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A1"},
+    "plasma_current_Ip": {"value": 9.66, "unit": "MA", "gate": "BR-L1-A12", "note": "no central solenoid"},
+    "breeder_R0": {"value": 1.20, "unit": "m", "gate": "BR-L1-A12"},
+    "breeder_A": {"value": 2.5, "unit": "-", "gate": "BR-L1-A12"},
+    "breeder_kappa": {"value": 2.0, "unit": "-", "gate": "BR-L1-A12"},
+    "breeder_delta": {"value": -0.30, "unit": "-", "gate": "BR-L1-A7"},
+    "on_axis_field_B0": {"value": 8.0, "unit": "T", "gate": "BR-L1-A12"},
+    "centrepost_peak_field": {"value": 16.84, "unit": "T", "gate": "BR-L1-A12"},
+    "burner_plug_field": {"value": 26.49, "unit": "T", "gate": "BU-L1-A2"},
+    "dt_source_neutron_energy": {"value": 14.03, "unit": "MeV"}
+  },
+  "selection_rule": {
+    "frozen_fluence_budget": {"value": 3.9e22, "unit": "n/m2", "gate": "register", "note": "shield-set fast-neutron fluence budget, E_n > 0.1 MeV"},
+    "break_even_un_doped": {"value": 5.64e22, "unit": "n/m2", "gate": "BR-SX-04"},
+    "break_even_apc": {"value": 3.82e22, "unit": "n/m2", "gate": "BR-SX-04"},
+    "break_even_ratio": {"value": 1.48, "unit": "x", "gate": "BR-SX-04", "note": "un-doped / APC"},
+    "ordering_probability": {"value": 1.00, "unit": "-", "gate": "BR-SX-04", "note": "4000-sample Monte-Carlo, log-normal inputs, ~9% CoV"},
+    "mean_gap": {"value": 1.8e22, "unit": "n/m2", "gate": "BR-SX-04"},
+    "oxygen_sublattice_share": {"value": 78, "unit": "%", "gate": "BR-SX-04", "note": "approximate; chain-oxygen loss is the Jc limiter"},
+    "dftu_pristine_cell_energy": {"value": -2907.082, "unit": "Ry", "gate": "BR-SX-04"}
+  },
+  "operating_point_tension": {
+    "operating_field": {"value": 16.84, "unit": "T"},
+    "operating_temperature": {"value": 20, "unit": "K"},
+    "in_field_margin_un_doped_at_budget": {"value": 1.23, "unit": "-", "gate": "BOM-03"},
+    "in_field_margin_apc_at_budget": {"value": 1.80, "unit": "-", "gate": "BOM-03"},
+    "end_of_life_margin_floor": {"value": 1.30, "unit": "-", "gate": "BOM-03"}
+  },
+  "stabilizer": {
+    "copper_RRR": {"value": 150, "unit": "-"},
+    "field_band": {"value": [30, 35], "unit": "T", "gate": "Reg.#29", "note": "graphene-reinforced ultra-pure aluminium keeps a low-loss bypass here; saturating magnetoresistance"}
+  },
+  "self_protecting_interlayer": {
+    "v2o3_mott_transition": {"value": 160, "unit": "K", "gate": "Reg.#10", "note": "T_MIT approx 150-168 K"},
+    "operating_point": {"value": 20, "unit": "K"},
+    "ni_self_protection_efficiency": {"value": 0.99, "unit": "-", "gate": "QS-05", "note": "charge time about 22 days"},
+    "pi_self_protection_efficiency": {"value": 0.20, "unit": "-", "gate": "QS-05", "note": "charge time about 1 hour"}
+  },
+  "quench_budget": {
+    "adiabatic_hotspot_budget_to_200K": {"value": 3.67, "unit": "s", "gate": "BR-SX-14", "note": "2.59 s at RRR 10"},
+    "miits_integral_U_200K": {"value": 9.9e16, "unit": "A2 s m-4", "gate": "QS-03"},
+    "normal_zone_propagation_velocity": {"value": 10.5, "unit": "cm/s", "gate": "QS-02", "note": "48x below LTS"},
+    "fused_precursor_latency": {"value": 0.089, "unit": "s", "gate": "BR-SX-14", "note": "34x earlier than terminal voltage 3.02 s; SNR 323"},
+    "detect_plus_dump_peak_temperature": {"value": 63, "unit": "K", "gate": "QS-03", "note": "52 ms detect + 231 ms dump"}
+  },
+  "open_item": {
+    "nv_sensor_neutron_margin_factor": {"value": 39, "unit": "-", "gate": "KX-L1-A22", "note": "required in-winding tolerance ~3.9e18 n/cm2 vs demonstrated ~1e17 n/cm2; not yet proven"}
+  }
+}

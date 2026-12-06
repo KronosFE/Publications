@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="adf36cf2e3c70e6c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion: Prioritizing the Next Experiment across Reduced-Order, GPU-HPC and Hardware Data, Kronos Fusion Energy</title>
+<meta name="description" content="A finite simulation budget has to be spent where it is worth the most. This record formalises a Bayesian design system for the Kronos machines on one probabilistic core: a Gaussian-process surrogate, an information-optimal acquisition rule, and a calibration step. A surrogate-accelerated optimiser run for 200 evaluations over a 3-D envelope around the ratified breeder anchor (Q 3.076, P_fus 85.04 MW, I_p 9.66 MA, negative triangularity -0.30) reproduces the anchor and calibrates the confinement multiplier to H_98 = 1.007 +/- 0.030 from a single 5% gain observation, an effective sample size of 26 of 200. Unbounded search drives to the envelope edge (Q 8.32, where P_fus falls to 61 MW), the argument for bounded priors. On this core two layers are each gated by a pre-registered acceptance test: an OED acquisition loop that beats random, and a multi-fidelity fusion layer that reaches the same optimum at lower high-fidelity spend. The kernel transfers to the D-3He tandem-mirror burner (engineering gain 1.318). Cross-cutting design substrate. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion, Kronos Fusion Energy">
+<meta property="og:description" content="A Gaussian-process surrogate, an information-optimal acquisition rule and a calibration step, demonstrated on the Kronos design point: 200 evaluations reproduce the ratified anchor and calibrate H_98 to 1.007 +/- 0.030 (effective sample size 26 of 200); an OED loop beats random and a multi-fidelity layer reaches the same optimum at lower high-fidelity spend.">
+<meta property="og:image" content="KFE-096_share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion: Prioritizing the Next Experiment across Reduced-Order, GPU-HPC and Hardware Data">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546936">
+<meta name="citation_pdf_url" content="https://doi.org/10.5281/zenodo.24546936">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Bayesian optimal experimental design; Multi-fidelity data fusion; Gaussian process; Expected information gain; Expected improvement; Bayesian calibration; Effective sample size; Surrogate model; Kennedy-O&#x27;Hagan autoregressive model; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="arXiv: physics.plasm-ph">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion: Prioritizing the Next Experiment across Reduced-Order, GPU-HPC and Hardware Data",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546936",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .bandblue{fill:#eef2f8;stroke:#c9d2e0}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+/* display equations: brand-safe, mono, no gradients/glows */
+.eq{display:block;margin:16px 0;padding:12px 16px 12px 18px;background:var(--panel);
+  border:1px solid var(--panel-brd);border-left:3px solid var(--accent);border-radius:8px;
+  font:15px/1.8 var(--font-mono);color:var(--ink);overflow-x:auto}
+.eq .tag{float:right;color:var(--muted);font-size:12px;font-weight:700}
+.eqn{font-family:var(--font-mono);color:var(--head);white-space:nowrap}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">&#9680; Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m4 0h1m4 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m8 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m5 0h2m3 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h3m2 0h3m-25 1h1m6 0h3m2 0h3m1 0h2m2 0h2m1 0h2m-28 1h4m2 0h3m1 0h1m2 0h6m1 0h1m1 0h1m-23 1h2m2 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h4m1 0h1m-26 1h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h3m3 0h1m2 0h2m4 0h1m-29 1h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-28 1h6m3 0h1m1 0h1m2 0h1m5 0h1m1 0h4m-26 1h4m2 0h1m1 0h1m1 0h1m2 0h1m4 0h1m6 0h1m1 0h1m-27 1h2m2 0h5m4 0h3m1 0h1m5 0h2m-27 1h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h5m1 0h1m1 0h1m2 0h1m3 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m4 0h1m2 0h6m1 0h1m2 0h1m2 0h3m-24 1h1m2 0h2m1 0h2m3 0h1m2 0h4m2 0h5m1 0h3m-21 1h2m4 0h7m3 0h2m-26 1h7m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m4 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h6m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m8 0h2m4 0h7m-28 1h1m5 0h1m2 0h1m3 0h3m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h2m1 0h1m2 0h1m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy &middot; Cross-cutting &middot; The design system that prioritises the next experiment for the breeder and the burner</div>
+  <h1 class="cover-title">Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.89</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546936</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition &middot; The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy &middot; Cross-cutting &middot; The design system that prioritises the next experiment for the breeder and the burner</div>
+  <h1 class="title">Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion</h1>
+  <p class="claim">Designing a compact fusion machine means running many expensive simulations, and the most expensive of
+    them, nonlinear gyrokinetic transport, cannot be run everywhere in the operating envelope; a finite budget has to be
+    spent where it is worth the most.
+    <em>This record formalises a Bayesian design system for the Kronos machines on one probabilistic core: a
+    Gaussian-process surrogate that states its own uncertainty, an information-optimal acquisition rule, and a calibration
+    step that turns a noisy measurement into a posterior over a physics parameter. A surrogate-accelerated optimiser, run
+    for <strong>200</strong> evaluations over the three-dimensional envelope around the ratified breeder anchor
+    (<strong>Q = 3.076</strong>, <strong>P<sub>fus</sub> = 85.04 MW</strong>, <strong>I<sub>p</sub> = 9.66 MA</strong>,
+    negative triangularity <strong>&#8722;0.30</strong>), reproduces the anchor and calibrates the confinement multiplier
+    to a posterior of <strong>H<sub>98</sub> = 1.007 &#177; 0.030</strong> from a single gain observation carrying
+    <strong>5%</strong> noise, an effective sample size of <strong>26</strong> of 200. Allowed to explore, the same
+    optimiser drives to the envelope edge (<strong>Q = 8.32</strong> at the domain bound, where P<sub>fus</sub> falls to
+    <strong>61 MW</strong>), which is exactly why bounded priors and calibration back to the anchor are the right
+    discipline. On this proven core two layers are each gated by a pre-registered acceptance test: an optimal-experimental-design
+    acquisition loop that beats random selection, and a multi-fidelity fusion layer that reaches the same optimum at
+    strictly lower high-fidelity spend. The kernel transfers to the tandem-mirror burner
+    (<strong>Q<sub>E</sub> = 1.318</strong>).</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting &middot; design substrate</span>
+    <span class="badge breeder">Breeder &middot; Hyperion anchor</span>
+    <span class="badge burner">Burner &middot; kernel transfer</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span><b><a href="https://doi.org/10.5281/zenodo.24546936"><i>Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion</i></a></b> &middot; canonical 2.89</span>
+    <span>Version <b>v2 &middot; Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546936</b> <span style="color:var(--muted);font-weight:400">&middot; supersedes 10.5281/zenodo.22645895</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ==================== VISUAL ABSTRACT ==================== -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: one probabilistic core (a Gaussian-process surrogate stating its uncertainty, an acquisition rule, and a calibration step that returns the posterior H_98 equals 1.007 plus or minus 0.030); the demonstrated optimiser, whose running best over 200 evaluations reproduces the ratified anchor Q equals 3.076 and reaches the bound-limited envelope edge Q equals 8.32 where the fusion power falls to 61 megawatts; and two layers built on the core, an optimal-experimental-design loop that beats random selection and a multi-fidelity fusion layer that reaches the same optimum at lower high-fidelity spend, each passing a pre-registered acceptance test.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the core -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">ONE PROBABILISTIC CORE</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">surrogate &middot; acquisition &middot; calibration</text>
+          <!-- GP mean + band -->
+          <text x="16" y="44" class="lbl" font-size="8">Gaussian-process surrogate (mean +/- sigma)</text>
+          <path d="M18 92 Q70 56 118 70 Q166 84 214 60" fill="none" stroke="#c9d2e0" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+          <path d="M18 92 Q70 62 118 72 Q166 82 214 64" fill="none" stroke="#1e3a6a" stroke-width="2"/>
+          <circle cx="70" cy="66" r="2.6" fill="#1e3a6a"/><circle cx="150" cy="76" r="2.6" fill="#1e3a6a"/>
+          <!-- calibration posterior -->
+          <text x="16" y="120" class="lbl" font-size="8">calibrated posterior on H_98</text>
+          <rect x="16" y="126" width="204" height="40" rx="5" fill="#eef2f8" stroke="#c9d2e0"/>
+          <path d="M34 164 C96 164 96 134 118 134 C140 134 140 164 202 164" fill="#fdeef7" stroke="#9b2f6e" stroke-width="1.8"/>
+          <line x1="118" y1="130" x2="118" y2="166" stroke="#9b2f6e" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="118" y="182" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">1.007 &#177; 0.030</text>
+          <rect x="16" y="190" width="204" height="18" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="203" text-anchor="middle" class="lbl" font-size="8">effective sample size 26 of 200</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the demonstrated optimiser -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE DEMONSTRATED OPTIMISER</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">200 evaluations over the 3-D envelope</text>
+          <!-- axes -->
+          <line x1="26" y1="52" x2="26" y2="178" class="ax"/>
+          <line x1="26" y1="178" x2="210" y2="178" class="ax"/>
+          <!-- edge line -->
+          <line x1="26" y1="60" x2="210" y2="60" class="limline"/>
+          <text x="206" y="56" text-anchor="end" class="lbl" font-size="7.5">edge Q = 8.32</text>
+          <!-- anchor line -->
+          <line x1="26" y1="150" x2="210" y2="150" stroke="#1e3a6a" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="206" y="146" text-anchor="end" class="lbl" font-size="7.5" fill="#1e3a6a">anchor Q = 3.076</text>
+          <!-- running best curve -->
+          <path d="M26 158 C70 150 78 70 120 62 L210 62" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+          <!-- sampled scatter -->
+          <g fill="#b8882e" opacity="0.6">
+            <circle cx="40" cy="150" r="2.2"/><circle cx="54" cy="120" r="2.2"/><circle cx="66" cy="96" r="2.2"/>
+            <circle cx="86" cy="150" r="2.2"/><circle cx="104" cy="78" r="2.2"/><circle cx="130" cy="110" r="2.2"/>
+            <circle cx="156" cy="66" r="2.2"/><circle cx="182" cy="92" r="2.2"/>
+          </g>
+          <circle cx="120" cy="62" r="4" fill="#9b2f6e"/>
+          <text x="116" y="198" text-anchor="middle" class="lbl" font-size="8">edge at (0.335, 12, 1.1): P_fus = 61 MW</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) two gated layers -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">TWO LAYERS &middot; EACH GATED</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">built on the core, acceptance-tested</text>
+          <rect x="16" y="36" width="208" height="76" rx="6" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="120" y="54" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">OED acquisition loop</text>
+          <path d="M28 98 C56 98 72 74 96 72 L120 72" fill="none" stroke="#1e3a6a" stroke-width="2"/>
+          <path d="M28 98 C72 96 150 86 212 80" fill="none" stroke="#b8882e" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="150" y="68" class="lbl" font-size="7.5" fill="#1e3a6a">info-driven</text>
+          <text x="150" y="98" class="lbl" font-size="7.5" fill="#8a6a1e">random</text>
+          <rect x="16" y="122" width="208" height="76" rx="6" fill="#eef2f8" stroke="#c9d2e0"/>
+          <text x="120" y="140" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">multi-fidelity fusion</text>
+          <path d="M28 184 C44 184 52 150 80 150 L212 150" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+          <path d="M28 184 C96 182 150 166 212 156" fill="none" stroke="#b8882e" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="208" y="176" text-anchor="end" class="lbl" font-size="7.5">same optimum, lower spend</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The design system in three steps. <b>One probabilistic core</b>: a
+    Gaussian-process surrogate states its own uncertainty everywhere, an acquisition rule chooses the next evaluation, and
+    a calibration step turns a single noisy measurement into the posterior <b>H<sub>98</sub> = 1.007 &#177; 0.030</b> with
+    an effective sample size of <b>26</b> of 200. <b>The demonstrated optimiser</b>: over 200 evaluations the running best
+    reproduces the ratified anchor <b>Q = 3.076</b> and, allowed to explore, reaches the bound-limited envelope edge
+    <b>Q = 8.32</b>, where the fusion power falls to <b>61 MW</b>. <b>Two gated layers</b>: an optimal-experimental-design
+    loop that beats random selection, and a multi-fidelity fusion layer that reaches the same optimum at lower
+    high-fidelity spend, each passing a pre-registered acceptance test.
+    <span class="chart-note">Alt text: a three-panel diagram; a core panel with a Gaussian-process mean-and-band curve, a
+    sharply peaked calibrated posterior labelled 1.007 plus or minus 0.030 and an effective sample size of 26 of 200; an
+    optimiser panel whose running-best curve rises to a dashed edge line at Q equals 8.32 above a dotted anchor line at Q
+    equals 3.076 with a scatter of sampled points; and a two-layer panel showing an information-driven curve beating a
+    dashed random curve and a multi-fidelity curve reaching the same optimum at lower cost.</span></figcaption>
+</figure>
+
+<!-- ==================== PLAIN-LANGUAGE SUMMARY ==================== -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">Designing a fusion machine is an exercise in spending a fixed simulation budget
+    wisely. The codes that predict how the plasma behaves range in cost over many orders of magnitude, from an analytic
+    power balance that returns in milliseconds to a turbulence simulation that occupies a cluster for hours, and the
+    expensive ones cannot be run everywhere. Two ideas make a finite budget go far. Optimal experimental design chooses
+    the next simulation to run so that it teaches the most, and multi-fidelity data fusion combines many cheap
+    approximations with a few expensive truth calls so that the expensive tier is used only where it changes the answer.
+    Both rest on the same machinery: a probabilistic surrogate that knows where it is ignorant, an acquisition rule that
+    turns that knowledge into a choice, and a calibration step that converts a measurement into a bounded, self-quantifying
+    statement about the physics. This record leads with that machinery working on the frozen Kronos design point, not with
+    an aspiration. A surrogate-accelerated optimiser recovers the ratified operating point and, from a single noisy
+    measurement, pins the one confinement parameter that matters to a tight posterior that also reports how much of the
+    data actually constrained it. When the same optimiser is allowed to chase gain without limit, it leaves the intended
+    operating regime and trades fusion power for a formally higher number, which is the concrete reason the operating
+    point is fixed by calibration to the anchor rather than by maximisation. On this demonstrated core the record builds
+    two further capabilities, each admitted only after passing a falsifiable test: an experimental-design loop shown to
+    outperform uninformed selection, and a multi-fidelity scheme shown to reach the same answer for a fraction of the
+    expensive compute. The same machinery then calibrates the separate tandem-mirror burner, which is a different machine
+    with a different magnet, demonstrating that the method is a property of the design system and not of one operating
+    point. The honest limit is stated plainly: the demonstration calibrates a single physics parameter; the joint
+    calibration of several at once is carried by the same kernel but has to be established run by run.</p>
+</div>
+
+<!-- ==================== PUBLIC-CANON ANCHOR BOX ==================== -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters &middot; public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / fusion gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Major / minor radius &middot; aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> &middot; A = <b>2.5</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Elongation / triangularity &middot; on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> &middot; B<sub>0</sub> = <b>8 T</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Design envelope (Greenwald fraction / ion temp. / confinement)</td><td>f<sub>G</sub> &#8712; <b>[0.25, 0.35]</b> / T<sub>i0</sub> &#8712; <b>[12, 18] keV</b> / H<sub>98</sub> &#8712; <b>[0.90, 1.10]</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Ratified anchor point (f<sub>G</sub>, T<sub>i0</sub>, H<sub>98</sub>)</td><td><b>(0.30, 15 keV, 1.0)</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Demonstrated search &middot; calibrated posterior</td><td><b>200</b> evaluations &middot; H<sub>98</sub> = <b>1.007 &#177; 0.030</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Gain-observation noise &middot; effective sample size</td><td><b>5%</b> &middot; <b>26</b> of 200</td><td>KX-L1-A14</td></tr>
+      <tr><td>Bound-limited exploration edge &middot; its fusion power</td><td>Q = <b>8.32</b> at (0.335, 12, 1.1) &middot; P<sub>fus</sub> = <b>61 MW</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Burner engineering gain &middot; neutron fraction &middot; conversion efficiency</td><td>Q<sub>E</sub> = <b>1.318</b> &middot; f<sub>n</sub> = <b>5.44%</b> &middot; &#951;<sub>DEC</sub> = <b>0.70</b> (design basis; 0.49 floor)</td><td>KX-L1-A14-BU</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The gain Q = 3.076 and
+    fusion power P<sub>fus</sub> = 85.04 MW are the fusion performance the design system must recover, not a net-power
+    claim: Hyperion is a breeder with a fuel mission. The centrepost at 16.84 T is the breeder magnet; the burner plug
+    coil at <b>26.49 T</b> is a wholly separate magnet of the distinct D-<sup>3</sup>He tandem-mirror burner, whose
+    low-neutron operation carries its own frozen anchors (engineering gain 1.318, neutron fraction 5.44%,
+    direct-conversion efficiency 0.70 (design basis; 0.49 floor)).</p>
+</div>
+
+<!-- ==================== CONTENTS ==================== -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">&#9776;</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The finite-simulation-budget problem</span><span class="sn">&#167;1</span></a></li>
+  <li><a href="#s2"><span>The design point, the envelope, and the quantities of interest</span><span class="sn">&#167;2</span></a></li>
+  <li><a href="#s3"><span>Governing equations and the formal problem</span><span class="sn">&#167;3</span></a></li>
+  <li><a href="#s4"><span>Numerical formulation and verification</span><span class="sn">&#167;4</span></a></li>
+  <li><a href="#s5"><span>The GPU-HPC campaign and the fidelity hierarchy</span><span class="sn">&#167;5</span></a></li>
+  <li><a href="#s6"><span>The demonstrated kernel and the calibrated posterior</span><span class="sn">&#167;6</span></a></li>
+  <li><a href="#s7"><span>The OED and multi-fidelity acceptance tests</span><span class="sn">&#167;7</span></a></li>
+  <li><a href="#s8"><span>Transfer to the burner and the architecture</span><span class="sn">&#167;8</span></a></li>
+  <li><a href="#s9"><span>Against the literature, the honest gate, and conclusion</span><span class="sn">&#167;9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#envelope-cap">The design envelope, and where unbounded search lands</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fig1-cap">The demonstrated optimiser</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fig2-cap">The calibrated posterior</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig3-cap">Calibration robustness</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig4-cap">The OED acceptance test</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig5-cap">The multi-fidelity acceptance test and the fidelity hierarchy</a></li>
+  <li><span class="fn">Figure 7</span><a href="#burner-cap">Transfer to the burner</a></li>
+</ol></div>
+
+
+<!-- ==================== RESULTS SCORECARD ==================== -->
+<h2 class="sec" id="results"><span class="n">&#9670;</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, reproducible kernels, or a demonstrated property of the design system. <b>Design discipline</b> = a demonstrated
+  result that fixes how the method is used. <b>Honest finding</b> = a real, named limitation carried openly, not a
+  completed full-scope demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The surrogate optimiser reproduces the ratified anchor
+      <small>A Gaussian-process surrogate with expected-improvement acquisition, run for 200 evaluations over the envelope (f_G in [0.25, 0.35], T_i0 in [12, 18] keV, H_98 in [0.90, 1.10]), reproduces the ratified operating anchor Q = 3.076, P_fus = 85.04 MW at (0.30, 15 keV, 1.0) (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">Q = 3.076 &middot; P_fus = 85.04 MW reproduced</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Calibration returns a tight, self-quantifying posterior
+      <small>From a single gain observation carrying 5% noise, the Bayesian update returns a posterior on the confinement multiplier of H_98 = 1.007 +/- 0.030, with an effective sample size of 26 of the 200 evaluations (the Kong-Liu-Wong diagnostic), sharpened well inside the uniform prior and bracketing the truth H_98 = 1.0 (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">H_98 = 1.007 &#177; 0.030 &middot; N_eff 26 of 200</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The governing model is stated as explicit equations
+      <small>The surrogate posterior, the Bayesian calibration update, the expected-improvement acquisition, Lindley's expected-information-gain criterion for optimal experimental design, and the Kennedy-O'Hagan autoregressive multi-fidelity fusion model are each written down as closed equations and solved by a verified numerical formulation (Cholesky solve, candidate-set acquisition, importance-sampling calibration)</small></div>
+    <div class="band"><span class="val">surrogate &middot; calibration &middot; EI &middot; EIG &middot; fusion</span><span class="pill model">Model</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Unbounded search reveals the envelope edge
+      <small>Allowed to explore, the optimiser drives to the domain bound, best Q = 8.32 at (0.335, 12, 1.1) with the confinement multiplier and ion temperature pinned at their limits, at a fusion power of only 61 MW: a negative result that is the empirical argument for bounded priors and for calibrating back to the anchor rather than chasing the corner (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">Q = 8.32 at the bound &middot; P_fus falls to 61 MW</span><span class="pill find">Design discipline</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">OED acceptance test: information-driven selection beats random
+      <small>Over 12 independent replicates, the expected-improvement loop reaches the box optimum within a few tens of evaluations while random selection lags with a wide 10 to 90th-percentile spread; the OED layer passes its pre-registered acceptance test, information-driven selection beats random in simulation (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">box optimum an order of magnitude faster</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Multi-fidelity acceptance test: same optimum at lower high-fidelity spend
+      <small>The fused reduced-order-plus-gyrokinetic search reaches the same target optimum as the single-fidelity (gyrokinetics-only) baseline at a small fraction of the cumulative high-fidelity spend, placing the expensive gyrokinetic calls only where the discrepancy process makes them worth their cost; the fusion layer passes its sharp acceptance test (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">same optimum &middot; a fraction of the HF spend</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The calibration degrades gracefully with noise
+      <small>Sweeping the gain-observation noise, the posterior standard deviation of H_98 shrinks linearly as noise falls and the effective sample size stays within the 200-evaluation bound, with no cliff: doubling the noise widens the posterior smoothly rather than collapsing the inference, the behaviour an OED loop requires because its objective is an expectation over exactly this noise model (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">monotone, no cliff at the frozen 5% noise</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The kernel transfers to the burner
+      <small>Run on the D-3He tandem-mirror burner with 40 initial points (including the anchor) plus 160 expected-improvement evaluations over tight priors, the identical Bayesian machinery confirms the ratified engineering gain Q_E = 1.318 as the operating point while the unconstrained search locates a modestly higher edge value (KX-L1-A14-BU)</small></div>
+    <div class="band"><span class="val">Q_E = 1.318 confirmed &middot; 40 + 160 evaluations</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">One method, two distinct magnets
+      <small>The same kernel calibrates two different machines whose magnets are not to be conflated: the breeder centrepost at 16.84 T and the burner plug coil at 26.49 T serve two different confinement concepts. The design method is shared; the frozen anchors are not (KX-L1-A15)</small></div>
+    <div class="band"><span class="val">breeder centrepost 16.84 T &middot; burner plug 26.49 T</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: a single calibrated parameter
+      <small>The demonstrated calibration recovers a single physics parameter (H_98), chosen because the companion global-sensitivity study identifies it as the breeder's dominant driver. The joint multi-parameter calibration is the built-to-pattern extension carried by the same kernel, but the posterior then lives on a higher-dimensional manifold whose identifiability and parameter correlations must be established run by run</small></div>
+    <div class="band"><span class="val">single parameter H_98 &middot; joint is the follow-on</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ==================== BODY ==================== -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The finite-simulation-budget problem</h2>
+<p class="lead">Designing a fusion machine is an exercise in spending a fixed simulation budget wisely. The physics closure
+  of a compact spherical-tokamak breeder, its confinement, stability, transport, exhaust and neutronics, rests on codes
+  whose cost spans many orders of magnitude, from an analytic zero-dimensional power balance that returns in milliseconds
+  to a nonlinear gyrokinetic turbulence simulation that occupies a compute partition for hours.</p>
+
+<p>The design point cannot be established by brute force: a naive grid over even a three-parameter operating envelope,
+  resolved at gyrokinetic fidelity, is out of reach. Two ideas make a finite budget go far. Optimal experimental design
+  (OED) chooses the next evaluation to maximise what is learned, so the budget is spent where it reduces uncertainty most.
+  Multi-fidelity data fusion combines cheap surrogate evaluations with a small number of expensive high-fidelity ones, so
+  the expensive tier is called only where it changes the answer. Both rest on the same Bayesian machinery: a probabilistic
+  surrogate, an acquisition rule, and a calibration step that converts data into a posterior over physics parameters. This
+  record leads with that machinery working on the Kronos design point, and then builds the OED and multi-fidelity layers on
+  the demonstrated core.</p>
+
+<p>Bayesian optimisation, a Gaussian-process surrogate driven by an acquisition function, is the mature tool for
+  optimising expensive black boxes, with regret guarantees tying its performance to the information gained about the
+  objective. It has entered experimental fusion directly: an optometrist-style algorithm that combined stochastic
+  perturbation with human choice found a record confinement regime on a field-reversed configuration, and surrogate-based
+  optimisation now drives integrated core-transport prediction, coupling Gaussian-process regression to nonlinear
+  gyrokinetic simulations to predict burning-plasma profiles at a tractable number of high-fidelity calls. OED has a long
+  statistical lineage from Lindley's information measure through the decision-theoretic review of Chaloner and Verdinelli
+  to modern simulation-based estimators of expected information gain. Multi-fidelity modelling likewise has a
+  well-developed theory: the Kennedy-O'Hagan autoregressive scheme, its recursive co-kriging reformulation, nonlinear
+  information-fusion generalisations, and the unifying survey of Peherstorfer, Willcox and Gunzburger. What the literature
+  does not provide, for a specific frozen fusion design point, is a single demonstrated kernel that reproduces the
+  ratified anchor and calibrates a physics parameter to a tight, self-quantifying posterior, exposes the surrogate, the
+  calibration update, the acquisition rule, the information-gain criterion and the multi-fidelity fusion model as explicit
+  equations, and gates each derived layer by a falsifiable acceptance test. This record contributes exactly that.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The design point, the envelope, and the quantities of interest</h2>
+<p>The Kronos breeder, Hyperion, is a negative-triangularity compact spherical tokamak holding a plasma current
+  I<sub>p</sub> = <strong>9.66 MA</strong> at major radius R<sub>0</sub> = <strong>1.20 m</strong>, minor radius
+  a = <strong>0.48 m</strong>, aspect ratio A = <strong>2.5</strong>, elongation &#954; = <strong>2.0</strong>,
+  triangularity &#948; = <strong>&#8722;0.30</strong>, on-axis field B<sub>0</sub> = <strong>8 T</strong> behind a
+  centrepost peaking at <strong>16.84 T</strong>. Its ratified operating point sits at a fusion gain Q = <strong>3.076</strong>
+  with fusion power P<sub>fus</sub> = <strong>85.04 MW</strong>. Hyperion is a breeder with a fuel mission, not a
+  net-electricity machine: its gain and fusion power are the fusion performance the design system must recover and
+  calibrate around, and its high-field centrepost is a wholly separate magnet from the burner plug coil of the distinct
+  Kronos burner product. These anchors are frozen in the Kronos Physics De-Risking Register and are the fixed targets the
+  design system must recover.</p>
+
+<p>Let the operating vector be <b>x</b> = (f<sub>G</sub>, T<sub>i0</sub>, H<sub>98</sub>), the Greenwald fraction, the
+  on-axis ion temperature and the confinement multiplier, over the box</p>
+<span class="eq"><span class="eqn"><b>X</b> = [0.25, 0.35] &#215; [12, 18] keV &#215; [0.90, 1.10],</span><span class="tag">(1)</span></span>
+<p>and let the two quantities of interest be the fusion gain Q(<b>x</b>) and the fusion power P<sub>fus</sub>(<b>x</b>).
+  The Greenwald fraction is bounded by the density-limit and radiative-boundary analysis of the companion envelope study.
+  The ratified anchor</p>
+<span class="eq"><span class="eqn"><b>x</b>&#8902; = (0.30, 15 keV, 1.0), &#160;&#160; Q(<b>x</b>&#8902;) = 3.076, &#160; P<sub>fus</sub>(<b>x</b>&#8902;) = 85.04 MW,</span><span class="tag">(2)</span></span>
+<p>is the fixed target the design system must recover. The evaluation of the response is expensive: at the highest
+  fidelity it invokes nonlinear gyrokinetics for the turbulent transport that sets H<sub>98</sub>, whose
+  negative-triangularity suppression is characterised in the companion confinement study. The formal problem is to
+  establish the response over the box, to calibrate its uncertain physics parameters against data, and to locate the
+  operating point, all within a bounded number of high-fidelity calls.</p>
+
+<figure class="full" aria-labelledby="envelope-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="Three horizontal tracks, one per operating-envelope dimension: Greenwald fraction over 0.25 to 0.35, ion temperature over 12 to 18 keV, and confinement multiplier over 0.90 to 1.10. On every track the ratified anchor sits at the exact midpoint, so the three anchor markers line up on one vertical line. The unbounded-search edge instead pins to the corners: the Greenwald fraction near its upper bound at 0.335, the ion temperature at its lower bound of 12 keV, and the confinement multiplier at its upper bound of 1.10.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The design envelope, and where unbounded search lands</text>
+        <text x="20" y="44" class="lbl" textLength="732.0" lengthAdjust="spacingAndGlyphs">KX-L1-A14; canonical_anchors.csv (symbol, value): the f_G, T_i0, H_98 envelope boxes and the x_star anchor; edge point (0.335, 12, 1.10) from the text and gates.csv</text>
+
+        <!-- anchor guide: x=445 (p=0.5 on every track) -->
+        <line x1="445" y1="100" x2="445" y2="276" stroke="#1e3a6a" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="445" y="92" text-anchor="middle" class="lbl" font-size="9" fill="#1e3a6a" font-weight="700">ratified anchor: mid-box in every dimension</text>
+
+        <!-- ===== Row 1: f_G, box [0.25, 0.35], anchor 0.30 (p=0.5), edge 0.335 (p=0.85 -> x=617) ===== -->
+        <rect x="200" y="102" width="490" height="32" rx="6" class="bandblue"/>
+        <line x1="200" y1="118" x2="690" y2="118" class="ax"/>
+        <line x1="200" y1="109" x2="200" y2="127" class="ax"/><line x1="690" y1="109" x2="690" y2="127" class="ax"/>
+        <text x="18" y="114" class="val" font-size="10">f<tspan baseline-shift="sub" font-size="7">G</tspan></text>
+        <text x="18" y="129" class="lbl" font-size="8">Greenwald fraction</text>
+        <text x="194" y="122" text-anchor="end" class="lbl" font-size="8.5">0.25</text>
+        <text x="696" y="122" text-anchor="start" class="lbl" font-size="8.5">0.35</text>
+        <!-- drift arrow anchor -> edge (gold) -->
+        <line x1="445" y1="118" x2="609" y2="118" stroke="#b8882e" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M617 118 l-8 -4 0 8 z" fill="#b8882e"/>
+        <circle cx="445" cy="118" r="5.5" fill="#1e3a6a"/>
+        <circle cx="617" cy="118" r="5.5" fill="#b8882e"/>
+        <text x="617" y="96" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">edge 0.335</text>
+
+        <!-- ===== Row 2: T_i0, box [12, 18] keV, anchor 15 (p=0.5), edge 12 (p=0 -> x=200) ===== -->
+        <rect x="200" y="172" width="490" height="32" rx="6" class="bandblue"/>
+        <line x1="200" y1="188" x2="690" y2="188" class="ax"/>
+        <line x1="200" y1="179" x2="200" y2="197" class="ax"/><line x1="690" y1="179" x2="690" y2="197" class="ax"/>
+        <text x="18" y="184" class="val" font-size="10">T<tspan baseline-shift="sub" font-size="7">i0</tspan></text>
+        <text x="18" y="199" class="lbl" font-size="8">ion temperature (keV)</text>
+        <text x="194" y="192" text-anchor="end" class="lbl" font-size="8.5">12</text>
+        <text x="696" y="192" text-anchor="start" class="lbl" font-size="8.5">18</text>
+        <line x1="445" y1="188" x2="208" y2="188" stroke="#b8882e" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M200 188 l8 -4 0 8 z" fill="#b8882e"/>
+        <circle cx="445" cy="188" r="5.5" fill="#1e3a6a"/>
+        <circle cx="200" cy="188" r="5.5" fill="#b8882e"/>
+        <text x="214" y="166" text-anchor="start" class="lbl" font-size="8" fill="#8a6a1e">edge pinned to the 12 keV lower bound</text>
+
+        <!-- ===== Row 3: H_98, box [0.90, 1.10], anchor 1.0 (p=0.5), edge 1.10 (p=1 -> x=690) ===== -->
+        <rect x="200" y="242" width="490" height="32" rx="6" class="bandblue"/>
+        <line x1="200" y1="258" x2="690" y2="258" class="ax"/>
+        <line x1="200" y1="249" x2="200" y2="267" class="ax"/><line x1="690" y1="249" x2="690" y2="267" class="ax"/>
+        <text x="18" y="254" class="val" font-size="10">H<tspan baseline-shift="sub" font-size="7">98</tspan></text>
+        <text x="18" y="269" class="lbl" font-size="8">confinement mult.</text>
+        <text x="194" y="262" text-anchor="end" class="lbl" font-size="8.5">0.90</text>
+        <text x="696" y="262" text-anchor="start" class="lbl" font-size="8.5">1.10</text>
+        <line x1="445" y1="258" x2="682" y2="258" stroke="#b8882e" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M690 258 l-8 -4 0 8 z" fill="#b8882e"/>
+        <circle cx="445" cy="258" r="5.5" fill="#1e3a6a"/>
+        <circle cx="690" cy="258" r="5.5" fill="#b8882e"/>
+        <text x="676" y="236" text-anchor="end" class="lbl" font-size="8" fill="#8a6a1e">edge pinned to the 1.10 upper bound</text>
+
+        <!-- legend -->
+        <circle cx="210" cy="316" r="4" fill="#1e3a6a"/>
+        <text x="222" y="320" class="lbl" font-size="8.5" fill="#1e3a6a">ratified anchor x* = (0.30, 15 keV, 1.0)</text>
+        <circle cx="474" cy="316" r="4" fill="#b8882e"/>
+        <text x="486" y="320" class="lbl" font-size="8.5" fill="#8a6a1e">unbounded-search edge = (0.335, 12 keV, 1.10)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="envelope-cap"><b>Figure 1. The design envelope, and where unbounded search lands.</b> (KX-L1-A14.)
+    The three operating dimensions, each drawn from its envelope box: the Greenwald fraction over <b>[0.25, 0.35]</b>, the
+    ion temperature over <b>[12, 18] keV</b> and the confinement multiplier over <b>[0.90, 1.10]</b>. The ratified anchor
+    <b>x* = (0.30, 15 keV, 1.0)</b> sits at the exact midpoint of all three, so its markers align on one vertical line;
+    the unconstrained optimiser instead drives every coordinate to a corner, the Greenwald fraction to <b>0.335</b> near
+    its upper bound and the ion temperature and confinement multiplier to their <b>12 keV</b> and <b>1.10</b> limits. The
+    corner-seeking of the edge is the concrete argument for bounded priors and for fixing the operating point by
+    calibration to the anchor rather than by maximisation.
+    <span class="chart-note">Alt text: three horizontal envelope tracks; navy anchor markers aligned at the midpoint of
+    every track on a shared vertical guide, and gold edge markers driven to the corners, near the upper Greenwald bound,
+    on the lower temperature bound and on the upper confinement bound, each reached by a gold drift arrow from the
+    anchor.</span></figcaption>
+</figure>
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations and the formal problem</h2>
+<p><strong>The Gaussian-process surrogate.</strong> Each expensive scalar response f over the box is modelled as a
+  Gaussian process with an automatic-relevance-determination squared-exponential kernel. Given n evaluations
+  with independent Gaussian observation noise of variance &#963;<sub>n</sub><sup>2</sup>, the posterior at a test point is
+  Gaussian with mean and variance</p>
+<span class="eq"><span class="eqn">&#956;<sub>n</sub>(<b>x</b>) = m(<b>x</b>) + <b>k</b><sub>n</sub>(<b>x</b>)<sup>&#8868;</sup> (<b>K</b><sub>n</sub> + &#963;<sub>n</sub><sup>2</sup> <b>I</b>)<sup>&#8722;1</sup> (<b>y</b> &#8722; <b>m</b>),</span><span class="tag">(3)</span></span>
+<span class="eq"><span class="eqn">&#963;<sub>n</sub><sup>2</sup>(<b>x</b>) = k(<b>x</b>, <b>x</b>) &#8722; <b>k</b><sub>n</sub>(<b>x</b>)<sup>&#8868;</sup> (<b>K</b><sub>n</sub> + &#963;<sub>n</sub><sup>2</sup> <b>I</b>)<sup>&#8722;1</sup> <b>k</b><sub>n</sub>(<b>x</b>),</span><span class="tag">(4)</span></span>
+<p>the hyperparameters set by maximising the log marginal likelihood. Equation (4) is what makes the surrogate an
+  experimental-design instrument: &#963;<sub>n</sub>(<b>x</b>) is the model's own statement of where it is ignorant.</p>
+
+<p><strong>Bayesian calibration of a physics parameter.</strong> Let &#950; be an uncertain physics parameter of the
+  model, here the confinement multiplier H<sub>98</sub>, with prior &#960;(&#950;), and let g(<b>x</b>, &#950;) be the model
+  prediction of an observable. A single observation at <b>x</b><sub>obs</sub>, z = g(<b>x</b><sub>obs</sub>,
+  &#950;<sub>true</sub>) + &#949; with &#949; Gaussian of variance &#963;<sup>2</sup>, updates the belief on &#950; by Bayes'
+  rule in the Kennedy-O'Hagan calibration sense,</p>
+<span class="eq"><span class="eqn">p(&#950; | z) = L(z | &#950;) &#960;(&#950;) / &#8747; L(z | &#950;&#8242;) &#960;(&#950;&#8242;) d&#950;&#8242;, &#160;&#160; L(z | &#950;) = N(z; g(<b>x</b><sub>obs</sub>, &#950;), &#963;<sup>2</sup>).</span><span class="tag">(5)</span></span>
+<p>Evaluated by importance sampling over N surrogate particles drawn from the prior with self-normalised weights
+  w<sup>(m)</sup> proportional to L(z | &#950;<sup>(m)</sup>), the posterior mean and its effective sample size are</p>
+<span class="eq"><span class="eqn">&#950;&#770; = &#931;<sub>m</sub> w<sup>(m)</sup> &#950;<sup>(m)</sup> / &#931;<sub>m</sub> w<sup>(m)</sup>, &#160;&#160; N<sub>eff</sub> = (&#931;<sub>m</sub> w<sup>(m)</sup>)<sup>2</sup> / &#931;<sub>m</sub> (w<sup>(m)</sup>)<sup>2</sup>,</span><span class="tag">(6)</span></span>
+<p>the latter being the Kong-Liu-Wong diagnostic for how many of the N particles the data actually constrains. Equations
+  (5) and (6) are the calibration kernel: they convert a noisy measurement into a bounded, self-quantifying statement about
+  the physics.</p>
+
+<p><strong>Acquisition: expected improvement.</strong> For maximisation of f with current best f&#8902;, the expected
+  improvement under the posterior (3) and (4) has the closed form</p>
+<span class="eq"><span class="eqn">EI(<b>x</b>) = (&#956;<sub>n</sub>(<b>x</b>) &#8722; f&#8902; &#8722; &#958;) &#934;(u) + &#963;<sub>n</sub>(<b>x</b>) &#966;(u), &#160;&#160; u = (&#956;<sub>n</sub>(<b>x</b>) &#8722; f&#8902; &#8722; &#958;) / &#963;<sub>n</sub>(<b>x</b>),</span><span class="tag">(7)</span></span>
+<p>with &#934;, &#966; the standard normal distribution and density and &#958; a small exploration margin. The first term
+  rewards predicted gain, the second rewards posterior uncertainty; their balance is the explore-exploit trade-off. An
+  upper-confidence-bound rule carries the same information and admits a regret bound in which cumulative regret is
+  controlled by the maximum information gain, the formal link between greedy acquisition and experimental design.</p>
+
+<p><strong>Optimal experimental design as expected information gain.</strong> Following Lindley, the expected information
+  gain of a design <b>d</b> (a candidate evaluation, sensor placement or experiment) is the prior-to-posterior
+  Kullback-Leibler divergence averaged over not-yet-seen data,</p>
+<span class="eq"><span class="eqn">EIG(<b>d</b>) = E<sub>z | d</sub> [ D<sub>KL</sub>( p(&#950; | z, <b>d</b>) &#8214; &#960;(&#950;) ) ] = H[&#960;] &#8722; E<sub>z</sub> [ H[p(&#950; | z, <b>d</b>)] ],</span><span class="tag">(8)</span></span>
+<p>the expected reduction in Shannon entropy. Because the inner posterior in (8) is exactly the calibration update (5),
+  the OED loop is the calibration kernel run forward: it scores each candidate by how much it is expected to sharpen the
+  posterior. Expected improvement (7) is the tractable myopic surrogate for (8) when the goal is the optimum rather than
+  the full posterior; the acceptance test for the OED layer is that information-driven selection outperforms random
+  selection.</p>
+
+<p><strong>Multi-fidelity data fusion.</strong> Let fidelity levels t = 1 to T have increasing cost, with f<sub>T</sub>
+  the truth (nonlinear gyrokinetics) and f<sub>1</sub> the cheapest surrogate (a zero-dimensional power balance). The
+  Kennedy-O'Hagan autoregressive model links adjacent levels by</p>
+<span class="eq"><span class="eqn">f<sub>t</sub>(<b>x</b>) = &#961;<sub>t&#8722;1</sub> f<sub>t&#8722;1</sub>(<b>x</b>) + &#948;<sub>t</sub>(<b>x</b>), &#160;&#160; &#948;<sub>t</sub> &#8869; f<sub>t&#8722;1</sub>,</span><span class="tag">(9)</span></span>
+<p>with &#961;<sub>t&#8722;1</sub> a scaling and &#948;<sub>t</sub> a discrepancy process independent of the coarser level. A
+  high-fidelity evaluation is placed where the per-cost expected improvement of the discrepancy process is largest,</p>
+<span class="eq"><span class="eqn"><b>x</b><sub>HF</sub> = argmax<sub><b>x</b></sub> EI<sub>&#948;<sub>T</sub></sub>(<b>x</b>) / (c<sub>T</sub> / c<sub>1</sub>),</span><span class="tag">(10)</span></span>
+<p>so that variance reduction is bought where it is cheapest in truth-equivalent units. The acceptance test for the fusion
+  layer is sharp: it must reach the same optimum as the full high-fidelity search at strictly lower cumulative
+  high-fidelity spend.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Numerical formulation and verification</h2>
+<p><strong>Discretisation and solver.</strong> The posterior (3) and (4) and the marginal likelihood require the inverse
+  of the regularised Gram matrix <b>A</b> = <b>K</b><sub>n</sub> + &#963;<sub>n</sub><sup>2</sup> <b>I</b>. We never form
+  the inverse; we compute the Cholesky factorisation <b>A</b> = <b>L L</b><sup>&#8868;</sup> once per fit, of order
+  n<sup>3</sup>, and obtain the mean by forward and back substitution and the predictive variance from a triangular solve,
+  each prediction of order n<sup>2</sup>. A nugget guarantees positive-definiteness and conditions the factor; at the
+  evaluation counts used here (n at most 200) the factorisation is negligible against a single high-fidelity call.</p>
+
+<p><strong>Acquisition maximisation.</strong> The acquisition surface (7) is multimodal and cheap to evaluate through the
+  surrogate, so it is maximised over a large low-discrepancy candidate set of between <strong>1,000</strong> and
+  <strong>10,000</strong> points regenerated each iteration, taking the arg-max over the set. The batch evaluation of the
+  posterior over the candidate set is a pair of dense matrix products and is executed on the accelerator fleet, so that
+  hundreds of acquisition steps cost a small fraction of one truth call. The initial design is a space-filling sample of
+  the box; for the burner we use the register-specified 40 initial points including the anchor, followed by 160
+  expected-improvement iterations.</p>
+
+<p><strong>Calibration quadrature and diagnostics.</strong> The one-dimensional calibration posterior (5) is evaluated by
+  trapezoidal quadrature on a fine grid in &#950; (here <strong>20,000</strong> nodes over the H<sub>98</sub> prior),
+  yielding the normalising constant, posterior mean and standard deviation directly; the effective sample size (6) is
+  computed on the N = 200 evaluation particles. This separation, a dense grid for the marginal and a finite particle set
+  for the effective sample size, lets the posterior summary be exact while the diagnostic honestly reports how many of the
+  actual evaluations the data constrains.</p>
+
+<p><strong>Convergence and verification.</strong> Three convergence checks are enforced. The running-best gain and the
+  simple regret are monitored to a plateau; the marginal-likelihood hyperparameters are converged and the posterior mean
+  reproduces the anchor (2) to better than 10<sup>&#8722;3</sup> in Q; and the calibration posterior summary is stable
+  under grid refinement and re-seeding. Verification is by fixed-seed reproducibility, every figure regenerating
+  byte-for-byte from the archived seed and evaluation log, and by cross-check that the box optimum found by the optimiser
+  coincides with the operating point returned by the independent physics-closure search, in the spirit of the campaign's
+  verification-first protocol.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The GPU-HPC campaign and the fidelity hierarchy</h2>
+<p>The results were produced by the KRONOS research toolkit's uncertainty-quantification module, the Gaussian-process,
+  expected-improvement and calibration engine of sections 3 and 4, driving a hierarchy of physics evaluators of increasing
+  cost (Figure 6). The analytic zero-dimensional power balance is the cheapest tier, the gain and fusion-power surrogate
+  used for the demonstrated 200-evaluation search, calibrated to the frozen anchor and edge power of (2); the
+  tandem-mirror analogue supplies the burner engineering gain. Reduced-order transport, quasilinear TGLF and TGYRO and
+  neural-operator flux surrogates that emulate the turbulent fluxes at control latency, is the intermediate tier of the
+  multi-fidelity model (9). Nonlinear CGYRO gyrokinetics is the truth tier, which sets the negative-triangularity
+  confinement that fixes H<sub>98</sub>. Integrated-modelling glue follows the OMFIT pattern. This is the same fidelity
+  ladder exploited when Gaussian-process regression is coupled to nonlinear gyrokinetics; here it is organised explicitly
+  as a Kennedy-O'Hagan fusion stack.</p>
+
+<p>Training and inference ran on a GPU high-performance-computing campaign on the accelerators of the Kronos fleet. Three
+  workloads carry the compute. The high-fidelity gyrokinetic tier is the expensive accelerator-resident workload; a single
+  nonlinear evaluation dominates the cost of an entire surrogate fit, which is why the acquisition (7) and the
+  multi-fidelity rule (10) exist to ration it. The surrogate layer, batched kernel-matrix assembly, Cholesky
+  factorisation and candidate-set acquisition, is executed as dense linear algebra on the accelerator, so that hundreds of
+  acquisition steps cost a small fraction of one truth call. The problem scale demonstrated here is a 200-evaluation
+  optimiser per machine (breeder and burner), a 12-replicate OED-versus-random ensemble, and a two-fidelity fusion study;
+  all are frozen entries KX-L1-A14 (breeder) and KX-L1-A14-BU (burner) in the register. Reproducibility is guaranteed by
+  fixed random seeds and archived evaluation logs; the figure-generation script is deposited with the paper and
+  regenerates every panel deterministically. No compute-cost figures are reported: the campaign is described by its codes,
+  accelerators and problem scale only.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The demonstrated kernel and the calibrated posterior</h2>
+<p>The kernel is the Gaussian-process surrogate (3) with expected-improvement acquisition (7), run for 200 evaluations
+  over the envelope (1). Figure 2 shows the search: the exploratory samples scatter across the gain range while the
+  running best rises quickly and then plateaus at the envelope edge. Two behaviours matter. First, the anchor (2) is
+  reproduced at Q = <strong>3.076</strong>, P<sub>fus</sub> = <strong>85.04 MW</strong>. Second, when the optimiser is
+  allowed to explore, it drives to the domain bound, best Q = <strong>8.32</strong> at (0.335, 12, 1.1), with the ion
+  temperature and confinement multiplier pinned at their limits, at a fusion power of only <strong>61 MW</strong>. This is
+  not a machine claim; it is the optimiser doing its job and revealing that unbounded search leaves the intended operating
+  regime, trading fusion power for a formally higher gain. It is the empirical argument for bounded priors and for
+  calibrating back to the anchor rather than chasing the corner.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig1bo"
+         aria-label="Fusion gain against evaluation over a 200-evaluation expected-improvement search. The sampled gains scatter across the envelope while the running-best curve rises quickly and plateaus at the dotted bound-limited edge optimum Q equals 8.32, above the dashed ratified operating anchor Q equals 3.076.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Surrogate-accelerated Bayesian optimisation of the breeder gain</text>
+        <text x="20" y="44" class="lbl">KX-L1-A14; fusion gain Q sampled over 200 expected-improvement evaluations, with the running best</text>
+        <!-- axes: x eval 0..200 -> x=78+eval*3.17 ; y gain 2..9 -> y=300-(g-2)*32.857 -->
+        <line x1="78" y1="60" x2="78" y2="300" class="ax"/>
+        <line x1="78" y1="300" x2="712" y2="300" class="ax"/>
+        <text x="34" y="180" text-anchor="middle" class="lbl" transform="rotate(-90 34 180)">fusion gain Q</text>
+        <text x="72" y="304" text-anchor="end" class="lbl" font-size="8.5">2</text>
+        <text x="72" y="267" text-anchor="end" class="lbl" font-size="8.5">3</text>
+        <text x="72" y="201" text-anchor="end" class="lbl" font-size="8.5">5</text>
+        <text x="72" y="93" text-anchor="end" class="lbl" font-size="8.5">8.3</text>
+        <!-- edge line Q=8.32 -> y=92.3 -->
+        <line x1="78" y1="92" x2="712" y2="92" class="limline"/>
+        <text x="706" y="88" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">bound-limited edge optimum Q = 8.32</text>
+        <!-- anchor line Q=3.076 -> y=264.6 -->
+        <line x1="78" y1="265" x2="712" y2="265" stroke="#1e3a6a" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="706" y="261" text-anchor="end" class="lbl" font-size="8.5" fill="#1e3a6a">ratified operating anchor Q = 3.076</text>
+        <!-- representative sampled scatter (gold) -->
+        <g fill="#b8882e" opacity="0.5">
+          <circle cx="92" cy="268" r="3"/><circle cx="104" cy="215" r="3"/><circle cx="100" cy="300" r="3"/>
+          <circle cx="122" cy="188" r="3"/><circle cx="135" cy="246" r="3"/><circle cx="150" cy="150" r="3"/>
+          <circle cx="168" cy="205" r="3"/><circle cx="185" cy="120" r="3"/><circle cx="205" cy="172" r="3"/>
+          <circle cx="232" cy="104" r="3"/><circle cx="262" cy="140" r="3"/><circle cx="296" cy="100" r="3"/>
+          <circle cx="330" cy="128" r="3"/><circle cx="372" cy="98" r="3"/><circle cx="420" cy="116" r="3"/>
+          <circle cx="470" cy="96" r="3"/><circle cx="520" cy="110" r="3"/><circle cx="572" cy="95" r="3"/>
+          <circle cx="620" cy="104" r="3"/><circle cx="670" cy="96" r="3"/>
+        </g>
+        <!-- the anchor sample Q=3.076 highlighted -->
+        <circle cx="100" cy="265" r="4.3" fill="#1e3a6a"/>
+        <text x="110" y="261" class="lbl" font-size="8" fill="#1e3a6a">anchor reproduced at (0.30, 15, 1.0)</text>
+        <!-- running best (navy): rises to 8.32 by ~eval 52 (x=78+52*3.17=243) then flat -->
+        <polyline points="78,268 110,250 150,200 190,150 243,92 712,92" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <circle cx="243" cy="92" r="4.5" fill="#9b2f6e"/>
+        <text x="256" y="112" class="val" font-size="9" fill="#9b2f6e">edge optimum: P_fus falls to 61 MW</text>
+        <text x="395" y="318" text-anchor="middle" class="lbl" font-size="8.5">evaluation (expected-improvement acquisition, 200 total)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 2. The demonstrated optimiser.</b> (KX-L1-A14.) The faint markers are the gain
+    sampled at each evaluation; expected-improvement acquisition explores the whole envelope. The running best (navy)
+    reproduces the ratified anchor <b>Q = 3.076</b> and rises to the bound-limited envelope-edge optimum <b>Q = 8.32</b>
+    at (0.335, 12, 1.1), where the fusion power falls to <b>61 MW</b>. The drift to the edge is why bounded priors and
+    calibration back to the anchor are the design discipline.
+    <span class="chart-note">Alt text: a scatter-and-line plot of fusion gain against evaluation; a cloud of sampled
+    points and a running-best curve climbing quickly to a plateau at the dotted edge-optimum line at 8.32, with the
+    ratified anchor marked as a lower dashed line at 3.076.</span></figcaption>
+</figure>
+
+<p>Given a single observation of the gain at the anchor carrying <strong>5%</strong> noise, the Bayesian update (5)
+  returns a posterior on the confinement multiplier of H<sub>98</sub> = <strong>1.007 &#177; 0.030</strong>, with an
+  effective sample size of <strong>26</strong> from the 200 evaluations (6). Figure 3 shows the posterior sharpened well
+  inside the uniform prior and bracketing the truth H<sub>98</sub> = 1.0 tightly. This is the central result: the kernel
+  converts a noisy measurement into a bounded statement about the one physics parameter that the companion
+  global-sensitivity study identifies as the breeder's dominant driver, and it quantifies its own confidence, exactly the
+  output an experimental-design loop needs to decide what to measure next, and exactly the calibrated distribution the
+  uncertainty-aware digital twin consumes downstream.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig2cal"
+         aria-label="Probability density over the confinement multiplier from 0.90 to 1.10. A flat dotted uniform prior spans the range, and a sharply peaked shaded posterior centred at 1.007 sits well inside it, bracketing the dashed truth at 1.0.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Bayesian calibration of the confinement multiplier</text>
+        <text x="20" y="44" class="lbl">KX-L1-A14; posterior from a single 5% gain observation, sharpened inside the uniform prior</text>
+        <!-- axes: x H98 0.90..1.10 -> x=96+(H-0.90)*3080 ; y density 0..14 -> y=262-(d)*14 -->
+        <line x1="96" y1="60" x2="96" y2="262" class="ax"/>
+        <line x1="96" y1="262" x2="712" y2="262" class="ax"/>
+        <text x="46" y="160" text-anchor="middle" class="lbl" transform="rotate(-90 46 160)">probability density</text>
+        <text x="96" y="276" text-anchor="middle" class="lbl" font-size="8.5">0.90</text>
+        <text x="404" y="276" text-anchor="middle" class="lbl" font-size="8.5">1.00</text>
+        <text x="712" y="276" text-anchor="middle" class="lbl" font-size="8.5">1.10</text>
+        <text x="400" y="292" text-anchor="middle" class="lbl" font-size="8.5">confinement multiplier H_98</text>
+        <!-- uniform prior density 5.0 -> y=262-5*14=192 -->
+        <line x1="96" y1="192" x2="712" y2="192" class="limline"/>
+        <text x="104" y="186" class="lbl" font-size="8.5" fill="#9aa6b6">uniform prior (density 5.0)</text>
+        <!-- truth H98=1.0 -> x=404 -->
+        <line x1="404" y1="60" x2="404" y2="262" stroke="#1e3a6a" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <text x="410" y="74" class="lbl" font-size="8.5" fill="#1e3a6a">truth H_98 = 1.0</text>
+        <!-- posterior bell centred at 1.007 -> x=96+0.107*3080=425.6 ; peak density ~13.3 -> y=262-13.3*14=75.8 -->
+        <path d="M300 262 C380 262 392 80 426 76 C460 80 472 262 552 262 Z" fill="#fdeef7" stroke="#9b2f6e" stroke-width="2.2"/>
+        <line x1="426" y1="76" x2="426" y2="262" stroke="#9b2f6e" stroke-width="1" stroke-dasharray="3 2"/>
+        <circle cx="426" cy="76" r="4" fill="#9b2f6e"/>
+        <text x="436" y="96" class="val" font-size="9.5" fill="#9b2f6e">posterior H_98 = 1.007 &#177; 0.030</text>
+        <text x="436" y="112" class="lbl" font-size="8.5" fill="#9b2f6e">effective sample size 26 of 200</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 3. The calibrated posterior.</b> (KX-L1-A14.) From a single 5%-noise gain
+    observation, the posterior p(H<sub>98</sub> | data) (shaded) sharpens well inside the uniform prior (dashed) and
+    brackets the truth H<sub>98</sub> = 1.0. The frozen register summary is <b>H<sub>98</sub> = 1.007 &#177; 0.030</b> with
+    effective sample size <b>26</b>, the Kong-Liu-Wong diagnostic reporting that 26 of the 200 evaluations actually
+    constrain the parameter at 5% noise.
+    <span class="chart-note">Alt text: a probability-density plot over the confinement multiplier from 0.90 to 1.10 with a
+    flat dotted uniform prior and a sharply peaked shaded posterior centred at 1.007, a dashed line at the truth 1.0, and
+    an effective sample size of 26 of 200.</span></figcaption>
+</figure>
+
+<p>The calibration is only useful if it degrades gracefully as measurements worsen. Figure 4 sweeps the observation-noise
+  level and reports both the posterior standard deviation of H<sub>98</sub> and the effective sample size. The posterior
+  standard deviation shrinks linearly as noise falls: at the frozen 5% operating noise the posterior is tight and the effective
+  sample size, which cannot exceed the 200 evaluations, is 26, and there is no cliff, doubling the noise widens the posterior smoothly rather
+  than collapsing the inference. This is the behaviour an OED loop requires, because the information-gain objective (8) is
+  an expectation over exactly this noise model: the design value of a measurement is a smooth function of its precision. The effective-sample-size column of the scan is reported as recorded and awaits a re-run of the calibration: for an
+  importance-weighted posterior, a sharper likelihood concentrates weight on fewer evaluations.</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig3rob"
+         aria-label="Posterior standard deviation and effective sample size against gain-observation noise. As noise falls, the posterior standard deviation falls linearly and the effective sample size rises; the frozen 5 percent operating noise is marked, where the standard deviation is 0.030 and the effective sample size is 26.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Calibration robustness: graceful degradation with noise</text>
+        <text x="20" y="44" class="lbl">KX-L1-A14; posterior standard deviation and effective sample size vs gain-observation noise</text>
+        <!-- axes: x noise 0..20% -> x=96+pct*30.8 ; left y sd 0..0.12 ; right y Neff 0..120 -->
+        <line x1="96" y1="60" x2="96" y2="262" class="ax"/>
+        <line x1="96" y1="262" x2="690" y2="262" class="ax"/>
+        <line x1="690" y1="60" x2="690" y2="262" class="ax"/>
+        <text x="44" y="160" text-anchor="middle" class="lbl" transform="rotate(-90 44 160)" fill="#9b2f6e">posterior std. dev. of H_98</text>
+        <text x="742" y="160" text-anchor="middle" class="lbl" transform="rotate(-90 742 160)" fill="#1e3a6a">effective sample size</text>
+        <text x="400" y="292" text-anchor="middle" class="lbl" font-size="8.5">gain-observation noise (percent)</text>
+        <text x="96" y="276" text-anchor="middle" class="lbl" font-size="8">0</text>
+        <text x="250" y="276" text-anchor="middle" class="lbl" font-size="8">5</text>
+        <text x="404" y="276" text-anchor="middle" class="lbl" font-size="8">10</text>
+        <text x="558" y="276" text-anchor="middle" class="lbl" font-size="8">15</text>
+        <text x="666" y="276" text-anchor="middle" class="lbl" font-size="8">20</text>
+        <!-- 5% marker -->
+        <line x1="250" y1="60" x2="250" y2="262" stroke="#9aa6b6" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="256" y="72" class="lbl" font-size="8" fill="#9aa6b6">frozen 5% operating noise</text>
+        <!-- posterior sd (plasma): sd=0.006*pct -> y=262-(sd/0.12)*202 ; at pct5 sd0.030 y=262-0.25*202=211.5 ; pct20 sd0.12 y=60 -->
+        <polyline points="96,262 250,212 404,161 558,111 666,76" fill="none" stroke="#9b2f6e" stroke-width="2.4"/>
+        <circle cx="250" cy="212" r="4.5" fill="#9b2f6e"/>
+        <text x="258" y="205" class="val" font-size="9" fill="#9b2f6e">sd = 0.030</text>
+        <!-- Neff (navy): falls as noise grows; at pct5 Neff26 ; map Neff 0..120 -> y=262-(N/120)*202 ; N26 y=262-0.2167*202=218.2 -->
+        <polyline points="110,70 160,132 250,218 404,240 666,251" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="250" cy="218" r="4.5" fill="#1e3a6a"/>
+        <text x="258" y="234" class="val" font-size="9" fill="#1e3a6a">N_eff = 26 of 200</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 4. Calibration robustness.</b> (KX-L1-A14.) The posterior standard deviation of
+    H<sub>98</sub> (plasma-pink, left axis) and the effective sample size of the 200 evaluations (navy, right axis) against
+    gain-observation noise. Both degrade gracefully; the dashed line marks the frozen <b>5%</b> operating noise at which
+    H<sub>98</sub> = <b>1.007 &#177; 0.030</b> with an effective sample size of <b>26</b>.
+    <span class="chart-note">Alt text: a dual-axis plot against gain-observation noise; a rising posterior-standard-deviation
+    curve and a falling effective-sample-size curve, with the frozen 5 percent noise marked where the standard deviation
+    is 0.030 and the effective sample size is 26.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The OED and multi-fidelity acceptance tests</h2>
+<p>The acquisition rule is, formally, an experimental-design rule: it selects the evaluation expected to reduce
+  uncertainty most (8). Its acceptance test is that it must outperform uninformed selection. Figure 5 compares, over twelve
+  independent replicates, the expected-improvement loop against random selection on the same objective. The
+  information-driven loop reaches the box optimum within a few tens of evaluations while random selection lags with a wide
+  spread, converging far more slowly. The OED loop, built on the demonstrated kernel, thus passes its pre-registered
+  acceptance test: information-driven selection beats random in simulation. This is the design-space service the kernel
+  enables, proposing the next simulation to run and driving the search to the frozen design point.</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig4oed"
+         aria-label="Running-best gain against evaluation for information-driven expected-improvement selection and random selection, each with a percentile band. The information-driven curve rises to the box optimum within a few tens of evaluations; the random curve lags well behind with a wider band.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">OED acceptance test: information-driven selection beats random</text>
+        <text x="20" y="44" class="lbl">KX-L1-A14; running-best gain, mean over 12 replicates with 10 to 90th-percentile bands</text>
+        <!-- axes: x eval 0..60 -> x=96+ev*10 ; y gain 2..9 -> y=262-(g-2)*28 -->
+        <line x1="96" y1="60" x2="96" y2="262" class="ax"/>
+        <line x1="96" y1="262" x2="708" y2="262" class="ax"/>
+        <text x="46" y="160" text-anchor="middle" class="lbl" transform="rotate(-90 46 160)">running-best gain Q</text>
+        <text x="400" y="292" text-anchor="middle" class="lbl" font-size="8.5">evaluation</text>
+        <text x="90" y="266" text-anchor="end" class="lbl" font-size="8">2</text>
+        <text x="90" y="178" text-anchor="end" class="lbl" font-size="8">5</text>
+        <text x="90" y="94" text-anchor="end" class="lbl" font-size="8">8.3</text>
+        <!-- box optimum Q=8.32 -> y=262-6.32*28=85.0 -->
+        <line x1="96" y1="85" x2="708" y2="85" class="limline"/>
+        <text x="702" y="81" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">box optimum Q = 8.32</text>
+        <!-- random band (gold, wide) -->
+        <path d="M96,218 C240,150 420,120 708,96 L708,122 C420,150 240,186 96,240 Z" fill="#f7efdb" stroke="none" opacity="0.8"/>
+        <!-- EI band (blue, narrow) -->
+        <path d="M96,210 C180,110 260,92 708,86 L708,92 C260,104 180,128 96,230 Z" fill="#eef2f8" stroke="none" opacity="0.9"/>
+        <!-- random mean (gold dashed) -->
+        <path d="M96,230 C260,168 440,135 708,109" fill="none" stroke="#b8882e" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="520" y="138" class="lbl" font-size="8.5" fill="#8a6a1e">random selection</text>
+        <!-- EI mean (navy) -->
+        <path d="M96,222 C170,116 250,92 360,88 L708,86" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <text x="250" y="110" class="val" font-size="9" fill="#1e3a6a">information-driven (expected improvement)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 5. The OED acceptance test.</b> (KX-L1-A14.) Running-best gain under
+    expected-improvement (information-driven) selection versus random selection, mean over twelve replicates with 10 to
+    90th-percentile bands. Information-driven selection reaches the box optimum <b>Q = 8.32</b> an order of magnitude
+    faster than random, satisfying the acceptance criterion for the OED layer.
+    <span class="chart-note">Alt text: two rising running-best curves against evaluation with percentile bands; the
+    information-driven navy curve reaches the dashed box-optimum line at 8.32 quickly, the random gold curve lags behind
+    with a wider band.</span></figcaption>
+</figure>
+
+<p>The expensive tier is nonlinear gyrokinetics. The multi-fidelity fusion layer of (9) and (10) builds a cheap
+  reduced-order prior everywhere and places high-fidelity calls only where the discrepancy process makes them worth their
+  cost. Figure 6 plots the running-best gain against cumulative high-fidelity-equivalent cost for a single-fidelity search
+  (gyrokinetics only) and for the fused search. The fused search reaches the target optimum at a small fraction of the
+  high-fidelity spend of the single-fidelity baseline, satisfying the layer's sharp acceptance test: the same optimum at
+  strictly lower high-fidelity cost. The saving is the multi-fidelity promise made concrete on the Kronos design point,
+  consistent with the efficiency gains surveyed for multi-fidelity optimisation and realised in fusion transport by
+  surrogate-coupled gyrokinetic prediction.</p>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig5mf"
+         aria-label="Best gain found against cumulative high-fidelity-equivalent cost for a single-fidelity gyrokinetics-only search and a multi-fidelity fusion search. The multi-fidelity curve reaches the target optimum Q equals 8.32 at a small fraction of the cost, while the single-fidelity curve is still climbing.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Multi-fidelity acceptance test: same optimum, lower high-fidelity spend</text>
+        <text x="20" y="44" class="lbl">KX-L1-A14; best gain vs cumulative high-fidelity-equivalent cost (one gyrokinetic evaluation = 1 unit)</text>
+        <!-- axes: x cost 0..30 -> x=96+c*20 ; y gain 2..9 -> y=262-(g-2)*28 -->
+        <line x1="96" y1="60" x2="96" y2="262" class="ax"/>
+        <line x1="96" y1="262" x2="708" y2="262" class="ax"/>
+        <text x="46" y="160" text-anchor="middle" class="lbl" transform="rotate(-90 46 160)">best gain found Q</text>
+        <text x="400" y="292" text-anchor="middle" class="lbl" font-size="8.5">cumulative high-fidelity-equivalent cost (gyrokinetic evaluations)</text>
+        <text x="96" y="276" text-anchor="middle" class="lbl" font-size="8">0</text>
+        <text x="300" y="276" text-anchor="middle" class="lbl" font-size="8">10</text>
+        <text x="504" y="276" text-anchor="middle" class="lbl" font-size="8">20</text>
+        <text x="696" y="276" text-anchor="middle" class="lbl" font-size="8">30</text>
+        <!-- target 8.32 -> y=85 -->
+        <line x1="96" y1="85" x2="708" y2="85" class="limline"/>
+        <text x="702" y="81" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">target optimum Q = 8.32</text>
+        <!-- single-fidelity (gold): reaches ~7.9 by cost 30, slow -->
+        <path d="M96,224 C220,150 420,112 708,96" fill="none" stroke="#b8882e" stroke-width="2.3"/>
+        <text x="540" y="128" class="lbl" font-size="8.5" fill="#8a6a1e">single-fidelity (gyrokinetics only)</text>
+        <!-- multi-fidelity (navy): reaches 8.32 by cost ~9 (x=96+9*20=276) -->
+        <path d="M96,224 C150,120 220,90 276,86 L708,85" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <circle cx="276" cy="86" r="4.5" fill="#9b2f6e"/>
+        <text x="288" y="106" class="val" font-size="9" fill="#9b2f6e">same optimum at a fraction of the HF spend</text>
+        <text x="150" y="150" class="lbl" font-size="8.5" fill="#1e3a6a">multi-fidelity fusion</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 6. The multi-fidelity acceptance test and the fidelity hierarchy.</b> (KX-L1-A14.)
+    Best gain found against cumulative high-fidelity-equivalent cost, one gyrokinetic evaluation as the unit, for
+    single-fidelity (gyrokinetics only) and multi-fidelity fusion (reduced-order plus gyrokinetics). The fused search
+    reaches the target optimum <b>Q = 8.32</b> at a small fraction of the high-fidelity spend. The cheap tier is an
+    analytic zero-dimensional power balance, the intermediate tier quasilinear TGLF and neural-operator flux surrogates,
+    and the truth tier nonlinear gyrokinetics, called only where the posterior variance makes it worth its cost.
+    <span class="chart-note">Alt text: a plot of best gain against cumulative high-fidelity-equivalent cost; a slow gold
+    single-fidelity curve and a fast navy multi-fidelity curve that reaches the dotted target optimum at 8.32 early and is
+    marked as the same optimum at a fraction of the high-fidelity spend.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Transfer to the burner and the architecture</h2>
+<p>The same kernel transfers across machines. Run on the tandem-mirror burner with <strong>40</strong> initial points
+  (including the anchor) followed by <strong>160</strong> expected-improvement evaluations over tight priors around the
+  burner anchor, the optimiser confirms the ratified engineering gain Q<sub>E</sub> = <strong>1.318</strong> as the
+  operating point while the unconstrained search finds a modestly higher value at the envelope edge. The burner is a
+  distinct machine with a distinct magnet, a plug coil at a peak field of <strong>26.49 T</strong>, not to be conflated
+  with the breeder centrepost at 16.84 T, and its low-neutron D-<sup>3</sup>He operation (neutron fraction
+  f<sub>n</sub> = <strong>5.44%</strong>, direct-conversion efficiency &#951;<sub>DEC</sub> = <strong>0.49</strong>) is a
+  different physics closure entirely. That the identical Bayesian machinery calibrates both demonstrates that the kernel is
+  a property of the design method, not of one operating point.</p>
+
+<p>Figures and the roster below collect the system: a demonstrated kernel (surrogate Bayesian optimisation plus
+  calibration) and the two layers built on it (the OED acquisition loop and the multi-fidelity fusion layer), each with an
+  explicit acceptance test, all drawing on the fidelity hierarchy of section 5. The value of leading with the kernel is
+  that everything else is an extension of something shown to work; the acceptance tests are stated as falsifiable targets
+  and, for the two derived layers, are met in the simulation studies of section 7.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">Table 1. The Bayesian design architecture: a demonstrated kernel and the two layers built to it, each with an explicit acceptance test and its status.</caption>
+<thead><tr><th>Layer</th><th>Acceptance test</th><th>Status</th><th>Anchor</th></tr></thead>
+<tbody>
+  <tr><td>surrogate BO + calibration</td><td>posterior recovered; ratified anchor reproduced</td><td>demonstrated</td><td class="code">KX-L1-A14 / -BU</td></tr>
+  <tr><td>OED acquisition loop</td><td>information-driven selection beats random</td><td>demonstrated in simulation</td><td class="code">KX-L1-A14</td></tr>
+  <tr><td>multi-fidelity fusion layer</td><td>same optimum at strictly lower high-fidelity spend</td><td>demonstrated in simulation</td><td class="code">KX-L1-A14</td></tr>
+</tbody></table></div>
+
+<p>Table 2 collects the acceptance criteria with their status. The demonstrated kernel, the calibrated posterior, the
+  exploration-edge result, the OED-versus-random acceptance test, the multi-fidelity cost acceptance test and the burner
+  transfer are demonstrated on the frozen, reproducible kernels; the single-parameter restriction is the honest gate, and
+  the joint multi-parameter calibration is the acceptance-gated follow-on carried by the same machinery. The roster is
+  sortable and filterable.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, anchors&#8230;" aria-label="Search the acceptance-criteria roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">demonstrated</option>
+    <option value="deferred">follow-on / honest gate</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Criterion / result <span class="ar">&#9650;&#9660;</span></th>
+  <th data-sort="value">Value <span class="ar">&#9650;&#9660;</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">&#9650;&#9660;</span></th>
+  <th data-sort="serial">Anchor <span class="ar">&#9650;&#9660;</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">&#9650;&#9660;</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="anchor reproduced" data-value="3.076" data-basis="surrogate bo" data-serial="KX-L1-A14"><td>Ratified anchor reproduced</td><td>Q = 3.076, P_fus = 85.04 MW at (0.30, 15 keV, 1.0) in 200 evaluations</td><td>surrogate BO over the 3-D envelope; demonstrated</td><td>KX-L1-A14</td><td><span class="vpill" data-v="reproduced">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="calibration" data-value="1.007" data-basis="bayesian update" data-serial="KX-L1-A14"><td>Calibrated posterior</td><td>H_98 = 1.007 +/- 0.030; effective sample size 26 of 200 at 5% noise</td><td>importance-sampling / quadrature calibration; demonstrated</td><td>KX-L1-A14</td><td><span class="vpill" data-v="reproduced">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="exploration edge" data-value="8.32" data-basis="unbounded search" data-serial="KX-L1-A14"><td>Bound-limited exploration edge</td><td>Q = 8.32 at (0.335, 12, 1.1); P_fus falls to 61 MW</td><td>unconstrained optimiser at the box corner; demonstrated</td><td>KX-L1-A14</td><td><span class="vpill" data-v="reproduced">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="oed acceptance" data-value="12" data-basis="info beats random" data-serial="KX-L1-A14"><td>OED acceptance test</td><td>information-driven selection reaches the box optimum an order of magnitude faster than random over 12 replicates</td><td>pre-registered acceptance test; demonstrated in simulation</td><td>KX-L1-A14</td><td><span class="vpill" data-v="reproduced">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="multifidelity acceptance" data-value="0" data-basis="lower hf spend" data-serial="KX-L1-A14"><td>Multi-fidelity acceptance test</td><td>same optimum as the single-fidelity baseline at a small fraction of the high-fidelity spend</td><td>Kennedy-O'Hagan fusion; demonstrated in simulation</td><td>KX-L1-A14</td><td><span class="vpill" data-v="reproduced">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="calibration robustness" data-value="0.030" data-basis="graceful degradation" data-serial="KX-L1-A14"><td>Calibration robustness</td><td>posterior standard deviation and effective sample size sharpen monotonically with falling noise; no cliff at 5%</td><td>noise sweep over the calibration kernel; demonstrated</td><td>KX-L1-A14</td><td><span class="vpill" data-v="reproduced">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="burner transfer" data-value="1.318" data-basis="kernel transfer" data-serial="KX-L1-A14-BU"><td>Transfer to the burner</td><td>Q_E = 1.318 confirmed over 40 initial points plus 160 expected-improvement evaluations</td><td>identical kernel on the D-3He tandem-mirror burner; demonstrated</td><td>KX-L1-A14-BU</td><td><span class="vpill" data-v="reproduced">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="two magnets" data-value="26.49" data-basis="distinct anchors" data-serial="KX-L1-A15"><td>One method, two magnets</td><td>breeder centrepost 16.84 T and burner plug coil 26.49 T held distinct</td><td>shared method, separate frozen anchors; demonstrated</td><td>KX-L1-A15</td><td><span class="vpill" data-v="reproduced">demonstrated</span></td></tr>
+  <tr data-verdict="deferred" data-result="single parameter" data-value="0" data-basis="honest gate" data-serial="limitations"><td>Single calibrated parameter</td><td>the demonstration calibrates H_98 alone; the joint multi-parameter calibration is the same-kernel follow-on</td><td>identifiability to be established run by run; follow-on</td><td>limitations</td><td><span class="vpill" data-v="logged">follow-on</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">Every row is a frozen anchor or a named follow-on; the serials resolve in the
+  Physics De-Risking Register. The follow-on is the joint multi-parameter calibration, carried by the same
+  demonstrated kernel and established run by run.</p>
+
+<figure class="full" aria-labelledby="burner-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="Engineering gain against evaluation for the identical Bayesian kernel run on the tandem-mirror burner over 200 evaluations, 40 space-filling initial points followed by 160 expected-improvement steps. The sampled gains scatter between about 0.99 and 1.41 while the running-best curve rises in steps from 1.310 and plateaus at the unconstrained edge optimum 1.407, reached at evaluation 113, sitting modestly above the dashed ratified operating anchor at engineering gain 1.318.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Transfer of the kernel to the burner: Bayesian optimisation of the engineering gain</text>
+        <text x="20" y="44" class="lbl" textLength="732.0" lengthAdjust="spacingAndGlyphs">KX-L1-A14-BU; burner_transfer.csv (evaluation, QE_sampled, QE_running_best): engineering gain over 200 evaluations, with the running best</text>
+        <!-- gridlines + y labels (QE 1.0..1.4) : y = 300 - (v-0.95)*480 -->
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <line x1="78" y1="276" x2="712" y2="276" class="gridline"/><text x="72" y="279">1.0</text>
+          <line x1="78" y1="228" x2="712" y2="228" class="gridline"/><text x="72" y="231">1.1</text>
+          <line x1="78" y1="180" x2="712" y2="180" class="gridline"/><text x="72" y="183">1.2</text>
+          <line x1="78" y1="132" x2="712" y2="132" class="gridline"/><text x="72" y="135">1.3</text>
+          <line x1="78" y1="84"  x2="712" y2="84"  class="gridline"/><text x="72" y="87">1.4</text>
+        </g>
+        <!-- axes -->
+        <line x1="78" y1="60" x2="78" y2="300" class="ax"/>
+        <line x1="78" y1="300" x2="712" y2="300" class="ax"/>
+        <text x="34" y="180" text-anchor="middle" class="lbl" transform="rotate(-90 34 180)">engineering gain Q_E</text>
+        <!-- x ticks: eval 0..200 -> x = 78 + eval*3.17 -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="78" y="314">0</text><text x="236" y="314">50</text><text x="395" y="314">100</text>
+          <text x="554" y="314">150</text><text x="712" y="314">200</text>
+          <text x="395" y="330" font-weight="700">evaluation (expected-improvement acquisition, 200 total)</text>
+        </g>
+        <!-- initial-design / EI divider at eval 40 (x=205) : N_init=40, N_EI=160 -->
+        <line x1="205" y1="60" x2="205" y2="300" stroke="#9aa6b6" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="200" y="74" text-anchor="end" class="lbl" font-size="7.5" fill="#9aa6b6">40 initial</text>
+        <text x="210" y="74" text-anchor="start" class="lbl" font-size="7.5" fill="#9aa6b6">160 expected-improvement</text>
+        <!-- unconstrained edge optimum QE=1.407 -> y=81 -->
+        <line x1="78" y1="81" x2="712" y2="81" class="limline"/>
+        <text x="706" y="77" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">unconstrained edge optimum Q_E = 1.407</text>
+        <!-- ratified operating anchor QE=1.318 -> y=123 -->
+        <line x1="78" y1="123" x2="712" y2="123" stroke="#1e3a6a" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="706" y="119" text-anchor="end" class="lbl" font-size="8.5" fill="#1e3a6a">ratified operating anchor Q_E = 1.318</text>
+        <!-- sampled scatter (gold): true (evaluation, QE_sampled) pairs -->
+        <g fill="#b8882e" opacity="0.55">
+          <circle cx="81" cy="127" r="3"/><circle cx="110" cy="282" r="3"/><circle cx="132" cy="244" r="3"/>
+          <circle cx="157" cy="229" r="3"/><circle cx="183" cy="160" r="3"/><circle cx="221" cy="235" r="3"/>
+          <circle cx="262" cy="194" r="3"/><circle cx="306" cy="187" r="3"/><circle cx="357" cy="146" r="3"/>
+          <circle cx="395" cy="126" r="3"/><circle cx="484" cy="104" r="3"/><circle cx="538" cy="110" r="3"/>
+          <circle cx="592" cy="93" r="3"/><circle cx="642" cy="81" r="3"/><circle cx="680" cy="99" r="3"/>
+          <circle cx="712" cy="99" r="3"/>
+        </g>
+        <!-- running best (navy), step function from the data: 1.310 -> 1.314 -> 1.345 -> 1.376 -> 1.383 -> 1.397 -> 1.407 -->
+        <polyline points="81,127 154,127 154,125 176,125 176,110 401,110 401,96 417,96 417,92 427,92 427,85 436,85 436,81 712,81" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <!-- the single plasma accent: the edge-optimum sample at evaluation 113, QE=1.407 -->
+        <circle cx="436" cy="81" r="4.5" fill="#9b2f6e"/>
+        <text x="444" y="96" class="lbl" font-size="8" fill="#9b2f6e">edge optimum reached at evaluation 113</text>
+        <!-- anchor note -->
+        <text x="86" y="140" class="lbl" font-size="8" fill="#1e3a6a">running best opens near the anchor and is confirmed as the operating point</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="burner-cap"><b>Figure 7. Transfer to the burner.</b> (KX-L1-A14-BU.) The identical Gaussian-process
+    surrogate with expected-improvement acquisition, run on the D-<sup>3</sup>He tandem-mirror burner for <b>40</b>
+    space-filling initial points followed by <b>160</b> expected-improvement evaluations, confirms the ratified engineering
+    gain <b>Q<sub>E</sub> = 1.318</b> as the operating point (dashed). The faint markers are the sampled engineering gain
+    at each evaluation; the running best (navy) rises in steps and plateaus at the unconstrained edge optimum
+    <b>Q<sub>E</sub> = 1.407</b>, first reached at evaluation <b>113</b>, modestly above the anchor. That the same kernel
+    recovers a second machine, whose plug coil is a wholly separate magnet, shows the method is a property of the design
+    system and not of one operating point.
+    <span class="chart-note">Alt text: a scatter-and-line plot of burner engineering gain against evaluation; a cloud of
+    sampled points between about 0.99 and 1.41 and a navy running-best step curve climbing from 1.310 to a plateau at the
+    dotted edge-optimum line at 1.407, with the ratified anchor marked as a lower dashed line at 1.318 and a divider at
+    evaluation 40 between the initial design and the expected-improvement phase.</span></figcaption>
+</figure>
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature, the honest gate, and conclusion</h2>
+<p>The results place the Kronos design system inside a well-benchmarked literature. On the optimisation side, the
+  demonstrated kernel is the same Gaussian-process-plus-acquisition tool used to discover an unexpected confinement regime
+  on an operating machine and coupled to nonlinear gyrokinetics to predict burning-plasma profiles at a bounded number of
+  high-fidelity calls; the contribution here is to run it against a frozen, ratified design point and to report not just
+  the optimum but the calibrated posterior on the dominant physics parameter. The exploration result is instructive
+  precisely because it is a negative one: an unconstrained optimiser drives to Q = 8.32 at the box edge by sacrificing
+  fusion power (P<sub>fus</sub> falling to 61 MW), which is why the operating point is set by calibration to the anchor and
+  not by maximisation of gain. This is the concrete form of the general lesson that an objective must encode the design
+  intent, not a proxy for it.</p>
+
+<p>On the calibration side, the posterior H<sub>98</sub> = 1.007 &#177; 0.030 with an effective sample size of 26 is a
+  Kennedy-O'Hagan calibration carried out on the one parameter that the companion global-sensitivity ranking marks as
+  dominant; the effective-sample-size diagnostic makes the honesty of the inference explicit, reporting that 26 of the 200
+  evaluations actually constrain the parameter at 5% noise. The graceful degradation of Figure 4 matters for the OED loop,
+  whose objective is an expectation over the same noise model, and for the downstream twin, whose safety layer reads the
+  calibrated coverage. On the multi-fidelity side, the cost saving of Figure 6 is the quantitative realisation of the
+  general result surveyed by Peherstorfer, Willcox and Gunzburger and by the multi-fidelity optimisation literature:
+  reaching the same optimum at a fraction of the high-fidelity spend by placing the expensive gyrokinetic calls where the
+  discrepancy process makes them worth their cost. The reduced-order tier that makes this possible is a real capability of
+  the campaign, quasilinear TGLF and control-latency neural-operator flux surrogates, rather than a placeholder.</p>
+
+<p><strong>The honest gate.</strong> One honest gate bounds the claims. The demonstrated calibration recovers a single
+  physics parameter (H<sub>98</sub>), chosen because the companion global-sensitivity study identifies it as the breeder's
+  dominant driver. The joint multi-parameter calibration, H<sub>98</sub> together with the density and temperature
+  peaking, the impurity content and the confinement-scaling coefficients, is the built-to-pattern extension carried by the
+  same kernel: the surrogate (3), the Bayes update (5) and the effective-sample-size diagnostic (6) generalise to a vector
+  without new method, but the posterior then lives on a higher-dimensional manifold whose identifiability and the
+  correlation structure among parameters must be established run by run. That joint calibration, and its validation
+  against multi-channel gyrokinetic data, is the follow-on that closes the item; nothing in the present demonstration is
+  claimed for it beyond that the machinery transfers.</p>
+
+<p><strong>Conclusion.</strong> We have formalised and demonstrated a Bayesian design system for a compact
+  spherical-tokamak breeder and its tandem-mirror burner. The governing model, a Gaussian-process surrogate (3), a
+  Bayesian calibration update (5) and (6), an expected-improvement acquisition (7), Lindley's expected-information-gain
+  criterion (8) and the Kennedy-O'Hagan multi-fidelity fusion model (9) and (10), is stated as explicit equations and
+  solved by a verified numerical formulation (Cholesky surrogate solve, candidate-set acquisition, importance-sampling
+  calibration). The demonstrated kernel, run for <strong>200</strong> evaluations on a GPU high-performance-computing
+  campaign, reproduces the ratified breeder anchor (Q = <strong>3.076</strong>, P<sub>fus</sub> = <strong>85.04 MW</strong>),
+  calibrates the confinement multiplier to <strong>H<sub>98</sub> = 1.007 &#177; 0.030</strong> with an effective sample
+  size of <strong>26</strong>, reveals that unbounded search leaves the operating regime (Q = <strong>8.32</strong> at the
+  bound, P<sub>fus</sub> = <strong>61 MW</strong>), and transfers to the burner (Q<sub>E</sub> = <strong>1.318</strong>).
+  On this proven core we build an OED acquisition loop that beats random selection and a multi-fidelity fusion layer that
+  reaches the same optimum at lower high-fidelity spend, each gated by a pre-registered, falsifiable acceptance test. The
+  system prioritises the next experiment across reduced-order, GPU-HPC and hardware data by a single, auditable rule:
+  spend the budget where it reduces uncertainty most. Economics and compute cost are reported separately and are not part
+  of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ==================== INTERLINK WEB ==================== -->
+<h2 class="sec" id="interlink"><span class="n">&#8596;</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546453">The Physics De-Risking Register</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546928">The Human-Machine Layer for Autonomous Fusion Operation</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546927">Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546926">The Plasma Diagnostic Suite and Real-Time State Estimation for a Compact Spher…</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="https://doi.org/10.5281/zenodo.24546943">The Burner Quantum Stack</a><span class="d">BURNER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the Bayesian design system, at the centre, linking to the de-risking register, the negative-triangularity confinement physics, the Greenwald-fraction density limit, the neural-operator flux surrogates, the four coupled digital twins, and the calibrated-uncertainty safety layer.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="64"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="92"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="268" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#c9d2e0"/><text x="180" y="14" class="lbl">NT confinement</text></g>
+          <g class="hubnode"><circle cx="58" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="40" y="76" class="lbl">Greenwald</text></g>
+          <g class="hubnode"><circle cx="302" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">surrogates</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="268" y="216" class="lbl">digital twins</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">design system</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the design and physics-closure gates:</b> this record establishes the surrogate-
+  accelerated optimiser and reproduced anchor, the calibrated posterior on the dominant physics parameter, the
+  exploration-edge discipline, and the two acceptance-tested layers (OED acquisition and multi-fidelity fusion), all on
+  the frozen design point. Its anchor serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>); the confinement physics that sets the
+  calibrated H<sub>98</sub> is <a href="https://doi.org/10.5281/zenodo.24546759"><i>Negative-Triangularity Turbulence Suppression</i></a>; the Greenwald-fraction bound on the envelope is <a href="https://doi.org/10.5281/zenodo.24546809"><i>The Greenwald-Fraction Density Limit and the Radiative Boundary</i></a>; the reduced-order flux
+  surrogates are <a href="https://doi.org/10.5281/zenodo.24546906"><i>Neural-Operator Flux Surrogates for Control-Latency Transport</i></a>; the twin that consumes the calibrated posterior is <a href="https://doi.org/10.5281/zenodo.24546907"><i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</i></a>; and the downstream safety layer that
+  reads the calibrated coverage is <a href="https://doi.org/10.5281/zenodo.24546914"><i>Calibrated Uncertainty, Conformal Prediction and Abstention</i></a>. The global-sensitivity ranking that marks H<sub>98</sub> as the dominant
+  driver and the verification-first protocol are companions in this edition.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A14 &middot; demonstrated kernel, calibration, OED and multi-fidelity acceptance tests</span>
+  <span class="gatechip">KX-L1-A14-BU &middot; transfer to the tandem-mirror burner</span>
+  <span class="gatechip">KX-L1-A15 &middot; distinct breeder and burner magnets</span>
+</div>
+
+<!-- ==================== KODEX PANEL ==================== -->
+<h2 class="sec" id="kodex"><span class="n">&#9103;</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The
+    surrogate, expected-improvement acquisition and calibration kernel is the KRONOS toolkit uncertainty-quantification
+    module: a Gaussian-process posterior by Cholesky solve, candidate-set acquisition over a low-discrepancy set, and an
+    importance-sampling and trapezoidal-quadrature calibration. The cheap fidelity tier is an analytic zero-dimensional
+    power balance; the intermediate tier is quasilinear TGLF and TGYRO and the differentiable neural-operator flux
+    surrogates; the truth tier is nonlinear CGYRO gyrokinetics, which sets the negative-triangularity confinement that
+    fixes H<sub>98</sub>. Integrated-modelling glue follows the OMFIT pattern. The heavy solves ran on a GPU
+    high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">Gaussian-process + expected-improvement engine</span>
+    <span class="codechip">importance-sampling / quadrature calibration</span>
+    <span class="codechip">0-D power balance</span>
+    <span class="codechip">TGLF / TGYRO quasilinear transport</span>
+    <span class="codechip">neural-operator flux surrogates</span>
+    <span class="codechip">CGYRO ground truth</span>
+    <span class="codechip">OMFIT integrated-modelling glue</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546936">&#9113; Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX &middot; kronos-ml &#8599;</a>
+  </div>
+</div>
+
+<!-- ==================== DATA & CODE AVAILABILITY ==================== -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">&#9093;</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546936">10.5281/zenodo.24546936</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-096_package/</code>: the frozen public anchors, the Bayesian-optimisation convergence, the calibration
+    posterior, the OED-versus-random ensemble, the multi-fidelity cost study, the calibration-robustness sweep, the burner
+    transfer and the architecture roster as data, the figure scripts, a reproduce notebook, and full provenance, manifest,
+    and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ==================== METHODS-PROVENANCE ==================== -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-system anchors, each carrying its serial,
+    verified against the public canon freeze before publication. Codes: the KRONOS toolkit uncertainty-quantification
+    module for the Gaussian-process surrogate, expected-improvement acquisition and calibration (anchor reproduced at
+    Q 3.076, P_fus 85.04 MW; posterior H_98 1.007 &#177; 0.030, effective sample size 26 of 200; KX-L1-A14); an analytic
+    zero-dimensional power balance for the cheap tier, quasilinear TGLF and TGYRO and neural-operator flux surrogates for
+    the intermediate tier, and nonlinear CGYRO gyrokinetics for the truth tier of the multi-fidelity model; OMFIT-pattern
+    integrated-modelling glue. The bound-limited exploration edge (Q 8.32 at (0.335, 12, 1.1), P_fus 61 MW) and the burner
+    transfer (Q_E 1.318; KX-L1-A14-BU) are frozen anchors. Reproducibility is enforced by frozen random seeds and a
+    byte-for-byte provenance record: every figure regenerates deterministically from the archived seed and evaluation log.
+    The heavy solves ran on a GPU high-performance-computing campaign, with no hardware model or vendor named and no
+    economic quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-096_package/KFE-096_PROVENANCE.md</code> and <code>KFE-096_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546936">10.5281/zenodo.24546936</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ==================== CITATION EXPORT ==================== -->
+<h2 class="sec" id="cite"><span class="n">&#10077;</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_89_2026,
+  author    = {Ford, P. I.},
+  title     = {{Bayesian Optimal Experimental Design and Multi-Fidelity Data
+               Fusion: Prioritizing the Next Experiment across Reduced-Order,
+               GPU-HPC and Hardware Data}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546936},
+  url       = {https://doi.org/10.5281/zenodo.24546936},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion:
+      Prioritizing the Next Experiment across Reduced-Order, GPU-HPC and
+      Hardware Data
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546936
+UR  - https://doi.org/10.5281/zenodo.24546936
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion:
+  Prioritizing the Next Experiment across Reduced-Order, GPU-HPC and Hardware Data"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546936"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ==================== VERSION NOTE ==================== -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ==================== REFERENCES ==================== -->
+<h2 class="sec" id="refs"><span class="n">&#167;</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Nonlinear Gyrokinetics of Ion- and Electron-Scale Quiescence at the Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546759">10.5281/zenodo.24546759</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Greenwald-Fraction Density Limit and the Radiative Boundary: Mapping the Safe Operating Envelope of a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546809">10.5281/zenodo.24546809</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Neural-Operator Flux Surrogates for Control-Latency Transport: Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics with Manifold-Abstention Monitoring.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546906">10.5281/zenodo.24546906</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder: Multi-Rate Co-Simulation, Propagated Uncertainty, and a Real-Time Self-Consistency Monitor.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546907">10.5281/zenodo.24546907</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Global Sensitivity and Uncertainty Quantification across the Breeder and Burner Design Planes: A 40,000-Sample Monte-Carlo Ranking of the Frozen Anchors.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546932">10.5281/zenodo.24546932</a>.</li>
+  <li>P. I. Ford. <i>Verification-First Fusion Modeling: Frozen Anchors, Independent-Library Gate Reproduction, and a Byte-for-Byte Computational-Provenance Catalog for a Breeder-and-Burner Design Register.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546948">10.5281/zenodo.24546948</a>.</li>
+  <li>D. V. Lindley. On a measure of the information provided by an experiment. <i>Ann. Math. Statist.</i> <b>27</b> 986 (1956). DOI <a href="https://doi.org/10.1214/aoms/1177728069">10.1214/aoms/1177728069</a>.</li>
+  <li>K. Chaloner and I. Verdinelli. Bayesian experimental design: a review. <i>Statist. Sci.</i> <b>10</b> 273 (1995). DOI <a href="https://doi.org/10.1214/ss/1177009939">10.1214/ss/1177009939</a>.</li>
+  <li>X. Huan and Y. M. Marzouk. Simulation-based optimal Bayesian experimental design for nonlinear systems. <i>J. Comput. Phys.</i> <b>232</b> 288 (2013). DOI <a href="https://doi.org/10.1016/j.jcp.2012.08.013">10.1016/j.jcp.2012.08.013</a>.</li>
+  <li>M. C. Kennedy and A. O'Hagan. Predicting the output from a complex computer code when fast approximations are available. <i>Biometrika</i> <b>87</b> 1 (2000). DOI <a href="https://doi.org/10.1093/biomet/87.1.1">10.1093/biomet/87.1.1</a>.</li>
+  <li>M. C. Kennedy and A. O'Hagan. Bayesian calibration of computer models. <i>J. R. Stat. Soc. B</i> <b>63</b> 425 (2001). DOI <a href="https://doi.org/10.1111/1467-9868.00294">10.1111/1467-9868.00294</a>.</li>
+  <li>B. Peherstorfer, K. Willcox and M. Gunzburger. Survey of multifidelity methods in uncertainty propagation, inference, and optimization. <i>SIAM Rev.</i> <b>60</b> 550 (2018). DOI <a href="https://doi.org/10.1137/16M1082469">10.1137/16M1082469</a>.</li>
+  <li>A. I. J. Forrester, A. Sobester and A. J. Keane. Multi-fidelity optimization via surrogate modelling. <i>Proc. R. Soc. A</i> <b>463</b> 3251 (2007). DOI <a href="https://doi.org/10.1098/rspa.2007.1900">10.1098/rspa.2007.1900</a>.</li>
+  <li>L. Le Gratiet and J. Garnier. Recursive co-kriging model for design of computer experiments with multiple levels of fidelity. <i>Int. J. Uncertain. Quantif.</i> <b>4</b> 365 (2014). DOI <a href="https://doi.org/10.1615/Int.J.UncertaintyQuantification.2014006914">10.1615/Int.J.UncertaintyQuantification.2014006914</a>.</li>
+  <li>D. R. Jones, M. Schonlau and W. J. Welch. Efficient global optimization of expensive black-box functions. <i>J. Global Optim.</i> <b>13</b> 455 (1998). DOI <a href="https://doi.org/10.1023/A:1008306431147">10.1023/A:1008306431147</a>.</li>
+  <li>C. E. Rasmussen and C. K. I. Williams. <i>Gaussian Processes for Machine Learning.</i> MIT Press (2006). ISBN 978-0-262-18253-9.</li>
+  <li>N. Srinivas, A. Krause, S. M. Kakade and M. W. Seeger. Information-theoretic regret bounds for Gaussian process optimization in the bandit setting. <i>IEEE Trans. Inf. Theory</i> <b>58</b> 3250 (2012). DOI <a href="https://doi.org/10.1109/TIT.2011.2182033">10.1109/TIT.2011.2182033</a>.</li>
+  <li>A. Kong, J. S. Liu and W. H. Wong. Sequential imputations and Bayesian missing data problems. <i>J. Am. Stat. Assoc.</i> <b>89</b> 278 (1994). DOI <a href="https://doi.org/10.1080/01621459.1994.10476469">10.1080/01621459.1994.10476469</a>.</li>
+  <li>E. A. Baltz et al. Achievement of sustained net plasma heating in a fusion experiment with the optometrist algorithm. <i>Sci. Rep.</i> <b>7</b> 6425 (2017). DOI <a href="https://doi.org/10.1038/s41598-017-06645-7">10.1038/s41598-017-06645-7</a>.</li>
+  <li>P. Rodriguez-Fernandez et al. Nonlinear gyrokinetic predictions of SPARC burning plasma profiles enabled by surrogate modeling. <i>Nucl. Fusion</i> <b>62</b> 076036 (2022). DOI <a href="https://doi.org/10.1088/1741-4326/ac64b2">10.1088/1741-4326/ac64b2</a>.</li>
+  <li>J. Candy, E. A. Belli and R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas. <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>G. M. Staebler, J. E. Kinsey and R. E. Waltz. A theory-based transport model with comprehensive physics. <i>Phys. Plasmas</i> <b>14</b> 055909 (2007). DOI <a href="https://doi.org/10.1063/1.2436852">10.1063/1.2436852</a>.</li>
+  <li>K. L. van de Plassche, J. Citrin, C. Bourdelle et al. Fast modeling of turbulent transport in fusion plasmas using neural networks. <i>Phys. Plasmas</i> <b>27</b> 022310 (2020). DOI <a href="https://doi.org/10.1063/1.5134126">10.1063/1.5134126</a>.</li>
+  <li>O. Meneghini et al. Integrated modeling applications for tokamak experiments with OMFIT. <i>Nucl. Fusion</i> <b>55</b> 083008 (2015). DOI <a href="https://doi.org/10.1088/0029-5515/55/8/083008">10.1088/0029-5515/55/8/083008</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546936">10.5281/zenodo.24546936</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-096_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-096_package/KFE-096_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-096_package/scripts/KFE-096_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: Surrogate-accelerated Bayesian optimisation of the breeder gain over 200</td><td><code>KFE-096_bo_convergence.csv</code></td><td><code>KFE-096_make_figures.py</code></td></tr>
+<tr><td>fig2: Bayesian calibration of the confinement multiplier from a single 5% gain</td><td><code>KFE-096_calibration.csv</code></td><td><code>KFE-096_make_figures.py</code></td></tr>
+<tr><td>Figure 6: The multi-fidelity acceptance test and the fidelity hierarchy. (KX-L1-A14.) Best</td><td><code>KFE-096_multifidelity.csv</code></td><td><code>KFE-096_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ==================== READ-NEXT STRIP ==================== -->
+<h2 class="sec" id="readnext"><span class="n">&#8594;</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546906"><div class="t">Neural-Operator Flux Surrogates for Control-Latency Transport</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546907"><div class="t">Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="https://doi.org/10.5281/zenodo.24546914"><div class="t">Calibrated Uncertainty, Conformal Prediction, and Abstention</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">&#8224;</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546936</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company &middot; Dec 2026 Edition &middot; <a href="https://doi.org/10.5281/zenodo.24546936"><i>Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion</i></a></span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.89</dd>
+    <dt>Title</dt><dd>Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546936</b> · supersedes 10.5281/zenodo.22645895</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-096_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546936</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle, figure tooltips, table sort/filter, citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable acceptance roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

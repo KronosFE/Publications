@@ -1,0 +1,137 @@
+{
+  "_comment": "KFE-087 frozen public-canon anchor deck (cross-machine transfer learning for a compact spherical-tokamak breeder: a disruption model pre-trained on TCV, DIII-D and NSTX with honest transfer uncertainty, canonical 2.80). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546917",
+  "canonical_number": "2.80",
+  "require_present": [
+    "9.66",
+    "3.076",
+    "85.04",
+    "16.84",
+    "1.20",
+    "0.48",
+    "26.49",
+    "22021",
+    "1.48",
+    "3.9",
+    "1.19",
+    "0.21",
+    "0.93",
+    "1.46",
+    "5.4",
+    "0.3578",
+    "0.62",
+    "0.68",
+    "0.72",
+    "0.75",
+    "0.79",
+    "0.80",
+    "0.81",
+    "0.82",
+    "0.83",
+    "0.84",
+    "0.85",
+    "0.05",
+    "0.02",
+    "0.66",
+    "0.76",
+    "0.07",
+    "20260726"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity -0.30 is written with a Unicode minus in the paper and is intentionally omitted from require_present to avoid a false ASCII substring miss. The on-axis field 8 T, aspect ratio 2.5, elongation 2.0 and density factor 2.0 are too generic for a substring match and are lightly represented.",
+  "design_point": {
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "KX-L1-A7", "note": "plasma current at the frozen Hyperion breeder operating point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "KX-L1-A7", "note": "fusion gain at the design point"},
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "KX-L1-A7", "note": "fusion power at the design point"},
+    "R_0": {"value": 1.20, "unit": "m", "gate": "KX-L1-A7", "note": "major radius"},
+    "a": {"value": 0.48, "unit": "m", "gate": "KX-L1-A7", "note": "minor radius"},
+    "A": {"value": 2.5, "unit": "-", "gate": "KX-L1-A7", "note": "aspect ratio"},
+    "kappa": {"value": 2.0, "unit": "-", "gate": "KX-L1-A7", "note": "elongation"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "KX-L1-A7", "note": "negative triangularity"},
+    "B_0": {"value": 8, "unit": "T", "gate": "KX-L1-A7", "note": "on-axis field"},
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A7", "note": "centrepost peak field; a distinct magnet from the burner plug coil"},
+    "config": {"value": 22021, "unit": "-", "gate": "KX-L1-A7", "note": "frozen configuration identifier"},
+    "tau_E": {"value": 0.3578, "unit": "s", "gate": "KX-L1-A7", "note": "energy-confinement time at H98 = 1.0"}
+  },
+  "source_machines": {
+    "note": "Published overview parameters for the three public tokamaks that seed the pre-training corpus; the natural bracket for a compact negative-triangularity ST.",
+    "machines": ["TCV", "DIII-D", "NSTX"],
+    "B0_source_max": {"value": 5.4, "unit": "T", "gate": "KX-L1-A7", "note": "source maximum toroidal field near the ledger edge"},
+    "Ip_source_max": {"value": 2.5, "unit": "MA", "gate": "KX-L1-A7", "note": "source maximum plasma current near the ledger edge"}
+  },
+  "ledger": {
+    "note": "Register anchor KX-L1-A7: a resolved, independently re-tested nine-device post-diction spanning the breeder and the burner.",
+    "r_B0": {"value": 1.48, "unit": "x", "gate": "KX-L1-A7", "note": "breeder extrapolation beyond the ledger in toroidal field"},
+    "r_Ip": {"value": 3.9, "unit": "x", "gate": "KX-L1-A7", "note": "breeder extrapolation beyond the ledger in plasma current"},
+    "r_n": {"value": 2.0, "unit": "x", "gate": "KX-L1-A7", "note": "breeder extrapolation beyond the ledger in line density"},
+    "ratio_low": {"value": 0.93, "unit": "-", "gate": "KX-L1-A7", "note": "lowest experiment-to-IPB98(y,2) confinement ratio across six representative device classes"},
+    "ratio_high": {"value": 1.46, "unit": "-", "gate": "KX-L1-A7", "note": "highest experiment-to-IPB98(y,2) confinement ratio"},
+    "ratio_mean": {"value": 1.19, "unit": "-", "gate": "KX-L1-A7", "note": "mean confinement ratio"},
+    "ratio_sd": {"value": 0.21, "unit": "-", "gate": "KX-L1-A7", "note": "standard deviation of the confinement ratio, within the scaling's own ~15% RMS fit scatter"}
+  },
+  "transfer_study": {
+    "note": "Deterministic, reproducible synthetic transfer study under seed 20260726; held-out target AUC versus labelled target shots n_t for the transfer (pre-train plus fine-tune) and from-scratch (target-only) models. Demonstrates the transfer mechanism; the on-machine gain firms up as real data accrue.",
+    "n_t": [5, 12, 35, 60, 100, 200, 400],
+    "auc_scratch": [0.62, 0.72, 0.79, 0.81, 0.83, 0.84, 0.84],
+    "auc_transfer": [0.68, 0.75, 0.80, 0.82, 0.84, 0.85, 0.85],
+    "gain_coldstart": {"value": 0.05, "unit": "AUC", "gate": "KFE-CF-SH-178", "note": "transfer gain at n_t = 5 (0.68 vs 0.62), the cold-start regime a first-of-a-kind machine lives in"},
+    "gain_n12": {"value": 0.02, "unit": "AUC", "gate": "KFE-CF-SH-178", "note": "transfer gain at n_t = 12 (0.75 vs 0.72)"},
+    "converge": {"value": 0.85, "unit": "AUC", "gate": "KFE-CF-SH-178", "note": "the two models converge near AUC 0.85 at n_t = 400"}
+  },
+  "roc": {
+    "note": "Target ROC at a cold-start budget n_t = 12, isolating three models on the held-out target.",
+    "auc_transfer": {"value": 0.75, "unit": "-", "gate": "KFE-CF-SH-178", "note": "transfer model area under the ROC"},
+    "auc_scratch": {"value": 0.72, "unit": "-", "gate": "KFE-CF-SH-178", "note": "from-scratch model area under the ROC"},
+    "auc_sourceonly": {"value": 0.66, "unit": "-", "gate": "KFE-CF-SH-178", "note": "source-only model applied with no fine-tuning; the ordering transfer > from-scratch > source-only"}
+  },
+  "coverage": {
+    "note": "Split-conformal recalibration under covariate shift restores distribution-free coverage on the shifted target.",
+    "miscoverage": {"value": 1, "unit": "%", "gate": "KFE-CF-SH-178", "note": "mean absolute miscoverage after recalibration, across nominal levels 0.5 to 0.98"},
+    "nominal_low": {"value": 0.5, "unit": "-", "gate": "KFE-CF-SH-178"},
+    "nominal_high": {"value": 0.98, "unit": "-", "gate": "KFE-CF-SH-178"}
+  },
+  "fleet": {
+    "note": "Forward path (NOAK horizon; register roadmap item A.9.24): federated averaging across a four-unit fleet that shares only model updates, never raw telemetry.",
+    "units": [1, 2, 3, 4],
+    "auc_single": {"value": 0.76, "unit": "-", "gate": "A.9.24", "note": "single-unit baseline on a held-out new unit"},
+    "auc_fleet4": {"value": 0.83, "unit": "-", "gate": "A.9.24", "note": "four-unit federated held-out new-unit AUC"},
+    "auc_central4": {"value": 0.80, "unit": "-", "gate": "A.9.24", "note": "privacy-costly centralised baseline at four units"},
+    "gain": {"value": 0.07, "unit": "AUC", "gate": "A.9.24", "note": "federated gain from one to four units, raw telemetry never pooled"}
+  },
+  "governance": {
+    "bridge": {"value": "KFE-CF-SH-178", "note": "the cross-machine transfer bridge; gated-promotion transition system with acceptance test, rollback on injected drift, and complete end-to-end lineage"},
+    "transfer_serial": {"value": "KFE-CF-SH-050", "note": "cross-machine transfer / source-machine post-diction"},
+    "augmentation": {"value": "KFE-CF-SH-177", "note": "data augmentation for scarce disruptive regimes"},
+    "drift_monitor": {"value": "KFE-CF-SH-040", "note": "distribution-shift drift detector"},
+    "extrap_monitor": {"value": "KFE-CF-SH-075", "note": "out-of-envelope surrogate-error monitor"},
+    "crosscheck": {"value": "KFE-CF-SH-144", "note": "independent out-of-band cross-check"},
+    "fleet_roadmap": {"value": "A.9.24", "note": "federated fleet learning roadmap item, category trust"}
+  },
+  "magnets": {
+    "B_cp": {"value": 16.84, "unit": "T", "gate": "KX-L1-A7", "note": "breeder centrepost peak field"},
+    "B_plug": {"value": 26.49, "unit": "T", "gate": "KX-L1-A7", "note": "burner plug-coil peak field; a distinct magnet of the separate burner product, never conflated with the breeder centrepost"}
+  },
+  "codes": {
+    "bridge": {"value": "transfer bridge (PyTorch, data-parallel)", "note": "pre-training with alignment penalties and warm-start fine-tuning; the gated-promotion transition system and signed lineage"},
+    "conformal": {"value": "split-conformal calibration under covariate shift (NumPy/SciPy)", "note": "distribution-free coverage on the shifted target"},
+    "ledger": {"value": "KRONOS toolkit with the IPB98(y,2) scaling", "note": "the nine-device extrapolation ledger KX-L1-A7, verified by the method of manufactured solutions and a grid-convergence index"},
+    "reference": {"value": "CGYRO, free-boundary equilibrium reconstruction, OpenMC", "note": "the reference-code stack grounding the synthetic diagnostics and the neutronics context"}
+  },
+  "deferred_items": {
+    "gate": "KFE-CF-SH-178 / A.9.24",
+    "note": "One honest limitation and one forward path. The quantitative transfer gain over a from-scratch model is a pre-registered acceptance target demonstrated on a deterministic synthetic study, not a settled result on the breeder's own data, because the breeder has not yet run; the on-machine gain firms up as the public-tokamak corpus and the breeder's early data accrue. What is in place now is the governance: the gate that blocks a non-conforming model, the rollback on injected drift, the complete end-to-end lineage, and the extrapolation ledger that bounds authority. The federated fleet layer is the easier, later (NOAK-horizon) mirror, contingent on the fleet existing."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546759",
+    "10.5281/zenodo.24546766",
+    "10.5281/zenodo.24546902",
+    "10.5281/zenodo.24546903",
+    "10.5281/zenodo.24546914",
+    "10.5281/zenodo.24546916",
+    "10.5281/zenodo.24546923"
+  ]
+}

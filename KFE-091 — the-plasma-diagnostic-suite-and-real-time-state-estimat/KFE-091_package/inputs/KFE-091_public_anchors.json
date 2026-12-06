@@ -1,0 +1,74 @@
+{
+  "kfe_id": "KFE-091",
+  "canonical_number": "2.84",
+  "edition": "Kronos Fusion Energy, Dec 2026 Edition (v2)",
+  "doi": "10.5281/zenodo.24546926",
+  "supersedes": "10.5281/zenodo.22645943",
+  "title": "The Plasma Diagnostic Suite and Real-Time State Estimation for a Compact Spherical-Tokamak Breeder: Magnetics, Thomson, Interferometry, and Bolometry Fused by a Graph-Neural-Network Reconstructor",
+  "author": {"name": "Ford, P. I.", "orcid": "0000-0003-0395-1752", "affiliation": "Kronos Fusion Energy"},
+  "design_point": {
+    "I_p": {"value": "9.66", "unit": "MA", "gate": "BR-L1-A12"},
+    "Q": {"value": "3.076", "unit": "-", "gate": "BR-L1-A5"},
+    "P_fus": {"value": "85.04", "unit": "MW", "gate": "BR-L1-A5"},
+    "R_0": {"value": "1.20", "unit": "m", "gate": "BR-L1-A12"},
+    "delta": {"value": "-0.30", "unit": "-", "gate": "BR-L1-A12"},
+    "B_cp": {"value": "16.84", "unit": "T", "gate": "BR-L1-A12"}
+  },
+  "equilibrium": {
+    "beta_p": {"value": "0.371", "unit": "-", "gate": "BR-L1-A12"},
+    "q95": {"value": "2.90", "unit": "-", "gate": "BR-L1-A12"},
+    "l_i3": {"value": "1.40", "unit": "-", "gate": "BR-L1-A12"},
+    "delta_rec": {"value": "-0.334", "unit": "-", "gate": "BR-L1-A12"},
+    "beta_N": {"value": "2.13", "unit": "-", "gate": "BR-L1-A12"},
+    "tau_E": {"value": "0.358", "unit": "s", "gate": "BR-L1-A4"},
+    "H98": {"value": "1.0", "unit": "-", "gate": "BR-L1-A4"}
+  },
+  "estimation": {
+    "AUC_GNN": {"value": "0.980", "unit": "-", "gate": "KX-L1-A12"},
+    "NRMSE": {"value": "0.396", "unit": "-", "gate": "KX-L1-A12"},
+    "NRMSE_lin": {"value": "0.384", "unit": "-", "gate": "KX-L1-A12"},
+    "NRMSE_mmse": {"value": "0.354", "unit": "-", "gate": "KX-L1-A12"}
+  },
+  "detection": {
+    "AUC_fused": {"value": "0.992", "unit": "-", "gate": "KX-L1-A20"},
+    "AUC_mag": {"value": "0.976", "unit": "-", "gate": "KX-L1-A20"},
+    "AUC_strain": {"value": "0.921", "unit": "-", "gate": "KX-L1-A20"},
+    "TPR_1pct": {"value": "0.857", "unit": "-", "gate": "KX-L1-A20"},
+    "TPR_0p1pct": {"value": "0.597", "unit": "-", "gate": "KX-L1-A20"}
+  },
+  "lead_time": {
+    "t_warn": {"value": "47.2", "unit": "ms", "gate": "KX-L1-A20"},
+    "t_raw": {"value": "2.6", "unit": "ms", "gate": "KX-L1-A20"},
+    "margin": {"value": "18", "unit": "x", "gate": "KX-L1-A20"}
+  },
+  "observability": {
+    "R2": {"value": "0.86", "unit": "-", "gate": "AG-CX-30"},
+    "n_diag": {"value": "6", "unit": "-", "gate": "AG-CX-30"}
+  },
+  "nv_sensor": {
+    "deltaB": {"value": "0.189", "unit": "pT Hz^-1/2", "gate": "KX-L1-A22"},
+    "BW": {"value": "125", "unit": "kHz", "gate": "KX-L1-A22"},
+    "gamma_NV": {"value": "28.03", "unit": "GHz/T", "gate": "KX-L1-A22"},
+    "SNR": {"value": "1e9", "unit": "-", "gate": "KX-L1-A22"}
+  },
+  "radiation": {
+    "AUC_floor": {"value": "0.95", "unit": "-", "gate": "SH-037"},
+    "deg": {"value": "39", "unit": "x", "gate": "SH-037"}
+  },
+  "neutronics": {
+    "leakage": {"value": "0.121", "unit": "-", "gate": "BR-L1-A5"},
+    "TBR": {"value": "1.026", "unit": "-", "gate": "BR-L1-A5"}
+  },
+  "magnets": {
+    "B_cp_breeder": {"value": "16.84", "unit": "T", "gate": "BR-L1-A12"},
+    "B_plug_burner": {"value": "26.49", "unit": "T", "gate": "KX-L1-A15"}
+  },
+  "codes": ["FreeGS free-boundary reference", "OpenMC (ENDF/B-VIII.0)", "radas / ColRadPy", "PyTorch message-passing graph estimator", "NumPy/SciPy matched filter", "scikit-learn ridge observability surrogate", "EKF/UKF/EnKF recursive filter", "analytic NV shot-noise model"],
+  "require_present": [
+    "9.66", "3.076", "85.04", "16.84", "26.49",
+    "0.980", "0.396", "0.992", "0.976", "0.921",
+    "0.857", "0.597", "47.2", "0.189", "28.03",
+    "0.358", "2.13", "0.121", "1.026"
+  ],
+  "_note": "Generic values (the 129x129 grid, the six-diagnostic set, the 14 MeV field, the 0.95 floor, the 125 kHz bandwidth) are too generic for a substring match and are intentionally omitted from require_present."
+}

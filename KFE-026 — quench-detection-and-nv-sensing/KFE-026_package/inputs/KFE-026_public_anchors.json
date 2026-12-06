@@ -1,0 +1,114 @@
+{
+  "_comment": "KFE-026 frozen public-canon anchor deck (fused strain-rate and magnetization quench detection with in-winding NV-diamond sensing for no-insulation REBCO breeder magnets, canonical 2.19). Public-safe subset: no internal basis strings, no compute-environment hardware detail, no IP, no financials. Each anchor carries its register serial.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage)",
+  "doi": "10.5281/zenodo.24546816",
+  "canonical_number": "2.19",
+  "require_present": [
+    "9.66",
+    "8.0",
+    "16.84",
+    "1.20",
+    "2.5",
+    "85.04",
+    "3.076",
+    "0.30",
+    "26.49",
+    "0.992",
+    "0.976",
+    "0.921",
+    "0.857",
+    "0.671",
+    "0.372",
+    "3.38",
+    "2.78",
+    "2.00",
+    "0.189",
+    "28.03",
+    "125",
+    "100",
+    "47.2",
+    "2.6",
+    "49.5",
+    "37.1",
+    "0.95",
+    "0.980",
+    "39",
+    "19",
+    "14"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The triangularity value is written with a Unicode minus in the paper; only its ASCII magnitude substring (0.30) is required to avoid a false miss.",
+  "design_point": {
+    "I_p": { "value": 9.66, "unit": "MA", "gate": "KX-L1-A20", "note": "no central solenoid" },
+    "B_0": { "value": 8.0, "unit": "T", "gate": "KX-L1-A20" },
+    "B_centrepost_peak": { "value": 16.84, "unit": "T", "gate": "KX-L1-A15", "note": "breeder centrepost, the magnet this detector protects" },
+    "B_plug_peak": { "value": 26.49, "unit": "T", "gate": "KX-L1-A15", "note": "burner plug coil, a distinct higher-field magnet on its own critical surface" },
+    "R_0": { "value": 1.20, "unit": "m", "gate": "KX-L1-A20" },
+    "A": { "value": 2.5, "unit": "-", "gate": "KX-L1-A20" },
+    "delta_nominal": { "value": -0.30, "unit": "-", "gate": "KX-L1-A20", "note": "operating negative triangularity" },
+    "Q": { "value": 3.076, "unit": "-", "gate": "KX-L1-A20" },
+    "P_fus": { "value": 85.04, "unit": "MW", "gate": "KX-L1-A20" }
+  },
+  "detection": {
+    "window_mean_strain": { "value": 2.00, "unit": "-", "gate": "KX-L1-A20", "note": "fibre-Bragg strain-rate matched-filter window statistic mean" },
+    "window_mean_magnetization": { "value": 2.78, "unit": "-", "gate": "KX-L1-A20", "note": "NV magnetization matched-filter window statistic mean" },
+    "window_mean_fused": { "value": 3.38, "unit": "-", "gate": "KX-L1-A20", "note": "quadrature fusion z_F = (z_S + z_M)/sqrt(2)" },
+    "auc_strain": { "value": 0.921, "unit": "-", "gate": "KX-L1-A20" },
+    "auc_magnetization": { "value": 0.976, "unit": "-", "gate": "KX-L1-A20" },
+    "auc_fused": { "value": 0.992, "unit": "-", "gate": "KX-L1-A20", "note": "area under the ROC, fused detector, weak-fault regime" },
+    "tpr_1pct_strain": { "value": 0.372, "unit": "-", "gate": "KX-L1-A20" },
+    "tpr_1pct_magnetization": { "value": 0.671, "unit": "-", "gate": "KX-L1-A20" },
+    "tpr_1pct_fused": { "value": 0.857, "unit": "-", "gate": "KX-L1-A20", "note": "true-positive rate at the 1% false-positive rate a protection trip demands" },
+    "tpr_01pct_strain": { "value": 0.135, "unit": "-", "gate": "KX-L1-A20" },
+    "tpr_01pct_magnetization": { "value": 0.386, "unit": "-", "gate": "KX-L1-A20" },
+    "tpr_01pct_fused": { "value": 0.597, "unit": "-", "gate": "KX-L1-A20" },
+    "trials_per_class": { "value": 20000, "unit": "-", "gate": "KX-L1-A20", "note": "frozen synthetic Monte-Carlo, seed 20260825" },
+    "window_samples_N": { "value": 27, "unit": "-", "gate": "KX-L1-A20", "note": "samples per detection window at 200 Hz" },
+    "strong_regime_auc": { "value": 0.9998, "unit": "-", "gate": "KX-L1-A20", "note": "saturated strong-signal benchmark; the primary result is reported in the weak-fault regime" }
+  },
+  "precursors": {
+    "strain_rate": { "value": 1.3e-3, "unit": "1/s", "gate": "KX-L1-A20", "note": "representative window-scale thermal strain-rate transient in the normal zone" },
+    "window_dB": { "value": 8.5, "unit": "microtesla", "gate": "KX-L1-A20", "note": "window-scale magnetization-decay field perturbation the detector reads" },
+    "full_shed_dB": { "value": 100, "unit": "millitesla", "gate": "KX-L1-A22", "note": "full-turn screening-current shed field step at 2 mm standoff; sets the single-shot sensor margin" }
+  },
+  "nv_sensor": {
+    "gyromagnetic_ratio": { "value": 28.03, "unit": "GHz/T", "gate": "KX-L1-A22", "note": "NV electron-spin gyromagnetic ratio" },
+    "sensitivity_dB": { "value": 0.189, "unit": "pT/sqrt(Hz)", "gate": "KX-L1-A22", "note": "shot-noise-limited sensitivity of the conservative in-winding ensemble" },
+    "bandwidth": { "value": 125, "unit": "kHz", "gate": "KX-L1-A22", "note": "4 microsecond Ramsey shot" },
+    "ensemble_N_NV": { "value": "1e12", "unit": "-", "gate": "KX-L1-A22", "note": "conservative in-winding ensemble size" },
+    "per_shot_snr": { "value": "1.5e9", "unit": "-", "gate": "KX-L1-A22", "note": "quench field step over the per-shot noise floor; single-shot detectable" }
+  },
+  "miits_lead": {
+    "fused_lead_ms": { "value": 47.2, "unit": "ms", "gate": "register item 36", "note": "usable detection lead of the fused precursor in the strong-regime timing anchor" },
+    "voltage_lead_ms": { "value": 2.6, "unit": "ms", "gate": "register item 36", "note": "usable lead of terminal-voltage detection, the fastest conventional magnet-protection channel" },
+    "lead_ratio": { "value": 18, "unit": "x", "gate": "register item 36", "note": "~18x earlier trip inside the adiabatic hot-spot (MIITs) budget" }
+  },
+  "two_magnets": {
+    "breeder_centrepost": { "field_T": 16.84, "I_c_per_tape_A": 293.8, "f_load": 0.27, "delta_T_K": 49.5, "gate": "KX-L1-A15", "note": "breeder centrepost on its own critical surface at design tape current 80 A" },
+    "burner_plug": { "field_T": 26.49, "I_c_per_tape_A": 184.3, "f_load": 0.43, "delta_T_K": 37.1, "gate": "KX-L1-A15", "note": "burner plug, a distinct higher-field magnet, on its own critical surface" },
+    "I_tape_A": 80,
+    "B_irr_T": 102
+  },
+  "retention": {
+    "fused_healthy_auc": { "value": 0.992, "unit": "-", "gate": "KFE-CF-SH-037" },
+    "strain_only_fallback_auc": { "value": 0.921, "unit": "-", "gate": "KFE-CF-SH-037", "note": "detector falls back to strain-only if the NV magnetization channel is lost" },
+    "gnn_reconstructor_auc": { "value": 0.980, "unit": "-", "gate": "KX-L1-A12", "note": "graph-neural-network virtual-sensor reconstructor" },
+    "protective_floor_auc": { "value": 0.95, "unit": "-", "gate": "KFE-CF-SH-037", "note": "model-fusion backup retains precursor AUC >= 0.95 with the NV channel degraded by up to 39x" },
+    "degradation_factor": { "value": 39, "unit": "x", "gate": "KFE-CF-SH-037" }
+  },
+  "neutron_environment": {
+    "breeder_damage": { "value": 19, "unit": "dpa/fpy", "gate": "register", "note": "breeder first-wall-referenced displacement-damage anchor; centrepost fluence steeply shielded" },
+    "source_energy": { "value": 14, "unit": "MeV", "gate": "register", "note": "D-T fusion neutron source energy" }
+  },
+  "open_item": {
+    "gate": "KFE-CF-SH-037",
+    "note": "The one open engineering item is the in-winding NV sensor's neutron tolerance. It is bounded by the model-fusion backup that retains precursor AUC >= 0.95 at up to 39x NV degradation; hardware-in-the-loop confirmation on a coil-prototype bench is the gate to a magnet-qualified protection system. This is a protection architecture at the model-and-bench stage, stated as such."
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546746",
+    "10.5281/zenodo.24546453",
+    "10.5281/zenodo.24546751",
+    "10.5281/zenodo.24546750",
+    "10.5281/zenodo.24546741"
+  ]
+}

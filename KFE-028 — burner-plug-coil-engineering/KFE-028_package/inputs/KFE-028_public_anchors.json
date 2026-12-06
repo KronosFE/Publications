@@ -1,0 +1,112 @@
+{
+  "_comment": "KFE-028 frozen public-canon anchor deck (engineering the 26.49 T plug coil of a D-3He tandem-mirror burner: structural FEA, no-insulation REBCO quench margin, throat-conductor stress; canonical 2.21). Public-safe subset: no compute-environment hardware detail, no supply chain, no IP, no financials. Each anchor carries its de-risking-register gate serial. Numbers are design targets, model outputs, or inferences from the public high-field-magnet literature; none is a Kronos hardware measurement.",
+  "edition": "Dec 2026 Edition (v2)",
+  "freeze": "public canon (2026 frozen lineage); research frozen 2024",
+  "doi": "10.5281/zenodo.24546820",
+  "concept_doi": "10.5281/zenodo.22645915",
+  "canonical_number": "2.21",
+  "require_present": [
+    "26.49",
+    "16.84",
+    "17",
+    "30",
+    "279",
+    "115",
+    "358",
+    "667",
+    "440",
+    "0.66",
+    "0.85",
+    "0.48",
+    "0.29",
+    "814",
+    "700",
+    "0.86",
+    "1.34",
+    "2.85",
+    "3.54",
+    "13.5",
+    "200",
+    "150",
+    "1.5",
+    "1.9",
+    "100",
+    "37.1",
+    "49.5",
+    "0.43",
+    "0.27",
+    "1.318",
+    "5.44",
+    "45.5",
+    "32"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The plug field 26.49 T and the centrepost field 16.84 T are two distinct magnets and are never conflated.",
+  "plug_coil": {
+    "design_field": { "value": 26.49, "unit": "T", "gate": "BU-L1-A2", "note": "canonical peak field of the burner plug coil" },
+    "throat_field": { "value": 17.0, "unit": "T", "gate": "BU-L1-A2", "note": "mirror throat; never the binding constraint" },
+    "program_field": { "value": 30.0, "unit": "T", "gate": "BU-L1-A2", "note": "program-coil check point above the operating field" },
+    "magnetic_pressure": { "value": [115, 279, 358], "unit": "MPa", "at_field_T": [17, 26.49, 30], "gate": "BU-L1-A2", "note": "Maxwell magnetic pressure B^2/2mu0" },
+    "structural_bore_radius_a": { "value": 0.85, "unit": "m", "gate": "BU-L1-A2" },
+    "reinforced_allowable": { "value": 667, "unit": "MPa", "gate": "BU-L1-A2", "note": "structural overwrap allowable hoop stress" },
+    "lame_required_wall": { "value": [0.16, 0.48, 0.71], "unit": "m", "at_field_T": [17, 26.49, 30], "gate": "BU-L1-A2", "note": "thick-wall Lame required overwrap t = b - a" },
+    "fe_peak_stress": { "value": 440, "unit": "MPa", "gate": "BU-L1-A2", "note": "reconciling three-dimensional FE peak at the design point" },
+    "fe_utilization": { "value": 0.66, "unit": "-", "gate": "BU-L1-A2", "note": "440/667; a 1.5x structural margin" },
+    "bore_hoop_outer": { "value": 385, "unit": "MPa", "gate": "BU-L1-A2", "note": "Lame hoop stress at the outer radius at 26.49 T" },
+    "winding_pack_build_w": { "value": 0.29, "unit": "m", "gate": "AG-CX-26" }
+  },
+  "conductor": {
+    "thinwall_hoop_stress": { "value": 814, "unit": "MPa", "gate": "AG-CX-26", "note": "conservative thin-wall screen at 26.49 T" },
+    "reinforced_conductor_allowable": { "value": 700, "unit": "MPa", "gate": "AG-CX-26" },
+    "thinwall_margin": { "value": 0.86, "unit": "x", "gate": "AG-CX-26", "note": "700/814; feasible but reinforcement-limited on the thin-wall screen, flagged for FE closure" },
+    "fe_conductor_margin": { "value": 1.34, "unit": "x", "gate": "P3-FEA-10", "note": "real-CAD three-dimensional FE closure" },
+    "rebco_strain_margin": { "value": [2.85, 3.54], "unit": "x", "gate": "P3-FEA-10", "note": "REBCO strain margin under a graded radial preload, plug dimensions unchanged" },
+    "ampere_turn_density": { "value": 13.5, "unit": "MA/m", "gate": "SC-BU-1", "note": "NI/L" },
+    "operating_current": { "value": 200, "unit": "A", "gate": "SC-BU-1", "note": "per-turn operating current I_c" },
+    "turns_per_metre": { "value": 6.8e4, "unit": "1/m", "gate": "SC-BU-1" },
+    "tape_per_metre": { "value": "~4e2", "unit": "km/m", "gate": "SC-BU-1", "note": "of plug length at a 1 m winding radius" }
+  },
+  "quench_protection": {
+    "miits_limit_150K": { "value": 1.5e17, "unit": "A^2 s m^-4", "gate": "HX-10", "note": "adiabatic hot-spot load integral to 150 K for the copper-stabilized composite, RRR ~ 100" },
+    "hotspot_limit_T": { "value": 150, "unit": "K", "gate": "HX-10" },
+    "detect_dump_time": { "value": [4.0, 1.9], "unit": "s", "at_current_density_A_mm2": [100, 200], "gate": "HX-10", "note": "detect-and-dump keeping the hot spot below 150 K" },
+    "operating_load_integrals": { "value": [4.0e16, 7.6e16], "unit": "A^2 s m^-4", "at_current_density_A_mm2": [100, 200], "gate": "HX-10", "note": "both below the 150 K material limit" },
+    "nzpv": { "value": "~mm/s", "unit": "m/s", "note": "no-insulation REBCO normal-zone propagation velocity; voltage detection alone inadequate, non-voltage precursor required" }
+  },
+  "load_lines": {
+    "_note": "the plug (26.49 T) and the centrepost (16.84 T) are two distinct magnets, each modelled on its own critical surface; never conflated",
+    "plug_temperature_margin_dT": { "value": 37.1, "unit": "K", "gate": "KX-L1-A15", "at_field_T": 26.49 },
+    "plug_load_fraction": { "value": 0.43, "unit": "I_op/I_c", "gate": "KX-L1-A15" },
+    "centrepost_temperature_margin_dT": { "value": 49.5, "unit": "K", "gate": "KX-L1-A15", "at_field_T": 16.84 },
+    "centrepost_load_fraction": { "value": 0.27, "unit": "I_op/I_c", "gate": "KX-L1-A15" }
+  },
+  "gates_summary": {
+    "structural_shell": { "gate": "BU-L1-A2", "result": "440 MPa peak, 0.66 utilization vs 667 MPa", "verdict": "PASS" },
+    "conductor_hoop": { "gate": "AG-CX-26 -> P3-FEA-10", "result": "0.86x -> 1.34x margin", "verdict": "PASS" },
+    "rebco_strain": { "gate": "P3-FEA-10", "result": "2.85-3.54x margin under graded preload", "verdict": "PASS" },
+    "mirror_throat": { "gate": "AG-CX-26", "result": "17 T throat comfortable, non-binding", "verdict": "PASS" },
+    "quench_detect_dump": { "gate": "HX-10", "result": "1.9-4 s envelope, hot spot < 150 K", "verdict": "PASS" },
+    "overfield_shell": { "gate": "BV-09", "result": "+20% overfield structural-shell confirmation set up", "verdict": "OPEN" }
+  },
+  "deferred_strengthening": {
+    "gate": "BV-09",
+    "note": "a dedicated three-dimensional structural-shell check at +20% overfield, the standard proof-margin bound, is the one confirming analysis still to run; set up as an sfepy three-dimensional model. The structural headroom already demonstrated to 30 T makes it a confirmation rather than an open risk, but it is not yet a frozen result and is reported as such."
+  },
+  "burner_operating_point": {
+    "_note": "context for why the plug paces the product; the plug density ratio is the dominant driver of engineering gain",
+    "Q_E": { "value": 1.318, "unit": "-", "gate": "BU-L1-A1" },
+    "neutron_fraction_pct": { "value": 5.44, "unit": "%", "gate": "BU-L1-A1" },
+    "plug_to_central_cell_density_ratio": { "value": 16, "unit": "-", "gate": "BU-L1-A1" }
+  },
+  "benchmarks_public": {
+    "NHMFL_REBCO_insert_record": { "value": 45.5, "unit": "T", "note": "Hahn et al. 2019 DC field with a REBCO insert" },
+    "NHMFL_all_superconducting_user_magnet": { "value": 32, "unit": "T", "note": "Bird et al. 2016, 32 T all-superconducting user magnet with a REBCO inner coil" },
+    "SPARC_TFMC_on_conductor": { "value": 20.1, "unit": "T", "note": "SPARC toroidal-field model coil, reactor-relevant REBCO magnet" }
+  },
+  "related_kronos_papers": [
+    "10.5281/zenodo.24546746",
+    "10.5281/zenodo.24546816",
+    "10.5281/zenodo.24546742",
+    "10.5281/zenodo.24546741",
+    "10.5281/zenodo.24546453"
+  ]
+}

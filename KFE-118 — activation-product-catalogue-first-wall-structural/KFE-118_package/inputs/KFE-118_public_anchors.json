@@ -1,0 +1,69 @@
+{
+  "_comment": "KFE-118 public-canon + public-nuclear-data anchor deck (an activation-product catalogue of first-wall and structural materials under 14 MeV loading, canonical 2.111). ORIGINAL paper, first published in the December 2026 Edition: there is no prior version. Public-safe subset only: no internal basis strings, no compute-environment hardware detail, no IP, no financials, no supply-chain or bill-of-materials specifics, no internal material compositions or impurity levels. Kronos performance values are public canon; all activation and decay data are established public values cited to ENDF/B-VIII.0, the FENDL and IRDFF-II libraries, the TENDL/EAF activation data, and the NNDC/DDEP decay evaluations. No Kronos-specific activation inventory is computed or claimed anywhere; the material-class ranking and clearance timescales are clearly-labelled illustrative estimates from the public literature, not component inventories.",
+  "edition": "Dec 2026 Edition (v2 program; original paper)",
+  "freeze": "public canon (2026 frozen lineage); activation and decay data from public libraries",
+  "doi": "10.5281/zenodo.24613590",
+  "canonical_number": "2.111",
+  "require_present": [
+    "85.04",
+    "3.076",
+    "9.66",
+    "67.79",
+    "14.1",
+    "834.8",
+    "5.27",
+    "27.7",
+    "23.7",
+    "114.4",
+    "2.74",
+    "5700",
+    "703",
+    "1332",
+    "686",
+    "0.112",
+    "10.5281/zenodo.24613590"
+  ],
+  "_forbidden_note": "The internal firewall sweep (_BUILD/firewall_check.py) enumerates forbidden internal values; they are not listed in this public file. The DT neutron energy 14.1 MeV, the activation cross sections, the radionuclide half-lives and gamma lines, and the waste-class and clearance framing are all public nuclear physics or clearly-labelled illustrative estimates from the public literature, not internal performance values or component inventories.",
+  "design_point": {
+    "P_fus": {"value": 85.04, "unit": "MW", "gate": "BR-L1-A1", "note": "fusion power at the public Hyperion breeder design point"},
+    "Q": {"value": 3.076, "unit": "-", "gate": "BR-L1-A1", "note": "fusion gain; the breeder has a fuel mission and makes no net-electricity claim"},
+    "I_p": {"value": 9.66, "unit": "MA", "gate": "BR-L1-A1", "note": "plasma current at the frozen breeder operating point"},
+    "P_n": {"value": 67.79, "unit": "MW", "gate": "BR-OUT-3", "note": "neutron power, about 0.800 of fusion power, carried by 14.1 MeV DT neutrons"},
+    "E_n": {"value": 14.1, "unit": "MeV", "gate": "BR-OUT-3", "note": "DT fusion neutron birth energy; the fast spectrum that drives the activation channels"},
+    "delta": {"value": -0.30, "unit": "-", "gate": "BR-L1-A7", "note": "negative triangularity"}
+  },
+  "activation_channels": {
+    "Fe54_np_Mn54": {"sigma_14MeV_b": 0.30, "source": "IRDFF-II / ENDF/B-VIII.0", "note": "54Fe(n,p)54Mn fast threshold reaction; the dominant steel shutdown-dose driver at intermediate cooling times"},
+    "Fe56_np_Mn56": {"sigma_14MeV_b": 0.112, "source": "IRDFF-II", "note": "56Fe(n,p)56Mn fast threshold reaction; the dominant steel shutdown-dose driver in the first day"},
+    "Al27_na_Na24": {"sigma_14MeV_b": 0.12, "source": "IRDFF-II", "note": "27Al(n,alpha)24Na fast threshold reaction; a standard dosimetry monitor"},
+    "Ni58_np_Co58": {"sigma_14MeV_b": 0.30, "source": "IRDFF-II", "note": "58Ni(n,p)58Co fast threshold reaction (tramp Ni)"},
+    "Nb93_n2n_Nb92m": {"sigma_14MeV_b": 0.46, "source": "IRDFF-II", "note": "93Nb(n,2n)92mNb fast threshold reaction (tramp Nb)"},
+    "Co59_ng_Co60": {"sigma_thermal_b": 37.2, "source": "ENDF/B-VIII.0", "note": "59Co(n,gamma)60Co thermal capture in the moderated field; the classic long-lived shutdown-dose and waste driver (tramp Co)"},
+    "Ta181_ng_Ta182": {"sigma_thermal_b": 20.5, "source": "ENDF/B-VIII.0", "note": "181Ta(n,gamma)182Ta thermal capture (Ta micro-alloying)"},
+    "W186_ng_W187": {"sigma_thermal_b": 38.0, "source": "ENDF/B-VIII.0", "note": "186W(n,gamma)187W thermal capture; the dominant tungsten early-cooling driver"},
+    "Ni62_ng_Ni63": {"sigma_thermal_b": 14.5, "source": "ENDF/B-VIII.0", "note": "62Ni(n,gamma)63Ni thermal capture; a long-lived decay-heat and clearance driver (tramp Ni)"}
+  },
+  "decay_data": {
+    "Mn56": {"t_half": 2.58, "unit": "h", "gamma_keV": 847, "source": "NNDC / DDEP", "note": "first-day steel shutdown-dose driver"},
+    "Na24": {"t_half": 15.0, "unit": "h", "gamma_keV": 1369, "source": "NNDC / DDEP", "note": "hard 1369 and 2754 keV gammas; first-day driver"},
+    "W187": {"t_half": 23.7, "unit": "h", "gamma_keV": 686, "source": "NNDC / DDEP", "note": "dominant tungsten early-cooling driver"},
+    "Cu64": {"t_half": 12.7, "unit": "h", "gamma_keV": 511, "source": "NNDC / DDEP", "note": "dominant copper early-cooling driver"},
+    "Cr51": {"t_half": 27.7, "unit": "d", "gamma_keV": 320, "source": "NNDC / DDEP", "note": "weeks-scale driver from chromium"},
+    "Fe59": {"t_half": 44.5, "unit": "d", "gamma_keV": 1099, "source": "NNDC / DDEP", "note": "1099 and 1292 keV gammas"},
+    "Co58": {"t_half": 70.9, "unit": "d", "gamma_keV": 811, "source": "NNDC / DDEP", "note": "months-scale driver from tramp nickel"},
+    "W185": {"t_half": 75.1, "unit": "d", "gamma_keV": 0, "source": "NNDC / DDEP", "note": "months-scale tungsten driver; weak gamma"},
+    "Ta182": {"t_half": 114.4, "unit": "d", "gamma_keV": 1121, "source": "NNDC / DDEP", "note": "1121 and 1221 keV gammas; months-scale driver from tantalum"},
+    "Mn54": {"t_half": 312, "unit": "d", "gamma_keV": 834.8, "source": "NNDC / DDEP", "note": "the dominant steel shutdown-dose driver from about a month to a few years"},
+    "Fe55": {"t_half": 2.74, "unit": "yr", "gamma_keV": 0, "source": "NNDC / DDEP", "note": "X-ray emitter; decay-heat and clearance relevant, weak external dose"},
+    "Co60": {"t_half": 5.27, "unit": "yr", "gamma_keV": 1332, "source": "NNDC / DDEP", "note": "1173 and 1332 keV gammas; the dominant years-scale shutdown-dose and waste driver"},
+    "Ni63": {"t_half": 100, "unit": "yr", "gamma_keV": 0, "source": "NNDC / DDEP", "note": "pure beta; a long-lived decay-heat and clearance driver"},
+    "C14": {"t_half": 5700, "unit": "yr", "gamma_keV": 0, "source": "NNDC / DDEP", "note": "pure beta; long-lived clearance driver in SiC and from nitrogen impurity"},
+    "Nb94": {"t_half": "2.0e4", "unit": "yr", "gamma_keV": 703, "source": "NNDC / DDEP", "note": "703 and 871 keV gammas; a decisive long-lived waste-class driver"},
+    "Ni59": {"t_half": "7.6e4", "unit": "yr", "gamma_keV": 0, "source": "NNDC / DDEP", "note": "long-lived waste-class driver from tramp nickel"},
+    "Al26": {"t_half": "7.17e5", "unit": "yr", "gamma_keV": 1809, "source": "NNDC / DDEP", "note": "long-lived driver from aluminium impurity in SiC and alloys"}
+  },
+  "illustrative_estimate": {
+    "material_ranking": {"value": "qualitative", "note": "the ordering of material classes by activation burden (silicon carbide and vanadium alloys lowest, then reduced-activation steel, then tungsten, then copper alloys, with conventional austenitic steel highest) is drawn from the public fusion-materials activation literature and is illustrative; it is not a Kronos component inventory."},
+    "clearance_timescale": {"value": "order of magnitude", "note": "the time for an irradiated component to fall to a hands-on recycling or clearance level, of order decades to centuries for reduced-activation classes and longer where tramp cobalt, niobium, nickel and molybdenum are present, is a clearly-labelled order-of-magnitude figure from the public literature. Absolute values depend on the spectrum, the fluence, the irradiation history and the trace-impurity levels, all of which are component-specific and outside this public-baseline record."}
+  }
+}
