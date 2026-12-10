@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="2b352e380e13ff33">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder: Profile, Shape, Vertical-Stability, q-Profile, and Solenoid-Free Ramp Controllers, Kronos Fusion Energy</title>
+<meta name="description" content="A compact, high-current spherical tokamak leaves little time to react and no room for an uncontrolled excursion, so its controllers must be fast, coordinated, and provably safe. This record presents the real-time control suite for the Hyperion breeder (design point I_p 9.66 MA, Q 3.076, P_fus 85.04 MW, negative triangularity -0.30, on-axis field 8 T, elongation 2.0, major radius 1.20 m, aspect ratio 2.5, centrepost peak field 16.84 T): a family of seventeen closed-loop controllers spanning core profile, plasma shape, vertical stability, q-profile and solenoid-free current ramp, unified beneath a single certified control-barrier safety layer. The safety layer is demonstrated and demonstrated in closed loop: it holds the peak normalized pressure at the boundary (betaN 3.500) with zero violations in 100 episodes, against a peak 4.200 and 50 violations for the unclamped policy, with a bounded command in [1.06, 1.25], and catches 3000 of 3000 injected unsafe actions with zero escapes over 150,000 control steps. Each controller holds a reproduced anchor: a free-boundary shape at triangularity -0.334, q95 2.90, internal inductance 1.40; a flux-driven profile at confinement time 0.410 s (H98 0.94); a Mercier- and ballooning-stable q-profile with a binding external-kink margin of 1.15 to 1.31 times; and a solenoid-free ramp to the 9.656 MA flat-top. Breeder (Hyperion). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder, Kronos Fusion Energy">
+<meta property="og:description" content="Seventeen real-time controllers under one certified control-barrier clamp. The clamp holds normalized pressure at the boundary (3.500) with zero violations in 100 episodes against a peak 4.200 and 50 unclamped, a bounded command in [1.06, 1.25], and 3000 of 3000 injected unsafe actions caught over 150,000 steps, on a reproduced breeder design point.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/KFE-082_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/a-real-time-control-suite-for-a-compact-negative-triangularity.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/KFE-082_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/a-real-time-control-suite-for-a-compact-negative-triangularity.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder: Profile, Shape, Vertical-Stability, q-Profile, and Solenoid-Free Ramp Controllers">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546910">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/a-real-time-control-suite-for-a-compact-negative-triangularity.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Real-time control; Control barrier function; Model predictive control; Vertical stability; q-profile control; Solenoid-free ramp; Negative triangularity; Free-boundary equilibrium; Forward invariance; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder: Profile, Shape, Vertical-Stability, q-Profile, and Solenoid-Free Ramp Controllers",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546910",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m9 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h3m5 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h4m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m4 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h3m4 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h3m2 0h1m1 0h3m2 0h3m2 0h3m-28 1h1m2 0h1m3 0h1m2 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h2m-28 1h2m1 0h1m1 0h3m1 0h3m3 0h4m1 0h1m1 0h1m-21 1h1m1 0h2m1 0h1m3 0h2m3 0h1m1 0h1m1 0h4m1 0h1m-26 1h2m1 0h4m1 0h1m1 0h1m2 0h3m3 0h1m2 0h2m4 0h1m-27 1h4m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-29 1h1m1 0h2m2 0h1m2 0h1m2 0h1m2 0h1m5 0h1m1 0h4m-24 1h2m2 0h2m2 0h2m1 0h1m4 0h1m6 0h1m1 0h1m-29 1h3m1 0h1m1 0h4m5 0h3m1 0h1m5 0h2m-27 1h1m1 0h1m6 0h1m3 0h1m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h3m1 0h3m1 0h1m1 0h3m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h1m2 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h3m-24 1h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h4m2 0h5m1 0h3m-21 1h2m2 0h1m1 0h7m3 0h2m-26 1h7m4 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m2 0h1m1 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h3m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m3 0h2m4 0h7m-28 1h1m5 0h1m2 0h1m1 0h1m3 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h2m1 0h1m1 0h2m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder (Hyperion) · Real-time control, certified safety, and solenoid-free ramp</div>
+  <h1 class="cover-title">A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.75</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546910</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder (Hyperion) · Real-time control, certified safety, and solenoid-free ramp</div>
+  <h1 class="title">A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder</h1>
+  <p class="claim">A compact, high-current spherical tokamak leaves little time to react and no room for an uncontrolled
+    excursion, so its controllers must be fast, coordinated, and provably safe at once.
+    <em>This record presents the real-time control suite for the Hyperion breeder: a family of <strong>seventeen</strong>
+    closed-loop controllers spanning core profile, plasma shape, vertical stability, q-profile and solenoid-free current
+    ramp, unified beneath a single certified safety layer. The plant is written as a control-affine coupling of the
+    Grad-Shafranov equilibrium, the poloidal-flux current-diffusion equation, a flux-driven transport closure and the
+    axisymmetric conductor circuit, and the safety layer is a control-barrier-function quadratic program that projects any
+    commanded action onto the nearest action keeping the closed loop inside the certified safe set
+    {&#946;<sub>N</sub> &#8804; 3.5}. The safety layer is demonstrated and demonstrated in closed loop: it holds the
+    peak normalized pressure at the boundary (&#946;<sub>N</sub> = <strong>3.500</strong>) with zero violations in 100
+    episodes, against a peak &#946;<sub>N</sub> = <strong>4.200</strong> and 50 violations for the unclamped policy, with
+    the barrier value non-negative throughout (forward invariance) and a bounded command u &#8712;
+    <strong>[1.06, 1.25]</strong>; in an injected-fault stress test it catches <strong>3000</strong> of 3000 unsafe
+    actions with zero escapes over <strong>150,000</strong> control steps. Each controller holds a reproduced anchor: a
+    free-boundary shape at &#948; = <strong>&#8722;0.334</strong>, q<sub>95</sub> = <strong>2.90</strong> and internal
+    inductance &#8467;<sub>i</sub> = <strong>1.40</strong>; a flux-driven profile with &#964;<sub>E</sub> =
+    <strong>0.410 s</strong> (H<sub>98</sub> &#8776; <strong>0.94</strong>); a q-profile that is Mercier- and
+    ballooning-stable on every surface with q &gt; 1 (the binding external-kink margin is <strong>1.15 to 1.31&#215;</strong>);
+    and a solenoid-free ramp to the <strong>9.656 MA</strong> flat-top. Every quantitative claim traces to a frozen serial
+    in the Kronos Physics De-Risking Register.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Certified control-barrier safety</span>
+    <span class="badge cross">Real-time control suite</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.75</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546910</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645809</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the plant is written as a control-affine coupling of the Grad-Shafranov equilibrium, the current-diffusion equation, a flux-driven transport closure and the conductor circuit, driving a bank of seventeen controllers; a certified control-barrier clamp projects every command onto the nearest safe action and is demonstrated in closed loop, holding peak normalized pressure at the boundary 3.500 with zero violations in 100 episodes against a peak 4.200 and fifty violations unclamped, within a bounded command one point zero six to one point two five; and control authority is raised one maturity rung at a time, the clamp unlocking the bounded rung and full-plant authority requiring a hardware-in-the-loop confirmation.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the plant and the suite -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PLANT &#183; A SEVENTEEN-CONTROLLER SUITE</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">control-affine plant &#8594; controller bank</text>
+          <!-- flux surfaces (negative triangularity, outboard-shifted) -->
+          <g transform="translate(70,120)">
+            <ellipse cx="0" cy="0" rx="40" ry="62" fill="none" stroke="#1e3a6a" stroke-width="1.6"/>
+            <ellipse cx="5" cy="0" rx="28" ry="44" fill="none" stroke="#1e3a6a" stroke-width="1.2"/>
+            <ellipse cx="9" cy="0" rx="16" ry="26" fill="none" stroke="#1e3a6a" stroke-width="1"/>
+            <text x="12" y="4" class="val" font-size="8" fill="#1e3a6a">+</text>
+            <text y="82" text-anchor="middle" class="lbl" font-size="7.5" x="50.0">&#948; &#8722;0.30 &#183; &#954; 2.0</text>
+          </g>
+          <g transform="translate(150,52)" font-size="7.5">
+            <rect x="0" y="0" width="74" height="16" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="37" y="11" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">profile BR-002</text>
+            <rect x="0" y="22" width="74" height="16" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="37" y="33" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">shape/VS BR-003</text>
+            <rect x="0" y="44" width="74" height="16" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="37" y="55" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">q-profile BR-007</text>
+            <rect x="0" y="66" width="74" height="16" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="37" y="77" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">ramp BR-004</text>
+          </g>
+          <text x="118" y="150" text-anchor="middle" class="lbl" font-size="7.5">GS &#183; current diffusion &#183; transport &#183; circuit</text>
+          <rect x="24" y="166" width="188" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="183" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">I<tspan dy="2" font-size="7">p</tspan><tspan dy="-2"> 9.66 MA &#183; Q 3.076</tspan></text>
+          <text x="118" y="198" text-anchor="middle" class="lbl" font-size="8">P<tspan dy="2" font-size="6">fus</tspan><tspan dy="-2"> 85.04 MW &#183; centrepost 16.84 T</tspan></text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the certified clamp, demonstrated -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CLAMP &#183; DEMONSTRATED IN CLOSED LOOP</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">control-barrier projection onto the safe set</text>
+          <!-- safe-set boundary line -->
+          <line x1="22" y1="70" x2="210" y2="70" stroke="#9aa6b6" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="210" y="66" text-anchor="end" class="lbl" font-size="7.5">safe set &#946;<tspan dy="2" font-size="6">N</tspan><tspan dy="-2"> = 3.5</tspan></text>
+          <!-- unclamped overshoot -->
+          <path d="M24 108 Q96 46 150 54 Q180 58 208 96" fill="none" stroke="#b8882e" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <text x="150" y="44" text-anchor="middle" class="lbl" font-size="7.5" fill="#8a6a1e">unclamped peak 4.200</text>
+          <!-- clamped held at boundary -->
+          <path d="M24 108 Q110 74 208 72" fill="none" stroke="#1e3a6a" stroke-width="2"/>
+          <circle cx="208" cy="72" r="4" fill="var(--plasma)"/>
+          <text x="120" y="92" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">clamped held at 3.500</text>
+          <rect x="18" y="150" width="196" height="54" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+          <text x="116" y="168" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">0 violations / 100 episodes</text>
+          <text x="116" y="184" text-anchor="middle" class="lbl" font-size="8">3000 / 3000 faults caught &#183; 150,000 steps</text>
+          <text x="116" y="197" text-anchor="middle" class="lbl" font-size="8">bounded command u &#8712; [1.06, 1.25]</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) maturity-gated authority -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PATH &#183; MATURITY-GATED AUTHORITY</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">authority rises as each gate is cleared</text>
+          <!-- ladder -->
+          <g font-size="8">
+            <rect x="20" y="36" width="200" height="20" rx="3" fill="#eef2f8" stroke="#c9d2e0"/><text x="28" y="50" class="lbl" font-size="8">shadow-only &#183; twin runs, no command</text>
+            <rect x="20" y="60" width="200" height="20" rx="3" fill="#eef2f8" stroke="#c9d2e0"/><text x="28" y="74" class="lbl" font-size="8">advisory &#183; surrogate-error monitor</text>
+            <rect x="20" y="84" width="200" height="20" rx="3" fill="#eef2f8" stroke="#c9d2e0"/><text x="28" y="98" class="lbl" font-size="8">supervised &#183; operator on the loop</text>
+            <rect x="20" y="108" width="200" height="20" rx="3" fill="#fdeef7" stroke="var(--plasma)"/><text x="28" y="122" class="val" font-size="8" fill="#9b2f6e">bounded &#183; CBF clamp certified</text>
+            <rect x="20" y="132" width="200" height="20" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="28" y="146" class="lbl" font-size="8">full &#183; all gates + HIL bench</text>
+          </g>
+          <path d="M30 168 H210" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <path d="M210 168 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+          <text x="120" y="186" text-anchor="middle" class="lbl" font-size="8">increasing verified authority</text>
+          <text x="120" y="200" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">the clamp unlocks the bounded rung</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The breeder control suite in three steps. The <b>plant</b>: a
+    control-affine coupling of the Grad-Shafranov equilibrium, the current-diffusion equation, a flux-driven transport
+    closure and the conductor circuit, driving a bank of <b>seventeen</b> controllers at the reproduced design point
+    (I<sub>p</sub> <b>9.66 MA</b>, Q <b>3.076</b>, P<sub>fus</sub> <b>85.04 MW</b>, centrepost <b>16.84 T</b>). The
+    <b>clamp</b>: a certified control-barrier projection, demonstrated in closed loop, holds peak normalized pressure at the
+    boundary (<b>3.500</b>) with zero violations in 100 episodes against a peak <b>4.200</b> and fifty unclamped, catches
+    <b>3000</b> of 3000 injected unsafe actions over <b>150,000</b> steps, and stays inside a bounded command
+    <b>[1.06, 1.25]</b>. The <b>path</b>: control authority rises one maturity rung at a time, the certified clamp
+    unlocking the bounded rung and full-plant authority requiring a hardware-in-the-loop confirmation.
+    <span class="chart-note">Alt text: a three-panel diagram; a control-affine plant with negative-triangularity flux
+    surfaces feeding a bank of seventeen controllers; a certified control-barrier clamp holding peak normalized pressure at
+    the 3.500 boundary with zero violations against an unclamped peak of 4.200, 3000 of 3000 faults caught over 150,000
+    steps and a bounded command from 1.06 to 1.25; and a maturity ladder from shadow-only to full authority with the clamp
+    unlocking the bounded rung.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion machine cannot be left to run itself unless the autopilot is both quick
+    and safe. A compact spherical tokamak is small, holds a very large current, and runs close to several physical limits,
+    so the control system has only a fraction of a second to react, and a single wrong command could cross a limit that
+    matters. This record describes the autopilot for the Hyperion breeder: seventeen individual controllers, each in charge
+    of one physical quantity (the pressure and current profile, the plasma shape and its up-down position, the safety-factor
+    profile, and the current ramp that brings the machine up to full field without a central solenoid), all sitting under a
+    single safety layer that can veto any command. The safety layer is the part that is already proven. It works like a
+    guardrail with a mathematical guarantee: it takes whatever the controllers ask for and nudges it to the closest action
+    that keeps the plasma inside a certified safe region. In a hundred test runs, a deliberately reckless policy was driven
+    well past the pressure limit, to a peak of 4.200 on the normalized scale where 3.5 is the limit, and broke the limit in
+    fifty of the hundred runs; with the guardrail switched on, the same policy was held exactly at the limit, 3.500, and
+    broke it in none, while the correction it applied stayed small and bounded. In a separate stress test, three thousand
+    deliberately unsafe actions were injected and the guardrail caught all three thousand, with no escapes, across a hundred
+    and fifty thousand control steps. Each of the other controllers is anchored to a physics result that was computed and
+    frozen beforehand: the plasma shape, the confinement quality, the stable safety-factor profile, and the current the
+    machine reaches without a solenoid. The honest limits are stated plainly. The strongly-shaped plasma is naturally
+    unstable to an up-down drift that the shape controller must actively counter, and the shape the solver settled on is more
+    strongly elongated than the design value, which makes that drift faster; and the closed-loop results reported here are
+    produced on a reduced-order simulator rather than on the machine, with a hardware-in-the-loop bench named as the test
+    that confirms them. The safety guarantee itself is demonstrated; the remaining controllers are built to that same proven
+    pattern and are stated as targets they are designed to meet, not as results already measured on hardware.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / fusion gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>BR-L1-A12 · BR-L1-A7</td></tr>
+      <tr><td>Major / minor radius · aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> · A = <b>2.5</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Elongation / triangularity · on-axis field (design)</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> · B<sub>0</sub> = <b>8 T</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Free-boundary solve: triangularity · q<sub>95</sub> · &#8467;<sub>i</sub>(3)</td><td>&#948; = <b>&#8722;0.334</b> / q<sub>95</sub> = <b>2.90</b> / &#8467;<sub>i</sub> = <b>1.40</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Poloidal beta · operating normalized beta</td><td>&#946;<sub>p</sub> = <b>0.371</b> · &#946;<sub>N</sub> = <b>2.13</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Pressure-limit ladder: operating / no-wall / safe-set</td><td>&#946;<sub>N</sub> <b>2.13</b> / Troyon <b>2.8</b> / limit <b>3.5</b> (<b>1.64&#215;</b> margin)</td><td>BR-L1-A12 · BR-L2-A19</td></tr>
+      <tr><td>Binding external-kink margin</td><td><b>1.15 to 1.31&#215;</b> the no-wall limit</td><td>BR-L2-A19</td></tr>
+      <tr><td>Safety clamp: peak &#946;<sub>N</sub> unclamped / clamped</td><td><b>4.200</b> / <b>3.500</b>; <b>50</b> / <b>0</b> violations per 100</td><td>KX-L1-A13</td></tr>
+      <tr><td>Bounded command · injected-fault capture</td><td>u &#8712; <b>[1.06, 1.25]</b> · <b>3000</b>/3000 over <b>150,000</b> steps</td><td>KX-L1-A13</td></tr>
+      <tr><td>Flux-driven confinement · residual floor</td><td>&#964;<sub>E</sub> = <b>0.410 s</b> vs <b>0.358 s</b>, H<sub>98</sub> &#8776; <b>0.94</b>; floor <b>0.61</b></td><td>BR-L1-A11</td></tr>
+      <tr><td>Solenoid-free flat-top current</td><td><b>9.656 MA</b> at Q = <b>3.076</b></td><td>BR-L1-A7</td></tr>
+      <tr><td>Equilibrium surrogate RMS flux error</td><td><b>0.139%</b> of range, kilohertz reconstruction</td><td>KX-L1-A11</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The design-point geometry
+    is the frozen negative-triangularity configuration of the companion free-boundary equilibrium and ideal-MHD stability
+    case; the suite controls against that configuration. The centrepost at 16.84 T is the breeder magnet; the burner plug
+    coil at 26.49 T is a wholly separate magnet of the distinct burner product, and no control result borrows a plug-coil
+    number. Hyperion is a breeder with a fuel mission and makes no net-electricity claim; Q = 3.076 and P<sub>fus</sub> =
+    85.04 MW are the fusion performance the control stack holds.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Controlling a compact, high-current spherical tokamak</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Governing equations and the certified safe set</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Computational methodology</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The control suite: seventeen controllers, one clamp</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Results: the demonstrated clamp and reproduced setpoints</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Against the literature, and why coherence matters</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Limitations, maturity gating, and conclusion</span><span class="sn">§7</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#latency-cap">Latency allocation by control loop</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fig1-cap">The suite as a signal hierarchy</a></li>
+  <li><span class="fn">Figure 3</span><a href="#suitestatus-cap">The suite by verification status</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig2-cap">Closed-loop pressure-limit control</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig3-cap">The CBF outcome over 100 episodes</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig4-cap">Reproduced stability margins</a></li>
+  <li><span class="fn">Figure 7</span><a href="#fig5-cap">Flux-driven transport</a></li>
+  <li><span class="fn">Figure 8</span><a href="#fig6-cap">Solenoid-free current ramp</a></li>
+  <li><span class="fn">Figure 9</span><a href="#fig7-cap">Vertical-stability growth versus elongation</a></li>
+  <li><span class="fn">Figure 10</span><a href="#fig8-cap">Verification-maturity gating</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated in
+  closed loop on the certified safety layer, or reproduced on the frozen, independently archived solves. <b>Honest finding</b>
+  = a real, named limitation or acceptance-gated target carried openly, not a completed hardware demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The certified safety clamp, demonstrated end to end
+      <small>The control-barrier-function quadratic program wraps the normalized-pressure controller (BR-005) and projects any commanded action onto the nearest action keeping the closed loop inside the certified safe set betaN at or below 3.5. Across 100 episodes it holds the peak at the boundary (3.500) with the barrier value non-negative throughout, forward invariance, and zero violations, against a peak 4.200 and 50 violations for the unclamped policy (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">&#946;<sub>N</sub> held 3.500 · 0 / 100 violations</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Forward invariance under an injected-fault stress test
+      <small>In a complementary stress test the same clamp caught 3000 of 3000 injected unsafe actions with zero escapes over 150,000 control steps. The clamp also underwrites the ramp-rate limiter (BR-042), the actuator-saturation manager (BR-048) and the reference governor (BR-050), so the whole suite inherits a single, proven safety guarantee (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">3000 / 3000 caught · 0 escapes · 150,000 steps</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A bounded, minimally-invasive correction
+      <small>The safety projection modifies the nominal action as little as possible: as the plant approaches the boundary, the multiplicative actuator command stays inside the certified bound u in [1.06, 1.25], so the guarantee is enforced without a large or abrupt intervention (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">command u &#8712; [1.06, 1.25]</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Reproduced free-boundary shape and operating point
+      <small>The free-boundary equilibrium solve converges at I_p 9.66 MA with triangularity -0.334, q95 2.90, internal inductance 1.40, poloidal beta 0.371 and operating normalized beta 2.13, a 1.64 times margin to the ideal-wall / safe-set boundary of 3.5. The shape and plasma-position controllers (BR-003, BR-051) hold this boundary (BR-L1-A12)</small></div>
+    <div class="band"><span class="val">&#948; &#8722;0.334 · q<sub>95</sub> 2.90 · &#8467;<sub>i</sub> 1.40 · &#946;<sub>N</sub> 2.13</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Reproduced flux-driven confinement
+      <small>Flux-driven integrated transport supports the confinement anchor at tau_E 0.410 s against a 0.358 s reference, an effective H98 about 0.94, with a residual floor of 0.61 that reflects the near-marginal negative-triangularity limit cycle. The profile controller (BR-002), adaptive MPC (BR-045) and decoupler (BR-049) track to this profile (BR-L1-A11)</small></div>
+    <div class="band"><span class="val">&#964;<sub>E</sub> 0.410 s vs 0.358 s · H<sub>98</sub> 0.94</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A Mercier- and ballooning-stable q-profile
+      <small>The local ideal-MHD evaluation finds the Mercier criterion satisfied and s-alpha ballooning stability on every confinement surface with q greater than 1, leaving only a core q less than 1 sawtooth pocket; the external-kink margin is 1.15 to 1.31 times and is the binding stability limit. The q-profile-and-sawtooth controller (BR-007) holds the minimum safety factor inside this envelope (BR-L2-A19)</small></div>
+    <div class="band"><span class="val">kink margin 1.15 to 1.31&#215; · q<sub>95</sub> 2.90</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A solenoid-free ramp to flat-top
+      <small>The negative-triangularity re-anchor confirms the flat-top current 9.656 MA at Q 3.076; the solenoid-free ramp controller (BR-004) reaches that flat-top with no central-solenoid loop-voltage source, the flat-top current carried entirely by bootstrap and auxiliary drive, rate-limited by BR-042 to respect the actuator and stability envelope (BR-L1-A7)</small></div>
+    <div class="band"><span class="val">flat-top 9.656 MA · no solenoid</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">One certified safety layer beneath seventeen controllers
+      <small>The suite is a family of seventeen closed-loop controllers grouped by the physical quantity each regulates, with a supporting family enforcing the actuator and robustness discipline that keeps them well-posed. No controller can override the clamp, so the entire suite inherits the single demonstrated forward-invariance guarantee (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">seventeen controllers · one certified clamp</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: vertical stability at an elevated elongation
+      <small>The strongly-shaped column is vertically unstable on the ideal-MHD timescale, and this is the one open flag in the suite: the free-boundary solve sits at an elevated elongation (2.47 against the design 2.0), so the shape-and-vertical-stability controller (BR-003) must actively hold the vertical position against a fast growth rate. It is addressed by the dedicated vertical-stability sub-loop and its control-coil authority, and is to be confirmed on a hardware-in-the-loop bench</small></div>
+    <div class="band"><span class="val">&#954; 2.47 vs design 2.0 · active VS loop</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: twin-synthetic closed-loop results
+      <small>The closed-loop results reported here are twin-synthetic: the safety-clamp episodes and the solenoid-free ramp trajectory are numerically generated on the reduced model, and the confirming measurement is the hardware-in-the-loop bench, which is the gate to full-plant authority. The reproduced physics anchors are frozen solver results, not aspirations</small></div>
+    <div class="band"><span class="val">twin-synthetic · HIL bench confirms</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The remaining tracking controllers are pre-registered targets
+      <small>The CBF clamp itself is demonstrated; the reproduced physics setpoints are frozen anchors; the remaining tracking controllers are built to the demonstrated certified pattern and are stated as pre-registered acceptance targets, admitted to authority only after clearing an explicit acceptance inequality, not as measured closed-loop results</small></div>
+    <div class="band"><span class="val">built to the demonstrated pattern · gated</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Controlling a compact, high-current spherical tokamak</h2>
+<p class="lead">A spherical tokamak confines a large plasma current in a small volume, which is exactly what makes it an
+  attractive compact neutron source and breeder platform and, at the same time, what makes it demanding to control. The
+  Hyperion breeder holds I<sub>p</sub> = <strong>9.66 MA</strong> at a major radius of only R<sub>0</sub> =
+  <strong>1.20 m</strong> behind a centrepost magnet at a peak field of <strong>16.84 T</strong>, in a
+  negative-triangularity (&#948; = <strong>&#8722;0.30</strong>) regime. In a device this compact and this highly loaded the
+  characteristic times of vertical instability, of the fastest magnetohydrodynamic modes, and of thermal transients are
+  short, and because it is a nuclear system every actuation carries a safety consequence.</p>
+
+<p>Autonomy is therefore not a convenience but a design requirement: the controller must track demanding setpoints across
+  the pulse and, above all, must never cross a stability or engineering limit. Negative triangularity is chosen for Hyperion
+  because it accesses good core confinement without the edge pressure pedestal and the associated edge-localized-mode cycle
+  of conventional H-mode; the corresponding quiet, edge-localized-mode-free edge is an operational asset, but only if the
+  controller can actively hold the plasma inside the narrow window that keeps it quiet. The control target is therefore not
+  a generic tokamak but a specific, reproduced design point: &#948; = &#8722;0.30, &#954; = 2.0, q<sub>95</sub> = 2.90,
+  &#8467;<sub>i</sub> = 1.40, at I<sub>p</sub> = 9.66 MA and Q = 3.076. Each of these is a number the suite is built to hold.
+  Hyperion is a breeder with a fuel mission, not a net-electricity machine; its gain Q = <strong>3.076</strong> and fusion
+  power P<sub>fus</sub> = <strong>85.04 MW</strong> are the fusion performance the control stack must hold, and its
+  high-field centrepost is a wholly separate magnet from the burner plug coil of the distinct Kronos burner product.</p>
+
+<p>Feedback control of tokamak equilibria and profiles is a mature discipline: magnetic diagnostics feed real-time
+  equilibrium reconstruction; shape and vertical-position controllers close the loop on the poloidal-field coil currents;
+  and physics-based profile simulators now run inside the control cycle to predict and steer the current-density profile in
+  real time. More recently, learned controllers have entered the loop, including a deep reinforcement-learning agent trained
+  to command the coil voltages and produce a variety of plasma shapes, negative triangularity among them, directly from
+  magnetic measurements, and a policy that actively avoids the tearing instability. In parallel, the safe-control community
+  has made formal safety enforceable at run time through control-barrier functions, which render a designated safe set
+  forward-invariant by a minimally-invasive quadratic-program projection of the nominal action, and through constrained
+  model-predictive control, which optimizes actuation over a receding horizon subject to hard constraints. These two threads,
+  fast physics-faithful plasma models and provable run-time safety, are the raw material of an autonomous fusion controller;
+  what has been missing for a compact nuclear spherical tokamak is a single suite that binds them together, controller by
+  controller, against a frozen physics baseline. This record contributes that suite. Every quantitative claim traces to a
+  frozen entry in the Kronos Physics De-Risking Register, and the serial identifiers (for example KX-L1-A13, BR-L1-A12) are
+  given inline so each number is auditable.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Governing equations and the certified safe set</h2>
+<p>The controlled plant is the coupling of four sub-models: the magnetic equilibrium, the current (poloidal-flux) diffusion,
+  the energy transport, and the external conductor circuit. The axisymmetric magnetic equilibrium is governed by the
+  Grad-Shafranov equation for the poloidal flux &#968;(R,Z),
+  <span class="boxeq">&#916;*&#968; = &#8722;&#956;<sub>0</sub>R<sup>2</sup> p&#8242;(&#968;) &#8722; F(&#968;)F&#8242;(&#968;)</span>
+  with kinetic pressure p(&#968;) and poloidal-current function F(&#968;) = RB<sub>&#966;</sub>. In a free-boundary problem
+  the plasma boundary is the outermost closed flux surface, set by the balance of the plasma current against the
+  poloidal-field and centrepost conductor currents, so the shape descriptors, elongation &#954;, triangularity &#948;, the
+  edge safety factor q<sub>95</sub> and the internal inductance &#8467;<sub>i</sub>, are outputs of the equation driven by
+  the coil currents. The reproduced free-boundary solve of the Hyperion design point (serial BR-L1-A12) returns
+  I<sub>p</sub> = <strong>9.66 MA</strong>, &#946;<sub>p</sub> = <strong>0.371</strong>, &#948; = <strong>&#8722;0.334</strong>,
+  q<sub>95</sub> = <strong>2.90</strong>, &#8467;<sub>i</sub>(3) = <strong>1.40</strong> and &#946;<sub>N</sub> =
+  <strong>2.13</strong>.</p>
+
+<p>The evolution of the current-density profile, and thus of the q-profile the suite must shape, follows the poloidal-flux
+  diffusion equation on the normalized toroidal-flux coordinate, driven by the neoclassical parallel conductivity and the
+  non-inductive (bootstrap plus auxiliary) current density. In the solenoid-free ramp there is no central-solenoid
+  loop-voltage source, so the entire flat-top current must be supplied by bootstrap and auxiliary drive; this is the defining
+  constraint on the ramp controller. The kinetic profiles that enter the pressure are set by a flux-driven transport balance,
+  with the turbulent fluxes closed by the quasilinear model TGLF inside the flux-matching solver TGYRO, itself validated
+  against nonlinear CGYRO at this operating point. The reproduced flux-driven solve (serial BR-L1-A11) returns a confinement
+  time &#964;<sub>E</sub> = <strong>0.410 s</strong> against a <strong>0.358 s</strong> reference, an effective
+  H<sub>98</sub> &#8776; <strong>0.94</strong>, with a residual floor of <strong>0.61</strong> that reflects the
+  near-marginal negative-triangularity limit cycle. The poloidal-field and centrepost conductors and the passive structure
+  obey a lumped circuit equation; at high elongation the vertically-displaced plasma is unstable on the ideal-MHD timescale,
+  with a growth rate that rises steeply with elongation, which is the origin of the one open flag discussed in &#167;7.</p>
+
+<p><strong>The control-affine reduced model.</strong> Collecting the shape descriptors, the vertical position, the plasma
+  current, a finite set of q-profile and pressure-profile coefficients and the normalized pressure into a state vector, and
+  the coil voltages, auxiliary heating and current-drive powers and fuelling into an actuator vector, the coupled system
+  reduces, after projecting the field solves onto their real-time surrogates, to a control-affine form in which the drift
+  dynamics and the actuation enter separately. The suite's controllers act on this reduced model; the linearizations used by
+  the predictive and gain-scheduled controllers are supplied by reverse-mode automatic differentiation of the surrogates,
+  rather than by a finite-difference sweep. The core family regulates one physical quantity each: the profile controller
+  (BR-002) tracks the reproduced pressure and current profile; the shape and vertical-stability controller (BR-003) holds
+  the shape and stabilizes the column; the q-profile controller (BR-007) holds the minimum safety factor and regulates
+  sawteeth; the ramp controller (BR-004) reaches the flat-top current without a solenoid; and the pressure controller
+  (BR-005) must never let the normalized pressure cross its limit.</p>
+
+<p><strong>The certified safe set and the barrier condition.</strong> The last of these is not a tracking problem but a hard
+  constraint, and it is the one the safety layer certifies. Define a continuously-differentiable barrier whose zero
+  super-level set is the certified safe set,
+  <span class="boxeq">C<sub>safe</sub> = { x : h(x) &#8805; 0 }, &#160; h(x) = &#946;<sub>N</sub><sup>max</sup> &#8722;
+  &#946;<sub>N</sub>(x), &#160; &#946;<sub>N</sub><sup>max</sup> = 3.5.</span>
+  A control-barrier function renders the safe set forward-invariant if the commanded action keeps the barrier's rate of
+  change above a class-K function of the barrier value; the differential condition is the guarantee that the plant cannot
+  leave the safe set even when the tracking controller above it is wrong. At each control tick the tracking controllers
+  propose a nominal action, and the safety layer solves the minimally-invasive quadratic program that returns the closest
+  action to the nominal one that still satisfies the barrier condition. Above the clamp, the acting layer is a
+  receding-horizon model-predictive controller that minimizes tracking error plus actuator effort over an N-step horizon on
+  the reduced model, subject to the same state and actuation sets, and applies the first move. The reference governor
+  (BR-050) enforces constraint satisfaction on the setpoint stream, and the clamp is the last line: no controller in the
+  suite can command an action that violates the barrier condition.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Computational methodology</h2>
+<p>The setpoints the suite holds, and the closed-loop results that demonstrate the clamp, were produced on a GPU
+  high-performance-computing campaign that carries the de-risking analyses across the breeder and both burner housings; no
+  hardware model or vendor is named, and no economic quantity is computed anywhere in the pipeline. Five solver families were
+  run for this record. A FreeGS-family free-boundary equilibrium solver on a <strong>129&#215;129</strong> (R,Z) grid supplies
+  the shape descriptors, the vertical-dynamics operator and the boundary the shape controller holds (serial BR-L1-A12). The
+  TGYRO flux-matching driver with the TGLF quasilinear closure, cross-checked against nonlinear CGYRO, supplies the profile
+  setpoints and the confinement time (serial BR-L1-A11). A reduced Mercier and ballooning metric with an external-kink
+  evaluation gives the q-profile controller's stability envelope (serial BR-L2-A19), and the nonlinear disruption and
+  vertical response is carried by NIMROD. The in-house closed-loop control simulator implements the control-barrier quadratic
+  program and the receding-horizon controller, and is where the safety clamp is exercised over the 100-episode and
+  150,000-step campaigns (serial KX-L1-A13). A physics-informed equilibrium surrogate, a network trained to reproduce the
+  free-boundary solution, supplies the kilohertz real-time reconstruction the controllers linearize; it reaches an RMS flux
+  error of <strong>0.139%</strong> against the free-boundary solver at the design point (serial KX-L1-A11).</p>
+
+<p>The Grad-Shafranov operator is discretised with a five-point finite-difference stencil on the 129&#215;129 grid, and the
+  nonlinear free-boundary problem is solved by Picard iteration with the vacuum contribution of the conductors evaluated by
+  the toroidal Green's function, declared converged when the normalized flux update falls below a tight tolerance. The
+  current-diffusion equation is advanced implicitly with the neoclassical conductivity and bootstrap terms of Sauter and
+  colleagues; the transport balance is solved by Newton flux-matching, iterating the profiles until the turbulent and
+  neoclassical fluxes equal the integrated sources. The control-barrier quadratic program is a single-inequality,
+  box-constrained problem solved in closed form or by an active-set step within the control period, and the model-predictive
+  problem is condensed to a dense quadratic program over the horizon and warm-started across ticks. The automatic-
+  differentiation Jacobian is accepted only when it matches a finite-difference reference to a tight tolerance. GPU
+  acceleration enters at three scales: the nonlinear gyrokinetics that fix the negative-triangularity setpoint are the most
+  expensive single element; the equilibrium surrogate and the profile and vertical-stability surrogates are trained and
+  served on the accelerators, so the real-time reconstruction and the on-the-fly linearizations run at kilohertz rates; and
+  the closed-loop campaigns, the 100-episode normalized-pressure study and the 150,000-step rate-limit and saturation stress
+  tests, are swept across the fleet. The fast protective loop, the clamp and the reduced-order model, is deliberately kept
+  off the training fleet so that the safety projection never contends for the accelerators that train the surrogates. Energy
+  and poloidal flux are conserved across the equilibrium-circuit coupling to tolerance; the automatic-differentiation
+  Jacobian agreement certifies the linearization; and the frozen anchors are reproduced from the archived run directories.
+  No compute-cost figures are reported.</p>
+
+<figure class="full" aria-labelledby="latency-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A log-scale timing chart of the control suite's latency allocation across three loop tiers from 0.1 millisecond to 10 seconds. The fast protective loop, the control-barrier safety projection and the reduced-order model with the rate limiter, is allocated sub-millisecond latency; the medium loop, the equilibrium surrogate and the receding-horizon model-predictive controller, milliseconds; and the transport and neutronics shadow, seconds. The fast protective loop runs at least three decades ahead of the slow shadow, so the safety projection is never gated behind the transport surrogate. These are design allocations, not measurements.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- tier band fills: fast (pale green), medium (pale navy), slow (pale gold) -->
+        <rect x="90"  y="72" width="124" height="198" fill="#eef5ef"/>
+        <rect x="214" y="72" width="372" height="198" fill="#eef2f8"/>
+        <rect x="586" y="72" width="124" height="198" fill="#f7efdb"/>
+        <!-- decade vertical gridlines: 0.1 ms, 1 ms, 10 ms, 100 ms, 1 s, 10 s -->
+        <line x1="90"  y1="72" x2="90"  y2="270" class="gridline"/>
+        <line x1="214" y1="72" x2="214" y2="270" class="gridline"/>
+        <line x1="338" y1="72" x2="338" y2="270" class="gridline"/>
+        <line x1="462" y1="72" x2="462" y2="270" class="gridline"/>
+        <line x1="586" y1="72" x2="586" y2="270" class="gridline"/>
+        <line x1="710" y1="72" x2="710" y2="270" class="gridline"/>
+        <!-- axes -->
+        <line x1="90" y1="72"  x2="90"  y2="270" class="ax"/>
+        <line x1="90" y1="270" x2="710" y2="270" class="ax"/>
+        <!-- decade labels + x title -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="90"  y="285">0.1 ms</text>
+          <text x="214" y="285">1 ms</text>
+          <text x="338" y="285">10 ms</text>
+          <text x="462" y="285">100 ms</text>
+          <text x="586" y="285">1 s</text>
+          <text x="710" y="285">10 s</text>
+          <text x="400" y="305" font-weight="700">control-period latency allocation (log scale; allocations, not measurements)</text>
+        </g>
+        <!-- tier headers -->
+        <g text-anchor="middle">
+          <text x="152" y="48" class="val" font-size="9.5" fill="#2f6b43">fast &#183; protective</text>
+          <text x="152" y="60" class="lbl" font-size="8.5" fill="#2f6b43">sub-millisecond</text>
+          <text x="400" y="48" class="val" font-size="9.5" fill="#1e3a6a">medium</text>
+          <text x="400" y="60" class="lbl" font-size="8.5" fill="#1e3a6a">milliseconds</text>
+          <text x="648" y="48" class="val" font-size="9.5" fill="#8a6a1e">slow &#183; shadow</text>
+          <text x="648" y="60" class="lbl" font-size="8.5" fill="#8a6a1e">seconds</text>
+        </g>
+        <!-- fast loop: CBF-QP safety projection -->
+        <text x="94" y="88" class="lbl" font-size="8.5" fill="#2f6b43">CBF-QP safety projection</text>
+        <rect x="90" y="92.5" width="124" height="15" fill="#2f6b43"/>
+        <!-- fast loop: reduced-order model + rate limiter -->
+        <text x="94" y="122" class="lbl" font-size="8.5" fill="#2f6b43">reduced-order model + rate limiter</text>
+        <rect x="90" y="126.5" width="124" height="15" fill="#2f6b43"/>
+        <!-- medium loop: equilibrium PINN / profile surrogate -->
+        <text x="218" y="156" class="lbl" font-size="8.5" fill="#1e3a6a">equilibrium PINN / profile surrogate</text>
+        <rect x="214" y="160.5" width="372" height="15" fill="#1e3a6a"/>
+        <!-- medium loop: receding-horizon MPC -->
+        <text x="218" y="190" class="lbl" font-size="8.5" fill="#1e3a6a">receding-horizon MPC</text>
+        <rect x="214" y="194.5" width="372" height="15" fill="#1e3a6a"/>
+        <!-- slow loop: transport / neutronics shadow -->
+        <text x="706" y="224" class="lbl" font-size="8.5" fill="#8a6a1e" text-anchor="end">transport / neutronics shadow</text>
+        <rect x="586" y="228.5" width="124" height="15" fill="#b8882e"/>
+        <!-- plasma accent: at least three decades between the fast loop and the slow shadow -->
+        <line x1="214" y1="260" x2="586" y2="260" stroke="#9b2f6e" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path d="M214 256 v8 M586 256 v8" stroke="#9b2f6e" stroke-width="1.2"/>
+        <text x="400" y="254" class="val" font-size="8.5" fill="#9b2f6e" text-anchor="middle">fast loop to slow shadow: at least three decades</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="latency-cap"><b>Figure 1. Latency allocation by control loop.</b> The suite's timing split, from the
+    <b>allocation</b> column of <code>KFE-082_latency.csv</code>, on a log time axis. The fast protective loop (the
+    control-barrier safety projection and the reduced-order model with the rate limiter) is allocated
+    <b>sub-millisecond</b> latency; the medium loop (the equilibrium surrogate and the receding-horizon controller)
+    <b>milliseconds</b>; and the transport and neutronics shadow <b>seconds</b>. The fast protective loop runs
+    <b>at least three decades</b> ahead of the slow shadow, so the safety projection is never gated behind the transport
+    surrogate. These are design allocations, not measured latencies.
+    <span class="chart-note">Alt text: a log time axis from 0.1 millisecond to 10 seconds with three shaded tiers; two fast
+    protective elements in the sub-millisecond band, two medium elements in the milliseconds band, and the transport and
+    neutronics shadow in the seconds band, with a bracket marking at least three decades between the fast loop and the slow
+    shadow.</span></figcaption>
+</figure>
+<h2 class="sec" id="s4"><span class="n">4</span> The control suite: seventeen controllers, one clamp</h2>
+<p>The suite is a family of <strong>seventeen</strong> closed-loop controllers, grouped by the physical quantity each one
+  regulates. The core family holds the plasma where the design requires it, current and pressure profile, plasma shape and
+  vertical position, q-profile and sawtooth behaviour, and the solenoid-free current ramp, and a supporting family enforces
+  the actuator and robustness discipline that keeps the core controllers well-posed: rate limiting, anti-windup, disturbance
+  rejection, gain scheduling, decoupling, and a reference governor. Figure 2 shows the signal hierarchy: sensing feeds
+  real-time state estimation, the controller bank acts on the reduced model, and every command passes through the certified
+  control-barrier clamp before reaching the actuators. The suite is coupled to the Kronos control architecture (KRONOS-CTRL)
+  and shares the shadow digital-twin substrate reported separately.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig1hier"
+         aria-label="The breeder control suite as a signal hierarchy. Diagnostics feed a real-time equilibrium and profile estimate; a controller bank of profile, shape and vertical stability, q-profile, solenoid-free ramp and pressure controllers acts on the reduced model; a supporting family enforces actuator discipline; and every command passes through the certified control-barrier clamp before reaching the poloidal-field, neutral-beam, electron-cyclotron and ion-cyclotron actuators.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">The suite as a signal hierarchy: every command passes the certified clamp</text>
+        <!-- diagnostics -->
+        <rect x="20" y="48" width="120" height="46" rx="7" fill="#eef2f8" stroke="#c9d2e0"/>
+        <text x="80" y="68" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">Diagnostics</text>
+        <text x="80" y="82" text-anchor="middle" class="lbl" font-size="7.5">magnetics &#183; TS &#183; MSE</text>
+        <!-- state estimate -->
+        <rect x="170" y="48" width="120" height="46" rx="7" fill="#eef2f8" stroke="#c9d2e0"/>
+        <text x="230" y="68" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">Real-time estimate</text>
+        <text x="230" y="82" text-anchor="middle" class="lbl" font-size="7.5">equilibrium + profiles</text>
+        <!-- controller bank -->
+        <rect x="320" y="36" width="190" height="118" rx="8" fill="var(--panel)" stroke="#1e3a6a"/>
+        <text x="415" y="52" text-anchor="middle" class="lbl" font-size="8">controller bank (reduced model)</text>
+        <g font-size="7.5">
+          <rect x="332" y="60" width="78" height="18" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="371" y="72" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">profile BR-002</text>
+          <rect x="420" y="60" width="78" height="18" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="459" y="72" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">shape/VS BR-003</text>
+          <rect x="332" y="82" width="78" height="18" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="371" y="94" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">ramp BR-004</text>
+          <rect x="420" y="82" width="78" height="18" rx="3" fill="#e7ecf4" stroke="#1e3a6a"/><text x="459" y="94" text-anchor="middle" class="val" font-size="7.5" fill="#1e3a6a">q-profile BR-007</text>
+          <rect x="376" y="104" width="78" height="18" rx="3" fill="#fdeef7" stroke="var(--plasma)"/><text x="415" y="116" text-anchor="middle" class="val" font-size="7.5" fill="#9b2f6e">&#946;<tspan dy="1" font-size="6">N</tspan><tspan dy="-1"> limit BR-005</tspan></text>
+        </g>
+        <text x="415" y="140" text-anchor="middle" class="lbl" font-size="7">supporting: rate limit &#183; anti-windup &#183; disturbance obs. &#183; gain sched. &#183; decoupler</text>
+        <!-- CBF clamp -->
+        <rect x="540" y="60" width="90" height="70" rx="8" fill="#fdeef7" stroke="var(--plasma)" stroke-width="1.6"/>
+        <text x="585" y="86" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">CERTIFIED</text>
+        <text x="585" y="100" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">CBF CLAMP</text>
+        <text x="585" y="116" text-anchor="middle" class="lbl" font-size="7">KX-L1-A13</text>
+        <!-- actuators -->
+        <rect x="660" y="60" width="86" height="70" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="703" y="88" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">Actuators</text>
+        <text x="703" y="104" text-anchor="middle" class="lbl" font-size="7.5">PF / NBI</text>
+        <text x="703" y="115" text-anchor="middle" class="lbl" font-size="7.5">EC / IC</text>
+        <!-- flow arrows -->
+        <g stroke="var(--kfe-gold)" stroke-width="1.8" fill="none">
+          <path d="M140 71 H168"/><path d="M290 71 H318"/><path d="M510 95 H538"/><path d="M630 95 H658"/>
+        </g>
+        <g fill="var(--kfe-gold)">
+          <path d="M168 71 l-8 -4 0 8 z"/><path d="M318 71 l-8 -4 0 8 z"/><path d="M538 95 l-8 -4 0 8 z"/><path d="M658 95 l-8 -4 0 8 z"/>
+        </g>
+        <text x="400" y="172" text-anchor="middle" class="lbl" font-size="8">no controller can command an action that violates the barrier condition</text>
+        <!-- feedback path -->
+        <path d="M703 130 V196 H80 V96" stroke="#9aa6b6" stroke-width="1.2" fill="none" stroke-dasharray="5 3"/>
+        <text x="380" y="210" text-anchor="middle" class="lbl" font-size="7.5">sensing / command path (dashed: feedback to the estimate)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 2. The suite as a signal hierarchy.</b> Diagnostics feed the real-time equilibrium and
+    profile estimate; the controller bank (profile BR-002, shape and vertical stability BR-003, solenoid-free ramp BR-004,
+    q-profile BR-007, pressure BR-005) acts on the reduced model; the supporting family enforces actuator discipline; and
+    every command passes through the certified control-barrier clamp (KX-L1-A13) before reaching the actuators. Structure
+    only; no data values are shown.
+    <span class="chart-note">Alt text: a left-to-right signal hierarchy from diagnostics to a real-time estimate to a
+    controller bank of five named controllers, through a certified control-barrier clamp, to the poloidal-field, neutral-beam,
+    electron-cyclotron and ion-cyclotron actuators, with a dashed feedback path back to the estimate.</span></figcaption>
+</figure>
+
+<p>Every controller is admitted only against an explicit acceptance inequality, closed-loop stability to setpoint within
+  tolerance, rejection of a specified disturbance class, and zero clamp trips in nominal operation, and no controller is
+  allowed to override the safety clamp. The safety-critical controllers carry the additional, already-demonstrated bar of
+  forward invariance: no limit crossing over 100 episodes and no rate violation over 150,000 control steps. Authority is
+  capped by verification maturity until each bar is met, the same maturity-gated principle that governs the plant-wide safety
+  architecture. Table 1 lists the suite: each controller, the quantity it regulates, its reproduced physics anchor, and its
+  acceptance status.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The breeder control suite: each controller, the quantity it regulates, its reproduced physics anchor, and
+  its acceptance status. Controller serials are Kronos control-feature entries; anchors are Physics De-Risking Register
+  serials. <b>Demonstrated</b> = a frozen closed-loop result; <b>reproduced</b> = a frozen solver anchor; <b>target</b> = a
+  pre-registered bar built to the demonstrated pattern, not yet measured in closed loop.</caption>
+<thead><tr><th>Controller (serial)</th><th>Regulates</th><th>Anchor</th><th>Status</th></tr></thead>
+<tbody>
+  <tr><td>profile (BR-002)</td><td>core current / pressure profile</td><td>BR-L1-A11</td><td>target</td></tr>
+  <tr><td>shape &amp; vertical stability (BR-003)</td><td>boundary shape, Z-position</td><td>BR-L1-A12</td><td>target</td></tr>
+  <tr><td>solenoid-free ramp (BR-004)</td><td>I<sub>p</sub> ramp to flat-top</td><td>BR-L1-A7</td><td>reproduced</td></tr>
+  <tr><td>&#946;<sub>N</sub> / pressure limit (BR-005)</td><td>normalized pressure</td><td>KX-L1-A13</td><td>demonstrated</td></tr>
+  <tr><td>flow-shear / rotation (BR-006)</td><td>rotation setpoint</td><td>BR-L1-A11</td><td>target</td></tr>
+  <tr><td>q-profile &amp; sawtooth (BR-007)</td><td>q-profile, sawtooth period</td><td>BR-L2-A19</td><td>reproduced</td></tr>
+  <tr><td>transport-optimal scheduler (BR-008)</td><td>actuator allocation</td><td>BR-L1-A11</td><td>target</td></tr>
+  <tr><td>ramp-rate limiter (BR-042)</td><td>command slew</td><td>KX-L1-A13</td><td>target</td></tr>
+  <tr><td>disturbance observer (BR-043)</td><td>disturbance rejection</td><td>BR-L1-A11</td><td>target</td></tr>
+  <tr><td>gain-scheduled controller (BR-044)</td><td>envelope robustness</td><td>BR-044</td><td>target</td></tr>
+  <tr><td>adaptive MPC (BR-045)</td><td>predictive tracking under drift</td><td>BR-L1-A11</td><td>target</td></tr>
+  <tr><td>iterative learning (BR-046)</td><td>shot-to-shot tracking</td><td>BR-046</td><td>target</td></tr>
+  <tr><td>twin feedforward (BR-047)</td><td>transient pre-compensation</td><td>KRONOS-CTRL</td><td>target</td></tr>
+  <tr><td>actuator-saturation manager (BR-048)</td><td>anti-windup</td><td>KX-L1-A13</td><td>demonstrated</td></tr>
+  <tr><td>cross-coupling decoupler (BR-049)</td><td>channel interaction</td><td>BR-L1-A11</td><td>target</td></tr>
+  <tr><td>reference governor (BR-050)</td><td>constraint enforcement</td><td>KX-L1-A13</td><td>demonstrated</td></tr>
+  <tr><td>plasma-position gap (BR-051)</td><td>wall gaps</td><td>BR-L1-A12</td><td>target</td></tr>
+</tbody></table></div>
+
+<figure class="full" aria-labelledby="suitestatus-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A bar chart of the seventeen-controller suite grouped by verification status: three controllers demonstrated in closed loop on the certified clamp, two reproduced as frozen solver anchors, and twelve acceptance-gated targets not yet measured in closed loop; the twelve-controller target bar is by far the tallest, the honest accounting that only five of seventeen are proven today.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- horizontal gridlines: counts 0, 3, 6, 9, 12 -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <line x1="70" y1="290" x2="710" y2="290" class="gridline"/><text x="62" y="293">0</text>
+          <line x1="70" y1="230" x2="710" y2="230" class="gridline"/><text x="62" y="233">3</text>
+          <line x1="70" y1="170" x2="710" y2="170" class="gridline"/><text x="62" y="173">6</text>
+          <line x1="70" y1="110" x2="710" y2="110" class="gridline"/><text x="62" y="113">9</text>
+          <line x1="70" y1="50"  x2="710" y2="50"  class="gridline"/><text x="62" y="53">12</text>
+        </g>
+        <!-- axes -->
+        <line x1="70" y1="50"  x2="70"  y2="290" class="ax"/>
+        <line x1="70" y1="290" x2="710" y2="290" class="ax"/>
+        <text x="22" y="170" class="lbl" font-size="10" transform="rotate(-90 22 170)" text-anchor="middle">controllers (count)</text>
+        <!-- bars: demonstrated 3 (green), reproduced 2 (navy), target 12 (gold) -->
+        <rect x="205" y="230" width="90" height="60"  fill="#2f6b43"/>
+        <rect x="345" y="250" width="90" height="40"  fill="#1e3a6a"/>
+        <rect x="485" y="50"  width="90" height="240" fill="#b8882e"/>
+        <!-- value labels -->
+        <g text-anchor="middle">
+          <text x="250" y="222" class="val" font-size="13" fill="#2f6b43">3</text>
+          <text x="390" y="242" class="val" font-size="13" fill="#1e3a6a">2</text>
+          <text x="530" y="42"  class="val" font-size="13" fill="#8a6a1e">12</text>
+        </g>
+        <!-- summary note -->
+        <rect x="90" y="58" width="250" height="44" rx="6" fill="var(--bg)" stroke="#c9d2e0"/>
+        <text x="100" y="76" class="val" font-size="9.5" fill="#1e3a6a">Seventeen controllers, one clamp</text>
+        <text x="100" y="90" class="lbl" font-size="8.5">3 demonstrated + 2 reproduced + 12 gated = 17</text>
+        <!-- plasma accent: the certified clamp sits in the demonstrated group -->
+        <line x1="203" y1="242" x2="245" y2="240" stroke="#9b2f6e" stroke-width="0.8"/>
+        <circle cx="250" cy="240" r="4.5" fill="var(--plasma)"/>
+        <text x="200" y="243" class="lbl" font-size="8" fill="#9b2f6e" text-anchor="end">certified clamp</text>
+        <!-- category labels + serials + x title -->
+        <g text-anchor="middle">
+          <text x="250" y="306" class="lbl" font-size="10">demonstrated</text>
+          <text x="390" y="306" class="lbl" font-size="10">reproduced</text>
+          <text x="530" y="306" class="lbl" font-size="10">acceptance-gated target</text>
+          <text x="250" y="319" class="lbl" font-size="8" fill="#2f6b43">BR-005 &#183; BR-048 &#183; BR-050</text>
+          <text x="390" y="319" class="lbl" font-size="8" fill="#1e3a6a">BR-004 &#183; BR-007</text>
+          <text x="530" y="319" class="lbl" font-size="8" fill="#8a6a1e">BR-002 to BR-051 (12)</text>
+          <text x="390" y="334" class="lbl" font-size="10" font-weight="700">the seventeen-controller suite by verification status</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="suitestatus-cap"><b>Figure 3. The suite by verification status.</b> The seventeen controllers grouped by
+    the <b>status</b> column of <code>KFE-082_controllers.csv</code>: <b>3</b> demonstrated in closed loop on the certified
+    clamp (BR-005 pressure limit, BR-048 anti-windup, BR-050 reference governor), <b>2</b> reproduced as frozen solver anchors
+    (BR-004 solenoid-free ramp, BR-007 q-profile and sawtooth), and <b>12</b> acceptance-gated targets built to the
+    demonstrated pattern but not yet measured in closed loop. Five of seventeen are proven today; the honest balance of the
+    suite is the twelve-controller target bar.
+    <span class="chart-note">Alt text: three bars on a count axis to twelve, demonstrated 3, reproduced 2 and
+    acceptance-gated target 12, the target bar by far the tallest, with the certified clamp marked inside the demonstrated
+    bar.</span></figcaption>
+</figure>
+<h2 class="sec" id="s5"><span class="n">5</span> Results: the demonstrated clamp and reproduced setpoints</h2>
+<p><strong>The certified safety clamp, demonstrated.</strong> The suite's safety layer is demonstrated and
+  demonstrated in closed loop (anchor KX-L1-A13). The clamp wraps the normalized-pressure controller (BR-005): it takes the
+  nominal control action and minimally modifies it so that the closed loop remains inside the certified safe set
+  {&#946;<sub>N</sub> &#8804; 3.5} for all time. Across 100 episodes the unclamped policy reaches a peak &#946;<sub>N</sub> =
+  <strong>4.200</strong> and violates the limit in <strong>50</strong> of 100 episodes; the clamped policy holds the peak at
+  exactly the boundary (&#946;<sub>N</sub> = <strong>3.500</strong>) with the barrier value non-negative throughout, forward
+  invariance, and <strong>zero</strong> violations, using a bounded multiplicative command u &#8712;
+  <strong>[1.06, 1.25]</strong> (Figures 2 and 3). In a complementary injected-fault stress test the same clamp caught
+  <strong>3000</strong> of 3000 unsafe actions with zero escapes over <strong>150,000</strong> control steps.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig2trace"
+         aria-label="Closed-loop normalized-pressure control over a representative episode. The unclamped policy is driven above the safe-set boundary 3.5 to a peak of 4.200, in a shaded violation region; the control-barrier clamp caps the peak at the boundary, 3.500. The operating point sits at 2.13.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">Closed-loop pressure-limit control (KX-L1-A13; twin-synthetic episode)</text>
+        <!-- axes -->
+        <line x1="70" y1="54" x2="70" y2="250" class="ax"/>
+        <line x1="70" y1="250" x2="720" y2="250" class="ax"/>
+        <text x="40" y="150" text-anchor="middle" class="lbl" transform="rotate(-90 40 150)">normalized pressure &#946;<tspan dy="2" font-size="8">N</tspan></text>
+        <text x="395" y="276" text-anchor="middle" class="lbl">normalized episode time</text>
+        <!-- y ticks: 2.0 at 250-(2-2)*? map betaN 2.0..4.5 to y 250..60 -> scale 76/unit -->
+        <text x="64" y="253" text-anchor="end" class="lbl" font-size="8.5">2.0</text>
+        <text x="64" y="212" text-anchor="end" class="lbl" font-size="8.5">2.5</text>
+        <text x="64" y="174" text-anchor="end" class="lbl" font-size="8.5">3.0</text>
+        <text x="64" y="136" text-anchor="end" class="lbl" font-size="8.5">3.5</text>
+        <text x="64" y="98" text-anchor="end" class="lbl" font-size="8.5">4.0</text>
+        <text x="64" y="60" text-anchor="end" class="lbl" font-size="8.5">4.5</text>
+        <!-- violation band above 3.5 (y=136 up to 60) -->
+        <rect x="70" y="60" width="650" height="76" fill="#fdeef7" opacity="0.6"/>
+        <!-- safe-set boundary betaN 3.5 at y=136 -->
+        <line x1="70" y1="136" x2="720" y2="136" stroke="#9aa6b6" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="714" y="131" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">safe-set boundary &#946;<tspan dy="2" font-size="7">N</tspan><tspan dy="-2"> = 3.5</tspan></text>
+        <!-- operating point betaN 2.13 at y=250-(2.13-2)*76=240 -->
+        <line x1="70" y1="240" x2="720" y2="240" stroke="#2f7a44" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="76" y="236" class="lbl" font-size="8" fill="#2f6b43">operating point &#946;<tspan dy="2" font-size="6">N</tspan><tspan dy="-2"> = 2.13</tspan></text>
+        <!-- unclamped: rises to 4.200 at y=250-(4.2-2)*76=83 -->
+        <path d="M70 240 Q250 240 360 150 Q430 92 470 83 Q520 92 600 150 Q660 200 720 228" fill="none" stroke="#b8882e" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="470" y="74" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">unclamped (peak 4.200)</text>
+        <!-- clamped: capped at boundary 3.5 (y=136) -->
+        <path d="M70 240 Q250 236 360 160 Q430 140 480 137 Q560 136 640 148 Q690 158 720 170" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="480" cy="137" r="4" fill="var(--plasma)"/>
+        <text x="300" y="120" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">CBF-clamped (peak 3.500)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 4. Closed-loop pressure-limit control.</b> (KX-L1-A13; twin-synthetic episode.) The
+    unclamped policy is driven above the safe-set boundary &#946;<sub>N</sub> = 3.5 to a peak of <b>4.200</b> (shaded
+    violation region); the control-barrier clamp caps the peak at the boundary (<b>3.500</b>). The frozen endpoints (4.200,
+    3.500) are asserted anchors; the time trace between them is a representative episode, not a measured signal.
+    <span class="chart-note">Alt text: a time trace of normalized pressure; the unclamped curve rises through the dashed 3.5
+    boundary into a shaded violation band and peaks at 4.200, while the clamped curve rises and is held at the 3.500
+    boundary, with the operating point marked at 2.13.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="fig3outcome"
+         aria-label="The control-barrier outcome over 100 episodes. Left: peak normalized pressure, 4.200 unclamped against 3.500 clamped at the boundary 3.5. Right: limit violations, 50 unclamped against 0 clamped, the forward-invariance guarantee.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">The forward-invariance outcome over 100 episodes (KX-L1-A13)</text>
+        <!-- panel a: peak betaN -->
+        <text x="40" y="52" class="lbl" font-size="9">(a) peak normalized pressure</text>
+        <line x1="70" y1="70" x2="70" y2="250" class="ax"/>
+        <line x1="70" y1="250" x2="350" y2="250" class="ax"/>
+        <!-- scale betaN 0..4.5 -> y 250..70, 40/unit -->
+        <line x1="70" y1="250" x2="350" y2="250" class="ax"/>
+        <!-- safe-set 3.5 -> y=250-3.5*40=110 -->
+        <line x1="70" y1="110" x2="350" y2="110" stroke="#9aa6b6" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="346" y="105" text-anchor="end" class="lbl" font-size="8" fill="#9aa6b6">&#946;<tspan dy="2" font-size="6">N</tspan><tspan dy="-2"> = 3.5</tspan></text>
+        <!-- unclamped bar 4.200 -> h=168, y=82 -->
+        <rect x="120" y="82" width="70" height="168" fill="#b8882e"/>
+        <text x="155" y="74" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">4.200</text>
+        <text x="155" y="266" text-anchor="middle" class="lbl" font-size="8">unclamped</text>
+        <!-- clamped bar 3.500 -> h=140, y=110 -->
+        <rect x="240" y="110" width="70" height="140" fill="#2f7a44"/>
+        <text x="275" y="102" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">3.500</text>
+        <text x="275" y="266" text-anchor="middle" class="lbl" font-size="8">CBF-clamped</text>
+        <!-- panel b: violations -->
+        <text x="420" y="52" class="lbl" font-size="9">(b) limit violations / 100 episodes</text>
+        <line x1="450" y1="70" x2="450" y2="250" class="ax"/>
+        <line x1="450" y1="250" x2="730" y2="250" class="ax"/>
+        <!-- scale 0..60 -> y 250..70, 3/unit -->
+        <text x="444" y="253" text-anchor="end" class="lbl" font-size="8">0</text>
+        <text x="444" y="160" text-anchor="end" class="lbl" font-size="8">30</text>
+        <text x="444" y="100" text-anchor="end" class="lbl" font-size="8">50</text>
+        <!-- unclamped 50 -> h=150, y=100 -->
+        <rect x="500" y="100" width="70" height="150" fill="#b8882e"/>
+        <text x="535" y="92" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">50</text>
+        <text x="535" y="266" text-anchor="middle" class="lbl" font-size="8">unclamped</text>
+        <!-- clamped 0 -->
+        <rect x="620" y="246" width="70" height="4" fill="#2f7a44"/>
+        <text x="655" y="238" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">0</text>
+        <text x="655" y="266" text-anchor="middle" class="lbl" font-size="8">CBF-clamped</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 5. The CBF outcome over 100 episodes.</b> (KX-L1-A13.) (a) Peak normalized pressure,
+    <b>4.200</b> unclamped versus <b>3.500</b> clamped at the boundary; (b) limit violations, <b>50</b> unclamped versus
+    <b>0</b> clamped, the forward-invariance guarantee. The injected-fault stress test adds 3000 of 3000 unsafe actions
+    caught with zero escapes over 150,000 control steps.
+    <span class="chart-note">Alt text: two bar panels; peak normalized pressure 4.200 unclamped against 3.500 clamped at the
+    3.5 boundary, and limit violations 50 unclamped against 0 clamped.</span></figcaption>
+</figure>
+
+<p><strong>Free-boundary shape, stability margins, and confinement.</strong> The free-boundary equilibrium (serial
+  BR-L1-A12) converges at I<sub>p</sub> = 9.66 MA with &#948; = &#8722;0.334, q<sub>95</sub> = 2.90, &#8467;<sub>i</sub>(3) =
+  1.40, &#946;<sub>p</sub> = 0.371 and &#946;<sub>N</sub> = <strong>2.13</strong>, a <strong>1.64&#215;</strong> margin to the
+  ideal-wall Troyon coefficient of 3.5 and, against the no-wall coefficient <strong>2.8</strong>, an external-kink margin of
+  <strong>1.15 to 1.31&#215;</strong> that is the binding stability limit (Figure 6). The shape-and-vertical-stability
+  controller (BR-003) and the plasma-position gap controller (BR-051) hold this boundary. Flux-driven integrated transport
+  (serial BR-L1-A11) supports the confinement anchor at &#964;<sub>E</sub> = <strong>0.410 s</strong> against the
+  <strong>0.358 s</strong> reference, an effective H<sub>98</sub> &#8776; <strong>0.94</strong>, with a residual floor of
+  <strong>0.61</strong> that reflects the near-marginal negative-triangularity limit cycle (Figure 7). The local ideal-MHD
+  evaluation (serial BR-L2-A19) finds the Mercier criterion satisfied and s-alpha ballooning stability on every confinement
+  surface with q &gt; 1, leaving only a core q &lt; 1 sawtooth pocket that the q-profile-and-sawtooth controller (BR-007)
+  regulates, on a representative design profile with q<sub>95</sub> = 2.90 and &#8467;<sub>i</sub> = 1.40.</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 280" role="img" id="fig4margins"
+         aria-label="Reproduced stability margins. Left: the pressure-limit ladder, operating normalized beta 2.13, no-wall Troyon coefficient 2.8, and ideal or safe-set boundary 3.5, a 1.64 times margin. Right: the binding external-kink margin, 1.15 to 1.31 times the no-wall limit.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">Reproduced stability margins (BR-L1-A12, BR-L2-A19)</text>
+        <!-- (a) pressure-limit ladder -->
+        <text x="40" y="52" class="lbl" font-size="9">(a) pressure-limit ladder (normalized beta / Troyon coeff.)</text>
+        <line x1="70" y1="70" x2="70" y2="250" class="ax"/>
+        <line x1="70" y1="250" x2="360" y2="250" class="ax"/>
+        <!-- scale 0..4 -> y 250..70, 45/unit -->
+        <!-- operating 2.13 -> h=96, y=154 -->
+        <rect x="100" y="154" width="60" height="96" fill="#2f7a44"/>
+        <text x="130" y="146" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">2.13</text>
+        <text x="130" y="266" text-anchor="middle" class="lbl" font-size="8">operating</text>
+        <!-- no-wall 2.8 -> h=126, y=124 -->
+        <rect x="178" y="124" width="60" height="126" fill="#b8882e"/>
+        <text x="208" y="116" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">2.8</text>
+        <text x="208" y="266" text-anchor="middle" class="lbl" font-size="8">no-wall</text>
+        <!-- ideal/safe 3.5 -> h=158, y=92 -->
+        <rect x="256" y="92" width="60" height="158" fill="#1e3a6a"/>
+        <text x="286" y="84" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">3.5</text>
+        <text x="286" y="266" text-anchor="middle" class="lbl" font-size="8">ideal / safe set</text>
+        <!-- margin bracket operating->boundary -->
+        <path d="M335 154 V92" stroke="var(--kfe-gold)" stroke-width="1.4"/>
+        <path d="M335 154 l-4 -8 8 0 z" fill="var(--kfe-gold)"/><path d="M335 92 l-4 8 8 0 z" fill="var(--kfe-gold)"/>
+        <text x="342" y="126" class="val" font-size="9" fill="#8a6a1e">1.64&#215;</text>
+        <!-- (b) kink margin -->
+        <text x="430" y="52" class="lbl" font-size="9">(b) binding external-kink margin (&#215; no-wall limit)</text>
+        <line x1="470" y1="70" x2="470" y2="250" class="ax"/>
+        <line x1="470" y1="250" x2="730" y2="250" class="ax"/>
+        <!-- scale 1.0..1.5 -> y 250..70, 360/unit -->
+        <text x="464" y="253" text-anchor="end" class="lbl" font-size="8">1.0</text>
+        <text x="464" y="160" text-anchor="end" class="lbl" font-size="8">1.25</text>
+        <!-- marginal line at 1.0 (y=250) -->
+        <!-- kink band 1.15..1.31 -> y 250-0.15*360=196 .. 250-0.31*360=138 -->
+        <rect x="500" y="138" width="200" height="58" fill="#eef3ec" stroke="#bcd8c2"/>
+        <line x1="500" y1="196" x2="700" y2="196" stroke="#2f7a44" stroke-width="1.6"/>
+        <line x1="500" y1="138" x2="700" y2="138" stroke="#2f7a44" stroke-width="1.6"/>
+        <text x="600" y="128" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">external-kink margin</text>
+        <text x="600" y="172" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">1.15 to 1.31&#215;</text>
+        <text x="600" y="214" text-anchor="middle" class="lbl" font-size="8">binding stability limit</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 6. Reproduced stability margins.</b> (BR-L1-A12, BR-L2-A19.) (a) The pressure-limit
+    ladder: operating &#946;<sub>N</sub> <b>2.13</b>, no-wall Troyon coefficient <b>2.8</b>, ideal and safe-set boundary
+    <b>3.5</b>, a <b>1.64&#215;</b> margin. (b) The binding external-kink margin, <b>1.15 to 1.31&#215;</b> the no-wall limit.
+    <span class="chart-note">Alt text: a three-bar ladder of operating normalized beta 2.13, no-wall Troyon 2.8 and ideal or
+    safe-set 3.5 with a 1.64 times margin bracket, beside a band marking the external-kink margin from 1.15 to 1.31 times the
+    no-wall limit.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig5transport"
+         aria-label="Flux-driven transport. The confinement time relaxes across flux-matching iterations to the reproduced 0.410 seconds against a 0.358 second reference, an effective H98 of about 0.94, with the flux-matching residual falling toward a 0.61 floor characteristic of the near-marginal negative-triangularity limit cycle.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">Flux-driven transport: confinement relaxes to the reproduced anchor (BR-L1-A11)</text>
+        <!-- axes -->
+        <line x1="78" y1="54" x2="78" y2="210" class="ax"/>
+        <line x1="78" y1="210" x2="420" y2="210" class="ax"/>
+        <text x="250" y="236" text-anchor="middle" class="lbl">flux-matching iteration</text>
+        <text x="44" y="132" text-anchor="middle" class="lbl" transform="rotate(-90 44 132)">&#964;<tspan dy="2" font-size="8">E</tspan> (s)</text>
+        <!-- scale tauE 0.35..0.42 -> y 210..60 -->
+        <text x="72" y="213" text-anchor="end" class="lbl" font-size="8">0.35</text>
+        <text x="72" y="146" text-anchor="end" class="lbl" font-size="8">0.38</text>
+        <text x="72" y="66" text-anchor="end" class="lbl" font-size="8">0.41</text>
+        <!-- reference 0.358 -> y=210-(0.358-0.35)/0.07*150=193 -->
+        <line x1="78" y1="193" x2="420" y2="193" stroke="#9aa6b6" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="414" y="189" text-anchor="end" class="lbl" font-size="8" fill="#9aa6b6">reference 0.358 s</text>
+        <!-- matched 0.410 -> y=210-(0.41-0.35)/0.07*150=81 -->
+        <path d="M86 150 Q150 96 230 84 Q320 78 412 81" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="412" cy="81" r="4" fill="var(--plasma)"/>
+        <text x="300" y="68" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">matched &#964;<tspan dy="2" font-size="7">E</tspan><tspan dy="-2"> = 0.410 s (H</tspan><tspan dy="2" font-size="7">98</tspan><tspan dy="-2"> &#8776; 0.94)</tspan></text>
+        <!-- residual panel (right) -->
+        <text x="470" y="52" class="lbl" font-size="9">target residual (a.u.)</text>
+        <line x1="500" y1="54" x2="500" y2="210" class="ax"/>
+        <line x1="500" y1="210" x2="730" y2="210" class="ax"/>
+        <!-- residual falls to floor 0.61 -->
+        <path d="M508 72 Q560 150 620 180 Q670 196 724 198" fill="none" stroke="#b8882e" stroke-width="2.2"/>
+        <line x1="500" y1="198" x2="730" y2="198" stroke="#2f7a44" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="724" y="194" text-anchor="end" class="val" font-size="8.5" fill="#2f6b43">floor 0.61</text>
+        <text x="614" y="150" text-anchor="middle" class="lbl" font-size="8">near-marginal NT limit cycle</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 7. Flux-driven transport.</b> (BR-L1-A11.) The confinement time relaxes across
+    flux-matching iterations to the reproduced &#964;<sub>E</sub> = <b>0.410 s</b> (against the <b>0.358 s</b> reference), an
+    effective H<sub>98</sub> &#8776; <b>0.94</b>; the target residual falls toward the <b>0.61</b> floor characteristic of the
+    near-marginal negative-triangularity limit cycle. The iteration curves are the solver's convergence path; the endpoints
+    are the frozen anchors.
+    <span class="chart-note">Alt text: a convergence curve of confinement time rising to 0.410 seconds above a dashed 0.358
+    second reference, beside a residual curve falling toward a dashed 0.61 floor.</span></figcaption>
+</figure>
+
+<p><strong>Solenoid-free ramp.</strong> The negative-triangularity design re-anchor (serial BR-L1-A7) confirms the flat-top
+  current I<sub>p</sub> = <strong>9.656 MA</strong> at Q = <strong>3.076</strong>; the solenoid-free ramp controller (BR-004)
+  reaches that flat-top without a central solenoid, the defining current-drive constraint of the compact centrepost layout.
+  With the loop-voltage source set to zero, the flat-top current is carried entirely by bootstrap and auxiliary drive; the
+  ramp is rate-limited by BR-042 to respect the actuator and stability envelope (Figure 8). Table 2 collects the acceptance
+  criteria with their targets and status: the safety clamp is demonstrated at closed-loop fidelity; the reproduced physics
+  setpoints are frozen anchors; and the remaining controllers are built to the demonstrated pattern and stated as
+  pre-registered targets. The suite's timing is split so that the control-barrier program and the reduced-order model carry
+  the fast protective loop, the model-predictive controller and the estimators the medium loop, and the transport and
+  neutronics shadow the slow loop, so the safety projection is never gated behind the transport surrogate.</p>
+
+<figure aria-labelledby="fig6-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="fig6ramp"
+         aria-label="Solenoid-free current ramp to the 9.656 mega-ampere flat-top. A rate-limited slew reaches the reproduced flat-top current with no central-solenoid loop-voltage source.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">Solenoid-free current ramp to the 9.656 MA flat-top (representative; BR-004, BR-042)</text>
+        <line x1="74" y1="50" x2="74" y2="200" class="ax"/>
+        <line x1="74" y1="200" x2="720" y2="200" class="ax"/>
+        <text x="40" y="128" text-anchor="middle" class="lbl" transform="rotate(-90 40 128)">I<tspan dy="2" font-size="8">p</tspan> (MA)</text>
+        <text x="395" y="228" text-anchor="middle" class="lbl">normalized ramp time</text>
+        <!-- scale 0..10 MA -> y 200..60, 14/MA -->
+        <text x="68" y="203" text-anchor="end" class="lbl" font-size="8">0</text>
+        <text x="68" y="130" text-anchor="end" class="lbl" font-size="8">5</text>
+        <text x="68" y="64" text-anchor="end" class="lbl" font-size="8">9.656</text>
+        <!-- flat-top line y=200-9.656*14=65 -->
+        <line x1="74" y1="65" x2="720" y2="65" stroke="#9aa6b6" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="714" y="61" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">flat-top 9.656 MA (no solenoid)</text>
+        <!-- ramp S-curve from (74,200) to flat-top -->
+        <path d="M74 200 Q230 200 340 140 Q420 96 500 72 Q560 65 650 65 L720 65" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <text x="300" y="176" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a">rate-limited slew (BR-004, BR-042)</text>
+        <circle cx="650" cy="65" r="4" fill="var(--plasma)"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig6-cap"><b>Figure 8. Solenoid-free current ramp.</b> (BR-004, BR-042.) The rate-limited ramp reaches the
+    reproduced flat-top current (BR-L1-A7) with no central-solenoid loop-voltage source. The flat-top value
+    <b>9.656 MA</b> is the frozen anchor; the ramp trajectory is a representative rate-limited scenario.
+    <span class="chart-note">Alt text: a rate-limited current ramp rising along an S-curve to a dashed flat-top line at 9.656
+    mega-amperes.</span></figcaption>
+</figure>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, anchors…" aria-label="Search the acceptance-criteria roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">demonstrated / reproduced</option>
+    <option value="deferred">acceptance-gated target</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Acceptance criteria, targets and status. Sortable (click a column) and filterable. Every row is a frozen
+  anchor; the serials resolve in the Physics De-Risking Register.</caption>
+  <thead><tr>
+  <th data-sort="result">Criterion / result <span class="ar">▲▼</span></th>
+  <th data-sort="value">Target <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Status <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Anchor <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="pressure-limit forward invariance" data-value="3.500" data-basis="cbf clamp" data-serial="KX-L1-A13"><td>Pressure-limit forward invariance</td><td>&#946;<sub>N</sub> at or below 3.5, 0 violations / 100</td><td>demonstrated (4.200 &#8594; 3.500)</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="injected-fault capture" data-value="3000" data-basis="stress test" data-serial="KX-L1-A13"><td>Injected-fault capture</td><td>0 escapes / 150,000 steps</td><td>demonstrated (3000 / 3000)</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="bounded command" data-value="1.25" data-basis="cbf clamp" data-serial="KX-L1-A13"><td>Bounded clamp command</td><td>minimally-invasive correction</td><td>demonstrated (u &#8712; [1.06, 1.25])</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="free-boundary shape" data-value="0.334" data-basis="freegs" data-serial="BR-L1-A12"><td>Free-boundary shape</td><td>&#948;, q<sub>95</sub>, &#8467;<sub>i</sub> at design</td><td>reproduced (&#8722;0.334, 2.90, 1.40)</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="confinement" data-value="0.410" data-basis="tgyro tglf" data-serial="BR-L1-A11"><td>Confinement</td><td>&#964;<sub>E</sub> vs reference, H<sub>98</sub></td><td>reproduced (0.410 s, 0.94)</td><td>BR-L1-A11</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="q-profile stability" data-value="1.31" data-basis="mercier ballooning" data-serial="BR-L2-A19"><td>q-profile stability</td><td>Mercier / ballooning on q &gt; 1</td><td>reproduced (kink 1.15 to 1.31&#215;)</td><td>BR-L2-A19</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="solenoid-free flat-top" data-value="9.656" data-basis="bootstrap + aux" data-serial="BR-L1-A7"><td>Solenoid-free flat-top</td><td>reach 9.66 MA without a solenoid</td><td>reproduced (9.656 MA)</td><td>BR-L1-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="equilibrium surrogate latency" data-value="0.139" data-basis="pinn" data-serial="KX-L1-A11"><td>Equilibrium surrogate</td><td>kilohertz reconstruction for the loop</td><td>reproduced (RMS &#968; 0.139%)</td><td>KX-L1-A11</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="profile tracking" data-value="0" data-basis="br-002" data-serial="BR-002"><td>Profile tracking (BR-002)</td><td>setpoint within tolerance</td><td>acceptance-gated target</td><td>BR-002</td><td><span class="vtag def">target</span></td></tr>
+  <tr data-verdict="deferred" data-result="shape vertical-stability tracking" data-value="0" data-basis="br-003" data-serial="BR-003"><td>Shape / VS tracking (BR-003)</td><td>shape error within a few percent; Z held</td><td>acceptance-gated target</td><td>BR-003</td><td><span class="vtag def">target</span></td></tr>
+  <tr data-verdict="deferred" data-result="rate-limit compliance" data-value="0" data-basis="br-042" data-serial="BR-042"><td>Rate-limit compliance (BR-042)</td><td>no rate violation / 150,000 steps</td><td>acceptance-gated target</td><td>BR-042</td><td><span class="vtag def">target</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable and filterable. The demonstrated rows are the certified
+  clamp and its forward-invariance guarantee; the reproduced rows are the frozen solver anchors the controllers track; and
+  the acceptance-gated targets are the tracking controllers built to the demonstrated pattern, each admitted to authority
+  only after clearing its inequality.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Against the literature, and why coherence matters</h2>
+<p>The suite should be read against three strands of previous work. First, learned magnetic control: a deep reinforcement-
+  learning policy has commanded tokamak coil voltages directly from magnetics, including negative-triangularity shapes, and
+  a related policy avoids the tearing instability. Those are learned policies acting on the present measurement; the
+  contribution here is orthogonal and composable, a certified control-barrier projection that any such policy can be wrapped
+  in, so that the learned action is minimally modified to keep the plant inside the safe set. Second, real-time physics-model
+  control: current-profile models now run inside the control cycle; the profile and q-profile controllers here act on the
+  same class of reduced model, but the profile is supplied by a GPU-served equilibrium and transport surrogate reaching an
+  RMS flux error of <strong>0.139%</strong> against the free-boundary solver, and the controller linearizes it by automatic
+  differentiation rather than by a finite-difference sweep. Third, safe-control theory: the control-barrier quadratic program
+  and the receding-horizon controller are the established tools; the contribution is their demonstration on a
+  specific, frozen fusion design point, with the safe set defined by a reproduced pressure limit and the guarantee
+  demonstrated end to end.</p>
+
+<p>The suite is coherent by construction: a single certified safety layer sits beneath a family of controllers that each
+  regulate one physical quantity to a reproduced design anchor. Because the safety clamp is demonstrated and the physics
+  setpoints are reproduced, the engineering task for the remaining controllers is well-posed, track a known-good operating
+  point without ever leaving a proven-safe set, rather than open-ended. Quantitatively, the operating point sits at
+  &#946;<sub>N</sub> = <strong>2.13</strong>, a <strong>1.64&#215;</strong> margin below the safe-set boundary of 3.5, and
+  the clamp holds even a policy driven to &#946;<sub>N</sub> = <strong>4.200</strong> back to the boundary with zero
+  violations; the confinement anchor (&#964;<sub>E</sub> = 0.410 s, H<sub>98</sub> &#8776; 0.94) and the stable q-profile
+  (Mercier and ballooning on all q &gt; 1 surfaces) give the tracking controllers a physically consistent target. This is
+  what lets the breeder be operated toward autonomy with a defensible safety case rather than a hopeful one.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Limitations, maturity gating, and conclusion</h2>
+<p>Two honest caveats bound the claims. First, the strongly-shaped column is vertically unstable on the ideal-MHD timescale,
+  and this vertical-stability coupling is the one open flag in the suite: the free-boundary solve sits at an elevated
+  elongation (&#954; = <strong>2.47</strong> against the design &#954; = <strong>2.0</strong>), so the
+  shape-and-vertical-stability controller (BR-003) must actively hold the vertical position against a fast growth rate, which
+  rises steeply with elongation (Figure 9). It is addressed by the dedicated vertical-stability sub-loop and its
+  poloidal-field control-coil authority, and is to be confirmed on a hardware-in-the-loop bench, which is the gate to full-plant
+  authority (Figure 10). Second, the closed-loop control results reported here are twin-synthetic: the safety-clamp episodes
+  and the solenoid-free ramp trajectory are numerically generated on the reduced model, and the confirming measurement is the
+  hardware-in-the-loop bench. The reproduced physics anchors, shape, confinement, q-profile and flat-top current, are frozen
+  solver results, not aspirations; the controllers that track them are built to the demonstrated safety pattern but are not
+  yet claimed as measured in closed loop except for the control-barrier clamp itself.</p>
+
+<figure aria-labelledby="fig7-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 260" role="img" id="fig7vsgrowth"
+         aria-label="Vertical-stability growth versus elongation, from a derived rigid-mode model. The normalized growth rate rises steeply with elongation; the design point at elongation 2.0 and the elevated free-boundary solve at 2.47 are marked against the control-coil authority ceiling.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">Vertical-stability growth vs elongation (derived rigid-mode model)</text>
+        <line x1="74" y1="50" x2="74" y2="210" class="ax"/>
+        <line x1="74" y1="210" x2="720" y2="210" class="ax"/>
+        <text x="40" y="130" text-anchor="middle" class="lbl" transform="rotate(-90 40 130)">normalized growth rate</text>
+        <text x="395" y="238" text-anchor="middle" class="lbl">elongation &#954;</text>
+        <!-- x 1.0..2.75 -> x = 74 + (k-1.0)/1.75*646 ; y growth 0..8 -> y=210-g/8*160 -->
+        <text x="74" y="226" text-anchor="middle" class="lbl" font-size="8">1.00</text>
+        <text x="258" y="226" text-anchor="middle" class="lbl" font-size="8">1.50</text>
+        <text x="443" y="226" text-anchor="middle" class="lbl" font-size="8">2.00</text>
+        <text x="628" y="226" text-anchor="middle" class="lbl" font-size="8">2.50</text>
+        <!-- control-coil authority ceiling at g=6.5 -> y=210-6.5/8*160=80 -->
+        <line x1="74" y1="80" x2="720" y2="80" stroke="#9aa6b6" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="80" y="76" class="lbl" font-size="8" fill="#9aa6b6">control-coil authority ceiling (BR-003, BR-051)</text>
+        <!-- growth curve through (1.0,0.2)(1.5,1.05)(2.0,2.9)(2.47,5.35)(2.75,7.3) -->
+        <path d="M74 206 Q180 200 258 189 Q360 172 443 152 Q520 128 610 96 Q660 78 720 62" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <!-- design kappa 2.0 marker: x=443 y=210-2.9/8*160=152 -->
+        <circle cx="443" cy="152" r="4.5" fill="#2f7a44"/>
+        <text x="443" y="144" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">design &#954; = 2.0</text>
+        <!-- free-boundary kappa 2.47 marker: x=74+(2.47-1)/1.75*646=617 y=210-5.35/8*160=103 -->
+        <circle cx="617" cy="103" r="4.5" fill="var(--plasma)"/>
+        <text x="617" y="123" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">free-boundary &#954; = 2.47</text>
+        <text x="300" y="60" text-anchor="middle" class="lbl" font-size="8">derived scaling, not measured data</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig7-cap"><b>Figure 9. Vertical-stability growth versus elongation.</b> (Derived rigid-mode model.) The
+    normalized growth rate rises steeply with elongation; the design point (&#954; = <b>2.0</b>) and the elevated
+    free-boundary solve (&#954; = <b>2.47</b>, the open flag of &#167;7) are marked against the control-coil authority
+    ceiling. Derived scaling, not measured data.
+    <span class="chart-note">Alt text: a growth-rate curve rising steeply with elongation, with the design point at
+    elongation 2.0 well below a dashed control-coil authority ceiling and the free-boundary solve at 2.47 closer to
+    it.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig8-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig8maturity"
+         aria-label="Verification-maturity gating. Each rung admits a higher level of control authority and is unlocked by the acceptance inequalities: shadow-only, advisory, supervised, bounded, and full. The certified control-barrier clamp unlocks the bounded rung, and full-plant authority requires all gates plus a hardware-in-the-loop confirmation.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="12.5">Verification-maturity gating (BR controllers; increasing authority)</text>
+        <!-- ascending rungs -->
+        <g font-size="8.5">
+          <rect x="70" y="196" width="200" height="26" rx="4" fill="#eef2f8" stroke="#c9d2e0"/><text x="80" y="213" class="lbl" font-size="8.5">shadow-only &#183; twin runs, no command</text>
+          <rect x="190" y="160" width="220" height="26" rx="4" fill="#eef2f8" stroke="#c9d2e0"/><text x="200" y="177" class="lbl" font-size="8.5">advisory &#183; surrogate-error monitor passes</text>
+          <rect x="310" y="124" width="240" height="26" rx="4" fill="#eef2f8" stroke="#c9d2e0"/><text x="320" y="141" class="lbl" font-size="8.5">supervised &#183; acceptance test + operator on loop</text>
+          <rect x="430" y="88" width="250" height="26" rx="4" fill="#fdeef7" stroke="var(--plasma)" stroke-width="1.4"/><text x="440" y="105" class="val" font-size="8.5" fill="#9b2f6e">bounded &#183; CBF clamp certified (KX-L1-A13)</text>
+          <rect x="520" y="52" width="210" height="26" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/><text x="530" y="69" class="val" font-size="8.5" fill="#1e3a6a">full &#183; all gates + HIL bench confirmation</text>
+        </g>
+        <!-- rising arrow -->
+        <path d="M60 222 L60 52" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+        <path d="M60 52 l-4 8 8 0 z" fill="var(--kfe-gold)"/>
+        <text x="48" y="140" text-anchor="middle" class="lbl" font-size="8" transform="rotate(-90 48 140)">increasing control authority</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig8-cap"><b>Figure 10. Verification-maturity gating.</b> Each rung admits a higher level of control
+    authority and is unlocked by the acceptance inequalities of &#167;4; the certified control-barrier clamp (KX-L1-A13)
+    unlocks the <b>bounded</b> rung, and full-plant authority requires all gates plus a hardware-in-the-loop confirmation.
+    <span class="chart-note">Alt text: an ascending staircase of five rungs, shadow-only, advisory, supervised, bounded and
+    full, with the bounded rung highlighted as unlocked by the certified clamp and full requiring a hardware-in-the-loop
+    confirmation.</span></figcaption>
+</figure>
+
+<p>The breeder control suite is a physics-anchored family of <strong>seventeen</strong> real-time controllers, profile,
+  shape, vertical stability, q-profile and solenoid-free ramp, with the actuator and robustness discipline to make them
+  well-posed, unified by a single certified safety clamp. We wrote the plant as a control-affine coupling of the
+  Grad-Shafranov equilibrium, the current-diffusion equation, a flux-driven transport closure and the conductor circuit, cast
+  each control objective explicitly, and derived the control-barrier safety projection and the receding-horizon controller
+  that acts inside it. The safety layer is demonstrated: &#946;<sub>N</sub> held at the limit with zero violations in 100
+  episodes against 50 unclamped, forward invariance proven, the command bounded in <strong>[1.06, 1.25]</strong>, and 3000 of
+  3000 injected unsafe actions caught with zero escapes over <strong>150,000</strong> steps. Each controller holds a
+  reproduced anchor: a free-boundary shape at &#948; = &#8722;0.334, q<sub>95</sub> = 2.90, &#8467;<sub>i</sub> = 1.40; a
+  flux-driven profile at &#964;<sub>E</sub> = 0.410 s, H<sub>98</sub> &#8776; 0.94; a Mercier- and ballooning-stable q-profile
+  with a binding kink margin of 1.15 to 1.31&#215;; and a solenoid-free ramp to the 9.656 MA flat-top. With the safety
+  guarantee demonstrated and every setpoint traced to a reproduced anchor, the suite provides the proven pattern the
+  breeder's controllers follow to full authority, along an explicit maturity-gated path. Hyperion is a breeder with a fuel
+  mission and makes no net-electricity claim; its economics are reported separately and are not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html">Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546915" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-087-cross-machine-transfer-learning-for-a-compact-spherical/cross-machine-transfer-learning-for-a-compact-spherical-tokamak.html">Cross-Machine Transfer Learning for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546917" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-089-causal-intervention-models-for-regulator-facing-plasma-/causal-intervention-models-for-regulator-facing-plasma-control.html">Causal Intervention Models for Regulator-Facing Plasma Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546921" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-095-global-sensitivity-and-uncertainty-quantification-acros/global-sensitivity-and-uncertainty-quantification-across-the.html">Global Sensitivity and Uncertainty Quantification across the Breeder and Burne…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546932" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the real-time control suite, at the centre, linking to the de-risking register, the certified control-barrier safety filter, the maturity-gated authority principle, the sub-millisecond equilibrium surrogate, the free-boundary equilibrium and ideal-MHD stability case, and the AI and quantum-control foundation.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#fdeef7" stroke="var(--plasma)"/><text x="180" y="14" class="lbl">CBF clamp</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">AI/control</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="322" y="76" class="lbl">equilibrium</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="268" y="216" class="lbl">stability</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">control suite</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the real-time-control gates:</b> this record establishes the coherent, physics-anchored
+  control suite, the certified control-barrier safety clamp demonstrated in closed loop, the reproduced free-boundary shape
+  and stability margins, the flux-driven confinement anchor, the stable q-profile, and the solenoid-free ramp. Its anchor
+  serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the certified clamp it is built on is <a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><i>A Certified Control-Barrier Safety Filter</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a>; the maturity-gated authority
+  principle is <a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html"><i>Maturity-Gated Actuation Authority</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a>; the equilibrium surrogate the controllers linearize is <a href="../KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.html"><i>Sub-Millisecond Neural Equilibrium Reconstruction</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546903" title="DOI">DOI</a>; the frozen shape and stability
+  envelope is the equilibrium and ideal-MHD case; the vertical-stability open flag is developed in <a href="../KFE-015-vertical-stability-at-high-elongation-displacement-grow/vertical-stability-at-high-elongation-displacement-growth-rates.html"><i>Vertical Stability at High Elongation</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546765" title="DOI">DOI</a>; the
+  solenoid-free ramp access is <a href="../KFE-019-solenoid-free-startup/from-breakdown-to-flat-top-solenoid-free-startup-and-disruption.html"><i>From Breakdown to Flat-Top</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546783" title="DOI">DOI</a>; and the real-time optimization backbone is <a href="../KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/a-real-time-optimization-backbone-for-fusion-plasma-control.html"><i>A Real-Time Optimization Backbone for Fusion Plasma Control</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546929" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A13 · certified control-barrier clamp (forward invariance)</span>
+  <span class="gatechip">BR-L1-A12 · free-boundary shape and vertical dynamics</span>
+  <span class="gatechip">BR-L1-A11 · flux-driven confinement setpoint</span>
+  <span class="gatechip">BR-L2-A19 · q-profile stability envelope</span>
+  <span class="gatechip">BR-L1-A7 · solenoid-free flat-top current</span>
+  <span class="gatechip">KX-L1-A11 · equilibrium surrogate the controllers linearize</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code family,
+    <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The
+    free-boundary shape, the vertical-dynamics operator and the boundary the shape controller holds come from a FreeGS-family
+    free-boundary Grad-Shafranov solver on the 129&#215;129 grid (BR-L1-A12). The profile setpoints and the confinement time
+    come from the TGYRO flux-matching driver with the TGLF quasilinear closure, cross-checked against nonlinear CGYRO
+    (BR-L1-A11). The q-profile stability envelope is a reduced Mercier and ballooning metric with an external-kink evaluation
+    (BR-L2-A19), with the nonlinear vertical and disruption response carried by NIMROD. The closed-loop clamp and the
+    receding-horizon controller run in the in-house control simulator (KX-L1-A13), and the kilohertz equilibrium surrogate the
+    controllers linearize is a physics-informed network (KX-L1-A11). The heavy training and sweep solves ran on a GPU
+    high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">FreeGS free-boundary equilibrium</span>
+    <span class="codechip">TGYRO + TGLF flux-matching</span>
+    <span class="codechip">CGYRO nonlinear cross-check</span>
+    <span class="codechip">control simulator (CBF-QP + MPC)</span>
+    <span class="codechip">physics-informed equilibrium surrogate</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546910">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546910">10.5281/zenodo.24546910</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-082_package/</code>: the frozen public anchors, the control-barrier clamp outcome, the stability margins, the
+    flux-driven transport, the solenoid-free ramp, the vertical-stability growth scaling, the latency allocation and the
+    seventeen-controller roster as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and
+    checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen control and physics anchors, each carrying its serial,
+    verified against the public canon freeze before publication. Codes: a FreeGS-family free-boundary Grad-Shafranov solver
+    for the shape descriptors, the vertical-dynamics operator and the boundary on the 129&#215;129 grid (BR-L1-A12); the
+    TGYRO flux-matching driver with the TGLF quasilinear closure, cross-checked against nonlinear CGYRO, for the profile
+    setpoints and &#964;<sub>E</sub> = 0.410 s (BR-L1-A11); a reduced Mercier and ballooning metric with an external-kink
+    evaluation for the q-profile envelope, with NIMROD for the nonlinear vertical response (BR-L2-A19); the in-house
+    closed-loop control simulator implementing the control-barrier quadratic program and the receding-horizon controller,
+    where the clamp is exercised over the 100-episode and 150,000-step campaigns (KX-L1-A13); and a physics-informed
+    equilibrium surrogate for the kilohertz reconstruction the controllers linearize (RMS &#968; 0.139%, KX-L1-A11). The
+    heavy solves ran on a GPU high-performance-computing campaign, with no hardware model or vendor named and no economic
+    quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-082_package/KFE-082_PROVENANCE.md</code> and <code>KFE-082_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546910">10.5281/zenodo.24546910</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_75_2026,
+  author    = {Ford, P. I.},
+  title     = {{A Real-Time Control Suite for a Compact Negative-Triangularity
+               Spherical-Tokamak Breeder: Profile, Shape, Vertical-Stability,
+               q-Profile, and Solenoid-Free Ramp Controllers}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546910},
+  url       = {https://doi.org/10.5281/zenodo.24546910},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - A Real-Time Control Suite for a Compact Negative-Triangularity
+      Spherical-Tokamak Breeder: Profile, Shape, Vertical-Stability,
+      q-Profile, and Solenoid-Free Ramp Controllers
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546910
+UR  - https://doi.org/10.5281/zenodo.24546910
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "A Real-Time Control Suite for a Compact Negative-Triangularity
+  Spherical-Tokamak Breeder: Profile, Shape, Vertical-Stability, q-Profile,
+  and Solenoid-Free Ramp Controllers"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546910"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546903">10.5281/zenodo.24546903</a>.</li>
+  <li>P. I. Ford. <i>Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokamak Breeder: Troyon, Mercier, Ballooning and External-Kink Margins with a Vertical-Stability Flag.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546764">10.5281/zenodo.24546764</a>.</li>
+  <li>P. I. Ford. <i>Vertical Stability at High Elongation: Displacement Growth Rates, Control-Coil Authority, and VDE Avoidance for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546765">10.5281/zenodo.24546765</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid: NBCD, ECCD and LHCD for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546774">10.5281/zenodo.24546774</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>From Breakdown to Flat-Top: Solenoid-Free Startup and Disruption-Free Ramp Access for a Negative-Triangularity Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546783">10.5281/zenodo.24546783</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder: Shaping the Negative-Triangularity, Solenoid-Free Equilibrium with Vertical-Stability Authority.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546819">10.5281/zenodo.24546819</a>.</li>
+  <li>P. I. Ford. <i>Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Nonlinear Gyrokinetics of Ion- and Electron-Scale Quiescence at the Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546759">10.5281/zenodo.24546759</a>.</li>
+  <li>P. I. Ford. <i>A Real-Time Optimization Backbone for Fusion Plasma Control: Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity Engines at Control Latency.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546929">10.5281/zenodo.24546929</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder: Multi-Rate Co-Simulation, Propagated Uncertainty, and a Real-Time Self-Consistency Monitor.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546907">10.5281/zenodo.24546907</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+  <li>M. E. Austin et al. Achievement of reactor-relevant performance in negative triangularity shape in the DIII-D tokamak. <i>Phys. Rev. Lett.</i> <b>122</b> 115001 (2019). DOI <a href="https://doi.org/10.1103/PhysRevLett.122.115001">10.1103/PhysRevLett.122.115001</a>.</li>
+  <li>A. Marinoni, O. Sauter and S. Coda. A brief history of negative triangularity tokamak plasmas. <i>Rev. Mod. Plasma Phys.</i> <b>5</b> 6 (2021). DOI <a href="https://doi.org/10.1007/s41614-021-00054-0">10.1007/s41614-021-00054-0</a>.</li>
+  <li>L. L. Lao, H. St. John, R. D. Stambaugh, A. G. Kellman and W. Pfeiffer. Reconstruction of current profile parameters and plasma shapes in tokamaks. <i>Nucl. Fusion</i> <b>25</b> 1611 (1985). DOI <a href="https://doi.org/10.1088/0029-5515/25/11/007">10.1088/0029-5515/25/11/007</a>.</li>
+  <li>M. Ariola and A. Pironti. <i>Magnetic Control of Tokamak Plasmas,</i> 2nd edn. Springer, Cham (2016). DOI <a href="https://doi.org/10.1007/978-3-319-29890-0">10.1007/978-3-319-29890-0</a>.</li>
+  <li>F. Felici et al. Real-time physics-model-based simulation of the current density profile in tokamak plasmas. <i>Nucl. Fusion</i> <b>51</b> 083052 (2011). DOI <a href="https://doi.org/10.1088/0029-5515/51/8/083052">10.1088/0029-5515/51/8/083052</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Seo et al. Avoiding fusion plasma tearing instability with deep reinforcement learning. <i>Nature</i> <b>626</b> 746 (2024). DOI <a href="https://doi.org/10.1038/s41586-024-07024-9">10.1038/s41586-024-07024-9</a>.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle and P. Tabuada. Control barrier function based quadratic programs for safety critical systems. <i>IEEE Trans. Autom. Control</i> <b>62</b>(8) 3861 (2017). DOI <a href="https://doi.org/10.1109/TAC.2016.2638961">10.1109/TAC.2016.2638961</a>.</li>
+  <li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath and P. Tabuada. Control barrier functions: theory and applications. <i>Proc. 18th European Control Conf. (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>D. Q. Mayne, J. B. Rawlings, C. V. Rao and P. O. M. Scokaert. Constrained model predictive control: stability and optimality. <i>Automatica</i> <b>36</b>(6) 789 (2000). DOI <a href="https://doi.org/10.1016/S0005-1098(99)00214-9">10.1016/S0005-1098(99)00214-9</a>.</li>
+  <li>E. Garone, S. Di Cairano and I. Kolmanovsky. Reference and command governors for systems with constraints: a survey on theory and applications. <i>Automatica</i> <b>75</b> 306 (2017). DOI <a href="https://doi.org/10.1016/j.automatica.2016.08.013">10.1016/j.automatica.2016.08.013</a>.</li>
+  <li>F. Troyon, R. Gruber, H. Saurenmann, S. Semenzato and S. Succi. MHD-limits to plasma confinement. <i>Plasma Phys. Control. Fusion</i> <b>26</b>(1A) 209 (1984). DOI <a href="https://doi.org/10.1088/0741-3335/26/1A/319">10.1088/0741-3335/26/1A/319</a>.</li>
+  <li>O. Sauter, C. Angioni and Y. R. Lin-Liu. Neoclassical conductivity and bootstrap current formulas for general axisymmetric equilibria and arbitrary collisionality regime. <i>Phys. Plasmas</i> <b>6</b> 2834 (1999). DOI <a href="https://doi.org/10.1063/1.873240">10.1063/1.873240</a>.</li>
+  <li>G. M. Staebler, J. E. Kinsey and R. E. Waltz. A theory-based transport model with comprehensive physics. <i>Phys. Plasmas</i> <b>14</b> 055909 (2007). DOI <a href="https://doi.org/10.1063/1.2436852">10.1063/1.2436852</a>.</li>
+  <li>J. Candy, C. Holland, R. E. Waltz, M. R. Fahey and E. Belli. Tokamak profile prediction using direct gyrokinetic and neoclassical simulation. <i>Phys. Plasmas</i> <b>16</b> 060704 (2009). DOI <a href="https://doi.org/10.1063/1.3167820">10.1063/1.3167820</a>.</li>
+  <li>J. Candy, E. A. Belli and R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas. <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>C. R. Sovinec et al. Nonlinear magnetohydrodynamics simulation using high-order finite elements. <i>J. Comput. Phys.</i> <b>195</b> 355 (2004). DOI <a href="https://doi.org/10.1016/j.jcp.2003.08.010">10.1016/j.jcp.2003.08.010</a>.</li>
+  <li>N. C. Amorisco et al. FreeGSNKE: a Python-based dynamic free-boundary toroidal plasma equilibrium solver. <i>Phys. Plasmas</i> <b>31</b> 042517 (2024). DOI <a href="https://doi.org/10.1063/5.0188467">10.1063/5.0188467</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546910">10.5281/zenodo.24546910</a></li>
+    <li><b>PDF:</b> <a href="a-real-time-control-suite-for-a-compact-negative-triangularity.pdf">a-real-time-control-suite-for-a-compact-negative-triangularity.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-082_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-082_package/KFE-082_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-082_package/scripts/KFE-082_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 5: The CBF outcome over 100 episodes. (KX-L1-A13.) (a) Peak normalized pressure, 4.</td><td><code>KFE-082_cbf.csv</code></td><td><code>KFE-082_make_figures.py</code></td></tr>
+<tr><td>Figure 6: Reproduced stability margins. (BR-L1-A12, BR-L2-A19.) (a) The pressure-limit lad</td><td><code>KFE-082_margins.csv</code></td><td><code>KFE-082_make_figures.py</code></td></tr>
+<tr><td>Figure 9: Vertical-stability growth versus elongation. (Derived rigid-mode model.) The nor</td><td><code>KFE-082_vsgrowth.csv</code></td><td><code>KFE-082_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><div class="t">A Certified Control-Barrier Safety Filter</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.html"><div class="t">Sub-Millisecond Neural Equilibrium Reconstruction</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-015-vertical-stability-at-high-elongation-displacement-grow/vertical-stability-at-high-elongation-displacement-growth-rates.html"><div class="t">Vertical Stability at High Elongation</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546910</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.75</dd>
+    <dt>Title</dt><dd>A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546910</b> · supersedes 10.5281/zenodo.22645809</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-082_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546910</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable anchor roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

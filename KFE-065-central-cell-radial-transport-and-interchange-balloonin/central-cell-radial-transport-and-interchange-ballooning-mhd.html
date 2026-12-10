@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="ee8d0666fb4fd997">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–³He Tandem-Mirror Burner: The Sideways-Loss and Stability Gates, Kronos Fusion Energy</title>
+<meta name="description" content="Axial confinement is the headline number of a tandem mirror, but it is meaningful only after two prior gates are cleared: the central cell must be stable against sideways interchange and ballooning MHD motion, and its loss-cone distribution must not drive velocity-space microinstabilities. This record formalises and evaluates those gates for the Kronos D–³He tandem-mirror burner at its frozen operating point. The central-cell beta_c is 0.55, a factor 1.82 below the hard beta=1 ideal limit and adjacent to the demonstrated gas-dynamic-trap value near 0.6, held by a min-B anchor plus sloshing-ion stabilisation. A maintained warm-plasma fill quenches the drift-cyclotron loss-cone mode above a monotone threshold near 5.9 to 6.25 percent (1/16); the anisotropy-driven Alfven-ion-cyclotron branch is fully mapped, flat at a normalised growth rate near 0.037 across warm-fill fractions 0 to 10 percent and reproduced by independent particle-in-cell runs. A 40,000-sample global uncertainty quantification returns engineering gain 1.317 with P(Q_E&gt;1)=1.0 and zero failed evaluations, the dominant driver being beta_c. The one loss channel held outside that envelope, central-cell cross-field transport, is carried as an explicit, gyro-Bohm-bounded sideways-loss budget. Burner (Aegis). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, R. J. Weggel, C. Weggel">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–³He Tandem-Mirror Burner, Kronos Fusion Energy">
+<meta property="og:description" content="The two gates that come before confinement in the Kronos D–³He tandem-mirror burner: central-cell MHD interchange/ballooning stability at beta_c 0.55 (a factor 1.82 below the ideal limit, anchored by a min-B cell), and velocity-space microstability (the DCLC loss-cone mode quenched above a 1/16 warm fill, the AIC branch mapped flat near 0.037). A 40,000-sample UQ returns engineering gain 1.317 with P(Q_E&gt;1)=1.0, dominated by beta_c, and the central-cell cross-field transport is carried as an explicit gyro-Bohm sideways-loss budget.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-065-central-cell-radial-transport-and-interchange-balloonin/KFE-065_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-065-central-cell-radial-transport-and-interchange-balloonin/central-cell-radial-transport-and-interchange-ballooning-mhd.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-065-central-cell-radial-transport-and-interchange-balloonin/KFE-065_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-065-central-cell-radial-transport-and-interchange-balloonin/central-cell-radial-transport-and-interchange-ballooning-mhd.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–³He Tandem-Mirror Burner: The Sideways-Loss and Stability Gates">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Weggel, R. J.">
+<meta name="citation_author" content="Weggel, C. F.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546876">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-065-central-cell-radial-transport-and-interchange-balloonin/central-cell-radial-transport-and-interchange-ballooning-mhd.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Tandem mirror; Central cell; Interchange stability; Ballooning MHD stability; Min-B anchor; DCLC loss-cone microstability; AIC microstability; Ambipolar potential; Pastukhov plug; Radial transport; Gyro-Bohm transport; Uncertainty quantification; D-3He fuel cycle; Low-neutron fusion">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–³He Tandem-Mirror Burner: The Sideways-Loss and Stability Gates",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "R. J. Weggel", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0009-0006-6896-3323"}, {"@type": "Person", "name": "C. F. Weggel", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0009-0009-1490-8785"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546876",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h3m1 0h1m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h2m1 0h2m3 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m6 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m3 0h1m2 0h1m3 0h1m-21 1h1m2 0h6m1 0h3m2 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-29 1h1m4 0h1m1 0h1m2 0h3m2 0h3m1 0h2m2 0h2m1 0h2m-26 1h1m2 0h7m1 0h1m1 0h2m1 0h1m3 0h2m2 0h1m-27 1h1m1 0h1m1 0h1m2 0h1m2 0h1m6 0h2m1 0h2m3 0h1m2 0h1m-28 1h1m2 0h4m1 0h2m1 0h4m3 0h1m2 0h2m4 0h1m-26 1h1m1 0h1m3 0h3m1 0h3m2 0h1m1 0h3m1 0h5m-25 1h5m3 0h2m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m-28 1h2m6 0h4m1 0h1m4 0h1m6 0h1m1 0h1m-28 1h2m2 0h2m1 0h1m3 0h1m1 0h3m2 0h2m2 0h1m1 0h1m-26 1h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m4 0h1m1 0h2m-28 1h3m1 0h3m1 0h1m1 0h2m3 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h2m2 0h1m2 0h1m1 0h1m4 0h2m2 0h6m1 0h2m-27 1h2m4 0h2m2 0h2m1 0h3m1 0h1m1 0h9m-20 1h1m1 0h1m1 0h1m1 0h7m3 0h2m-26 1h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h3m3 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m7 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m4 0h5m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h3m2 0h2m5 0h1m1 0h1m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror central cell</div>
+  <h1 class="cover-title">Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–³He Tandem-Mirror Burner</h1>
+  <p class="cover-authors">P. I. Ford · R. J. Weggel · C. F. Weggel</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.58</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546876</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror central cell</div>
+  <h1 class="title">Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–³He Tandem-Mirror Burner</h1>
+  <p class="claim">Axial confinement is the headline number of a tandem mirror, but it is physically meaningful only after
+    two prior gates are cleared: the central cell must not move sideways, and its loss-cone distribution must not dump
+    its own particles.
+    <em>This record formalises those gates as explicit equations and pre-registered inequalities, and evaluates them for
+    the Kronos burner at its frozen operating point. The central-cell pressure sits at beta<sub>c</sub> = 0.55, a factor
+    1.82 below the hard beta = 1 ideal limit and adjacent to the demonstrated gas-dynamic-trap value near 0.6; the cell,
+    interchange-unstable in isolation, is held by a min-B anchor plus sloshing-ion stabilisation. In velocity space a
+    maintained warm-plasma fill quenches the drift-cyclotron loss-cone (DCLC) mode above a monotone threshold near
+    5.9 to 6.25 percent (= 1/16), while the anisotropy-driven Alfven ion-cyclotron (AIC) branch is fully mapped, flat at
+    a normalised growth rate near 0.037 across warm-fill fractions 0 to 10 percent and reproduced by three independent
+    particle-in-cell runs. A 40,000-sample global uncertainty quantification returns engineering gain
+    Q<sub>E</sub> = 1.317 with P(Q<sub>E</sub> &gt; 1) = 1.000 and zero failed evaluations, the dominant driver being
+    beta<sub>c</sub>, the quantity the stabilisation scheme protects. The one loss channel held outside that envelope, central-cell cross-field transport, is carried as an explicit, gyro-Bohm-bounded sideways-loss budget; its gyro-Bohm time of about 0.35 s is shorter than the 3.73 s axial confinement time, so it remains a potentially dominant open loss.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge burner">Burner · Aegis</span>
+    <span class="badge burner">D–³He tandem mirror · low-neutron</span>
+    <span class="badge cross">Central-cell gates · MHD + microstability</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">R. J. Weggel<a class="orcid" href="https://orcid.org/0009-0006-6896-3323">0009-0006-6896-3323</a></span>
+  <span class="author">C. F. Weggel<a class="orcid" href="https://orcid.org/0009-0009-1490-8785">0009-0009-1490-8785</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.58</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546876</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645854</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the two gates that come before confinement are, first, sideways MHD motion of the central cell (interchange and its finite-beta ballooning generalisation), and second, velocity-space microinstabilities of the loss-cone distribution (the drift-cyclotron loss-cone and Alfven ion-cyclotron branches); the computation evaluates them with particle-in-cell and kinetic-dispersion solvers, a reduced magnetohydrodynamic chain and a forty-thousand-sample uncertainty quantification on a GPU campaign; and the verdict is that the core is MHD- and microstability-sound with a quantified margin, the central-cell beta 0.55 held a factor 1.82 below the ideal limit by a min-B anchor, the DCLC mode quenched above a one-sixteenth warm fill, the AIC branch mapped flat near 0.037, the engineering gain 1.317 robust at probability one, and one loss channel, central-cell cross-field transport, carried open as a gyro-Bohm-bounded budget.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the gates -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE GATES · BEFORE CONFINEMENT</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- central cell column -->
+          <rect x="30" y="26" width="176" height="36" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="42" text-anchor="middle" class="lbl" font-size="8.5">central cell · beta_c = 0.55</text>
+          <text x="118" y="54" text-anchor="middle" class="lbl" font-size="7.5">a/rho_i &#8776; 144 (long and thin)</text>
+          <!-- gate 1: sideways MHD -->
+          <rect x="18" y="76" width="200" height="56" rx="6" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="118" y="92" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">gate 1 · sideways MHD</text>
+          <text x="118" y="105" text-anchor="middle" class="lbl" font-size="8">interchange (flute) + ballooning</text>
+          <text x="118" y="117" text-anchor="middle" class="lbl" font-size="8">held by a min-B anchor + sloshing</text>
+          <text x="118" y="128" text-anchor="middle" class="lbl" font-size="7.5">a column that moves loses its shape</text>
+          <!-- gate 2: velocity space -->
+          <rect x="18" y="140" width="200" height="60" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="118" y="156" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">gate 2 · velocity-space micro</text>
+          <text x="118" y="169" text-anchor="middle" class="lbl" font-size="8">loss-cone free energy: DCLC + AIC</text>
+          <text x="118" y="181" text-anchor="middle" class="lbl" font-size="8">warm fill quenches DCLC; AIC mapped</text>
+          <text x="118" y="192" text-anchor="middle" class="lbl" font-size="7.5">a distribution that is unstable loses its ions</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the computation -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE COMPUTATION · FIRST-PRINCIPLES</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="200" height="26" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="37" text-anchor="middle" class="lbl" font-size="8.5">PIC: DCLC / AIC microstability</text>
+          <rect x="16" y="52" width="200" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="69" text-anchor="middle" class="lbl" font-size="8.5">kinetic-dispersion: warm-fill threshold</text>
+          <rect x="16" y="84" width="200" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="101" text-anchor="middle" class="lbl" font-size="8.5">reduced-MHD chain: interchange / beta</text>
+          <rect x="16" y="116" width="200" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="133" text-anchor="middle" class="lbl" font-size="8.5">GK-mirror: cross-field transport</text>
+          <rect x="16" y="150" width="200" height="34" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="116" y="166" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">40,000-sample global UQ</text>
+          <text x="116" y="178" text-anchor="middle" class="lbl" font-size="8">0 failed · P(Q_E &gt; 1) = 1.000</text>
+          <text x="116" y="200" text-anchor="middle" class="lbl" font-size="7.5" textLength="216.0" lengthAdjust="spacingAndGlyphs">a GPU high-performance-computing campaign</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the verdict -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE VERDICT · SOUND WITH A MARGIN</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="18" width="208" height="30" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="31" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">MHD- and microstability-sound</text>
+          <text x="120" y="43" text-anchor="middle" class="lbl" font-size="8">with a quantified margin</text>
+          <text x="16" y="66" class="lbl" font-size="9">MHD beta_c <tspan class="val" fill="#1e3a6a">0.55 (&#215;1.82 below)</tspan></text>
+          <text x="16" y="82" class="lbl" font-size="9">DCLC quench <tspan class="val" fill="#1e3a6a">&#8805; 1/16 warm fill</tspan></text>
+          <text x="16" y="98" class="lbl" font-size="9">AIC branch <tspan class="val" fill="#1e3a6a">flat 0.037 &#177; 0.003</tspan></text>
+          <text x="16" y="114" class="lbl" font-size="9">robustness <tspan class="val" fill="#1e3a6a">Q_E 1.317 · P = 1.000</tspan></text>
+          <line x1="16" y1="126" x2="224" y2="126" class="limline"/>
+          <text x="16" y="144" class="lbl" font-size="8.5" fill="#9b2f6e">one channel carried open</text>
+          <rect x="16" y="152" width="208" height="46" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="120" y="168" text-anchor="middle" class="lbl" font-size="8">central-cell cross-field transport,</text>
+          <text x="120" y="180" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">gyro-Bohm sideways-loss budget</text>
+          <text x="120" y="192" text-anchor="middle" class="lbl" font-size="8">open: 0.35 s against 3.73 s axial</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The central-cell gates in three steps. <b>The gates</b> come before the
+    confinement number: a long, thin central cell (a/rho<sub>i</sub> &#8776; 144) must not move sideways (the interchange
+    flute and its finite-beta ballooning generalisation), and its loss-cone distribution must not drive velocity-space
+    microinstabilities (the DCLC and AIC branches). <b>The computation</b> evaluates each gate from first principles with
+    particle-in-cell and kinetic-dispersion solvers, a reduced-MHD chain and a 40,000-sample uncertainty quantification
+    on a GPU high-performance-computing campaign. <b>The verdict</b> is a core that is MHD- and microstability-sound with
+    a quantified margin: beta<sub>c</sub> = <b>0.55</b> held a factor <b>1.82</b> below the ideal limit by a min-B anchor,
+    the DCLC mode quenched above a <b>1/16</b> warm fill, the AIC branch mapped flat at <b>0.037 &#177; 0.003</b>, the
+    engineering gain <b>1.317</b> robust at P(Q<sub>E</sub> &gt; 1) = <b>1.000</b>, and one loss channel, central-cell
+    cross-field transport, carried open as a gyro-Bohm-bounded budget.
+    <span class="chart-note">Alt text: a three-panel diagram, the two pre-confinement gates (sideways MHD and
+    velocity-space microstability) on the central cell; the first-principles computation (PIC, kinetic dispersion,
+    reduced MHD, 40,000-sample UQ); and the verdict, MHD- and microstability-sound with beta_c 0.55 at a 1.82 margin, a
+    1/16 DCLC warm-fill quench, the AIC branch flat at 0.037, robustness at probability one, and the cross-field
+    transport carried open.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A tandem mirror is a straight magnetic bottle, open at both ends, that holds
+    hot fuel between two magnetic pinch points and plugs the leaky ends with an electrical hill built by very strong end
+    magnets. The number everyone quotes for such a machine is how long it holds the fuel along the tube. That number only
+    means something, though, if two other things are true first. The tube has to stay put: a plasma column in this kind
+    of field tends to want to slip sideways, like water balancing on a curved surface, and if it slips it loses its
+    shape. And the fuel's own velocity pattern has to stay quiet: because the ends let out any particle moving too nearly
+    straight along the field, what is left behind is a lopsided distribution that can shake itself apart from the inside,
+    scattering particles out faster than ordinary collisions would. This paper writes both of those conditions down as
+    exact equations and then checks them for the Kronos burner. The sideways problem is handled by keeping the internal
+    pressure comfortably modest, a factor of almost two below the hard theoretical ceiling and about where a real
+    mirror experiment already runs stably, and by adding a specially shaped anchor magnet that pushes the column back. The
+    velocity-pattern problem splits in two: one instability is switched off simply by keeping a small amount of cool
+    plasma mixed in, about one part in sixteen, and the other cannot be switched off but turns out to be small and, more
+    importantly, completely mapped, so it is a known quantity rather than a surprise. We then shook the whole operating
+    point forty thousand times at once, varying every important input together, and the machine kept its gain every
+    single time. One honest loose end is stated plainly: the slow sideways leak of heat across the field is modelled with
+    a deliberately conservative estimate rather than a full turbulence calculation, and it is kept as its own separate
+    item instead of being folded into the headline, precisely so that the headline stays honest. The long, thin shape that makes the sideways-balance problem a little harder is the same shape that keeps this heat leak two orders of magnitude below the worst case, though even that estimate is not yet small next to the time the plug holds the ions, which is why it stays a separate open item.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Central-cell field / mirror-cell ratio</td><td>B<sub>0c</sub> = <b>5.50 T</b> / R<sub>mc</sub> = <b>4.61</b></td><td>KX-L1-A18-BU</td></tr>
+      <tr><td>Loss-cone half-angle (sin²&#952;<sub>lc</sub> = 1/R<sub>mc</sub>)</td><td>&#952;<sub>lc</sub> = <b>27.8°</b></td><td>derived</td></tr>
+      <tr><td>Central-cell ion temperature</td><td>T<sub>i</sub> = <b>90 keV</b></td><td>KX-L1-A18-BU</td></tr>
+      <tr><td>MHD operating pressure / margin to ideal limit</td><td>&#946;<sub>c</sub> = <b>0.55</b> (&#215;<b>1.82</b> below &#946; = 1)</td><td>AG-DR-03</td></tr>
+      <tr><td>Interchange / ballooning stabilisation</td><td>min-B anchor + sloshing ions</td><td>AG-DR-03</td></tr>
+      <tr><td>Aspect parameter (long, thin cell)</td><td>a/&#961;<sub>i</sub> &#8776; <b>144</b> (&#961;<sub>*</sub> &#8776; 1/144)</td><td>BU-L2-A6</td></tr>
+      <tr><td>DCLC warm-fill threshold</td><td><b>5.9 to 6.25%</b> (= 1/16)</td><td>BU-L2-A5 · HX-23</td></tr>
+      <tr><td>AIC growth rate (mapped, flat)</td><td>&#947;/&#969;<sub>ci</sub> &#8776; <b>0.037 &#177; 0.003</b></td><td>BU-L2-A7 · AG-CX-07</td></tr>
+      <tr><td>Ambipolar plug potential / density ratio</td><td>e&#966;<sub>c</sub>/T<sub>e</sub> = ln 16 = <b>2.77</b> / n<sub>plug</sub>/n<sub>c</sub> = <b>16</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Plug design potential / plug-coil peak field</td><td>&#966;<sub>i</sub> = <b>248.75 keV</b> / <b>26.49 T</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Global-UQ engineering gain (40,000 samples)</td><td>Q<sub>E</sub> = <b>1.317</b> (spread 0.14 over the bounded input ranges) · P(Q<sub>E</sub>&gt;1) = <b>1.000</b></td><td>KX-L1-A5-BU</td></tr>
+      <tr><td>Dominant UQ driver</td><td>&#946;<sub>c</sub> (rank correlation <b>0.93</b>)</td><td>KX-L1-A5-BU</td></tr>
+      <tr><td>Frozen operating gain / neutron fraction</td><td>Q<sub>E</sub> = <b>1.318</b> / f<sub>n</sub> = <b>5.44%</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Sideways-loss budget (gyro-Bohm, a &#8776; 1.6 m)</td><td>&#964;<sub>&#8869;</sub><sup>gB</sup> &#8776; <b>0.35 s</b> (vs &#964;<sub>&#8869;</sub><sup>B</sup> &#8776; 2 ms)</td><td>BU-L2-A6</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. Two distinct magnets
+    appear throughout: the mirror throat at R<sub>mc</sub>B<sub>0c</sub> and the separate 26.49 T plug coil.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The gates that come before confinement</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Previous work and the formal problem</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: interchange, ballooning, DCLC/AIC, the plug and the sideways budget</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the GPU-HPC campaign and the codes</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The MHD interchange/ballooning gate</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Velocity-space microstability: the DCLC threshold and the AIC map</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The ambipolar plug potential and global robustness</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The sideways-loss budget</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Discussion, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#beta-cap">The MHD operating-pressure gate</a></li>
+  <li><span class="fn">Figure 2</span><a href="#dclc-cap">The DCLC warm-fill threshold</a></li>
+  <li><span class="fn">Figure 3</span><a href="#aic-cap">The AIC growth-rate map</a></li>
+  <li><span class="fn">Figure 4</span><a href="#uq-cap">The plug potential and global robustness</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced first-principles solves and their verification. <b>Honest finding</b> = a real, named gate carried openly,
+  not a completed experimental measurement.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">MHD interchange/ballooning: a stabilised margin, not a low-pressure assumption
+      <small>The central-cell beta_c = 0.55 runs a factor 1.82 below the hard beta = 1 ideal limit and adjacent to the demonstrated gas-dynamic-trap value near 0.6. Interchange-unstable in isolation (a/rho_i about 144, so the finite-Larmor-radius window is only weakly open), the cell is held by a min-B anchor that supplies the good-curvature line integral and, through the same coefficient, keeps the ballooning eigenvalue positive (AG-DR-03)</small></div>
+    <div class="band"><span class="val">&#946;<sub>c</sub> 0.55 · &#215;1.82 margin</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">DCLC loss-cone mode: quenched above a monotone warm-fill threshold
+      <small>The drift-cyclotron loss-cone growth rate falls monotonically with warm fill and crosses zero near 5.9 percent, reproducing the kinetic-dispersion and PIC value of 6.25 percent (= 1/16) within model accuracy; the computed points bracket the crossing. This is a marginal threshold, so a maintained warm-ion fill is a stabilisation requirement for the plug rather than headroom (BU-L2-A5, HX-23)</small></div>
+    <div class="band"><span class="val">f<sub>w</sub> &#8805; 1/16 (5.9 to 6.25%)</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">AIC branch: bounded and fully mapped, not a surprise
+      <small>The anisotropy-driven Alfven ion-cyclotron branch is not quenched by the warm fill. Three independent 1D-hybrid PIC runs find the normalised growth rate flat at 0.037 plus or minus 0.003 across warm-fill fractions 0, 3, 6.25 and 10 percent (four of four fits, R-squared at least 0.987), consistent with linear theory (0.05 to 0.1). A bounded, characterised plug-gate whose mitigation is scoped for the demonstrated-closure programme (BU-L2-A7, AG-CX-07)</small></div>
+    <div class="band"><span class="val">&#947;/&#969;<sub>ci</sub> 0.037 &#177; 0.003 (flat)</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Ambipolar plug potential: the axial-confinement gate, carried explicitly
+      <small>Central-cell ions are confined axially by the Boltzmann plug potential e phi_c/T_e = ln(n_plug/n_c) = ln 16 = 2.77 at the design density ratio of 16, which sets the Pastukhov confinement enhancement. Holding the 16-fold ratio, which the sloshing-ion study develops, is the physical gate on axial confinement, carried openly rather than assumed (BU-L1-A1)</small></div>
+    <div class="band"><span class="val">e&#966;<sub>c</sub>/T<sub>e</sub> = ln 16 = 2.77</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Global robustness: the operating point is not fragile
+      <small>A 40,000-sample global uncertainty quantification over the density, helium-3 fraction, ion temperature, central-cell beta and mirror field returns engineering gain Q_E = 1.317 (spread 0.14 over the bounded input ranges) with P(Q_E > 1) = 1.000 and zero failed evaluations; the output means sit within a percent of the frozen design anchor (Q_E 1.318, f_n 5.44 percent). The dominant driver is beta_c (rank correlation 0.93), the quantity the MHD stabilisation protects (KX-L1-A5-BU)</small></div>
+    <div class="band"><span class="val">1.317 (spread 0.14 over the bounded input ranges) · P = 1.000</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The single controlling knob is identified
+      <small>The dominant sensitivity of the engineering gain is beta_c (rank correlation 0.93), exactly the quantity the interchange/ballooning stabilisation scheme is built to protect and the natural clamp variable for a control-barrier safety layer. A core whose stability and gain are governed by one well-understood knob is easier to certify than one with many weakly-coupled sensitivities (KX-L1-A5-BU)</small></div>
+    <div class="band"><span class="val">&#946;<sub>c</sub> drives both stability and gain</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Neutron-lean by construction
+      <small>Only f_n = 5.44 percent of the fusion power is carried by neutrons, an order of magnitude below a deuterium-tritium system, because the dominant D–³He channel delivers its energy as charged particles. The low neutron fraction is what makes the burner attractive for defence and behind-the-meter siting, and it does not relax the two gates that come before confinement (BU-L1-A1)</small></div>
+    <div class="band"><span class="val">f<sub>n</sub> 5.44% · charged-particle output</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The sideways-loss budget is carried open, not folded in
+      <small>Central-cell cross-field transport, the one loss channel not resolved by the axial balance, is bounded between the Bohm and gyro-Bohm diffusivities. At the design radius the gyro-Bohm sideways confinement time is about 0.35 s against about 2 ms in the pessimistic Bohm bound; the large scale separation rho_* about 1/144 places the sideways loss two orders of magnitude below Bohm; even so the gyro-Bohm time is about a tenth of the 3.73 s axial confinement time, so the radial channel stays open. A reduced model being finalised against the radial-transport controller (BU-L2-A6)</small></div>
+    <div class="band"><span class="val">&#964;<sub>&#8869;</sub><sup>gB</sup> &#8776; 0.35 s · &#961;<sub>*</sub> &#8776; 1/144</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two caveats on the envelope, carried openly
+      <small>The central-cell beta_c = 0.55 that drives the gain is an assumed, stabilised input rather than a fully MHD-solved equilibrium at every excursion, and the warm fill that quenches the DCLC loss-cone leaves the residual AIC branch mapped above. Both are named plug-gate caveats, not showstoppers; the stability, potential and robustness values are frozen, independently re-run register anchors</small></div>
+    <div class="band"><span class="val">&#946; input · residual AIC branch</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The gates that come before confinement</h2>
+<p class="lead">A tandem mirror confines a long, straight central-cell plasma between two high-field end plugs whose
+  sloshing-ion populations build an electrostatic potential that plugs the open ends. Its headline figure of merit is the
+  axial confinement of the central cell, but that number is physically meaningful only if two prior conditions hold.
+  First, the plasma column must not move <em>sideways</em>: a simple mirror sits in bad (unfavourable) field-line
+  curvature and is prone to the ideal interchange (flute) instability and, at finite pressure, to its ballooning
+  generalisation. Second, the mirror-confined distribution function is a loss-cone distribution, which carries free
+  energy that can drive velocity-space microinstabilities, the drift-cyclotron loss-cone (DCLC) mode and the
+  anisotropy-driven Alfven ion-cyclotron (AIC) mode, that scatter ions into the loss cone faster than collisions do.
+  Both gates come before the confinement number: an unstable column loses its shape, and an unstable distribution loses
+  its particles.</p>
+
+<p>The Kronos burner central cell runs at beta<sub>c</sub> = <strong>0.55</strong> in a B<sub>0c</sub> =
+  <strong>5.50 T</strong> field, feeds end plugs at a mirror-cell ratio R<sub>mc</sub> = <strong>4.61</strong>, holds an
+  ion temperature T<sub>i</sub> = <strong>90 keV</strong>, and delivers an engineering gain Q<sub>E</sub> =
+  <strong>1.318</strong> at a neutron fraction of only f<sub>n</sub> = <strong>5.44%</strong>. The low neutron fraction,
+  most of the fusion output emerging as charged particles that can be recovered by direct energy conversion, is what
+  makes the D–³He burner attractive for defence and behind-the-meter siting; but it does not relax the two gates above.
+  This paper states them as formal problems, solves them at the frozen operating point on a first-principles compute
+  campaign, quantifies the global robustness of the point, and closes the sideways-loss budget with an explicit
+  cross-field transport model. Every quantitative claim traces to a frozen result in the Kronos Physics De-Risking
+  Register, with serial identifiers (for example AG-DR-03) given inline so each number is auditable. The de-risking
+  programme spans the whole Kronos line, the breeder and both burners, and this paper is one central-cell slice of that
+  evidence set.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Previous work and the formal problem</h2>
+<p>The relevant physics is mature. Interchange and ballooning stability of mirror geometries follows the ideal-MHD
+  energy principle, with the classic remedy being a minimum-B (average good-curvature) anchor cell whose favourable
+  curvature stabilises the pressure-driven flute in the bad-curvature central cell. Finite-Larmor-radius (FLR) effects
+  add a further stabilising term that scales with (k<sub>&#8869;</sub>&#961;<sub>i</sub>)&sup2;, and modern axisymmetric
+  traps stabilise the flute with vortex and sheared-rotation and expander end conditions. The gas-dynamic-trap line has
+  experimentally sustained beta near 0.6 and raised the bulk electron temperature into the multi-hundred-eV range while
+  remaining MHD-stable, and the Wisconsin HTS Axisymmetric Mirror (WHAM) has taken high-temperature-superconductor
+  mirror fields to the 17 T class. In velocity space, the DCLC and loss-cone instabilities were characterised
+  theoretically in the 1960s and the stabilising role of a warm-plasma component is well established; the AIC mode
+  driven by temperature anisotropy is a classic electromagnetic instability of high-beta anisotropic plasmas. The axial
+  confinement of an electrostatically plugged central cell is set by Pastukhov-type collisional losses through the
+  ambipolar potential.</p>
+
+<p>Against this background the contribution here is fourfold. First, it gives a single, self-consistent statement of the
+  four central-cell gates, interchange, ballooning, DCLC and AIC, as governing equations and pre-registered acceptance
+  inequalities specialised to the frozen operating point. Second, it evaluates them with first-principles
+  particle-in-cell and kinetic-dispersion calculations, and reports the DCLC warm-fill threshold and the AIC growth-rate
+  map as verified, independently-reproduced numbers rather than assertions. Third, it quantifies the global robustness of
+  the operating point with a 40,000-sample Monte-Carlo uncertainty quantification, identifying beta<sub>c</sub> as the
+  dominant driver and confirming P(Q<sub>E</sub> &gt; 1) = 1.000. Fourth, it isolates central-cell cross-field (radial)
+  transport as the one loss channel deliberately held outside that envelope, and gives it an explicit gyro-Bohm
+  sideways-loss budget so the robustness result is an honest one. The DCLC/AIC map is the companion of the
+  microstability-focused study (Kronos 2.54); the plug potential is developed in the sloshing-ion study (Kronos 2.57);
+  and the end-loss budget is closed in the end-cell study (Kronos 2.59).</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: interchange, ballooning, DCLC/AIC, the plug and the sideways budget</h2>
+<p>The gates are stated as explicit equations on a paraxial description of the central cell: a straight flux bundle of
+  minor radius a threaded by an axial field B(z) that rises from the central value B<sub>0c</sub> = <strong>5.50 T</strong>
+  to a throat field B<sub>m</sub> = R<sub>mc</sub>B<sub>0c</sub> at the mirror-cell ratio R<sub>mc</sub> =
+  <strong>4.61</strong>. The magnetic-mirror ratio and the loss cone it opens are set by sin&sup2;&#952;<sub>lc</sub> =
+  1/R<sub>m</sub>, so at R<sub>mc</sub> = 4.61 the loss-cone half-angle is &#952;<sub>lc</sub> = <strong>27.8°</strong>:
+  a particle whose velocity-space pitch angle lies inside &#952;<sub>lc</sub> escapes axially. The high-field plugs (peak
+  coil field <strong>26.49 T</strong>, a distinct magnet from the breeder centrepost and engineered separately) set a
+  high effective mirror ratio for the end-plug ions and thereby the ambipolar potential.</p>
+
+<p><strong>Interchange (flute) MHD stability.</strong> The flute mode is the k<sub>&#8741;</sub> &#8594; 0 limit of the
+  ideal-MHD spectrum, in which a flux tube is displaced rigidly across the field; its stability is governed by the sign
+  of the pressure-weighted, field-line-averaged curvature. Writing the ideal potential energy &#948;W<sub>fl</sub> for
+  an interchange displacement and integrating along the field, stability (&#948;W<sub>fl</sub> &#8805; 0) requires the
+  tandem-averaged flute integral to be favourable, a sum over cells of the pressure-weighted curvature line integral
+  that must be non-positive. The central cell contributes bad curvature, while a minimum-B anchor cell contributes good
+  curvature, so the condition is a budget: the anchor must supply enough good-curvature line integral, weighted by its
+  local beta, to overcome the central cell. In isolation the central cell is interchange-unstable, with an ideal flute
+  growth rate set by the pressure gradient and the bad-curvature radius. FLR corrections can stabilise it when the
+  diamagnetic drift frequency exceeds the flute growth rate, but the Kronos central cell is long and thin, with
+  a/&#961;<sub>i</sub> &#8776; <strong>144</strong>, so the FLR parameter available to the gravest flute is small and the
+  FLR window is only weakly satisfied. The gate is therefore met not by FLR alone but by an explicit min-B anchor and
+  sloshing-ion stabilisation.</p>
+
+<p><strong>Finite-beta ballooning.</strong> At finite beta the flute generalises to the ballooning mode, in which the
+  displacement acquires parallel structure and localises on the bad-curvature side. Linearising ideal MHD about the
+  paraxial equilibrium and projecting onto a field line yields a one-dimensional ballooning eigenequation for the
+  displacement amplitude, with the smallest eigenvalue deciding stability: the configuration is ballooning-stable when
+  &#955;<sub>min</sub> &#8805; 0, and the marginal condition &#955;<sub>min</sub> = 0 defines the ballooning beta-limit.
+  Because beta<sub>c</sub> = 0.55 lies a factor <strong>1.82</strong> below the hard beta = 1 ideal limit and the min-B
+  anchor supplies good-curvature line integral through the same curvature coefficient that stabilises the flute, the
+  eigenequation returns &#955;<sub>min</sub> &gt; 0 at the operating point. Interchange and ballooning are therefore one
+  anchored-stability gate with a common margin.</p>
+
+<p><strong>Velocity-space microstability: DCLC and AIC.</strong> The mirror-confined ion distribution is depleted inside
+  the loss cone; the resulting non-monotonicity in perpendicular velocity is free energy for electrostatic and
+  electromagnetic microinstabilities, both following from the Vlasov-Maxwell kinetic dispersion relation. The DCLC mode
+  is an electrostatic branch near harmonics of the ion cyclotron frequency, driven by the loss-cone gradient; it is
+  quenched by a warm-plasma component that fills the loss cone and flattens the perpendicular gradient. Writing the ion
+  distribution as a hot loss-cone population plus a warm Maxwellian of fractional density f<sub>w</sub>, the DCLC growth
+  rate decreases monotonically and crosses zero at a threshold, so the stability gate is f<sub>w</sub> &#8805;
+  f<sub>w</sub><sup>th</sup> &#8776; 1/16 = <strong>6.25%</strong>. The AIC branch is electromagnetic, driven by the
+  temperature anisotropy A = T<sub>&#8869;</sub>/T<sub>&#8741;</sub> &gt; 1 of the plug ions and largely independent of
+  the loss-cone warm fill; at the plug parameters (A = 2.0, beta<sub>&#8741;</sub> = 1.45, T<sub>i&#8741;</sub> =
+  90 keV) its growth rate is modest and non-zero, and the warm fill does not remove it, so the resulting map is the
+  plug-gate quantified in &sect;6.</p>
+
+<p><strong>The ambipolar plug potential.</strong> Central-cell ions are confined axially not by the vacuum mirror alone
+  but by the electrostatic potential built at the plugs. With Boltzmann electrons the normalised potential follows the
+  plug-to-central density ratio, e&#966;<sub>c</sub>/T<sub>e</sub> = ln(n<sub>plug</sub>/n<sub>c</sub>), so at the design
+  ratio n<sub>plug</sub>/n<sub>c</sub> = <strong>16</strong> it is ln 16 = <strong>2.77</strong>. The resulting ion
+  confinement is of Pastukhov form, with the parallel confinement time enhanced exponentially by the confining potential;
+  the corresponding plug design potential is &#966;<sub>i</sub> = <strong>248.75 keV</strong>. Building and holding the
+  potential requires the plug-density ratio of 16, an explicit, separately-gated design constraint developed in the
+  sloshing-ion study.</p>
+
+<p><strong>Cross-field (radial) transport: the sideways-loss budget.</strong> The one loss channel the axial power
+  balance does not resolve is the cross-field transport of the central cell, which sets the sideways particle and energy
+  loss. Radial transport follows from the gyrokinetic Vlasov equation, whose saturated turbulence produces a radial heat
+  flux expressible through a cross-field heat diffusivity &#967;<sub>i</sub>. For a reduced, conservative closure the
+  diffusivity is bounded between the Bohm value and the gyro-Bohm value &#967;<sub>gB</sub> = &#961;<sub>*</sub>
+  &#967;<sub>B</sub>, with &#961;<sub>*</sub> = &#961;<sub>i</sub>/a, and the sideways confinement time is defined as
+  &#964;<sub>&#8869;</sub> = a&sup2;/&#967;<sub>i</sub>. The sideways-loss gate is that &#964;<sub>&#8869;</sub> remain
+  long compared with the axial confinement time, so adding the radial channel does not overturn the axial power balance.
+  Because &#961;<sub>*</sub> &#8776; 1/144, the gyro-Bohm estimate is two orders of magnitude below Bohm, which is the
+  physical content of the sideways-loss budget of &sect;8.</p>
+
+<p><strong>Global uncertainty quantification.</strong> The operating point is finally tested for global robustness. For
+  the map from the uncertain inputs (n<sub>e</sub>, x<sub>³He</sub>, T<sub>i</sub>, beta<sub>c</sub>, B<sub>m</sub>) to
+  an output such as Q<sub>E</sub>, a Monte-Carlo estimator gives the mean and its standard error, and the robustness
+  probability is the sample fraction with net-positive gain, P(Q<sub>E</sub> &gt; 1). The relative importance of each
+  input is ranked by its first-order Sobol index and, equivalently for a monotone response, by the input-output rank
+  correlation. These are the inequalities the results report against.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the GPU-HPC campaign and the codes</h2>
+<p>The gates were evaluated on a GPU high-performance-computing campaign, an extensive first-principles campaign
+  represented throughout by hardware class only and never by cost; no hardware model or vendor is named, and no economic
+  quantity enters the computation. Five code families produced the numbers (Table 1). Velocity-space microstability was
+  computed with electromagnetic particle-in-cell (PIC) codes cross-checked against a kinetic-dispersion solver;
+  central-cell cross-field transport with a bounce-averaged Fokker-Planck / gyrokinetic mirror solver whose
+  electromagnetic gyrokinetic conventions follow the campaign gyrokinetic setup; the MHD beta-limit and interchange
+  evaluation with the burner de-risk analytic and reduced-MHD chain; and the global UQ with the Kronos toolkit UQ driver
+  wrapped around the 0-D mirror power balance.</p>
+
+<p>The PIC calculations advance the Vlasov-Maxwell system by the standard explicit cycle: macro-particles pushed with a
+  Boris integrator, deposited to a Yee-staggered grid, and the fields advanced by a finite-difference time-domain
+  Maxwell solver, with the timestep bounded by the Courant condition and the cell size resolving the Debye length. The
+  plug runs used a 1D3V reduced-geometry hybrid model at plug-representative parameters (T<sub>i&#8741;</sub> = 90 keV,
+  A = T<sub>&#8869;</sub>/T<sub>&#8741;</sub> = 2.0, B<sub>0</sub> = 10 T, n = 16 n<sub>c</sub>,
+  beta<sub>&#8741;</sub> = 1.45), with a reduced deuteron mass matching the campaign gyrokinetic convention. Growth rates
+  were extracted by fitting the logarithm of the mode amplitude over the linear phase (modes emerge from PIC noise and
+  saturate on the expected timescale). The kinetic-dispersion branch solves the dispersion relation for the complex root
+  of the loss-cone plus warm-Maxwellian distribution directly, giving the zero-growth warm-fill threshold without a
+  nonlinear run. The global UQ draws 40,000 Latin-hypercube samples over the five inputs about the frozen anchor and
+  evaluates the Monte-Carlo estimators with a deterministic seed.</p>
+
+<p>Every gate value in this paper is a frozen, independently re-run and stamped result in the Kronos Physics De-Risking
+  Register (v8). Convergence was established by resolving the linear-growth window in the PIC runs (four of four AIC fits
+  with R-squared at least 0.987) and by the vanishing Monte-Carlo standard error at 40,000 samples with zero failed
+  evaluations. Cross-code verification is explicit: the reduced-dispersion DCLC threshold (5.9 percent) reproduces the
+  kinetic-dispersion and PIC value (6.25 percent = 1/16) within model accuracy, and the AIC growth rate is corroborated
+  by linear theory (0.05 to 0.1 of the ion cyclotron frequency). Runs are seed-deterministic and carried in the register
+  with byte-for-byte provenance under the campaign's verification-first protocol.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Codes run for this paper on the GPU high-performance-computing campaign, the gate each evaluates, and
+  the governing physics it solves. No cost figure appears anywhere; compute is reported by hardware class only.</caption>
+<thead><tr><th>Code family</th><th>Gate / quantity</th><th>Governing physics</th><th>Register serial</th></tr></thead>
+<tbody>
+  <tr><td>electromagnetic PIC</td><td>DCLC / AIC microstability</td><td>Vlasov-Maxwell kinetic dispersion</td><td>BU-L2-A5, BU-L2-A7, AG-CX-07</td></tr>
+  <tr><td>kinetic-dispersion solver</td><td>DCLC zero-growth threshold</td><td>loss-cone + warm-Maxwellian root</td><td>BU-L2-A5</td></tr>
+  <tr><td>GK-mirror / Fokker-Planck</td><td>central-cell radial transport</td><td>gyrokinetic cross-field flux</td><td>BU-L2-A6</td></tr>
+  <tr><td>reduced-MHD chain</td><td>interchange / beta-limit</td><td>flute integral + ballooning eigenproblem</td><td>AG-DR-03</td></tr>
+  <tr><td>KRONOS_TOOLKIT UQ + mirror balance</td><td>global UQ, P(Q<sub>E</sub>&gt;1)</td><td>40,000-sample Monte-Carlo</td><td>KX-L1-A5-BU</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The MHD interchange/ballooning gate</h2>
+<p>The MHD operating pressure is conservative (Figure 1). At beta<sub>c</sub> = <strong>0.55</strong> the central cell
+  runs a factor <strong>1.82</strong> below the hard beta = 1 ideal limit and adjacent to the experimentally
+  demonstrated gas-dynamic-trap value of about 0.6. On its own the central cell is interchange-unstable, being long and
+  thin (a/&#961;<sub>i</sub> &#8776; 144, so the FLR window is only weakly open), but the min-B anchor supplies the
+  good-curvature line integral and, through the same curvature coefficient, keeps the ballooning eigenvalue
+  &#955;<sub>min</sub> &gt; 0. The gate is thus met by an explicit stabilisation scheme with a 1.82-fold pressure margin,
+  not by an assumption that the pressure stays low (AG-DR-03).</p>
+
+<figure aria-labelledby="beta-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig1beta"
+         aria-label="A horizontal bar chart of normalised plasma pressure beta on an axis from 0 to 1. The central-cell operating point is 0.55, marked with a factor 1.82 margin to the hard ideal limit at beta equals 1; the demonstrated gas-dynamic-trap value near 0.6 sits just above the operating point.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The MHD operating-pressure gate: a factor 1.82 below the ideal limit</text>
+        <text x="20" y="44" class="lbl">central-cell beta_c versus demonstrated and ideal references (AG-DR-03); axis 0 to 1</text>
+        <line x1="170" y1="62" x2="170" y2="200" class="ax"/>
+        <line x1="170" y1="200" x2="700" y2="200" class="ax"/>
+        <text x="170" y="214" text-anchor="middle" class="lbl" font-size="9">0.0</text>
+        <text x="276" y="214" text-anchor="middle" class="lbl" font-size="9">0.2</text>
+        <text x="382" y="214" text-anchor="middle" class="lbl" font-size="9">0.4</text>
+        <text x="488" y="214" text-anchor="middle" class="lbl" font-size="9">0.6</text>
+        <text x="594" y="214" text-anchor="middle" class="lbl" font-size="9">0.8</text>
+        <text x="700" y="214" text-anchor="middle" class="lbl" font-size="9">1.0</text>
+        <text x="430" y="236" text-anchor="middle" class="lbl">normalised plasma pressure beta</text>
+        <!-- hard limit beta=1 -->
+        <line x1="700" y1="56" x2="700" y2="200" stroke="var(--plasma)" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="695" y="70" text-anchor="end" class="lbl" font-size="8.5" fill="#9b2f6e">hard ideal limit beta = 1</text>
+        <!-- operating beta_c = 0.55 -->
+        <rect x="170" y="80" width="291" height="30" rx="3" fill="#1e3a6a"/>
+        <text x="176" y="99" class="val" font-size="9.5" fill="#fff">central-cell operating beta_c</text>
+        <text x="469" y="99" class="val" font-size="11" fill="#1e3a6a">0.55</text>
+        <!-- GDT demonstrated ~0.6 -->
+        <rect x="170" y="120" width="318" height="30" rx="3" fill="#2f7a44"/>
+        <text x="176" y="139" class="val" font-size="9.5" fill="#fff">gas-dynamic trap (demonstrated)</text>
+        <text x="496" y="139" class="val" font-size="11" fill="#2f7a44">~0.6</text>
+        <!-- margin bracket -->
+        <line x1="461" y1="165" x2="700" y2="165" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+        <path d="M461 165 l8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <path d="M700 165 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <text x="580" y="160" text-anchor="middle" class="val" font-size="9.5" fill="#8a6a1e">margin x1.82</text>
+        <text x="430" y="186" text-anchor="middle" class="lbl" font-size="8.5">held against interchange and ballooning by a min-B anchor + sloshing ions</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="beta-cap"><b>Figure 1. The MHD operating-pressure gate.</b> The central-cell beta<sub>c</sub> =
+    <b>0.55</b> sits a factor <b>1.82</b> below the hard beta = 1 ideal limit (dashed pink) and next to the demonstrated
+    gas-dynamic-trap value near 0.6. The pressure-driven interchange and its finite-beta ballooning generalisation are
+    held by a min-B anchor and sloshing-ion stabilisation, not by an assumption that the pressure stays low. Data:
+    AG-DR-03.
+    <span class="chart-note">Alt text: a horizontal bar chart of beta from 0 to 1 with the operating point at 0.55, the
+    demonstrated gas-dynamic-trap value near 0.6, and a gold bracket marking the factor 1.82 margin to the hard ideal
+    limit at 1.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Velocity-space microstability: the DCLC threshold and the AIC map</h2>
+<p>The loss cone that opens at R<sub>mc</sub> = 4.61 has a half-angle &#952;<sub>lc</sub> = <strong>27.8°</strong>. A
+  warm-plasma fill populates the low-energy core inside the cone and flattens the perpendicular gradient that drives
+  DCLC, while the anisotropic hot ions (T<sub>&#8869;</sub>/T<sub>&#8741;</sub> = 2.0) that build the plug potential
+  remain the free-energy source for the AIC branch. The DCLC gate (Figure 2) is marginal: the reduced kinetic dispersion
+  gives a growth rate that falls monotonically with warm fill and crosses zero near <strong>5.9 percent</strong>,
+  reproducing the kinetic-dispersion and PIC result of <strong>6.25 percent = 1/16</strong> within model accuracy, with
+  the two computed points bracketing the crossing (positive at 4 percent, essentially zero at 6.25 percent). This is a
+  marginal threshold, not a comfortable margin: steeper loss-cone gradients push the required fill toward 8 to 10
+  percent. A maintained warm-ion fill is therefore a stabilisation requirement for the burner plug, and warm-fill
+  provision is a design constraint rather than headroom (BU-L2-A5, HX-23).</p>
+
+<figure aria-labelledby="dclc-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig2dclc"
+         aria-label="A line chart of the DCLC loss-cone growth rate against warm-fill fraction from 0 to 10 percent. The growth rate falls monotonically and crosses zero near 5.9 percent, close to the 6.25 percent (one-sixteenth) operating fill; a shaded band from 8 to 10 percent marks the steeper-gradient requirement.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The DCLC loss-cone mode: quenched above a 1/16 warm fill</text>
+        <text x="20" y="44" class="lbl">growth rate versus warm-fill fraction f_w (BU-L2-A5); crossing near 5.9 percent, operating fill 6.25 percent</text>
+        <!-- axes -->
+        <line x1="150" y1="70" x2="150" y2="250" class="ax"/>
+        <line x1="150" y1="180" x2="710" y2="180" class="zero"/>
+        <text x="150" y="264" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <text x="262" y="264" text-anchor="middle" class="lbl" font-size="9">2</text>
+        <text x="374" y="264" text-anchor="middle" class="lbl" font-size="9">4</text>
+        <text x="486" y="264" text-anchor="middle" class="lbl" font-size="9">6</text>
+        <text x="598" y="264" text-anchor="middle" class="lbl" font-size="9">8</text>
+        <text x="710" y="264" text-anchor="middle" class="lbl" font-size="9">10</text>
+        <text x="430" y="286" text-anchor="middle" class="lbl">warm-fill fraction f_w (percent)</text>
+        <text x="40" y="150" text-anchor="middle" class="lbl" transform="rotate(-90 40 150)">DCLC growth rate (arb.)</text>
+        <text x="150" y="150" text-anchor="end" class="lbl" font-size="8.5" dx="-4">+</text>
+        <text x="150" y="196" text-anchor="end" class="lbl" font-size="8.5" dx="-4">0</text>
+        <!-- steeper-gradient requirement band 8-10% -->
+        <rect x="598" y="70" width="112" height="110" class="bandpink"/>
+        <text x="654" y="86" text-anchor="middle" class="lbl" font-size="7.5" fill="#9b2f6e">steeper-gradient</text>
+        <text x="654" y="96" text-anchor="middle" class="lbl" font-size="7.5" fill="#9b2f6e">requirement 8 to 10%</text>
+        <!-- operating fill 6.25% line -->
+        <line x1="500" y1="70" x2="500" y2="250" stroke="var(--kfe-gold)" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <text x="505" y="82" class="lbl" font-size="8.5" fill="#8a6a1e">operating fill 6.25% = 1/16</text>
+        <!-- DCLC curve: positive at 0-4%, crossing ~5.9%, negative after -->
+        <path d="M150 96 Q300 104 374 128 Q446 152 488 180 Q520 200 710 214" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <!-- computed points -->
+        <circle cx="374" cy="128" r="4.5" fill="#1e3a6a"/>
+        <text x="374" y="120" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">+ at 4%</text>
+        <circle cx="488" cy="180" r="4.5" fill="#9b2f6e"/>
+        <text x="492" y="172" class="val" font-size="8.5" fill="#9b2f6e">0 at 6.25%</text>
+        <!-- zero crossing marker ~5.9% -->
+        <circle cx="474" cy="180" r="3.4" fill="none" stroke="#2f7a44" stroke-width="2"/>
+        <text x="452" y="202" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">zero crossing ~5.9%</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="dclc-cap"><b>Figure 2. The DCLC warm-fill threshold.</b> The growth rate (navy; shape-preserving
+    interpolation of the computed points) falls monotonically with warm fill and crosses zero near <b>5.9 percent</b>,
+    adjacent to the <b>6.25 percent = 1/16</b> operating fill (gold). The shaded band marks the steeper-gradient
+    requirement (8 to 10 percent). The two computed points bracket the crossing (positive at 4 percent, essentially zero
+    at 6.25 percent). Data: BU-L2-A5.
+    <span class="chart-note">Alt text: a line chart of the DCLC growth rate against warm-fill fraction, falling
+    monotonically through zero near 5.9 percent, with the 6.25 percent operating fill marked and a shaded 8 to 10
+    percent band.</span></figcaption>
+</figure>
+
+<p>The AIC branch is not quenched by the warm fill (Figure 3). Three independent 1D-hybrid PIC runs find the normalised
+  growth rate flat at &#947;/&#969;<sub>ci</sub> &#8776; <strong>0.037 &#177; 0.003</strong> across warm-fill fractions
+  f<sub>w</sub> = 0, 0.03, 0.0625 and 0.10, four of four fits with R-squared at least 0.987 and no monotonic reduction,
+  consistent with the anisotropy-driven scaling and with linear theory (0.05 to 0.1). AIC and DCLC share the loss-cone
+  free-energy source but are distinct channels: the warm fill closes DCLC but not AIC. The consequence is a bounded,
+  fully-mapped plug-gate, modest growth rather than a showstopper, whose mitigation (anisotropy and profile control) is
+  scoped for the demonstrated-closure programme (BU-L2-A7, AG-CX-07) and which a plug-microstability controller holds
+  inside its boundary in a PIC-in-the-loop test (Kronos 2.76).</p>
+
+<figure aria-labelledby="aic-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="fig3aic"
+         aria-label="A chart of the normalised AIC growth rate against warm-fill fraction at 0, 3, 6.25 and 10 percent. The four points are flat at about 0.037 with an error band of plus or minus 0.003, showing that warm fill does not quench the anisotropy-driven branch.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The AIC branch: mapped and bounded, flat at 0.037</text>
+        <text x="20" y="44" class="lbl">normalised growth rate gamma/omega_ci versus warm-fill fraction (BU-L2-A7, AG-CX-07); four PIC runs, R^2 &#8805; 0.987</text>
+        <line x1="150" y1="70" x2="150" y2="230" class="ax"/>
+        <line x1="150" y1="230" x2="710" y2="230" class="ax"/>
+        <text x="150" y="246" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <text x="330" y="246" text-anchor="middle" class="lbl" font-size="9">3</text>
+        <text x="510" y="246" text-anchor="middle" class="lbl" font-size="9">6.25</text>
+        <text x="690" y="246" text-anchor="middle" class="lbl" font-size="9">10</text>
+        <text x="430" y="268" text-anchor="middle" class="lbl">warm-fill fraction f_w (percent)</text>
+        <text x="46" y="150" text-anchor="middle" class="lbl" transform="rotate(-90 46 150)">gamma / omega_ci</text>
+        <!-- y gridlines 0, 0.037, 0.1 -->
+        <line x1="150" y1="200" x2="710" y2="200" class="gridline"/>
+        <text x="146" y="204" text-anchor="end" class="lbl" font-size="8.5">0.00</text>
+        <line x1="150" y1="158" x2="710" y2="158" class="gridline"/>
+        <text x="146" y="162" text-anchor="end" class="lbl" font-size="8.5">0.05</text>
+        <line x1="150" y1="116" x2="710" y2="116" class="gridline"/>
+        <text x="146" y="120" text-anchor="end" class="lbl" font-size="8.5">0.10</text>
+        <!-- linear-theory band 0.05 to 0.10 -->
+        <rect x="150" y="116" width="560" height="42" fill="#eef3ec" stroke="#bcd8c2"/>
+        <text x="690" y="132" text-anchor="end" class="lbl" font-size="8" fill="#2f6b43">linear theory 0.05 to 0.10</text>
+        <!-- flat level 0.037 with error band -->
+        <rect x="150" y="166" width="560" height="10" fill="#fdeef7" stroke="#f3c9df"/>
+        <line x1="150" y1="171" x2="710" y2="171" stroke="var(--plasma)" stroke-width="1.8"/>
+        <text x="156" y="190" class="val" font-size="9" fill="#9b2f6e">flat at 0.037 &#177; 0.003 (warm fill does not quench AIC)</text>
+        <!-- four points at 0, 3, 6.25, 10% -->
+        <circle cx="150" cy="171" r="5" fill="#1e3a6a"/>
+        <circle cx="330" cy="169" r="5" fill="#1e3a6a"/>
+        <circle cx="510" cy="172" r="5" fill="#1e3a6a"/>
+        <circle cx="690" cy="170" r="5" fill="#1e3a6a"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="aic-cap"><b>Figure 3. The AIC growth-rate map.</b> The normalised growth rate is flat at
+    &#947;/&#969;<sub>ci</sub> &#8776; <b>0.037 &#177; 0.003</b> across warm-fill fractions 0 to 10 percent (four PIC
+    runs, R-squared at least 0.987); the warm fill does not quench the anisotropy-driven branch, which sits at the low
+    end of the linear-theory range (0.05 to 0.10). A bounded, characterised plug-gate rather than a surprise. Data:
+    BU-L2-A7, AG-CX-07.
+    <span class="chart-note">Alt text: four flat data points at about 0.037 with a plus-or-minus-0.003 band across
+    warm-fill fractions 0, 3, 6.25 and 10 percent, below the 0.05 to 0.10 linear-theory band.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The ambipolar plug potential and global robustness</h2>
+<p>The plug potential follows the density ratio through the Boltzmann closure (Figure 4, left): at the design ratio
+  n<sub>plug</sub>/n<sub>c</sub> = <strong>16</strong> the normalised potential is e&#966;<sub>c</sub>/T<sub>e</sub> =
+  ln 16 = <strong>2.77</strong>, which sets the Pastukhov confinement enhancement and corresponds to a plug design
+  potential &#966;<sub>i</sub> = <strong>248.75 keV</strong>. Holding the 16-fold ratio is thus the physical gate on
+  axial confinement, carried explicitly and controlled by the density-gate loop. The operating point is then not fragile.
+  The 40,000-sample global UQ over (n<sub>e</sub>, x<sub>³He</sub>, T<sub>i</sub>, beta<sub>c</sub>, B<sub>m</sub>)
+  returns Q<sub>E</sub> = <strong>1.317 (spread 0.14 over the bounded input ranges)</strong> with <strong>P(Q<sub>E</sub> &gt; 1) = 1.000</strong> and
+  zero failed evaluations; the output means (fusion power 4295 MW, neutron power 231.6 MW, neutron fraction 5.39
+  percent, plug potential 246.0 keV) sit within a percent of the frozen design anchor (Q<sub>E</sub> 1.318, f<sub>n</sub>
+  5.44 percent, &#966;<sub>i</sub> 248.75 keV, P<sub>n</sub> 233.95 MW). The dominant sensitivity is to beta<sub>c</sub>
+  (rank correlation <strong>0.93</strong>), precisely the quantity the MHD stabilisation scheme of &sect;5 protects, so
+  the physics that keeps the core stable is also the physics that sets its gain (KX-L1-A5-BU).</p>
+
+<figure aria-labelledby="uq-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig4uq"
+         aria-label="Two panels. Left: the Boltzmann ambipolar plug potential, normalised potential equals the natural logarithm of the plug density ratio, reaching 2.77 at the design ratio of 16. Right: the 40,000-sample global uncertainty quantification of the engineering gain, a distribution centred at 1.317 with spread 0.14, entirely above the net-gain threshold at 1, so the probability of net gain is one, and the dominant driver is the central-cell beta with rank correlation 0.93.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- LEFT: ambipolar potential -->
+        <text x="20" y="26" class="val" font-size="12">The ambipolar plug potential</text>
+        <text x="20" y="42" class="lbl" font-size="9.5">e phi_c/T_e = ln(n_plug/n_c) (BU-L1-A1)</text>
+        <line x1="60" y1="70" x2="60" y2="240" class="ax"/>
+        <line x1="60" y1="240" x2="330" y2="240" class="ax"/>
+        <text x="60" y="254" text-anchor="middle" class="lbl" font-size="8.5">1</text>
+        <text x="195" y="254" text-anchor="middle" class="lbl" font-size="8.5">8</text>
+        <text x="330" y="254" text-anchor="middle" class="lbl" font-size="8.5">16</text>
+        <text x="195" y="276" text-anchor="middle" class="lbl" font-size="9">plug density ratio n_plug/n_c</text>
+        <text x="30" y="155" text-anchor="middle" class="lbl" font-size="9" transform="rotate(-90 30 155)">e phi_c / T_e</text>
+        <!-- log curve from (1,0) to (16, 2.77) scaled: y top=2.77 at 90, 0 at 240 -->
+        <path d="M60 240 Q130 150 195 118 Q270 92 330 90" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <line x1="330" y1="90" x2="60" y2="90" class="limline"/>
+        <circle cx="330" cy="90" r="5" fill="#9b2f6e"/>
+        <text x="324" y="106" text-anchor="end" class="val" font-size="10" fill="#9b2f6e">ln 16 = 2.77</text>
+        <text x="200" y="208" class="lbl" font-size="8.5">phi_i = 248.75 keV at the design ratio</text>
+        <!-- RIGHT: UQ distribution -->
+        <text x="410" y="26" class="val" font-size="12">Global-UQ engineering gain</text>
+        <text x="410" y="42" class="lbl" font-size="9.5">40,000 samples; P(Q_E &gt; 1) = 1.000, 0 failed (KX-L1-A5-BU)</text>
+        <line x1="430" y1="70" x2="430" y2="240" class="ax"/>
+        <line x1="430" y1="240" x2="740" y2="240" class="ax"/>
+        <text x="430" y="254" text-anchor="middle" class="lbl" font-size="8.5">1.0</text>
+        <text x="508" y="254" text-anchor="middle" class="lbl" font-size="8.5">1.1</text>
+        <text x="586" y="254" text-anchor="middle" class="lbl" font-size="8.5">1.3</text>
+        <text x="664" y="254" text-anchor="middle" class="lbl" font-size="8.5">1.5</text>
+        <text x="585" y="276" text-anchor="middle" class="lbl" font-size="9">engineering gain Q_E</text>
+        <!-- net-gain threshold at Q_E=1 -->
+        <line x1="430" y1="70" x2="430" y2="240" stroke="var(--plasma)" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="436" y="82" class="lbl" font-size="8" fill="#9b2f6e">net-gain threshold Q_E = 1</text>
+        <!-- distribution bell centred ~1.317 (x=586), spread 0.14 -->
+        <path d="M470 240 Q520 236 548 210 Q575 150 586 112 Q597 150 624 210 Q652 236 700 240 Z" fill="#dbe4f1" stroke="#1e3a6a" stroke-width="1.6"/>
+        <line x1="586" y1="112" x2="586" y2="240" stroke="#1e3a6a" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <text x="586" y="104" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">1.317 (spread 0.14)</text>
+        <text x="612" y="170" class="lbl" font-size="8.5">design 1.318</text>
+        <text x="470" y="150" class="lbl" font-size="8" fill="#2f6b43">dominant driver</text>
+        <text x="470" y="162" class="val" font-size="9" fill="#2f6b43">beta_c (corr 0.93)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="uq-cap"><b>Figure 4. The plug potential and global robustness.</b> <em>Left:</em> the Boltzmann
+    ambipolar plug potential e&#966;<sub>c</sub>/T<sub>e</sub> = ln(n<sub>plug</sub>/n<sub>c</sub>) reaches <b>2.77</b> at
+    the design ratio of <b>16</b> (plug design potential &#966;<sub>i</sub> = 248.75 keV). <em>Right:</em> the
+    40,000-sample global UQ of the engineering gain is centred at <b>1.317 (spread 0.14 over the bounded input ranges)</b>, entirely above the net-gain
+    threshold, so P(Q<sub>E</sub> &gt; 1) = <b>1.000</b> with zero failed evaluations; the dominant driver is
+    beta<sub>c</sub> (rank correlation 0.93), the quantity the stabilisation scheme protects. Data: BU-L1-A1,
+    KX-L1-A5-BU.
+    <span class="chart-note">Alt text: left, a logarithmic curve of the normalised plug potential reaching 2.77 at a
+    density ratio of 16; right, a gain distribution centred at 1.317 with spread 0.14, wholly above the Q_E equals 1
+    threshold, dominant driver beta_c at correlation 0.93.</span></figcaption>
+</figure>
+
+<p>The full public gate roster for the central cell follows. Every row is a frozen gate; the serials resolve in the
+  Physics De-Risking Register. The deferred rows are the carried-open channels named in &sect;9.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the central-cell gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="mhd interchange ballooning" data-value="0.55" data-basis="reduced-mhd chain" data-code="mhd" data-serial="AG-DR-03"><td>MHD interchange/ballooning gate</td><td>&#946;<sub>c</sub> 0.55 (&#215;1.82 below &#946; = 1); &#955;<sub>min</sub> &gt; 0</td><td>min-B anchor + sloshing supply the good-curvature line integral</td><td>reduced-MHD</td><td>AG-DR-03</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="dclc warm-fill threshold" data-value="6.25" data-basis="kinetic dispersion + pic" data-code="pic" data-serial="BU-L2-A5"><td>DCLC warm-fill threshold</td><td>f<sub>w</sub> &#8805; 5.9 to 6.25% (= 1/16); marginal</td><td>growth rate falls monotonically, crosses zero near 5.9%; PIC value 6.25%</td><td>PIC + dispersion</td><td>BU-L2-A5</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="aic growth-rate map" data-value="0.037" data-basis="three independent pic runs" data-code="pic" data-serial="BU-L2-A7"><td>AIC growth-rate map</td><td>&#947;/&#969;<sub>ci</sub> 0.037 &#177; 0.003 (flat, 0 to 10% warm fill)</td><td>four of four fits R&sup2; &#8805; 0.987; warm fill does not quench AIC</td><td>PIC (WarpX-class)</td><td>BU-L2-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="ambipolar plug potential" data-value="2.77" data-basis="boltzmann closure" data-code="toolkit" data-serial="BU-L1-A1"><td>Ambipolar plug potential</td><td>e&#966;<sub>c</sub>/T<sub>e</sub> = ln 16 = 2.77; &#966;<sub>i</sub> 248.75 keV</td><td>Boltzmann electrons; plug density ratio 16 held as the axial-confinement gate</td><td>KRONOS_TOOLKIT</td><td>BU-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="global uncertainty quantification" data-value="1.317" data-basis="40,000-sample uq" data-code="salib" data-serial="KX-L1-A5-BU"><td>Global uncertainty quantification</td><td>Q<sub>E</sub> 1.317 (spread 0.14 over the bounded input ranges) · P(Q<sub>E</sub>&gt;1) = 1.000 · 0 failed</td><td>correlated draw of density, ³He fraction, T<sub>i</sub>, &#946; and mirror field</td><td>evaluator ensemble</td><td>KX-L1-A5-BU</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="dominant driver" data-value="0.93" data-basis="rank correlation" data-code="salib" data-serial="KX-L1-A5-BU"><td>Dominant UQ driver</td><td>&#946;<sub>c</sub> (rank correlation 0.93)</td><td>the quantity the MHD stabilisation protects; the single controlling knob</td><td>SALib</td><td>KX-L1-A5-BU</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="loss-cone geometry" data-value="27.8" data-basis="mirror-cell ratio" data-code="toolkit" data-serial="KX-L1-A18-BU"><td>Loss-cone geometry</td><td>&#952;<sub>lc</sub> 27.8° (sin&sup2;&#952;<sub>lc</sub> = 1/R<sub>mc</sub>); R<sub>mc</sub> 4.61, B<sub>0c</sub> 5.50 T</td><td>derived from the central-cell field and mirror-cell ratio</td><td>KRONOS_TOOLKIT</td><td>KX-L1-A18-BU</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="central-cell radial transport" data-value="0.35" data-basis="gyro-bohm reduced model" data-code="gk" data-serial="BU-L2-A6"><td>Central-cell radial transport (sideways-loss budget)</td><td>&#964;<sub>&#8869;</sub><sup>gB</sup> &#8776; 0.35 s at a &#8776; 1.6 m; &#961;<sub>*</sub> &#8776; 1/144</td><td>reduced gyro-Bohm/Bohm bracket, being finalised against the radial-transport controller</td><td>GK-mirror</td><td>BU-L2-A6</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="residual aic branch" data-value="AIC" data-basis="after warm-fill" data-code="pic" data-serial="BU-L2-A7"><td>Residual AIC branch (mitigation)</td><td>a plug-gate caveat, not a showstopper</td><td>warm fill closes DCLC but not AIC; mitigation scoped for the demonstrated-closure programme</td><td>PIC (WarpX-class)</td><td>BU-L2-A7</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="central-cell beta equilibrium" data-value="0.55" data-basis="assumed stabilised input" data-code="mhd" data-serial="AG-DR-03"><td>Central-cell beta (full equilibrium)</td><td>&#946;<sub>c</sub> 0.55 is a stabilised input</td><td>held by the anchor, not a fully MHD-solved equilibrium at every excursion</td><td>reduced-MHD</td><td>AG-DR-03</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the carried-open
+  sideways channel and the two secondary caveats, named openly.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The sideways-loss budget</h2>
+<p>The one loss channel deliberately held outside the UQ is central-cell cross-field transport. Evaluating the transport
+  closure at the design parameters (T<sub>i</sub> = 90 keV, B<sub>0c</sub> = 5.50 T, real deuteron mass) gives a thermal
+  gyroradius &#961;<sub>i</sub> &#8776; 1.11 cm and a Bohm diffusivity near 1.0 &#215; 10&sup3; m&sup2; s&#8315;&sup1;, so
+  at the design minor radius a = 144 &#961;<sub>i</sub> &#8776; <strong>1.60 m</strong> the sideways confinement time is
+  &#964;<sub>&#8869;</sub><sup>gB</sup> &#8776; <strong>0.35 s</strong> in the gyro-Bohm estimate against
+  &#964;<sub>&#8869;</sub><sup>B</sup> &#8776; <strong>2 ms</strong> in the Bohm estimate (Table 2). The large scale
+  separation &#961;<sub>*</sub> = &#961;<sub>i</sub>/a &#8776; <strong>1/144</strong> therefore places the sideways loss
+  two orders of magnitude below the pessimistic Bohm bound. Against the gate of &sect;3, however, even the gyro-Bohm time is about a tenth of the <strong>3.73 s</strong> plugged axial confinement time of the design point, and the Bohm bound is about two thousand times shorter, so on this reduced closure the radial channel is not subdominant: it is a potentially dominant loss that remains open. This is a reduced model, still being finalised against the central-cell radial-transport controller (BU-L2-A6); it is carried separately rather than folded into the headline gain, so the P(Q<sub>E</sub> &gt; 1) = 1.000 result describes the axial and stability envelope only, and closing the radial channel is a condition on that result.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> The cross-field (sideways) transport budget (BU-L2-A6). The sideways confinement time
+  &#964;<sub>&#8869;</sub> = a&sup2;/&#967; is bounded between the pessimistic Bohm diffusivity and the gyro-Bohm
+  diffusivity &#967;<sub>gB</sub> = &#961;<sub>*</sub> &#967;<sub>B</sub>; the large scale separation opens a two-order gap between the bounds, and both sit below the 3.73 s axial confinement time.</caption>
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th></tr></thead>
+<tbody>
+  <tr><td>central-cell ion temperature</td><td>T<sub>i</sub></td><td>90 keV</td></tr>
+  <tr><td>central-cell field</td><td>B<sub>0c</sub></td><td>5.50 T</td></tr>
+  <tr><td>thermal ion gyroradius</td><td>&#961;<sub>i</sub></td><td>&#8776; 1.11 cm</td></tr>
+  <tr><td>design minor radius</td><td>a = 144 &#961;<sub>i</sub></td><td>&#8776; 1.60 m</td></tr>
+  <tr><td>normalised gyroradius</td><td>&#961;<sub>*</sub> = &#961;<sub>i</sub>/a</td><td>&#8776; 1/144</td></tr>
+  <tr><td>Bohm sideways confinement time</td><td>&#964;<sub>&#8869;</sub><sup>B</sup></td><td>&#8776; 2 ms (pessimistic bound)</td></tr>
+  <tr><td>gyro-Bohm sideways confinement time</td><td>&#964;<sub>&#8869;</sub><sup>gB</sup></td><td>&#8776; 0.35 s (gyro-Bohm bound; axial 3.73 s)</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Discussion, the honest gate, and conclusion</h2>
+<p>Each gate lands where the demonstrated mirror-physics record says it should. The MHD operating pressure
+  beta<sub>c</sub> = 0.55 is below the gas-dynamic-trap value near 0.6 that has been sustained MHD-stably in experiment,
+  and a factor 1.82 below the hard ideal limit, a margin rather than a frontier. The mirror-throat field (about 17 T) is
+  the class demonstrated by the WHAM high-temperature-superconductor mirror, and the plug-coil peak field of 26.49 T is
+  engineered separately with its own quench margin. The DCLC warm-fill threshold of 1/16 = 6.25 percent is consistent
+  with the long-standing result that a small warm-plasma fraction stabilises the loss-cone mode; the value of the present
+  calculation is that it labels this fraction a marginal requirement rather than assuming it. The AIC growth rate near
+  0.037 sits at the low end of the classic anisotropy-driven range, and its flatness in warm fill is the physically
+  expected signature of an electromagnetic branch that does not draw on the loss-cone electrostatic drive.</p>
+
+<p>The global UQ points at beta<sub>c</sub> as the dominant driver of the engineering gain (correlation 0.93). This is a
+  convenient coincidence of physics and control: beta<sub>c</sub> is exactly the quantity the interchange/ballooning
+  stabilisation scheme of &sect;5 is built to protect, and it is the natural clamp variable for a control-barrier safety
+  layer. A core whose stability and gain are governed by one well-understood knob is easier to certify than one with many
+  weakly-coupled sensitivities. The gyro-Bohm and Bohm bracket of &sect;8 is deliberately conservative: it does not claim
+  a converged turbulent flux but bounds it, and the two-order-of-magnitude gap, opened by the large scale separation
+  rho<sub>*</sub> &#8776; 1/144, brackets the radial flux while the radial channel is finalised.
+  Because the long, thin geometry that weakens FLR stabilisation is the same geometry that makes rho<sub>*</sub> small,
+  the feature that costs in MHD buys in transport: the anchor pays the MHD bill, the aspect ratio pays the transport one.</p>
+
+<p>The honest gate is carried plainly. One item is open by design: the central-cell radial (cross-field) transport model
+  is a reduced gyro-Bohm/Bohm closure, not a converged nonlinear turbulence calculation, and it is deliberately excluded
+  from the global UQ (which held the plug-density ratio fixed and excluded radial transport). It is being finalised
+  against the central-cell radial-transport controller (BU-L2-A6), so the robustness result quoted here is the
+  axial/stability envelope, with radial transport reported separately once the nonlinear flux converges. Two secondary
+  caveats follow the same line: the central-cell beta<sub>c</sub> = 0.55 that drives the gain is a stabilised input held
+  by the anchor rather than a fully MHD-solved equilibrium at every excursion, and the warm fill that stabilises the
+  DCLC loss-cone leaves the residual AIC branch mapped in &sect;6, a plug-gate caveat rather than a showstopper. Stating
+  these openly is the intended posture: the sideways channel is an explicit, separately-gated quantity, not an
+  assumption buried in the headline number.</p>
+
+<p>The Kronos D–³He tandem-mirror burner central cell clears its two gates that come before confinement, at the frozen
+  operating point. In MHD, beta<sub>c</sub> = <strong>0.55</strong> runs a factor 1.82 below the hard beta = 1 limit and
+  is held against interchange and ballooning by a min-B anchor and sloshing-ion stabilisation, the same anchored
+  good-curvature term entering both the flute integral and the ballooning eigenproblem. In velocity space, the DCLC
+  loss-cone mode is quenched above a monotone warm-fill threshold near <strong>5.9 to 6.25 percent</strong> (= 1/16), and
+  the anisotropy-driven AIC branch is mapped flat at &#947;/&#969;<sub>ci</sub> &#8776; <strong>0.037 &#177; 0.003</strong>
+  across 0 to 10 percent warm fill, a bounded, characterised plug-gate rather than a surprise. A 40,000-sample global UQ
+  returns Q<sub>E</sub> = <strong>1.317 (spread 0.14 over the bounded input ranges)</strong> with P(Q<sub>E</sub> &gt; 1) = <strong>1.000</strong> and
+  zero failed evaluations, dominated by beta<sub>c</sub>, the quantity the stabilisation scheme protects. The one loss
+  channel held outside that envelope, central-cell cross-field transport, is carried as an explicit, gyro-Bohm-bounded
+  item. The core is MHD- and microstability-sound, with a quantified margin and an honest, separately-closed
+  sideways-loss budget. No net-electricity claim is made for the breeder, which is a separate machine with a fuel
+  mission; the economics of either machine is reported separately and is not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html">The Aegis Forward-Base Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24899190" title="DOI">DOI</a><span class="d">Pillar · Burner (Aegis) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-004-metrovolt-burner/the-metrovolt-data-center-burner-direct-dc-campus-power.html">The MetroVolt Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546743" title="DOI">DOI</a><span class="d">Pillar · Burner (MetroVolt) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-064-sloshing-ion-ambipolar-potential-formation-in-a-d-he-ta/sloshing-ion-ambipolar-potential-formation-in-a-d-3he-tandem.html">Sloshing-Ion Ambipolar-Potential Formation in a D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546875" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-066-end-cell-expander-and-halo-physics-in-a-d-3he-tandem-mi/end-cell-expander-and-halo-physics-in-a-d-3he-tandem-mirror.html">End-Cell, Expander, and Halo Physics in a D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546878" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-067-tandem-mirror-end-cell-and-plug-alternatives-for-a-d-he/tandem-mirror-end-cell-and-plug-alternatives-for-a-d-3he-burner.html">Tandem-Mirror End-Cell and Plug Alternatives for a D–³He Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546881" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-068-recirculation-resolved-q-e-closure-in-a-d-he-tandem-mir/recirculation-resolved-q-e-closure-in-a-d-3he-tandem-mirror.html">Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546884" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the central-cell transport and MHD-stability gates at the centre, linking to the de-risking register, the Aegis forward-base burner, the DCLC loss-cone microstability study, the sloshing-ion ambipolar potential, the end-cell expander physics, and the global sensitivity and uncertainty quantification.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f7efdb" stroke="#e6d4a6"/><text x="180" y="14" class="lbl">Aegis</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="40" y="76" class="lbl">DCLC</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="76" class="lbl">plug &#966;</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">UQ</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="132" font-size="8" fill="var(--kfe-gold)">central-cell gates</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the burner central-cell case:</b> this paper certifies the two gates that come before
+  confinement for the D–³He tandem-mirror burner, the sideways MHD stability of the central cell and the velocity-space
+  microstability of its loss-cone distribution, and bounds the cross-field transport. Its gate serials resolve in the
+  register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the machine whose central cell these gates certify is the Aegis burner; the DCLC/AIC
+  microstability companion is <a href="../KFE-061-dclc-loss-cone-microstability/velocity-space-microstability-at-the-dclc-knee-warm-fill.html"><i>Velocity-Space Microstability at the DCLC Knee</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546872" title="DOI">DOI</a>; the self-consistent plug-potential formation is the sloshing-ion study;
+  the residual flute drive and end-loss budget are closed in the end-cell study (<a href="../KFE-066-end-cell-expander-and-halo-physics-in-a-d-3he-tandem-mi/end-cell-expander-and-halo-physics-in-a-d-3he-tandem-mirror.html"><i>End-Cell Expander and Halo Physics</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546878" title="DOI">DOI</a>); the high-field plug magnet is
+  the 26.49 T plug-coil study; the operating-window map these gates underpin is the design-space study
+  (<a href="../KFE-059-tandem-mirror-design-space-mapping-for-a-d-he-burner-0-/tandem-mirror-design-space-mapping-for-a-d-3he-burner-0-d-power.html"><i>Tandem-Mirror Design-Space Mapping</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546870" title="DOI">DOI</a>); and the cross-machine uncertainty analysis this is the central-cell slice of is <a href="../KFE-095-global-sensitivity-and-uncertainty-quantification-acros/global-sensitivity-and-uncertainty-quantification-across-the.html"><i>Global Sensitivity and Uncertainty Quantification</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546932" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">AG-DR-03 · interchange / ballooning</span>
+  <span class="gatechip">BU-L2-A5 · DCLC warm-fill threshold</span>
+  <span class="gatechip">BU-L2-A7 · AIC map</span>
+  <span class="gatechip">AG-CX-07 · AIC cross-check</span>
+  <span class="gatechip">BU-L2-A6 · central-cell radial transport</span>
+  <span class="gatechip">KX-L1-A5-BU · 40,000-sample UQ</span>
+  <span class="gatechip">KX-L1-A18-BU · loss-cone geometry</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The velocity-space microstability (the DCLC and AIC branches) comes from electromagnetic particle-in-cell codes,
+    cross-checked against a kinetic-dispersion solver that returns the DCLC zero-growth warm-fill threshold directly. The
+    central-cell cross-field transport comes from a bounce-averaged Fokker-Planck / gyrokinetic mirror solver whose
+    electromagnetic conventions follow the campaign gyrokinetic setup. The MHD beta-limit and interchange evaluation come
+    from the burner de-risk analytic and reduced-MHD chain, and the global robustness from the Kronos toolkit UQ driver
+    wrapped around the 0-D mirror power balance and run as an embarrassingly parallel 40,000-sample ensemble. The heavy
+    PIC scans and gyrokinetic transport ran on a GPU high-performance-computing campaign; no hardware model or vendor is
+    named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">electromagnetic PIC (DCLC / AIC)</span>
+    <span class="codechip">kinetic-dispersion solver (warm-fill threshold)</span>
+    <span class="codechip">GK-mirror / Fokker-Planck (radial transport)</span>
+    <span class="codechip">reduced-MHD chain (interchange / beta-limit)</span>
+    <span class="codechip">40,000-sample UQ ensemble</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546876">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546876">10.5281/zenodo.24546876</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-065_package/</code>: the frozen public anchors, the MHD beta gate, the DCLC warm-fill threshold, the AIC
+    growth-rate map, the ambipolar potential and global-UQ gain, the sideways-loss budget and the central-cell gate
+    roster as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen stability, potential and robustness anchors, each
+    carrying its gate serial, verified against the public canon freeze before publication. Codes: electromagnetic
+    particle-in-cell for the DCLC and AIC microstability (DCLC threshold 6.25 percent = 1/16, AIC growth rate flat at
+    0.037 &#177; 0.003), a kinetic-dispersion solver returning the DCLC zero-growth threshold (5.9 percent), a reduced-MHD
+    chain for the interchange and ballooning gate (beta<sub>c</sub> 0.55, a factor 1.82 below beta = 1, held by a min-B
+    anchor), a bounce-averaged Fokker-Planck / gyrokinetic mirror solver for the central-cell radial transport
+    (&#964;<sub>&#8869;</sub><sup>gB</sup> &#8776; 0.35 s, &#961;<sub>*</sub> &#8776; 1/144), and the KRONOS_TOOLKIT UQ
+    driver on the 0-D mirror balance (Q<sub>E</sub> 1.317 (spread 0.14 over the bounded input ranges), P(Q<sub>E</sub>&gt;1) 1.000, dominant driver
+    beta<sub>c</sub> at rank correlation 0.93). The heavy PIC and gyrokinetic solves ran on a GPU
+    high-performance-computing campaign, with no hardware model or vendor named and no economic quantity anywhere in the
+    campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-065_package/KFE-065_PROVENANCE.md</code> and <code>KFE-065_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. R. J. Weggel and C. F. Weggel contributed high-field magnet design and engineering expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546876">10.5281/zenodo.24546876</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_58_2026,
+  author    = {Ford, P. I. and Weggel, R. J. and Weggel, C. F.},
+  title     = {{Central-Cell Radial Transport and Interchange/Ballooning MHD
+               Stability in a D--3He Tandem-Mirror Burner: The Sideways-Loss
+               and Stability Gates}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546876},
+  url       = {https://doi.org/10.5281/zenodo.24546876},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Weggel, R. J.
+AU  - Weggel, C. F.
+TI  - Central-Cell Radial Transport and Interchange/Ballooning MHD Stability
+      in a D-3He Tandem-Mirror Burner: The Sideways-Loss and Stability Gates
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546876
+UR  - https://doi.org/10.5281/zenodo.24546876
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Central-Cell Radial Transport and Interchange/Ballooning MHD Stability
+  in a D-3He Tandem-Mirror Burner: The Sideways-Loss and Stability Gates"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Weggel"
+    given-names: "R. J."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0009-0006-6896-3323"
+  - family-names: "Weggel"
+    given-names: "C. F."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0009-0009-1490-8785"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546876"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Aegis Forward-Base Burner: Q_E Closure, Plug Requirement, and Mirror Confinement in an Islanded Low-Neutron D–3He Tandem Mirror.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24899190">10.5281/zenodo.24899190</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Velocity-Space Microstability at the DCLC Knee: Warm-Fill Requirements and Residual AIC Activity in a D–³He Tandem-Mirror Burner.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546872">10.5281/zenodo.24546872</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Sloshing-Ion Ambipolar-Potential Formation in a D–³He Tandem-Mirror Burner: The Density-Ratio–Potential Pareto and Non-Maxwellian Tail Control.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546875">10.5281/zenodo.24546875</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>End-Cell, Expander, and Halo Physics in a D–³He Tandem-Mirror Burner: The Mirror Ends That Set the Loss Budget.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546878">10.5281/zenodo.24546878</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Engineering the 26.49 T Plug Coil of a D–³He Tandem-Mirror Burner: Three-Dimensional Structural FEA, No-Insulation REBCO Quench Margin and Throat-Conductor Stress.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546820">10.5281/zenodo.24546820</a>.</li>
+  <li>P. I. Ford. <i>Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Global Sensitivity and Uncertainty Quantification across the Breeder and Burner Design Planes: A 40,000-Sample Monte-Carlo Ranking of the Frozen Anchors.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546932">10.5281/zenodo.24546932</a>.</li>
+  <li>M. N. Rosenbluth and R. F. Post. High-frequency electrostatic plasma instability inherent to loss-cone particle distributions. <i>Phys. Fluids</i> <b>8</b> 547 (1965). DOI <a href="https://doi.org/10.1063/1.1761269">10.1063/1.1761269</a>.</li>
+  <li>R. F. Post and M. N. Rosenbluth. Electrostatic instabilities in finite mirror-confined plasmas. <i>Phys. Fluids</i> <b>9</b> 730 (1966). DOI <a href="https://doi.org/10.1063/1.1761740">10.1063/1.1761740</a>.</li>
+  <li>D. E. Baldwin. End-loss processes from a mirror machine. <i>Rev. Mod. Phys.</i> <b>49</b> 317 (1977). DOI <a href="https://doi.org/10.1103/RevModPhys.49.317">10.1103/RevModPhys.49.317</a>.</li>
+  <li>R. C. Davidson and J. M. Ogden. Electromagnetic ion-cyclotron instability driven by ion energy anisotropy in high-beta plasmas. <i>Phys. Fluids</i> <b>18</b> 1045 (1975). DOI <a href="https://doi.org/10.1063/1.861253">10.1063/1.861253</a>.</li>
+  <li>S. P. Gary. <i>Theory of Space Plasma Microinstabilities.</i> Cambridge University Press (1993). DOI <a href="https://doi.org/10.1017/CBO9780511551512">10.1017/CBO9780511551512</a>.</li>
+  <li>J. P. Freidberg. <i>Ideal MHD.</i> Cambridge University Press (2014). DOI <a href="https://doi.org/10.1017/CBO9780511795046">10.1017/CBO9780511795046</a>.</li>
+  <li>J. Kesner. Interchange stability of a tandem-mirror central cell. <i>Nucl. Fusion</i> <b>20</b> 557 (1980). DOI <a href="https://doi.org/10.1088/0029-5515/20/5/005">10.1088/0029-5515/20/5/005</a>.</li>
+  <li>W. M. Tang, L. D. Pearlstein and H. L. Berk. Finite-Larmor-radius stabilization of the interchange mode. <i>Phys. Fluids</i> <b>15</b> 1153 (1972). DOI <a href="https://doi.org/10.1063/1.1694041">10.1063/1.1694041</a>.</li>
+  <li>A. A. Ivanov and V. V. Prikhodko. Gas-dynamic trap: experimental results and future prospects. <i>Phys. Usp.</i> <b>60</b> 509 (2017). DOI <a href="https://doi.org/10.3367/UFNe.2016.09.037967">10.3367/UFNe.2016.09.037967</a>.</li>
+  <li>P. A. Bagryansky et al. Threefold increase of the bulk electron temperature of plasma discharges in a magnetic mirror device. <i>Phys. Rev. Lett.</i> <b>114</b> 205001 (2015). DOI <a href="https://doi.org/10.1103/PhysRevLett.114.205001">10.1103/PhysRevLett.114.205001</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023). DOI <a href="https://doi.org/10.1017/S0022377823000806">10.1017/S0022377823000806</a>.</li>
+  <li>V. P. Pastukhov. Collisional losses of electrons from an adiabatic trap in a plasma with a positive potential. <i>Nucl. Fusion</i> <b>14</b> 3 (1974). DOI <a href="https://doi.org/10.1088/0029-5515/14/1/001">10.1088/0029-5515/14/1/001</a>.</li>
+  <li>R. H. Cohen, M. E. Rensink, T. A. Cutler and A. A. Mirin. Collisional loss of electrostatically confined species in a magnetic mirror. <i>Nucl. Fusion</i> <b>18</b> 1229 (1978). DOI <a href="https://doi.org/10.1088/0029-5515/18/9/004">10.1088/0029-5515/18/9/004</a>.</li>
+  <li>J. Candy, E. A. Belli and R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas. <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>J. Derouillat et al. Smilei: a collaborative, open-source, multi-purpose particle-in-cell code for plasma simulation. <i>Comput. Phys. Commun.</i> <b>222</b> 351 (2018). DOI <a href="https://doi.org/10.1016/j.cpc.2017.09.024">10.1016/j.cpc.2017.09.024</a>.</li>
+  <li>P. Astfalk and F. Jenko. LEOPARD: a grid-based dispersion-relation solver for arbitrary gyrotropic distributions. <i>J. Geophys. Res. Space Physics</i> <b>122</b> 89 (2017). DOI <a href="https://doi.org/10.1002/2016JA023522">10.1002/2016JA023522</a>.</li>
+  <li>I. M. Sobol'. Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates. <i>Math. Comput. Simul.</i> <b>55</b> 271 (2001). DOI <a href="https://doi.org/10.1016/S0378-4754(00)00270-6">10.1016/S0378-4754(00)00270-6</a>.</li>
+  <li>T. K. Fowler, R. W. Moir and T. C. Simonen. A new simpler path to fusion energy. <i>Nucl. Fusion</i> <b>57</b> 056014 (2017). DOI <a href="https://doi.org/10.1088/1741-4326/aa5e54">10.1088/1741-4326/aa5e54</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546876">10.5281/zenodo.24546876</a></li>
+    <li><b>PDF:</b> <a href="central-cell-radial-transport-and-interchange-ballooning-mhd.pdf">central-cell-radial-transport-and-interchange-ballooning-mhd.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-065_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-065_package/KFE-065_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-065_package/scripts/KFE-065_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: The MHD operating-pressure gate: central-cell beta_c 0</td><td><code>KFE-065_mhd_beta.csv</code></td><td><code>KFE-065_make_figures.py</code></td></tr>
+<tr><td>Figure 3: The AIC growth-rate map. The normalised growth rate is flat at γ/ωci ≈ 0.037 ± 0</td><td><code>KFE-065_dclc.csv;KFE-065_aic.csv</code></td><td><code>KFE-065_make_figures.py</code></td></tr>
+<tr><td>Figure 4: The plug potential and global robustness. Left: the Boltzmann ambipolar plug pot</td><td><code>KFE-065_uq.csv</code></td><td><code>KFE-065_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-061-dclc-loss-cone-microstability/velocity-space-microstability-at-the-dclc-knee-warm-fill.html"><div class="t">DCLC Loss-Cone Microstability</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-064-sloshing-ion-ambipolar-potential-formation-in-a-d-he-ta/sloshing-ion-ambipolar-potential-formation-in-a-d-3he-tandem.html"><div class="t">Sloshing-Ion Ambipolar-Potential Formation</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-066-end-cell-expander-and-halo-physics-in-a-d-3he-tandem-mi/end-cell-expander-and-halo-physics-in-a-d-3he-tandem-mirror.html"><div class="t">End-Cell Expander and Halo Physics</div><div class="ln">Burner</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546876</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.58</dd>
+    <dt>Title</dt><dd>Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–³He Tandem-Mirror Burner</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546876</b> · supersedes 10.5281/zenodo.22645854</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-065_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Weggel, R. J.; Weggel, C. F. (2026). Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–³He Tandem-Mirror Burner. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546876</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

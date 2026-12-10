@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="3e1aec0ba165ae6b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Optimization and Reinforcement Learning for Real-Time Plasma Control: QUBO/QAOA Actuator Scheduling and Quantum RL for Shape Control, without Claimed Advantage, Kronos Fusion Energy</title>
+<meta name="description" content="Real-time control of a compact spherical-tokamak breeder poses a combinatorial-optimization problem inside the control cycle. This record derives the three governing breeder problems (pulse cadence, blanket layout, and the control-relevant coil-current/actuator scheduling) as QUBOs and maps each to a depth-three QAOA ansatz and a Durr-Hoyer Grover minimum-finder. At the frozen breeder design point (I_p 9.66 MA, Q 3.076, P_fus 85.04 MW, negative triangularity -0.30, centrepost 16.84 T) the design-scale instances need 23 to 61 logical qubits and 5e3 to 5.5e7 T-gates, recomputed from the stated formulas across 50 resource rows. The result is a pre-registered negative on quantum advantage: classical simulated annealing matches or beats QAOA to n=120, the exact-to-heuristic crossover is n=12 to 16 (0.03 to 292 s), the QAOA ratio plateaus at 0.90 to 0.95, and fleet-scale Grover needs 1.8e18 iterations and 1.2e23 T-gates, a resource boundary. Variational quantum reinforcement learning for shape control is placed on a benchmark-gated schedule inside a control-barrier-certified safe set. Breeder (Hyperion). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quantum Optimization and Reinforcement Learning for Real-Time Plasma Control, Kronos Fusion Energy">
+<meta property="og:description" content="Three breeder control QUBOs encoded to the logical qubit and the T-gate (23 to 61 logical, 5e3 to 5.5e7 T-gates), with a pre-registered negative on quantum advantage: classical methods win to n=120, and fleet-scale Grover (1.8e18 iterations, 1.2e23 T-gates) is a resource boundary. Quantum RL is a gated candidate inside a control-barrier-certified safe set.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-098-quantum-optimization-and-reinforcement-learning-for-rea/KFE-098_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-098-quantum-optimization-and-reinforcement-learning-for-rea/quantum-optimization-and-reinforcement-learning-for-real-time.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-098-quantum-optimization-and-reinforcement-learning-for-rea/KFE-098_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-098-quantum-optimization-and-reinforcement-learning-for-rea/quantum-optimization-and-reinforcement-learning-for-real-time.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Quantum Optimization and Reinforcement Learning for Real-Time Plasma Control: QUBO/QAOA Actuator Scheduling and Quantum RL for Shape Control, without Claimed Advantage">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546940">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-098-quantum-optimization-and-reinforcement-learning-for-rea/quantum-optimization-and-reinforcement-learning-for-real-time.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Quantum optimization; QAOA; QUBO; Ising model; Grover search; Durr-Hoyer minimum finding; Fault-tolerant resource estimation; Surface code; Quantum reinforcement learning; Control barrier function; Coil-current scheduling; Real-time control; Spherical tokamak; Breeder; Quantum advantage (pre-registered negative)">
+<meta name="dc.subject" content="Quantum physics">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Quantum Optimization and Reinforcement Learning for Real-Time Plasma Control: QUBO/QAOA Actuator Scheduling and Quantum RL for Shape Control, without Claimed Advantage",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546940",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .bandgold{fill:#f7efdb;stroke:#e6d2a6}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h2m2 0h1m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m4 0h2m3 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m4 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m7 0h1m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m2 0h3m1 0h1m3 0h1m-21 1h1m2 0h6m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-29 1h1m1 0h4m3 0h1m5 0h3m1 0h2m2 0h2m1 0h2m-28 1h2m1 0h2m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m3 0h2m2 0h1m-27 1h1m3 0h2m1 0h2m1 0h3m4 0h2m1 0h2m3 0h1m2 0h1m-28 1h4m1 0h1m2 0h1m1 0h5m3 0h1m2 0h2m4 0h1m-27 1h1m9 0h4m2 0h1m1 0h3m1 0h5m-28 1h1m1 0h4m1 0h2m2 0h2m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m-29 1h1m1 0h2m1 0h1m1 0h4m3 0h1m4 0h1m6 0h1m1 0h1m-29 1h3m3 0h4m1 0h1m2 0h3m2 0h2m2 0h1m1 0h1m-26 1h2m2 0h1m2 0h3m1 0h3m1 0h2m1 0h2m4 0h1m1 0h2m-28 1h3m1 0h5m1 0h3m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h3m2 0h1m3 0h2m3 0h2m2 0h6m1 0h2m-27 1h8m1 0h1m1 0h5m1 0h1m1 0h9m-20 1h1m1 0h1m1 0h1m1 0h7m3 0h2m-26 1h7m1 0h1m2 0h1m2 0h2m3 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m7 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h1m3 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h1m1 0h1m3 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m2 0h1m1 0h1m6 0h1m1 0h1m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · Quantum optimization &amp; reinforcement learning for real-time control</div>
+  <h1 class="cover-title">Quantum Optimization and Reinforcement Learning for Real-Time Plasma Control</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.91</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546940</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · Quantum optimization &amp; reinforcement learning for real-time control</div>
+  <h1 class="title">Quantum Optimization and Reinforcement Learning for Real-Time Plasma Control</h1>
+  <p class="claim">Real-time control of a compact spherical-tokamak breeder is, at several points, a combinatorial-optimization
+    problem solved inside a control cycle: which actuators to schedule, how to lay out a discrete blanket, and the
+    control-relevant case, how to sequence poloidal- and toroidal-field coil currents under hard constraints while
+    tracking a shape and vertical-position target.
+    <em>This record derives all three governing breeder problems from first principles as quadratic-unconstrained-binary-optimization
+    (QUBO) problems, culminating in the control-relevant coil-current scheduling QUBO built on the free-boundary
+    equilibrium shape-response Jacobian, and maps each to a depth-three quantum approximate optimization ansatz
+    (<strong>QAOA, p = 3</strong>) and a D&#252;rr&#8211;H&#248;yer Grover minimum-finder. At the frozen breeder design
+    point the design-scale instances need <strong>23 to 61</strong> logical qubits and <strong>5&#215;10<sup>3</sup> to
+    5.5&#215;10<sup>7</sup></strong> T-gates, recomputed from the stated D&#252;rr&#8211;H&#248;yer and surface-code
+    formulas across <strong>50</strong> resource rows. On whether quantum hardware helps, the
+    record reports an explicit, pre-registered negative: classical simulated annealing matches or beats QAOA on all three
+    breeder QUBOs out to <strong>n = 120</strong> variables; the exact-to-heuristic crossover sits at
+    <strong>n = 12 to 16</strong> (certified optima in <strong>0.03 to 292 s</strong> of wall time); the QAOA
+    approximation ratio plateaus at <strong>0.90 to 0.95</strong> and the circuits become classically unverifiable past
+    <strong>n &#8776; 24</strong>; and a fleet-scale (<strong>n = 120</strong>) Grover formulation would need
+    <strong>1.8&#215;10<sup>18</sup></strong> oracle calls and <strong>1.2&#215;10<sup>23</sup></strong> T-gates, a
+    resource boundary, not a route. Variational quantum reinforcement learning for shape and vertical-position control is
+    placed on a dated, benchmark-gated schedule inside a control-barrier-certified safe set. The deliverable is the
+    honest, resource-grounded map of where quantum computing does, and does not, pay for real-time fusion control.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · Quantum control</span>
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Pre-registered negative on advantage</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.91</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546940</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645903</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 880 300" role="img" aria-label="In three steps: the three breeder control problems are encoded as QUBOs and mapped to a depth-three QAOA ansatz and a Grover minimum-finder, needing 23 to 61 logical qubits and 5 thousand to 55 million T-gates at design scale; the pre-registered negative shows classical simulated annealing matching or beating QAOA out to 120 variables, exact optima below the 12-to-16 crossover in 0.03 to 292 seconds, and a fleet Grover resource boundary of 1.8e18 iterations and 1.2e23 T-gates; and quantum reinforcement learning is admitted only through a classical-baseline benchmark gate inside a control-barrier-certified safe set, scheduled against an early fault-tolerant window about 2029, so nothing on the control critical path waits on quantum computing.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the encodings -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE ENCODINGS · QUBO &#8594; FT PRIMITIVES</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="244" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="122" y="22" text-anchor="middle" class="lbl" font-size="8.5">three breeder control problems as QUBOs</text>
+          <rect x="22" y="34" width="200" height="20" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="122" y="48" text-anchor="middle" class="lbl" font-size="8" fill="#1e3a6a">cadence &#183; blanket &#183; coil-current / actuator</text>
+          <path d="M122 58 V72" stroke="var(--kfe-gold)" stroke-width="2"/>
+          <path d="M122 72 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+          <rect x="30" y="78" width="88" height="40" rx="6" fill="#eef2f8" stroke="#1e3a6a"/>
+          <text x="74" y="96" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">QAOA</text>
+          <text x="74" y="110" text-anchor="middle" class="lbl" font-size="8">depth p = 3</text>
+          <rect x="126" y="78" width="88" height="40" rx="6" fill="#f7efdb" stroke="#b8882e"/>
+          <text x="170" y="96" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">Grover</text>
+          <text x="170" y="110" text-anchor="middle" class="lbl" font-size="8">min-finder</text>
+          <rect x="24" y="150" width="196" height="54" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="122" y="168" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">23 to 61 logical qubits</text>
+          <text x="122" y="184" text-anchor="middle" class="lbl" font-size="8.5">5&#215;10<tspan dy="-3" font-size="6">3</tspan><tspan dy="3"> to 5.5&#215;10</tspan><tspan dy="-3" font-size="6">7</tspan><tspan dy="3"> T-gates &#183; 50 rows</tspan></text>
+          <text x="122" y="198" text-anchor="middle" class="lbl" font-size="8">the encodings are the deliverable</text>
+        </g>
+        <!-- arrow -->
+        <path d="M276 150 H306" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M306 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the pre-registered negative -->
+        <text x="318" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PRE-REGISTERED NEGATIVE</text>
+        <g transform="translate(318,44)">
+          <rect x="0" y="0" width="238" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="119" y="22" text-anchor="middle" class="lbl" font-size="8.5">does quantum hardware help? not today</text>
+          <rect x="18" y="34" width="202" height="30" rx="5" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="119" y="47" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">classical SA &#8805; QAOA to n = 120</text>
+          <text x="119" y="59" text-anchor="middle" class="lbl" font-size="8">no measured quantum advantage</text>
+          <rect x="18" y="70" width="202" height="30" rx="5" fill="#eef2f8" stroke="#c9d2e0"/>
+          <text x="119" y="83" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">exact optimum below n = 12 to 16</text>
+          <text x="119" y="95" text-anchor="middle" class="lbl" font-size="8">certified in 0.03 to 292 s</text>
+          <rect x="18" y="106" width="202" height="28" rx="5" fill="#eef2f8" stroke="#c9d2e0"/>
+          <text x="119" y="118" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">QAOA ratio 0.90 to 0.95 &#183; wall n = 24</text>
+          <text x="119" y="129" text-anchor="middle" class="lbl" font-size="8">bounded quality; verification wall</text>
+          <rect x="18" y="140" width="202" height="60" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="119" y="160" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">fleet Grover: 1.8&#215;10<tspan dy="-3" font-size="6">18</tspan><tspan dy="3"> iters</tspan></text>
+          <text x="119" y="178" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">1.2&#215;10<tspan dy="-3" font-size="6">23</tspan><tspan dy="3"> T-gates</tspan></text>
+          <text x="119" y="192" text-anchor="middle" class="lbl" font-size="8">a resource boundary, not a route</text>
+        </g>
+        <!-- arrow -->
+        <path d="M566 150 H596" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M596 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the gate and the honest map -->
+        <text x="608" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE GATE &amp; THE HONEST MAP</text>
+        <g transform="translate(608,44)">
+          <rect x="0" y="0" width="248" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="124" y="22" text-anchor="middle" class="lbl" font-size="8.5">quantum RL as a gated candidate</text>
+          <rect x="22" y="34" width="204" height="46" rx="6" fill="#f1ecf6" stroke="#ddd2e6"/>
+          <text x="124" y="52" text-anchor="middle" class="val" font-size="9" fill="#5b2a5f">variational quantum policy</text>
+          <text x="124" y="66" text-anchor="middle" class="lbl" font-size="8">admitted iff it &#8805; classical at equal wall-clock</text>
+          <path d="M124 82 V96" stroke="var(--kfe-gold)" stroke-width="2"/>
+          <path d="M124 96 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+          <rect x="22" y="100" width="204" height="30" rx="6" fill="#f7e9ea" stroke="#8c2f1f"/>
+          <text x="124" y="118" text-anchor="middle" class="val" font-size="9" fill="#8c2f1f">CBF safe-set filter inviolate</text>
+          <rect x="22" y="146" width="204" height="58" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="124" y="164" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">early fault-tolerant window &#8776; 2029</text>
+          <text x="124" y="180" text-anchor="middle" class="lbl" font-size="8">gate opens here &#183; large FTQC post-2035</text>
+          <text x="124" y="196" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">nothing on the critical path waits</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The quantum-control question in three steps. The <b>encodings</b>: the
+    three breeder control problems (pulse cadence, blanket layout, and the control-relevant coil-current / actuator
+    scheduling) are derived from first principles as QUBOs and mapped to a depth-three QAOA ansatz and a
+    D&#252;rr&#8211;H&#248;yer Grover minimum-finder, needing <b>23 to 61</b> logical qubits and
+    <b>5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></b> T-gates at design scale, every row checked. The
+    <b>pre-registered negative</b>: classical simulated annealing matches or beats QAOA to <b>n = 120</b>, the certified
+    optimum is available below the <b>n = 12 to 16</b> crossover in <b>0.03 to 292 s</b>, the QAOA ratio plateaus at
+    <b>0.90 to 0.95</b> with a verification wall at <b>n = 24</b>, and the fleet-scale Grover route is a resource
+    boundary at <b>1.8&#215;10<sup>18</sup></b> iterations and <b>1.2&#215;10<sup>23</sup></b> T-gates. The <b>gate and
+    the honest map</b>: a variational quantum policy is admitted to command authority only if it meets or beats the
+    classical controller at equal wall-clock with the control-barrier safety filter inviolate, scheduled against an early
+    fault-tolerant window about <b>2029</b>, so nothing on the breeder control critical path waits on quantum computing.
+    <span class="chart-note">Alt text: a three-panel diagram; three control problems encoded as QUBOs and mapped to a
+    depth-three QAOA ansatz and a Grover minimum-finder at 23 to 61 logical qubits and 5 thousand to 55 million T-gates;
+    a pre-registered negative with classical annealing matching or beating QAOA to 120 variables, exact optima below the
+    12 to 16 crossover in 0.03 to 292 seconds, and a fleet Grover boundary of 1.8e18 iterations and 1.2e23 T-gates; and a
+    quantum reinforcement-learning policy admitted only through a classical-baseline gate inside a control-barrier safe
+    set, scheduled against an early fault-tolerant window about 2029.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">Steering a compact fusion machine means making fast decisions that are, at
+    their core, choices among discrete options: which coils to nudge and by how much, in what order, without crossing a
+    limit. Problems of that shape, binary choices with a quadratic cost, are exactly the kind that quantum computers are
+    most often proposed for, so it is a fair and testable question whether a quantum processor would solve the breeder's
+    control problems faster or better than an ordinary computer. This record answers that question carefully and in
+    advance, rather than assuming either way. It writes down the three recurring breeder problems, pulse scheduling,
+    blanket layout, and the control-critical sequencing of coil currents, in the standard form a quantum optimizer would
+    use, and works out exactly how large a fault-tolerant quantum computer each one would need: a few tens of logical
+    qubits and a known number of the expensive quantum operations, checked line by line. Then it asks the honest
+    question, and gives an honest answer: for these problems, today, quantum methods do not help. An ordinary laptop
+    algorithm from the 1980s matches or beats the quantum method on every one of these problems at the sizes that matter,
+    and for the small instances a plain exhaustive search finds the guaranteed best answer in seconds. The one quantum
+    method with a mathematically proven speed advantage, Grover search, would, at fleet scale, need more sequential steps
+    than any foreseeable machine can run in a useful time, so it marks a boundary rather than a path. Because the
+    encodings are now frozen and their hardware cost is known exactly, the program can simply re-run the comparison when
+    better quantum hardware arrives, without redoing the work. The one genuinely open quantum idea, a learned quantum
+    control policy for plasma shape, is set up as a candidate with a clear, pre-committed test: it earns the right to
+    command the machine only if it beats the existing classical controller on the same task, at the same speed, while a
+    separate safety layer that it can never override keeps every action inside a proven-safe envelope. The honest bottom
+    line is stated plainly: nothing the breeder needs to control itself is waiting on quantum computing, and the value
+    delivered here is the exact, resource-grounded map of where quantum computing does, and does not, pay off.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Fusion gain / fusion power (breeder)</td><td>Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>BR-SX-06</td></tr>
+      <tr><td>Plasma current · validated control band</td><td>I<sub>p</sub> = <b>9.66 MA</b> · band <b>8.78 to 10.73 MA</b> (q<sub>95</sub> 3.3 to 2.7)</td><td>KX-L1-A21</td></tr>
+      <tr><td>Major / minor radius · aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> · A = <b>2.5</b></td><td>BR-SX-06</td></tr>
+      <tr><td>Elongation / triangularity · on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> · B<sub>0</sub> = <b>8 T</b></td><td>BR-SX-06</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>BR-SX-06</td></tr>
+      <tr><td>Design-scale QUBO footprint</td><td><b>23 to 61</b> logical qubits · <b>5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></b> T-gates</td><td>KX-L3-A3 · KX-L3-A6</td></tr>
+      <tr><td>Fleet Grover route (provable speedup)</td><td><b>1.8&#215;10<sup>18</sup></b> oracle calls · <b>1.2&#215;10<sup>23</sup></b> T-gates</td><td>KX-L3-A6</td></tr>
+      <tr><td>Classical baseline (simulated annealing)</td><td>matches or beats QAOA to <b>n = 120</b></td><td>BR-SX-06</td></tr>
+      <tr><td>Exact-to-heuristic crossover · wall time</td><td><b>n = 12 to 16</b> · <b>0.03 to 292 s</b> to certified optimum</td><td>BR-SX-06</td></tr>
+      <tr><td>QAOA approximation ratio · verification wall</td><td><b>0.90 to 0.95</b> plateau · unverifiable past <b>n &#8776; 24</b></td><td>BR-SX-06</td></tr>
+      <tr><td>Early fault-tolerant window (benchmark gate)</td><td>&#8776; <b>2029</b> (&#177;2 yr) · <b>11 to 19</b> logical · <b>2&#215;10<sup>5</sup> to 1.5&#215;10<sup>6</sup></b> T</td><td>KX-L3-A7</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The breeder design point
+    is the frozen negative-triangularity Hyperion configuration; the gain Q = 3.076 and fusion power P<sub>fus</sub> =
+    85.04 MW are the fusion performance the control stack holds, not a net-electricity claim. The centrepost at
+    <b>16.84 T</b> is the breeder magnet; the burner plug coil at <b>26.49 T</b> is a wholly separate magnet of the
+    distinct burner product (engineering gain Q<sub>E</sub> <b>1.318</b> at the 0.70 direct-energy-conversion design efficiency, with
+    <b>0.49</b> the conservative floor, neutron fraction <b>5.44%</b>), cited only to keep the two magnets distinct. No economic quantity
+    appears anywhere in this record.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Real-time control is a combinatorial problem on the critical path</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The frozen design point and the three breeder QUBOs</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: QUBO, QAOA, Grover, and the surface code</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The control-relevant QUBO and the quantum-RL safe set</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Computational methodology: the GPU high-performance-computing campaign</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Fault-tolerant footprints in logical qubits and T-gates</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The resource boundary and classical dominance</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The honest map, the quantum-RL gate, and the dated roadmap</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Against the literature, the honest posture, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#ratio-cap">Bounded QAOA quality at shallow depth</a></li>
+  <li><span class="fn">Figure 2</span><a href="#band-cap">The control target: the validated plasma-current band</a></li>
+  <li><span class="fn">Figure 3</span><a href="#memwall-cap">The verification wall in memory</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig1-cap">Fault-tolerant footprint of the three breeder QUBOs</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig2-cap">The T-gate boundary</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig3-cap">The quadratic-speedup boundary</a></li>
+  <li><span class="fn">Figure 7</span><a href="#fig4-cap">The exact-solve regime</a></li>
+  <li><span class="fn">Figure 8</span><a href="#fig5-cap">The honest map</a></li>
+  <li><span class="fn">Figure 9</span><a href="#fig6-cap">The quantum-RL benchmark gate</a></li>
+  <li><span class="fn">Figure 10</span><a href="#fig7-cap">The dated roadmap</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, independently recomputed solves, or constructed on a demonstrated envelope. <b>Honest finding</b> = a real,
+  named limitation, pre-registered negative, or acceptance-gated schedule carried openly, not a completed hardware
+  demonstration. The pre-registered negative on quantum advantage is itself a result, reported as a finding.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The encodings are compact, auditable, and frozen to the T-gate
+      <small>The three governing breeder optimization problems (pulse cadence, blanket layout, coil-current/actuator scheduling) are derived from first principles as QUBOs and mapped to a depth-three QAOA ansatz and a Durr-Hoyer Grover minimum-finder. At design scale they need 23 to 61 logical qubits and 5e3 to 5.5e7 T-gates (KX-L3-A3)</small></div>
+    <div class="band"><span class="val">23 to 61 logical · 5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup> T</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Every resource row recomputed from its stated formula
+      <small>A 50-row resource table (36 optimization rows plus companion kinetics and sensing rows) is regenerated from the stated Durr-Hoyer iteration formula 1.6*sqrt(2^n) and the Fowler rotated planar surface-code footprint 2 d^2 per logical qubit; all 50 rows are regenerated by a deterministic harness, an independent-recomputation gate of the kind the Kronos verification-first methodology applies across the campaign (KX-L3-A6)</small></div>
+    <div class="band"><span class="val">50 / 50 rows recomputed</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">No measured quantum advantage today, on any of the three QUBOs
+      <small>Classical simulated annealing, a 1983-vintage heuristic, matches or beats QAOA on all three breeder QUBOs out to n=120 variables, the largest instances posed. Below the exact-to-heuristic crossover at n=12 to 16, exhaustive enumeration returns the certified global optimum in 0.03 to 292 s of wall time, so there is nothing for any heuristic, quantum or classical, to improve upon (BR-SX-06)</small></div>
+    <div class="band"><span class="val">SA &#8805; QAOA to n = 120 · exact below n = 12 to 16</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Bounded QAOA quality, and a verification wall above n = 24
+      <small>On the three breeder QUBOs at p=3 the QAOA approximation ratio plateaus at 0.90 to 0.95, bounded away from unity at shallow depth. Noiseless statevector simulation stores 2^n complex amplitudes (about 0.27 GB at n=24, 17 GB at n=30), so full-fidelity QAOA simulation and the brute-force verification of optimality against ground truth both become impractical past n = 24: above the wall, the regime where a quantum device could add value is exactly where its solution quality can no longer be checked (BR-SX-06)</small></div>
+    <div class="band"><span class="val">ratio 0.90 to 0.95 · wall n = 24</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The fleet-scale provable-speedup route is a resource boundary
+      <small>At fleet scale (n=120) the Grover minimum-finder, the only formulation carrying a provable quadratic speedup, needs 1.8e18 sequential oracle calls and 1.2e23 T-gates. No foreseeable hardware executes 1e18 sequential oracle calls inside a control-relevant time; the binding constraint is the non-Clifford time, not the qubit space, so this is a boundary, not a route (KX-L3-A6)</small></div>
+    <div class="band"><span class="val">1.8&#215;10<sup>18</sup> iters · 1.2&#215;10<sup>23</sup> T</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The control QUBO lives on the real-time critical path, and is solved classically today
+      <small>The coil-current / actuator-scheduling QUBO is built on the linearized free-boundary equilibrium shape-response Jacobian with a fixed-point bit encoding, so rate and saturation limits are enforced by the bit budget itself. It holds the plant inside the validated plasma-current band 8.78 to 10.73 MA across q95 = 3.3 to 2.7, bracketing the 9.66 MA anchor, and is solved at control latency by the classical real-time optimization backbone (BR-QX-02, KX-L1-A21)</small></div>
+    <div class="band"><span class="val">band 8.78 to 10.73 MA · classical at latency</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Quantum RL is a gated candidate inside a certified safe set
+      <small>Variational quantum reinforcement learning for shape and vertical-position control is posed as a constrained Markov decision process confined to a control-barrier-certified safe set. A quantum policy is admitted to command authority only if it meets or beats the classical controller at equal wall-clock with the control-barrier safety filter inviolate at every step. This is a designed candidate with a falsifiable acceptance test, not a claim; the confirming comparison is gated on early fault-tolerant hardware (BR-QX-04)</small></div>
+    <div class="band"><span class="val">admit iff &#8805; classical at equal wall-clock</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A dated roadmap: nothing on the critical path waits on quantum computing
+      <small>Design-scale QUBOs encode on NISQ hardware now but are classically dominated; the earliest fault-tolerant window relevant to fusion (linear-kinetics scale, 11 to 19 logical qubits, 2e5 to 1.5e6 T-gates) opens about 2029 (plus or minus 2 years), and the quantum-RL benchmark gate is scheduled against it; larger nonlinear-scale fault-tolerant computation stays on the far side of 2035; and the fleet-scale Grover QUBO is never practical (KX-L3-A7)</small></div>
+    <div class="band"><span class="val">NISQ now · FT &#8776; 2029 · large FTQC post-2035</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Real-time control is a combinatorial problem on the critical path</h2>
+<p class="lead">A spherical tokamak confines a large plasma current in a small volume, which is what makes it an
+  attractive neutron source and breeder platform, and, at the same time, what makes it demanding to control. The Kronos
+  Hyperion breeder holds a plasma current I<sub>p</sub> = <strong>9.66 MA</strong> at a major radius of only
+  R<sub>0</sub> = <strong>1.20 m</strong> and aspect ratio A = <strong>2.5</strong>, at toroidal field B<sub>0</sub> =
+  <strong>8 T</strong> behind a centrepost magnet whose peak field is <strong>16.84 T</strong>, in a negative-triangularity
+  (&#948; = <strong>&#8722;0.30</strong>), highly elongated (&#954; = <strong>2.0</strong>) regime, at fusion gain
+  Q = <strong>3.076</strong> and fusion power P<sub>fus</sub> = <strong>85.04 MW</strong>. Negative triangularity is
+  chosen because it accesses good confinement without the edge pressure pedestal and the associated edge-localised-mode
+  cycle of conventional H-mode; the corresponding quiet edge is an operational asset only if the controller can actively
+  hold the plasma inside the narrow window that keeps it quiet. In a device this compact the characteristic times of
+  vertical instability, thermal transients, and magnet events are short, and every actuation carries a nuclear-safety
+  consequence. Hyperion is a breeder with a fuel mission, not a net-electricity machine; its gain and fusion power are
+  the fusion performance the control stack must hold, and its high-field centrepost is a wholly separate magnet from the
+  burner plug coil of the distinct Kronos burner product.</p>
+
+<p>Feedback control of tokamak equilibria and profiles is a mature discipline: magnetic diagnostics feed real-time
+  equilibrium reconstruction and shape/position controllers, and physics-based profile simulators now run inside the
+  control cycle. More recently, learned controllers have entered the loop, including a deep reinforcement-learning agent
+  trained to command tokamak coil voltages and produce a variety of shapes, negative triangularity among them, directly
+  from magnetics. Threaded through this progress is a family of problems that are, at their core, combinatorial: at a
+  control tick the plant must choose among discrete actuator settings and coil-current increments subject to hard rate
+  and saturation limits, a decision that is naturally posed as a constrained quadratic program over binary variables.
+  Quadratic unconstrained binary optimization (QUBO), equivalently the Ising energy-minimization problem, is the lingua
+  franca of near-term quantum optimization: nearly every NP-hard combinatorial problem admits a compact Ising encoding,
+  quantum annealing was conceived to minimize such an energy by transverse-field tunnelling, and the gate-model quantum
+  approximate optimization algorithm (QAOA) targets the same objective with a shallow, variational, adiabatic-inspired
+  ansatz. Where a provable, if only quadratic, speedup exists it comes from Grover search and its minimum-finding
+  specialization. It is therefore both fair and necessary to ask, for a fusion control stack, whether these methods can
+  beat a classical solver on the control-critical combinatorial problems, and, if not now, on what fault-tolerant hardware
+  and by when.</p>
+
+<p>The honest backdrop to that question is that the near-term quantum-computing literature has become disciplined about
+  advantage. Noisy intermediate-scale (NISQ) devices are powerful physics tools but not general accelerators; variational
+  quantum algorithms face trainability obstructions, barren plateaus in which gradients vanish exponentially in qubit
+  number; and fault-tolerant resource accounting for even celebrated algorithms runs to millions of physical qubits and
+  astronomically many non-Clifford gates. A responsible fusion program must therefore hold quantum optimization to the
+  same evidentiary bar it holds any other subsystem. This record makes three contributions, developed in the sections
+  below: a from-first-principles derivation of the three governing breeder optimization problems as QUBOs, culminating in
+  the control-relevant coil-current scheduling QUBO; an explicit GPU-accelerated methodology with a 50-row resource
+  recomputation that reproduces every fault-tolerant estimate from its stated formula; and a pre-registered negative on
+  quantum advantage for these problems today, with variational quantum reinforcement learning placed on a benchmark-gated
+  schedule inside a control-barrier-certified safe set. Every quantitative claim traces to a frozen result in the Kronos
+  Physics De-Risking Register through the serial identifiers cited inline (for example BR-SX-06, KX-L3-A6).</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The frozen design point and the three breeder QUBOs</h2>
+<p>The breeder operating point is a frozen anchor set held constant across the Kronos design campaign; the burner is a
+  physically distinct product with its own, higher-field magnet, and the two magnets are never conflated. Three
+  optimization problems recur across breeder design and operation, and each maps to a QUBO of the standard form
+  min<sub>x&#8712;{0,1}<sup>n</sup></sub> x<sup>&#8868;</sup>Qx:</p>
+<ul>
+  <li><strong>Pulse-cadence scheduling</strong> (&#8220;cadence&#8221;): assigning maintenance and duty windows across a
+    fleet period to balance load, a number-partitioning / Ising problem.</li>
+  <li><strong>Blanket layout</strong> (&#8220;blanket&#8221;): a discrete module-placement problem over the breeding
+    blanket, a penalty-embedded assignment problem.</li>
+  <li><strong>Coil-current / actuator scheduling</strong> (&#8220;control&#8221;): the control-relevant case, sequencing
+    poloidal-field (PF) and toroidal-field (TF) coil currents and actuators as a constrained QUBO for live re-optimization
+    inside a control cycle.</li>
+</ul>
+<p>The first two are design and operations problems solved offline; the third lives on the real-time control critical
+  path and is the one whose classical-versus-quantum verdict actually governs the control architecture. All three are
+  treated at both a design scale and a fleet / long-horizon scale. The frozen anchors used throughout are the breeder
+  design point in the box above (Q <strong>3.076</strong>, P<sub>fus</sub> <strong>85.04 MW</strong>, I<sub>p</sub>
+  <strong>9.66 MA</strong>, &#948; <strong>&#8722;0.30</strong>, &#954; <strong>2.0</strong>, R<sub>0</sub>
+  <strong>1.20 m</strong>, a <strong>0.48 m</strong>, A <strong>2.5</strong>, B<sub>0</sub> <strong>8 T</strong>,
+  centrepost <strong>16.84 T</strong>); the burner is cited only to keep the magnets separate (plug field
+  <strong>26.49 T</strong>, engineering gain Q<sub>E</sub> <strong>1.318</strong> at the 0.70 DEC design efficiency, with <strong>0.49</strong>
+  the conservative floor, neutron fraction <strong>5.44%</strong>). No economic quantity appears in this work.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: QUBO, QAOA, Grover, and the surface code</h2>
+<p><strong>The QUBO / Ising canonical form.</strong> A QUBO over n binary variables x &#8712; {0,1}<sup>n</sup> minimizes
+  a quadratic pseudo-Boolean objective
+  <span class="boxeq">f(x) = x<sup>&#8868;</sup>Qx = &#931;<sub>i&#8804;j</sub> Q<sub>ij</sub> x<sub>i</sub>x<sub>j</sub></span>
+  with Q upper-triangular. Because every variable is idempotent (x<sub>i</sub><sup>2</sup> = x<sub>i</sub>), linear terms
+  are carried on the diagonal of Q. The change of variables x<sub>i</sub> = (1&#8722;s<sub>i</sub>)/2,
+  s<sub>i</sub> &#8712; {&#8722;1,+1}, maps this to the classical Ising energy
+  H(s) = &#931;<sub>i&lt;j</sub> J<sub>ij</sub> s<sub>i</sub>s<sub>j</sub> + &#931;<sub>i</sub> h<sub>i</sub>s<sub>i</sub>,
+  so that minimizing f is finding the ground state of H. Hard equality constraints Ax = b are folded into the objective
+  by a quadratic penalty, f<sub>&#955;</sub>(x) = x<sup>&#8868;</sup>Qx + &#955;&#8741;Ax&#8722;b&#8741;<sub>2</sub><sup>2</sup>,
+  which remains a QUBO; the penalty weight &#955; must exceed the ratio of the feasible objective span to the squared
+  smallest nonzero constraint residual, so that the global minimizer is feasible and optimal for the original problem.
+  The three problems differ only in how Q, A, and b are built: cadence is the canonical number-partitioning Ising model
+  with couplings J<sub>jk</sub> = a<sub>j</sub>a<sub>k</sub>; blanket is a constrained assignment folded through the
+  penalty; and control is the fixed-point-encoded quadratic tracking objective of &#167;4.</p>
+
+<p><strong>QAOA and the approximation ratio.</strong> For a QUBO in Ising form the cost operator is diagonal in the
+  computational basis, H<sub>C</sub> = &#931;<sub>i&lt;j</sub> J<sub>ij</sub> Z<sub>i</sub>Z<sub>j</sub> +
+  &#931;<sub>i</sub> h<sub>i</sub> Z<sub>i</sub>, and the mixing operator is the transverse field
+  H<sub>B</sub> = &#931;<sub>i</sub> X<sub>i</sub>. A depth-p ansatz alternates p cost and mixer layers on the uniform
+  superposition, |&#968;<sub>p</sub>(&#947;,&#946;)&#10217; =
+  &#8719;<sub>&#8467;=1</sub><sup>p</sup> e<sup>&#8722;i&#946;<sub>&#8467;</sub>H<sub>B</sub></sup>
+  e<sup>&#8722;i&#947;<sub>&#8467;</sub>H<sub>C</sub></sup> |+&#10217;<sup>&#8855;n</sup>, parameterized by 2p angles. A
+  classical outer optimizer minimizes the energy expectation
+  F<sub>p</sub> = &#10216;&#968;<sub>p</sub>|H<sub>C</sub>|&#968;<sub>p</sub>&#10217;, and the approximation ratio
+  r<sub>p</sub> = (C<sub>max</sub> &#8722; min F<sub>p</sub>) / (C<sub>max</sub> &#8722; C<sub>min</sub>) &#8712; [0,1]
+  measures the fraction of the optimal gap captured. As p &#8594; &#8734; it tends to unity (the adiabatic limit), but at
+  fixed shallow depth it is bounded away from unity, and the landscape suffers cost concentration and, for expressive
+  ans&#228;tze, barren plateaus. On the three breeder QUBOs at <strong>p = 3</strong>, r<sub>p</sub> plateaus at
+  <strong>0.90 to 0.95</strong>.</p>
+
+<p><strong>Grover / D&#252;rr&#8211;H&#248;yer minimum finding.</strong> The only route to a provable speedup for these
+  problems is amplitude amplification. Grover search finds a marked element among N = 2<sup>n</sup> candidates in
+  O(&#8730;N) oracle calls, and the D&#252;rr&#8211;H&#248;yer procedure turns this into minimum finding by repeatedly
+  lowering a threshold. The register's frozen iteration count for the minimum-finder is
+  N<sub>iter</sub> = <strong>1.6</strong>&#8730;2<sup>n</sup>, a quadratic improvement over the 2<sup>n</sup> of
+  exhaustive search. Each iteration applies the marking oracle and the diffusion operator, both containing an n-controlled
+  phase whose fault-tolerant decomposition costs O(n) non-Clifford gates, so the total non-Clifford budget is
+  N<sub>T</sub> = N<sub>iter</sub> &#183; c<sub>T</sub>(n). At the fleet scale n = 120, N<sub>iter</sub> &#8776;
+  <strong>1.8&#215;10<sup>18</sup></strong> and N<sub>T</sub> &#8776; <strong>1.2&#215;10<sup>23</sup></strong>. No
+  foreseeable hardware executes 10<sup>18</sup> sequential oracle calls inside a control-relevant time; the formula is a
+  boundary, not a route.</p>
+
+<p><strong>The surface-code footprint.</strong> Neither QAOA nor Grover runs on raw physical qubits; each logical qubit
+  must be encoded. In the rotated planar surface code at code distance d a logical qubit occupies
+  n<sub>phys/logical</sub> &#8776; <strong>2d<sup>2</sup></strong> physical qubits, and the required distance follows
+  from the per-cycle logical error rate, chosen as the smallest d that keeps the total logical error over the computation's
+  space&#8211;time volume below a target. Even the smallest useful code, d = 3 (2d<sup>2</sup> = 18), puts the
+  design-scale instances at no fewer than <strong>414 to 1,098</strong> physical qubits and the fleet / long-horizon
+  instances at no fewer than <strong>2,250</strong>, and a realistic error budget raises d and the count with it. The
+  footprints in this record are therefore stated in logical qubits and T-gates, which do not depend on the hardware error
+  rate. For the fleet Grover it is the T-count, not the qubit count, that closes the case.</p>
+
+<figure class="full" aria-labelledby="ratio-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="An approximation-ratio axis from 0.80 to 1.00 showing where depth-three QAOA lands on the three breeder QUBOs. All three, cadence, blanket and control, sit in the same shaded green plateau from 0.90 to 0.95, drawn as three navy interval bars. A dashed grey line at 1.00 marks the adiabatic limit reached only as depth goes to infinity, and a plasma-pink bracket marks the 0.05 to 0.10 gap between the plateau and that limit.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Depth-three QAOA quality is bounded away from the optimum</text>
+        <text x="20" y="44" class="lbl">BR-SX-06; QAOA approximation ratio r<tspan baseline-shift="sub" font-size="7">p</tspan> at p = 3 (ratio axis truncated at 0.80)</text>
+        <!-- axis : r 0.80..1.00 -> x 110..710 (3000 px/unit) ; baseline y=250 -->
+        <line x1="110" y1="250" x2="710" y2="250" class="ax"/>
+        <!-- vertical gridlines at 0.80,0.85,0.90,0.95,1.00 -->
+        <g class="gridline">
+          <line x1="110" y1="80" x2="110" y2="250"/>
+          <line x1="260" y1="80" x2="260" y2="250"/>
+          <line x1="410" y1="80" x2="410" y2="250"/>
+          <line x1="560" y1="80" x2="560" y2="250"/>
+          <line x1="710" y1="80" x2="710" y2="250"/>
+        </g>
+        <!-- x tick labels -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="110" y="265">0.80</text><text x="260" y="265">0.85</text><text x="410" y="265">0.90</text>
+          <text x="560" y="265">0.95</text><text x="710" y="265">1.00</text>
+          <text x="410" y="288" font-weight="700">QAOA approximation ratio r<tspan baseline-shift="sub" font-size="7">p</tspan> (depth p = 3)</text>
+        </g>
+        <!-- plateau band 0.90..0.95 : x 410..560 -->
+        <rect x="410" y="80" width="150" height="170" class="band"/>
+        <text x="485" y="98" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">plateau</text>
+        <text x="485" y="110" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">0.90 to 0.95</text>
+        <!-- r = 1 adiabatic limit -->
+        <line x1="710" y1="70" x2="710" y2="250" class="limline"/>
+        <text x="704" y="160" text-anchor="middle" class="lbl" font-size="9" fill="#9aa6b6" transform="rotate(-90 704 160)">r<tspan baseline-shift="sub" font-size="7">p</tspan> &#8594; 1 (adiabatic limit, p &#8594; &#8734;)</text>
+        <!-- three QUBO interval bars at 0.90..0.95 -->
+        <g>
+          <line x1="410" y1="130" x2="560" y2="130" stroke="#1e3a6a" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="410" cy="130" r="4.5" fill="#1e3a6a"/><circle cx="560" cy="130" r="4.5" fill="#1e3a6a"/>
+          <text x="404" y="134" text-anchor="end" class="val" font-size="9">cadence</text>
+          <line x1="410" y1="165" x2="560" y2="165" stroke="#1e3a6a" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="410" cy="165" r="4.5" fill="#1e3a6a"/><circle cx="560" cy="165" r="4.5" fill="#1e3a6a"/>
+          <text x="404" y="169" text-anchor="end" class="val" font-size="9">blanket</text>
+          <line x1="410" y1="200" x2="560" y2="200" stroke="#1e3a6a" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="410" cy="200" r="4.5" fill="#1e3a6a"/><circle cx="560" cy="200" r="4.5" fill="#1e3a6a"/>
+          <text x="404" y="204" text-anchor="end" class="val" font-size="9">control</text>
+        </g>
+        <!-- gap bracket : plasma accent (sole) from plateau to r=1 -->
+        <line x1="410" y1="66" x2="710" y2="66" stroke="var(--plasma)" stroke-width="1.4"/>
+        <path d="M410 62 v8 M710 62 v8" stroke="var(--plasma)" stroke-width="1.4"/>
+        <text x="560" y="60" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">gap to optimality: 0.05 to 0.10 below the r = 1 limit</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ratio-cap"><b>Figure 1. Bounded QAOA quality at shallow depth.</b> (BR-SX-06.) On all three breeder
+    QUBOs, cadence, blanket and control, the depth-three QAOA approximation ratio plateaus at <b>0.90 to 0.95</b>, bounded away
+    from the r = 1 optimum reached only in the adiabatic (p &#8594; &#8734;) limit; the shortfall is a <b>0.05 to 0.10</b> gap to
+    optimality. Because quality is capped at shallow depth and the circuits become classically unverifiable past n &#8776; 24, the
+    one regime where a quantum device might help is the one where its answers cannot be checked. Values from
+    <code>data/KFE-098_canonical_anchors.csv</code> (<code>symbol</code> r_p, <code>value</code> 0.90 to 0.95) and
+    <code>data/KFE-098_resources.csv</code> (<code>finding</code> = QAOA approximation ratio).
+    <span class="chart-note">Alt text: an approximation-ratio axis from 0.80 to 1.00 with three navy interval bars for the
+    cadence, blanket and control QUBOs all sitting in a green 0.90-to-0.95 plateau, a dashed limit line at 1.00, and a plasma-pink
+    bracket marking the 0.05-to-0.10 gap to optimality.</span></figcaption>
+</figure>
+<h2 class="sec" id="s4"><span class="n">4</span> The control-relevant QUBO and the quantum-RL safe set</h2>
+<p>The control-critical case is the live sequencing of PF/TF coil-current increments to track a plasma shape and
+  vertical-position target. This QUBO does not live in isolation: it is the inner combinatorial step of a receding-horizon
+  predictive controller that rolls candidate action sequences forward on a 50 to 100 ms predictive twin, applies the first
+  increment, and repeats, with the acting layer sitting beneath a deterministic safety clamp that no proposed action can
+  bypass. The controller's task is to hold the plant inside a narrow validated window: for the breeder, the plasma-current
+  band I<sub>p</sub> = <strong>8.78 to 10.73 MA</strong> across a safety-factor range q<sub>95</sub> = 3.3 to 2.7
+  (KX-L1-A21) that brackets the <strong>9.66 MA</strong> anchor. To first order the shape descriptors g (control gaps,
+  X-point coordinates, elongation, triangularity) respond linearly to coil-current increments &#948;I about the operating
+  point through the free-boundary equilibrium shape-response Jacobian, g(&#948;I) = g<sub>0</sub> + M&#948;I, where M is
+  computed from the axisymmetric free-boundary Grad&#8211;Shafranov equilibrium. The controller minimizes a weighted
+  tracking cost with actuator regularization,
+  J(&#948;I) = &#8741;W<sub>g</sub>(g<sub>0</sub> + M&#948;I &#8722; g<sup>&#8902;</sup>)&#8741;<sub>2</sub><sup>2</sup>
+  + &#948;I<sup>&#8868;</sup>R&#948;I, subject to rate and saturation limits on each increment. To pose the same
+  objective as a QUBO for live quantum re-optimization, each increment is fixed-point encoded in B bits, so the
+  rate/saturation limits are enforced by the bit budget itself; substituting the affine encoding into the tracking cost
+  and collecting x = vec(x<sub>c,b</sub>) &#8712; {0,1}<sup>n</sup>, n = C&#183;B, gives the canonical QUBO form with
+  &#372; = E<sup>&#8868;</sup>(M<sup>&#8868;</sup>W<sub>g</sub><sup>&#8868;</sup>W<sub>g</sub>M + R)E. This is the object
+  whose classical-versus-quantum verdict decides whether the control loop should ever wait on a quantum processor; in the
+  meantime it is solved classically at control latency by the real-time optimization backbone, and, for the equilibrium
+  currents themselves, by the PF-coil optimizer, both acting on the same shape-response Jacobian.</p>
+
+<p><strong>Variational quantum reinforcement learning inside a certified safe set.</strong> The second half of the
+  quantum-control question is reinforcement learning: whether a variational quantum policy circuit can control plasma
+  shape and vertical position at least as well as a classical RL controller. A parameterized-quantum-circuit (PQC) policy
+  encodes the state by a data-embedding unitary, applies trainable layers, and reads out a set of action observables as a
+  softmax policy; training uses the policy-gradient (REINFORCE) estimator, with expectation-value gradients evaluated
+  exactly on hardware by the parameter-shift rule. Crucially, learning is posed as a constrained problem and confined to a
+  certified safe set. The training objective is a constrained Markov decision process (CMDP): maximize the expected
+  discounted return subject to a bounded expected safety cost, solved in the twin either by a Lagrangian relaxation or by
+  shielded exploration in which the safety filter rejects unsafe proposals before they are executed. The expectation bound
+  is a training-time incentive, not a runtime guarantee; the runtime guarantee is a hard forward-invariance shield. With a
+  control barrier function (CBF) h(x) defining the safe set, forward invariance is guaranteed when the applied control
+  keeps h&#775; &#8805; &#8722;&#945;(h), and the safety filter projects the policy action onto the admissible set,
+  u<sup>&#8902;</sup>(s) = argmin<sub>u</sub> &#8741;u &#8722; &#960;<sub>&#952;</sub>&#8741;<sub>2</sub><sup>2</sup>
+  subject to &#8711;h&#183;f &#8805; &#8722;&#945;h, the same forward-invariant clamp that governs the Kronos control
+  stack. The acceptance test is fixed in advance: a quantum policy is admitted to command authority only if its expected
+  return meets or beats the classical RL baseline at equal wall-clock while the clamp holds for every step (Figure 9).
+  Because the classical RL controller is itself the operating baseline, this is a controlled A/B comparison with a clear,
+  falsifiable bar, and the trainability caveats of variational circuits are exactly why the bar, rather than a claim, is
+  what we commit to.</p>
+
+<figure class="full" aria-labelledby="band-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A plasma-current number line in megaamperes from 8.0 to 11.0. The validated control band the control QUBO must hold runs from 8.78 to 10.73 megaamperes, shaded green, spanning a safety-factor range from q95 of 3.3 at the low-current edge to 2.7 at the high-current edge. The 9.66 megaampere design anchor sits inside the band, slightly left of centre, marked in plasma pink. The band is 1.95 megaamperes wide.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The control QUBO holds the plant inside the validated plasma-current band</text>
+        <text x="20" y="44" class="lbl">KX-L1-A21; plasma current I<tspan baseline-shift="sub" font-size="7">p</tspan> target band, bracketing the 9.66 MA anchor</text>
+        <!-- axis : I_p 8.0..11.0 -> x 90..710 (206.667 px/MA) ; baseline y=235 -->
+        <line x1="90" y1="235" x2="710" y2="235" class="ax"/>
+        <!-- vertical gridlines at 0.5 MA -->
+        <g class="gridline">
+          <line x1="90"  y1="90" x2="90"  y2="235"/>
+          <line x1="193" y1="90" x2="193" y2="235"/>
+          <line x1="297" y1="90" x2="297" y2="235"/>
+          <line x1="400" y1="90" x2="400" y2="235"/>
+          <line x1="503" y1="90" x2="503" y2="235"/>
+          <line x1="607" y1="90" x2="607" y2="235"/>
+          <line x1="710" y1="90" x2="710" y2="235"/>
+        </g>
+        <!-- x tick labels -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="90"  y="250">8.0</text><text x="193" y="250">8.5</text><text x="297" y="250">9.0</text>
+          <text x="400" y="250">9.5</text><text x="503" y="250">10.0</text><text x="607" y="250">10.5</text><text x="710" y="250">11.0</text>
+          <text x="400" y="272" font-weight="700">plasma current I<tspan baseline-shift="sub" font-size="7">p</tspan> (MA)</text>
+        </g>
+        <!-- validated control band 8.78..10.73 : x 251..654 -->
+        <rect x="251" y="90" width="403" height="125" class="band"/>
+        <text x="452" y="126" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">validated control band</text>
+        <text x="452" y="142" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">8.78 to 10.73 MA &#183; width 1.95 MA</text>
+        <!-- band edge markers -->
+        <line x1="251" y1="90" x2="251" y2="215" stroke="#2f6b43" stroke-width="1.4"/>
+        <line x1="654" y1="90" x2="654" y2="215" stroke="#2f6b43" stroke-width="1.4"/>
+        <circle cx="251" cy="235" r="4" fill="#2f6b43"/><circle cx="654" cy="235" r="4" fill="#2f6b43"/>
+        <text x="251" y="228" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">8.78</text>
+        <text x="654" y="228" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">10.73</text>
+        <!-- q95 annotations : low current = high q95, high current = low q95 -->
+        <text x="251" y="80" text-anchor="middle" class="lbl" font-size="8.5">q<tspan baseline-shift="sub" font-size="7">95</tspan> = 3.3</text>
+        <text x="654" y="80" text-anchor="middle" class="lbl" font-size="8.5">q<tspan baseline-shift="sub" font-size="7">95</tspan> = 2.7</text>
+        <text x="452" y="80" text-anchor="middle" class="lbl" font-size="8">higher I<tspan baseline-shift="sub" font-size="7">p</tspan> corresponds to lower q<tspan baseline-shift="sub" font-size="7">95</tspan></text>
+        <!-- 9.66 MA anchor : x=433, plasma accent (sole) -->
+        <line x1="433" y1="86" x2="433" y2="235" stroke="var(--plasma)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <circle cx="433" cy="152" r="6" fill="var(--plasma)"/>
+        <text x="433" y="303" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">I<tspan baseline-shift="sub" font-size="7">p</tspan> = 9.66 MA</text>
+        <text x="433" y="317" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">design anchor, inside the band</text>
+        <path d="M433 290 l-4 -8 8 0 z" fill="var(--plasma)"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="band-cap"><b>Figure 2. The control target: the validated plasma-current band.</b> (KX-L1-A21.) The
+    coil-current scheduling QUBO holds the plant inside the validated plasma-current band <b>8.78 to 10.73 MA</b>, a window
+    <b>1.95 MA</b> wide spanning a safety-factor range from q<sub>95</sub> = 3.3 at the low-current edge to q<sub>95</sub> = 2.7
+    at the high-current edge; the frozen design anchor <b>I<sub>p</sub> = 9.66 MA</b> sits inside it, slightly left of centre.
+    The rate and saturation limits are enforced by the fixed-point bit budget, so every feasible schedule stays in this window.
+    Values from <code>data/KFE-098_canonical_anchors.csv</code> (columns <code>quantity</code>, <code>value</code>, <code>unit</code>):
+    plasma current 9.66 MA and plasma-current band 8.78 to 10.73 MA.
+    <span class="chart-note">Alt text: a plasma-current number line from 8.0 to 11.0 MA with a green validated band from 8.78 to
+    10.73 MA, q95 falling from 3.3 to 2.7 across it, and the 9.66 MA design anchor marked in plasma pink just left of the band
+    centre.</span></figcaption>
+</figure>
+<h2 class="sec" id="s5"><span class="n">5</span> Computational methodology: the GPU high-performance-computing campaign</h2>
+<p>All quantum and classical runs supporting this record were carried out on a GPU high-performance-computing campaign,
+  with a local node reserved for the resource-recomputation verification so the fastest checks never contend with the
+  simulation fleet; no hardware model or vendor is named, and no economic quantity is computed anywhere in the pipeline.
+  QAOA circuits are simulated with a GPU statevector backend (Qiskit on a GPU statevector simulator), whose
+  amplitude-parallel kernels give near-linear speedups over CPU statevector at the qubit counts of interest; a GPU
+  tensor-network contraction backend is used to cross-check shallow-circuit expectation values where the treewidth
+  permits. The classical baselines, exact enumeration and simulated annealing, are GPU-parallelized across independent
+  restarts and spin-flip proposals. The equilibrium shape-response Jacobian M is assembled from a free-boundary
+  Grad&#8211;Shafranov solve; the negative-triangularity transport that fixes the design point derives from nonlinear
+  gyrokinetics. Resource estimation is a deterministic recomputation harness with no stochastic component.</p>
+
+<p>Each problem is reduced to a QUBO by the encodings of &#167;3 and &#167;4: one-hot indicators for cadence and blanket,
+  fixed-point bit encoding for the control increments, and the penalty embedding for all constraints. At the design scale
+  this places the instances at <strong>23 to 61</strong> logical qubits, and at the fleet / long-horizon scale at
+  <strong>n = 120 to 125</strong>. Penalty weights were validated by confirming that the unconstrained minimizer of
+  f<sub>&#955;</sub> is feasible for every instance at the chosen &#955;. The classical baseline is Metropolis simulated
+  annealing with a geometric cooling schedule, restarted many times in parallel; for n &#8804; 16 its output is checked
+  against exact enumeration and agrees on the global optimum. The QAOA outer loop is minimized with a derivative-free
+  optimizer and, where gradients are used, the parameter-shift rule. Noiseless statevector simulation stores
+  2<sup>n</sup> complex amplitudes, that is 2<sup>n</sup>&#215;16 bytes in double precision, about <strong>0.27 GB</strong>
+  at n = 24 and about <strong>17 GB</strong> at n = 30, so full-fidelity QAOA simulation, and the brute-force verification
+  of QAOA optimality against ground truth, both become impractical past n &#8776; <strong>24</strong>. This is the
+  verification wall: above it, the regime where a quantum device could in principle add value is exactly the regime where
+  its solution quality can no longer be checked against the true optimum.</p>
+
+<p>The fault-tolerant estimates are not asserted but recomputed. A <strong>50</strong>-row resource table, 36
+  optimization rows plus companion kinetics and sensing rows, is regenerated from the stated formulas: D&#252;rr&#8211;H&#248;yer
+  iterations 1.6&#8730;2<sup>n</sup> and the Fowler surface-code footprint 2d<sup>2</sup> per logical qubit (KX-L3-A6), an independent-recomputation gate of the kind the
+  Kronos verification-first methodology applies across the campaign. The QAOA optimization footprint for the design-space
+  and fuel-cycle instances is registered separately as the quantum-optimization resource-estimate gate (KX-L3-A3), and
+  the dated crossover schedule as the roadmap gate (KX-L3-A7); the three carry distinct serials so the encoding
+  footprint, its recomputation, and its calendar are independently auditable. The recomputation harness, the QUBO
+  encoders, and the QAOA-versus-classical benchmark are deposited with the record.</p>
+
+<figure class="full" aria-labelledby="memwall-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A log-scale plot of noiseless statevector memory in gigabytes against problem size n from 16 to 36 variables. Memory stores 2 to the n times 16 bytes, so the curve is a straight exponential line: about one megabyte at n of 16, 0.27 gigabytes at n of 24, and 17 gigabytes at n of 30, approaching a terabyte near n of 36. A plasma-pink verification wall is drawn at n of 24, past which full-fidelity simulation and brute-force optimality checking become impractical.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The verification wall: statevector memory doubles with every added variable</text>
+        <text x="20" y="44" class="lbl">BR-SX-06; noiseless statevector storage 2<tspan baseline-shift="super" font-size="7">n</tspan> &#215; 16 bytes vs problem size n (log scale)</text>
+        <!-- axes : x n 16..36 -> 90..710 (31 px/unit) ; y log GB -3..3 -> 290..40 (41.667 px/decade) -->
+        <line x1="90" y1="40" x2="90" y2="290" class="ax"/>
+        <line x1="90" y1="290" x2="710" y2="290" class="ax"/>
+        <text x="399" y="320" text-anchor="middle" class="lbl" font-weight="700">problem variables n</text>
+        <text x="26" y="165" text-anchor="middle" class="lbl" font-size="10" transform="rotate(-90 26 165)">statevector memory (GB), log scale</text>
+        <!-- y decade gridlines and labels -->
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <line x1="90" y1="290" x2="710" y2="290" class="gridline"/><text x="84" y="293">10<tspan baseline-shift="super" font-size="6">&#8722;3</tspan></text>
+          <line x1="90" y1="248" x2="710" y2="248" class="gridline"/><text x="84" y="251">10<tspan baseline-shift="super" font-size="6">&#8722;2</tspan></text>
+          <line x1="90" y1="207" x2="710" y2="207" class="gridline"/><text x="84" y="210">10<tspan baseline-shift="super" font-size="6">&#8722;1</tspan></text>
+          <line x1="90" y1="165" x2="710" y2="165" class="gridline"/><text x="84" y="168">10<tspan baseline-shift="super" font-size="6">0</tspan></text>
+          <line x1="90" y1="123" x2="710" y2="123" class="gridline"/><text x="84" y="126">10<tspan baseline-shift="super" font-size="6">1</tspan></text>
+          <line x1="90" y1="82"  x2="710" y2="82"  class="gridline"/><text x="84" y="85">10<tspan baseline-shift="super" font-size="6">2</tspan></text>
+          <line x1="90" y1="40"  x2="710" y2="40"  class="gridline"/><text x="84" y="43">10<tspan baseline-shift="super" font-size="6">3</tspan></text>
+        </g>
+        <!-- unit hints on the right -->
+        <g class="lbl" font-size="8" text-anchor="end" fill="#9aa6b6">
+          <text x="706" y="287">1 MB</text><text x="706" y="162">1 GB</text><text x="706" y="37">1 TB</text>
+        </g>
+        <!-- x ticks -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="90"  y="304">16</text><text x="214" y="304">20</text><text x="338" y="304">24</text>
+          <text x="462" y="304">28</text><text x="586" y="304">32</text><text x="710" y="304">36</text>
+        </g>
+        <!-- exponential memory line : log10(GB) = 0.30103 n - 7.79588 -->
+        <polyline points="90,289 214,239 338,189 462,139 524,114 586,89 648,63" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <text x="150" y="250" class="lbl" font-size="9.5" fill="#1e3a6a" font-weight="700" transform="rotate(-21 150 250)">memory = 2<tspan baseline-shift="super" font-size="7">n</tspan> &#215; 16 bytes</text>
+        <!-- anchored data points (navy) -->
+        <circle cx="338" cy="189" r="5" fill="#1e3a6a"/>
+        <circle cx="524" cy="114" r="5" fill="#1e3a6a"/>
+        <text x="352" y="184" class="val" font-size="9" fill="#1e3a6a">0.27 GB at n = 24</text>
+        <text x="538" y="109" class="val" font-size="9" fill="#1e3a6a">17 GB at n = 30</text>
+        <!-- verification wall n=24 : plasma accent (sole) -->
+        <line x1="338" y1="40" x2="338" y2="290" stroke="var(--plasma)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="332" y="100" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">verification wall</text>
+        <text x="332" y="113" text-anchor="end" class="lbl" font-size="8.5" fill="#9b2f6e">n &#8776; 24</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="memwall-cap"><b>Figure 3. The verification wall in memory.</b> (BR-SX-06.) Noiseless statevector
+    simulation stores 2<sup>n</sup> complex amplitudes, that is 2<sup>n</sup> &#215; 16 bytes in double precision, so memory
+    climbs as a straight exponential: about <b>0.27 GB</b> at n = 24 and about <b>17 GB</b> at n = 30. Past <b>n &#8776; 24</b>
+    full-fidelity QAOA simulation and the brute-force verification of optimality against ground truth both become impractical;
+    above the wall, the regime where a quantum device could add value is exactly where its solution quality can no longer be
+    checked. Values are the stated statevector-memory figures of &#167;5 (2<sup>n</sup> &#215; 16 bytes; 0.27 GB at n = 24,
+    17 GB at n = 30), the verification-wall anchor in <code>data/KFE-098_gates.csv</code> (<code>domain</code> = verification-wall).
+    <span class="chart-note">Alt text: a log-scale memory curve rising exponentially from about one megabyte at n of 16 through
+    0.27 gigabytes at n of 24 and 17 gigabytes at n of 30 toward a terabyte, with a plasma-pink verification wall drawn at n of
+    24.</span></figcaption>
+</figure>
+<h2 class="sec" id="s6"><span class="n">6</span> Fault-tolerant footprints in logical qubits and T-gates</h2>
+<p>Table 1 and Figure 4 give the fault-tolerant footprints of the three breeder QUBOs in logical qubits and T-gates. The
+  design-scale instances need <strong>23 to 61</strong> logical qubits and the fleet / long-horizon cases
+  <strong>125</strong>; the physical count follows from the 2d<sup>2</sup> rule of &#167;3 at the distance the error budget
+  sets. The T-counts at design scale span <strong>5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></strong>
+  (KX-L3-A3, KX-L3-A6). The encodings are the deliverable: they
+  are compact, auditable, and now fixed to the logical qubit and the T-gate, the interface through which any future
+  quantum advantage would arrive.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 350" role="img" id="fig1qubo"
+         aria-label="Logical-qubit footprint of the three breeder QUBOs under a depth-three QAOA ansatz. The design-scale cadence, blanket and control instances need 23 to 61 logical qubits and 5e3 to 5.5e7 T-gates; the fleet cadence and long-horizon control cases need 125 logical qubits and about 1e5 T-gates. The physical count is 2d squared per logical qubit.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- rebuilt 2026-12-02 in logical qubits (KFE-098 #64); y = 280 - L*1.5 -->
+        <text x="20" y="26" class="val" font-size="13">Fault-tolerant footprint of the three breeder QUBOs, in logical qubits</text>
+        <text x="20" y="44" class="lbl">KX-L3-A3, KX-L3-A6; QAOA (p = 3) logical qubits and T-count</text>
+        <line x1="86" y1="70" x2="86" y2="280" class="ax"/>
+        <line x1="86" y1="280" x2="712" y2="280" class="ax"/>
+        <text x="34" y="175" text-anchor="middle" class="lbl" transform="rotate(-90 34 175)">logical qubits</text>
+        <text x="80" y="284" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <line x1="82" y1="220" x2="712" y2="220" class="gridline"/><text x="80" y="224" text-anchor="end" class="lbl" font-size="8.5">40</text>
+        <line x1="82" y1="160" x2="712" y2="160" class="gridline"/><text x="80" y="164" text-anchor="end" class="lbl" font-size="8.5">80</text>
+        <line x1="82" y1="100" x2="712" y2="100" class="gridline"/><text x="80" y="104" text-anchor="end" class="lbl" font-size="8.5">120</text>
+        <rect x="430" y="58" width="12" height="12" fill="#1e3a6a"/><text x="448" y="68" class="lbl" font-size="9">design scale (range)</text>
+        <rect x="580" y="58" width="12" height="12" fill="#b8882e"/><text x="598" y="68" class="lbl" font-size="9">fleet / long horizon</text>
+        <rect x="137" y="188.5" width="44" height="57" fill="#1e3a6a"/><text x="159" y="182" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">23 to 61</text>
+        <text x="159" y="262" text-anchor="middle" class="lbl" font-size="7.2">5&#215;10<tspan dy="-3" font-size="5.5">3</tspan><tspan dy="3"> to 5.5&#215;10</tspan><tspan dy="-3" font-size="5.5">7</tspan><tspan dy="3"> T</tspan></text>
+        <text x="159" y="296" text-anchor="middle" class="lbl" font-size="8">cadence</text><text x="159" y="306" text-anchor="middle" class="lbl" font-size="7.5">design</text>
+        <rect x="251" y="188.5" width="44" height="57" fill="#1e3a6a"/><text x="273" y="182" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">23 to 61</text>
+        <text x="273" y="262" text-anchor="middle" class="lbl" font-size="7.2">5&#215;10<tspan dy="-3" font-size="5.5">3</tspan><tspan dy="3"> to 5.5&#215;10</tspan><tspan dy="-3" font-size="5.5">7</tspan><tspan dy="3"> T</tspan></text>
+        <text x="273" y="296" text-anchor="middle" class="lbl" font-size="8">blanket</text><text x="273" y="306" text-anchor="middle" class="lbl" font-size="7.5">design</text>
+        <rect x="365" y="188.5" width="44" height="57" fill="#1e3a6a"/><text x="387" y="182" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">23 to 61</text>
+        <text x="387" y="262" text-anchor="middle" class="lbl" font-size="7.2">5&#215;10<tspan dy="-3" font-size="5.5">3</tspan><tspan dy="3"> to 5.5&#215;10</tspan><tspan dy="-3" font-size="5.5">7</tspan><tspan dy="3"> T</tspan></text>
+        <text x="387" y="296" text-anchor="middle" class="lbl" font-size="8">control</text><text x="387" y="306" text-anchor="middle" class="lbl" font-size="7.5">design</text>
+        <rect x="479" y="92.5" width="44" height="187.5" fill="#b8882e"/><text x="501" y="86" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">125</text>
+        <text x="501" y="190" text-anchor="middle" class="lbl" font-size="7.2" fill="#fff">&#8776; 10<tspan dy="-3" font-size="5.5">5</tspan><tspan dy="3"> T</tspan></text>
+        <text x="501" y="296" text-anchor="middle" class="lbl" font-size="8">cadence</text><text x="501" y="306" text-anchor="middle" class="lbl" font-size="7.5">fleet</text>
+        <rect x="593" y="92.5" width="44" height="187.5" fill="#b8882e"/><text x="615" y="86" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">125</text>
+        <text x="615" y="190" text-anchor="middle" class="lbl" font-size="7.2" fill="#fff">&#8776; 10<tspan dy="-3" font-size="5.5">5</tspan><tspan dy="3"> T</tspan></text>
+        <text x="615" y="296" text-anchor="middle" class="lbl" font-size="8">control</text><text x="615" y="306" text-anchor="middle" class="lbl" font-size="7.5">long</text>
+        <text x="399" y="332" text-anchor="middle" class="lbl" font-size="8.5">logical qubits and T-gates are independent of the hardware error rate; the code distance sets the physical count (&#167;3)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 4. Fault-tolerant footprint of the three breeder QUBOs.</b> (KX-L3-A3, KX-L3-A6.)
+    Logical-qubit counts under a depth-three QAOA ansatz: <b>23 to 61</b> at design scale for the cadence, blanket and
+    control problems, with <b>5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></b> T-gates, and <b>125</b> at fleet and
+    long-horizon scale (about 10<sup>5</sup> T-gates, heuristic). The physical count is 2d<sup>2</sup> per logical qubit at
+    the code distance the error budget sets (&#167;3).
+    <span class="chart-note">Alt text: bars of logical qubits for the cadence, blanket and control QUBOs, a range from 23
+    to 61 at design scale and 125 for the fleet cadence and long-horizon control cases.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The three breeder QUBOs and their fault-tolerant footprint (KX-L3-A3, KX-L3-A6), in logical qubits
+  and QAOA T-count; the physical count follows from &#167;3.</caption>
+<thead><tr><th>Problem</th><th>Scale</th><th>QAOA logical</th><th>QAOA T-count</th></tr></thead>
+<tbody>
+  <tr><td>cadence</td><td>design</td><td>23 to 61</td><td>&#8776; 5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></td></tr>
+  <tr><td>blanket</td><td>design</td><td>23 to 61</td><td>&#8776; 5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></td></tr>
+  <tr><td>control</td><td>design</td><td>23 to 61</td><td>&#8776; 5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></td></tr>
+  <tr><td>cadence</td><td>fleet</td><td>125</td><td>&#8776; 1&#215;10<sup>5</sup> (heuristic)</td></tr>
+  <tr><td>control</td><td>long</td><td>125</td><td>&#8776; 1&#215;10<sup>5</sup> (heuristic)</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The resource boundary and classical dominance</h2>
+<p>Compactness at design scale does not extend to the fleet-scale provable-speedup route. Figure 5 places the T-budgets
+  side by side: design-scale QAOA sits within early fault-tolerant reach, the fleet QAOA heuristic needs about
+  10<sup>5</sup> T-gates, and the fleet-scale Grover minimum-finder, the only formulation carrying a provable quadratic
+  speedup, needs <strong>1.2&#215;10<sup>23</sup></strong> T-gates. Figure 6 shows why: the iteration count
+  1.6&#8730;2<sup>n</sup> reaches <strong>1.8&#215;10<sup>18</sup></strong> oracle calls at n = 120, sequential by
+  construction. The qubit overhead of 2d<sup>2</sup> per logical qubit is real, but it is
+  the non-Clifford time, not the qubit space, that renders fleet Grover a boundary rather than a route.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig2tgate"
+         aria-label="T-gate requirement across formulations on a logarithmic axis. Design-scale QAOA needs 5 thousand to 55 million T-gates and the fleet QAOA heuristic about 100 thousand, both within an early fault-tolerant reach band; the fleet-scale Grover search that would carry a provable speedup needs 1.2e23 T-gates and 1.8e18 iterations, a resource boundary far above.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Where the resource boundary sits</text>
+        <text x="20" y="44" class="lbl">KX-L3-A6; T-gate count across formulations (log scale)</text>
+        <!-- axis -->
+        <line x1="120" y1="60" x2="120" y2="250" class="ax"/>
+        <line x1="120" y1="250" x2="712" y2="250" class="ax"/>
+        <!-- y log ticks 1e2..1e26 : y = 250 - (log10(T)-2)*7.92 -->
+        <text x="114" y="254" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">2</tspan></text>
+        <text x="114" y="206" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">8</tspan></text>
+        <text x="114" y="158" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">14</tspan></text>
+        <text x="114" y="111" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">20</tspan></text>
+        <text x="114" y="71" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">26</tspan></text>
+        <!-- early FT reach band 1e3..1e8 : y(1e3)=242 y(1e8)=202 -->
+        <rect x="120" y="202" width="592" height="40" class="bandgold"/>
+        <text x="706" y="216" text-anchor="end" class="lbl" font-size="8.5" fill="#8a6a1e">early fault-tolerant reach</text>
+        <!-- design QAOA 5e3..5.5e7 at x=240 : y(5e3)=236 y(5.5e7)=204 -->
+        <line x1="240" y1="236" x2="240" y2="204" stroke="#1e3a6a" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="240" cy="236" r="5" fill="#1e3a6a"/><circle cx="240" cy="204" r="5" fill="#1e3a6a"/>
+        <text x="240" y="268" text-anchor="middle" class="lbl" font-size="8.5">design QAOA</text><text x="240" y="278" text-anchor="middle" class="lbl" font-size="7.5">(p = 3)</text>
+        <text x="300" y="186" class="val" font-size="8.5" fill="#1e3a6a">5&#215;10<tspan dy="-3" font-size="6">3</tspan><tspan dy="3"> to 5.5&#215;10</tspan><tspan dy="-3" font-size="6">7</tspan><tspan dy="3"> T</tspan></text>
+        <line x1="258" y1="196" x2="300" y2="188" stroke="#1e3a6a" stroke-width="0.8"/>
+        <!-- fleet QAOA 1e5 at x=416 : y=226 -->
+        <circle cx="416" cy="226" r="7" fill="#5a6b7b"/>
+        <text x="416" y="268" text-anchor="middle" class="lbl" font-size="8.5">fleet QAOA</text><text x="416" y="278" text-anchor="middle" class="lbl" font-size="7.5">(heuristic)</text>
+        <text x="416" y="214" text-anchor="middle" class="lbl" font-size="8" fill="#5a6b7b">&#8776; 10<tspan dy="-3" font-size="6">5</tspan></text>
+        <!-- fleet Grover 1.2e23 at x=600 : y=83 -->
+        <line x1="120" y1="83" x2="712" y2="83" stroke="#9b2f6e" stroke-width="0.9" stroke-dasharray="4 3"/>
+        <circle cx="600" cy="83" r="8" fill="#9b2f6e"/>
+        <text x="600" y="268" text-anchor="middle" class="lbl" font-size="8.5">fleet Grover</text><text x="600" y="278" text-anchor="middle" class="lbl" font-size="7.5">(provable speedup)</text>
+        <text x="470" y="104" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">1.2&#215;10<tspan dy="-3" font-size="6">23</tspan><tspan dy="3"> T-gates &#183; 1.8&#215;10</tspan><tspan dy="-3" font-size="6">18</tspan><tspan dy="3"> iterations</tspan></text>
+        <text x="470" y="118" text-anchor="middle" class="lbl" font-size="8">a resource boundary, not a route</text>
+        <line x1="548" y1="100" x2="592" y2="88" stroke="#9b2f6e" stroke-width="0.8"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 5. The T-gate boundary.</b> (KX-L3-A6.) Design-scale QAOA
+    (<b>5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></b> T-gates) and the fleet QAOA heuristic (about
+    <b>10<sup>5</sup></b>) sit within early fault-tolerant reach but are classically dominated; the fleet-scale Grover
+    search that would carry a provable speedup needs <b>1.2&#215;10<sup>23</sup></b> T-gates and
+    <b>1.8&#215;10<sup>18</sup></b> iterations, a resource boundary.
+    <span class="chart-note">Alt text: a logarithmic T-gate axis with design-scale and fleet QAOA inside an early
+    fault-tolerant reach band near 10 to the 5 and the fleet Grover point far above at 1.2e23 T-gates.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig3dh"
+         aria-label="Grover and Durr-Hoyer iteration count 1.6 times the square root of 2 to the n, against problem size n on a logarithmic axis. The design encodings at 23 to 61 variables and the exact crossover band 12 to 16 are shaded; the verification wall sits at n of 24 and the fleet point at n equals 120 reaches 1.8e18 oracle calls.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Quadratic-speedup search is a boundary, not a route</text>
+        <text x="20" y="44" class="lbl">KX-L3-A6; Grover / D&#252;rr&#8211;H&#248;yer iterations 1.6&#8730;2&#8319; vs problem size n (log scale)</text>
+        <!-- axes : x n 0..160 -> 90..710 (x=90+n*3.875) ; y log 0..26 -> 282..66 (y=282 - log10*8.31) -->
+        <line x1="90" y1="66" x2="90" y2="282" class="ax"/>
+        <line x1="90" y1="282" x2="712" y2="282" class="ax"/>
+        <text x="399" y="312" text-anchor="middle" class="lbl">problem variables n</text>
+        <text x="30" y="174" text-anchor="middle" class="lbl" transform="rotate(-90 30 174)">iterations 1.6&#8730;2&#8319;</text>
+        <!-- y ticks 1e0,1e6,1e12,1e18,1e24 -->
+        <text x="84" y="285" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">0</tspan></text>
+        <text x="84" y="235" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">6</tspan></text>
+        <text x="84" y="186" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">12</tspan></text>
+        <text x="84" y="136" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">18</tspan></text>
+        <text x="84" y="86" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">24</tspan></text>
+        <!-- x ticks -->
+        <text x="90" y="296" text-anchor="middle" class="lbl" font-size="8">0</text>
+        <text x="245" y="296" text-anchor="middle" class="lbl" font-size="8">40</text>
+        <text x="400" y="296" text-anchor="middle" class="lbl" font-size="8">80</text>
+        <text x="555" y="296" text-anchor="middle" class="lbl" font-size="8">120</text>
+        <text x="710" y="296" text-anchor="middle" class="lbl" font-size="8">160</text>
+        <!-- crossover band 12-16 : x 136..152 -->
+        <rect x="136" y="66" width="16" height="216" class="band" opacity="0.6"/>
+        <text x="144" y="62" text-anchor="middle" class="lbl" font-size="7.5" fill="#2f6b43">n = 12 to 16</text>
+        <!-- design band 23-61 : x 179..326 -->
+        <rect x="179" y="66" width="147" height="216" class="bandgold" opacity="0.5"/>
+        <text x="252" y="80" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">design encodings 23 to 61</text>
+        <!-- curve log10 = 0.204 + 0.1505 n ; y = 282 - log10*8.31 ; sample points -->
+        <path d="M90 280 L183 250 L245 227 L326 196 L400 177 L478 145 L555 131 L632 108 L710 81" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <!-- verification wall n=24 : x=183 ; log10=3.82 -> y=250 -->
+        <circle cx="183" cy="250" r="6" fill="#5a6b7b"/>
+        <text x="206" y="244" class="lbl" font-size="8.5" fill="#5a6b7b">verification wall n &#8776; 24</text>
+        <!-- fleet n=120 : x=555 ; log10=18.26 -> y=131 -->
+        <line x1="90" y1="131" x2="712" y2="131" stroke="#9b2f6e" stroke-width="0.8" stroke-dasharray="4 3"/>
+        <circle cx="555" cy="131" r="6" fill="#9b2f6e"/>
+        <text x="452" y="125" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">fleet n = 120 &#8594; 1.8&#215;10<tspan dy="-3" font-size="6">18</tspan><tspan dy="3"> oracle calls</tspan></text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 6. The quadratic-speedup boundary.</b> (KX-L3-A6.) The Grover /
+    D&#252;rr&#8211;H&#248;yer iteration count 1.6&#8730;2<sup>n</sup> against problem size n; the design encodings
+    (<b>23 to 61</b>) and the exact crossover band (<b>n = 12 to 16</b>) are shaded, the verification wall sits at
+    <b>n &#8776; 24</b>, and the fleet point n = 120 reaches <b>1.8&#215;10<sup>18</sup></b> sequential oracle calls.
+    <span class="chart-note">Alt text: a rising logarithmic curve of iteration count against problem size, with the
+    12 to 16 crossover and 23 to 61 design bands shaded, a verification-wall marker at n of 24, and the fleet marker at
+    n of 120 reaching 1.8e18 oracle calls.</span></figcaption>
+</figure>
+
+<p>The advantage question is settled by the classical baseline. On all three breeder QUBOs, classical simulated annealing
+  matches or beats QAOA out to <strong>n = 120</strong> variables, the largest instances we pose (BR-SX-06). Below the
+  exact-to-heuristic crossover at <strong>n = 12 to 16</strong> (Figure 7), exhaustive enumeration returns the certified
+  global optimum in <strong>0.03 to 292 s</strong> of wall time at design scale, so there is nothing for any heuristic,
+  quantum or classical, to improve upon. Table 2 collects the three defining measurements and the two resource facts.</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 260" role="img" id="fig4wall"
+         aria-label="Exact-enumeration wall time on a logarithmic time axis against problem size. A 2-to-the-n cost model anchored to the frozen endpoints 0.03 seconds and 292 seconds, with the exact-to-heuristic crossover band from 12 to 16 variables shaded; design-scale instances are solved to certified optimality in seconds.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Design-scale instances are exactly solvable in seconds</text>
+        <text x="20" y="44" class="lbl">BR-SX-06; exact-enumeration wall time (model, anchored to the frozen endpoints; log scale)</text>
+        <!-- axes : x n 6..32 -> 110..700 (x=110+(n-6)*22.7) ; y log -5..5 -> 210..50 (y=210-(log10+5)*16) -->
+        <line x1="110" y1="56" x2="110" y2="210" class="ax"/>
+        <line x1="110" y1="210" x2="700" y2="210" class="ax"/>
+        <text x="405" y="240" text-anchor="middle" class="lbl">problem variables n</text>
+        <text x="34" y="132" text-anchor="middle" class="lbl" transform="rotate(-90 34 132)">wall time (s)</text>
+        <!-- y ticks 1e-4,1e-2,1,1e2,1e4 -->
+        <text x="104" y="194" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">&#8722;4</tspan></text>
+        <text x="104" y="162" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">&#8722;2</tspan></text>
+        <text x="104" y="130" text-anchor="end" class="lbl" font-size="8">1</text>
+        <text x="104" y="98" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">2</tspan></text>
+        <text x="104" y="66" text-anchor="end" class="lbl" font-size="8">10<tspan dy="-3" font-size="6">4</tspan></text>
+        <!-- x ticks -->
+        <text x="246" y="224" text-anchor="middle" class="lbl" font-size="8">12</text>
+        <text x="337" y="224" text-anchor="middle" class="lbl" font-size="8">16</text>
+        <text x="518" y="224" text-anchor="middle" class="lbl" font-size="8">24</text>
+        <text x="655" y="224" text-anchor="middle" class="lbl" font-size="8">30</text>
+        <!-- crossover band 12-16 : x 246..337 -->
+        <rect x="246" y="56" width="91" height="154" class="band" opacity="0.6"/>
+        <text x="291" y="70" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">exact to heuristic</text>
+        <text x="291" y="80" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">crossover n = 12 to 16</text>
+        <!-- one-second line : log10=0 -> y=130 -->
+        <line x1="110" y1="130" x2="700" y2="130" class="limline"/>
+        <text x="116" y="126" class="lbl" font-size="8" fill="#9aa6b6">one second</text>
+        <!-- curve log10(t) = -1.52 + 0.3325(n-12) ; points n=6..30 -->
+        <path d="M110 176 L201 160 L246 144 L337 123 L428 102 L518 81 L610 60 L655 49" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <!-- endpoints (12,0.03) y=144 ; (24,292) y=81 -->
+        <circle cx="246" cy="144" r="6" fill="#9b2f6e"/><text x="214" y="138" class="val" font-size="8.5" fill="#9b2f6e">0.03 s</text>
+        <circle cx="518" cy="81" r="6" fill="#9b2f6e"/><text x="486" y="74" class="val" font-size="8.5" fill="#9b2f6e">292 s</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 7. The exact-solve regime.</b> (BR-SX-06.) An exact-enumeration wall-time model
+    anchored to the frozen design-scale endpoints (<b>0.03 s</b> and <b>292 s</b>), with the exact-to-heuristic crossover
+    band <b>n = 12 to 16</b> shaded. Design-scale instances are solved to certified optimality in seconds, so below the
+    crossover there is nothing for any heuristic to improve upon.
+    <span class="chart-note">Alt text: a logarithmic wall-time curve rising with problem size, anchored at 0.03 seconds
+    and 292 seconds, with the 12-to-16 crossover band shaded and a one-second reference line.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> The pre-registered quantum-advantage verdict for the breeder optimization problems (BR-SX-06,
+  KX-L3-A6). Each entry is a frozen measurement, not a projection.</caption>
+<thead><tr><th>Finding</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+  <tr><td>classical SA vs QAOA</td><td><b>SA matches or beats to n = 120</b></td><td>no measured quantum advantage today</td></tr>
+  <tr><td>exact-to-heuristic crossover</td><td><b>n = 12 to 16</b> (0.03 to 292 s)</td><td>below it, the exact optimum is available</td></tr>
+  <tr><td>QAOA approximation ratio</td><td>plateaus at <b>0.90 to 0.95</b></td><td>bounded quality at p = 3</td></tr>
+  <tr><td>verification wall</td><td><b>n &#8776; 24</b></td><td>above it, optimality is unverifiable</td></tr>
+  <tr><td>fleet Grover</td><td><b>1.8&#215;10<sup>18</sup></b> iters, <b>1.2&#215;10<sup>23</sup></b> T</td><td>resource boundary, not a route</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The honest map, the quantum-RL gate, and the dated roadmap</h2>
+<p>Figure 8 draws the resulting regime map along problem size. Design-scale problems (n &#8818; 16) are exactly and
+  verifiably solvable in seconds; a narrow band (16 &#8818; n &#8818; 24) is heuristic but still verifiable against ground
+  truth; and past the verification wall (n &#8819; 24) the problems are simultaneously classically unsimulable at full
+  fidelity and, in their provable-speedup form, quantum-prohibitive. The QAOA approximation ratio plateaus at
+  <strong>0.90 to 0.95</strong> throughout the accessible band. There is thus no window where quantum optimization is
+  needed for breeder control: below the wall classical methods are exact and instantaneous, and above it the only
+  provable-speedup formulation is a resource boundary.</p>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="fig5regime"
+         aria-label="The honest map along problem size n: an exact and verifiable regime up to about 16 variables, a heuristic but verifiable band from 16 to 24, and a classically unsimulable and quantum-prohibitive regime past 24. The QAOA approximation ratio plateaus at 0.90 to 0.95 across the accessible band, and the fleet scale at 120 is marked a resource boundary.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The honest map: no window where quantum optimization is needed</text>
+        <text x="20" y="44" class="lbl">BR-SX-06 / KX-L3-A6; regime along problem variables n</text>
+        <!-- band bar : x n 0..130 -> 70..720 (x=70+n*5) ; vertical regime bar y 70..170 -->
+        <!-- region 0-16 exact : x 70..150 -->
+        <rect x="70" y="70" width="80" height="100" fill="#eef3ec" stroke="#bcd8c2"/>
+        <text x="110" y="112" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">exact &amp; verifiable</text>
+        <text x="110" y="128" text-anchor="middle" class="lbl" font-size="8">seconds; nothing to improve</text>
+        <!-- region 16-24 heuristic : x 150..190 -->
+        <rect x="150" y="70" width="40" height="100" fill="#f7efdb" stroke="#e6d2a6"/>
+        <text x="170" y="108" text-anchor="middle" class="lbl" font-size="7.5" fill="#8a6a1e">heuristic,</text>
+        <text x="170" y="118" text-anchor="middle" class="lbl" font-size="7.5" fill="#8a6a1e">verifiable</text>
+        <!-- region 24-130 prohibitive : x 190..720 -->
+        <rect x="190" y="70" width="530" height="100" fill="#f7e9ea" stroke="#e3c4bd"/>
+        <text x="455" y="108" text-anchor="middle" class="val" font-size="9" fill="#8c2f1f">classically unsimulable and quantum-prohibitive</text>
+        <text x="455" y="124" text-anchor="middle" class="lbl" font-size="8" fill="#8c2f1f">above the wall, the regime a device could help is the one it cannot be checked in</text>
+        <!-- markers n=12,16,24,120 : x=130,150,190,670 -->
+        <line x1="130" y1="70" x2="130" y2="182" stroke="#141414" stroke-width="0.9" stroke-dasharray="2 2"/><text x="130" y="194" text-anchor="middle" class="lbl" font-size="8">n = 12</text>
+        <line x1="150" y1="70" x2="150" y2="182" stroke="#141414" stroke-width="0.9" stroke-dasharray="2 2"/><text x="150" y="206" text-anchor="middle" class="lbl" font-size="8">16</text>
+        <line x1="190" y1="70" x2="190" y2="182" stroke="#141414" stroke-width="0.9" stroke-dasharray="2 2"/><text x="190" y="194" text-anchor="middle" class="lbl" font-size="8">n = 24 (wall)</text>
+        <line x1="670" y1="70" x2="670" y2="182" stroke="#9b2f6e" stroke-width="1" stroke-dasharray="3 2"/><text x="670" y="194" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">n = 120 (fleet)</text>
+        <text x="455" y="222" text-anchor="middle" class="val" font-size="9" fill="#5a6472">QAOA approximation ratio plateaus at 0.90 to 0.95 across the accessible band</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 8. The honest map.</b> (BR-SX-06 / KX-L3-A6.) Along problem size n: an
+    exact-and-verifiable regime (n &#8818; 16), a heuristic-but-verifiable band (16 to 24), and a classically-unsimulable,
+    quantum-prohibitive regime (n &#8819; 24). The boundaries (<b>n = 12 to 16</b>, <b>n &#8776; 24</b>,
+    <b>n = 120</b>) are the frozen verdict values; the QAOA plateau <b>0.90 to 0.95</b> is the measured envelope.
+    <span class="chart-note">Alt text: three labelled regions along problem size, exact and verifiable up to 16,
+    heuristic but verifiable from 16 to 24, and unsimulable and prohibitive past 24, with markers at 12, 16, 24 and 120
+    and a QAOA plateau of 0.90 to 0.95.</span></figcaption>
+</figure>
+
+<p>Figure 9 shows the quantum-RL element as a controlled gate inside the layered control architecture. The control QUBO
+  and the variational quantum policy both act at the acting layer, driven by a real-time state estimate and a 50 to 100 ms
+  predictive twin, and both are subordinate to a deterministic CBF safety clamp that no proposed action can bypass. A
+  quantum policy is admitted to command authority only through the constrained-MDP benchmark gate: it must meet or beat
+  the classical baseline at equal wall-clock with the safe-set filter inviolate. This is a designed candidate with a
+  falsifiable acceptance test, not a claim, and the authority a learned policy is granted is bounded by verification
+  credibility, not by its raw performance, the same maturity-gated discipline the wider stack applies to every learned
+  component.</p>
+
+<figure aria-labelledby="fig6-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig6stack"
+         aria-label="The layered control-authority stack. A real-time state estimate feeds a 50 to 100 millisecond predictive twin, which feeds the acting layer holding the control QUBO and the variational quantum policy; both are subordinate to a deterministic control-barrier safety clamp that no action can bypass, above a hardware fail-safe floor. A separate authority gate admits the quantum policy to the acting layer only if it meets or beats the classical baseline at equal wall-clock inside the constrained-MDP safe set.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Layered control authority: the QUBO and the quantum policy act under a deterministic clamp</text>
+        <text x="20" y="44" class="lbl">BR-QX-04; where the control QUBO and the variational quantum policy sit; structure only</text>
+        <!-- stack boxes, left column x=40..470 -->
+        <!-- L1 -->
+        <rect x="40" y="62" width="430" height="40" rx="7" fill="#5a6b7b"/>
+        <text x="66" y="86" class="val" font-size="10" fill="#fff">L1</text>
+        <text x="96" y="86" class="lbl" font-size="9" fill="#fff" text-anchor="start">diagnostics &#8594; real-time state estimate s</text>
+        <!-- L2 -->
+        <rect x="40" y="110" width="430" height="40" rx="7" fill="#1f3b6e"/>
+        <text x="66" y="134" class="val" font-size="10" fill="#fff">L2</text>
+        <text x="96" y="134" class="lbl" font-size="9" fill="#fff" text-anchor="start">50 to 100 ms predictive twin (shadow)</text>
+        <!-- L3 acting -->
+        <rect x="40" y="158" width="430" height="54" rx="7" fill="#5f6f2a"/>
+        <text x="66" y="182" class="val" font-size="10" fill="#fff">L3</text>
+        <text x="96" y="178" class="lbl" font-size="9" fill="#fff" text-anchor="start">acting layer: receding-horizon MPC</text>
+        <text x="96" y="192" class="lbl" font-size="9" fill="#fff" text-anchor="start">+ control QUBO + variational quantum policy &#960;&#952;</text>
+        <text x="96" y="204" class="lbl" font-size="8" fill="#e7ecf4" text-anchor="start">solved classically at latency today</text>
+        <!-- L4 clamp -->
+        <rect x="40" y="220" width="430" height="48" rx="7" fill="#8c2f1f"/>
+        <text x="66" y="244" class="val" font-size="10" fill="#fff">L4</text>
+        <text x="96" y="241" class="lbl" font-size="9" fill="#fff" text-anchor="start">deterministic CBF safety clamp</text>
+        <text x="96" y="255" class="lbl" font-size="8.5" fill="#fff" text-anchor="start">&#8711;h&#183;f &#8805; &#8722;&#945;h &#183; inviolate</text>
+        <!-- L0 floor -->
+        <rect x="40" y="276" width="430" height="34" rx="7" fill="#9aa3ab"/>
+        <text x="66" y="297" class="val" font-size="10" fill="#141414">L0</text>
+        <text x="96" y="297" class="lbl" font-size="9" fill="#141414" text-anchor="start">deterministic floor / hardware fail-safe</text>
+        <!-- flow arrows up (data) -->
+        <path d="M30 150 V112" stroke="#141414" stroke-width="1"/><path d="M30 112 l-3 7 6 0 z" fill="#141414"/>
+        <path d="M30 220 V160" stroke="#141414" stroke-width="1"/><path d="M30 160 l-3 7 6 0 z" fill="#141414"/>
+        <!-- authority gate, right -->
+        <rect x="508" y="150" width="224" height="120" rx="10" fill="#fff" stroke="#5b2a5f" stroke-width="1.4"/>
+        <text x="620" y="172" text-anchor="middle" class="val" font-size="10" fill="#5b2a5f">authority gate</text>
+        <text x="620" y="196" text-anchor="middle" class="lbl" font-size="8.5">admit &#960;&#952; to L3 iff</text>
+        <text x="620" y="212" text-anchor="middle" class="val" font-size="9" fill="#5b2a5f">J(&#960;<tspan font-size="7" dy="-3">Q</tspan><tspan dy="3">) &#8805; J(&#960;</tspan><tspan font-size="7" dy="-3">cl</tspan><tspan dy="3">)</tspan></text>
+        <text x="620" y="228" text-anchor="middle" class="lbl" font-size="8.5">at equal wall-clock</text>
+        <text x="620" y="246" text-anchor="middle" class="lbl" font-size="8.5">constrained MDP: E[&#931; c&#8348;] &#8804; d</text>
+        <text x="620" y="262" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">verification credibility caps authority</text>
+        <path d="M508 210 H474" stroke="#5b2a5f" stroke-width="1.2"/><path d="M474 210 l7 -3 0 6 z" fill="#5b2a5f"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig6-cap"><b>Figure 9. The quantum-RL benchmark gate.</b> (BR-QX-04.) The control QUBO and the
+    variational quantum policy both act at the acting layer (L3), driven by a state estimate (L1) and a 50 to 100 ms
+    predictive twin (L2), and both are subordinate to the deterministic CBF safety clamp (L4), which no action can bypass,
+    above a hardware fail-safe floor (L0). A quantum policy is admitted to L3 only through the constrained-MDP benchmark
+    gate: it must meet or beat the classical baseline at equal wall-clock with the clamp inviolate. Structure only.
+    <span class="chart-note">Alt text: a five-layer control stack from a hardware fail-safe floor through state estimate,
+    predictive twin, acting layer and a deterministic safety clamp, with a separate authority gate that admits the quantum
+    policy to the acting layer only if it beats the classical baseline at equal wall-clock inside the constrained-MDP safe
+    set.</span></figcaption>
+</figure>
+
+<p>Placing the same accounting on a calendar (Figure 10, KX-L3-A7) closes the picture. Design-scale QUBOs already encode
+  on NISQ hardware but are classically dominated; the earliest fault-tolerant window relevant to fusion, linear-kinetics-scale
+  problems at <strong>11 to 19</strong> logical qubits and <strong>2&#215;10<sup>5</sup> to 1.5&#215;10<sup>6</sup></strong>
+  T-gates, opens about <strong>2029</strong> (with a plus-or-minus-two-year band), and it is against this milestone that
+  the quantum-RL benchmark gate is scheduled; larger, nonlinear-scale fault-tolerant computation stays on the far side of
+  <strong>2035</strong>; and the fleet-scale Grover QUBO, at <strong>1.8&#215;10<sup>18</sup></strong> iterations, is
+  never practical. Nothing on the breeder control critical path waits on quantum computing.</p>
+
+<figure aria-labelledby="fig7-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="fig7road"
+         aria-label="A dated fault-tolerant roadmap for quantum computing in the control stack. Design-scale QUBOs encode now but are classically dominated; an early fault-tolerant window about 2029, plus or minus two years, at 11 to 19 logical qubits is where the quantum-RL benchmark gate opens; large fault-tolerant computation stays on the far side of 2035; and the fleet-scale Grover QUBO at 1.8e18 iterations is never practical.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Nothing on the control critical path waits on quantum computing</text>
+        <text x="20" y="44" class="lbl">KX-L3-A7; dated fault-tolerant roadmap</text>
+        <!-- timeline : year 2026..2040 -> x 70..710 (x=70+(yr-2026)*45.7) -->
+        <line x1="70" y1="150" x2="710" y2="150" stroke="#141414" stroke-width="1.4"/>
+        <path d="M710 150 l-8 -4 0 8 z" fill="#141414"/>
+        <text x="70" y="172" text-anchor="middle" class="lbl" font-size="8">2026</text>
+        <text x="207" y="172" text-anchor="middle" class="lbl" font-size="8">2029</text>
+        <text x="482" y="172" text-anchor="middle" class="lbl" font-size="8">2035</text>
+        <text x="665" y="172" text-anchor="middle" class="lbl" font-size="8">2040</text>
+        <line x1="70" y1="145" x2="70" y2="155" class="ax"/><line x1="207" y1="145" x2="207" y2="155" class="ax"/><line x1="482" y1="145" x2="482" y2="155" class="ax"/><line x1="665" y1="145" x2="665" y2="155" class="ax"/>
+        <!-- NISQ now 2026 : below -->
+        <circle cx="80" cy="150" r="6" fill="#1f3b6e"/>
+        <rect x="40" y="182" width="150" height="44" rx="6" fill="#fff" stroke="#1f3b6e"/>
+        <text x="115" y="198" text-anchor="middle" class="val" font-size="8.5" fill="#1f3b6e">NISQ now</text>
+        <text x="115" y="210" text-anchor="middle" class="lbl" font-size="7.5">design QUBOs encode (23 to 61)</text>
+        <text x="115" y="220" text-anchor="middle" class="lbl" font-size="7.5">classically dominated</text>
+        <!-- FT window 2029 : above -->
+        <circle cx="207" cy="150" r="6" fill="#b8882e"/>
+        <line x1="207" y1="150" x2="207" y2="112" stroke="#b8882e" stroke-width="1" stroke-dasharray="3 2"/>
+        <rect x="128" y="64" width="190" height="48" rx="6" fill="#fff" stroke="#b8882e"/>
+        <text x="223" y="80" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">early fault-tolerant window &#8776; 2029 (&#177;2)</text>
+        <text x="223" y="92" text-anchor="middle" class="lbl" font-size="7.5">11 to 19 logical; 2&#215;10&#8309; to 1.5&#215;10&#8310; T</text>
+        <text x="223" y="104" text-anchor="middle" class="lbl" font-size="7.5">quantum-RL benchmark gate opens</text>
+        <!-- large FTQC 2035 : below -->
+        <circle cx="482" cy="150" r="6" fill="#5b2a5f"/>
+        <rect x="400" y="182" width="164" height="44" rx="6" fill="#fff" stroke="#5b2a5f"/>
+        <text x="482" y="198" text-anchor="middle" class="val" font-size="8.5" fill="#5b2a5f">post-2035: large FTQC</text>
+        <text x="482" y="210" text-anchor="middle" class="lbl" font-size="7.5">nonlinear scale, 80 to 160 logical</text>
+        <!-- fleet Grover never : above right -->
+        <circle cx="665" cy="150" r="6" fill="#8c2f1f"/>
+        <line x1="665" y1="150" x2="665" y2="112" stroke="#8c2f1f" stroke-width="1" stroke-dasharray="3 2"/>
+        <rect x="566" y="72" width="178" height="40" rx="6" fill="#fff" stroke="#8c2f1f"/>
+        <text x="655" y="88" text-anchor="middle" class="val" font-size="8.5" fill="#8c2f1f">fleet-scale Grover QUBO</text>
+        <text x="655" y="100" text-anchor="middle" class="lbl" font-size="7.5">never (1.8&#215;10&#185;&#8312; iterations)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig7-cap"><b>Figure 10. The dated roadmap.</b> (KX-L3-A7.) Design-scale QUBOs encode now but are
+    classically dominated; an early fault-tolerant window about <b>2029</b> (plus or minus 2 years, <b>11 to 19</b>
+    logical qubits) is where the quantum-RL benchmark gate opens; large fault-tolerant computation stays on the far side
+    of <b>2035</b>; and the fleet-scale Grover QUBO, at <b>1.8&#215;10<sup>18</sup></b> iterations, is never practical.
+    <span class="chart-note">Alt text: a timeline from 2026 to 2040 with NISQ-now design QUBOs classically dominated, an
+    early fault-tolerant window about 2029 where the quantum-RL benchmark gate opens, large fault-tolerant computation
+    after 2035, and the fleet-scale Grover QUBO marked never.</span></figcaption>
+</figure>
+
+<p>Table 3 collects the public resource and acceptance roster with domains and verdicts. The QUBO encodings and their
+  fault-tolerant footprints, the 50-row recomputation, the fleet-scale resource boundary, the classical-dominance and
+  exact-solve measurements, and the control-QUBO band are demonstrated on frozen inputs; the variational quantum-RL
+  benchmark gate and the dated roadmap are acceptance-gated items with named retirement conditions. The roster is sortable
+  and filterable; every row is a frozen anchor, and the serials resolve in the Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, anchors…" aria-label="Search the resource roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">demonstrated / reproduced</option>
+    <option value="deferred">acceptance-gated</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Criterion / result <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Anchor <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="qubo encoding" data-value="3" data-basis="jacobian fixed-point" data-serial="BR-QX-02"><td>QUBO encodings (three problems)</td><td>cadence, blanket, control; control built on the free-boundary shape-response Jacobian with fixed-point bit encoding</td><td>derived from first principles; the deliverable</td><td>BR-QX-02</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="fault-tolerant footprint" data-value="61" data-basis="surface code qaoa" data-serial="KX-L3-A3"><td>Fault-tolerant footprint (design)</td><td>23 to 61 logical qubits; 5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup> T-gates</td><td>logical qubits and T-gates; physical 2d<sup>2</sup> per logical; demonstrated</td><td>KX-L3-A3</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="resource recomputation" data-value="50" data-basis="durr-hoyer fowler" data-serial="KX-L3-A6"><td>Resource recomputation</td><td>50 / 50 rows recomputed from 1.6&#8730;2<sup>n</sup> and 2d<sup>2</sup></td><td>deterministic harness; demonstrated</td><td>KX-L3-A6</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="resource boundary" data-value="120" data-basis="grover fleet" data-serial="KX-L3-A6"><td>Fleet-scale resource boundary</td><td>n = 120 Grover: 1.8&#215;10<sup>18</sup> oracle calls, 1.2&#215;10<sup>23</sup> T-gates</td><td>non-Clifford time, not qubit space; demonstrated</td><td>KX-L3-A6</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="classical baseline" data-value="120" data-basis="simulated annealing" data-serial="BR-SX-06"><td>Classical baseline vs QAOA</td><td>simulated annealing matches or beats QAOA to n = 120</td><td>no measured quantum advantage; demonstrated</td><td>BR-SX-06</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="exact solve" data-value="16" data-basis="enumeration crossover" data-serial="BR-SX-06"><td>Exact-solve regime</td><td>certified optimum below n = 12 to 16 in 0.03 to 292 s</td><td>exhaustive enumeration; demonstrated</td><td>BR-SX-06</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="qaoa quality" data-value="0.95" data-basis="approximation ratio" data-serial="BR-SX-06"><td>QAOA quality</td><td>approximation ratio plateaus at 0.90 to 0.95 at p = 3</td><td>bounded at shallow depth; demonstrated</td><td>BR-SX-06</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="verification wall" data-value="24" data-basis="statevector memory" data-serial="BR-SX-06"><td>Verification wall</td><td>n &#8776; 24 (about 0.27 GB at n=24, 17 GB at n=30)</td><td>statevector memory; demonstrated</td><td>BR-SX-06</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="control band" data-value="10.73" data-basis="plasma current band" data-serial="KX-L1-A21"><td>Control-QUBO band</td><td>holds the plant in 8.78 to 10.73 MA across q95 3.3 to 2.7, bracketing 9.66 MA</td><td>solved classically at latency; demonstrated</td><td>KX-L1-A21</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="deferred" data-result="quantum rl gate" data-value="0" data-basis="constrained mdp cbf" data-serial="BR-QX-04"><td>Quantum-RL benchmark gate</td><td>admit the quantum policy iff it &#8805; classical at equal wall-clock with the CBF filter inviolate</td><td>acceptance-gated; head-to-head gated on early fault-tolerant hardware</td><td>BR-QX-04</td><td><span class="vtag def">target</span></td></tr>
+  <tr data-verdict="deferred" data-result="dated roadmap" data-value="2029" data-basis="fault-tolerant calendar" data-serial="KX-L3-A7"><td>Dated roadmap</td><td>NISQ now (dominated); FT window &#8776; 2029 (&#177;2, 11 to 19 logical); large FTQC post-2035; fleet Grover never</td><td>calendar; the quantum-RL comparison is scheduled here</td><td>KX-L3-A7</td><td><span class="vtag def">target</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen anchor; the serials resolve in the Physics De-Risking Register. The acceptance-gated items are the
+  variational quantum-RL benchmark gate and the dated fault-tolerant roadmap, each with a named retirement condition.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature, the honest posture, and conclusion</h2>
+<p>The finding here is consistent with, and quantitatively sharper than, the trajectory of the near-term
+  quantum-optimization literature. QAOA was introduced as a shallow variational route to combinatorial optima and remains
+  an active research target, but its practical advantage over strong classical heuristics on generic QUBOs has not been
+  demonstrated, and the field has grown cautious about advantage claims on NISQ hardware. Two obstructions in the
+  literature match our measurements precisely. First, variational objectives suffer barren plateaus and cost
+  concentration, with gradients that vanish exponentially in qubit number for expressive ans&#228;tze; our
+  approximation-ratio plateau at <strong>0.90 to 0.95</strong> and the loss of ground-truth verification past
+  <strong>n &#8776; 24</strong> are the operational face of the same difficulty. Second, fault-tolerant accounting is
+  unforgiving: even the most-optimized resource estimates for celebrated speedups reach tens of millions of physical
+  qubits and enormous non-Clifford budgets, and our fleet-scale Grover figure, <strong>1.2&#215;10<sup>23</sup></strong>
+  T-gates and <strong>1.8&#215;10<sup>18</sup></strong> sequential iterations, sits well beyond any practical horizon.
+  Against the classical baseline the comparison is decisive: simulated annealing, a 1983-vintage heuristic, matches or
+  beats QAOA on every breeder QUBO to <strong>n = 120</strong>, and below <strong>n = 16</strong> the exact optimum is
+  available in seconds. Where the literature offers a provable but only quadratic speedup, the quadratic factor is
+  overwhelmed by the exponential base 2<sup>n</sup> at fleet scale.</p>
+
+<p>The negative on advantage does not make the encodings idle, and it is a result in its own right, not a shortfall. The
+  encodings are the interface through which any future advantage would arrive, and freezing them, with footprints known
+  to the logical qubit and the T-gate, means the program can re-run the advantage benchmark against improved hardware
+  without re-deriving the problem. This is the same logic that motivates the companion quantum-algorithms study for the
+  linear-algebra primitives of the control loop and the sister variational-chemistry and kinetics work, and it is the
+  discipline the umbrella AI-and-quantum paper applies across the Kronos frontier. The control-relevant QUBO is, in the
+  meantime, solved classically at control latency by the real-time optimization backbone and, for the equilibrium
+  currents, by the PF-coil optimizer, both of which act on the same shape-response Jacobian.</p>
+
+<p>The quantum reinforcement-learning element is complementary to, not a competitor of, classical learned control. A deep
+  RL policy already commands coil voltages on a real tokamak from magnetics, including negative-triangularity shapes, and
+  the Kronos classical control suite is the operating baseline. A variational quantum policy is a candidate that must
+  clear that baseline on the same task, at equal wall-clock, with the CBF safe-set filter inviolate, the same
+  forward-invariant clamp and safe-RL discipline that govern the rest of the stack. Posing the policy search as a
+  constrained Markov decision process with the clamp as a hard shield, rather than as an unconstrained return-maximization
+  with the safety cost merely penalized, is what keeps the quantum and classical candidates strictly comparable: both
+  optimize the same constrained objective, both are shielded by the same clamp, and the only free variable in the A/B test
+  is the policy representation. The command authority a passing policy receives is bounded by that verification, not by
+  its raw score, following the maturity-gated actuation discipline of the wider stack. Framing quantum RL as a gated
+  candidate rather than a claim keeps the quantum path available and small without asserting an advantage the current
+  evidence does not support; the parameter-shift training and softmax read-out are standard and hardware-ready, so when
+  early fault-tolerant hardware arrives the benchmark can be run without further design.</p>
+
+<p>The single genuinely open item is that variational quantum RL for shape and vertical-position control has an encoding
+  and an acceptance test but not yet a head-to-head result against the classical controller; that confirming comparison is
+  gated on early fault-tolerant hardware availability (about <strong>2029</strong> plus or minus two years, Figure 10) and
+  on the trainability of the policy circuit surviving the barren-plateau regime at the relevant qubit count. Until that
+  comparison is run, the classical controller remains the sole authority on the control critical path, and the safety
+  filter is inviolate regardless of which policy proposes the action. The magnet channel treats the breeder centrepost and
+  the burner plug coil as the distinct devices they are: the breeder centrepost governs at a peak field of
+  <strong>16.84 T</strong>, while the burner plug coil of the separate burner product is a distinct, higher-field magnet
+  at <strong>26.49 T</strong>; the two are never conflated.</p>
+
+<p>Real-time control of the Kronos breeder reduces, at its combinatorial core, to three QUBO problems, pulse cadence,
+  blanket layout, and coil-current / actuator scheduling, and we derive and encode all three from first principles,
+  culminating in the control-relevant QUBO built on the free-boundary equilibrium shape-response Jacobian. Their
+  fault-tolerant footprints are compact in logical terms: <strong>23 to 61</strong> logical qubits and
+  <strong>5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup></strong> T-gates at design scale, every row recomputed from the
+  D&#252;rr&#8211;H&#248;yer and surface-code formulas across <strong>50</strong> resource rows. On the
+  question of quantum advantage we report an explicit, pre-registered negative: classical simulated annealing matches or
+  beats QAOA to <strong>n = 120</strong>; the exact-to-heuristic crossover is <strong>n = 12 to 16</strong> (0.03 to
+  292 s to certified optimality); the QAOA approximation ratio plateaus at <strong>0.90 to 0.95</strong> and optimality is
+  unverifiable past <strong>n &#8776; 24</strong>; and fleet-scale Grover (<strong>1.8&#215;10<sup>18</sup></strong>
+  iterations, <strong>1.2&#215;10<sup>23</sup></strong> T-gates) is a resource boundary. Variational quantum
+  reinforcement learning for shape and position control is placed on a dated, benchmark-gated schedule against the
+  classical baseline inside a control-barrier-certified safe set. The deliverable is the honest, resource-grounded map of
+  where quantum computing does, and does not, pay for real-time fusion control: available and small, not needed and not
+  overclaimed. Hyperion is a breeder with a fuel mission and makes no net-electricity claim; its control stack, and the
+  economics of the programme, are reported separately and are not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-097-quantum-computing-for-fusion/resource-honest-quantum-computing-for-fusion-variational-landau.html">Resource-Honest Quantum Computing for Fusion</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546939" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-099-quantum-machine-learning-surrogates-entanglement-enhanc/quantum-machine-learning-surrogates-entanglement-enhanced.html">Quantum Machine-Learning Surrogates, Entanglement-Enhanced Magnetometry and Fa…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546941" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-100-quantum-algorithms-for-the-real-time-control-loop/quantum-algorithms-for-the-real-time-control-loop-hhl.html">Quantum Algorithms for the Real-Time Control Loop</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546942" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-095-global-sensitivity-and-uncertainty-quantification-acros/global-sensitivity-and-uncertainty-quantification-across-the.html">Global Sensitivity and Uncertainty Quantification across the Breeder and Burne…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546932" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, quantum optimization and reinforcement learning for real-time control, at the centre, linking to the de-risking register, the AI and quantum-computing umbrella, the sister quantum-chemistry study, the companion quantum-algorithms paper, the real-time optimization backbone that solves the control QUBO, and the certified control-barrier safety filter.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">AI/quantum</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">q-algorithms</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="322" y="76" class="lbl">backbone</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f7e9ea" stroke="#e3c4bd"/><text x="268" y="216" class="lbl">CBF clamp</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="132" font-size="7.5" fill="var(--kfe-gold)">quantum opt / RL</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the quantum-frontier and real-time-control gates:</b> this record establishes the three
+  breeder control QUBOs and their fault-tolerant footprints, the pre-registered negative on quantum advantage, the
+  resource boundary of the provable-speedup route, and the benchmark-gated quantum-RL candidate inside a
+  control-barrier-certified safe set. Its anchor serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the umbrella resource-honest
+  quantum frontier is <a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html"><i>AI and Quantum Computing for Fusion</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a>; the sister chemistry and companion algorithms papers are <a href="../KFE-097-quantum-computing-for-fusion/resource-honest-quantum-computing-for-fusion-variational-landau.html"><i>Resource-Honest Quantum Computing for Fusion</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546939" title="DOI">DOI</a> and <a href="../KFE-100-quantum-algorithms-for-the-real-time-control-loop/quantum-algorithms-for-the-real-time-control-loop-hhl.html"><i>Quantum Algorithms for the Real-Time Control Loop</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546942" title="DOI">DOI</a>; the control
+  QUBO is solved classically at latency by <a href="../KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/a-real-time-optimization-backbone-for-fusion-plasma-control.html"><i>A Real-Time Optimization Backbone for Fusion Plasma Control</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546929" title="DOI">DOI</a>; the forward-invariant clamp is <a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><i>A Certified Control-Barrier Safety Filter</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a>; the classical control
+  baseline is <a href="../KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/a-real-time-control-suite-for-a-compact-negative-triangularity.html"><i>A Real-Time Control Suite for the Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546910" title="DOI">DOI</a>; the safe-RL discipline is <a href="../KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.html"><i>Safe Reinforcement Learning from Operator Feedback for Fusion Control</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546920" title="DOI">DOI</a>; the PF-coil optimizer on the same Jacobian is <a href="../KFE-027-pf-coil-set-and-equilibrium-optimization/poloidal-field-coil-set-and-equilibrium-current-optimization-for.html"><i>Poloidal-Field Coil Set &amp; Equilibrium-Current Optimization</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546819" title="DOI">DOI</a>; and the
+  maturity-gated authority principle is <a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html"><i>Maturity-Gated Actuation Authority</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">BR-QX-02 · QUBO encodings (three breeder problems)</span>
+  <span class="gatechip">KX-L3-A3 · design-scale fault-tolerant footprint</span>
+  <span class="gatechip">KX-L3-A6 · 50-row recomputation &amp; fleet resource boundary</span>
+  <span class="gatechip">BR-SX-06 · classical dominance, crossover, verification wall</span>
+  <span class="gatechip">KX-L1-A21 · control-QUBO plasma-current band</span>
+  <span class="gatechip">BR-QX-04 / KX-L3-A7 · quantum-RL gate and dated roadmap</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    This is a quantum paper, so its code lives in the quantum repository. The QUBO encoders build the cadence, blanket and
+    control objectives (the control QUBO on the free-boundary shape-response Jacobian with a fixed-point bit encoding);
+    the QAOA circuits are simulated on a GPU statevector backend (Qiskit on a GPU statevector simulator), with a GPU
+    tensor-network backend cross-checking shallow-circuit expectation values; the classical baselines are a GPU
+    multi-restart simulated annealer and an exact enumerator; the shape-response Jacobian comes from a free-boundary
+    Grad&#8211;Shafranov solve; and the resource-recomputation harness regenerates every D&#252;rr&#8211;H&#248;yer and
+    Fowler surface-code footprint deterministically. The heavy circuit simulations and sweeps ran on a GPU
+    high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">QUBO encoders (cadence · blanket · control)</span>
+    <span class="codechip">QAOA · p = 3 statevector (Qiskit, GPU)</span>
+    <span class="codechip">Grover / D&#252;rr&#8211;H&#248;yer min-finder</span>
+    <span class="codechip">simulated annealing + exact enumeration</span>
+    <span class="codechip">free-boundary Grad&#8211;Shafranov Jacobian</span>
+    <span class="codechip">surface-code resource harness</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546940">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-quantum">KODEX · kronos-quantum ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546940">10.5281/zenodo.24546940</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-quantum">github.com/KronosFE/kronos-quantum</a>. The self-contained local
+    bundle is <code>KFE-098_package/</code>: the frozen public anchors, the QUBO fault-tolerant footprints, the T-gate
+    boundary, the exact-enumeration crossover, the verdict and roadmap rosters as data, the figure scripts, a reproduce
+    notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Pre-registered negative kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen public-canon anchors, each carrying its serial,
+    verified against the public canon freeze before publication. Codes: QUBO encoders for the three breeder problems; a
+    depth-three QAOA ansatz simulated on a GPU statevector backend (Qiskit), with a GPU tensor-network cross-check; a GPU
+    multi-restart simulated annealer and an exact enumerator for the classical baselines (SA matches or beats QAOA to
+    n = 120; exact optimum below n = 12 to 16 in 0.03 to 292 s; BR-SX-06); a free-boundary Grad&#8211;Shafranov solve for
+    the control-QUBO shape-response Jacobian (band 8.78 to 10.73 MA; KX-L1-A21); and a deterministic
+    resource-recomputation harness that recomputes the D&#252;rr&#8211;H&#248;yer (1.6&#8730;2<sup>n</sup>) and Fowler
+    (2d<sup>2</sup>) footprints across 50 rows (KX-L3-A3, KX-L3-A6). Design-scale footprints are
+    23 to 61 logical qubits and 5&#215;10<sup>3</sup> to 5.5&#215;10<sup>7</sup> T-gates; the fleet Grover route is
+    1.8&#215;10<sup>18</sup> iterations and 1.2&#215;10<sup>23</sup> T-gates. The heavy solves ran on a GPU
+    high-performance-computing campaign, with no hardware model or vendor named and no economic quantity anywhere in the
+    campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-098_package/KFE-098_PROVENANCE.md</code> and <code>KFE-098_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546940">10.5281/zenodo.24546940</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_91_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Quantum Optimization and Reinforcement Learning for Real-Time
+               Plasma Control: QUBO/QAOA Actuator Scheduling and Quantum RL for
+               Shape Control, without Claimed Advantage}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546940},
+  url       = {https://doi.org/10.5281/zenodo.24546940},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Quantum Optimization and Reinforcement Learning for Real-Time Plasma
+      Control: QUBO/QAOA Actuator Scheduling and Quantum RL for Shape Control,
+      without Claimed Advantage
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546940
+UR  - https://doi.org/10.5281/zenodo.24546940
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Quantum Optimization and Reinforcement Learning for Real-Time Plasma
+  Control: QUBO/QAOA Actuator Scheduling and Quantum RL for Shape Control,
+  without Claimed Advantage"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546940"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Resource-Honest Quantum Computing for Fusion: Variational Landau-Damping Emulation and ADAPT-VQE Low-Activation Alloy Chemistry Against the Classical Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546939">10.5281/zenodo.24546939</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Quantum Algorithms for the Real-Time Control Loop: HHL Equilibrium Reconstruction, Disruption State-Estimation, and Edge-Turbulence Simulation with Resource-Honest Advantage Accounting.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546942">10.5281/zenodo.24546942</a>.</li>
+  <li>P. I. Ford. <i>A Real-Time Optimization Backbone for Fusion Plasma Control: Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity Engines at Control Latency.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546929">10.5281/zenodo.24546929</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford. <i>A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder: Profile, Shape, Vertical-Stability, q-Profile, and Solenoid-Free Ramp Controllers.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546910">10.5281/zenodo.24546910</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Safe Reinforcement Learning from Operator Feedback for Fusion Control: Imitation and Policy Exploration Confined to a Control-Barrier-Certified Safe Set.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546920">10.5281/zenodo.24546920</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder: Shaping the Negative-Triangularity, Solenoid-Free Equilibrium with Vertical-Stability Authority.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546819">10.5281/zenodo.24546819</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>A. Lucas. Ising formulations of many NP problems. <i>Front. Phys.</i> <b>2</b> 5 (2014). DOI <a href="https://doi.org/10.3389/fphy.2014.00005">10.3389/fphy.2014.00005</a>.</li>
+  <li>E. Farhi, J. Goldstone and S. Gutmann. A quantum approximate optimization algorithm. arXiv:1411.4028 (2014). DOI <a href="https://doi.org/10.48550/arXiv.1411.4028">10.48550/arXiv.1411.4028</a>.</li>
+  <li>K. Blekos, D. Brand, A. Ceschini et al. A review on Quantum Approximate Optimization Algorithm and its variants. <i>Phys. Rep.</i> <b>1068</b> 1 (2024). DOI <a href="https://doi.org/10.1016/j.physrep.2024.03.002">10.1016/j.physrep.2024.03.002</a>.</li>
+  <li>L. K. Grover. A fast quantum mechanical algorithm for database search. <i>Proc. 28th ACM STOC</i> 212 (1996). DOI <a href="https://doi.org/10.1145/237814.237866">10.1145/237814.237866</a>.</li>
+  <li>C. D&#252;rr and P. H&#248;yer. A quantum algorithm for finding the minimum. arXiv:quant-ph/9607014 (1996). DOI <a href="https://doi.org/10.48550/arXiv.quant-ph/9607014">10.48550/arXiv.quant-ph/9607014</a>.</li>
+  <li>A. G. Fowler, M. Mariantoni, J. M. Martinis and A. N. Cleland. Surface codes: towards practical large-scale quantum computation. <i>Phys. Rev. A</i> <b>86</b> 032324 (2012). DOI <a href="https://doi.org/10.1103/PhysRevA.86.032324">10.1103/PhysRevA.86.032324</a>.</li>
+  <li>J. Preskill. Quantum computing in the NISQ era and beyond. <i>Quantum</i> <b>2</b> 79 (2018). DOI <a href="https://doi.org/10.22331/q-2018-08-06-79">10.22331/q-2018-08-06-79</a>.</li>
+  <li>J. R. McClean, S. Boixo, V. N. Smelyanskiy, R. Babbush and H. Neven. Barren plateaus in quantum neural network training landscapes. <i>Nat. Commun.</i> <b>9</b> 4812 (2018). DOI <a href="https://doi.org/10.1038/s41467-018-07090-4">10.1038/s41467-018-07090-4</a>.</li>
+  <li>M. Cerezo, A. Arrasmith, R. Babbush et al. Variational quantum algorithms. <i>Nat. Rev. Phys.</i> <b>3</b> 625 (2021). DOI <a href="https://doi.org/10.1038/s42254-021-00348-9">10.1038/s42254-021-00348-9</a>.</li>
+  <li>S. Kirkpatrick, C. D. Gelatt and M. P. Vecchi. Optimization by simulated annealing. <i>Science</i> <b>220</b> 671 (1983). DOI <a href="https://doi.org/10.1126/science.220.4598.671">10.1126/science.220.4598.671</a>.</li>
+  <li>S. Jerbi, C. Gyurik, S. C. Marshall, H. J. Briegel and V. Dunjko. Parametrized quantum policies for reinforcement learning. <i>NeurIPS</i> <b>34</b> (2021). arXiv:2103.05577. DOI <a href="https://doi.org/10.48550/arXiv.2103.05577">10.48550/arXiv.2103.05577</a>.</li>
+  <li>K. Mitarai, M. Negoro, M. Kitagawa and K. Fujii. Quantum circuit learning. <i>Phys. Rev. A</i> <b>98</b> 032309 (2018). DOI <a href="https://doi.org/10.1103/PhysRevA.98.032309">10.1103/PhysRevA.98.032309</a>.</li>
+  <li>M. Schuld, V. Bergholm, C. Gogolin, J. Izaac and N. Killoran. Evaluating analytic gradients on quantum hardware. <i>Phys. Rev. A</i> <b>99</b> 032331 (2019). DOI <a href="https://doi.org/10.1103/PhysRevA.99.032331">10.1103/PhysRevA.99.032331</a>.</li>
+  <li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath and P. Tabuada. Control barrier functions: theory and applications. <i>Proc. 18th European Control Conf. (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>N. C. Amorisco et al. FreeGSNKE: a Python-based dynamic free-boundary toroidal plasma equilibrium solver. <i>Phys. Plasmas</i> <b>31</b> 042517 (2024). DOI <a href="https://doi.org/10.1063/5.0188467">10.1063/5.0188467</a>.</li>
+  <li>C. Gidney and M. Eker&#229;. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. <i>Quantum</i> <b>5</b> 433 (2021). DOI <a href="https://doi.org/10.22331/q-2021-04-15-433">10.22331/q-2021-04-15-433</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546940">10.5281/zenodo.24546940</a></li>
+    <li><b>PDF:</b> <a href="quantum-optimization-and-reinforcement-learning-for-real-time.pdf">quantum-optimization-and-reinforcement-learning-for-real-time.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-quantum">github.com/KronosFE/kronos-quantum</a></li>
+    <li><b>Data package:</b> <code>KFE-098_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-098_package/KFE-098_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-098_package/scripts/KFE-098_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: Fault-tolerant footprint of the three breeder QUBOs: logical-qubit counts</td><td><code>KFE-098_qubo.csv</code></td><td><code>KFE-098_make_figures.py</code></td></tr>
+<tr><td>fig2: T-gate requirement across formulations on a logarithmic axis: design-sca</td><td><code>KFE-098_tgate.csv</code></td><td><code>KFE-098_make_figures.py</code></td></tr>
+<tr><td>Figure 7: The exact-solve regime. (BR-SX-06.) An exact-enumeration wall-time model anchore</td><td><code>KFE-098_walltime.csv</code></td><td><code>KFE-098_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html"><div class="t">AI and Quantum Computing for Fusion</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-100-quantum-algorithms-for-the-real-time-control-loop/quantum-algorithms-for-the-real-time-control-loop-hhl.html"><div class="t">Quantum Algorithms for the Real-Time Control Loop</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/a-real-time-optimization-backbone-for-fusion-plasma-control.html"><div class="t">A Real-Time Optimization Backbone for Fusion Plasma Control</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546940</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.91</dd>
+    <dt>Title</dt><dd>Quantum Optimization and Reinforcement Learning for Real-Time Plasma Control</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546940</b> · supersedes 10.5281/zenodo.22645903</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-098_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Quantum Optimization and Reinforcement Learning for Real-Time Plasma Control. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546940</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable resource roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

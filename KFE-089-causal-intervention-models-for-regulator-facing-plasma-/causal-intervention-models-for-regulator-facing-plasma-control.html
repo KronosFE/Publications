@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="26ae446b109d37a6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Intervention Models for Regulator-Facing Plasma Control: Do-Calculus Prediction and Per-Decision Explainability in a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy</title>
+<meta name="description" content="A controller that holds a nuclear plasma must answer two questions a regulator will ask on every cycle: what will this action do, and why did you take it. Both are causal, and a control action is not an observation but an intervention. The Kronos digital twin of the Hyperion breeder (I_p 9.66 MA, Q 3.076, P_fus 85.04 MW, negative triangularity -0.30) is formalised as a differentiable structural causal model, so a control action is an executable do-calculus intervention whose interventional distribution the twin computes directly, and every decision carries a gradient-based attribution. A certified intervention on the normalised pressure caps it at the 3.500 safety barrier with 0 of 100 crossings and a certified minimum barrier value of +0.000 against 4.200 and 50 of 100 without intervention. The differentiable mechanisms the explanations are read from are demonstrated at RMS flux error 0.139 percent and 2877x (equilibrium operator) and AUC 0.980 (state estimator). A Sobol decomposition over a 40,000-sample ensemble assigns 88.5 percent of the breeder-Q variance to the confinement factor. Each safety barrier of the hazard bow-tie is itself a do-intervention that d-separates a threat from the loss-of-control top event. Breeder (Hyperion). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Causal Intervention Models for Regulator-Facing Plasma Control, Kronos Fusion Energy">
+<meta property="og:description" content="The Kronos twin of the Hyperion breeder as a differentiable structural causal model: control actions are executable do-calculus interventions, decisions are gradient-attributable, and the safety case factorises as a set of interventions. A certified clamp holds the 3.500 barrier with 0 of 100 crossings; a Sobol attribution assigns 88.5 percent of the breeder-Q variance to the confinement factor.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-089-causal-intervention-models-for-regulator-facing-plasma-/KFE-089_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-089-causal-intervention-models-for-regulator-facing-plasma-/causal-intervention-models-for-regulator-facing-plasma-control.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-089-causal-intervention-models-for-regulator-facing-plasma-/KFE-089_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-089-causal-intervention-models-for-regulator-facing-plasma-/causal-intervention-models-for-regulator-facing-plasma-control.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Causal Intervention Models for Regulator-Facing Plasma Control: Do-Calculus Prediction and Per-Decision Explainability in a Compact Spherical-Tokamak Breeder">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546921">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-089-causal-intervention-models-for-regulator-facing-plasma-/causal-intervention-models-for-regulator-facing-plasma-control.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Causal inference; Do-calculus; Structural causal model; Explainability; Integrated gradients; Shapley attribution; Control-barrier function; Differentiable digital twin; Global sensitivity analysis; Sobol indices; Safety bow-tie; Real-time control; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Causal Intervention Models for Regulator-Facing Plasma Control: Do-Calculus Prediction and Per-Decision Explainability in a Compact Spherical-Tokamak Breeder",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546921",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .unsafe{fill:#fdeef7;opacity:.7}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.svgfig .node{fill:#e7ecf4;stroke:#1e3a6a}
+.svgfig .anode{fill:#f1ecf6;stroke:#ddd2e6}
+.svgfig .ynode{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .edge{stroke:#5a6472;stroke-width:1.4;fill:none}
+.svgfig .cut{stroke:var(--plasma);stroke-width:1.6;stroke-dasharray:3 2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h1m7 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m2 0h1m1 0h2m9 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m5 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h1m1 0h1m3 0h2m3 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h2m3 0h1m1 0h2m-20 1h1m1 0h1m3 0h2m6 0h2m3 0h1m3 0h1m2 0h1m1 0h1m-29 1h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h2m1 0h3m2 0h2m3 0h2m-27 1h1m3 0h2m1 0h1m1 0h5m2 0h2m3 0h1m1 0h2m1 0h1m-26 1h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h6m-25 1h1m1 0h1m1 0h2m2 0h3m1 0h3m3 0h1m2 0h2m4 0h1m-28 1h2m1 0h1m5 0h1m4 0h1m3 0h1m1 0h2m4 0h2m-28 1h7m2 0h2m1 0h5m1 0h4m1 0h1m3 0h1m-29 1h1m6 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m1 0h1m-25 1h1m3 0h1m1 0h1m2 0h1m2 0h4m4 0h1m1 0h2m4 0h1m-27 1h3m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h3m-29 1h2m1 0h4m1 0h3m1 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-25 1h2m1 0h1m2 0h1m1 0h2m1 0h1m5 0h4m-25 1h4m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m3 0h7m1 0h1m-20 1h3m1 0h1m2 0h1m1 0h1m1 0h2m3 0h3m1 0h1m-29 1h7m1 0h1m3 0h5m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m3 0h5m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h2m3 0h1m4 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h3m2 0h1m2 0h2m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h3m2 0h4m2 0h1m-26 1h7m1 0h1m1 0h1m1 0h3m1 0h1m2 0h2m3 0h2m2 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder (Hyperion) · Causal control, certified interventions &amp; per-decision explainability</div>
+  <h1 class="cover-title">Causal Intervention Models for Regulator-Facing Plasma Control</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.82</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546921</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder (Hyperion) · Causal control, certified interventions &amp; per-decision explainability</div>
+  <h1 class="title">Causal Intervention Models for Regulator-Facing Plasma Control</h1>
+  <p class="claim">A controller that holds a nuclear plasma must answer, on every cycle, two questions a regulator will
+    ask: <em>what will this action do</em>, and <em>why did you take it</em>. Correlational machine learning answers
+    neither; both are causal questions, and a control action is not an observation but an <em>intervention</em>.
+    <em>This record formalises the Kronos digital twin of the Hyperion breeder as a differentiable structural causal
+    model: its nodes are physical states, its edges are the physics couplings, and its mechanisms are physics operators,
+    so a control action is an executable do-calculus intervention <strong>do(u)</strong> whose interventional distribution
+    the twin computes directly, and every decision carries a gradient-based attribution to the states that drove it. A
+    certified intervention on the normalised pressure caps it at the safety barrier <strong>&#946;<sub>N</sub><sup>max</sup>
+    = 3.500</strong> with <strong>0 of 100</strong> boundary crossings and a certified minimum barrier value
+    <strong>h<sub>min</sub> = +0.000</strong> (forward invariance), against a maximum of <strong>4.200</strong> and
+    <strong>50 of 100</strong> crossings with no intervention. The differentiable mechanisms the attributions are read
+    from are demonstrated to acceptance: a physics-informed equilibrium operator reconstructs the poloidal flux to RMS
+    <strong>0.139%</strong> against a free-boundary Grad&#8211;Shafranov solver at a <strong>2877&#215;</strong> speedup,
+    and a graph-network state estimator reaches an area under the ROC of <strong>0.980</strong>. A variance-based (Sobol)
+    decomposition over a <strong>40,000</strong>-sample ensemble assigns <strong>88.5%</strong> of the breeder-Q variance
+    to the confinement factor H<sub>98</sub> (S<sub>1</sub> = <strong>0.885</strong>, S<sub>T</sub> =
+    <strong>0.905</strong>). Each independent barrier of the hazard bow-tie is itself a do-intervention that severs a path
+    to the loss-of-control top event, and barrier independence is graph d-separation.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Do-calculus control</span>
+    <span class="badge cross">Per-decision explainability</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.82</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546921</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645825</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the Kronos twin is a structural causal model in which a control action is a do-calculus intervention that severs the incoming edges of the intervened node, so the twin predicts the effect of the action rather than the correlation that co-occurs; a certified clamp on the normalised pressure caps it at the 3.500 safety barrier with 0 of 100 boundary crossings and a certified minimum barrier value of plus 0.000, against a peak of 4.200 and 50 of 100 crossings without intervention; and every decision carries a per-decision attribution that is complete by construction, while a variance decomposition names the confinement factor as the governor of the gain, carrying 88.5 percent of the breeder-Q variance.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the model: seeing vs doing -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE MODEL &#183; SEEING vs DOING</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">actuators &#8594; states &#8594; outputs</text>
+          <!-- observational graph -->
+          <g>
+            <line x1="40" y1="70" x2="96" y2="70" class="edge"/>
+            <line x1="40" y1="110" x2="96" y2="98" class="edge"/>
+            <line x1="40" y1="150" x2="96" y2="126" class="edge"/>
+            <line x1="124" y1="98" x2="178" y2="98" class="edge"/>
+            <circle cx="30" cy="70" r="12" class="anode"/><text x="30" y="73" text-anchor="middle" class="val" font-size="8">u_h</text>
+            <circle cx="30" cy="110" r="12" class="anode"/><text x="30" y="113" text-anchor="middle" class="val" font-size="8">u_c</text>
+            <circle cx="30" cy="150" r="12" class="anode"/><text x="30" y="153" text-anchor="middle" class="val" font-size="8">u_f</text>
+            <circle cx="110" cy="98" r="15" class="node"/><text x="110" y="101" text-anchor="middle" class="val" font-size="8">&#946;<tspan dy="2" font-size="6">N</tspan></text>
+            <circle cx="192" cy="98" r="13" class="ynode"/><text x="192" y="101" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">Q</text>
+          </g>
+          <!-- the do-intervention severs incoming edges of beta_N -->
+          <g transform="translate(0,150)">
+            <line x1="52" y1="4" x2="96" y2="4" class="cut"/>
+            <path d="M70 -4 l12 8 M82 -4 l-12 8" stroke="var(--plasma)" stroke-width="1.4"/>
+            <text x="118" y="30" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">do(u): the action is an intervention</text>
+            <text x="118" y="44" text-anchor="middle" class="lbl" font-size="8">P(y | do(u)) &#8800; P(y | u)</text>
+          </g>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the certificate: 0 of 100 crossings -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CERTIFICATE &#183; 0 of 100 CROSSINGS</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">certified do(u) clamp on the pressure</text>
+          <!-- barrier line -->
+          <line x1="24" y1="70" x2="208" y2="70" stroke="var(--plasma)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="204" y="66" text-anchor="end" class="lbl" font-size="7.5" fill="#9b2f6e">barrier 3.500</text>
+          <!-- unclamped peaks above (red markers) -->
+          <path d="M30 120 Q70 52 110 58 Q150 64 150 58" fill="none" stroke="#b8882e" stroke-width="1.6" stroke-dasharray="4 2"/>
+          <circle cx="92" cy="54" r="3" fill="#9b2f6e"/><circle cx="120" cy="56" r="3" fill="#9b2f6e"/>
+          <text x="150" y="50" class="lbl" font-size="7.5" fill="#8a6a1e">peak 4.200</text>
+          <!-- clamped held at barrier -->
+          <path d="M30 120 Q80 74 130 70 Q170 70 208 70" fill="none" stroke="#1e3a6a" stroke-width="2"/>
+          <text x="40" y="112" class="lbl" font-size="7.5" fill="#1e3a6a">clamped</text>
+          <rect x="24" y="162" width="184" height="42" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="180" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">0 of 100 crossings</text>
+          <text x="116" y="196" text-anchor="middle" class="lbl" font-size="8">h<tspan dy="2" font-size="6">min</tspan><tspan dy="-2"> = +0.000 &#183; forward invariance</tspan></text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the explanation: why and what governs -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE EXPLANATION &#183; WHY &amp; WHAT GOVERNS</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">per-decision attribution &amp; the governor</text>
+          <!-- attribution bars (illustrative, complete by construction) -->
+          <text x="22" y="48" class="lbl" font-size="7">attributions sum to the whole decision</text>
+          <rect x="22" y="54" width="120" height="9" fill="#1e3a6a"/><text x="150" y="62" class="lbl" font-size="7">H_98</text>
+          <rect x="22" y="68" width="58" height="9" fill="#5a6472"/><text x="88" y="76" class="lbl" font-size="7">T_i0</text>
+          <rect x="22" y="82" width="30" height="9" fill="#9aa6b6"/><text x="60" y="90" class="lbl" font-size="7">shape</text>
+          <!-- Sobol governor -->
+          <rect x="20" y="108" width="200" height="86" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+          <text x="120" y="128" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">governor: H<tspan dy="2" font-size="7">98</tspan></text>
+          <text x="120" y="148" text-anchor="middle" class="val" font-size="12" fill="#9b2f6e">88.5% of the gain variance</text>
+          <text x="120" y="166" text-anchor="middle" class="lbl" font-size="8">Sobol S<tspan dy="2" font-size="6">1</tspan><tspan dy="-2"> = 0.885 &#183; S</tspan><tspan dy="2" font-size="6">T</tspan><tspan dy="-2"> = 0.905</tspan></text>
+          <text x="120" y="182" text-anchor="middle" class="lbl" font-size="8">hold H_98 and the operating point is held</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The causal controller in three steps. The <b>model</b>: the twin is a
+    structural causal model in actuator&#8594;state&#8594;output form, and a control action is a do-calculus intervention
+    that severs the incoming edges of the intervened node, so the twin computes the effect of the action,
+    <b>P(y&#8201;|&#8201;do(u)) &#8800; P(y&#8201;|&#8201;u)</b>, not the correlation that co-occurs. The
+    <b>certificate</b>: a control-barrier quadratic program clamps the normalised pressure at the barrier
+    <b>&#946;<sub>N</sub><sup>max</sup> = 3.500</b> with <b>0 of 100</b> crossings and a certified minimum barrier value
+    <b>h<sub>min</sub> = +0.000</b>, against a peak of <b>4.200</b> and <b>50 of 100</b> crossings unclamped. The
+    <b>explanation</b>: every decision carries a per-decision attribution that is complete by construction, and a
+    variance decomposition names the confinement factor H<sub>98</sub> as the governor of the gain, carrying <b>88.5%</b>
+    of the breeder-Q variance.
+    <span class="chart-note">Alt text: a three-panel diagram; an actuator-to-state-to-output causal graph with the
+    incoming edges of the normalised-pressure node severed by a do-intervention and the inequality P of y given do u is
+    not equal to P of y given u; a pressure-versus-decision panel where the clamped trace is held at a dashed 3.500
+    barrier at 0 of 100 crossings while the unclamped trace peaks at 4.200; and an attribution panel with the confinement
+    factor the largest contributor, carrying 88.5 percent of the gain variance at a first-order Sobol index of
+    0.885.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A machine that controls a fusion plasma is not just predicting; it is acting,
+    and every action has a safety consequence. A regulator will ask the controller two things it must be able to answer
+    on the record: before an action is taken, what will it do; and after it is taken, why was it the right one. These are
+    not questions about how accurate or confident the controller is. They are questions about cause. A correlation
+    between a sensor reading and an outcome, however tight, does not tell the controller what happens when it steps in and
+    changes the plant, and a coloured map that merely lines up with a decision does not justify it. The distinction,
+    drawn sharply in the causal-inference literature, is between seeing and doing. This record builds the controller so
+    that both answers come out by construction. The digital twin of the machine is written as a causal model whose parts
+    are real physical quantities and whose rules are physics, not statistical fits, so a control command is a genuine
+    intervention and the twin can compute what the plant will do under it rather than what usually happens alongside it.
+    On top of that sits a safety certificate: whenever a proposed action would push the plasma pressure past a hard
+    limit, a fast projection nudges it to the nearest action that stays safe, and it keeps a record of exactly how much
+    margin it preserved and which small window of commands it chose within. Across a demanding sequence of a hundred
+    decisions, the certified controller never once crosses the limit, where an unguarded greedy policy crosses it half
+    the time. Because the twin is differentiable, every decision also comes with an honest breakdown of which physical
+    states drove it, and that breakdown is complete: the pieces add up to the whole decision, with nothing left
+    unexplained. A separate, population-level analysis answers the operator's standing question, what governs this
+    machine, in a single number: the quality of confinement accounts for most of the spread in the machine's gain, so
+    holding that one quantity holds the operating point. Finally, the same causal reading extends to the plant's whole
+    safety architecture: each independent safety barrier is itself an intervention that cuts a path from a hazard to loss
+    of control, and the requirement that no single failure defeats the whole chain is, in the causal picture, a precise
+    statement about independence. The honest limit is stated plainly: the interventions are demonstrated against the twin
+    and the attributions against the mechanisms they explain, all at reduced-order fidelity anchored to one operating
+    point, and the one confirming step that remains is a hardware-in-the-loop audit, so the runtime explainer is carried
+    at advisory authority until that audit is done.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / fusion gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>KX-L1-A13 · KX-L1-A5</td></tr>
+      <tr><td>Major / minor radius · aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> · A = <b>2.5</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Elongation / triangularity · on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> · B<sub>0</sub> = <b>8 T</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Normalised-pressure safety barrier</td><td>&#946;<sub>N</sub><sup>max</sup> = <b>3.500</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Certified intervention: crossings &amp; minimum barrier value</td><td>clamped <b>0 of 100</b> at h<sub>min</sub> <b>+0.000</b> · unclamped <b>50 of 100</b> at <b>&#8722;0.700</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Unclamped peak · certified action window · actuator floor</td><td>&#946;<sub>N</sub> <b>4.200</b> · u &#8712; [<b>1.061</b>, <b>1.250</b>] · u<sub>min</sub> <b>0.5</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Design-point reproduction</td><td>&#946;<sub>N</sub> <b>1.532</b> · W <b>16.06 MJ</b> · &#964;<sub>E</sub> <b>0.358 s</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Equilibrium operator: RMS flux error (prior) · operator residual</td><td><b>0.139%</b> (<b>1.79%</b>) · <b>0.32%</b>, max <b>4.39%</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Equilibrium operator: inference / reference / speedup</td><td><b>0.87 ms</b> / <b>&#8776; 2.5 s</b> / <b>2877&#215;</b>, train <b>20.6 s</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>State estimator: learned / fused AUC (TPR at 1% FPR)</td><td><b>0.980</b> / <b>0.992</b> (<b>0.729</b> / <b>0.852</b>)</td><td>KX-L1-A12 · KX-L1-A20</td></tr>
+      <tr><td>Cross-implementation fused reproduction</td><td><b>0.99166</b> vs <b>0.99165</b></td><td>KX-L1-A20</td></tr>
+      <tr><td>Sobol attribution: H<sub>98</sub> &#8594; Q (first / total)</td><td><b>88.5%</b> · S<sub>1</sub> <b>0.885</b> / S<sub>T</sub> <b>0.905</b></td><td>KX-L1-A5</td></tr>
+      <tr><td>Sobol: T<sub>i0</sub> &#8594; Q · breeding ratio &#8594; tritium</td><td><b>0.116</b> / <b>0.184</b> · <b>0.628</b> / <b>0.685</b></td><td>KX-L1-A5</td></tr>
+      <tr><td>Calibrated ensemble: mean gain · band · H<sub>98</sub> posterior</td><td>Q <b>3.847</b>, <b>1.34 to 8.51</b> · H<sub>98</sub> <b>1.007 &#177; 0.030</b></td><td>KX-L1-A5</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The gain Q = 3.076 and
+    fusion power P<sub>fus</sub> = 85.04 MW are the fusion performance the control stack holds, and they sit inside the
+    40,000-sample joint uncertainty band (mean Q 3.847, band 1.34 to 8.51). The centrepost at 16.84 T is the breeder
+    magnet; the burner plug coil at 26.49 T is a wholly separate magnet of the distinct burner product, with a neutron
+    fraction f<sub>n</sub> = 5.44% that makes most of its output directly convertible. Hyperion is a breeder with a fuel
+    mission and makes no net-electricity claim.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Autonomy and the burden of proof</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Previous work and the causal-and-explanatory gap</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>The twin as a differentiable structural causal model</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The certified intervention as a formal problem</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Per-decision explainability from differentiable mechanisms</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Population-level attribution and the GPU-HPC campaign</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Results: the certified intervention</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Results: the mechanisms, the governor, and graded authority</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Barriers as causal interventions, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#fig1-cap">The twin as a structural causal model, and the do-operator</a></li>
+  <li><span class="fn">Figure 2</span><a href="#actionwindow-cap">The certified action is the smallest safe deviation</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fig2-cap">A certified intervention</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig3-cap">The certificate, read directly</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig4-cap">The physics-informed equilibrium operator</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig5-cap">The attributable state estimator</a></li>
+  <li><span class="fn">Figure 7</span><a href="#fig6-cap">Population-level causal attribution</a></li>
+  <li><span class="fn">Figure 8</span><a href="#posterior-cap">The calibrated ensemble the attribution is computed on</a></li>
+  <li><span class="fn">Figure 9</span><a href="#fig7-cap">The safety bow-tie read as causal interventions</a></li>
+  <li><span class="fn">Figure 10</span><a href="#ledger-cap">The evidence ledger</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, independently reproduced solves, or constructed on a demonstrated mechanism. <b>Honest finding</b> = a real,
+  named assumption, limitation or acceptance-gated rung carried openly, not a completed hardware demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">A control action is a certified intervention
+      <small>A control action is not an observation but a do-calculus intervention do(u) that severs the incoming edges of the intervened node, so the twin computes the plant under the action rather than the correlation that co-occurs. On the normalised pressure the certified clamp caps every one of 100 decisions at the safety barrier betaN_max = 3.500 with 0 of 100 crossings and a certified minimum barrier value h_min = +0.000 (forward invariance), against a maximum of 4.200 and 50 of 100 crossings with no intervention (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">0 of 100 crossings · h<sub>min</sub> +0.000</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The intervention is the smallest safe deviation, and it is explainable
+      <small>The clamp does not compute the command from scratch; it projects the proposed action onto the nearest admissible action by a single-constraint quadratic program, so the applied command is the smallest deviation that keeps the plant in the safe set. On this sequence it stays inside the certified window u in [1.061, 1.250] and never reaches the actuator floor u_min = 0.5, so the certificate is not authority-limited. Each clamped decision carries a two-part explanation: the barrier value it preserved and the window it chose within (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">window [1.061, 1.250] · not authority-limited</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The mechanisms the explanations are read from are demonstrated
+      <small>The per-decision attributions are only as trustworthy as the mechanisms they are read from, and both are demonstrated to acceptance. The physics-informed equilibrium operator reconstructs the poloidal flux to RMS 0.139 percent of range against a free-boundary Grad-Shafranov reference, inside the 1 percent target and improving a prior 1.79 percent, with a 0.32 percent operator residual and a 4.39 percent maximum at the X-point, at a 2877x speedup (0.87 ms vs about 2.5 s) that lets the controller linearise the equilibrium on the fly (KX-L1-A11)</small></div>
+    <div class="band"><span class="val">RMS &#968; 0.139% · 0.32% residual · 2877&#215;</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The attributable state estimate dominates every single channel
+      <small>The graph-network state estimator that supplies the attributable estimate the intervention acts on reaches an area under the ROC of 0.980, above the single-channel matched filters (0.917 strain-rate, 0.977 magnetization), with a true-positive rate of 0.729 at a 1 percent false-positive rate; the two-channel fusion ceiling is 0.852 and the fused AUC 0.992. Its independent re-derivation reproduces the fused result to five significant figures (0.99166 vs 0.99165) under a separate implementation (KX-L1-A12, KX-L1-A20)</small></div>
+    <div class="band"><span class="val">AUC 0.980 · fused 0.992 · reproduced 0.99166</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Every decision is attributable, and the attribution is complete
+      <small>Because the twin's mechanisms are differentiable end to end, the first-order attribution of a decision to the states is the Jacobian, available at control latency by reverse-mode automatic differentiation. The path-integrated attribution of Sundararajan et al. satisfies the completeness axiom exactly: the attributed contributions sum to the change in the decision variable, F(x) - F(x prime), so nothing is left unexplained, and where interactions matter the Shapley allocation is used. Both are read from the same differentiable mechanism the controller acts on, so the explanation is faithful by construction, not a post-hoc surrogate (KX-L1-A5)</small></div>
+    <div class="band"><span class="val">integrated gradients sum to the decision change</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The population governor is identified by variance decomposition
+      <small>A variance-based (Sobol) decomposition over the 40,000-sample ensemble assigns 88.5 percent of the breeder-Q variance to the confinement factor H_98 first-order (S1 = 0.885, S_T = 0.905), with only a two-point gap to the total that bounds all interaction effects. The core ion temperature T_i0 is a distant second (0.116, 0.184), and the tritium output is governed by the breeding ratio (0.628, 0.685). The attribution tells the controller and the operator the same thing in one number: hold H_98 and the operating point is held (KX-L1-A5)</small></div>
+    <div class="band"><span class="val">H<sub>98</sub> 88.5% · S<sub>1</sub> 0.885 / S<sub>T</sub> 0.905</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The ensemble the attribution is computed on is calibrated
+      <small>A joint Monte-Carlo over the dominant physics inputs places the gain at a mean Q = 3.847 with a 5th to 95th percentile band of 1.34 to 8.51, inside which the frozen anchor Q = 3.076 sits, and a confinement posterior H_98 = 1.007 plus or minus 0.030. At N = 40,000 the Q-mean standard error is below one percent of the mean, so the reported percentiles are converged to the quoted precision (KX-L1-A5)</small></div>
+    <div class="band"><span class="val">anchor 3.076 inside [1.34, 8.51] · mean 3.847</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The safety case itself factorises as a set of interventions
+      <small>The do-calculus that certifies a single actuation also reads the plant's whole safety architecture. The hazard architecture is a bow-tie: each prevention barrier at a threat node is the intervention do(X = safe) that severs the edge carrying that threat toward the loss-of-control top event, and the certified clamp is itself the last prevention barrier on the command path. With every barrier active the mutilated graph d-separates the threats from the top event, so no single failure crosses the tie; barrier independence is the independence of those interventions. This is the truncated factorisation applied to the safety graph rather than the control graph (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">every barrier a do-intervention · d-separation</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: reduced-order, design-point-anchored fidelity
+      <small>One honest gate bounds the claims. The interventions are validated against the twin and the attributions against the mechanisms they explain, all at reduced-order, design-point-anchored fidelity: the betaN dynamics are a one-dimensional surrogate, and the state-estimator ROC is computed on synthetic signals. The one confirming step is a hardware-in-the-loop audit that replays live decisions against as-built diagnostics and checks each logged attribution against the mechanism that produced it, a defined rung of the verification pyramid that reuses the demonstrated benches unchanged</small></div>
+    <div class="band"><span class="val">validated against the twin at reduced order</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Graded authority: the runtime explainer runs now at advisory authority
+      <small>Authority is not binary. Each mechanism is admitted to a graded level of control authority, shadow-only, advisory, supervised, bounded, full, and rises only as it clears successive acceptance criteria; a mechanism that has passed only its surrogate-error monitor may inform but not command. The runtime per-decision explainer, each recommendation carrying a physics-grounded reason, runs now at twin-testable maturity on the campaign and is carried at advisory authority; full command authority requires the certified clamp, calibrated uncertainty, logged per-decision attribution and the hardware-in-the-loop confirmation</small></div>
+    <div class="band"><span class="val">advisory authority · full command gated on HIL</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two assurance-grade rungs, carried openly
+      <small>Per-step forward invariance is the demonstrated guarantee; two stronger assurance rungs sit above it and fix the certification path. Whole-set reachability replaces the per-step condition by the requirement that the entire reachable set never intersects the unsafe region, computed offline by Hamilton-Jacobi reachability and monitored online; above that, a Simplex runtime-assurance layer pairs the learned policy with a formally verified baseline and switches to the baseline off the verified region. Each is a defined gate rather than a present result (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">reachability · Simplex runtime assurance</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Autonomy and the burden of proof</h2>
+<p class="lead">A controller that holds <strong>9.66 MA</strong> of plasma current in a compact volume behind a centrepost
+  magnet at a peak field of <strong>16.84 T</strong> must do more than act well. In a nuclear system every actuation
+  carries a safety consequence, the characteristic times of vertical instability and thermal transients are short, and
+  the operator, and downstream the regulator, will require the machine to answer two questions on the record. The first
+  is predictive: <em>what does a candidate action do</em> before it is taken. The second is explanatory: <em>why was the
+  action that was taken the right one</em>.</p>
+
+<p>These are not questions of accuracy or confidence; they are questions of <em>cause</em>. An association between a
+  diagnostic and an outcome, however tight, does not tell a controller what happens when it <em>intervenes</em>, and a
+  saliency map that merely correlates with a decision does not justify it. The distinction is the one Pearl draws between
+  seeing and doing: the observational law P(y&#8201;|&#8201;u) and the interventional law P(y&#8201;|&#8201;do(u)) are
+  different objects, and acting on the former where the latter is required is exactly how a confident controller makes a
+  systematic mistake. Hyperion is a breeder with a fuel mission; its gain Q =
+  <strong>3.076</strong> and fusion power P<sub>fus</sub> = <strong>85.04 MW</strong> are the fusion performance the
+  control stack must hold, and it makes no net-electricity claim. Its high-field centrepost is a wholly separate magnet
+  from the burner plug coil of the distinct Kronos burner product. This record makes the causal structure of the Kronos twin explicit and shows that it
+  answers both questions by construction.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Previous work and the causal-and-explanatory gap</h2>
+<p>Feedback control of tokamak equilibria and profiles is mature. Magnetic diagnostics feed real-time equilibrium
+  reconstruction and shape controllers; physics-based profile simulators run inside the control cycle; and learned
+  controllers have entered the loop, from a deep reinforcement-learning agent that commands tokamak coil voltages
+  directly from magnetics to deep networks that forecast disruptions across machines. In parallel, the predictive digital
+  twin has become a rigorous object, made fast by neural operators and physics-informed training, and made honest by
+  ensemble assimilation and reduced-order modelling.</p>
+
+<p>What none of these lines supplies on its own is the causal and explanatory layer a regulator needs. Control-barrier
+  functions give a certificate of <em>safety</em> but not of <em>why</em>; attribution methods give a <em>why</em> but
+  no guarantee of physical faithfulness; and global-sensitivity analysis names the <em>governing</em> variable but at the
+  population level, not per decision. Causal inference is the framework that ties them together, and causal
+  representation learning is only now reaching control-relevant maturity. This paper's contribution is to state the twin
+  as a differentiable structural causal model, so that the do-operator is an executable submodel and the interventional
+  distribution is a truncated factorisation; to certify any intervention by the control-barrier quadratic program that
+  projects a proposed action onto the largest safe action and renders the operating set forward-invariant; to attribute
+  each decision through the differentiability of the twin's mechanisms, with a completeness guarantee; to attribute the
+  population response by Sobol variance decomposition on a calibrated ensemble; and to read the plant's hazard bow-tie as
+  a set of do-interventions whose independence is d-separation. Every quantitative claim traces to a frozen anchor in the
+  Kronos Physics De-Risking Register, cited inline by its serial (for example KX-L1-A13) so each number is auditable.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> The twin as a differentiable structural causal model</h2>
+<p><strong>The structural causal model.</strong> A structural causal model (SCM) is a tuple of exogenous variables
+  <b>U</b>, endogenous variables <b>V</b>, structural mechanisms &#8497;, and a distribution over the exogenous noise.
+  Each endogenous variable is generated from its parents and its own noise,
+  <span class="boxeq">V<sub>i</sub> = f<sub>i</sub>(pa(V<sub>i</sub>), U<sub>i</sub>),&#9;i = 1, &#8230;, d,</span>
+  and the induced directed graph &#119974; is acyclic. The Kronos twin is exactly such a model, and its graph has the
+  three-tier actuator&#8594;state&#8594;output shape the control architecture is built around (Figure 1a). The
+  <em>actuators</em> U are the physical command classes: auxiliary heating u<sub>h</sub>, poloidal-field coil currents
+  u<sub>c</sub>, and fuelling u<sub>f</sub> (the normalised-pressure command is the heating&#8211;fuelling composite the
+  reduced &#946;<sub>N</sub> model acts through). The <em>plant states</em> X are the physical variables of the
+  four-twin architecture: the electron temperature T, the poloidal-flux equilibrium and plasma shape &#968;, the density
+  n, the confinement quality H<sub>98</sub>, and the normalised pressure &#946;<sub>N</sub>. The <em>output</em> Y is the
+  machine's figure of merit, for the breeder the scientific gain Q. The edges are the physics couplings: the coils set
+  the boundary field that fixes the equilibrium (u<sub>c</sub>&#8594;&#968;); heating and confinement set the temperature
+  (u<sub>h</sub>, H<sub>98</sub>&#8594;T); fuelling sets the density (u<sub>f</sub>&#8594;n); density and temperature set
+  the pressure (n, T&#8594;&#946;<sub>N</sub>); and the equilibrium, density and temperature set the gain
+  (&#968;, n, T&#8594;Q). Crucially, the mechanisms f<sub>i</sub> are <em>not</em> statistical fits but physics operators,
+  the Grad&#8211;Shafranov equation for &#968;, the transport map for H<sub>98</sub>, the power balance for Q, so the
+  graph carries mechanism, not merely correlation. Because the joint factorises along &#119974;,
+  <span class="boxeq">P(v<sub>1</sub>, &#8230;, v<sub>d</sub>) = &#8719;<sub>i</sub> P(v<sub>i</sub> | pa(v<sub>i</sub>)),</span>
+  the model is a compact, auditable encoding of the plant's dependence structure.</p>
+
+<p><strong>The do-operator and the interventional distribution.</strong> A control action is an intervention. The atomic
+  intervention do(X = x) replaces the mechanism f<sub>X</sub> of the intervened node with the constant assignment X = x,
+  leaving every other mechanism unchanged; this produces the <em>mutilated</em> submodel whose graph
+  &#119974;<sub>X&#773;</sub> deletes the edges into X (Figure 1b),
+  <span class="boxeq">do(X = x):&#9;f<sub>X</sub> &#8614; (X = x),&#9;&#119974; &#8614; &#119974;<sub>X&#773;</sub>.</span>
+  The interventional distribution then follows from the <em>truncated factorisation</em>, the same product with the
+  factor for the intervened node removed and its value fixed,
+  <span class="boxeq">P(v<sub>1</sub>, &#8230;, v<sub>d</sub> | do(X = x)) = &#8719;<sub>i:&#8201;V<sub>i</sub>&#8800;X</sub> P(v<sub>i</sub> | pa(v<sub>i</sub>)) |<sub>X=x</sub>,</span>
+  and is generically <em>not</em> equal to the conditional P(v&#8201;|&#8201;X = x), because conditioning propagates
+  information backward through the parents of X while intervening does not. For a controller this is the whole point:
+  do(u) is the twin's prediction of the plant <em>under the action</em>, and
+  <span class="boxeq">P(y | do(u)) &#8800; P(y | u)</span>
+  in general. In the Kronos twin the mechanisms are known physics operators, so the truncated factorisation is evaluated
+  directly by executing the mutilated submodel, and identification of interventional effects from confounded
+  observational data is not required.</p>
+
+<p><strong>Counterfactuals on the shadow branch.</strong> A counterfactual is the three-step
+  abduction&#8211;action&#8211;prediction computation run on a shadow copy of the model: abduction updates the exogenous
+  distribution on the observed evidence; action applies do(u&#8242;) to the mutilated submodel; prediction reads the
+  outcome under the updated noise. The Kronos twin runs this on a what-if branch held at a lead time of at least
+  <strong>50 ms</strong> ahead of the plant, so the controller can compare the factual trajectory against the
+  counterfactual before it commits to an action. This is the operational content of the twin running ahead of the plant:
+  it is not extrapolation of a fitted curve but evaluation of a causal submodel.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig1dag"
+         aria-label="Two causal graphs. In the observational graph the actuators heating, coils and fuelling point into the plant states temperature, shape, density and normalised pressure, which point into the breeder gain. In the mutilated graph the do-intervention on the normalised pressure deletes the incoming edges from density and temperature and fixes the node, so the twin predicts the effect of the action rather than the correlation that co-occurs.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The twin as a structural causal model, and the do-operator</text>
+        <text x="20" y="44" class="lbl">(a) the observational graph; (b) the mutilated graph under the intervention do(&#946;<tspan baseline-shift="sub" font-size="75%">N</tspan> &#8804; 3.5). Structure only; no data values.</text>
+        <!-- panel (a) -->
+        <text x="40" y="78" class="lbl" font-weight="700">(a) observational</text>
+        <g>
+          <!-- actuators -->
+          <circle cx="50" cy="118" r="15" class="anode"/><text x="50" y="121" text-anchor="middle" class="val" font-size="8.5">u<tspan dy="2" font-size="6">h</tspan></text>
+          <circle cx="50" cy="168" r="15" class="anode"/><text x="50" y="171" text-anchor="middle" class="val" font-size="8.5">u<tspan dy="2" font-size="6">c</tspan></text>
+          <circle cx="50" cy="218" r="15" class="anode"/><text x="50" y="221" text-anchor="middle" class="val" font-size="8.5">u<tspan dy="2" font-size="6">f</tspan></text>
+          <!-- states -->
+          <circle cx="160" cy="110" r="16" class="node"/><text x="160" y="113" text-anchor="middle" class="val" font-size="8.5">T</text>
+          <circle cx="160" cy="160" r="16" class="node"/><text x="160" y="163" text-anchor="middle" class="val" font-size="8.5">&#968;</text>
+          <circle cx="160" cy="210" r="16" class="node"/><text x="160" y="213" text-anchor="middle" class="val" font-size="8.5">n</text>
+          <circle cx="250" cy="185" r="17" class="node"/><text x="250" y="188" text-anchor="middle" class="val" font-size="8.5">&#946;<tspan dy="2" font-size="6">N</tspan></text>
+          <!-- output -->
+          <circle cx="330" cy="150" r="17" class="ynode"/><text x="330" y="153" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">Q</text>
+          <!-- edges -->
+          <path d="M65 116 L144 111" class="edge"/>
+          <path d="M65 166 L146 158" class="edge"/>
+          <path d="M65 214 L146 210" class="edge"/>
+          <path d="M176 164 L236 182" class="edge"/>
+          <path d="M176 210 L236 193" class="edge"/>
+          <path d="M175 105 L315 146" class="edge"/>
+          <path d="M176 158 L314 151" class="edge"/>
+          <path d="M175 212 L316 156" class="edge"/>
+          <text x="50" y="250" text-anchor="middle" class="lbl" font-size="8">actuators U</text>
+          <text x="180" y="250" text-anchor="middle" class="lbl" font-size="8">plant states X</text>
+          <text x="330" y="250" text-anchor="middle" class="lbl" font-size="8">output Y</text>
+        </g>
+        <!-- divider -->
+        <line x1="400" y1="70" x2="400" y2="258" stroke="#c9d2e0" stroke-dasharray="3 3"/>
+        <!-- panel (b) -->
+        <text x="430" y="78" class="lbl" font-weight="700">(b) do(&#946;<tspan baseline-shift="sub" font-size="75%">N</tspan> &#8804; 3.5): edges into &#946;<tspan baseline-shift="sub" font-size="75%">N</tspan> severed</text>
+        <g transform="translate(390,0)">
+          <circle cx="50" cy="110" r="16" class="node"/><text x="50" y="113" text-anchor="middle" class="val" font-size="8.5">T</text>
+          <circle cx="50" cy="160" r="16" class="node"/><text x="50" y="163" text-anchor="middle" class="val" font-size="8.5">&#968;</text>
+          <circle cx="50" cy="210" r="16" class="node"/><text x="50" y="213" text-anchor="middle" class="val" font-size="8.5">n</text>
+          <circle cx="160" cy="185" r="17" fill="#fdeef7" stroke="var(--plasma)" stroke-width="1.8"/><text x="160" y="188" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">&#946;<tspan dy="2" font-size="6">N</tspan></text>
+          <circle cx="250" cy="150" r="17" class="ynode"/><text x="250" y="153" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">Q</text>
+          <!-- severed edges -->
+          <path d="M66 164 L146 182" class="cut"/><path d="M66 210 L146 193" class="cut"/>
+          <path d="M100 176 l14 10 M114 176 l-14 10" stroke="var(--plasma)" stroke-width="1.6"/>
+          <!-- intact edges to Q -->
+          <path d="M65 105 L236 146" class="edge"/>
+          <path d="M66 158 L234 151" class="edge"/>
+          <path d="M65 212 L236 156" class="edge"/>
+          <!-- fixed assignment -->
+          <path d="M160 150 L160 168" stroke="var(--plasma)" stroke-width="1.6"/>
+          <text x="160" y="232" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">&#946;<tspan dy="2" font-size="6">N</tspan><tspan dy="-2"> fixed to the clamp value</tspan></text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 1. The twin as a structural causal model, and the do-operator.</b> <b>(a)</b> The
+    observational graph in its actuator&#8594;state&#8594;output form: actuators U (heating u<sub>h</sub>, coils
+    u<sub>c</sub>, fuelling u<sub>f</sub>), plant states X (temperature T, shape &#968;, density n, normalised pressure
+    &#946;<sub>N</sub>) and output Q, with edges carrying the physics couplings. <b>(b)</b> The intervention
+    do(&#946;<sub>N</sub> &#8804; 3.5) used by the safety clamp severs the incoming edges of &#946;<sub>N</sub> and sets
+    it, so the twin predicts the effect of the action rather than the correlation that co-occurs. Structure only; no data
+    values are shown.
+    <span class="chart-note">Alt text: two directed graphs; on the left the full observational graph, on the right the
+    mutilated graph in which the incoming edges of the normalised-pressure node are cut and the node is fixed, leaving its
+    outgoing edge to the gain intact.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The certified intervention as a formal problem</h2>
+<p>The strongest per-decision guarantee is a certificate that an intervention cannot leave the safe set. Let the reduced
+  pressure dynamics be the control-affine system
+  <span class="boxeq">x&#775; = f(x) + g(x) u,&#9;&#946;<sub>N</sub> = c(x),</span>
+  with u the normalised-pressure actuator command. Define the safe set as the zero-superlevel set of a control-barrier
+  function (CBF) h,
+  <span class="boxeq">&#119966; = { x : h(x) &#8805; 0 },&#9;h(x) = &#946;<sub>N</sub><sup>max</sup> &#8722; c(x),&#9;&#946;<sub>N</sub><sup>max</sup> = 3.500.</span>
+  By the CBF theorem, if there exists an extended class-&#119974; function &#945; such that
+  <span class="boxeq">sup<sub>u</sub> [ L<sub>f</sub>h(x) + L<sub>g</sub>h(x) u ] &#8805; &#8722;&#945;(h(x))&#9;&#8704; x &#8712; &#119966;,</span>
+  then any Lipschitz controller satisfying it renders &#119966; forward-invariant: a trajectory that begins in
+  &#119966; never leaves it, the Nagumo forward-invariance condition specialised to a barrier function. The controller
+  does not compute u from scratch; it <em>projects</em> the proposed action u<sub>AI</sub> onto the nearest action that
+  satisfies the condition, by the single-constraint quadratic program
+  <span class="boxeq">u<sup>&#8902;</sup> = arg min<sub>u</sub> &#189; &#8214;u &#8722; u<sub>AI</sub>&#8214;<sup>2</sup>&#9;s.t.&#9;L<sub>f</sub>h(x) + L<sub>g</sub>h(x) u &#8805; &#8722;&#945;(h(x)).</span>
+  This is precisely the mutilated-submodel intervention made admissible: it is the smallest deviation from the requested
+  action that keeps the plant in &#119966;, and its certificate, the barrier value h it preserved and the window
+  [u<sub>min</sub>, u<sub>max</sub>] it chose within, is a per-decision explanation the operator and regulator can read.
+  In discrete time with step &#916;t the invariance condition becomes the difference inequality
+  <span class="boxeq">h(x<sub>k+1</sub>) &#8722; h(x<sub>k</sub>) &#8805; &#8722;&#947; h(x<sub>k</sub>),&#9;0 &lt; &#947; &#8804; 1,</span>
+  which the solver enforces at every tick.</p>
+
+<p>Per-step forward invariance is the demonstrated guarantee; two stronger assurance rungs sit above it and fix the
+  certification path. Whole-set <em>reachability</em> replaces the per-step condition by the requirement that the entire
+  set of states the closed loop can reach from any admissible initial set never intersects the unsafe region, computed
+  offline by Hamilton&#8211;Jacobi reachability with neural-network output bounds and monitored online. Above that, a
+  <em>Simplex</em> runtime-assurance layer pairs the learned policy with a formally verified baseline and a switch that
+  hands control to the baseline whenever the state leaves the verified performance region, so a powerful but imperfectly
+  verified policy can be deployed without betting safety on it. These convert &#8220;we never saw it fail&#8221; into
+  &#8220;it provably cannot fail&#8221;; they are the assurance-grade extension of the demonstrated clamp, and each is a
+  defined gate rather than a present result.</p>
+
+<figure class="full" aria-labelledby="actionwindow-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="The normalised-pressure command on a single actuator axis running from the floor at 0.5 to the greedy request at 1.25. The certified clamp keeps every applied command inside a green window from 1.061 to 1.250, whose right edge is the greedy request and whose left edge is the lowest applied command; the stretch from the floor at 0.5 up to 1.061 is command authority that is never used, so the certificate is not authority-limited on this sequence.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The certified action is the smallest safe deviation, not an authority limit</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; the clamp projects the requested command u onto the nearest admissible action</text>
+        <!-- callout -->
+        <rect x="448" y="56" width="296" height="40" rx="6" fill="#eef5ef" stroke="#bcd8c2"/>
+        <text x="596" y="73" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">no applied command reaches the floor</text>
+        <text x="596" y="87" text-anchor="middle" class="lbl" font-size="8.5">every applied command lies in the certified window</text>
+        <!-- axis -->
+        <line x1="90" y1="250" x2="710" y2="250" class="ax"/>
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="90" y="266">0.4</text><text x="214" y="266">0.6</text><text x="338" y="266">0.8</text>
+          <text x="462" y="266">1.0</text><text x="586" y="266">1.2</text><text x="710" y="266">1.4</text>
+          <text x="400" y="290" font-weight="700">normalised-pressure command u (actuator units)</text>
+        </g>
+        <!-- droplines from the two window edges to the axis -->
+        <line x1="500" y1="158" x2="500" y2="250" class="gridline" stroke-dasharray="3 3"/>
+        <line x1="617" y1="158" x2="617" y2="250" class="gridline" stroke-dasharray="3 3"/>
+        <!-- actuator floor at u=0.5 -->
+        <line x1="152" y1="150" x2="152" y2="250" class="limline"/>
+        <text x="152" y="128" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">actuator floor</text>
+        <text x="152" y="140" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">u_min = 0.5</text>
+        <!-- unused authority: floor up to 1.061 -->
+        <rect x="152" y="168" width="348" height="32" fill="#eef2f8"/>
+        <text x="326" y="188" text-anchor="middle" class="lbl" font-size="9">unused command authority (never reached)</text>
+        <!-- certified window band [1.061, 1.250] -->
+        <rect x="500" y="162" width="117" height="38" class="band"/>
+        <text x="500" y="156" text-anchor="start" class="val" font-size="9" fill="#2f6b43">certified window [1.061, 1.250]</text>
+        <!-- lowest applied command marker -->
+        <circle cx="500" cy="184" r="4.4" fill="#1e3a6a"/>
+        <text x="500" y="238" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a">lowest applied 1.061</text>
+        <!-- greedy request marker (single plasma accent) -->
+        <circle cx="617" cy="184" r="5.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="628" y="150" text-anchor="start" class="val" font-size="8.5" fill="#9b2f6e">greedy 1.25</text>
+        <!-- projection arrow: greedy request down to the nearest admissible action -->
+        <path d="M610 184 H512" stroke="var(--kfe-gold)" stroke-width="1.8" fill="none"/>
+        <path d="M512 184 l8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <text x="559" y="216" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">do(u): projects to the nearest safe action</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="actionwindow-cap"><b>Figure 2. The certified action is the smallest safe deviation.</b> The
+    normalised-pressure command u on a single actuator axis. The certified clamp holds every one of the 100 applied
+    commands inside the window <b>u &#8712; [1.061, 1.250]</b> (green), projecting the greedy request <b>u = 1.25</b> onto
+    the nearest admissible action only when the barrier is active; the lowest applied command is <b>1.061</b>. The stretch
+    from the actuator floor <b>u<sub>min</sub> = 0.5</b> up to 1.061 is command authority that is never used, so the
+    certificate is not authority-limited on this sequence (KX-L1-A13). Data: KFE-089_clamp.csv (policy, crossings_of_100,
+    window) and KFE-089_canonical_anchors.csv (symbol, value: u_lo 1.061, u_hi 1.250, u_min 0.5).
+    <span class="chart-note">Alt text: a horizontal command axis from 0.4 to 1.4; a green band from 1.061 to 1.250 marks
+    the realised command window, its right edge the greedy request at 1.25 and its left edge the lowest applied command at
+    1.061, and a pale band from the actuator floor at 0.5 up to 1.061 marks unused authority that is never reached.</span></figcaption>
+</figure>
+<h2 class="sec" id="s5"><span class="n">5</span> Per-decision explainability from differentiable mechanisms</h2>
+<p>The twin's mechanisms are differentiable end to end, and that single property is what makes each decision
+  attributable. Let F be a surrogate mechanism mapping a state x to an output y. The first-order attribution of y to the
+  states is the Jacobian, available at control latency by reverse-mode automatic differentiation,
+  <span class="boxeq">J(x) = &#8706;F / &#8706;x |<sub>x</sub>,&#9;&#916;y &#8776; J(x) &#916;x.</span>
+  The two differentiable mechanism families the attributions are read from are the physics-informed equilibrium operator
+  and the graph-network state estimator that fuses the diagnostic suite. The latter refreshes each node of the diagnostic
+  graph from itself and its physical neighbours &#119977;(v) by the layerwise message-passing update
+  <span class="boxeq">h<sub>v</sub><sup>(&#8467;+1)</sup> = &#963;( W<sub>s</sub> h<sub>v</sub><sup>(&#8467;)</sup> + &#8721;<sub>w &#8712; &#119977;(v)</sub> W<sub>n</sub> h<sub>w</sub><sup>(&#8467;)</sup> ),</span>
+  so a dropped diagnostic channel is reconstructed from its neighbours, and the same reverse-mode pass that trains the
+  weights returns the Jacobian at no extra modelling cost.</p>
+
+<p>A local gradient can be misleading where the mechanism saturates, so we use the path-integrated attribution of
+  Sundararajan et al. For a baseline state x&#8242; (the design point) the integrated gradient of feature i is
+  <span class="boxeq">IG<sub>i</sub>(x) = (x<sub>i</sub> &#8722; x&#8242;<sub>i</sub>) &#8747;<sub>0</sub><sup>1</sup> &#8706;F/&#8706;x<sub>i</sub>( x&#8242; + &#955;(x &#8722; x&#8242;) ) d&#955;,</span>
+  which satisfies the <em>completeness</em> axiom exactly,
+  <span class="boxeq">&#8721;<sub>i</sub> IG<sub>i</sub>(x) = F(x) &#8722; F(x&#8242;),</span>
+  so the attributed contributions add up to the change in the decision variable and nothing is left unexplained. Where
+  feature interactions matter we use the Shapley attribution, the unique allocation satisfying efficiency, symmetry,
+  dummy and additivity,
+  <span class="boxeq">&#966;<sub>i</sub> = &#8721;<sub>S &#8838; N\{i}</sub> [ |S|! (n &#8722; |S| &#8722; 1)! / n! ] [ v(S &#8746; {i}) &#8722; v(S) ].</span>
+  Both attributions are read from the <em>same</em> differentiable mechanism the controller acts on, so an explanation is
+  faithful to the model that produced the action by construction, not a post-hoc surrogate fitted to it.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Population-level attribution and the GPU-HPC campaign</h2>
+<p><strong>Population-level causal attribution.</strong> Per-decision attribution answers &#8220;why this action&#8221;;
+  the operator also needs &#8220;what governs the machine&#8221;. A variance-based (Sobol) decomposition apportions the
+  variance of an output g(x) to inputs and their interactions rather than to correlations. The first-order and
+  total-order Sobol indices are
+  <span class="boxeq">S<sub>i</sub> = Var<sub>x<sub>i</sub></sub>( E[ g | x<sub>i</sub> ] ) / Var(g),&#9;S<sub>T<sub>i</sub></sub> = 1 &#8722; Var<sub>x<sub>&#8764;i</sub></sub>( E[ g | x<sub>&#8764;i</sub> ] ) / Var(g).</span>
+  S<sub>i</sub> is the fraction of variance explained by x<sub>i</sub> acting alone; S<sub>T<sub>i</sub></sub> adds every
+  interaction x<sub>i</sub> participates in, so the gap S<sub>T<sub>i</sub></sub> &#8722; S<sub>i</sub> bounds the
+  interaction effects. The mean and its Monte-Carlo standard error are
+  <span class="boxeq">&#956;&#770; = (1/N) &#8721;<sub>k</sub> g(x<sub>k</sub>),&#9;SE = &#963;&#770; / &#8730;N,</span>
+  and the indices are estimated by the Saltelli sampling scheme on the same evaluator. This is a causal statement at the
+  population level: the driver with the largest S<sub>i</sub> is the variable the operator holds to hold the operating
+  point.</p>
+
+<p><strong>Codes, discretisation and verification.</strong> Every number in this paper was produced on a GPU
+  high-performance-computing campaign, under a single fixed random seed (20260726) for byte-level reproducibility. The
+  reference free-boundary equilibria against which the physics-informed operator is scored are computed with the
+  Grad&#8211;Shafranov solvers FreeGS and FreeGSNKE; the gyrokinetic transport the flux surrogate emulates is defined by
+  CGYRO; the <strong>14 MeV</strong> source geometry consumed by the neutronics twin is tallied with OpenMC on
+  CAD-faithful geometry; and the global-sensitivity and uncertainty layer is a Saltelli/Sobol estimator. The
+  physics-informed and graph surrogates, and the Jacobians, are implemented in an automatic-differentiation framework and
+  trained and evaluated on the GPU fleet; the barrier quadratic program and the analytic self-consistency monitors run on
+  the in-house HPC digital-twin node so the fast protective loop never contends with the training fleet. No hardware model
+  or vendor is named, and no compute-cost figure is computed anywhere in the pipeline. The axisymmetric equilibrium
+  solves the Grad&#8211;Shafranov equation on a uniform grid by the standard five-point stencil; the barrier program of
+  the single-constraint QP admits the closed-form projection u<sup>&#8902;</sup> = clip(u<sub>AI</sub>, u<sub>min</sub>,
+  min(u<sub>max</sub>, u<sub>bar</sub>)), where u<sub>bar</sub> is the largest command satisfying the barrier condition
+  with equality, and the closed loop is integrated by explicit Euler over 100 decision steps under a seeded demand
+  sequence that would otherwise drive &#946;<sub>N</sub> to the no-wall limit. The physics-informed operator trains in
+  <strong>20.6 s</strong> and its Jacobian is verified against a finite-difference reference before the operator is
+  admitted to the loop; the Monte-Carlo estimator has a Q-mean standard error below one percent of the mean at
+  N = <strong>40,000</strong>, so the reported percentiles are converged; and the barrier certificate is verified
+  numerically over the full 100-step sequence (minimum barrier value h<sub>min</sub> &#8805; 0). Every metric is a frozen
+  anchor in the register and is regenerable from the archived analysis under the fixed seed.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Results: the certified intervention</h2>
+<p>Figure 3 shows the certified do(u) clamp against the unclamped policy across 100 demand samples (KX-L1-A13). The
+  unclamped greedy policy (u = 1.25) reaches a maximum &#946;<sub>N</sub> of <strong>4.200</strong> and crosses the
+  barrier on <strong>50 of 100</strong> decisions; the certified clamp caps every decision at
+  &#946;<sub>N</sub><sup>max</sup> = <strong>3.500</strong> with <strong>0 of 100</strong> crossings. The design-point
+  anchor reproduces at Q = <strong>3.076</strong>, P<sub>fus</sub> = <strong>85.04 MW</strong>, &#946;<sub>N</sub> =
+  <strong>1.532</strong>, stored energy W = <strong>16.06 MJ</strong> and confinement time &#964;<sub>E</sub> =
+  <strong>0.358 s</strong>, confirming the reduced model is anchored to the frozen design point. Figure 4 reads the
+  certificate directly: the barrier value h(x) = &#946;<sub>N</sub><sup>max</sup> &#8722; &#946;<sub>N</sub> of the
+  unclamped loop dips to h<sub>min</sub> = <strong>&#8722;0.700</strong> (the plant enters the unsafe set), whereas the
+  clamped loop holds h<sub>min</sub> = <strong>+0.000</strong>, forward invariance demonstrated numerically over the full
+  sequence. The clamp reduces the requested command only when the barrier is active, and the applied command stays inside
+  u &#8712; [<strong>1.061</strong>, <strong>1.250</strong>], never reaching the actuator floor u<sub>min</sub> =
+  <strong>0.5</strong>, so the certificate is not authority-limited on this sequence. Each clamped decision therefore
+  carries a two-part explanation, the barrier value it preserved and the admissible window it chose within, which is
+  exactly the per-decision record the quadratic program produces.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig2clamp"
+         aria-label="Normalised pressure reached per decision over a hundred-decision sequence. Without intervention the achieved normalised pressure crosses the 3.500 safety barrier on 50 of 100 decisions and peaks at 4.200; the certified do-u clamp caps every decision at the barrier with 0 of 100 crossings.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">A certified intervention caps the normalised pressure at the barrier</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; achieved &#946;<tspan baseline-shift="sub" font-size="75%">N</tspan> per decision across 100 demand samples (shown sorted for legibility)</text>
+        <!-- axes -->
+        <line x1="86" y1="66" x2="86" y2="286" class="ax"/>
+        <line x1="86" y1="286" x2="712" y2="286" class="ax"/>
+        <text x="399" y="316" text-anchor="middle" class="lbl">decision (sorted by demand)</text>
+        <text x="34" y="176" text-anchor="middle" class="lbl" transform="rotate(-90 34 176)">normalised pressure &#946;<tspan baseline-shift="sub" font-size="75%">N</tspan></text>
+        <!-- y ticks 1..4.5 -> y=286-(v-1)*62 -->
+        <text x="80" y="290" text-anchor="end" class="lbl" font-size="8.5">1.0</text>
+        <text x="80" y="259" text-anchor="end" class="lbl" font-size="8.5">1.5</text>
+        <text x="80" y="197" text-anchor="end" class="lbl" font-size="8.5">2.5</text>
+        <text x="80" y="135" text-anchor="end" class="lbl" font-size="8.5">3.5</text>
+        <!-- barrier at betaN=3.5 -> y=286-(3.5-1)*62=131 -->
+        <rect x="86" y="69" width="626" height="62" class="unsafe"/>
+        <line x1="86" y1="131" x2="712" y2="131" stroke="var(--plasma)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="706" y="126" text-anchor="end" class="lbl" font-size="8.5" fill="#9b2f6e">&#946;<tspan baseline-shift="sub" font-size="75%">N</tspan><tspan baseline-shift="super" font-size="75%">max</tspan> = 3.500 safety barrier</text>
+        <text x="110" y="92" class="lbl" font-size="8" fill="#9b2f6e">unsafe set (h &lt; 0)</text>
+        <!-- unclamped: rises and crosses the barrier, peaks at 4.200 -> y=286-3.2*62=88 -->
+        <path d="M92 272 Q300 250 470 160 Q560 120 700 88" fill="none" stroke="#b8882e" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="700" cy="88" r="4" fill="#9b2f6e"/>
+        <text x="690" y="80" text-anchor="end" class="val" font-size="9" fill="#8a6a1e">unclamped peak 4.200</text>
+        <text x="360" y="114" class="lbl" font-size="8.5" fill="#8a6a1e">50 of 100 cross the barrier</text>
+        <!-- clamped: rises then holds at the barrier -->
+        <path d="M92 272 Q300 250 460 160 Q520 135 560 131 L712 131" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <text x="250" y="210" class="val" font-size="9" fill="#1e3a6a">certified do(u) clamp</text>
+        <text x="612" y="152" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a">0 of 100 crossings; capped at 3.500</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 3. A certified intervention.</b> (KX-L1-A13.) Without intervention the achieved
+    &#946;<sub>N</sub> crosses the safety barrier &#946;<sub>N</sub><sup>max</sup> = <b>3.500</b> on <b>50 of 100</b>
+    decisions and peaks at <b>4.200</b>; the certified do(u) clamp (u &#8712; [1.061, 1.250]) caps every decision at the
+    barrier with <b>0 of 100</b> crossings. Demand samples are shown sorted for legibility.
+    <span class="chart-note">Alt text: a curve of achieved normalised pressure against the sorted decision index; the
+    unclamped trace rises through a dashed 3.500 barrier into a shaded unsafe band and peaks at 4.200, while the clamped
+    trace rises and then holds flat at the barrier.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig3barrier"
+         aria-label="The barrier value per decision and its minimum over the sequence. The unclamped loop drives the barrier value negative into the unsafe set with a minimum of minus 0.700, while the certified clamp holds the barrier value at or above zero with a minimum of plus 0.000, the numerical statement of forward invariance.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The certificate, read directly: forward invariance</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; barrier value h(x) = &#946;<tspan baseline-shift="sub" font-size="75%">N</tspan><tspan baseline-shift="super" font-size="75%">max</tspan> &#8722; &#946;<tspan baseline-shift="sub" font-size="75%">N</tspan> per decision (left) and its minimum (right)</text>
+        <!-- left panel: h per decision -->
+        <line x1="70" y1="66" x2="70" y2="258" class="ax"/>
+        <line x1="70" y1="162" x2="420" y2="162" class="zero"/>
+        <text x="64" y="90" text-anchor="end" class="lbl" font-size="8.5">+2</text>
+        <text x="64" y="166" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="64" y="236" text-anchor="end" class="lbl" font-size="8.5">&#8722;1</text>
+        <text x="30" y="162" text-anchor="middle" class="lbl" transform="rotate(-90 30 162)">barrier value h</text>
+        <!-- unsafe region below zero -->
+        <rect x="70" y="162" width="350" height="72" class="unsafe"/>
+        <text x="250" y="200" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">unsafe set (h &lt; 0)</text>
+        <!-- clamped h holds >= 0 -->
+        <path d="M78 110 Q200 150 300 162 L414 162" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <text x="120" y="104" class="lbl" font-size="8.5" fill="#1e3a6a">clamped h &#8805; 0</text>
+        <!-- unclamped h dips to -0.700 -> 0 at y=162, scale 1 unit=72px so -0.7 -> y=162+50=212 -->
+        <path d="M78 110 Q230 150 320 200 Q380 214 414 212" fill="none" stroke="#b8882e" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <circle cx="414" cy="212" r="4" fill="#9b2f6e"/>
+        <text x="300" y="150" class="lbl" font-size="8.5" fill="#8a6a1e">unclamped dips below 0</text>
+        <!-- right panel: h_min bars -->
+        <line x1="470" y1="66" x2="470" y2="258" class="ax"/>
+        <line x1="470" y1="162" x2="712" y2="162" class="zero"/>
+        <text x="520" y="280" text-anchor="middle" class="lbl" font-size="8.5">minimum barrier value h<tspan baseline-shift="sub" font-size="75%">min</tspan></text>
+        <!-- clamped +0.000 bar (at zero) -->
+        <rect x="500" y="158" width="60" height="4" fill="#2f7a44"/>
+        <text x="530" y="150" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">+0.000</text>
+        <text x="530" y="178" text-anchor="middle" class="lbl" font-size="8">clamped</text>
+        <!-- unclamped -0.700 bar -> 0.7*72=50px below zero -->
+        <rect x="620" y="162" width="60" height="50" fill="#9b2f6e"/>
+        <text x="650" y="228" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">&#8722;0.700</text>
+        <text x="650" y="150" text-anchor="middle" class="lbl" font-size="8">unclamped</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 4. The certificate, read directly.</b> (KX-L1-A13.) <b>Left:</b> the barrier value
+    h(x) = &#946;<sub>N</sub><sup>max</sup> &#8722; &#946;<sub>N</sub> per decision; the unclamped loop drives h negative
+    (shaded, the plant enters the unsafe set) while the certified clamp holds h &#8805; 0. <b>Right:</b> the minimum
+    barrier value over the sequence, <b>&#8722;0.700</b> unclamped versus <b>+0.000</b> clamped, the numerical statement
+    of forward invariance.
+    <span class="chart-note">Alt text: on the left, two traces of the barrier value per decision, the clamped trace
+    staying at or above a zero line and the unclamped trace dipping below into a shaded unsafe band; on the right, two
+    bars of the minimum barrier value, plus 0.000 clamped and minus 0.700 unclamped.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Results: the mechanisms, the governor, and graded authority</h2>
+<p>The per-decision attributions are only as trustworthy as the mechanisms they are read from, and both are demonstrated
+  to acceptance (Table 1). The physics-informed equilibrium operator (Figure 5; KX-L1-A11) reconstructs the poloidal
+  flux to an RMS error of <strong>0.139%</strong> of the &#968;-range against the free-boundary solver, clearing the
+  <strong>1%</strong> acceptance target with a wide margin and improving on a prior attempt at <strong>1.79%</strong>,
+  with a maximum error of <strong>4.39%</strong> localised near the X-point and a Grad&#8211;Shafranov operator residual
+  of <strong>0.32%</strong> confirming interior physics consistency. It runs <strong>2877&#215;</strong> faster than the
+  reference solve (<strong>0.87 ms</strong> inference versus a <strong>&#8776; 2.5 s</strong> free-boundary Picard
+  solve), which is what lets the controller linearise the equilibrium on the fly and read the flux response to a coil
+  action. The graph-network state estimator (Figure 6; KX-L1-A12) provides the attributable estimate the intervention
+  acts on: in detection it reaches an area under the ROC of <strong>0.980</strong>, above the single-channel matched
+  filters (<strong>0.917</strong> strain-rate, <strong>0.977</strong> magnetization), and its independent re-derivation
+  of the fused matched filter reproduces the fused-precursor result (AUC <strong>0.99166</strong> against
+  <strong>0.99165</strong>) under a separate implementation. At the <strong>1%</strong> false-positive rate a protection
+  decision demands, the learned estimator reaches a true-positive rate of <strong>0.729</strong>, above both single
+  channels; the two-channel fusion ceiling is <strong>0.852</strong> at that operating point and the fused AUC is
+  <strong>0.992</strong>.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The demonstrated differentiable mechanisms the causal reasoning and per-decision explanations are read
+  from. Each cleared its pre-registered acceptance test; serials refer to the register.</caption>
+<thead><tr><th>Mechanism / analysis</th><th>Demonstrated metric</th><th>Acceptance</th><th>Serial</th></tr></thead>
+<tbody>
+  <tr><td>Equilibrium operator (physics-informed)</td><td>RMS &#968; <b>0.139%</b>; <b>2877&#215;</b></td><td>&lt; 1% vs free-boundary</td><td>KX-L1-A11</td></tr>
+  <tr><td>State estimator (graph network)</td><td>AUC <b>0.980</b></td><td>beats single channels</td><td>KX-L1-A12</td></tr>
+  <tr><td>Fused quench precursor</td><td>AUC <b>0.992</b></td><td>dominates single sensors</td><td>KX-L1-A20</td></tr>
+  <tr><td>Certified clamp (CBF)</td><td><b>0/100</b> crossings; h<sub>min</sub> <b>+0.000</b></td><td>forward invariance h &#8805; 0</td><td>KX-L1-A13</td></tr>
+  <tr><td>Sobol attribution</td><td>S<sub>1</sub> <b>0.885</b>, S<sub>T</sub> <b>0.905</b></td><td>names the governor H<sub>98</sub></td><td>KX-L1-A5</td></tr>
+</tbody></table></div>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig4equil"
+         aria-label="Left, the equilibrium reconstruction error as a percentage of flux range: the achieved RMS 0.139 percent and the 0.32 percent operator residual sit far below the 1 percent acceptance line, the prior 1.79 percent sits above it, and the 4.39 percent maximum at the X-point is the tallest bar. Right, the control-latency speedup: 0.87 milliseconds of neural inference against a 2.5 second free-boundary solve, a 2877 times acceleration.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The mechanisms the explanations are read from</text>
+        <text x="20" y="44" class="lbl">KX-L1-A11; (left) reconstruction error vs the 1% target; (right) inference latency vs the reference solve</text>
+        <!-- left: error bars -->
+        <line x1="70" y1="70" x2="70" y2="258" class="ax"/>
+        <line x1="70" y1="258" x2="400" y2="258" class="ax"/>
+        <text x="40" y="164" text-anchor="middle" class="lbl" transform="rotate(-90 40 164)">error, % of &#968;-range</text>
+        <!-- 1% line -> y=258-1.0*40=218 -->
+        <text x="64" y="262" text-anchor="end" class="lbl" font-size="8">0</text>
+        <text x="64" y="222" text-anchor="end" class="lbl" font-size="8">1</text>
+        <text x="64" y="142" text-anchor="end" class="lbl" font-size="8">3</text>
+        <line x1="70" y1="218" x2="400" y2="218" class="limline"/>
+        <text x="74" y="212" text-anchor="start" class="lbl" font-size="8" fill="#9aa6b6">1% acceptance (C1)</text>
+        <!-- bars centres 110,180,250,320 width56 ; y=258-v*40 -->
+        <rect x="92" y="252" width="56" height="6" fill="#2f7a44"/><text x="120" y="246" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">0.139%</text><text x="120" y="272" text-anchor="middle" class="lbl" font-size="7.5">RMS &#968;</text>
+        <rect x="162" y="245" width="56" height="13" fill="#1e3a6a"/><text x="190" y="239" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">0.32%</text><text x="190" y="272" text-anchor="middle" class="lbl" font-size="7.5">residual</text>
+        <rect x="232" y="186" width="56" height="72" fill="#b8882e"/><text x="260" y="180" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">1.79%</text><text x="260" y="272" text-anchor="middle" class="lbl" font-size="7.5">prior</text>
+        <rect x="302" y="82" width="56" height="176" fill="#9b2f6e"/><text x="330" y="76" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">4.39%</text><text x="330" y="272" text-anchor="middle" class="lbl" font-size="7.5">max (X-pt)</text>
+        <!-- right: speedup on log time axis -->
+        <line x1="470" y1="150" x2="712" y2="150" class="ax"/>
+        <text x="470" y="170" text-anchor="middle" class="lbl" font-size="8.5">0.1 ms</text>
+        <text x="543" y="170" text-anchor="middle" class="lbl" font-size="8.5">1 ms</text>
+        <text x="616" y="170" text-anchor="middle" class="lbl" font-size="8.5">0.1 s</text>
+        <text x="689" y="170" text-anchor="middle" class="lbl" font-size="8.5">10 s</text>
+        <line x1="543" y1="80" x2="543" y2="150" stroke="var(--plasma)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="548" y="90" class="lbl" font-size="8" fill="#9b2f6e">1 ms control tick</text>
+        <!-- surrogate 0.87 ms ~ just under 1ms -->
+        <rect x="520" y="104" width="40" height="30" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/><text x="540" y="98" text-anchor="middle" class="val" font-size="8" fill="#1e3a6a">operator</text><text x="540" y="123" text-anchor="middle" class="lbl" font-size="7.5" fill="#1e3a6a">0.87 ms</text>
+        <!-- reference 2.5s -->
+        <rect x="648" y="108" width="44" height="26" rx="5" fill="#f7efdb" stroke="#b8882e"/><text x="670" y="124" text-anchor="middle" class="val" font-size="8" fill="#8a6a1e">&#8776; 2.5 s</text><text x="670" y="98" text-anchor="middle" class="lbl" font-size="7.5" fill="#8a6a1e">free-boundary</text>
+        <path d="M540 210 H670" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+        <path d="M540 210 l8 -4 0 8 z" fill="var(--kfe-gold)"/><path d="M670 210 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <text x="605" y="204" text-anchor="middle" class="val" font-size="10" fill="#8a6a1e">2877&#215; speedup</text>
+        <text x="591" y="226" text-anchor="middle" class="lbl" font-size="7.5">the operator runs the loop; the solver is the reference</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 5. The physics-informed equilibrium operator.</b> (KX-L1-A11.) <b>Left:</b> RMS
+    &#968; reconstruction error (<b>0.139%</b>) clears the <b>1%</b> acceptance target and improves on the <b>1.79%</b>
+    prior attempt; the Grad&#8211;Shafranov operator residual (<b>0.32%</b>) confirms interior physics consistency, and
+    the maximum error (<b>4.39%</b>) sits at the X-point. <b>Right:</b> the control-latency speedup,
+    <b>0.87 ms</b> neural inference against a <b>&#8776; 2.5 s</b> free-boundary solve, a <b>2877&#215;</b> acceleration.
+    <span class="chart-note">Alt text: left, a bar chart of error as a percentage of flux range with the RMS 0.139 percent
+    and residual 0.32 percent below a dashed 1 percent line, the prior 1.79 percent above it, and the 4.39 percent X-point
+    maximum tallest; right, a logarithmic time axis with the operator at 0.87 milliseconds inside a 1 millisecond tick and
+    the reference at about 2.5 seconds, a 2877 times speedup.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig5roc"
+         aria-label="Receiver-operating characteristic of the state estimator on a logarithmic false-positive axis. The fused channel at area 0.992 and the learned graph-network estimator at 0.980 dominate the magnetization channel at 0.977 and the strain-rate channel at 0.917, with markers at the 1 percent false-positive point showing true-positive rates of 0.852 fused and 0.729 learned.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The attributable state estimate the intervention acts on</text>
+        <text x="20" y="44" class="lbl">KX-L1-A12 / A20; ROC on a log false-positive axis; markers at the 1% FPR protection point</text>
+        <line x1="86" y1="70" x2="86" y2="286" class="ax"/>
+        <line x1="86" y1="286" x2="712" y2="286" class="ax"/>
+        <text x="399" y="316" text-anchor="middle" class="lbl">false-positive rate (log)</text>
+        <text x="34" y="178" text-anchor="middle" class="lbl" transform="rotate(-90 34 178)">true-positive rate</text>
+        <text x="86"  y="302" text-anchor="middle" class="lbl" font-size="9">0.1%</text>
+        <text x="295" y="302" text-anchor="middle" class="lbl" font-size="9">1%</text>
+        <text x="504" y="302" text-anchor="middle" class="lbl" font-size="9">10%</text>
+        <text x="712" y="302" text-anchor="middle" class="lbl" font-size="9">100%</text>
+        <text x="80" y="290" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="80" y="178" text-anchor="end" class="lbl" font-size="8.5">0.5</text>
+        <text x="80" y="74"  text-anchor="end" class="lbl" font-size="8.5">1.0</text>
+        <line x1="295" y1="70" x2="295" y2="286" stroke="var(--plasma)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="300" y="80" class="lbl" font-size="8.5" fill="#9b2f6e">1% FPR protection point</text>
+        <!-- fused 0.992 : 1%->0.852 (y=102) -->
+        <path d="M86 150 Q200 122 295 102 Q400 86 504 77 Q610 72 712 70" fill="none" stroke="#2f7a44" stroke-width="2.4"/>
+        <circle cx="295" cy="102" r="5" fill="#2f7a44"/>
+        <text x="520" y="86" class="val" font-size="9" fill="#2f6b43">fused AUC 0.992</text>
+        <!-- learned GNN 0.980 : 1%->0.729 (y=129) -->
+        <path d="M86 192 Q200 160 295 129 Q400 100 504 85 Q610 75 712 70" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <circle cx="295" cy="129" r="4.4" fill="#1e3a6a"/>
+        <text x="520" y="104" class="val" font-size="9" fill="#1e3a6a">learned GNN 0.980</text>
+        <!-- magnetization 0.977 : 1%->0.683 (y=138) -->
+        <path d="M86 201 Q200 172 295 138 Q400 106 504 88 Q610 76 712 70" fill="none" stroke="#b8882e" stroke-width="2"/>
+        <circle cx="295" cy="138" r="4" fill="#b8882e"/>
+        <text x="520" y="124" class="lbl" font-size="9" fill="#8a6a1e">magnetization 0.977</text>
+        <!-- strain 0.917 : 1%->0.350 (y=210) -->
+        <path d="M86 259 Q200 240 295 210 Q400 150 504 118 Q610 86 712 70" fill="none" stroke="#9aa6b6" stroke-width="1.8"/>
+        <circle cx="295" cy="210" r="4" fill="#9aa6b6"/>
+        <text x="330" y="226" class="lbl" font-size="9" fill="#7a828e">strain-rate 0.917</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 6. The attributable state estimator.</b> (KX-L1-A12 / A20.) The fused channel (AUC
+    <b>0.992</b>) and the learned graph-network estimator (AUC <b>0.980</b>) dominate the magnetization (<b>0.977</b>) and
+    strain-rate (<b>0.917</b>) channels across the curve; markers are the frozen true-positive rates at the <b>1%</b>
+    false-positive point (fused <b>0.852</b>, learned <b>0.729</b>). The estimator's explanations are read from the same
+    differentiable mechanism, so its decisions are attributable.
+    <span class="chart-note">Alt text: four receiver-operating curves on a logarithmic false-positive axis, the fused and
+    learned curves highest, with markers at the 1 percent false-positive point showing true-positive rates of 0.852
+    fused, 0.729 learned, 0.683 magnetization and 0.350 strain-rate.</span></figcaption>
+</figure>
+
+<p>Figure 7 gives the variance-based attribution over the 40,000-sample ensemble (KX-L1-A5). The confinement factor
+  H<sub>98</sub> dominates the breeder-Q response, carrying a first-order Sobol index S<sub>1</sub> = <strong>0.885</strong>
+  and a total index S<sub>T</sub> = <strong>0.905</strong>, <strong>88.5%</strong> of the variance first-order, with only
+  a two-point gap to the total that bounds all interaction effects. The core ion temperature T<sub>i0</sub> is a distant
+  second (S<sub>1</sub> = <strong>0.116</strong>, S<sub>T</sub> = <strong>0.184</strong>), and the tritium output is
+  governed by the breeding ratio (S<sub>1</sub> = <strong>0.628</strong>, S<sub>T</sub> = <strong>0.685</strong>). The
+  ensemble is calibrated: the anchor Q = <strong>3.076</strong> sits inside the posterior band, whose 5th and 95th
+  percentiles are <strong>1.34</strong> and <strong>8.51</strong> around a mean of <strong>3.847</strong>, and the
+  confinement posterior is H<sub>98</sub> = <strong>1.007 &#177; 0.030</strong>. The attribution tells the controller and
+  the operator the same thing in one number: hold H<sub>98</sub> and the operating point is held.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Population-level causal attribution by Sobol variance decomposition (KX-L1-A5; 40,000-sample Saltelli
+  estimator). The first-order/total gap bounds the interaction effects.</caption>
+<thead><tr><th>Input &#8594; output</th><th>First-order S<sub>1</sub></th><th>Total S<sub>T</sub></th><th>Role</th></tr></thead>
+<tbody>
+  <tr><td>confinement factor H<sub>98</sub> &#8594; gain Q</td><td><b>0.885</b></td><td><b>0.905</b></td><td>governor (88.5%)</td></tr>
+  <tr><td>core ion temperature T<sub>i0</sub> &#8594; gain Q</td><td>0.116</td><td>0.184</td><td>secondary</td></tr>
+  <tr><td>D&#8211;T breeding ratio &#8594; tritium output</td><td>0.628</td><td>0.685</td><td>governor</td></tr>
+</tbody></table></div>
+
+<figure aria-labelledby="fig6-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig6sobol"
+         aria-label="First-order and total Sobol indices for three inputs. The confinement factor carries 88.5 percent of the breeder-Q variance first-order at 0.885 and a total of 0.905, far above the ion temperature at 0.116 and 0.184; the breeding ratio governs the tritium output at 0.628 and 0.685.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The confinement factor governs the gain: 88.5% of the variance</text>
+        <text x="20" y="44" class="lbl">KX-L1-A5; first-order S<tspan baseline-shift="sub" font-size="75%">1</tspan> and total S<tspan baseline-shift="sub" font-size="75%">T</tspan> Sobol indices on the 40,000-sample ensemble</text>
+        <line x1="86" y1="66" x2="86" y2="266" class="ax"/>
+        <line x1="86" y1="266" x2="712" y2="266" class="ax"/>
+        <text x="34" y="166" text-anchor="middle" class="lbl" transform="rotate(-90 34 166)">Sobol index</text>
+        <!-- y 0..1 -> y=266-v*200 -->
+        <text x="80" y="270" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="80" y="166" text-anchor="end" class="lbl" font-size="8.5">0.5</text>
+        <text x="80" y="70"  text-anchor="end" class="lbl" font-size="8.5">1.0</text>
+        <!-- groups: H98 (x~190), Ti0 (x~400), TBR (x~600); S1 left (steel/green), ST right (gold/pink) -->
+        <!-- H98 S1 0.885 -> h=177 ; ST 0.905 -> h=181 -->
+        <rect x="150" y="89" width="42" height="177" fill="#2f7a44"/><text x="171" y="83" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">0.885</text>
+        <rect x="198" y="85" width="42" height="181" fill="#9b2f6e"/><text x="219" y="79" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">0.905</text>
+        <text x="195" y="284" text-anchor="middle" class="lbl" font-size="8.5">H<tspan baseline-shift="sub" font-size="75%">98</tspan> &#8594; Q</text>
+        <!-- Ti0 S1 0.116 -> h=23 ; ST 0.184 -> h=37 -->
+        <rect x="360" y="243" width="42" height="23" fill="#1e3a6a"/><text x="381" y="237" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">0.116</text>
+        <rect x="408" y="229" width="42" height="37" fill="#b8882e"/><text x="429" y="223" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">0.184</text>
+        <text x="405" y="284" text-anchor="middle" class="lbl" font-size="8.5">T<tspan baseline-shift="sub" font-size="75%">i0</tspan> &#8594; Q</text>
+        <!-- TBR S1 0.628 -> h=126 ; ST 0.685 -> h=137 -->
+        <rect x="560" y="140" width="42" height="126" fill="#1e3a6a"/><text x="581" y="134" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">0.628</text>
+        <rect x="608" y="129" width="42" height="137" fill="#b8882e"/><text x="629" y="123" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">0.685</text>
+        <text x="605" y="284" text-anchor="middle" class="lbl" font-size="8.5">breeding &#8594; tritium</text>
+        <!-- legend -->
+        <rect x="150" y="300" width="12" height="9" fill="#1e3a6a"/><text x="168" y="308" class="lbl" font-size="8">first-order S<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+        <rect x="280" y="300" width="12" height="9" fill="#b8882e"/><text x="298" y="308" class="lbl" font-size="8">total S<tspan baseline-shift="sub" font-size="75%">T</tspan></text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig6-cap"><b>Figure 7. Population-level causal attribution.</b> (KX-L1-A5.) The confinement factor
+    H<sub>98</sub> carries <b>88.5%</b> of the breeder-Q variance first-order (S<sub>1</sub> = <b>0.885</b>,
+    S<sub>T</sub> = <b>0.905</b>); the core ion temperature is a distant second (<b>0.116</b>, <b>0.184</b>); the tritium
+    output is governed by the breeding ratio (<b>0.628</b>, <b>0.685</b>). The first-order/total gap bounds the
+    interaction effects.
+    <span class="chart-note">Alt text: grouped bars of first-order and total Sobol indices for the confinement factor,
+    the ion temperature and the breeding ratio, the confinement bars tallest at 0.885 and 0.905.</span></figcaption>
+</figure>
+
+<p>The two forms of causal reasoning compose into a single auditable controller, and its authority is not binary. Each
+  mechanism is admitted to a graded level of control authority, shadow-only, advisory, supervised, bounded, full, and
+  rises only as it clears successive acceptance criteria, the same maturity-gated principle that governs the certified
+  clamp and the companion actuation-authority result. A mechanism that has passed only its surrogate-error monitor may
+  inform but not command; full-plant authority requires the certified clamp, calibrated uncertainty, logged per-decision
+  attribution, and a hardware-in-the-loop confirmation. The runtime per-decision explainer that packages these
+  attributions for the operator, each recommendation carrying a physics-grounded reason, the barrier value it preserved,
+  the admissible window it chose within, and the integrated-gradient or Shapley attribution of the state that drove it,
+  runs now at twin-testable maturity on the campaign and is carried at advisory authority; full command authority remains
+  gated on the hardware-in-the-loop audit. Because the mapping from criteria to authority is explicit, the path from the
+  demonstrated subsystems to a fully auditable autonomous controller is a defined, testable sequence.</p>
+
+<figure class="full" aria-labelledby="posterior-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="Two posterior densities from the forty-thousand-sample ensemble. On the left the breeder gain is right-skewed with a shaded fifth-to-ninety-fifth percentile band from 1.34 to 8.51 about a mean of 3.847, and the frozen anchor at 3.076 sits inside the band below the mean. On the right the confinement factor is a narrow density centred on 1.007 with a one-sigma spread of plus or minus 0.030.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The calibrated ensemble: a right-skewed gain posterior and a tight confinement posterior</text>
+        <text x="20" y="44" class="lbl">KX-L1-A5; 40,000-sample joint Monte-Carlo (Saltelli); the frozen anchor sits inside the band</text>
+        <text x="258" y="64" text-anchor="middle" class="lbl" font-size="9.5" fill="#1e3a6a">breeder gain Q &#183; right-skewed</text>
+        <text x="605" y="64" text-anchor="middle" class="lbl" font-size="9.5" fill="#2f6b43">confinement H98 &#183; tight</text>
+        <!-- ===== LEFT PANEL: Q posterior ===== -->
+        <line x1="86" y1="72" x2="86" y2="250" class="ax"/>
+        <line x1="86" y1="250" x2="430" y2="250" class="ax"/>
+        <text x="40" y="162" text-anchor="middle" class="lbl" font-size="10" transform="rotate(-90 40 162)">relative frequency</text>
+        <!-- 90% band 1.34 to 8.51 -->
+        <rect x="132" y="76" width="247" height="174" fill="#eef2f8"/>
+        <line x1="132" y1="76" x2="132" y2="250" class="gridline" stroke-dasharray="3 3"/>
+        <line x1="379" y1="76" x2="379" y2="250" class="gridline" stroke-dasharray="3 3"/>
+        <text x="132" y="70" text-anchor="middle" class="lbl" font-size="8">5th pct 1.34</text>
+        <text x="379" y="70" text-anchor="middle" class="lbl" font-size="8">95th pct 8.51</text>
+        <text x="256" y="242" text-anchor="middle" class="lbl" font-size="8">90% band (5th to 95th)</text>
+        <!-- right-skewed density -->
+        <path d="M90 249 C 140 246, 158 112, 182 98 C 206 108, 232 150, 292 198 C 340 224, 388 242, 430 247" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <!-- anchor Q=3.076 (plasma accent) -->
+        <line x1="192" y1="104" x2="192" y2="250" stroke="var(--plasma)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <circle cx="192" cy="250" r="3.4" fill="var(--plasma)"/>
+        <text x="188" y="98" text-anchor="end" class="val" font-size="8.5" fill="#9b2f6e">anchor 3.076</text>
+        <!-- mean Q=3.847 -->
+        <line x1="218" y1="104" x2="218" y2="250" stroke="#1e3a6a" stroke-width="1.4"/>
+        <text x="224" y="98" text-anchor="start" class="val" font-size="8.5" fill="#1e3a6a">mean 3.847</text>
+        <!-- x ticks -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="86" y="264">0</text><text x="155" y="264">2</text><text x="224" y="264">4</text>
+          <text x="292" y="264">6</text><text x="361" y="264">8</text><text x="430" y="264">10</text>
+          <text x="258" y="286" font-weight="700">breeder gain Q</text>
+        </g>
+        <!-- divider -->
+        <line x1="465" y1="72" x2="465" y2="250" stroke="#c9d2e0" stroke-dasharray="3 3"/>
+        <!-- ===== RIGHT PANEL: H98 posterior ===== -->
+        <line x1="500" y1="72" x2="500" y2="250" class="ax"/>
+        <line x1="500" y1="250" x2="710" y2="250" class="ax"/>
+        <!-- one-sigma band 0.977 to 1.037 -->
+        <rect x="581" y="120" width="63" height="130" class="band"/>
+        <line x1="581" y1="114" x2="581" y2="250" class="gridline" stroke-dasharray="3 3"/>
+        <line x1="644" y1="114" x2="644" y2="250" class="gridline" stroke-dasharray="3 3"/>
+        <text x="581" y="110" text-anchor="middle" class="lbl" font-size="8">0.977</text>
+        <text x="644" y="110" text-anchor="middle" class="lbl" font-size="8">1.037</text>
+        <!-- narrow density -->
+        <path d="M553 248 C 588 246, 602 118, 612 112 C 622 118, 636 246, 671 248" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <!-- mean 1.007 -->
+        <line x1="612" y1="112" x2="612" y2="250" stroke="#1e3a6a" stroke-width="1.4"/>
+        <text x="612" y="106" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">H98 = 1.007</text>
+        <!-- one-sigma marker -->
+        <path d="M581 160 H644" stroke="var(--kfe-gold)" stroke-width="1.4"/>
+        <path d="M581 160 l8 -4 0 8 z" fill="var(--kfe-gold)"/><path d="M644 160 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <text x="612" y="152" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">&#177; 0.030 (one &#963;)</text>
+        <!-- x ticks -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="500" y="264">0.9</text><text x="605" y="264">1.0</text><text x="710" y="264">1.1</text>
+          <text x="605" y="286" font-weight="700">confinement factor H98</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="posterior-cap"><b>Figure 8. The calibrated ensemble the attribution is computed on.</b> The
+    40,000-sample joint Monte-Carlo posterior. <b>Left:</b> the breeder-gain posterior is right-skewed, with a 5th to 95th
+    percentile band of <b>1.34 to 8.51</b> about a mean of <b>Q = 3.847</b>, inside which the frozen anchor
+    <b>Q = 3.076</b> sits below the mean, as the skew requires. <b>Right:</b> the confinement posterior is tight,
+    <b>H<sub>98</sub> = 1.007 &#177; 0.030</b>, so the governor named by the variance decomposition is itself well pinned
+    (KX-L1-A5). Data: KFE-089_posterior.csv (parameter, value).
+    <span class="chart-note">Alt text: left, a right-skewed density of the breeder gain with a shaded 5th-to-95th band
+    from 1.34 to 8.51, a mean line at 3.847 and the frozen anchor at 3.076 inside the band; right, a narrow density of the
+    confinement factor centred on 1.007 with a shaded one-sigma band of plus or minus 0.030.</span></figcaption>
+</figure>
+<h2 class="sec" id="s9"><span class="n">9</span> Barriers as causal interventions, the honest gate, and conclusion</h2>
+<p><strong>The safety bow-tie as a causal object.</strong> The do-calculus that certifies a single actuation also gives a
+  precise reading of the plant's whole safety architecture. That architecture is a <em>bow-tie</em> (Figure 9): each
+  credible threat is stopped by an independent prevention barrier before it can reach the top event, loss of plasma
+  control, and, should the top event occur, independent mitigation barriers bound the consequence. Read causally, every
+  barrier is a do-intervention. A prevention barrier at a threat node X is the intervention do(X = safe) that severs the
+  edge carrying that threat toward the top event: the graph-network imputation severs sensor- or channel-loss by
+  reconstructing the dropped channel; a drift-freeze-to-rules fallback severs model-drift; a failover-and-reroute severs
+  actuator-fault; and a zero-trust network diode severs cyber-intrusion. The certified clamp is itself the last
+  prevention barrier on the command path, and a hardware failsafe bounds the residual consequence to a recoverable pulse
+  abort. The engineering requirement that no single failure crosses the whole tie is, in the causal graph, exactly the
+  statement that the threats are d-separated from the top event once the barrier nodes are intervened on: with every
+  barrier active the mutilated graph has no open directed path from any threat to the top event, and the independence of
+  the barriers is the independence of those interventions. This is not a metaphor; it is the truncated factorisation
+  applied to the safety graph rather than the control graph, and it makes the safety case an auditable object of the same
+  kind as a per-decision explanation.</p>
+
+<figure aria-labelledby="fig7-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 820 300" role="img" id="fig7bowtie"
+         aria-label="The safety bow-tie read as causal interventions. On the left, four threats each pass through an independent prevention barrier that is a do-intervention severing its edge toward the central loss-of-control top event; on the right, mitigation barriers bound the consequences. With every barrier active the mutilated graph d-separates the threats from the top event.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The safety bow-tie read as causal interventions</text>
+        <text x="20" y="44" class="lbl">each prevention barrier (blue) is a do-intervention severing a threat&#8594;top-event path; d-separation once all are active</text>
+        <!-- top event centre -->
+        <polygon points="410,150 470,120 470,180" fill="#fdeef7" stroke="var(--plasma)" stroke-width="1.6"/>
+        <circle cx="410" cy="150" r="30" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/>
+        <text x="410" y="147" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">loss of</text>
+        <text x="410" y="159" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">control</text>
+        <!-- threats (left) with prevention barriers -->
+        <g font-size="8">
+          <!-- rows y: 80,120,180,220 -->
+          <g>
+            <rect x="40" y="70" width="86" height="22" rx="4" fill="#f1ecf6" stroke="#ddd2e6"/><text x="83" y="85" text-anchor="middle" class="lbl" font-size="7.5">sensor / channel loss</text>
+            <line x1="126" y1="81" x2="210" y2="110" class="edge"/>
+            <rect x="214" y="92" width="70" height="20" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/><text x="249" y="105" text-anchor="middle" class="val" font-size="7" fill="#1e3a6a">graph imputation</text>
+            <line x1="252" y1="99" x2="268" y2="113" class="cut"/>
+            <line x1="286" y1="104" x2="382" y2="140" class="edge"/>
+          </g>
+          <g>
+            <rect x="40" y="110" width="86" height="22" rx="4" fill="#f1ecf6" stroke="#ddd2e6"/><text x="83" y="125" text-anchor="middle" class="lbl" font-size="7.5">model drift</text>
+            <line x1="126" y1="121" x2="210" y2="128" class="edge"/>
+            <rect x="214" y="120" width="70" height="20" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/><text x="249" y="133" text-anchor="middle" class="val" font-size="7" fill="#1e3a6a">freeze to rules</text>
+            <line x1="249" y1="128" x2="263" y2="142" class="cut"/>
+            <line x1="286" y1="130" x2="382" y2="146" class="edge"/>
+          </g>
+          <g>
+            <rect x="40" y="168" width="86" height="22" rx="4" fill="#f1ecf6" stroke="#ddd2e6"/><text x="83" y="183" text-anchor="middle" class="lbl" font-size="7.5">actuator fault</text>
+            <line x1="126" y1="179" x2="210" y2="172" class="edge"/>
+            <rect x="214" y="160" width="70" height="20" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/><text x="249" y="173" text-anchor="middle" class="val" font-size="7" fill="#1e3a6a">failover reroute</text>
+            <line x1="249" y1="168" x2="263" y2="182" class="cut"/>
+            <line x1="286" y1="170" x2="382" y2="155" class="edge"/>
+          </g>
+          <g>
+            <rect x="40" y="208" width="86" height="22" rx="4" fill="#f1ecf6" stroke="#ddd2e6"/><text x="83" y="223" text-anchor="middle" class="lbl" font-size="7.5">cyber intrusion</text>
+            <line x1="126" y1="219" x2="210" y2="190" class="edge"/>
+            <rect x="214" y="186" width="70" height="20" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/><text x="249" y="199" text-anchor="middle" class="val" font-size="7" fill="#1e3a6a">network diode</text>
+            <line x1="249" y1="194" x2="263" y2="208" class="cut"/>
+            <line x1="286" y1="196" x2="382" y2="160" class="edge"/>
+          </g>
+        </g>
+        <!-- mitigation (right) -->
+        <g>
+          <line x1="438" y1="140" x2="536" y2="110" class="edge"/>
+          <rect x="540" y="100" width="76" height="20" rx="4" fill="#eef3ec" stroke="#bcd8c2"/><text x="578" y="113" text-anchor="middle" class="val" font-size="7" fill="#2f6b43">certified clamp</text>
+          <line x1="438" y1="160" x2="536" y2="170" class="edge"/>
+          <rect x="540" y="160" width="76" height="20" rx="4" fill="#eef3ec" stroke="#bcd8c2"/><text x="578" y="173" text-anchor="middle" class="val" font-size="7" fill="#2f6b43">hardware failsafe</text>
+          <line x1="616" y1="110" x2="700" y2="130" class="edge"/>
+          <line x1="616" y1="170" x2="700" y2="150" class="edge"/>
+          <rect x="702" y="128" width="96" height="24" rx="4" fill="#f7efdb" stroke="#b8882e"/><text x="750" y="143" text-anchor="middle" class="val" font-size="7.5" fill="#8a6a1e">recoverable pulse abort</text>
+        </g>
+        <text x="410" y="210" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">threats d-separated from the top event once every barrier is active</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig7-cap"><b>Figure 9. The safety bow-tie read as causal interventions.</b> Each prevention barrier
+    (blue) is a do-intervention that severs the edge from a threat to the loss-of-control top event; each mitigation
+    barrier (green) bounds a consequence to a recoverable pulse abort. With every barrier active the mutilated graph
+    d-separates the threats from the top event, so no single failure crosses the tie. Structure only; no data values are
+    shown.
+    <span class="chart-note">Alt text: a bow-tie diagram with four threats on the left, each passing through a blue
+    prevention barrier whose edge toward a central loss-of-control node is cut, and green mitigation barriers on the right
+    bounding the consequence to a recoverable pulse abort.</span></figcaption>
+</figure>
+
+<p><strong>Against the literature.</strong> Each demonstrated metric is competitive against the relevant literature. The
+  certified clamp realises the forward-invariance guarantee of the control-barrier-function framework on a fusion
+  operating limit, with <strong>0/100</strong> crossings against <strong>50/100</strong> unclamped; this is the same
+  guarantee, on the same &#946;<sub>N</sub> limit, that the companion safety-filter result establishes with a
+  calibrated-uncertainty envelope. The equilibrium operator's <strong>0.139%</strong> RMS &#968; error is far inside the
+  roughly <strong>1%</strong> tolerance that real-time reconstruction targets, and its <strong>2877&#215;</strong>
+  speedup is consistent with the three-to-five orders of magnitude reported for neural-operator surrogates of expensive
+  plasma solvers. The state estimator's ROC (AUC <strong>0.980</strong>) is competitive with the deep
+  disruption-forecasting literature while being, by construction, read from a differentiable mechanism so that its
+  decisions are attributable. The Sobol attribution restates, in variance-based causal terms, the physical result that
+  confinement quality governs a compact ST's gain: the negative-triangularity quiescence that the companion
+  turbulence-suppression result establishes at the operating point is exactly why H<sub>98</sub> is the variable to hold.
+  The per-decision explainability construction is the integrated-gradient and Shapley machinery applied where its
+  completeness axiom is meaningful, to a physics mechanism rather than a black box, which is the interpretability posture
+  a high-stakes decision demands.</p>
+
+<p><strong>The honest gate.</strong> One honest gate bounds the claims. The interventions are validated against the twin
+  and the attributions against the mechanisms they explain, all at reduced-order, design-point-anchored fidelity: the
+  &#946;<sub>N</sub> dynamics are a one-dimensional surrogate, and the state-estimator ROC is computed on synthetic
+  signals. The one confirming step is a hardware-in-the-loop audit that replays live decisions against as-built
+  diagnostics and checks each logged attribution against the mechanism that produced it. It is a defined rung of the
+  verification pyramid, above unit tests, per-version model validation and layer integration, below staged commissioning
+  and the first-of-a-kind operation at which gain is validated on hardware, and it reuses the demonstrated benches
+  unchanged. The per-decision explainer runs now at twin-testable maturity on the campaign; until that audit is complete
+  it is carried at advisory authority, not command.</p>
+
+<p><strong>Conclusion.</strong> The Kronos controller reasons causally by construction. Its digital twin is a
+  differentiable structural causal model, so a control action is an executable do-calculus intervention do(u) whose
+  interventional distribution the twin computes, and every decision is gradient-attributable with a completeness
+  guarantee. A certified intervention on &#946;<sub>N</sub> holds the safety barrier with <strong>0/100</strong> crossings
+  and h<sub>min</sub> = <strong>+0.000</strong> against <strong>50/100</strong> crossings without it (KX-L1-A13); the
+  mechanisms the explanations are drawn from are demonstrated at RMS &#968; <strong>0.139%</strong> and
+  <strong>2877&#215;</strong> (KX-L1-A11) and AUC <strong>0.980</strong> (KX-L1-A12); and a variance-based attribution
+  assigns <strong>88.5%</strong> of the breeder-Q variance to H<sub>98</sub> (S<sub>1</sub> = <strong>0.885</strong>,
+  S<sub>T</sub> = <strong>0.905</strong>; KX-L1-A5) on a calibrated ensemble in which the anchor Q = <strong>3.076</strong>
+  lies inside the <strong>1.34</strong> to <strong>8.51</strong> band. The plant's safety architecture reads the same
+  way: each barrier of the hazard bow-tie is a do-intervention that d-separates a threat from the loss-of-control top
+  event, so the safety case is an auditable object of the same kind as a per-decision explanation. Certified
+  interventions and attributable decisions are the working core of auditable autonomy, and the maturity-gated authority
+  argument makes the route from these demonstrated subsystems to a regulator-facing controller a defined, testable
+  sequence. Hyperion is a breeder with a fuel mission and makes no net-electricity claim; its control stack, and the
+  economics of the programme, are reported separately and are not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ ANCHOR ROSTER (sortable) ════════════════════ -->
+<figure class="full" aria-labelledby="ledger-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 496" role="img" aria-label="An eleven-row evidence ledger for this record, grouped by verdict. Seven entries are reproduced from the frozen inputs: the certified clamp, the action selection, the equilibrium operator, the state estimator, the cross-implementation, the population attribution and the ensemble calibration. Two are constructed on demonstrated mechanisms: the per-decision attribution and the safety bow-tie. Two are deferred as honestly named gates, not present results: gated full authority and the assurance-grade rungs.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="28" y="30" class="val" font-size="13">Evidence ledger: how each result was verified</text>
+        <text x="28" y="50" class="lbl" font-size="10">The eleven register entries behind this record, by verdict: seven reproduced, two constructed, two deferred</text>
+        <!-- column headers -->
+        <g class="lbl" font-size="9.5" font-weight="700">
+          <text x="40" y="80">register entry</text>
+          <text x="224" y="80">key result</text>
+          <text x="664" y="80" text-anchor="middle">verdict</text>
+        </g>
+        <line x1="28" y1="88" x2="732" y2="88" class="gridline"/>
+        <!-- banded rows -->
+        <g>
+          <rect x="28" y="128" width="704" height="32" fill="#eef2f8"/>
+          <rect x="28" y="192" width="704" height="32" fill="#eef2f8"/>
+          <rect x="28" y="256" width="704" height="32" fill="#eef2f8"/>
+          <rect x="28" y="320" width="704" height="32" fill="#eef2f8"/>
+          <rect x="28" y="384" width="704" height="32" fill="#eef2f8"/>
+        </g>
+        <!-- register entries -->
+        <g class="val" font-size="9.5">
+          <text x="40" y="117">KX-L1-A13 &#183; certified clamp</text>
+          <text x="40" y="149">KX-L1-A13 &#183; action selection</text>
+          <text x="40" y="181">KX-L1-A11 &#183; equilibrium operator</text>
+          <text x="40" y="213">KX-L1-A12 &#183; state estimator</text>
+          <text x="40" y="245">KX-L1-A20 &#183; cross-implementation</text>
+          <text x="40" y="277">KX-L1-A5 &#183; population attribution</text>
+          <text x="40" y="309">KX-L1-A5 &#183; ensemble calibration</text>
+          <text x="40" y="341">KX-L1-A5 &#183; decision attribution</text>
+          <text x="40" y="373">KX-L1-A13 &#183; safety bow-tie</text>
+          <text x="40" y="405">KX-L1-A13 &#183; gated authority</text>
+          <text x="40" y="437">KX-L1-A13 &#183; assurance rungs</text>
+        </g>
+        <!-- key results -->
+        <g class="lbl" font-size="9.5">
+          <text x="224" y="117">0 of 100 crossings, h<tspan baseline-shift="sub" font-size="7">min</tspan> +0.000 (vs 4.200, 50 of 100)</text>
+          <text x="224" y="149">applied u &#8712; [1.061, 1.250]; floor u<tspan baseline-shift="sub" font-size="7">min</tspan> 0.5 not reached</text>
+          <text x="224" y="181">RMS &#968; 0.139%, residual 0.32%, 2877&#215;</text>
+          <text x="224" y="213">AUC 0.980 above 0.977 and 0.917 single channels</text>
+          <text x="224" y="245">fused AUC 0.99166 vs 0.99165; TPR 0.852 at 1% FPR</text>
+          <text x="224" y="277">H98 governs Q: S1 0.885, ST 0.905 (88.5%)</text>
+          <text x="224" y="309">anchor Q 3.076 inside [1.34, 8.51], mean 3.847</text>
+          <text x="224" y="341">integrated gradients complete; parts sum to the decision</text>
+          <text x="224" y="373">every barrier a do-intervention; threats d-separated</text>
+          <text x="224" y="405">advisory now; full authority gated on hardware-in-the-loop</text>
+          <text x="224" y="437">Hamilton-Jacobi reachability and Simplex: defined gates</text>
+        </g>
+        <!-- verdict pills -->
+        <g font-size="9.5" text-anchor="middle">
+          <rect x="612" y="103" width="104" height="20" rx="10" fill="#2f6b43"/><text x="664" y="117" fill="#ffffff">reproduced</text>
+          <rect x="612" y="135" width="104" height="20" rx="10" fill="#2f6b43"/><text x="664" y="149" fill="#ffffff">reproduced</text>
+          <rect x="612" y="167" width="104" height="20" rx="10" fill="#2f6b43"/><text x="664" y="181" fill="#ffffff">reproduced</text>
+          <rect x="612" y="199" width="104" height="20" rx="10" fill="#2f6b43"/><text x="664" y="213" fill="#ffffff">reproduced</text>
+          <rect x="612" y="231" width="104" height="20" rx="10" fill="#2f6b43"/><text x="664" y="245" fill="#ffffff">reproduced</text>
+          <rect x="612" y="263" width="104" height="20" rx="10" fill="#2f6b43"/><text x="664" y="277" fill="#ffffff">reproduced</text>
+          <rect x="612" y="295" width="104" height="20" rx="10" fill="#2f6b43"/><text x="664" y="309" fill="#ffffff">reproduced</text>
+          <rect x="612" y="327" width="104" height="20" rx="10" fill="#1e3a6a"/><text x="664" y="341" fill="#ffffff">constructed</text>
+          <rect x="612" y="359" width="104" height="20" rx="10" fill="#1e3a6a"/><text x="664" y="373" fill="#ffffff">constructed</text>
+          <rect x="612" y="391" width="104" height="20" rx="10" fill="#b8882e"/><text x="664" y="405" fill="#ffffff">deferred</text>
+          <rect x="612" y="423" width="104" height="20" rx="10" fill="#b8882e"/><text x="664" y="437" fill="#ffffff">deferred</text>
+        </g>
+        <!-- footer -->
+        <line x1="28" y1="452" x2="732" y2="452" class="gridline"/>
+        <text x="28" y="470" class="lbl" font-size="9" textLength="724.0" lengthAdjust="spacingAndGlyphs">reproduced: re-run from the frozen inputs and matched. constructed: built on a demonstrated mechanism. deferred: an honestly named gate, not a result.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ledger-cap"><b>Figure 10. The evidence ledger.</b> The eleven register entries behind this record
+    and how each was verified. <b>Seven</b> are reproduced by re-running the frozen inputs: the certified clamp
+    (<b>0 of 100</b> crossings), the action selection, the equilibrium operator (RMS &#968; <b>0.139%</b>), the state
+    estimator (AUC <b>0.980</b>), the cross-implementation (fused AUC <b>0.99166</b>), the population attribution
+    (<b>88.5%</b> of the gain variance to H<sub>98</sub>) and the ensemble calibration. <b>Two</b> are constructed on
+    demonstrated mechanisms: the complete per-decision attribution and the safety bow-tie. <b>Two</b> are deferred as
+    honestly named gates, not present results: gated full authority and the assurance-grade rungs (Hamilton-Jacobi
+    reachability and a Simplex layer). (KX-L1-A5, A11, A12, A13, A20.) Data: KFE-089_gates.csv (serial, domain, verdict).
+    <span class="chart-note">Alt text: an eleven-row table with a green reproduced pill on the first seven rows, a navy
+    constructed pill on the next two, and a gold deferred pill on the last two, each row naming a register serial and its
+    key result.</span></figcaption>
+</figure>
+<h2 class="sec" id="roster"><span class="n">❏</span> Anchor roster</h2>
+<p class="rail small">Every headline criterion as a frozen register anchor. The roster is sortable (click a column) and
+  filterable. <b>demonstrated / constructed</b> = holds on the frozen, independently reproduced solves, or is constructed
+  on a demonstrated mechanism; <b>assurance-grade rung</b> = a defined gate with a named retirement test, not a completed
+  hardware demonstration.</p>
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, anchors…" aria-label="Search the anchor roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">demonstrated / constructed</option>
+    <option value="deferred">assurance-grade rung</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Criterion / result <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Anchor <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="certified intervention" data-value="0" data-basis="cbf clamp" data-serial="KX-L1-A13"><td>A certified intervention holds the barrier</td><td>0/100 crossings; h<sub>min</sub> +0.000 vs 50/100 and &#8722;0.700 unclamped; peak &#946;<sub>N</sub> 4.200</td><td>control-barrier QP; forward invariance demonstrated over 100 steps</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="intervention selection" data-value="1.061" data-basis="qp projection" data-serial="KX-L1-A13"><td>Smallest safe deviation, explainable per decision</td><td>applied command in u &#8712; [1.061, 1.250]; never reaches u<sub>min</sub> 0.5; design point &#946;<sub>N</sub> 1.532, W 16.06 MJ, &#964;<sub>E</sub> 0.358 s</td><td>single-constraint QP projection; not authority-limited</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="equilibrium mechanism" data-value="0.139" data-basis="pinn vs free-boundary" data-serial="KX-L1-A11"><td>The differentiable equilibrium mechanism</td><td>RMS &#968; 0.139% (target &lt; 1%, prior 1.79%); residual 0.32%; max 4.39%; 0.87 ms, 2877&#215;; train 20.6 s</td><td>physics-informed operator; demonstrated</td><td>KX-L1-A11</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="attributable estimate" data-value="0.980" data-basis="gnn roc" data-serial="KX-L1-A12"><td>The attributable state estimate</td><td>AUC 0.980 above 0.917 strain and 0.977 magnetization; TPR 0.729 at 1% FPR; fused 0.992 (ceiling 0.852)</td><td>graph-network estimator; demonstrated</td><td>KX-L1-A12</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="cross implementation" data-value="0.99166" data-basis="separate implementation" data-serial="KX-L1-A20"><td>Cross-implementation reproduction</td><td>fused matched filter re-derived to five significant figures: AUC 0.99166 vs 0.99165</td><td>independent implementation; demonstrated</td><td>KX-L1-A20</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="population attribution" data-value="0.885" data-basis="sobol" data-serial="KX-L1-A5"><td>The population governor is identified</td><td>H<sub>98</sub> 88.5% of the breeder-Q variance (S<sub>1</sub> 0.885, S<sub>T</sub> 0.905); T<sub>i0</sub> 0.116/0.184; breeding ratio 0.628/0.685</td><td>Sobol decomposition on the 40,000-sample ensemble</td><td>KX-L1-A5</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="ensemble calibration" data-value="3.847" data-basis="40k monte carlo" data-serial="KX-L1-A5"><td>The ensemble is calibrated</td><td>mean Q 3.847, band 1.34 to 8.51 (contains 3.076); H<sub>98</sub> posterior 1.007 &#177; 0.030; SE below 1% at N = 40,000</td><td>converged Monte-Carlo; the validated envelope</td><td>KX-L1-A5</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="per decision explanation" data-value="0" data-basis="integrated gradients" data-serial="KX-L1-A5"><td>Per-decision attribution is complete</td><td>Jacobian, integrated-gradient and Shapley attributions read from the same differentiable mechanism; IG sums to F(x) &#8722; F(x&#8242;)</td><td>completeness axiom; constructed, faithful by construction</td><td>KX-L1-A5</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="reproduced" data-result="safety bow-tie" data-value="0" data-basis="d-separation" data-serial="KX-L1-A13"><td>The safety case factorises as interventions</td><td>each prevention barrier a do-intervention; mutilated graph d-separates the threats from the top event</td><td>truncated factorisation on the safety graph; constructed</td><td>KX-L1-A13</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="deferred" data-result="maturity gated authority" data-value="0" data-basis="hardware in the loop" data-serial="KX-L1-A13"><td>Graded authority; runtime explainer at advisory</td><td>runs at twin-testable maturity, carried at advisory authority; full command requires the HIL confirmation</td><td>assurance-grade rung; the HIL audit retires it</td><td>KX-L1-A13</td><td><span class="vtag def">rung</span></td></tr>
+  <tr data-verdict="deferred" data-result="assurance grade extension" data-value="0" data-basis="reachability simplex" data-serial="KX-L1-A13"><td>Reachability and Simplex runtime assurance</td><td>whole-set Hamilton&#8211;Jacobi reachability and a Simplex switch to a verified baseline above per-step invariance</td><td>defined assurance-grade rungs, not present results</td><td>KX-L1-A13</td><td><span class="vtag def">rung</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable and filterable. Every row is a frozen anchor; the
+  serials resolve in the Physics De-Risking Register. The assurance-grade rungs are the hardware-in-the-loop
+  audit that lifts the explainer from advisory to command, and the reachability and Simplex layers above per-step forward
+  invariance.</p>
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-087-cross-machine-transfer-learning-for-a-compact-spherical/cross-machine-transfer-learning-for-a-compact-spherical-tokamak.html">Cross-Machine Transfer Learning for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546917" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html">Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546915" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-095-global-sensitivity-and-uncertainty-quantification-acros/global-sensitivity-and-uncertainty-quantification-across-the.html">Global Sensitivity and Uncertainty Quantification across the Breeder and Burne…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546932" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/a-real-time-control-suite-for-a-compact-negative-triangularity.html">A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokam…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546910" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, causal intervention models, at the centre, linking to the de-risking register, the certified control-barrier filter, the four-coupled-twin architecture, the calibrated-uncertainty layer, the safe reinforcement-learning policy, and the diagnostic-suite state estimator.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#c9d2e0"/><text x="180" y="14" class="lbl">clamp</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="40" y="76" class="lbl">four twins</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">uncertainty</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">safe RL</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">causal control</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the real-time-control and safety-case gates:</b> this record establishes the twin as a
+  differentiable structural causal model, the certified do-calculus intervention, the per-decision attribution with a
+  completeness guarantee, the population-level Sobol governor, and the causal reading of the safety bow-tie. Its anchor
+  serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the control-barrier clamp that certifies interventions is <a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><i>A Certified Control-Barrier Safety Filter</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a>; the
+  authority ladder is <a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html"><i>Maturity-Gated Actuation Authority</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a>; the differentiable mechanisms the attributions are read from are the equilibrium
+  reconstructor (<a href="../KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.html"><i>Sub-Millisecond Neural Equilibrium Reconstruction</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546903" title="DOI">DOI</a>) and the neural-operator flux surrogate (<a href="../KFE-079-neural-operator-flux-surrogates-for-control-latency-tra/neural-operator-flux-surrogates-for-control-latency-transport.html"><i>Neural-Operator Flux Surrogates for Control-Latency Transport</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546906" title="DOI">DOI</a>); the architecture this causal layer sits in is
+  the four-coupled-twin result (<a href="../KFE-080-four-coupled-digital-twins-for-a-compact-spherical-toka/four-coupled-digital-twins-for-a-compact-spherical-tokamak.html"><i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546907" title="DOI">DOI</a>); the calibrated-uncertainty and abstention machinery is <a href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html"><i>Calibrated Uncertainty, Conformal Prediction and Abstention</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546914" title="DOI">DOI</a>; the safe policy
+  the counterfactual feeds is <a href="../KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.html"><i>Safe Reinforcement Learning from Operator Feedback for Fusion Control</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546920" title="DOI">DOI</a>; and the graph-network state estimator it attributes through is the diagnostic
+  suite (<a href="../KFE-091-the-plasma-diagnostic-suite-and-real-time-state-estimat/the-plasma-diagnostic-suite-and-real-time-state-estimat.html"><i>The Plasma Diagnostic Suite and Real-Time State Estimation</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546926" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A13 · certified clamp (forward invariance, bow-tie)</span>
+  <span class="gatechip">KX-L1-A11 · equilibrium operator (attributable mechanism)</span>
+  <span class="gatechip">KX-L1-A12 · graph-network state estimator</span>
+  <span class="gatechip">KX-L1-A20 · fused matched filter (cross-implementation)</span>
+  <span class="gatechip">KX-L1-A5 · Sobol governor, calibrated ensemble, attribution</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The reference free-boundary equilibria the physics-informed operator is scored against come from the
+    FreeGS and FreeGSNKE free-boundary Grad&#8211;Shafranov solvers; the gyrokinetic transport the flux surrogate
+    emulates is defined by CGYRO; the 14 MeV source geometry consumed by the neutronics twin is tallied with OpenMC on
+    CAD-faithful geometry; and the global-sensitivity and uncertainty layer is a Saltelli/Sobol estimator. The
+    physics-informed and graph surrogates and the Jacobians of the attribution are implemented in an
+    automatic-differentiation framework; the barrier quadratic program and the analytic self-consistency monitors run on
+    the in-house HPC digital-twin node. The heavy training and sweep solves ran on a GPU high-performance-computing
+    campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">FreeGS / FreeGSNKE free-boundary reference</span>
+    <span class="codechip">automatic-differentiation surrogates &amp; Jacobians</span>
+    <span class="codechip">control-barrier quadratic program</span>
+    <span class="codechip">Saltelli / Sobol estimator</span>
+    <span class="codechip">CGYRO · OpenMC cross-checks</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546921">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546921">10.5281/zenodo.24546921</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-089_package/</code>: the frozen public anchors, the certified-intervention, equilibrium, detection, Sobol
+    and calibrated-ensemble decks as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and
+    checksums. Any economic analysis is reported separately and is not part of this public deposit.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen causal-and-explanatory anchors, each carrying its
+    serial, verified against the public canon freeze before publication. Codes: FreeGS and FreeGSNKE free-boundary
+    Grad&#8211;Shafranov solvers for the reference equilibria; an automatic-differentiation framework for the
+    physics-informed operator and graph estimator and the Jacobians of the attribution (RMS &#968; 0.139%, residual
+    0.32%, inference 0.87 ms, 2877&#215;; AUC 0.980, fused 0.992; KX-L1-A11, KX-L1-A12, KX-L1-A20); a single-constraint
+    control-barrier quadratic program integrated over 100 decision steps (0/100 crossings, h<sub>min</sub> +0.000;
+    KX-L1-A13); and a Saltelli/Sobol estimator on a 40,000-sample ensemble (H<sub>98</sub> S<sub>1</sub> 0.885,
+    S<sub>T</sub> 0.905; mean Q 3.847, band 1.34 to 8.51; KX-L1-A5), with CGYRO and OpenMC as the high-fidelity
+    cross-checks. Reproducibility is enforced by a fixed seed (20260726), deterministic splits, and a
+    cross-implementation reproduction of the fused matched filter to five significant figures (0.99166 vs 0.99165). The
+    heavy solves ran on a GPU high-performance-computing campaign, with no hardware model or vendor named and no economic
+    quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-089_package/KFE-089_PROVENANCE.md</code> and <code>KFE-089_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546921">10.5281/zenodo.24546921</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_82_2026,
+  author    = {Ford, P. I.},
+  title     = {{Causal Intervention Models for Regulator-Facing Plasma
+               Control: Do-Calculus Prediction and Per-Decision
+               Explainability in a Compact Spherical-Tokamak Breeder}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546921},
+  url       = {https://doi.org/10.5281/zenodo.24546921},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Causal Intervention Models for Regulator-Facing Plasma Control:
+      Do-Calculus Prediction and Per-Decision Explainability in a Compact
+      Spherical-Tokamak Breeder
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546921
+UR  - https://doi.org/10.5281/zenodo.24546921
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Causal Intervention Models for Regulator-Facing Plasma Control:
+  Do-Calculus Prediction and Per-Decision Explainability in a Compact
+  Spherical-Tokamak Breeder"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546921"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546903">10.5281/zenodo.24546903</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Neural-Operator Flux Surrogates for Control-Latency Transport: Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics with Manifold-Abstention Monitoring.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546906">10.5281/zenodo.24546906</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder: Multi-Rate Co-Simulation, Propagated Uncertainty, and a Real-Time Self-Consistency Monitor.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546907">10.5281/zenodo.24546907</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Safe Reinforcement Learning from Operator Feedback for Fusion Control: Imitation and Policy Exploration Confined to a Control-Barrier-Certified Safe Set.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546920">10.5281/zenodo.24546920</a>.</li>
+  <li>P. I. Ford. <i>The Plasma Diagnostic Suite and Real-Time State Estimation for a Compact Spherical-Tokamak Breeder: Magnetics, Thomson, Interferometry, and Bolometry Fused by a Graph-Neural-Network Reconstructor.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546926">10.5281/zenodo.24546926</a>.</li>
+  <li>P. I. Ford. <i>Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Nonlinear Gyrokinetics of Ion- and Electron-Scale Quiescence at the Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546759">10.5281/zenodo.24546759</a>.</li>
+  <li>J. Pearl. Causal diagrams for empirical research. <i>Biometrika</i> <b>82</b> 669 (1995). DOI <a href="https://doi.org/10.1093/biomet/82.4.669">10.1093/biomet/82.4.669</a>.</li>
+  <li>J. Pearl. <i>Causality: Models, Reasoning, and Inference,</i> 2nd edn. Cambridge University Press (2009).</li>
+  <li>J. Peters, D. Janzing and B. Sch&#246;lkopf. <i>Elements of Causal Inference: Foundations and Learning Algorithms.</i> MIT Press (2017).</li>
+  <li>B. Sch&#246;lkopf, F. Locatello, S. Bauer, N. R. Ke, N. Kalchbrenner, A. Goyal and Y. Bengio. Toward causal representation learning. <i>Proc. IEEE</i> <b>109</b> 612 (2021). DOI <a href="https://doi.org/10.1109/JPROC.2021.3058954">10.1109/JPROC.2021.3058954</a>.</li>
+  <li>C. Rudin. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. <i>Nat. Mach. Intell.</i> <b>1</b> 206 (2019). DOI <a href="https://doi.org/10.1038/s42256-019-0048-x">10.1038/s42256-019-0048-x</a>.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle and P. Tabuada. Control barrier function based quadratic programs for safety critical systems. <i>IEEE Trans. Autom. Control</i> <b>62</b> 3861 (2017). DOI <a href="https://doi.org/10.1109/TAC.2016.2638961">10.1109/TAC.2016.2638961</a>.</li>
+  <li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath and P. Tabuada. Control barrier functions: theory and applications. <i>Proc. 18th European Control Conf. (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>M. Sundararajan, A. Taly and Q. Yan. Axiomatic attribution for deep networks. <i>Proc. 34th Int. Conf. on Machine Learning (ICML)</i>, PMLR <b>70</b> 3319 (2017). arXiv:1703.01365.</li>
+  <li>S. M. Lundberg and S.-I. Lee. A unified approach to interpreting model predictions. <i>Advances in Neural Information Processing Systems (NeurIPS)</i> <b>30</b> 4765 (2017). arXiv:1705.07874.</li>
+  <li>I. M. Sobol. Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates. <i>Math. Comput. Simul.</i> <b>55</b> 271 (2001). DOI <a href="https://doi.org/10.1016/S0378-4754(00)00270-6">10.1016/S0378-4754(00)00270-6</a>.</li>
+  <li>A. Saltelli, P. Annoni, I. Azzini, F. Campolongo, M. Ratto and S. Tarantola. Variance based sensitivity analysis of model output. <i>Comput. Phys. Commun.</i> <b>181</b> 259 (2010). DOI <a href="https://doi.org/10.1016/j.cpc.2009.09.018">10.1016/j.cpc.2009.09.018</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Kates-Harbeck, A. Svyatkovskiy and W. Tang. Predicting disruptive instabilities in controlled fusion plasmas through deep learning. <i>Nature</i> <b>568</b> 526 (2019). DOI <a href="https://doi.org/10.1038/s41586-019-1116-4">10.1038/s41586-019-1116-4</a>.</li>
+  <li>L. L. Lao, H. St. John, R. D. Stambaugh, A. G. Kellman and W. Pfeiffer. Reconstruction of current profile parameters and plasma shapes in tokamaks. <i>Nucl. Fusion</i> <b>25</b> 1611 (1985). DOI <a href="https://doi.org/10.1088/0029-5515/25/11/007">10.1088/0029-5515/25/11/007</a>.</li>
+  <li>F. Felici et al. Real-time physics-model-based simulation of the current density profile in tokamak plasmas. <i>Nucl. Fusion</i> <b>51</b> 083052 (2011). DOI <a href="https://doi.org/10.1088/0029-5515/51/8/083052">10.1088/0029-5515/51/8/083052</a>.</li>
+  <li>L. Lu, P. Jin, G. Pang, Z. Zhang and G. E. Karniadakis. Learning nonlinear operators via DeepONet. <i>Nat. Mach. Intell.</i> <b>3</b> 218 (2021). DOI <a href="https://doi.org/10.1038/s42256-021-00302-5">10.1038/s42256-021-00302-5</a>.</li>
+  <li>M. Raissi, P. Perdikaris and G. E. Karniadakis. Physics-informed neural networks. <i>J. Comput. Phys.</i> <b>378</b> 686 (2019). DOI <a href="https://doi.org/10.1016/j.jcp.2018.10.045">10.1016/j.jcp.2018.10.045</a>.</li>
+  <li>S. Bansal, M. Chen, S. Herbert and C. J. Tomlin. Hamilton&#8211;Jacobi reachability: a brief overview and recent advances. <i>Proc. 56th IEEE Conf. on Decision and Control (CDC)</i> 2242 (2017). DOI <a href="https://doi.org/10.1109/CDC.2017.8263977">10.1109/CDC.2017.8263977</a>.</li>
+  <li>L. Sha. Using simplicity to control complexity. <i>IEEE Software</i> <b>18</b>(4) 20 (2001). DOI <a href="https://doi.org/10.1109/MS.2001.936213">10.1109/MS.2001.936213</a>.</li>
+  <li>J. Candy, E. A. Belli and R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas. <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>N. C. Amorisco et al. FreeGSNKE: a Python-based dynamic free-boundary toroidal plasma equilibrium solver. <i>Phys. Plasmas</i> <b>31</b> 042517 (2024). DOI <a href="https://doi.org/10.1063/5.0188467">10.1063/5.0188467</a>.</li>
+  <li>P. K. Romano, N. E. Horelik, B. R. Herman, A. G. Nelson, B. Forget and K. Smith. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546921">10.5281/zenodo.24546921</a></li>
+    <li><b>PDF:</b> <a href="causal-intervention-models-for-regulator-facing-plasma-control.pdf">causal-intervention-models-for-regulator-facing-plasma-control.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-089_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-089_package/KFE-089_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-089_package/scripts/KFE-089_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 3: A certified intervention. (KX-L1-A13.) Without intervention the achieved βN cros</td><td><code>KFE-089_clamp.csv</code></td><td><code>KFE-089_make_figures.py</code></td></tr>
+<tr><td>Figure 6: The attributable state estimator. (KX-L1-A12 / A20.) The fused channel (AUC 0.99</td><td><code>KFE-089_detection.csv</code></td><td><code>KFE-089_make_figures.py</code></td></tr>
+<tr><td>Figure 7: Population-level causal attribution. (KX-L1-A5.) The confinement factor H98 carr</td><td><code>KFE-089_sobol.csv</code></td><td><code>KFE-089_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><div class="t">A Certified Control-Barrier Safety Filter</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html"><div class="t">Calibrated Uncertainty, Conformal Prediction and Abstention</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.html"><div class="t">Safe Reinforcement Learning from Operator Feedback</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546921</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.82</dd>
+    <dt>Title</dt><dd>Causal Intervention Models for Regulator-Facing Plasma Control</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546921</b> · supersedes 10.5281/zenodo.22645825</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-089_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Causal Intervention Models for Regulator-Facing Plasma Control. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546921</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable anchor roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

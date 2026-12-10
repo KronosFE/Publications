@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="b4dccc61ee551b51">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap-Aligned Steady-State Current Sustainment, Kronos Fusion Energy</title>
+<meta name="description" content="Steady-state, solenoid-free current sustainment of the compact negative-triangularity spherical-tokamak breeder: a closed bootstrap-plus-drive balance, the bootstrap term computed two ways (Sauter and first-principles NEO), the NBCD/ECCD/LHCD drive mix sized to the honestly booked residual, and a bounded drive bill. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid, Kronos Fusion Energy">
+<meta property="og:description" content="The compact breeder holds its 9.66 MA plasma current with no central solenoid: a modest self-generated bootstrap current (1.50 MA) plus a large external non-inductive drive (8.16 MA), with the drive bill stated openly and bounded.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-018-current-drive-and-bootstrap/KFE-018_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-018-current-drive-and-bootstrap/bootstrap-aligned-steady-state-current-sustainment-without-a.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-018-current-drive-and-bootstrap/KFE-018_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-018-current-drive-and-bootstrap/bootstrap-aligned-steady-state-current-sustainment-without-a.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid: NBCD, ECCD and LHCD for a Compact Spherical-Tokamak Breeder">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546774">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-018-current-drive-and-bootstrap/bootstrap-aligned-steady-state-current-sustainment-without-a.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Bootstrap current; Non-inductive current drive; Neutral-beam current drive (NBCD); Electron-cyclotron current drive (ECCD); Lower-hybrid current drive (LHCD); Solenoid-free operation; Neoclassical transport / drift-kinetics (NEO); Sauter closure; Steady-state tokamak; Compact spherical tokamak">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid: NBCD, ECCD and LHCD for a Compact Spherical-Tokamak Breeder",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546774",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bar-bs{fill:var(--plasma)}
+.svgfig .bar-cd{fill:#1e3a6a}
+.svgfig .curve-neo{fill:none;stroke:#1e3a6a;stroke-width:2.6}
+.svgfig .curve-sauter{fill:none;stroke:var(--kfe-gold);stroke-width:2.2;stroke-dasharray:5 3}
+.svgfig .pt-neo{fill:#1e3a6a}
+.svgfig .pt-sauter{fill:var(--kfe-gold)}
+.svgfig .curve-p{fill:none;stroke:#1e3a6a;stroke-width:2.6}
+.svgfig .band-lo{fill:#9aa6b6;opacity:.18}
+.svgfig .band-hi{fill:var(--plasma);opacity:.12}
+.svgfig .frozen{fill:var(--plasma)}
+.svgfig .asym{stroke:#9aa6b6;stroke-width:1.3;stroke-dasharray:3 3}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h2m2 0h2m2 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m2 0h1m3 0h2m7 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h3m2 0h2m3 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h2m1 0h1m1 0h1m1 0h2m-20 1h1m1 0h1m3 0h2m2 0h3m1 0h2m3 0h1m3 0h1m2 0h1m1 0h1m-29 1h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h2m1 0h3m2 0h2m3 0h2m-27 1h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m-28 1h5m1 0h1m8 0h1m3 0h6m-26 1h3m2 0h2m1 0h4m1 0h3m3 0h1m2 0h2m4 0h1m-28 1h4m2 0h4m4 0h1m3 0h1m1 0h2m4 0h2m-27 1h1m1 0h4m2 0h8m1 0h4m1 0h1m3 0h1m-28 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m1 0h1m-21 1h4m1 0h3m1 0h3m4 0h1m1 0h2m4 0h1m-27 1h4m2 0h1m3 0h2m1 0h1m1 0h1m1 0h1m2 0h2m2 0h3m-29 1h3m3 0h1m2 0h1m1 0h1m3 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-24 1h1m1 0h2m4 0h1m1 0h1m5 0h4m-25 1h2m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m3 0h7m1 0h1m-20 1h2m1 0h1m3 0h1m1 0h1m1 0h2m3 0h3m1 0h1m-29 1h7m1 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m3 0h2m2 0h3m1 0h1m1 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m3 0h5m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m1 0h2m3 0h1m4 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h3m2 0h1m2 0h2m-29 1h1m5 0h1m5 0h1m1 0h3m2 0h4m2 0h1m-26 1h7m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m3 0h2m2 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Steady-state current sustainment</div>
+  <h1 class="cover-title">Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.11</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546774</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Steady-state current sustainment</div>
+  <h1 class="title">Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid</h1>
+  <p class="claim">NBCD, ECCD and LHCD for a compact spherical-tokamak breeder.
+    <em>A continuously operating breeder has no transformer to renew its plasma current. The frozen Hyperion point
+    holds its full 9.66 MA with a modest self-generated bootstrap current and a large external non-inductive drive,
+    computed from first principles, sized to an honestly booked residual, and with the one open item named in the
+    open and shown not to threaten sustainment.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Bootstrap &amp; current drive</span>
+    <span class="badge cross">Solenoid-free</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.11</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546774</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645758</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="A current-drive-dominated steady-state balance: a small bootstrap current plus a large external drive sustains the full plasma current, the bootstrap term is confirmed first-principles, and the resulting drive bill is bounded.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the balance -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CURRENT · BALANCE</text>
+        <g transform="translate(24,52)">
+          <rect x="0" y="0" width="226" height="202" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="30" class="lbl" font-size="11">9.66 MA sustained, no central solenoid</text>
+          <!-- stacked bar: total width 194 maps 9.66 MA -> 20.08 px/MA. bootstrap 1.50 -> 30 px -->
+          <rect class="bar-bs" x="16" y="48" width="30" height="34" rx="3"/>
+          <rect class="bar-cd" x="46" y="48" width="164" height="34" rx="3"/>
+          <text x="31" y="100" class="val" font-size="9.5" fill="var(--plasma)" text-anchor="middle">1.50</text>
+          <text x="128" y="69" class="val" font-size="11" fill="#fff" text-anchor="middle">drive 8.16 MA</text>
+          <text x="16" y="128" class="val" font-size="11.5">bootstrap f_bs = 0.155</text>
+          <text x="16" y="146" class="lbl" font-size="10.5">external drive 84.5% of I_p</text>
+          <text x="16" y="178" class="lbl" font-size="10.5">booked 118.5 MW NBCD</text>
+        </g>
+        <!-- arrow -->
+        <path d="M258 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (2) first-principles -->
+        <text x="314" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE BOOTSTRAP · NEO vs SAUTER</text>
+        <g transform="translate(314,52)">
+          <rect x="0" y="0" width="220" height="202" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="20" y1="168" x2="196" y2="168" class="ax"/>
+          <line x1="20" y1="30" x2="20" y2="168" class="ax"/>
+          <!-- Sauter (upper) and NEO (lower) rising curves -->
+          <path class="curve-sauter" d="M40 140 Q96 112 150 70"/>
+          <path class="curve-neo" d="M40 150 Q96 126 150 88"/>
+          <circle class="pt-sauter" cx="40" cy="140" r="3.4"/><circle class="pt-sauter" cx="96" cy="118" r="3.4"/><circle class="pt-sauter" cx="150" cy="70" r="3.4"/>
+          <circle class="pt-neo" cx="40" cy="150" r="3.6"/><circle class="pt-neo" cx="96" cy="128" r="3.6"/><circle class="pt-neo" cx="150" cy="88" r="3.6"/>
+          <text x="156" y="68" class="lbl" font-size="9.5" fill="var(--kfe-gold)">Sauter</text>
+          <text x="156" y="92" class="lbl" font-size="9.5" fill="#1e3a6a">NEO</text>
+          <text x="20" y="190" class="val" font-size="10.5">NEO/Sauter 0.81–0.87</text>
+          <text x="108" y="164" class="lbl" font-size="9.5" text-anchor="middle">r/a →</text>
+        </g>
+        <!-- arrow -->
+        <path d="M542 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (3) bounded bill -->
+        <text x="598" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE BILL · BOUNDED</text>
+        <g transform="translate(600,52)">
+          <rect x="0" y="0" width="236" height="202" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="22" y1="168" x2="212" y2="168" class="ax"/>
+          <line x1="22" y1="30" x2="22" y2="168" class="ax"/>
+          <!-- descending P vs f_bs band -->
+          <rect x="22" y="58" width="190" height="40" fill="#e8edf4"/>
+          <path class="curve-p" d="M34 70 Q110 86 200 96"/>
+          <circle class="frozen" cx="104" cy="83" r="5.5"/>
+          <text x="112" y="80" class="val" font-size="10.5">118.5 MW</text>
+          <text x="22" y="120" class="val" font-size="11">101–130 MW across the range</text>
+          <text x="22" y="140" class="lbl" font-size="10.5">−15% to +10% about the</text>
+          <text x="22" y="154" class="lbl" font-size="10.5">booked value: bootstrap is a</text>
+          <text x="22" y="168" class="lbl" font-size="10.5">lever, not a threat to sustainment</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The sustainment case in three steps. The compact breeder holds its
+    full plasma current (9.66 MA) with a modest self-generated bootstrap current (1.50 MA, bootstrap fraction
+    0.155) and a large external non-inductive drive (8.16 MA, booked at 118.5 MW of neutral-beam current drive),
+    so the device is current-drive-dominated. The bootstrap term is confirmed from first principles by a NEO
+    drift-kinetic calculation that sits below the Sauter closure by a factor 0.81 to 0.87, the expected
+    low-collisionality reduction. The resulting drive bill is bounded: across the entire plausible bootstrap-
+    fraction range the required power moves only between about 101 and 130 MW, within about −15 to +10 percent of the booked value.
+    <span class="chart-note">Alt text: a current-balance panel feeds a NEO-versus-Sauter bootstrap panel, which feeds a bounded drive-power panel.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">An ordinary tokamak runs in pulses: it drives its plasma current like the
+    secondary of a transformer, and a transformer eventually runs out of flux. A breeder whose job is to make
+    tritium, helium-3 and a steady stream of fast neutrons cannot stop and reset on that schedule, so it has to
+    hold its current a different way, continuously, with no transformer at all. Two sources are available. The
+    plasma makes some of its own current for free, the bootstrap current, as a side effect of its pressure; the
+    rest has to be pushed in from outside by particle beams and radio waves, and that external push costs power.
+    An honest steady-state design writes that cost down as a line item rather than wishing it away behind an
+    optimistic bootstrap number. This paper does exactly that for the Kronos breeder. It derives the current
+    balance from the governing equations, computes the free bootstrap share two independent ways (a trusted
+    formula and a first-principles kinetic calculation that agree once the physics is treated carefully), and
+    sizes the external drive to the honestly booked remainder. The headline is that this compact machine is
+    current-drive-dominated: the plasma supplies only a sixth of its own current, so the design task is to size and
+    aim the drive, not to chase a high bootstrap fraction. The one genuinely open question, the exact size of the
+    bootstrap share, is shown to move the power bill by only about a tenth and never to put the steady state itself
+    at risk. The machine builds and holds its own magnetic flux with no central solenoid.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current · fusion gain · power</td><td><b>9.66 MA</b> · Q <b>3.076</b> · <b>85.04 MW</b></td><td>BR-L1-A7</td></tr>
+      <tr><td>Major radius · aspect ratio · minor radius</td><td><b>1.20 m</b> · 2.5 · 0.48 m</td><td>BR-L1-A7</td></tr>
+      <tr><td>On-axis field · centrepost peak field</td><td><b>8.0 T</b> · 16.84 T</td><td>BR-L1-A7</td></tr>
+      <tr><td>Triangularity δ · elongation κ · q<sub>95</sub></td><td><b>−0.30</b> · 2.0 · 3.0</td><td>BR-L1-A7</td></tr>
+      <tr><td>Bootstrap current · fraction f<sub>bs</sub></td><td><b>1.50 MA</b> · <b>0.155</b></td><td>BR-L2-A6</td></tr>
+      <tr><td>Externally driven current · drive-dominated share</td><td><b>8.16 MA</b> · <b>84.5 %</b></td><td>BR-CX-07</td></tr>
+      <tr><td>Aggregate drive efficiency · booked drive power</td><td>γ<sub>eff</sub> <b>0.33×10<sup>20</sup></b> A W<sup>−1</sup> m<sup>−2</sup> · <b>118.5 MW</b></td><td>BR-CX-07</td></tr>
+      <tr><td>First-principles bootstrap NEO/Sauter (r/a 0.5 · 0.6 · 0.7)</td><td><b>0.811</b> · <b>0.843</b> · <b>0.873</b></td><td>BR-L2-A16</td></tr>
+      <tr><td>Electron collisionality (mid-radius) · regime</td><td>ν*<sub>e</sub> <b>0.012</b> <span style="color:var(--muted)">(banana)</span></td><td>BR-L2-A16</td></tr>
+      <tr><td>Poloidal beta <span style="color:var(--muted)">(Peng–Strickler ST regime)</span></td><td>β<sub>p</sub> ≈ <b>0.25</b></td><td>BR-L2-A6</td></tr>
+      <tr><td>Self-generated poloidal flux · plasma inductance</td><td><b>19.6 Wb</b> · 2.03 µH</td><td>BR-CX-07</td></tr>
+      <tr><td>Solenoid-free ramp · resistive time · flat-top loop voltage</td><td><b>43.4 s</b> · 14.5 s · <b>0 V</b></td><td>BR-CX-07</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Steady state means no transformer</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The compact-ST current-drive problem, quantitatively</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: current diffusion and the steady-state balance</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The neoclassical bootstrap current and the ST geometry</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Methods: the drift-kinetic campaign and the Sauter cross-check</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The current balance</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>First-principles bootstrap: NEO versus Sauter</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The drive mix and a bounded drive bill</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>The solenoid-free ramp, the owed solve, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#bal-cap">The current is drive-dominated</a></li>
+  <li><span class="fn">Figure 2</span><a href="#neo-cap">The bootstrap term, cross-checked</a></li>
+  <li><span class="fn">Figure 3</span><a href="#sens-cap">The open item is bounded</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on
+  the reproduced current balance and its first-principles cross-check. <b>Honest finding</b> = a real, named
+  strengthening item carried openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Closed steady-state current balance
+      <small>Per-surface balance j<sub>‖</sub> = j<sub>bs</sub> + j<sub>cd</sub> integrates to I<sub>p</sub> = I<sub>bs</sub> + I<sub>cd</sub>: 1.50 MA + 8.16 MA = 9.66 MA, no residual carried by induction</small></div>
+    <div class="band"><span class="val">closed</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Current-drive-dominated operating point
+      <small>Bootstrap fraction f<sub>bs</sub> 0.155, so 84.5 % of the current is externally sustained; the q-profile is set by the external deposition, not by bootstrap alignment</small></div>
+    <div class="band"><span class="val">84.5 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The drive bill booked honestly
+      <small>The 8.16 MA residual is booked at 118.5 MW of NBCD, an aggregate efficiency γ<sub>eff</sub> 0.33×10<sup>20</sup> A W<sup>−1</sup> m<sup>−2</sup>, squarely inside the high-energy NBCD envelope</small></div>
+    <div class="band"><span class="val">118.5 MW</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">First-principles bootstrap (NEO versus Sauter)
+      <small>A NEO drift-kinetic solve with the full Fokker–Planck operator gives NEO/Sauter 0.811 / 0.843 / 0.873; NEO sits about 16 % below Sauter, the expected banana-regime reduction</small></div>
+    <div class="band"><span class="val">0.81–0.87</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The ST bootstrap scaling is understood
+      <small>f<sub>bs</sub> ≈ c<sub>bs</sub>√ε β<sub>p</sub>; the large √ε of a spherical tokamak is offset by a low poloidal beta β<sub>p</sub> ≈ 0.25 (Peng–Strickler regime), so the fraction is modest by design</small></div>
+    <div class="band"><span class="val">β<sub>p</sub> 0.25</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A bounded drive bill
+      <small>Across the entire plausible bootstrap-fraction range (0.075 to 0.282) the required drive power moves only between about 101 and 130 MW, within about −15 to +10 % of the booked value</small></div>
+    <div class="band"><span class="val">−15 / +10 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Solenoid-free sustainment and ramp
+      <small>The plasma self-generates 19.6 Wb of poloidal flux (L<sub>p</sub> 2.03 µH) with no central solenoid, and the current-drive-limited ramp reaches flat-top in about 43.4 s with zero flat-top loop voltage</small></div>
+    <div class="band"><span class="val">19.6 Wb</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Full-profile bootstrap-amplitude solve
+      <small>A faithful full-profile drift-kinetic (NEO) confirmation of the bootstrap <em>amplitude</em> with a real equilibrium and flux-surface integration is owed; it moves the drive power within about −15 to +10 %, named openly</small></div>
+    <div class="band"><span class="val">owed</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Steady state means no transformer</h2>
+<p class="lead">An inductively driven tokamak sustains its toroidal plasma current by transformer action: a changing
+  poloidal flux through a central solenoid induces a toroidal loop voltage that drives the current. That flux is
+  finite, so purely inductive operation is inherently pulsed. A breeder whose product is tritium, helium-3 and a
+  steady 14 MeV neutron output cannot be pulsed on the transformer's schedule. It must run continuously, which
+  means the plasma current has to be renewed with no inductive electric field at all. Two mechanisms remain: the
+  plasma's own pressure-driven bootstrap current, and external non-inductive current drive by neutral beams or
+  radio-frequency waves. The bootstrap current is free; the external share costs recirculating power. An honest
+  steady-state design states that cost as a named line rather than assuming it away behind an optimistically high
+  bootstrap fraction.</p>
+
+<p>This paper discharges that obligation for the Kronos Hyperion breeder. It derives the steady-state sustainment
+  problem from the poloidal-flux diffusion equation down to the per-surface current balance, evaluates the free
+  bootstrap share with both a trusted analytic closure and a first-principles drift-kinetic calculation, sizes the
+  external drive mix to the honestly booked residual, and bounds how much the answer depends on the one quantity
+  that is not yet fully pinned, the bootstrap amplitude. Every headline number is a frozen anchor in the Kronos
+  Physics De-Risking Register, carried with its serial identifier, and the one open calculation is named plainly
+  rather than buried. No net-electricity claim is made, and no economic analysis appears in this record; the
+  non-inductive drive power is a physics quantity, the recirculating power the drive consumes.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The compact-ST current-drive problem, quantitatively</h2>
+<p>At the frozen operating point the plasma current is <strong>9.66 MA</strong> at a fusion gain Q =
+  <strong>3.076</strong> and fusion power <strong>85.04 MW</strong> (register serial BR-L1-A7), held in a compact,
+  high-current spherical tokamak of major radius <strong>1.20 m</strong>, aspect ratio <strong>2.5</strong> (inverse
+  aspect ratio ε = 0.40 at the boundary), on-axis field <strong>8.0 T</strong> behind a demountable centrepost at a
+  peak field of <strong>16.84 T</strong>, in a negative-triangularity (δ = −0.30) configuration with no central
+  solenoid. The pressure-driven bootstrap current self-generated by the plasma is
+  I<sub>bs</sub> = <strong>1.50 MA</strong>, a fraction f<sub>bs</sub> = <strong>0.155</strong> of the total (gate
+  BR-L2-A6). The residual, I<sub>cd</sub> = I<sub>p</sub> − I<sub>bs</sub> = <strong>8.16 MA</strong>, must be
+  driven non-inductively.</p>
+
+<p>Because this residual is large, the load-bearing constraint is current-drive power, not bootstrap alignment.
+  With f<sub>bs</sub> only 0.155, the safety-factor profile is set mainly by where the external current is
+  deposited, so bootstrap misalignment is a minor concern here and the real risk the design must retire is the
+  availability and efficiency of the drive. For a compact spherical tokamak the balance has a particular character.
+  The device carries a large plasma current in a small volume at low aspect ratio, which is exactly what makes it
+  an attractive neutron source and breeder platform, and at the same time it fixes the poloidal beta at a modest
+  value. The bootstrap fraction scales as f<sub>bs</sub> ≈ c<sub>bs</sub>√ε β<sub>p</sub>, so it comes out modest
+  despite the large inverse aspect ratio: the large √ε is multiplied by a small β<sub>p</sub> ≈ 0.25. This is the
+  opposite regime from the high-β<sub>p</sub> steady-state reactor concept, in which the bootstrap current supplies
+  70 to 100 percent of the total. The Hyperion breeder is current-drive-dominated, and the design task is to size
+  and shape that drive. The confinement and pressure profile that fix the bootstrap drive are established
+  separately by the negative-triangularity and neoclassical-transport companions.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: current diffusion and the steady-state balance</h2>
+<p>Let ψ be the poloidal flux per radian and ρ a flux-surface label. Faraday's law together with the generalised
+  parallel Ohm's law, carrying the neoclassical resistivity and the non-inductive sources, gives the parallel force
+  balance on the electrons, ⟨<b>E</b>·<b>B</b>⟩ = η<sub>‖,neo</sub> (⟨j<sub>‖</sub>B⟩ − ⟨j<sub>bs</sub>·<b>B</b>⟩ −
+  ⟨j<sub>cd</sub>·<b>B</b>⟩), where ⟨·⟩ is the flux-surface average, ⟨j<sub>‖</sub>B⟩ is the total parallel current,
+  ⟨j<sub>bs</sub>·<b>B</b>⟩ the bootstrap current, and ⟨j<sub>cd</sub>·<b>B</b>⟩ the sum over external drive channels,
+  neutral-beam, electron-cyclotron and lower-hybrid. Writing the inductive field as a time-changing poloidal flux
+  and inserting Ampère's law converts this into the one-dimensional current-diffusion equation, in which a
+  self-adjoint elliptic operator diffuses the current resistively and the non-inductive drive is the source term.
+  The geometric coefficient of that operator is inherited from the Grad–Shafranov equilibrium and, for the strongly
+  shaped negative-triangularity boundary, is supplied by the free-boundary solve of the companion equilibrium
+  paper.</p>
+
+<p>True steady state sets the time derivative of the flux to zero and, with no sustained loop voltage,
+  ⟨<b>E</b>·<b>B</b>⟩ → 0. The force balance then collapses to a purely algebraic condition on every flux surface,
+  <strong>⟨j<sub>‖</sub>B⟩ = ⟨j<sub>bs</sub>·<b>B</b>⟩ + Σ<sub>k</sub> ⟨j<sub>cd,k</sub>·<b>B</b>⟩</strong>: the total
+  current on each surface must be exactly the sum of the local bootstrap current and the locally driven current,
+  with no residual carried by induction. Integrating over the poloidal cross-section gives the global constraint
+  that organises the entire design, I<sub>p</sub> = I<sub>bs</sub> + Σ<sub>k</sub> I<sub>cd,k</sub>, equivalently
+  1 − f<sub>bs</sub> = (1/I<sub>p</sub>) Σ<sub>k</sub> I<sub>cd,k</sub> with f<sub>bs</sub> ≡ I<sub>bs</sub>/I<sub>p</sub>.
+  The smaller 1 − f<sub>bs</sub>, the smaller the external drive bill; but the design does not get to choose
+  f<sub>bs</sub> freely, because it is fixed by the pressure profile and the geometry through the neoclassical
+  physics of the next section.</p>
+
+<p>The external side carries its own figure of merit. An actuator that deposits power to drive current has a local
+  efficiency set, in the Fisch framework, by how efficiently it pushes resonant electrons up in parallel velocity
+  against collisional drag. Converting the local ratio to the engineering quantity a plant budgets, the driven
+  current per unit injected power, gives the conventional figure of merit
+  γ<sub>CD</sub> = n̄<sub>e,20</sub> R<sub>0</sub> I<sub>CD</sub> / P<sub>CD</sub>, which rises with electron
+  temperature and falls with density and effective charge. This is the quantity the current balance budgets against,
+  and it is what sizes the drive power in §8.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The neoclassical bootstrap current and the ST geometry</h2>
+<p>The bootstrap current is the parallel return current carried by passing particles in response to the collisional
+  friction against a trapped-particle population whose banana orbits sample the pressure gradient. In the
+  Sauter–Angioni–Lin-Liu closure, valid at arbitrary collisionality, the flux-surface-averaged bootstrap current is
+  a sum of transport coefficients multiplying the logarithmic gradients of pressure and temperature, with the
+  leading coefficient a rational-polynomial function of the effective trapped fraction and collisionality. In the
+  banana limit the effective trapped fraction approaches its collisionless value, so the bootstrap current grows
+  with the trapped fraction: the large trapped fraction of a spherical tokamak is what makes each unit of poloidal
+  beta produce more bootstrap current.</p>
+
+<p>Two consequences matter for this design. First, at the operating collisionality (ν*<sub>e</sub> ≈
+  <strong>0.012</strong>) the plasma is deep in the banana regime, where the Sauter fit is known to over-predict
+  slightly, which is exactly why the bootstrap term is cross-checked against a first-principles drift-kinetic
+  calculation. Second, the effective trapped fraction is a flux-surface functional of the field strength; for the
+  compact ST at ε = 0.40 at the boundary, evaluated at the local inverse aspect ratio, it reaches
+  f<sub>t</sub> ≈ 0.60 to 0.70 at the mid-radius surfaces, far above a conventional device. The same large trapped
+  fraction reappears with opposite sign in the neutral-beam shielding correction: it suppresses the trapped-electron
+  back-current, so the compact ST is intrinsically favourable for neutral-beam current drive. One geometric feature
+  therefore helps the self-driven current and the beam-driven current at once. Combining the closure with the
+  definition of poloidal beta recovers the compact scaling f<sub>bs</sub> ≈ c<sub>bs</sub>√ε β<sub>p</sub>, which is
+  why the ST value is modest: with ε = 0.40 (√ε ≈ 0.63) and the operating point at f<sub>bs</sub> 0.155, the
+  poloidal beta is β<sub>p</sub> ≈ <strong>0.25</strong>, comfortably inside the Peng–Strickler regime of low
+  poloidal beta.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Methods: the drift-kinetic campaign and the Sauter cross-check</h2>
+<p>Every number in the results is produced by a fixed chain of open, version-pinned solvers, each a frozen anchor
+  in the de-risking register with a serial cited inline and each regenerable from the archived inputs and the
+  figure-generation script deposited with this paper. No result depends on proprietary data. The neoclassical
+  bootstrap current and conductivity are computed with the drift-kinetic code NEO, which solves the first-order
+  drift-kinetic equation with the full linearised Fokker–Planck collision operator; the bootstrap current is the
+  first parallel-velocity moment of the converged first-order distribution. The equilibrium geometry, the metric
+  coefficient of the current-diffusion operator and the flux-surface averages, is supplied by a free-boundary
+  Grad–Shafranov solve for the δ = −0.30 boundary, with real-time reconstruction in the EFIT lineage. The kinetic
+  pressure profile that drives the bootstrap term is set by flux-driven integrated transport with TGYRO and TGLF
+  (register BR-L1-A11, τ<sub>E</sub> ≈ <strong>0.410</strong> s, H<sub>98</sub> ≈ <strong>0.94</strong>) and
+  cross-checked against nonlinear CGYRO turbulence. The Sauter closure is evaluated by the KRONOS_TOOLKIT bootstrap
+  module as a fast surrogate.</p>
+
+<p>The drift-kinetic solve uses a Miller local-equilibrium parameterisation at R<sub>0</sub>/a = 2.5, κ = 2.0,
+  δ = −0.30 with kinetic electrons, expanded spectrally in pitch angle and energy; convergence was confirmed by
+  refinement in those discretizations, so that the reported parallel current is stable to better than the about
+  16 percent NEO/Sauter difference it is used to resolve. Three radial surfaces (r/a = 0.5, 0.6, 0.7), each at its
+  physical collisionality, were run at the frozen configuration. The computationally dominant drift-kinetic and
+  transport calculations ran on a GPU high-performance-computing campaign; the analytic Sauter surrogate, the
+  toolkit current balance, and the inductance and resistive-time reduction were carried on an in-house verification
+  node, so that the expensive first-principles operator and the fast design-space surrogate share one frozen
+  configuration. Every input deck and the derived current-balance quantities are archived under the register
+  serials so that a third party can regenerate the tables and figures; no compute-cost information is part of the
+  public record.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The current balance</h2>
+<p>The result that organises the design is the global balance. Of the <strong>9.66 MA</strong> total, the
+  pressure-driven bootstrap current self-supplies <strong>1.50 MA</strong> (f<sub>bs</sub> = 0.155) and external
+  non-inductive drive supplies the remaining <strong>8.16 MA</strong>. The device is therefore
+  current-drive-dominated: <strong>84.5 percent</strong> of the current is externally sustained. This is the
+  opposite of a high-β<sub>p</sub> steady-state reactor, in which bootstrap alignment is the central problem; here,
+  with f<sub>bs</sub> small, the safety-factor profile is fixed mainly by the external deposition and the
+  load-bearing constraint is drive power.</p>
+
+<figure aria-labelledby="bal-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 210" role="img" id="balfig"
+         aria-label="Steady-state current balance: a small bootstrap segment of 1.50 MA and a large external-drive segment of 8.16 MA sum to the 9.66 MA plasma current.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Steady-state current balance at the frozen operating point</text>
+        <text x="20" y="44" class="lbl">of the 9.66 MA plasma current, 1.50 MA (15.5%) is self-generated bootstrap and 8.16 MA is external non-inductive drive</text>
+        <!-- axis 0..10 MA maps 40..720 (68 px/MA) -->
+        <line x1="40" y1="150" x2="720" y2="150" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="40" y="168">0</text><text x="176" y="168">2</text><text x="312" y="168">4</text>
+          <text x="448" y="168">6</text><text x="584" y="168">8</text><text x="720" y="168">10</text>
+        </g>
+        <text x="380" y="190" text-anchor="middle" class="lbl">toroidal plasma current (MA)</text>
+        <!-- bootstrap 1.50 -> 40..142 ; driven 8.16 -> 142..696 -->
+        <g class="barg" data-gate="BR-L2-A6" data-cond="Self-generated pressure-driven bootstrap current 1.50 MA (fraction 0.155), from the Sauter/toolkit closure and confirmed by NEO.">
+          <rect class="bar-bs" x="40" y="86" width="102" height="34" rx="3"/>
+          <text x="91" y="78" text-anchor="middle" class="lbl" font-size="10.5" fill="var(--plasma)">bootstrap 1.50 MA</text>
+        </g>
+        <g class="barg" data-gate="BR-CX-07" data-cond="External non-inductive current drive 8.16 MA (84.5% of I_p), booked at 118.5 MW of NBCD, aggregate efficiency 0.33e20 A/W/m^2.">
+          <rect class="bar-cd" x="142" y="86" width="554" height="34" rx="3"/>
+          <text x="419" y="108" text-anchor="middle" class="val" font-size="12" fill="#fff">external drive 8.16 MA · 84.5%</text>
+        </g>
+        <!-- total bracket -->
+        <path d="M40 72 H696" stroke="var(--muted)" stroke-width="1" fill="none"/>
+        <text x="368" y="66" text-anchor="middle" class="val" font-size="11">total plasma current 9.66 MA</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="bal-cap"><b>Figure 1. The current is drive-dominated.</b> Of the 9.66 MA plasma current, only
+    1.50 MA (15.5 percent) is self-generated bootstrap; the remaining 8.16 MA is external non-inductive drive,
+    booked at 118.5 MW of neutral-beam current drive. Hover a segment for its gate and conditions. Gates BR-L2-A6,
+    BR-CX-07. <span class="chart-note">Alt text: a horizontal bar with a short bootstrap segment at 1.50 MA and a long external-drive segment to 9.66 MA.</span></figcaption>
+</figure>
+
+<p>The aggregate efficiency the frozen point implies is
+  γ<sub>eff</sub> = n̄<sub>e,20</sub> R<sub>0</sub> I<sub>CD</sub> / P<sub>CD</sub>, with n̄<sub>e,20</sub> = 4.0
+  (line density 4.0×10<sup>20</sup> m<sup>−3</sup>, Greenwald fraction 0.3), R<sub>0</sub> = 1.20 m, the residual
+  8.16 MA supplied by <strong>118.5 MW</strong> of drive, giving
+  γ<sub>eff</sub> = <strong>0.33×10<sup>20</sup></strong> A W<sup>−1</sup> m<sup>−2</sup>. That value sits squarely
+  inside the range delivered by high-energy neutral-beam current drive at conventional aspect ratio, and the ST's
+  reduced trapped-electron shielding works in the design's favour rather than against it. The booked drive power is
+  recirculating power, a physics quantity; it is stated openly because a steady-state design must, and no economic
+  content accompanies it in this record.</p>
+<p><strong>On the gain definition.</strong> Throughout this record, Q = 3.076 is the fusion power over the
+  27.6 MW of heating power that holds the operating temperature; the 118.5 MW of current-drive power that
+  sustains the solenoid-free plasma is booked separately. Counting all absorbed power, the plasma gain is about
+  0.6. The breeder's mission is neutrons and fuel, so this is reported as the cost of current drive, not as a
+  figure of merit.</p>
+
+
+<h2 class="sec" id="s7"><span class="n">7</span> First-principles bootstrap: NEO versus Sauter</h2>
+<p>The bootstrap term is cross-checked from first principles. The NEO drift-kinetic solver, carrying the full
+  linearised Fokker–Planck collision operator, is run at three flux surfaces and compared to the Sauter closure.
+  The two agree in shape and to within about <strong>16 percent</strong> in magnitude, with NEO systematically
+  below Sauter: the NEO/Sauter parallel-current ratio is <strong>0.811 / 0.843 / 0.873</strong> at r/a =
+  0.5 / 0.6 / 0.7. This is the expected physics, not a discrepancy. At the operating collisionality
+  (ν*<sub>e</sub> ≈ 0.012) the plasma is deep in the banana regime, where the Sauter fit is known to over-predict,
+  and a first-principles collision operator recovers the reduction. The physical current densities are modest,
+  j<sub>‖</sub>/B<sub>unit</sub> ≈ 0.34 / 0.45 / 0.59 MA m<sup>−2</sup> (NEO), consistent with the low poloidal
+  beta.</p>
+
+<figure aria-labelledby="neo-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="neofig"
+         aria-label="Bootstrap current density versus normalised radius: NEO drift-kinetic below the Sauter closure at all three surfaces, with the NEO/Sauter ratio labelled.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">First-principles bootstrap: NEO below Sauter in the banana regime</text>
+        <text x="20" y="44" class="lbl">bootstrap current density j‖/B_unit versus radius; NEO (navy) sits below Sauter (gold) by the labelled ratio at each surface</text>
+        <!-- frame: x r/a 0.45..0.75 maps 110..680 ; y 0..0.8 maps 250..70 -->
+        <line x1="110" y1="250" x2="680" y2="250" class="ax"/>
+        <line x1="110" y1="70" x2="110" y2="250" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="110" y="268">0.45</text><text x="205" y="268">0.50</text><text x="395" y="268">0.60</text><text x="585" y="268">0.70</text>
+        </g>
+        <text x="395" y="288" text-anchor="middle" class="lbl">normalised radius r/a</text>
+        <g class="lbl" text-anchor="end"><text x="102" y="250">0</text><text x="102" y="160">0.4</text><text x="102" y="74">0.8</text></g>
+        <!-- map: x(r)=110+(r-0.45)/0.30*570 ; y(j)=250-(j/0.8)*180 -->
+        <!-- r=0.5 x=205 ; r=0.6 x=395 ; r=0.7 x=585 -->
+        <!-- Sauter j=0.42/0.53/0.68 -> y=155.5/130.75/97 ; NEO j=0.34/0.45/0.59 -> y=173.5/148.75/117.25 -->
+        <path class="curve-sauter" d="M205 155 Q395 131 585 97"/>
+        <path class="curve-neo" d="M205 174 Q395 149 585 117"/>
+        <g class="barg" data-gate="BR-L2-A16" data-cond="r/a 0.5: nu*_e ~ 0.009 (banana). NEO 0.34, Sauter 0.42 MA/m^2; NEO/Sauter 0.811.">
+          <circle class="pt-sauter" cx="205" cy="155" r="5"/><circle class="pt-neo" cx="205" cy="174" r="5.2"/>
+          <text x="205" y="196" text-anchor="middle" class="val" font-size="10" fill="var(--plasma)">0.811</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A16" data-cond="r/a 0.6: nu*_e 0.012 (banana, mid-radius anchor). NEO 0.45, Sauter 0.53 MA/m^2; NEO/Sauter 0.843.">
+          <circle class="pt-sauter" cx="395" cy="131" r="5"/><circle class="pt-neo" cx="395" cy="149" r="5.2"/>
+          <text x="395" y="171" text-anchor="middle" class="val" font-size="10" fill="var(--plasma)">0.843</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A16" data-cond="r/a 0.7: nu*_e ~ 0.018 (banana). NEO 0.59, Sauter 0.68 MA/m^2; NEO/Sauter 0.873.">
+          <circle class="pt-sauter" cx="585" cy="97" r="5"/><circle class="pt-neo" cx="585" cy="117" r="5.2"/>
+          <text x="585" y="92" text-anchor="middle" class="val" font-size="10" fill="var(--plasma)">0.873</text>
+        </g>
+        <text x="600" y="150" class="lbl" font-size="10.5" fill="var(--kfe-gold)">Sauter</text>
+        <text x="600" y="128" class="lbl" font-size="10.5" fill="#1e3a6a">NEO</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="neo-cap"><b>Figure 2. The bootstrap term, cross-checked.</b> The bootstrap current density
+    j<sub>‖</sub>/B<sub>unit</sub> versus normalised radius from the NEO drift-kinetic solver (navy) and the Sauter
+    closure (gold), with the NEO/Sauter ratio labelled at each surface. NEO sits about 16 percent below Sauter, the
+    expected low-collisionality reduction in the banana regime (ν*<sub>e</sub> ≈ 0.012), not a numerical
+    disagreement. The unit field is B<sub>unit</sub> ≈ 16 T. Hover a surface for its collisionality and values.
+    Gate BR-L2-A16. <span class="chart-note">Alt text: two rising curves versus radius, NEO below Sauter, annotated with the ratio at r/a 0.5, 0.6 and 0.7.</span></figcaption>
+</figure>
+
+<p>The verification status of every current-sustainment quantity is collected in the ledger below. Each row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search quantities, codes, gates…" aria-label="Search the sustainment ledger">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="derived">derived</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="quantity">Quantity <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="status">Status / note <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="breeder" data-verdict="reproduced" data-quantity="design current, gain" data-value="9.66" data-code="toolkit" data-serial="BR-L1-A7"><td>Design current, gain</td><td>9.66 MA, Q 3.076</td><td>frozen operating point (85.04 MW)</td><td>KRONOS_TOOLKIT</td><td>BR-L1-A7</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-quantity="bootstrap fraction (sauter)" data-value="0.155" data-code="sauter" data-serial="BR-L2-A6"><td>Bootstrap fraction (Sauter)</td><td>f<sub>bs</sub> 0.155 (1.50 MA)</td><td>band 0.164–0.282 (peaked pressure)</td><td>Sauter / toolkit</td><td>BR-L2-A6</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-quantity="bootstrap neo/sauter ratio" data-value="0.84" data-code="neo" data-serial="BR-L2-A16"><td>Bootstrap NEO/Sauter ratio</td><td>0.811 / 0.843 / 0.873</td><td>banana regime, NEO ≈ 16 % below</td><td>NEO (GACODE)</td><td>BR-L2-A16</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="derived" data-quantity="current balance" data-value="9.66" data-code="toolkit" data-serial="BR-CX-07"><td>Current balance</td><td>1.50 + 8.16 = 9.66 MA</td><td>84.5 % current-drive-dominated</td><td>KRONOS_TOOLKIT</td><td>BR-CX-07</td><td><span class="vtag drv">derived</span></td></tr>
+  <tr data-machine="breeder" data-verdict="derived" data-quantity="aggregate drive efficiency" data-value="0.33" data-code="toolkit" data-serial="BR-CX-07"><td>Aggregate drive efficiency</td><td>γ<sub>eff</sub> 0.33×10<sup>20</sup></td><td>118.5 MW booked to NBCD</td><td>KRONOS_TOOLKIT</td><td>BR-CX-07</td><td><span class="vtag drv">derived</span></td></tr>
+  <tr data-machine="breeder" data-verdict="derived" data-quantity="solenoid-free ramp" data-value="43.4" data-code="toolkit" data-serial="BR-CX-07"><td>Solenoid-free ramp</td><td>Ψ<sub>p</sub> 19.6 Wb, τ<sub>ramp</sub> 43.4 s</td><td>zero flat-top loop voltage (τ<sub>R</sub> 14.5 s)</td><td>KRONOS_TOOLKIT</td><td>BR-CX-07</td><td><span class="vtag drv">derived</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-quantity="transport / confinement" data-value="0.410" data-code="tglf" data-serial="BR-L1-A11"><td>Transport / confinement</td><td>τ<sub>E</sub> 0.410 s, H<sub>98</sub> 0.94</td><td>sets the pressure profile driving bootstrap</td><td>TGYRO / TGLF</td><td>BR-L1-A11</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-quantity="bootstrap full-profile amplitude" data-value="0" data-code="neo" data-serial="BR-L2-A16-FP"><td>Bootstrap full-profile amplitude</td><td>full-profile NEO solve</td><td>owed strengthening item</td><td>NEO (GACODE)</td><td>BR-L2-A16-FP</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The sustainment ledger is sortable (click a column) and filterable.
+  Every row is a frozen gate; the serials resolve in the Physics De-Risking Register.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The drive mix and a bounded drive bill</h2>
+<p>The residual 8.16 MA is carried by a mix chosen for efficiency, deposition location and controllability, and
+  each channel comes with a physics gate. Neutral-beam current drive (NBCD) is the on-axis workhorse: a fast ion
+  born well above the critical energy (E<sub>c</sub> ≈ <strong>150</strong> keV for this plasma) drives current
+  efficiently and penetrates at the operating density, and the ST's large trapped fraction reduces the
+  trapped-electron back-current, so a compact ST is intrinsically favourable for NBCD. This is why the frozen
+  design books the whole residual to NBCD as the workhorse. Electron-cyclotron current drive (ECCD) drives current
+  by the Fisch–Boozer mechanism net of the Ohkawa counter-current; its deposition is set by the relativistic
+  resonance, and at B<sub>0</sub> = 8.0 T the fundamental is f<sub>ce</sub> ≈ <strong>224</strong> GHz and the
+  second harmonic near 448 GHz, so ECCD here requires gyrotrons above 200 GHz and its role is precise, steerable
+  profile control and tearing-mode suppression rather than bulk current. Lower-hybrid current drive (LHCD) is the
+  most efficient channel per unit power, driving current by Landau damping on the fast-electron tail, but it must
+  satisfy an accessibility condition on the launched parallel refractive index; at the core parameters this gives
+  n<sub>‖,acc</sub> ≈ <strong>2.1</strong>, which places the lower-hybrid-driven current off-axis. LHCD is
+  therefore booked as an off-axis current-profile actuator, gated by the high field and density, not as a core
+  driver. The full actuator-system optimization of the beam and radio-frequency mix is carried in the companion
+  heating-and-current-drive paper.</p>
+
+<p>The load-bearing question is how sensitive the drive bill is to the one quantity not yet fully pinned, the
+  bootstrap amplitude. At fixed aggregate efficiency the required drive power is
+  P<sub>CD</sub> = n̄<sub>e,20</sub> R<sub>0</sub> I<sub>p</sub> (1 − f<sub>bs</sub>) / γ<sub>eff</sub>. The frozen
+  point sits at f<sub>bs</sub> = 0.155, P<sub>CD</sub> = <strong>118.5 MW</strong>. The two bands that mark the range
+  the bootstrap amplitude might occupy are the crude full-profile NEO estimate on the low side
+  (f<sub>bs</sub> ≈ 0.075 to 0.087) and the peaked-pressure toolkit band on the high side (0.164 to 0.282). Across
+  the entire plausible range the required drive power moves only between about <strong>101</strong> and <strong>130 MW</strong> (118.5 × 0.718/0.845 = 100.7 MW at f<sub>bs</sub> 0.282; 118.5 × 0.925/0.845 = 129.7 MW at 0.075), within about <strong>−15 to +10 percent</strong> of the booked value.</p>
+
+<figure aria-labelledby="sens-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="sensfig"
+         aria-label="Required drive power versus bootstrap fraction: the frozen point at 118.5 MW, and the whole plausible bootstrap-fraction range spanning only about 101 to 130 MW.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">A bounded drive bill: −15% to +10% across the whole range</text>
+        <text x="20" y="44" class="lbl">required non-inductive drive power versus bootstrap fraction at fixed aggregate efficiency; lower bootstrap means higher drive power</text>
+        <!-- frame: x f_bs 0.04..0.31 maps 110..700 ; y P 95..142 MW maps 250..70 -->
+        <line x1="110" y1="250" x2="700" y2="250" class="ax"/>
+        <line x1="110" y1="70" x2="110" y2="250" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="110" y="268">0.04</text><text x="208" y="268">0.10</text><text x="306" y="268">0.15</text><text x="470" y="268">0.23</text><text x="700" y="268">0.31</text>
+        </g>
+        <text x="405" y="288" text-anchor="middle" class="lbl">bootstrap fraction f_bs</text>
+        <g class="lbl" text-anchor="end"><text x="102" y="250">95</text><text x="102" y="160">118</text><text x="102" y="74">142</text></g>
+        <!-- -15/+10% band 100.7..130 MW -> y(100.7)=250-((100.7-95)/47*180)=228.2 ; y(130)=250-((130-95)/47*180)=115.9 -->
+        <rect x="110" y="116" width="590" height="112" fill="#e8edf4" opacity="0.6"/>
+        <text x="690" y="130" text-anchor="end" class="lbl" font-size="10" fill="#6b7686">101–130 MW band</text>
+        <!-- bootstrap-fraction bands: low 0.075..0.087 ; high 0.164..0.282 -->
+        <!-- x(f)=110+(f-0.04)/0.27*590 -> 0.075:186.5 0.087:212.7 0.164:381.0 0.282:638.9 0.155:361.3 -->
+        <rect class="band-lo" x="186" y="70" width="27" height="180"/>
+        <rect class="band-hi" x="381" y="70" width="258" height="180"/>
+        <text x="199" y="66" text-anchor="middle" class="lbl" font-size="9" fill="#6b7686">crude-NEO</text>
+        <text x="510" y="66" text-anchor="middle" class="lbl" font-size="9" fill="var(--plasma)">peaked-pressure band</text>
+        <!-- P linear in f_bs, so a straight guide: f=0.075 P=129.7 (x186.5,y117.1) ; f=0.155 P=118.5 (x361.3,y160.0) ; f=0.282 P=100.7 (x638.9,y228.2) -->
+        <path class="curve-p" d="M186 117 L361 160 L639 228"/>
+        <circle cx="186" cy="117" r="4.5" fill="#1e3a6a"/>
+        <text x="192" y="110" class="lbl" font-size="10">130 MW</text>
+        <circle class="frozen" cx="361" cy="160" r="7"/>
+        <text x="371" y="156" class="val" font-size="11" fill="var(--plasma)">frozen · f_bs 0.155 · 118.5 MW</text>
+        <circle cx="639" cy="228" r="4.5" fill="#1e3a6a"/>
+        <text x="647" y="224" class="lbl" font-size="10">101 MW</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="sens-cap"><b>Figure 3. The open item is bounded.</b> Required non-inductive drive power versus
+    bootstrap fraction at fixed aggregate efficiency. The frozen point (pink) sits at f<sub>bs</sub> 0.155 and
+    118.5 MW. The shaded vertical bands are the two plausible bootstrap-fraction ranges, the crude full-profile NEO
+    low estimate and the peaked-pressure toolkit band; across the whole span the required power stays within about 101 to 130 MW, −15 to +10 percent of the booked value. Because the device is current-drive-dominated, the bootstrap amplitude
+    is a second-order lever on the drive bill, never a first-order threat to sustainment. Gate BR-CX-07.
+    <span class="chart-note">Alt text: a descending curve of drive power against bootstrap fraction, with the frozen point marked and two shaded bands, all inside a 101 to 130 MW horizontal band.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s9"><span class="n">9</span> The solenoid-free ramp, the owed solve, and conclusion</h2>
+<p>Without a central solenoid the poloidal flux that links the plasma current must be self-generated by the driven
+  and bootstrap current rather than supplied inductively. The plasma links Ψ<sub>p</sub> = L<sub>p</sub> I<sub>p</sub>;
+  for the frozen geometry the inductance is L<sub>p</sub> ≈ <strong>2.03</strong> µH, giving a self-generated
+  poloidal flux Ψ<sub>p</sub> ≈ <strong>19.6 Wb</strong>. During ramp-up the current profile relaxes on the
+  resistive redistribution (skin) time, which for this plasma is τ<sub>R</sub> ≈ <strong>14.5</strong> s. Since the
+  current must be built entirely by drive against this diffusion, the solenoid-free ramp to flat-top takes a few
+  resistive times, τ<sub>ramp</sub> ≈ <strong>43.4</strong> s. In flat-top the steady-state balance holds with zero
+  loop voltage, fully non-inductively. The detailed disruption-free ramp and the breakdown-to-flat-top access are
+  treated in the solenoid-free startup companion; here the point is that no inductive volt-seconds are required in
+  steady state.</p>
+
+<p>The honest finding is carried once and plainly. The bootstrap amplitude f<sub>bs</sub> = 0.155 is the
+  Sauter/toolkit value. The first-principles NEO runs confirm the NEO/Sauter ratio (about 0.84 at mid-radius) but
+  were performed at three local surfaces with a flat density profile and with the parallel-current output taken
+  without full flux-surface and geometry correction. A crude three-point profile integral of those local currents
+  gives f<sub>bs</sub> ≈ 0.075 to 0.087, roughly a factor of two below 0.155. This is not a refutation of the Sauter
+  value; the difference is entirely within what the flat-density and geometry approximations of a local run can
+  explain. It does mean the bootstrap amplitude is not yet pinned by a faithful, full-profile drift-kinetic
+  calculation with a real equilibrium and proper flux-surface integration, and that calculation (gate
+  BR-L2-A16-FP) is the registered follow-on. The platform does not hinge on its outcome: the entire plausible
+  amplitude range, from 0.075 to 0.282, maps to a change of only about −15 to +10 percent in the drive power, because the device
+  is current-drive-dominated. The bootstrap magnitude is a lever on the recirculating-power bill, not a condition
+  for sustainment.</p>
+
+<p>A continuously operating compact spherical-tokamak breeder sustains its <strong>9.66 MA</strong> current without
+  a central solenoid by combining a modest, self-generated bootstrap current with a large external non-inductive
+  drive. Starting from the poloidal-flux diffusion equation the problem reduces to the per-surface balance
+  ⟨j<sub>‖</sub>B⟩ = ⟨j<sub>bs</sub>·<b>B</b>⟩ + ⟨j<sub>cd</sub>·<b>B</b>⟩ and its integral
+  I<sub>p</sub> = I<sub>bs</sub> + Σ<sub>k</sub> I<sub>cd,k</sub>. The bootstrap term is evaluated with both the
+  Sauter closure and a first-principles NEO drift-kinetic calculation (NEO/Sauter 0.811 to 0.873, the expected
+  low-collisionality reduction), and the drive is sized: 1.50 MA (f<sub>bs</sub> 0.155) bootstrap and 8.16 MA
+  driven, booked at 118.5 MW of NBCD for an aggregate efficiency 0.33×10<sup>20</sup> A W<sup>−1</sup> m<sup>−2</sup>.
+  Because the device is current-drive-dominated, the one open item, a full-profile confirmation of the bootstrap
+  amplitude, moves the drive power within about −15 to +10 percent and never threatens sustainment. The plasma
+  self-supplies about 19.6 Wb of poloidal flux and reaches flat-top in about 43.4 s with zero loop voltage. Every
+  headline number is a frozen anchor in the Kronos Physics De-Risking Register; the drive bill is stated openly, as
+  a steady-state design must. No economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-017-alpha-fast-product-confinement/fast-ion-and-alpha-particle-confinement-in-a-compact-spherical.html">Fast-Ion and Alpha-Particle Confinement in a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546769" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-016-disruptions-and-runaway-electrons/disruptions-runaway-electron-avalanche-and-electromagnetic-loads.html">Disruptions, Runaway-Electron Avalanche and Electromagnetic Loads in a Compact…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546766" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-015-vertical-stability-at-high-elongation-displacement-grow/vertical-stability-at-high-elongation-displacement-growth-rates.html">Vertical Stability at High Elongation</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546765" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html">Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokam…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546764" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the breeder current-sustainment study at the centre, linking to the breeder platform, the neoclassical-transport paper, the confinement paper, the equilibrium paper, and the register.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="180" y="14" class="lbl">breeder</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">transport</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">confinement</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="268" y="216" class="lbl">equilibrium</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="9" fill="var(--kfe-gold)">sustainment</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder sustainment basis:</b> the steady-state, solenoid-free
+  current-sustainment node of a layered confinement case; its gate serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>), and
+  the closed balance is what lets the breeder platform (<a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><i>Hyperion as a Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a>) run continuously rather than in pulses.</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L1-A7 · frozen operating point</span>
+  <span class="gatechip">BR-L2-A6 · bootstrap fraction</span>
+  <span class="gatechip">BR-L2-A16 · first-principles bootstrap</span>
+  <span class="gatechip">BR-CX-07 · current balance &amp; ramp</span>
+  <span class="gatechip">BR-L1-A11 · transport baseline</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos
+    code family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard
+    community codes. The first-principles bootstrap current comes from NEO (GACODE) with the full linearised
+    Fokker–Planck collision operator; the analytic bootstrap closure from the KRONOS_TOOLKIT Sauter module; the
+    equilibrium metric for the current-diffusion solve from a free-boundary Grad–Shafranov solve; and the pressure
+    profile that drives the bootstrap term from flux-driven integrated transport with TGYRO and TGLF, cross-checked
+    against nonlinear CGYRO. The full-profile drift-kinetic confirmation of the bootstrap amplitude is the named
+    owed step. The computationally dominant drift-kinetic and transport calculations ran on a GPU
+    high-performance-computing campaign; the analytic surrogate and the current-balance reduction were carried on an
+    in-house verification node.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">NEO · GACODE</span>
+    <span class="codechip">Sauter closure</span>
+    <span class="codechip">FreeGS</span>
+    <span class="codechip">TGYRO · TGLF · CGYRO</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546774">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546774">10.5281/zenodo.24546774</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-018_package/</code>: the frozen public anchors, the current balance, the NEO-versus-Sauter
+    bootstrap profile and the drive-power sensitivity as data, the figure scripts, a reproduce notebook, and full
+    provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate
+    serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), NEO
+    (GACODE, first-principles drift-kinetic bootstrap with the full linearised Fokker–Planck operator), the
+    Sauter–Angioni–Lin-Liu closure (fast bootstrap surrogate), FreeGS (free-boundary Grad–Shafranov equilibrium
+    metric), and TGYRO/TGLF with nonlinear CGYRO (the pressure profile). The bootstrap term is cross-checked at
+    three flux surfaces (NEO/Sauter 0.811/0.843/0.873 in the banana regime, ν*<sub>e</sub> ≈ 0.012). The
+    computationally dominant drift-kinetic and transport calculations ran on a GPU high-performance-computing
+    campaign; the analytic surrogate and the current-balance reduction were carried on an in-house verification
+    node, with no hardware model or vendor named. Full provenance, the v1 to v2 changelog, and the reproduction
+    steps are in <code>KFE-018_package/KFE-018_PROVENANCE.md</code> and <code>KFE-018_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546774">10.5281/zenodo.24546774</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_11_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Bootstrap-Aligned Steady-State Current Sustainment Without a
+               Central Solenoid: NBCD, ECCD and LHCD for a Compact
+               Spherical-Tokamak Breeder}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546774},
+  url       = {https://doi.org/10.5281/zenodo.24546774},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Bootstrap-Aligned Steady-State Current Sustainment Without a Central
+      Solenoid: NBCD, ECCD and LHCD for a Compact Spherical-Tokamak Breeder
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546774
+UR  - https://doi.org/10.5281/zenodo.24546774
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Bootstrap-Aligned Steady-State Current Sustainment Without a Central
+  Solenoid: NBCD, ECCD and LHCD for a Compact Spherical-Tokamak Breeder"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546774"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>O. Sauter, C. Angioni, Y. R. Lin-Liu. Neoclassical conductivity and bootstrap current formulas for general axisymmetric equilibria and arbitrary collisionality regime. <i>Phys. Plasmas</i> <b>6</b> 2834 (1999). DOI <a href="https://doi.org/10.1063/1.873240">10.1063/1.873240</a>.</li>
+  <li>O. Sauter, C. Angioni, Y. R. Lin-Liu. Erratum: Neoclassical conductivity and bootstrap current formulas. <i>Phys. Plasmas</i> <b>9</b> 5140 (2002). DOI <a href="https://doi.org/10.1063/1.1517052">10.1063/1.1517052</a>.</li>
+  <li>A. Redl, C. Angioni, E. Belli, O. Sauter. A new set of analytical formulae for the computation of the bootstrap current and the neoclassical conductivity in tokamaks. <i>Phys. Plasmas</i> <b>28</b> 022502 (2021). DOI <a href="https://doi.org/10.1063/5.0012664">10.1063/5.0012664</a>.</li>
+  <li>E. A. Belli, J. Candy. Full linearized Fokker–Planck collisions in neoclassical transport simulations (NEO). <i>Plasma Phys. Control. Fusion</i> <b>54</b> 015015 (2012). DOI <a href="https://doi.org/10.1088/0741-3335/54/1/015015">10.1088/0741-3335/54/1/015015</a>.</li>
+  <li>N. J. Fisch. Theory of current drive in plasmas. <i>Rev. Mod. Phys.</i> <b>59</b> 175 (1987). DOI <a href="https://doi.org/10.1103/RevModPhys.59.175">10.1103/RevModPhys.59.175</a>.</li>
+  <li>Y. R. Lin-Liu, F. L. Hinton. Trapped electron correction to beam driven current in general tokamak equilibria. <i>Phys. Plasmas</i> <b>4</b> 4179 (1997).</li>
+  <li>R. Prater. Heating and current drive by electron cyclotron waves. <i>Phys. Plasmas</i> <b>11</b> 2349 (2004). DOI <a href="https://doi.org/10.1063/1.1690762">10.1063/1.1690762</a>.</li>
+  <li>P. T. Bonoli. Review of recent experimental and modeling progress in the lower hybrid range of frequencies at ITER relevant parameters. <i>Phys. Plasmas</i> <b>21</b> 061508 (2014). DOI <a href="https://doi.org/10.1063/1.4884360">10.1063/1.4884360</a>.</li>
+  <li>C. Gormezano et al. Progress in the ITER Physics Basis, Chapter 6: Steady state operation. <i>Nucl. Fusion</i> <b>47</b> S285 (2007). DOI <a href="https://doi.org/10.1088/0029-5515/47/6/S06">10.1088/0029-5515/47/6/S06</a>.</li>
+  <li>M. Kikuchi. Steady state tokamak reactor based on the bootstrap current. <i>Nucl. Fusion</i> <b>30</b> 265 (1990). DOI <a href="https://doi.org/10.1088/0029-5515/30/2/006">10.1088/0029-5515/30/2/006</a>.</li>
+  <li>Y-K. M. Peng, D. J. Strickler. Features of spherical torus plasmas. <i>Nucl. Fusion</i> <b>26</b> 769 (1986). DOI <a href="https://doi.org/10.1088/0029-5515/26/6/005">10.1088/0029-5515/26/6/005</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+  <li>F. L. Hinton, R. D. Hazeltine. Theory of plasma transport in toroidal confinement systems. <i>Rev. Mod. Phys.</i> <b>48</b> 239 (1976). DOI <a href="https://doi.org/10.1103/RevModPhys.48.239">10.1103/RevModPhys.48.239</a>.</li>
+  <li>L. L. Lao, H. St John, R. D. Stambaugh, A. G. Kellman, W. Pfeiffer. Reconstruction of current profile parameters and plasma shapes in tokamaks (EFIT). <i>Nucl. Fusion</i> <b>25</b> 1611 (1985). DOI <a href="https://doi.org/10.1088/0029-5515/25/11/007">10.1088/0029-5515/25/11/007</a>.</li>
+  <li>J. Candy, E. A. Belli, R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas (CGYRO). <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder: An NBI/ECH/ICRF/LHCD Mix Optimized for Solenoid-Free Sustainment.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546957">10.5281/zenodo.24546957</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>From Breakdown to Flat-Top: Solenoid-Free Startup and Disruption-Free Ramp Access for a Negative-Triangularity Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546783">10.5281/zenodo.24546783</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546774">10.5281/zenodo.24546774</a></li>
+    <li><b>PDF:</b> <a href="bootstrap-aligned-steady-state-current-sustainment-without-a.pdf">bootstrap-aligned-steady-state-current-sustainment-without-a.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-018_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-018_package/KFE-018_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-018_package/scripts/KFE-018_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: Steady-state current balance at the frozen operating point: of the 9</td><td><code>KFE-018_current_balance.csv</code></td><td><code>KFE-018_make_figures.py</code></td></tr>
+<tr><td>Figure 2: First-principles bootstrap current density j_par/B_unit versus normalise</td><td><code>KFE-018_bootstrap_profile.csv</code></td><td><code>KFE-018_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Required drive power versus bootstrap fraction at fixed aggregate effici</td><td><code>KFE-018_power_sensitivity.csv</code></td><td><code>KFE-018_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-012-neoclassical-transport-and-impurity-screening/neoclassical-transport-poloidal-flows-and-impurity-screening-in.html"><div class="t">Neoclassical Transport &amp; Impurity Screening</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><div class="t">Free-Boundary Equilibrium &amp; Ideal-MHD Stability</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><div class="t">Hyperion as a Strategic-Materials Platform</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546774</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.11</dd>
+    <dt>Title</dt><dd>Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546774</b> · supersedes 10.5281/zenodo.22645758</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-018_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546774</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["balfig","neofig"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable sustainment ledger ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

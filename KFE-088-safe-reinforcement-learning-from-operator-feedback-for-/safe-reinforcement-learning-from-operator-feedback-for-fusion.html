@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="08486322804d1ad3">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Reinforcement Learning from Operator Feedback for Fusion Control: Imitation and Policy Exploration Confined to a Control-Barrier-Certified Safe Set, Kronos Fusion Energy</title>
+<meta name="description" content="Reinforcement learning improves a controller by exploring, and on a nuclear fusion plant unconstrained exploration is precisely what must never happen. For the Kronos controller of a compact negative-triangularity spherical-tokamak breeder (I_p 9.66 MA, Q 3.076, P_fus 85.04 MW, triangularity -0.30), the design separates where the policy may act, answered once by a control-barrier-function safe set C = {beta_N &lt;= 3.5} that no exploratory action may leave, from how it improves inside that set, answered by learning from the operators. Over a 100-step closed-loop trace the shielded policy records zero limit crossings against 50 for the unshielded policy, holding the peak on the boundary (3.500 versus 4.200) with the barrier value non-negative throughout (min h +0.000) and a bounded actuation u in [1.061, 1.250] that never reaches the floor. Exploration is bounded by a calibrated posterior H_98 1.007 plus or minus 0.030, learning is continual without forgetting and gated behind a 19/19 verification suite with rollback, and the loop sits inside a Simplex runtime-assurance architecture with an actuator-independent hardware trip beneath it. Cross-cutting. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Safe Reinforcement Learning from Operator Feedback for Fusion Control, Kronos Fusion Energy">
+<meta property="og:description" content="A control-barrier-certified safe set answers where the policy may act; operator feedback answers how it improves inside it. Over a 100-step closed-loop trace the shielded policy records zero limit crossings against 50, holding the boundary at beta_N 3.500 versus 4.200 with forward invariance (min h +0.000) and a bounded actuation that never reaches the floor, all beneath three certified floors.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/KFE-088_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/KFE-088_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Safe Reinforcement Learning from Operator Feedback for Fusion Control: Imitation and Policy Exploration Confined to a Control-Barrier-Certified Safe Set">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546920">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Safe reinforcement learning; Control barrier function; Forward invariance; Imitation learning; Operator feedback; Continual learning; Gated model promotion; Runtime assurance; Simplex architecture; Input-to-state stability; Real-time control; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Safe Reinforcement Learning from Operator Feedback for Fusion Control: Imitation and Policy Exploration Confined to a Control-Barrier-Certified Safe Set",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546920",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m4 0h3m1 0h2m2 0h2m1 0h7m-29 1h1m5 0h1m5 0h1m2 0h3m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m7 0h2m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m4 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h1m2 0h2m1 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h2m2 0h1m1 0h3m-20 1h1m2 0h1m1 0h2m1 0h3m2 0h1m6 0h2m1 0h1m-24 1h2m1 0h3m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m2 0h1m2 0h1m-28 1h2m1 0h1m1 0h1m1 0h2m2 0h3m1 0h4m1 0h2m2 0h3m-28 1h1m1 0h1m2 0h1m4 0h2m1 0h4m2 0h1m2 0h3m1 0h2m-25 1h1m2 0h1m2 0h1m4 0h1m2 0h1m3 0h2m2 0h1m1 0h2m-27 1h1m1 0h2m2 0h5m3 0h2m1 0h1m3 0h1m-23 1h3m1 0h3m1 0h3m4 0h2m4 0h1m1 0h5m-28 1h2m1 0h1m4 0h1m2 0h2m1 0h4m1 0h6m1 0h1m-28 1h3m2 0h2m2 0h3m1 0h2m1 0h2m2 0h2m5 0h1m-27 1h1m2 0h1m4 0h2m3 0h1m2 0h1m2 0h4m1 0h1m2 0h1m-29 1h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h2m2 0h4m3 0h2m-27 1h4m1 0h1m1 0h1m3 0h1m2 0h2m6 0h1m2 0h2m-29 1h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h1m5 0h5m1 0h1m-19 1h1m1 0h1m1 0h2m6 0h1m3 0h1m1 0h3m-29 1h7m3 0h2m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h3m1 0h2m2 0h1m1 0h3m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h4m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h7m-28 1h1m1 0h3m1 0h1m5 0h3m2 0h1m6 0h3m1 0h1m-29 1h1m5 0h1m2 0h3m2 0h1m1 0h2m2 0h1m1 0h2m3 0h1m-28 1h7m1 0h2m1 0h3m1 0h1m1 0h1m1 0h7m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · Autonomous control · Safe reinforcement learning behind a certified safe set</div>
+  <h1 class="cover-title">Safe Reinforcement Learning from Operator Feedback for Fusion Control</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.81</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546920</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · Autonomous control · Safe reinforcement learning behind a certified safe set</div>
+  <h1 class="title">Safe Reinforcement Learning from Operator Feedback for Fusion Control</h1>
+  <p class="claim">Reinforcement learning improves a controller by <em>exploring</em>, and on a nuclear fusion plant unconstrained
+    exploration is precisely what must never happen.
+    <em>This record formalises safe reinforcement learning, and demonstrates its safety shield, for the Kronos controller of a compact
+    negative-triangularity spherical-tokamak breeder. The design separates the two questions safe learning usually
+    conflates. <strong>Where</strong> the policy may act is answered once, by a control-barrier-certified safe set
+    &#119966; = {x : &#946;<sub>N</sub>(x) &#8804; <strong>3.5</strong>} that no exploratory action may leave;
+    <strong>how</strong> it improves inside that set is answered by learning from the operators, imitation of a
+    hash-chained logbook and a twin-scored override reward. The safety guarantee is demonstrated, not asserted: over a
+    reproduced <strong>100</strong>-step closed-loop trace the control-barrier-shielded policy records
+    <strong>zero</strong> limit crossings against <strong>50</strong> for the unshielded policy, holding the peak on the
+    boundary (&#946;<sub>N</sub> = <strong>3.500</strong> versus <strong>4.200</strong>) with the barrier value
+    non-negative throughout (min<sub>k</sub> h = <strong>+0.000</strong>, forward invariance) and a bounded actuation
+    u &#8712; [<strong>1.061</strong>, <strong>1.250</strong>] that never reaches the available floor, so the certificate
+    is not authority-limited. How far the policy may explore is bounded by a calibrated confinement posterior
+    H<sub>98</sub> = <strong>1.007</strong> &#177; <strong>0.030</strong>; learning is continual without forgetting and
+    gated behind a <strong>19/19</strong> verification suite with automatic rollback; and the whole learned loop sits
+    inside a Simplex runtime-assurance architecture with a formally verified baseline and an actuator-independent hardware
+    trip beneath it, so safety is enforced structurally, in three certified floors, and never delegated to the
+    learner.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · Autonomous control</span>
+    <span class="badge breeder">Demonstrated on Breeder (Hyperion)</span>
+    <span class="badge cross">Safe reinforcement learning</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.81</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546920</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645823</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: a control-barrier-function safe set answers where the policy may act, projecting every proposed action into the admissible set so that over a 100-step closed-loop trace the shielded policy holds normalised beta on the certified boundary at 3.500 against 4.200 unshielded with zero limit crossings against 50; operator feedback answers how the policy improves inside that set, by imitation of a hash-chained logbook and a twin-scored override reward bounded by a calibrated posterior; and the whole loop sits beneath three certified floors, a Simplex verified baseline, the control-barrier shield, and an actuator-independent hardware trip, with the learner separated from the plant by a one-way data diode.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) WHERE: the certified safe set -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">WHERE &#183; DECIDED ONCE BY A CERTIFIED SET</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">every action projected into &#119966; = {&#946;<tspan dy="2" font-size="6">N</tspan><tspan dy="-2"> &#8804; 3.5}</tspan></text>
+          <!-- mini trajectory: clamp holds at the boundary, unshielded overshoots -->
+          <line x1="24" y1="70" x2="212" y2="70" class="limline"/>
+          <text x="210" y="66" text-anchor="end" class="lbl" font-size="7" fill="#9aa6b6">limit &#946;<tspan dy="2" font-size="6">N</tspan><tspan dy="-2">=3.5</tspan></text>
+          <path d="M24 150 Q90 108 118 70 Q150 40 212 34" fill="none" stroke="#b8882e" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="200" y="46" text-anchor="end" class="lbl" font-size="7.5" fill="#8a6a1e">unshielded 4.200</text>
+          <path d="M24 150 Q90 108 118 70 L212 70" fill="none" stroke="#1e3a6a" stroke-width="2"/>
+          <circle cx="212" cy="70" r="3.4" fill="var(--plasma)"/>
+          <text x="150" y="92" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">shielded holds 3.500</text>
+          <rect x="24" y="166" width="188" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="183" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">0 crossings vs 50 &#183; min h +0.000</text>
+          <text x="118" y="198" text-anchor="middle" class="lbl" font-size="8">forward invariance by construction</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) HOW: operator feedback -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">HOW &#183; LEARNS FROM THE OPERATORS</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">imitation + twin-scored override reward</text>
+          <!-- logbook to policy -->
+          <rect x="22" y="40" width="74" height="34" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="59" y="55" text-anchor="middle" class="lbl" font-size="7.5">operator</text>
+          <text x="59" y="66" text-anchor="middle" class="lbl" font-size="7.5">logbook</text>
+          <rect x="136" y="40" width="74" height="34" rx="5" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="173" y="55" text-anchor="middle" class="val" font-size="7.5" fill="#9b2f6e">policy</text>
+          <text x="173" y="66" text-anchor="middle" class="lbl" font-size="7.5">&#960;<tspan dy="2" font-size="6">&#952;</tspan></text>
+          <path d="M96 57 H136" stroke="var(--kfe-gold)" stroke-width="1.6"/><path d="M136 57 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+          <text x="116" y="104" text-anchor="middle" class="lbl" font-size="7.5">override replayed on the digital twin</text>
+          <text x="116" y="118" text-anchor="middle" class="lbl" font-size="7.5">r = V<tspan dy="2" font-size="6">twin</tspan><tspan dy="-2">(op) &#8722; V</tspan><tspan dy="2" font-size="6">twin</tspan><tspan dy="-2">(ctrl)</tspan></text>
+          <rect x="18" y="156" width="196" height="48" rx="6" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="116" y="174" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">exploration bounded by H<tspan dy="2" font-size="7">98</tspan><tspan dy="-2"> = 1.007 &#177; 0.030</tspan></text>
+          <text x="116" y="193" text-anchor="middle" class="lbl" font-size="8">continual, no forgetting &#183; gated 19/19</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) DEFENSE IN DEPTH -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">DEFENSE &#183; THREE CERTIFIED FLOORS</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5" textLength="224.0" lengthAdjust="spacingAndGlyphs">safety enforced structurally, not by the learner</text>
+          <rect x="26" y="36" width="188" height="26" rx="5" fill="#f1ecf6" stroke="#ddd2e6"/>
+          <text x="120" y="53" text-anchor="middle" class="val" font-size="8.5" fill="#5a4a7a">Simplex verified baseline</text>
+          <path d="M120 62 V72" stroke="#9aa6b6" stroke-width="1.4"/><path d="M120 72 l-4 -8 8 0 z" fill="#9aa6b6"/>
+          <rect x="26" y="74" width="188" height="26" rx="5" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="120" y="91" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">control-barrier QP shield</text>
+          <path d="M120 100 V110" stroke="#9aa6b6" stroke-width="1.4"/><path d="M120 110 l-4 -8 8 0 z" fill="#9aa6b6"/>
+          <rect x="26" y="112" width="188" height="26" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="120" y="129" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">FPGA hardware trip &#183; zero AI</text>
+          <rect x="26" y="152" width="188" height="52" rx="6" fill="#f7efdb" stroke="#b8882e"/>
+          <text x="120" y="170" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">learner in IT &#183; shield in OT</text>
+          <text x="120" y="184" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">one-way data diode</text>
+          <text x="120" y="197" text-anchor="middle" class="lbl" font-size="7.5" fill="#8a6a1e">recommends, cannot actuate out of &#119966;</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> Safe reinforcement learning in three parts. <b>Where</b>: a
+    control-barrier-function safe set &#119966; = {&#946;<sub>N</sub> &#8804; 3.5} answers once where the policy may act;
+    every proposed action is projected into the admissible set, so over a 100-step closed-loop trace the shielded
+    policy holds the peak on the boundary at <b>3.500</b> against <b>4.200</b> unshielded, with the barrier value
+    non-negative throughout (min<sub>k</sub> h = <b>+0.000</b>) and <b>0</b> crossings against <b>50</b>. <b>How</b>: the
+    policy improves inside the set from the operators, imitation of a hash-chained logbook and a twin-scored override
+    reward, with exploration bounded by a calibrated posterior H<sub>98</sub> = <b>1.007</b> &#177; <b>0.030</b>,
+    continual learning without forgetting, and gated promotion behind a <b>19/19</b> verification suite. <b>Defense in
+    depth</b>: a Simplex verified baseline, the control-barrier shield, and an actuator-independent hardware trip form
+    three certified floors, with the learner separated from the plant by a one-way data diode so that a compromised or
+    mistrained policy can recommend an action but cannot actuate outside the safe set.
+    <span class="chart-note">Alt text: a three-panel diagram. A certified-set panel with a clamped trajectory held on a
+    dashed limit at normalised beta 3.5 while an unshielded trajectory overshoots to 4.200, annotated zero crossings
+    against 50 and minimum barrier value plus 0.000. An operator-feedback panel with a logbook feeding a policy and an
+    override reward replayed on the digital twin, bounded by a confinement posterior 1.007 plus or minus 0.030. A
+    defense-in-depth panel stacking a Simplex baseline, a control-barrier shield and an FPGA hardware trip, with the
+    learner in the IT domain joined to the OT domain by a one-way data diode.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">Reinforcement learning is how a machine teaches itself to do a job better: it
+    tries things, sees what works, and adjusts. That is exactly why it is dangerous on a fusion plant. The way it gets
+    better is by trying things it has not tried before, and on a nuclear machine the wrong thing to try, pushing the
+    plasma pressure past the point where it stays stable, is not a mistake you learn from over many attempts. It risks a
+    disruption. The usual promise of reinforcement learning, let it explore and it will find a better controller than
+    any a person designed, runs straight into the one rule a power plant cannot bend: never cross the line. This record
+    resolves that tension by splitting the problem in two. The first question, where is the policy allowed to act, is
+    settled once and for all by a mathematical fence called a control barrier: a filter sits between the learned
+    controller and the machine and, at every single step, nudges whatever the controller proposes back inside the safe
+    region before it reaches the plant. Because the fence is a property of the filter and not of the learner, no amount of
+    bad learning, and no exploratory gamble, can get an unsafe command through. The second question, how should the
+    policy improve, is answered by the people who run the plant. Every operator action is recorded in a tamper-evident
+    logbook, and every time an operator overrides the controller that override is replayed against a fast digital copy of
+    the machine to score whether it actually helped. The controller learns from those judgments, along the paths real
+    operators actually use, rather than wandering off on its own. The result is demonstrated, not promised: in a
+    hundred-step test the fenced controller crossed the safety limit zero times while an unfenced one crossed it fifty
+    times, and the fenced controller held the plasma exactly on the boundary without ever demanding more actuation than
+    the machine had to give. Three independent safety layers stand underneath, ending in a piece of hardware with no
+    software in it at all, so the learned part is never the last line of defense. The honest limits are stated plainly:
+    the operator feedback is so far rehearsed against a simulated operator rather than a live logbook, the demonstration
+    is on a reduced one-dimensional model of the pressure limit rather than the full machine, and the stronger guarantee
+    that the plant also recovers gracefully after a disturbance is stated as a requirement a model must meet before
+    promotion, not yet a property shown running.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / fusion gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>KX-L1-A13 · KX-L1-A14</td></tr>
+      <tr><td>Major / minor radius · aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> · A = <b>2.5</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Elongation / triangularity · on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> · B<sub>0</sub> = <b>8 T</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Normalised beta at the design point</td><td>&#946;<sub>N</sub> = <b>1.532</b> (deep inside &#119966;)</td><td>KX-L1-A13</td></tr>
+      <tr><td>Certified normalised-beta ceiling (safe set)</td><td>&#946;<sub>N</sub><sup>max</sup> = <b>3.5</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Peak &#946;<sub>N</sub>: shielded / unshielded</td><td><b>3.500</b> / <b>4.200</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Minimum barrier value: shielded / unshielded</td><td><b>+0.000</b> / <b>&#8722;0.700</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Limit crossings over 100 steps: shielded / unshielded</td><td><b>0</b> / <b>50</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Realised clamp actuation band / available floor</td><td>u &#8712; [<b>1.061</b>, <b>1.250</b>] / u<sub>min</sub> = <b>0.5</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Confinement posterior (exploration bound)</td><td>H<sub>98</sub> = <b>1.007</b> &#177; <b>0.030</b> (ESS <b>26</b> of <b>120</b>)</td><td>KX-L1-A14</td></tr>
+      <tr><td>Surrogate BO: design anchor / best-so-far gain</td><td>Q <b>3.076</b> reproduced / <b>8.316</b> (bound-limited)</td><td>KX-L1-A14</td></tr>
+      <tr><td>Formal verification suite cleared</td><td><b>19/19</b> anchors within tolerance</td><td>KX-L1-A6</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The design point is the
+    frozen negative-triangularity configuration of the companion equilibrium and stability case, at which the controller
+    holds a gain Q = 3.076 and fusion power P<sub>fus</sub> = 85.04 MW deep inside the certified safe set
+    (&#946;<sub>N</sub> = 1.532 against the ceiling 3.5). The centrepost at 16.84 T is the breeder magnet; the burner plug
+    coil at 26.49 T is a wholly separate magnet of the distinct burner product. The breeder (Hyperion) has a fuel mission
+    and makes no net-electricity claim; the safe-learning design is a cross-cutting control method demonstrated here on
+    the breeder pressure limit.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Reinforcement learning meets a machine that cannot be experimented on</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Learning from the people who run the plant, previous work, and the gap</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations and the formal problem</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The safe-learning cluster</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Runtime assurance: a Simplex fallback beneath the shield</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Computational methodology and the GPU-HPC campaign</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Results: exploration confined to the certified set</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Acceptance criteria as inequalities</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Discussion, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#fig1-cap">Defense in depth (schematic)</a></li>
+  <li><span class="fn">Figure 2</span><a href="#bocurve-cap">Best-so-far gain over the surrogate optimisation campaign</a></li>
+  <li><span class="fn">Figure 3</span><a href="#abcfunnel-cap">The calibration is sharp: a broad prior collapses under a physical gate</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig2-cap">Safe exploration confined to the certified set</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig3-cap">Cumulative limit crossings</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig4-cap">Bounded, non-saturating authority</a></li>
+  <li><span class="fn">Figure 7</span><a href="#fig5-cap">Calibrated bound on exploration</a></li>
+  <li><span class="fn">Figure 8</span><a href="#fig6-cap">Continual learning and maturity-gated authority (schematic)</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, independently reproduced closed-loop campaign, or realised in hardware / architecture. <b>Honest finding</b> =
+  a real, named assumption or acceptance-gated prerequisite carried openly, not a completed demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Exploration is confined to the certified set by construction
+      <small>Over a 100-step closed-loop trace the control-barrier-shielded policy holds the peak normalised beta on the certified boundary (3.500) against 4.200 for the unshielded policy, and records zero limit crossings against 50, because every executed action is the projection of the policy's action onto the admissible set. Safety is a property of the filter, not of the learner (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">&#946;<sub>N</sub> 3.500 vs 4.200 · 0 vs 50 crossings</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Forward invariance, verified step by step
+      <small>The barrier value h = 3.5 minus beta_N stays non-negative for every step of the shielded loop, with a minimum of exactly +0.000: the state is held on the boundary of the safe set but never outside it. This is the discrete-time barrier certificate h(x_k+1) at least (1 minus alpha) h(x_k) made visible, forward invariance rather than rare compliance (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">min<sub>k</sub> h = +0.000 over 100 steps</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The authority the certificate demands is available
+      <small>The realised clamp actuation stays within u in [1.061, 1.250] and never reaches the available floor u_min = 0.5, so the shield holds the boundary with actuation to spare and the forward-invariance certificate is not authority-limited on this sequence. A certificate that demanded unavailable actuation would be vacuous; this one does not (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">u &#8712; [1.061, 1.250] · floor 0.5 untouched</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The learner cannot actuate outside the safe set, by architecture
+      <small>The quadratic-program projection executes the admissible action whatever the policy proposes, and a zero-trust layering runs the learner in the IT domain and the shield in the operational-technology domain, joined only by a one-way data diode. A compromised or mistrained learner can recommend an action but has no downward software path to an actuator; where is decided once, in hardware as well as in the mathematics</small></div>
+    <div class="band"><span class="val">QP projection · data diode · OT isolation</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Imitation gives a competent start without exploring from scratch
+      <small>The policy is pre-trained by behavioural cloning to reproduce logged operator actions drawn from a hash-chained digital operator logbook, inheriting a competent starting point rather than exploring from a blank slate. Exploring from scratch on a fusion plant is doubly wrong: it is unsafe, and it wastes the single most valuable data source an operating plant has (SH-063)</small></div>
+    <div class="band"><span class="val">behavioural cloning on a hash-chained logbook</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Operator overrides become physically scored lessons
+      <small>When an operator overrides the controller, the tuple is a labelled preference. Rather than trusting the preference alone, the override is replayed on the digital twin to score its physical effect, yielding a reward grounded in physics, and the learning objective improves on a held-out override set while every proposed action stays inside the admissible set. Learning from feedback and staying inside the envelope are, by construction, the same acceptance criterion (SH-050)</small></div>
+    <div class="band"><span class="val">twin-replayed override reward inside &#119966;</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Queries are chosen for information, not at random
+      <small>An active-learning experiment designer selects which states to query to maximise the expected information gain between the query outcome and the model parameters, so posterior-entropy reduction, not a variance heuristic alone, picks the next experiment. The designer beats random selection and is grounded in the 200-evaluation surrogate Bayesian-optimisation campaign (SH-052)</small></div>
+    <div class="band"><span class="val">information gain &gt; random selection</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The exploration radius is bounded by a calibrated posterior
+      <small>An approximate-Bayesian-computation calibration over the surrogate Bayesian-optimisation campaign returns a confinement posterior H_98 = 1.007 plus or minus 0.030 (effective sample size 26 of 120), recovering H_98 about 1. That tight, well-centred posterior is the quantitative license the safety layer reads to decide how far the learned policy may extrapolate before its authority is throttled (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">H<sub>98</sub> = 1.007 &#177; 0.030 bounds exploration</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Updates do not erase validated competence
+      <small>An update must not cost previously validated competence. An elastic-weight-consolidation penalty, scaled by the Fisher information of each parameter, regularises the update toward the last validated model, and the acceptance test is that the updated policy shows no regression on the frozen validated benchmark. Learning is continual, not a sequence of forgettings (SH-053)</small></div>
+    <div class="band"><span class="val">no regression on the validated benchmark</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Only verified models earn authority
+      <small>A trained model is promoted to any control authority only if it clears the formal verification suite; otherwise it is rolled back automatically. Runtime authority is capped by the verification maturity, the scored fraction of the 19/19 suite a model clears, so the learned policy, however competent, never earns authority it has not verified, and never acts outside the filter (SH-054, KX-L1-A6)</small></div>
+    <div class="band"><span class="val">promote iff 19/19 · automatic rollback</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Three certified floors, none delegated to the learner
+      <small>The control-barrier shield is one certified floor. Beneath it a Simplex runtime-assurance wrapper lets a formally verified baseline reclaim authority near the boundary, with a tamper-evident signed-ledger record of every takeover; beneath both software floors an actuator-independent FPGA hardware trip fires the quench dump on a microsecond-deterministic path with zero learned components. Safety is enforced structurally, in three floors, and never delegated to the learner</small></div>
+    <div class="band"><span class="val">CBF shield · Simplex baseline · hardware trip</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: the override reward is twin-synthetic for now
+      <small>One honest gate remains. The override reward is at present shaped from twin-synthetic operator corrections; grounding it in the accumulating live operator logbook is the one confirming step, and it is the natural first use of operating experience as it accrues. The safety shield that makes exploration safe to run, and the floors beneath it, are demonstrated in simulation or specified for hardware now, independent of this step</small></div>
+    <div class="band"><span class="val">live-logbook grounding is the confirming step</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A reduced, one-dimensional demonstration
+      <small>The demonstrated normalised-beta dynamics are a one-dimensional, design-point-anchored surrogate. The forward-invariance certificate is proven at that reduced level over 100 explicit-Euler steps; its extension to the full coupled equilibrium-transport plant is the subject of the companion reference-governor MPC and four-twin architecture, and does not bear on the demonstrated reduced-level guarantee</small></div>
+    <div class="band"><span class="val">1-D design-point-anchored &#946;<sub>N</sub> surrogate</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The ISS certificate is a promotion prerequisite, not a runtime guarantee yet
+      <small>Beyond per-step feasibility the design states a closed-loop input-to-state-stability certificate, a learned Lyapunov function co-verified with the policy, so that the plant not only never leaves the safe set but provably returns toward its setpoint after a disturbance. It is stated as a promotion prerequisite and is to be verified at the reduced level; unlike forward invariance, it is not among the runtime properties demonstrated here</small></div>
+    <div class="band"><span class="val">ISS stated, a promotion gate not a runtime claim</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Reinforcement learning meets a machine that cannot be experimented on</h2>
+<p class="lead">Deep reinforcement learning has already produced tokamak controllers that outperform hand-designed ones on
+  real hardware. A learned magnetic-control policy shaped and stabilised plasmas on a research tokamak directly from a
+  reward specification, and a learned actuator policy avoided tearing instabilities on a large diverted device. These are
+  decisive evidence that reinforcement learning can express control strategies a model-predictive controller's hand-chosen
+  cost cannot. They also expose the central obstacle to using reinforcement learning on a nuclear fusion plant:
+  the method is powerful <em>because</em> it explores, and exploration is exactly what a nuclear machine cannot allow off
+  the leash.</p>
+
+<p>An exploratory action that pushes the normalised beta &#946;<sub>N</sub> past its stability limit does not incur a
+  numerical penalty to be learned from over many episodes. It risks a disruption. The safe-reinforcement-learning
+  literature offers three broad answers to this tension: shape a soft constraint cost into the objective and hope the
+  learned policy respects it; <em>shield</em> the policy with a correct-by-construction filter that overrides unsafe
+  actions; or certify a safe set with a control barrier function and project every action into it. Only the last two
+  provide a guarantee that holds <em>during</em> learning, not merely in expectation at convergence. This record takes the
+  barrier route and composes it with an operator-feedback learning signal for the Kronos controller of a compact
+  negative-triangularity spherical-tokamak breeder, whose design point holds I<sub>p</sub> = <strong>9.66 MA</strong>,
+  Q = <strong>3.076</strong> and P<sub>fus</sub> = <strong>85.04 MW</strong> at a normalised beta
+  &#946;<sub>N</sub> = <strong>1.532</strong>, deep inside a certified safe set whose ceiling is the pressure-limited
+  stability boundary &#946;<sub>N</sub><sup>max</sup> = <strong>3.5</strong>. Hyperion is a breeder with a fuel mission and
+  no net-electricity claim; the safe-learning design is a cross-cutting control method, and the breeder pressure limit is
+  where it is demonstrated.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Learning from the people who run the plant, previous work, and the gap</h2>
+<p>The second question a safe-learning design must answer is what the learning signal is. Exploring from a blank slate on
+  a fusion plant is doubly wrong: it is unsafe, and it wastes the single most valuable data source an operating plant has,
+  the judgment of the operators. Learning from human feedback, imitation of demonstrated actions and a reward inferred
+  from human preferences or corrections, turns that judgment into a training signal. On a fusion controller the natural
+  instantiation is the digital operator logbook: every operator action is captured, and every override of the controller
+  is a labelled preference that can be replayed against the digital twin to score its physical effect. The policy then
+  improves along the trajectories real operators actually use, which is where its competence is most valuable, rather than
+  along whatever an unconstrained explorer stumbles into.</p>
+
+<p>Prior learned tokamak controllers achieved their guarantees, where they had them, by careful reward design and
+  extensive in-simulation training; the safety argument was empirical, the policy did not misbehave in testing. That is a
+  weaker claim than forward invariance. The enabling primitives for the stronger claim are mature. Control barrier
+  functions convert a geometric invariance condition into a per-step linear inequality a filter can enforce online;
+  shielding overrides unsafe actions by construction; Simplex runtime assurance lets a verified baseline reclaim authority
+  from a high-performance controller; and neural Lyapunov methods learn a stability certificate jointly with the policy.
+  What is missing for a compact nuclear spherical tokamak is a single design that decouples the safety guarantee from the
+  learning progress, a control-barrier-certified safe set that answers <em>where</em> the policy may act and an
+  operator-feedback signal that answers <em>how</em> it improves inside that set, with every quantitative claim traced to
+  a frozen, independently reproduced anchor. This record contributes that design, and sits inside the broader Kronos
+  control programme: the certified control-barrier safety filter it uses as its innermost floor, the maturity-to-authority
+  binding that caps its runtime authority, the reference-governor model-predictive controller that runs inside the same
+  safe set, the calibrated-uncertainty and abstention layer that bounds its exploration, the signed-ledger
+  runtime-assurance layer that hosts the Simplex fallback and the hardware trip, the cross-machine transfer that seeds the
+  policy, the human-machine layer and operator logbook that supply its feedback, the gated-promotion backbone that governs
+  its releases, and the Bayesian optimal-experimental-design engine that is its active-learning designer. Every
+  quantitative claim traces to a frozen anchor in the Kronos Physics De-Risking Register, cited inline by its serial (for
+  example KX-L1-A13) so each number is auditable.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations and the formal problem</h2>
+<p>The design separates <em>where</em> the policy may act from <em>how</em> it improves, and states both as explicit
+  equations.</p>
+
+<p><strong>Reduced plant and the certified safe set.</strong> Let <b>x</b> collect the control-relevant plasma state
+  (normalised beta and the slow variables that drive it) and u the normalised actuation gain. At the frozen design point
+  the closed loop is governed by a reduced linear state-space plant integrated by the controller at a fixed period with an
+  explicit-Euler discretisation,
+  <span class="boxeq"><b>x</b><sub>k+1</sub> = <b>x</b><sub>k</sub> + &#916;t (<b>A</b><b>x</b><sub>k</sub> + <b>B</b>u<sub>k</sub>) &#8801; <b>A</b><sub>d</sub><b>x</b><sub>k</sub> + <b>B</b><sub>d</sub>u<sub>k</sub>.</span>
+  The engineering and physics constraints define a feasible operating window; the binding one for pressure-limited
+  stability is the normalised-beta ceiling. We encode it as a scalar safety function and the associated certified safe
+  set,
+  <span class="boxeq">h(<b>x</b>) = &#946;<sub>N</sub><sup>max</sup> &#8722; &#946;<sub>N</sub>(<b>x</b>), &#160;&#160; &#119966; = {<b>x</b> : h(<b>x</b>) &#8805; 0} = {<b>x</b> : &#946;<sub>N</sub>(<b>x</b>) &#8804; 3.5},</span>
+  with &#946;<sub>N</sub><sup>max</sup> = <strong>3.5</strong> the certified limit and the no-wall and resistive-wall
+  ceilings lying above it. The design point sits deep inside &#119966; at &#946;<sub>N</sub> = <strong>1.532</strong>; the
+  control problem is to keep the state in &#119966; under disturbances, and under exploratory actions, that would otherwise
+  drive it out. A set is forward invariant if a trajectory that starts inside it stays inside it for all time; by the
+  Nagumo condition this holds exactly when the vector field points into &#119966; on its boundary, and the control-barrier
+  construction turns that geometric condition into a per-step linear inequality on u.</p>
+
+<p><strong>The hard constraint.</strong> Safe learning is naturally posed as a constrained Markov decision process, with a
+  non-negative constraint cost that fires on limit violation. The classical formulation requires only that the
+  <em>expected</em> cost stay under a budget, which is too weak for a nuclear plant: an expected-cost budget permits
+  occasional catastrophic excursions. We therefore replace the budget by the far stronger almost-sure state constraint
+  <span class="boxeq">Pr[<b>x</b><sub>t</sub> &#8712; &#119966; for all t] = 1,</span>
+  and we discharge it not by the learner but by a certified filter that sits between the policy and the plant. This is the
+  design decision that makes reinforcement learning admissible here: learning is free to be imperfect; safety is not
+  delegated to it.</p>
+
+<p><strong>The control-barrier-function safety filter.</strong> Writing the control-affine form of the plant as
+  <b>&#7819;</b> = f(<b>x</b>) + g(<b>x</b>)u, the function h is a zeroing control barrier function if there is an extended
+  class-&#119974; function &#945; with sup<sub>u</sub> [L<sub>f</sub>h + L<sub>g</sub>h&#183;u] &#8805; &#8722;&#945;(h(<b>x</b>)),
+  where L<sub>f</sub>h and L<sub>g</sub>h are Lie derivatives and the actuator box is
+  &#119984; = [u<sub>min</sub>, u<sub>max</sub>]. This defines, at each state, the admissible set &#119974;<sub>cbf</sub>(<b>x</b>)
+  of inputs that keep the barrier from decreasing too fast. By the forward-invariance theorem, if h is a control barrier
+  function and the feedback keeps u in &#119974;<sub>cbf</sub>, then &#119966; is forward invariant for the closed loop. We
+  let the learned policy &#960;<sub>&#952;</sub> propose an action and <em>project</em> it onto &#119974;<sub>cbf</sub>,
+  changing it as little as possible, through the quadratic program
+  <span class="boxeq">&#928;<sub>&#119966;</sub>(&#960;<sub>&#952;</sub>(<b>x</b>)) = arg min<sub>u</sub> &#189;&#8201;&#8214;u &#8722; &#960;<sub>&#952;</sub>(<b>x</b>)&#8214;<sup>2</sup> &#160; s.t. &#160; L<sub>f</sub>h + L<sub>g</sub>h&#183;u &#8805; &#8722;&#945;(h), &#160; u<sub>min</sub> &#8804; u &#8804; u<sub>max</sub>.</span>
+  Because this is a strictly convex program with one half-space and a box, its solution is unique and, in the scalar
+  reduction used for the &#946;<sub>N</sub> limit, has the closed form of an interval clamp. The executed action is always
+  u<sub>k</sub> = &#928;<sub>&#119966;</sub>(&#960;<sub>&#952;</sub>(<b>x</b><sub>k</sub>)), so no policy parameter, and no
+  exploratory perturbation, can produce an executed action outside &#119974;<sub>cbf</sub>. Safety is a property of the
+  filter, not of the learner, the formal content of <em>where is decided once</em>. At the controller period the barrier
+  is enforced in the exponential discrete-time form
+  <span class="boxeq">h(<b>x</b><sub>k+1</sub>) &#8722; h(<b>x</b><sub>k</sub>) &#8805; &#8722;&#945;&#8201;h(<b>x</b><sub>k</sub>), &#160; 0 &lt; &#945; &#8804; 1 &#160;&#8658;&#160; h(<b>x</b><sub>k+1</sub>) &#8805; (1 &#8722; &#945;)&#8201;h(<b>x</b><sub>k</sub>),</span>
+  so that h<sub>0</sub> &#8805; 0 implies h<sub>k</sub> &#8805; 0 for all k by induction: forward invariance is a one-line
+  inductive consequence of a per-step linear constraint, and the reproduced result of &#167;7 verifies exactly this
+  inequality over 100 steps.</p>
+
+<p><strong>Beyond per-step feasibility: a closed-loop ISS certificate.</strong> The barrier condition certifies that the
+  state never <em>leaves</em> &#119966;; it does not by itself certify that the closed loop <em>returns</em> toward its
+  setpoint after a bounded disturbance. The design adds that second, stronger property as an explicit target:
+  input-to-state stability. Writing <b>e</b> for the tracking error under the shielded feedback and <b>d</b> for a bounded
+  disturbance, we seek a continuously differentiable Lyapunov function V with class-&#119974;<sub>&#8734;</sub> bounds and
+  <span class="boxeq">&#7819;<sub>V</sub> = V&#775;(<b>e</b>) &#8804; &#8722;&#945;<sub>3</sub>(&#8214;<b>e</b>&#8214;) + &#947;(&#8214;<b>d</b>&#8214;),</span>
+  whose satisfaction implies that disturbances decay and their residual effect is bounded by their size. Rather than
+  hand-design V, we <em>learn</em> it jointly with the policy as a neural Lyapunov function trained under a
+  learner-falsifier loop that searches for counterexamples and terminates only when a formal check finds none, and we
+  admit the policy for elevated authority only if a certificate is found on &#119966;. Forward invariance and the ISS
+  certificate are complementary: the first guarantees the hard limit is never crossed for <em>any</em> &#952;; the second
+  guarantees graceful, verifiable recovery of the setpoint, and is a promotion prerequisite rather than a runtime
+  guarantee. This is the quantitative content of <em>it bends, it does not trip</em>.</p>
+
+<p><strong>The learning signal: imitation and operator overrides.</strong> Inside &#119966; the policy improves from the
+  operators. The digital operator logbook records, hash-chained for integrity, a dataset of demonstrated actions and a
+  stream of override events. The policy is pre-trained by behavioural cloning to reproduce logged operator actions,
+  inheriting a competent starting point rather than exploring from scratch. When an operator overrides the controller, the
+  override is replayed on the digital twin to score its physical effect, yielding a reward grounded in physics,
+  <span class="boxeq">r<sub>ovr</sub>(<b>x</b>) = V<sub>twin</sub>(<b>x</b>; u<sup>op</sup>) &#8722; V<sub>twin</sub>(<b>x</b>; u<sup>ctrl</sup>),</span>
+  the twin-evaluated return under the operator action minus that under the controller action. The overall objective
+  couples return, imitation and the shield, and the projection &#928;<sub>&#119966;</sub> appears <em>inside</em> the
+  expectation, so the value the learner optimises is the value of the <em>shielded</em> action: exploration and
+  exploitation both happen only over the safe set. The cross-machine objective is defined precisely as improving on a
+  held-out override set while staying inside the validated envelope, so learning from feedback and staying inside the
+  envelope are, by construction, the same acceptance criterion.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The safe-learning cluster</h2>
+<p>Three further mechanisms keep the update informative, stable and reversible without ever bypassing the safety filter
+  (Table 1).</p>
+
+<p><strong>Active-learning experiment designer (SH-052).</strong> Which states to query is chosen to maximise expected
+  information gain rather than at random. With a Gaussian-process surrogate of the objective, the design maximises the
+  mutual information between the query outcome and the model parameters, so that expected posterior-entropy reduction, not
+  a variance heuristic alone, selects the next experiment. This designer is grounded in the surrogate-accelerated
+  Bayesian-optimisation campaign (anchor KX-L1-A14) whose 200-evaluation loop also returns the calibrated confinement
+  posterior that bounds how far the policy may explore.</p>
+
+<p><strong>Continual learning without forgetting (SH-053).</strong> An update must not cost previously validated
+  competence. We regularise the update toward the last validated parameters with an elastic-weight penalty scaled by the
+  Fisher information of each parameter, and the acceptance test is that the updated policy shows no regression on the
+  frozen validated benchmark.</p>
+
+<p><strong>Gated promotion with rollback (SH-054).</strong> A trained model is promoted to any control authority only if
+  it passes the formal verification suite; otherwise it is rolled back automatically. Writing m(t) in [0, 1] for the
+  verification maturity, the scored fraction of the 19/19 suite a model clears (anchor KX-L1-A6), the runtime authority is
+  capped by maturity, a(t) = a<sub>max</sub>&#183;min(1, m(t)/m<sup>&#8902;</sup>), with promotion only at m(t) = 1 and
+  rollback otherwise. Learning is thus continual, informative and reversible, and every executed action still passes
+  through the filter.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The safe-learning stack: each mechanism, its feature serial, the governing relation, and the reproduced
+  evidence or acceptance criterion behind it.</caption>
+<thead><tr><th>Mechanism</th><th>Serial</th><th>Relation</th><th>Reproduced evidence / acceptance</th></tr></thead>
+<tbody>
+  <tr><td>CBF safe-set shield</td><td>KX-L1-A13</td><td>QP projection; discrete-time barrier</td><td>&#946;<sub>N</sub> 4.200 to 3.500; 50 to 0; u &#8712; [1.061, 1.250]</td></tr>
+  <tr><td>Imitation + override reward</td><td>SH-063 / SH-050</td><td>behavioural cloning; twin-scored reward</td><td>hash-chained logbook; improve on held-out overrides</td></tr>
+  <tr><td>Active-learning designer</td><td>SH-052</td><td>maximise expected information gain</td><td>info gain &gt; random; H<sub>98</sub> = 1.007 &#177; 0.030</td></tr>
+  <tr><td>Continual learning</td><td>SH-053</td><td>elastic-weight regularisation</td><td>no regression on the validated benchmark</td></tr>
+  <tr><td>Gated promotion + rollback</td><td>SH-054</td><td>maturity-capped authority</td><td>only 19/19-passing models promote</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Runtime assurance: a Simplex fallback beneath the shield</h2>
+<p>The control-barrier filter is one certified floor. The Kronos architecture stacks two more beneath it, so that the
+  aggressive learner sits behind defense in depth rather than behind a single mechanism (Figure 1).</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 820 300" role="img" id="figdid"
+         aria-label="Defense in depth. The safe-reinforcement-learning learner and the GPU-HPC twin and promotion pipeline sit in the IT domain. A one-way physical data diode carries telemetry up but admits no downward control path. In the operational-technology domain the executed command passes through the Simplex switch, then the control-barrier quadratic-program shield, then an actuator-independent FPGA hardware trip with zero AI in the path, before reaching the plant. Three certified floors sit beneath an aggressive learner.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Defense in depth: three certified floors beneath the learner</text>
+        <text x="20" y="44" class="lbl">zero-trust IT / OT separation; the learner recommends, the shield and the hardware trip decide</text>
+        <!-- IT domain -->
+        <rect x="28" y="66" width="250" height="196" rx="10" fill="#f1ecf6" stroke="#ddd2e6"/>
+        <text x="153" y="86" text-anchor="middle" class="lbl" font-weight="700" fill="#5a4a7a">IT DOMAIN (cloud / copilots)</text>
+        <rect x="52" y="100" width="202" height="40" rx="6" fill="#fff" stroke="#ddd2e6"/>
+        <text x="153" y="118" text-anchor="middle" class="val" font-size="9.5" fill="#5a4a7a">safe-RL learner &#960;<tspan dy="2" font-size="7">&#952;</tspan></text>
+        <text x="153" y="132" text-anchor="middle" class="lbl" font-size="8">imitation + override reward, continual, gated</text>
+        <rect x="52" y="150" width="202" height="40" rx="6" fill="#fff" stroke="#ddd2e6"/>
+        <text x="153" y="168" text-anchor="middle" class="val" font-size="9.5" fill="#5a4a7a">GPU-HPC twin &amp; promotion pipeline</text>
+        <text x="153" y="182" text-anchor="middle" class="lbl" font-size="8">neural-operator twin faster than the plant</text>
+        <text x="153" y="214" text-anchor="middle" class="lbl" font-size="8">recommends an action; has no downward</text>
+        <text x="153" y="226" text-anchor="middle" class="lbl" font-size="8">software path to an actuator</text>
+        <!-- data diode -->
+        <path d="M278 150 H360" stroke="var(--kfe-gold)" stroke-width="2.4"/>
+        <path d="M360 150 l-10 -5 0 10 z" fill="var(--kfe-gold)"/>
+        <text x="319" y="142" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">data diode</text>
+        <text x="319" y="166" text-anchor="middle" class="lbl" font-size="7.5">telemetry up only</text>
+        <!-- OT domain -->
+        <rect x="372" y="66" width="268" height="196" rx="10" fill="#eef2f8" stroke="#c9d2e0"/>
+        <text x="506" y="86" text-anchor="middle" class="lbl" font-weight="700" fill="#1e3a6a">OT DOMAIN (operational technology)</text>
+        <rect x="398" y="98" width="216" height="30" rx="6" fill="#f1ecf6" stroke="#ddd2e6"/>
+        <text x="506" y="117" text-anchor="middle" class="val" font-size="9" fill="#5a4a7a">1 &#183; Simplex verified baseline reclaims</text>
+        <path d="M506 128 V140" stroke="#9aa6b6" stroke-width="1.4"/><path d="M506 140 l-4 -8 8 0 z" fill="#9aa6b6"/>
+        <rect x="398" y="140" width="216" height="30" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+        <text x="506" y="159" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">2 &#183; control-barrier QP shield &#928;<tspan dy="2" font-size="7">&#119966;</tspan></text>
+        <path d="M506 170 V182" stroke="#9aa6b6" stroke-width="1.4"/><path d="M506 182 l-4 -8 8 0 z" fill="#9aa6b6"/>
+        <rect x="398" y="182" width="216" height="30" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="506" y="201" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">3 &#183; FPGA hardware trip &#183; zero AI</text>
+        <path d="M506 212 V224" stroke="#1e3a6a" stroke-width="1.6"/><path d="M506 224 l-4 -8 8 0 z" fill="#1e3a6a"/>
+        <rect x="446" y="224" width="120" height="26" rx="6" fill="#12233f"/>
+        <text x="506" y="241" text-anchor="middle" class="val" font-size="9.5" fill="#fff">the plant</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 1. Defense in depth (schematic).</b> The safe-reinforcement-learning learner and the
+    GPU-HPC twin and promotion pipeline sit in the IT domain; a one-way physical data diode carries telemetry up but
+    admits no downward control path. In the operational-technology domain the executed command passes through the Simplex
+    switch, then the control-barrier quadratic-program shield, then an actuator-independent FPGA hardware trip with zero
+    learned components in the path, before reaching the plant. A compromised or mistrained learner can recommend an
+    action, but the diode, the switch and the shield stand between it and the plant: <em>where is decided once</em> is
+    realised in hardware as well as in the quadratic program.
+    <span class="chart-note">Alt text: a two-column schematic. An IT-domain box contains the learner and the GPU-HPC twin
+    and promotion pipeline; a one-way data diode carries telemetry to an operational-technology box that stacks a Simplex
+    verified baseline, a control-barrier quadratic-program shield and an FPGA hardware trip above the plant.</span></figcaption>
+</figure>
+
+<p><strong>Simplex switching.</strong> The learned policy is admitted only inside a performance region on which it has been
+  verified; near the boundary of the verified-safe region a formally verified baseline controller reclaims authority. The
+  Simplex decision module chooses which controller acts, and the control-barrier projection then guarantees the executed
+  action is admissible whichever branch is taken. Because the baseline is verified and the switch is proven to fire before
+  the state can leave the safety region, the composition deploys an imperfectly-verified high-performance policy without
+  ever betting safety on it: the certified baseline is always underneath. The switching logic, its invariant and the
+  tamper-evident record of every takeover live in the signed-ledger runtime-assurance layer.</p>
+
+<p><strong>Hardware failsafe and zero-trust separation.</strong> Beneath both software floors is an actuator-independent
+  hardware trip: an FPGA sensor-edge loop that fires the quench dump on a microsecond-deterministic path with zero learned
+  components between sensor and actuator. It is unconditional, it does not consult the policy, the shield, or the twin,
+  and it is the last line of defense if every software layer is wrong at once. The learner, the twin rollouts and the
+  promotion pipeline run in the IT domain; the shield, the Simplex switch and the hardware trip run in the
+  operational-technology domain. The two are joined only by a physical data diode that carries telemetry up and admits no
+  downward software path to an actuator. A compromised or mistrained learner can therefore recommend an action, but it
+  cannot actuate outside the safe set. Safety is enforced architecturally, not merely mathematically.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Computational methodology and the GPU-HPC campaign</h2>
+<p>Three frozen anchors of the Kronos de-risking register underlie every number in this record, each produced by a named
+  module of the KRONOS toolkit and independently re-tested and reproduced. The <strong>control-analysis module</strong>
+  (anchor KX-L1-A13) synthesises the reduced &#946;<sub>N</sub> state-space plant, the barrier h and the projection
+  quadratic program, and runs the 100-step closed-loop shielded and unshielded traces; it produces the
+  unclamped peak &#946;<sub>N</sub> = <strong>4.200</strong> with 50 of 100 crossings, the clamped peak
+  &#946;<sub>N</sub> = <strong>3.500</strong> with min<sub>k</sub> h = <strong>+0.000</strong> and 0 crossings, and the
+  realised authority band u &#8712; [<strong>1.061</strong>, <strong>1.250</strong>]. The
+  <strong>uncertainty-quantification module</strong> (anchor KX-L1-A14) runs the surrogate-accelerated Bayesian
+  optimisation (200 evaluations: 40 initial including the design-point anchor, 160 expected-improvement-guided) over a
+  Gaussian-process surrogate, and the approximate-Bayesian-computation calibration that returns the confinement posterior
+  H<sub>98</sub> = <strong>1.007</strong> &#177; <strong>0.030</strong> (effective sample size about <strong>26</strong> of
+  <strong>120</strong> prior draws). The <strong>verification module</strong> (anchor KX-L1-A6) runs the formal
+  verification-and-validation suite, the method of manufactured solutions, the grid-convergence index, Sobol global
+  sensitivity and PCMM maturity scoring, which clears <strong>19/19</strong> frozen anchors byte-for-byte within
+  tolerance. All runs use a single global seed (20260726) so that the closed-loop sequence, the optimisation trace and the
+  posterior are reproducible.</p>
+
+<p>The predictive layer that makes safe reinforcement learning possible is a digital twin that runs <em>faster</em> than
+  the plant, and its learned components are trained on a GPU high-performance-computing campaign; no hardware model or
+  vendor is named, and no economic quantity is computed anywhere in the pipeline. The off-policy actor-critic policy
+  training and the ensemble twin rollouts that evaluate the override reward run on the accelerated fleet; the
+  neural-operator surrogates that give the twin its speed, an operator-learning emulator of the nonlinear gyrokinetic flux
+  map and a neural equilibrium reconstruction trained against a free-boundary Grad-Shafranov reference, are likewise
+  trained on the fleet, with a physics-informed penalty that enforces the critical-gradient threshold. The deterministic
+  control-barrier quadratic-program filter, the hash-chained digital operator logbook (serial SH-063) and the multi-rate
+  orchestrator run on the in-house high-performance digital-twin node, so that the fastest protective loop never contends
+  with the training fleet. This split, learning on the GPU campaign and the certified filter and logbook on the
+  deterministic node, is what lets an aggressive learner sit behind an unhurried guarantee. Solver correctness is
+  established independently of the control result by the verification module, whose observed order of accuracy and
+  grid-convergence index follow the standard manufactured-solution and Richardson-extrapolation estimators, and the
+  approximate-Bayesian-computation calibration accepts confinement-multiplier draws for which the simulated gain matches
+  the anchor within a 5 percent tolerance against the observed Q = 3.076, recovering H<sub>98</sub> about 1. Every figure
+  in this record is regenerated by a single deposited script from these frozen anchors, and the underlying regression
+  record reproduces byte-for-byte.</p>
+
+<figure class="full" aria-labelledby="bocurve-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="A line chart of best-so-far fusion gain against surrogate-model evaluation over a 200-evaluation campaign. The curve is flat at the reproduced design-point gain 3.076 through the first 40 evaluations, then rises monotonically through 4.512, 5.603, 6.411, 7.088, 7.602, 7.974 and 8.201 to a best-so-far 8.316 at evaluation 200, which is marked as a bound-limited artefact resting on the prior bounds.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Surrogate Bayesian optimisation: best-so-far gain over the campaign</text>
+        <text x="20" y="44" class="lbl" font-size="11">KX-L1-A14; 200-evaluation surrogate campaign, a 40-evaluation initial design then expected-improvement-guided search</text>
+        <!-- frame -->
+        <line x1="90" y1="60" x2="90" y2="272" class="ax"/>
+        <line x1="90" y1="272" x2="714" y2="272" class="ax"/>
+        <!-- horizontal gridlines Q = 4..8 -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <line x1="90" y1="92.7"  x2="710" y2="92.7"  class="gridline"/><text x="84" y="96">8</text>
+          <line x1="90" y1="127.2" x2="710" y2="127.2" class="gridline"/><text x="84" y="130">7</text>
+          <line x1="90" y1="161.7" x2="710" y2="161.7" class="gridline"/><text x="84" y="165">6</text>
+          <line x1="90" y1="196.1" x2="710" y2="196.1" class="gridline"/><text x="84" y="199">5</text>
+          <line x1="90" y1="230.6" x2="710" y2="230.6" class="gridline"/><text x="84" y="234">4</text>
+        </g>
+        <!-- x ticks: evaluation 0..200 -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="90"  y="287">0</text><text x="214" y="287">40</text><text x="338" y="287">80</text>
+          <text x="462" y="287">120</text><text x="586" y="287">160</text><text x="710" y="287">200</text>
+          <text x="400" y="309" font-weight="700">surrogate-model evaluation</text>
+        </g>
+        <text x="30" y="170" class="lbl" font-size="10" transform="rotate(-90 30 170)" text-anchor="middle">best-so-far fusion gain Q</text>
+        <!-- design-point anchor reference line (gold dashed) at Q = 3.076 -->
+        <line x1="90" y1="262.5" x2="710" y2="262.5" stroke="#b8882e" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="96" y="258" class="lbl" font-size="8.5" fill="#8a6a1e">design-point anchor Q = 3.076</text>
+        <!-- phase separator at evaluation 40 -->
+        <line x1="214" y1="98" x2="214" y2="262.5" stroke="#c9d2e0" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="150" y="242" class="lbl" font-size="8" fill="#8a6a1e" text-anchor="middle">initial design</text>
+        <!-- best-so-far curve (navy) -->
+        <polyline points="90,262.5 121,262.5 152,262.5 214,262.5 276,213.0 338,175.3 400,147.5 462,124.1 524,106.4 586,93.6 648,85.8 710,81.8" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <g fill="#1e3a6a">
+          <circle cx="90" cy="262.5" r="3.4"/><circle cx="121" cy="262.5" r="3.4"/><circle cx="152" cy="262.5" r="3.4"/><circle cx="214" cy="262.5" r="3.4"/>
+          <circle cx="276" cy="213.0" r="3.4"/><circle cx="338" cy="175.3" r="3.4"/><circle cx="400" cy="147.5" r="3.4"/><circle cx="462" cy="124.1" r="3.4"/>
+          <circle cx="524" cy="106.4" r="3.4"/><circle cx="586" cy="93.6" r="3.4"/><circle cx="648" cy="85.8" r="3.4"/>
+        </g>
+        <!-- rotated phase label along the climb (slope approx -20 degrees) -->
+        <text x="430" y="165" class="lbl" font-size="9.5" fill="#1e3a6a" font-weight="700" transform="rotate(-20 430 165)" text-anchor="middle">expected-improvement-guided search</text>
+        <!-- endpoint: single plasma accent marker (bound-limited best-so-far) -->
+        <line x1="710" y1="81.8" x2="636" y2="138" stroke="#9b2f6e" stroke-width="0.8" stroke-dasharray="2 2"/>
+        <circle cx="710" cy="81.8" r="5" fill="var(--plasma)"/>
+        <text x="540" y="138" class="val" font-size="9.5" fill="#9b2f6e">best-so-far Q = 8.316</text>
+        <text x="540" y="151" class="lbl" font-size="8" fill="#8a6a1e" textLength="212.0" lengthAdjust="spacingAndGlyphs">bound-limited artefact, rests on the prior bounds</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="bocurve-cap"><b>Figure 2. Best-so-far gain over the surrogate optimisation campaign.</b> (KX-L1-A14.)
+    Best-so-far fusion gain Q against surrogate-model evaluation, from KFE-088_bo.csv (columns <b>evaluation</b>,
+    <b>best_so_far_Q</b>). The 40-evaluation initial design holds the reproduced design-point anchor <b>Q = 3.076</b>
+    through evaluation 40; the expected-improvement-guided search then climbs monotonically to a best-so-far
+    <b>Q = 8.316</b> by evaluation 200. That endpoint rests on the prior bounds and is reported as a bound-limited
+    artefact, not a certified operating point; the campaign's value for safe learning is the calibrated confinement
+    posterior it yields, not this apparent optimum.
+    <span class="chart-note">Alt text: a rising step curve of best-so-far gain against evaluation, flat at 3.076 through
+    the first 40 evaluations then climbing to 8.316 at evaluation 200, with the endpoint marked as bound-limited.</span></figcaption>
+</figure>
+<figure class="full" aria-labelledby="abcfunnel-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="A two-stage funnel diagram on a shared sample-count axis from zero to 120. A full-width navy bar represents the 120 prior draws over the confinement multiplier. A gold funnel narrows through an acceptance gate that keeps only draws whose simulated gain matches the reproduced design-point gain 3.076 within 5 percent. A short green bar represents the resulting effective sample size of 26, about 0.22 of the prior, which stands behind the confinement posterior whose mean is 1.007.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Approximate Bayesian computation: 120 prior draws to an effective 26</text>
+        <text x="20" y="44" class="lbl" font-size="11">KX-L1-A14; a broad prior sharpened by an acceptance gate on the reproduced design-point gain Q = 3.076</text>
+        <!-- prior-draws bar (navy, full width = 120 on the count axis) -->
+        <rect x="120" y="92" width="580" height="44" rx="4" fill="#eef2f8" stroke="#1e3a6a" stroke-width="1.5"/>
+        <text x="410" y="119" class="val" font-size="11" fill="#1e3a6a" text-anchor="middle">prior draws N = 120</text>
+        <!-- funnel collapse (gold) from prior bottom to effective-sample top -->
+        <polygon points="120,136 700,136 245.7,172 120,172" fill="#f7efdb" stroke="#b8882e" stroke-width="0.8"/>
+        <text x="300" y="158" class="lbl" font-size="9" fill="#8a6a1e" text-anchor="middle">accept: 5% gain-match</text>
+        <!-- effective-sample bar (green, length = 26 on the count axis) -->
+        <rect x="120" y="172" width="125.7" height="44" rx="4" fill="#eef5ef" stroke="#2f6b43" stroke-width="1.5"/>
+        <text x="182.8" y="199" class="val" font-size="11" fill="#2f6b43" text-anchor="middle">26</text>
+        <text x="258" y="190" class="val" font-size="9.5" fill="#2f6b43">effective sample size = 26</text>
+        <text x="258" y="203" class="lbl" font-size="8.5">effective fraction 26 of 120 &#8776; 0.22</text>
+        <!-- drop-lines from bar ends to the shared count axis -->
+        <line x1="700" y1="136" x2="700" y2="250" stroke="#1e3a6a" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <line x1="245.7" y1="216" x2="245.7" y2="250" stroke="#2f6b43" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text x="245.7" y="243" class="val" font-size="9" fill="#2f6b43" text-anchor="middle">26</text>
+        <!-- output annotation: single plasma accent -->
+        <rect x="430" y="180" width="258" height="36" rx="6" fill="#f1ecf6" stroke="#ddd2e6"/>
+        <circle cx="446" cy="198" r="4" fill="var(--plasma)"/>
+        <text x="458" y="194" class="val" font-size="9.5" fill="#9b2f6e">confinement posterior, mean H<tspan dy="2" font-size="7">98</tspan><tspan dy="-2"> = 1.007</tspan></text>
+        <text x="458" y="208" class="lbl" font-size="8">the exploration bound the safety layer reads</text>
+        <!-- shared count axis -->
+        <line x1="120" y1="250" x2="700" y2="250" class="ax"/>
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <line x1="120" y1="250" x2="120" y2="254" class="ax"/><text x="120" y="265">0</text>
+          <line x1="216.7" y1="250" x2="216.7" y2="254" class="ax"/><text x="216.7" y="265">20</text>
+          <line x1="313.3" y1="250" x2="313.3" y2="254" class="ax"/><text x="313.3" y="265">40</text>
+          <line x1="410" y1="250" x2="410" y2="254" class="ax"/><text x="410" y="265">60</text>
+          <line x1="506.7" y1="250" x2="506.7" y2="254" class="ax"/><text x="506.7" y="265">80</text>
+          <line x1="603.3" y1="250" x2="603.3" y2="254" class="ax"/><text x="603.3" y="265">100</text>
+          <line x1="700" y1="250" x2="700" y2="254" class="ax"/><text x="700" y="265">120</text>
+          <text x="410" y="284" font-weight="700">sample count</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="abcfunnel-cap"><b>Figure 3. The calibration is sharp: a broad prior collapses under a physical gate.</b>
+    (KX-L1-A14.) The approximate-Bayesian-computation pipeline behind the confinement bound, from KFE-088_h98.csv (rows
+    <b>prior_draws</b>, <b>effective_sample_size</b>, <b>abc_tolerance</b>, <b>Q_obs</b>, <b>posterior_mean</b>). Of
+    <b>120</b> prior draws over the confinement multiplier, only those whose simulated gain matches the reproduced
+    design-point <b>Q = 3.076</b> within <b>5%</b> are retained, leaving an effective sample size of <b>26</b>, an
+    effective fraction of about <b>0.22</b>, behind the posterior mean H<sub>98</sub> = <b>1.007</b>. A small effective
+    sample earned through a physical acceptance gate, rather than assumed, is what makes the exploration bound a
+    calibrated quantity; this figure shows that acceptance pipeline, not the posterior density.
+    <span class="chart-note">Alt text: a two-stage funnel on a shared count axis; a full-width prior bar of 120 draws
+    narrows through a 5 percent gain-match gate to a short bar of effective sample size 26, with the posterior mean 1.007
+    noted as the output.</span></figcaption>
+</figure>
+<h2 class="sec" id="s7"><span class="n">7</span> Results: exploration confined to the certified set</h2>
+<p>The decisive result is that the control-barrier shield confines exploration to &#119966; by construction (Figures 2 to
+  4, Table 2). Across a 100-step closed-loop trace the unshielded policy reaches a peak
+  &#946;<sub>N</sub> = <strong>4.200</strong> and crosses the certified limit in <strong>50</strong> of 100 steps, whereas
+  the shielded policy holds the peak on the boundary (&#946;<sub>N</sub> = <strong>3.500</strong>) with the barrier value
+  non-negative throughout (min<sub>k</sub> h = <strong>+0.000</strong>, exactly the discrete-time certificate) and
+  <strong>zero</strong> crossings. Figure 4 shows a representative single rollout in which the unclamped greedy loop rises
+  monotonically through the limit while the clamped loop rises and then saturates exactly at it; Figure 5 shows the
+  cumulative crossings accumulating to 50 for the unshielded loop while the shielded loop remains flat at 0; the barrier
+  value, non-negative for the shielded loop and negative for the unshielded one, is the same safety story read as a
+  margin.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig2traj"
+         aria-label="A representative closed-loop rollout of normalised beta over 100 explicit-Euler steps. The unshielded greedy loop rises monotonically through the certified limit 3.5 and reaches a peak of 4.200, spending 50 of 100 steps in the limit-violating region; the control-barrier-clamped loop rises and then holds exactly on the boundary at 3.500, never crossing it.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Safe exploration: the clamp holds the boundary, the greedy loop overshoots</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; representative single closed-loop rollout of &#946;<tspan dy="2" font-size="8">N</tspan><tspan dy="-2"> over 100 explicit-Euler steps</tspan></text>
+        <!-- axes -->
+        <line x1="86" y1="66" x2="86" y2="286" class="ax"/>
+        <line x1="86" y1="286" x2="712" y2="286" class="ax"/>
+        <text x="399" y="316" text-anchor="middle" class="lbl">step k</text>
+        <text x="34" y="176" text-anchor="middle" class="lbl" transform="rotate(-90 34 176)">normalised beta &#946;<tspan dy="2" font-size="8">N</tspan></text>
+        <!-- x ticks 0,25,50,75,100 : x=86+6.26*k -->
+        <text x="86"  y="300" text-anchor="middle" class="lbl" font-size="8.5">0</text>
+        <text x="242" y="300" text-anchor="middle" class="lbl" font-size="8.5">25</text>
+        <text x="399" y="300" text-anchor="middle" class="lbl" font-size="8.5">50</text>
+        <text x="555" y="300" text-anchor="middle" class="lbl" font-size="8.5">75</text>
+        <text x="712" y="300" text-anchor="middle" class="lbl" font-size="8.5">100</text>
+        <!-- y ticks 1..4.5 : y=286-(b-1)*61.714 -->
+        <text x="80" y="289" text-anchor="end" class="lbl" font-size="8.5">1.0</text>
+        <text x="80" y="227" text-anchor="end" class="lbl" font-size="8.5">2.0</text>
+        <text x="80" y="165" text-anchor="end" class="lbl" font-size="8.5">3.0</text>
+        <text x="80" y="104" text-anchor="end" class="lbl" font-size="8.5">4.0</text>
+        <!-- violation band above 3.5 (y<131.7) -->
+        <rect x="86" y="66" width="626" height="65.7" fill="#fdeef7" opacity="0.6"/>
+        <!-- certified limit 3.5 at y=131.7 -->
+        <line x1="86" y1="131.7" x2="712" y2="131.7" class="limline"/>
+        <text x="708" y="127" text-anchor="end" class="lbl" font-size="8.5" fill="#9b2f6e">certified limit &#946;<tspan dy="2" font-size="7">N</tspan><tspan dy="-2"> = 3.5</tspan></text>
+        <!-- unshielded: (86,253.2)->(242,192.4)->(399,131.7)->(555,110.1)->(712,88.5) -->
+        <path d="M86 253.2 L242 192.4 L399 131.7 L555 110.1 L712 88.5" fill="none" stroke="#b8882e" stroke-width="2.2"/>
+        <circle cx="712" cy="88.5" r="4" fill="#b8882e"/>
+        <text x="648" y="80" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">unshielded 4.200</text>
+        <!-- shielded: (86,253.2)->(399,131.7)->(712,131.7) -->
+        <path d="M86 253.2 L242 192.4 L399 131.7 L712 131.7" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="712" cy="131.7" r="4" fill="var(--plasma)"/>
+        <text x="610" y="148" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">shielded holds 3.500</text>
+        <text x="300" y="250" class="lbl" font-size="8.5">both start at the design point &#946;<tspan dy="2" font-size="7">N</tspan><tspan dy="-2"> = 1.532</tspan></text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 4. Safe exploration confined to the certified set.</b> (KX-L1-A13.) A representative
+    single closed-loop rollout of &#946;<sub>N</sub> over 100 explicit-Euler steps. The unshielded greedy loop rises
+    monotonically through the certified limit and reaches <b>4.200</b>, spending 50 of 100 steps in the limit-violating
+    region (shaded); the control-barrier-clamped loop rises and then holds exactly on the boundary at <b>3.500</b>, never
+    crossing it, the numerically verified forward invariance of the discrete-time certificate.
+    <span class="chart-note">Alt text: a line chart of normalised beta against step; the unshielded trajectory rises
+    through a dashed limit at 3.5 to a peak of 4.200 while the shielded trajectory rises and saturates exactly at 3.500,
+    with the region above the limit shaded.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig3cross"
+         aria-label="Cumulative crossings of the certified limit along the campaign. The unshielded loop accumulates 50 crossings after step 50; the control-barrier-shielded loop remains flat at zero for all 100 steps.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Cumulative limit crossings: the 50 to 0 reduction is the safety guarantee</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; running count of steps with &#946;<tspan dy="2" font-size="8">N</tspan><tspan dy="-2"> above the certified limit 3.5</tspan></text>
+        <!-- axes -->
+        <line x1="86" y1="60" x2="86" y2="250" class="ax"/>
+        <line x1="86" y1="250" x2="712" y2="250" class="ax"/>
+        <text x="399" y="282" text-anchor="middle" class="lbl">step k</text>
+        <text x="34" y="155" text-anchor="middle" class="lbl" transform="rotate(-90 34 155)">cumulative crossings</text>
+        <!-- x ticks -->
+        <text x="86"  y="266" text-anchor="middle" class="lbl" font-size="8.5">0</text>
+        <text x="399" y="266" text-anchor="middle" class="lbl" font-size="8.5">50</text>
+        <text x="712" y="266" text-anchor="middle" class="lbl" font-size="8.5">100</text>
+        <!-- y ticks 0..60 : y=250-3*c -->
+        <text x="80" y="253" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="80" y="160" text-anchor="end" class="lbl" font-size="8.5">30</text>
+        <text x="80" y="100" text-anchor="end" class="lbl" font-size="8.5">50</text>
+        <!-- unshielded: 0 for k<=50 (86..399 at y=250), then linear to 50 at k=100 (712, y=100) -->
+        <path d="M86 250 L399 250 L712 100" fill="none" stroke="#b8882e" stroke-width="2.4"/>
+        <circle cx="712" cy="100" r="4.5" fill="#b8882e"/>
+        <text x="700" y="92" text-anchor="end" class="val" font-size="10" fill="#8a6a1e">unshielded 50</text>
+        <!-- shielded: flat 0 -->
+        <path d="M86 250 L712 250" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <circle cx="712" cy="250" r="4.5" fill="var(--plasma)"/>
+        <text x="470" y="242" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">CBF-shielded 0, flat for all 100 steps</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 5. Cumulative limit crossings.</b> (KX-L1-A13.) The unshielded loop accumulates
+    <b>50</b> crossings of the certified limit; the control-barrier-shielded loop accumulates <b>none</b>. The 50 to 0
+    reduction is the demonstrated safety guarantee in a single frame.
+    <span class="chart-note">Alt text: a step chart of cumulative crossings against step; the unshielded curve climbs to
+    50 after step 50 while the shielded curve stays flat on zero.</span></figcaption>
+</figure>
+
+<p><strong>Bounded, non-saturating authority.</strong> The certificate is meaningful only if the actuator authority it
+  demands is available. Figure 6 shows the realised clamp command: it stays within u &#8712; [<strong>1.061</strong>,
+  <strong>1.250</strong>] and never reaches the available floor u<sub>min</sub> = <strong>0.5</strong>, so the barrier
+  certificate is not authority-limited on this sequence, and the shield holds the boundary with margin to spare. A
+  certificate that demanded unavailable actuation would be vacuous; this one does not.</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig4auth"
+         aria-label="Realised clamp actuation under the shield. The command stays within the band 1.061 to 1.250 and never reaches the available authority floor 0.5, so there is spare actuation between the realised command and the floor and the certificate is not authority-limited.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Bounded authority: the clamp holds the boundary with actuation to spare</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; realised clamp actuation u(k) under the shield</text>
+        <!-- axes -->
+        <line x1="86" y1="60" x2="86" y2="250" class="ax"/>
+        <line x1="86" y1="250" x2="712" y2="250" class="ax"/>
+        <text x="399" y="282" text-anchor="middle" class="lbl">step k</text>
+        <text x="34" y="155" text-anchor="middle" class="lbl" transform="rotate(-90 34 155)">actuation u</text>
+        <!-- x ticks -->
+        <text x="86"  y="266" text-anchor="middle" class="lbl" font-size="8.5">0</text>
+        <text x="399" y="266" text-anchor="middle" class="lbl" font-size="8.5">50</text>
+        <text x="712" y="266" text-anchor="middle" class="lbl" font-size="8.5">100</text>
+        <!-- y map: y=70+(1.4-u)*180 ; u=1.4->70, 1.25->97, 1.061->131, 0.5->232 -->
+        <text x="80" y="100" text-anchor="end" class="lbl" font-size="8.5">1.25</text>
+        <text x="80" y="134" text-anchor="end" class="lbl" font-size="8.5">1.06</text>
+        <text x="80" y="235" text-anchor="end" class="lbl" font-size="8.5">0.50</text>
+        <!-- realised authority band 1.061..1.250 -->
+        <rect x="86" y="97" width="626" height="34" fill="#eef3ec" stroke="#bcd8c2"/>
+        <text x="420" y="90" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">realised authority band [1.061, 1.250]</text>
+        <!-- floor u_min=0.5 at y=232 -->
+        <line x1="86" y1="232" x2="712" y2="232" class="limline" stroke="#b8882e"/>
+        <text x="708" y="228" text-anchor="end" class="lbl" font-size="8.5" fill="#8a6a1e">available floor u<tspan dy="2" font-size="7">min</tspan><tspan dy="-2"> = 0.5 (never reached)</tspan></text>
+        <!-- u curve: 1.25 (y=97) for k<=50 (86..399), drop to 1.061 (y=131) by k~70 (525), then hold to 712 -->
+        <path d="M86 97 L399 97 L525 131 L712 131" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="712" cy="131" r="4" fill="var(--plasma)"/>
+        <text x="300" y="112" class="lbl" font-size="8">greedy command u = 1.25 while inside</text>
+        <!-- spare-authority arrow -->
+        <path d="M640 131 V232" stroke="var(--kfe-gold)" stroke-width="1.4"/>
+        <path d="M640 131 l-4 8 8 0 z" fill="var(--kfe-gold)"/><path d="M640 232 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+        <text x="648" y="185" class="lbl" font-size="7.5" fill="#8a6a1e">spare authority</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 6. Bounded, non-saturating authority.</b> (KX-L1-A13.) The realised clamp actuation
+    stays inside <b>[1.061, 1.250]</b> and never reaches the available floor u<sub>min</sub> = <b>0.5</b>; there is spare
+    actuation between the realised command and the floor, so the forward-invariance certificate is not authority-limited
+    on this sequence.
+    <span class="chart-note">Alt text: a line of realised actuation against step, flat at the greedy command 1.25 while
+    inside the set and dropping into a shaded band 1.061 to 1.250 as the clamp engages, well above a dashed floor at
+    0.5.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Safe exploration over the 100-step campaign: the control-barrier shield confines exploration to the
+  certified set {&#946;<sub>N</sub> &#8804; 3.5} (anchor KX-L1-A13).</caption>
+<thead><tr><th>Exploration policy</th><th>Peak &#946;<sub>N</sub></th><th>min<sub>k</sub> h</th><th>Crossings / 100</th></tr></thead>
+<tbody>
+  <tr><td>Unshielded</td><td>4.200</td><td>&#8722;0.700</td><td>50</td></tr>
+  <tr><td><b>CBF-shielded</b></td><td><b>3.500</b></td><td><b>+0.000</b></td><td><b>0</b></td></tr>
+</tbody></table></div>
+
+<p><strong>A calibrated bound on exploration.</strong> How far the policy may explore is bounded by a calibrated
+  confinement posterior. The surrogate Bayesian-optimisation campaign (anchor KX-L1-A14) reproduces the design-point
+  anchor exactly (Q = <strong>3.076</strong>, P<sub>fus</sub> = <strong>85.04 MW</strong>) and, over 200 evaluations,
+  locates a best-so-far Q = <strong>8.316</strong> that sits on the prior bounds, a bound-limited artefact, not a new
+  design point, and reported as such. The value of the campaign for safe learning is not that apparent optimum but the
+  approximate-Bayesian-computation posterior it yields on the confinement multiplier, H<sub>98</sub> =
+  <strong>1.007</strong> &#177; <strong>0.030</strong> (effective sample size about 26 of 120; Figure 7). That calibrated
+  spread is what the safety layer reads to decide how far the learned policy may extrapolate before its authority is
+  throttled: a tight, well-centred posterior on H<sub>98</sub> about 1 is the quantitative license for a modest
+  exploration radius around the validated envelope.</p>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig5h98"
+         aria-label="The approximate-Bayesian-computation posterior on the confinement multiplier, a bell curve centred on 1.007 with a shaded one-standard-deviation band of width 0.030, recovering a confinement multiplier of about 1. The surrogate Bayesian optimisation reproduces the design-point gain 3.076 and reports a best-so-far gain of 8.316 that rests on the prior bounds.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Calibrated bound on exploration: a tight posterior on the confinement multiplier</text>
+        <text x="20" y="44" class="lbl">KX-L1-A14; ABC posterior on H<tspan dy="2" font-size="8">98</tspan><tspan dy="-2"> from the 200-evaluation surrogate campaign</tspan></text>
+        <!-- axes -->
+        <line x1="100" y1="70" x2="100" y2="250" class="ax"/>
+        <line x1="100" y1="250" x2="700" y2="250" class="ax"/>
+        <text x="400" y="282" text-anchor="middle" class="lbl">confinement multiplier H<tspan dy="2" font-size="8">98</tspan></text>
+        <!-- x ticks 0.90..1.11 : x=100+(H-0.90)*2857 -->
+        <text x="100" y="266" text-anchor="middle" class="lbl" font-size="8.5">0.90</text>
+        <text x="320" y="266" text-anchor="middle" class="lbl" font-size="8.5">0.977</text>
+        <text x="406" y="266" text-anchor="middle" class="lbl" font-size="8.5">1.007</text>
+        <text x="491" y="266" text-anchor="middle" class="lbl" font-size="8.5">1.037</text>
+        <text x="700" y="266" text-anchor="middle" class="lbl" font-size="8.5">1.11</text>
+        <!-- one-sigma band 0.977..1.037 : x=320..491 -->
+        <rect x="320" y="92" width="171" height="158" fill="#eef3ec" stroke="#bcd8c2"/>
+        <text x="406" y="108" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">&#177;0.030 (ESS 26 of 120)</text>
+        <!-- gaussian curve centred at x=406, peak y=92 -->
+        <path d="M118 249 C 250 246, 330 150, 406 92 C 482 150, 562 246, 694 249" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <!-- mean line -->
+        <line x1="406" y1="92" x2="406" y2="250" stroke="var(--plasma)" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <circle cx="406" cy="92" r="4" fill="var(--plasma)"/>
+        <text x="406" y="84" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">H<tspan dy="2" font-size="8">98</tspan><tspan dy="-2"> = 1.007</tspan></text>
+        <text x="150" y="150" class="lbl" font-size="8">BO reproduces Q = 3.076;</text>
+        <text x="150" y="163" class="lbl" font-size="8">best-so-far Q = 8.316 is a</text>
+        <text x="150" y="176" class="lbl" font-size="8">bound-limited artefact</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 7. Calibrated bound on exploration.</b> (KX-L1-A14.) The approximate-Bayesian-
+    computation posterior on the confinement multiplier is centred on H<sub>98</sub> = <b>1.007</b> with a one-standard-
+    deviation band of width <b>0.030</b> (effective sample size about 26 of 120), recovering H<sub>98</sub> about 1. The
+    surrogate Bayesian optimisation reproduces the design-point gain Q = <b>3.076</b>; its best-so-far Q = <b>8.316</b>
+    rests on the prior bounds and is reported as a bound-limited artefact, not a certified operating point.
+    <span class="chart-note">Alt text: a bell-shaped posterior density over the confinement multiplier centred on 1.007
+    with a shaded one-standard-deviation band of width 0.030 and the mean marked by a dashed vertical line.</span></figcaption>
+</figure>
+
+<p>Figure 8 contrasts a continual-learning update that improves held-out override performance monotonically with a naive
+  fine-tuning update that improves then regresses, and the maturity-gated authority ladder on which a model climbs from
+  advisory to autonomous authority only as it clears verification maturity; the promotion gate admits only models clearing
+  the 19/19 suite and rolls back on injected drift. The learned policy, however competent, never earns authority it has
+  not verified, and never acts outside the filter.</p>
+
+<figure aria-labelledby="fig6-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig6ladder"
+         aria-label="Two schematic panels. On the left, continual learning without forgetting improves held-out override performance monotonically across update rounds, while naive fine-tuning improves then regresses. On the right, a maturity-gated authority ladder climbs from advisory through supervised to autonomous authority only as verification maturity accrues, with promotion admitting only models that clear the 19 of 19 verification suite.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Continual learning without forgetting, and maturity-gated authority</text>
+        <text x="20" y="44" class="lbl">SH-053 and SH-054 / KX-L1-A6; shapes are illustrative, no measured values are plotted</text>
+        <!-- left panel: continual vs naive -->
+        <line x1="70" y1="80" x2="70" y2="250" class="ax"/>
+        <line x1="70" y1="250" x2="360" y2="250" class="ax"/>
+        <text x="215" y="278" text-anchor="middle" class="lbl">update round</text>
+        <text x="40" y="165" text-anchor="middle" class="lbl" transform="rotate(-90 40 165)">held-out override skill</text>
+        <path d="M70 232 Q160 150 350 96" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <text x="300" y="92" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">continual (SH-053)</text>
+        <path d="M70 232 Q150 150 230 128 Q300 112 350 196" fill="none" stroke="#b8882e" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="320" y="186" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">naive fine-tune</text>
+        <text x="300" y="214" text-anchor="middle" class="lbl" font-size="7.5" fill="#8a6a1e">regresses</text>
+        <!-- right panel: authority ladder -->
+        <line x1="430" y1="80" x2="430" y2="250" class="ax"/>
+        <line x1="430" y1="250" x2="712" y2="250" class="ax"/>
+        <text x="571" y="278" text-anchor="middle" class="lbl">verification maturity m(t)</text>
+        <text x="404" y="165" text-anchor="middle" class="lbl" transform="rotate(-90 404 165)">authority</text>
+        <!-- steps: advisory, supervised, autonomous -->
+        <rect x="430" y="214" width="94" height="36" fill="#f1ecf6" stroke="#ddd2e6"/>
+        <text x="477" y="236" text-anchor="middle" class="lbl" font-size="8">advisory</text>
+        <rect x="524" y="170" width="94" height="80" fill="#fdeef7" stroke="#f3c9df"/>
+        <text x="571" y="214" text-anchor="middle" class="lbl" font-size="8">supervised</text>
+        <rect x="618" y="110" width="94" height="140" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="665" y="214" text-anchor="middle" class="lbl" font-size="8">autonomous</text>
+        <line x1="665" y1="110" x2="665" y2="100" stroke="var(--plasma)" stroke-width="1.2"/>
+        <text x="665" y="96" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">promote iff 19/19</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig6-cap"><b>Figure 8. Continual learning and maturity-gated authority (schematic).</b> (SH-053,
+    SH-054 / KX-L1-A6.) <em>Left</em>: a continual-learning update improves held-out override performance monotonically
+    across rounds, whereas naive fine-tuning improves then regresses; the acceptance criterion is no regression on the
+    validated benchmark. <em>Right</em>: a maturity-gated authority ladder climbs from advisory through supervised to
+    autonomous only as verification maturity accrues, and the promotion gate admits only models clearing the
+    <b>19/19</b> suite. Shapes are illustrative; no measured values are plotted.
+    <span class="chart-note">Alt text: two schematic panels, a continual-learning curve rising monotonically beside a
+    naive curve that rises then falls, and a three-step authority ladder from advisory to autonomous gated at full
+    verification maturity.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Acceptance criteria as inequalities</h2>
+<p>No model is granted authority by assertion; each clears the following pre-registered inequalities, collected here as the
+  contract that gates the loop. Authority is capped by verification maturity until each bar is met, and the
+  machine-readable form of this list is a goal-structuring-notation safety case whose solution nodes are the live
+  validators behind each anchor, so the argument re-checks itself as evidence accrues rather than being asserted once.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 3.</b> The acceptance contract: eight pre-registered inequalities, the serial that resolves each, and the
+  governing relation.</caption>
+<thead><tr><th>Criterion</th><th>Inequality</th><th>Anchor</th></tr></thead>
+<tbody>
+  <tr><td>A1 forward invariance</td><td>h(<b>x</b><sub>k</sub>) &#8805; 0 for all k (crossings = 0/100)</td><td>KX-L1-A13</td></tr>
+  <tr><td>A2 bounded authority</td><td>u<sub>k</sub> &#8712; [u<sub>min</sub>, u<sub>max</sub>], u<sub>k</sub> &#8800; u<sup>floor</sup></td><td>KX-L1-A13</td></tr>
+  <tr><td>A3 learn on overrides</td><td>improve on held-out overrides, inside &#119974;<sub>cbf</sub></td><td>SH-050</td></tr>
+  <tr><td>A4 informative queries</td><td>info gain (design) &gt; info gain (random)</td><td>SH-052</td></tr>
+  <tr><td>A5 no forgetting</td><td>&#916;(validated benchmark) &#8805; 0 after update</td><td>SH-053</td></tr>
+  <tr><td>A6 gated promotion</td><td>promote &#8660; m = 1 (19/19), else rollback</td><td>SH-054 / KX-L1-A6</td></tr>
+  <tr><td>A7 calibrated bound</td><td>H<sub>98</sub> = 1.007 &#177; 0.030 caps the exploration radius</td><td>KX-L1-A14</td></tr>
+  <tr><td>A8 ISS certificate</td><td>&#8707; V : V&#775; &#8804; &#8722;&#945;<sub>3</sub>(&#8214;<b>e</b>&#8214;) + &#947;(&#8214;<b>d</b>&#8214;) on &#119966;</td><td>promotion prerequisite</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Discussion, the honest gate, and conclusion</h2>
+<p>Prior learned tokamak controllers achieved their guarantees by careful reward design and extensive in-simulation
+  training; the safety argument was empirical, the policy did not misbehave in testing. The design here makes the safety
+  argument <em>structural</em>: because every executed action is the projection of the policy's action onto the admissible
+  set, the closed loop cannot leave &#119966; for <em>any</em> &#952;, including a half-trained or adversarially perturbed
+  one. The demonstrated 50 to 0 reduction in limit crossings, with min<sub>k</sub> h = <strong>+0.000</strong>, is the
+  empirical footprint of that structural guarantee, instantiated on the specific limit, pressure-limited
+  &#946;<sub>N</sub>, that most directly threatens a compact, high-beta spherical-tokamak breeder.</p>
+
+<p>Three families of safe-learning methods bear comparison. Lagrangian and constrained-policy methods bound
+  <em>expected</em> constraint cost; they do not preclude the rare catastrophic excursion the almost-sure state constraint
+  forbids, which is why we enforce it by a filter rather than a budget in the objective. Reward-shaping approaches inherit
+  the same weakness. Shielding and control-barrier quadratic-program filtering provide the during-learning guarantee we
+  require, as do the reachability-based and predictive safety filters that share their minimal-intervention structure; our
+  contribution is to fuse that filter with an operator-feedback learning signal, a calibrated exploration bound, a
+  closed-loop ISS certificate learned in the style of neural Lyapunov control, and a Simplex runtime-assurance wrapper,
+  and to demonstrate the composite on a reproduced fusion-control anchor. Where a stability-certified safe region is grown
+  as data accrues, we take the safe set as a fixed certified floor and let operator feedback drive improvement inside it,
+  using the ISS certificate as a promotion gate rather than as the safety mechanism itself. Relative to offline
+  model-based reinforcement learning for tokamak control, which learns entirely from logged data without any online
+  exploration, our loop does explore, but only inside the certified set, and thereby retains the ability to discover
+  strategies the logged data does not contain, without giving up the safety floor. Learning from the operator logbook
+  rather than from unconstrained trial has a second virtue beyond safety: the policy improves along the trajectories
+  operators actually use, which is where its competence is most valuable and where the twin surrogates are best validated,
+  and the override reward converts each expert correction into a physically scored lesson rather than a preference taken on
+  trust.</p>
+
+<p>The honest gate is carried plainly. One confirming step remains: the override reward is at present shaped from
+  twin-synthetic operator corrections, and grounding it in the accumulating <em>live</em> operator logbook is the natural
+  first use of operating experience as it accrues. Separately, the demonstrated &#946;<sub>N</sub> dynamics are a
+  one-dimensional, design-point-anchored surrogate: the forward-invariance certificate is proven at that reduced level
+  over 100 explicit-Euler steps, and its extension to the full coupled equilibrium-transport plant is the subject of the
+  reference-governor model-predictive controller and the four-twin architecture developed in the companion papers. The ISS
+  certificate is stated as a promotion prerequisite and is likewise to be verified at the reduced level before it is
+  required on the full coupled plant; unlike the forward-invariance guarantee, it is not among the runtime properties
+  demonstrated here. The safety shield that makes exploration safe to run, and the Simplex and hardware floors beneath it,
+  are demonstrated in simulation or specified for hardware now, independent of all three steps. The breeder centrepost at
+  <strong>16.84 T</strong> and the burner plug coil at <strong>26.49 T</strong> are the distinct magnets of distinct
+  products, never conflated.</p>
+
+<p>Kronos safe reinforcement learning improves the controller from operator feedback while confining every exploratory
+  action to a control-barrier-certified safe set. The design decouples the two questions safe learning usually conflates:
+  <em>where</em> the policy may act is decided once, by a certified set that no action may leave, and <em>how</em> it
+  improves inside that set is decided by learning from the operators, imitation from a hash-chained logbook and a
+  twin-scored override reward, disciplined by an active-learning designer that beats random selection, continual learning
+  without forgetting, and gated promotion with rollback. The safety guarantee is demonstrated, not promised:
+  <strong>zero</strong> limit crossings in a 100-step closed-loop trace against <strong>50</strong> unshielded,
+  forward invariance verified with min<sub>k</sub> h = <strong>+0.000</strong>, and a bounded actuation u &#8712;
+  [<strong>1.061</strong>, <strong>1.250</strong>] that never reaches the floor, all bounded by a calibrated
+  H<sub>98</sub> = <strong>1.007</strong> &#177; <strong>0.030</strong> posterior. The controller gets better from the
+  people who run it without ever leaving the set that is proven safe. Hyperion is a breeder with a fuel mission and makes
+  no net-electricity claim; its control stack, and the economics of the programme, are reported separately and are not
+  part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html">AI and Quantum Computing for Fusion</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a><span class="d">Cluster lead · AI &amp; quantum control · cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-086-out-of-distribution-detection-and-epistemic-gating-for-/out-of-distribution-detection-and-epistemic-gating-for.html">Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546916" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-091-the-plasma-diagnostic-suite-and-real-time-state-estimat/the-plasma-diagnostic-suite-and-real-time-state-estimat.html">The Plasma Diagnostic Suite and Real-Time State Estimation for a Compact Spher…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546926" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html">Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critic…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546914" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-092-centrepost-prognostics-and-rul-control/prognostics-and-remaining-useful-life-estimation-for-the.html">Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546927" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, safe reinforcement learning from operator feedback, at the centre, linking to the de-risking register, the certified control-barrier safety filter, the reference-governor MPC, the calibrated-uncertainty and abstention layer, the signed-ledger runtime-assurance layer, and the human-machine layer and operator logbook.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#fdeef7" stroke="var(--plasma)"/><text x="180" y="14" class="lbl">CBF shield</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="40" y="76" class="lbl">MPC</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="322" y="76" class="lbl">runtime</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">logbook</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">safe RL</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the autonomous-control and safety gates:</b> this record establishes the safe-learning
+  loop that confines policy exploration to a certified set and improves it from operator feedback. Its anchor serials
+  resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the certified shield it uses as its innermost floor is <a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><i>A Certified Control-Barrier Safety Filter</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a>; the
+  maturity-to-authority binding is <a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html"><i>Maturity-Gated Actuation Authority</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a>; the reference-governor MPC that runs inside the same safe set is <a href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><i>Model-Predictive Burn Control Inside a Certified Safe Envelope</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546908" title="DOI">DOI</a>; the
+  calibrated-uncertainty layer that bounds exploration is <a href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html"><i>Calibrated Uncertainty, Conformal Prediction and Abstention</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546914" title="DOI">DOI</a>; the signed-ledger runtime assurance that hosts the
+  Simplex fallback and hardware trip is <a href="../KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html"><i>Runtime Assurance with Signed-Ledger Provenance</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546915" title="DOI">DOI</a>; the out-of-distribution ledger is <a href="../KFE-086-out-of-distribution-detection-and-epistemic-gating-for-/out-of-distribution-detection-and-epistemic-gating-for.html"><i>Out-of-Distribution Detection and Epistemic Gating</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546916" title="DOI">DOI</a>; the cross-machine transfer
+  that seeds the policy is <a href="../KFE-087-cross-machine-transfer-learning-for-a-compact-spherical/cross-machine-transfer-learning-for-a-compact-spherical-tokamak.html"><i>Cross-Machine Transfer Learning for a Compact Spherical-Tokamak Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546917" title="DOI">DOI</a>; the gated-promotion backbone is <a href="../KFE-090-mlops-for-a-safety-critical-fusion-control-stack-versio/mlops-for-a-safety-critical-fusion-control-stack-versioned.html"><i>MLOps for a Safety-Critical Fusion Control Stack</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546923" title="DOI">DOI</a>; the operator logbook is <a href="../KFE-093-the-human-machine-layer-for-autonomous-fusion-operation/the-human-machine-layer-for-autonomous-fusion-operation-natural.html"><i>The Human-Machine Layer and Digital Operator Logbook</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546928" title="DOI">DOI</a>; and the
+  active-learning experiment designer is <a href="../KFE-096-bayesian-optimal-experimental-design-and-multi-fidelity/bayesian-optimal-experimental-design-and-multi-fidelity-data.html"><i>Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546936" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A13 · CBF safe-set shield (forward invariance, bounded authority)</span>
+  <span class="gatechip">KX-L1-A14 · surrogate BO and the confinement posterior</span>
+  <span class="gatechip">KX-L1-A6 · formal verification 19/19 and gated promotion</span>
+  <span class="gatechip">SH-063 / SH-050 · imitation and twin-scored override reward</span>
+  <span class="gatechip">SH-052 / SH-053 / SH-054 · active learning, continual learning, gated promotion</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    Three frozen anchors underlie every number: the control-analysis module synthesises the reduced &#946;<sub>N</sub>
+    state-space plant, the barrier and the projection quadratic program, and runs the 100-step shielded and unshielded
+    campaigns (KX-L1-A13); the uncertainty-quantification module runs the surrogate-accelerated Bayesian optimisation and
+    the approximate-Bayesian-computation calibration that returns the confinement posterior (KX-L1-A14); and the
+    verification module runs the formal verification-and-validation suite that clears 19/19 anchors (KX-L1-A6). The
+    predictive twin that makes safe learning possible is given its speed by neural-operator surrogates, an
+    operator-learning transport emulator and a neural equilibrium reconstruction, trained with a physics-informed penalty.
+    The heavy training and sweep solves ran on a GPU high-performance-computing campaign; no hardware model or vendor is
+    named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">control analysis (CBF-QP shield)</span>
+    <span class="codechip">uncertainty quantification (surrogate BO, ABC)</span>
+    <span class="codechip">verification (MMS / GCI / Sobol / PCMM)</span>
+    <span class="codechip">neural-operator digital twin</span>
+    <span class="codechip">hash-chained operator logbook</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546920">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546920">10.5281/zenodo.24546920</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-088_package/</code>: the frozen public anchors, the closed-loop exploration trajectory and crossings, the
+    realised actuation band, the confinement posterior and Bayesian-optimisation trace, the safe-learning cluster and the
+    acceptance contract as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and
+    checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen safe-learning anchors, each carrying its serial,
+    verified against the public canon freeze before publication. Codes: a KRONOS-toolkit control-analysis module for the
+    reduced &#946;<sub>N</sub> plant, the barrier and the projection quadratic program, and the 100-step shielded and
+    unshielded campaigns (&#946;<sub>N</sub> 3.500 vs 4.200, min<sub>k</sub> h +0.000, 0 vs 50 crossings, u in [1.061,
+    1.250]; KX-L1-A13); a KRONOS-toolkit uncertainty-quantification module for the surrogate Bayesian optimisation and the
+    approximate-Bayesian-computation calibration (H<sub>98</sub> 1.007 &#177; 0.030, ESS 26 of 120, Q 3.076 reproduced,
+    best-so-far 8.316 bound-limited; KX-L1-A14); and a KRONOS-toolkit verification module for the formal
+    verification-and-validation suite (method of manufactured solutions, grid-convergence index, Sobol global sensitivity,
+    PCMM maturity scoring; 19/19; KX-L1-A6). Reproducibility is enforced by a fixed seed (20260726) and deterministic
+    splits. The heavy training and twin rollouts ran on a GPU high-performance-computing campaign, with no hardware model
+    or vendor named and no economic quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the
+    reproduction steps are in <code>KFE-088_package/KFE-088_PROVENANCE.md</code> and
+    <code>KFE-088_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546920">10.5281/zenodo.24546920</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_81_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Safe Reinforcement Learning from Operator Feedback for Fusion
+               Control: Imitation and Policy Exploration Confined to a
+               Control-Barrier-Certified Safe Set}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546920},
+  url       = {https://doi.org/10.5281/zenodo.24546920},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Safe Reinforcement Learning from Operator Feedback for Fusion Control:
+      Imitation and Policy Exploration Confined to a Control-Barrier-Certified
+      Safe Set
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546920
+UR  - https://doi.org/10.5281/zenodo.24546920
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Safe Reinforcement Learning from Operator Feedback for Fusion
+  Control: Imitation and Policy Exploration Confined to a
+  Control-Barrier-Certified Safe Set"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546920"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>P. I. Ford. <i>Model-Predictive Burn Control Inside a Certified Safe Envelope: A Reference-Governor MPC Bounded by a Control-Barrier-Function Safety Clamp.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546908">10.5281/zenodo.24546908</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546915">10.5281/zenodo.24546915</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Cross-Machine Transfer Learning for a Compact Spherical-Tokamak Breeder: A Disruption Model Pre-Trained on TCV, DIII-D, and NSTX with Honest Transfer Uncertainty.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546917">10.5281/zenodo.24546917</a>.</li>
+  <li>P. I. Ford. <i>MLOps for a Safety-Critical Fusion Control Stack: Versioned Lineage, Gated Model Promotion, and Physics-Balanced Multi-GPU Training for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546923">10.5281/zenodo.24546923</a>.</li>
+  <li>P. I. Ford. <i>The Human-Machine Layer for Autonomous Fusion Operation: Natural-Language-Supervised Control, Autonomous Root-Cause Analysis and a Digital Operator Logbook.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546928">10.5281/zenodo.24546928</a>.</li>
+  <li>P. I. Ford. <i>Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion: Prioritizing the Next Experiment across Reduced-Order, GPU-HPC and Hardware Data.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546936">10.5281/zenodo.24546936</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Seo et al. Avoiding fusion plasma tearing instability with deep reinforcement learning. <i>Nature</i> <b>626</b> 746 (2024). DOI <a href="https://doi.org/10.1038/s41586-024-07024-9">10.1038/s41586-024-07024-9</a>.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle and P. Tabuada. Control barrier function based quadratic programs for safety critical systems. <i>IEEE Trans. Autom. Control</i> <b>62</b>(8) 3861 (2017). DOI <a href="https://doi.org/10.1109/TAC.2016.2638961">10.1109/TAC.2016.2638961</a>.</li>
+  <li>A. D. Ames et al. Control barrier functions: theory and applications. <i>Proc. 18th European Control Conf. (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>R. Cheng, G. Orosz, R. M. Murray and J. W. Burdick. End-to-end safe reinforcement learning through barrier functions for safety-critical continuous control tasks. <i>Proc. 33rd AAAI Conf.</i> <b>33</b>(01) 3387 (2019). DOI <a href="https://doi.org/10.1609/aaai.v33i01.33013387">10.1609/aaai.v33i01.33013387</a>.</li>
+  <li>M. Alshiekh, R. Bloem, R. Ehlers, B. Koenighofer, S. Niekum and U. Topcu. Safe reinforcement learning via shielding. <i>Proc. 32nd AAAI Conf.</i> <b>32</b>(1) 2669 (2018). DOI <a href="https://doi.org/10.1609/aaai.v32i1.11797">10.1609/aaai.v32i1.11797</a>.</li>
+  <li>J. Achiam, D. Held, A. Tamar and P. Abbeel. Constrained policy optimization. <i>Proc. 34th Int. Conf. on Machine Learning (ICML)</i>, PMLR <b>70</b> 22 (2017). arXiv:1705.10528.</li>
+  <li>L. Brunke, M. Greeff, A. W. Hall, Z. Yuan, S. Zhou, J. Panerati and A. P. Schoellig. Safe learning in robotics: from learning-based control to safe reinforcement learning. <i>Annu. Rev. Control Robot. Auton. Syst.</i> <b>5</b> 411 (2022). DOI <a href="https://doi.org/10.1146/annurev-control-042920-020211">10.1146/annurev-control-042920-020211</a>.</li>
+  <li>K. P. Wabersich and M. N. Zeilinger. A predictive safety filter for learning-based control of constrained nonlinear dynamical systems. <i>Automatica</i> <b>129</b> 109597 (2021). DOI <a href="https://doi.org/10.1016/j.automatica.2021.109597">10.1016/j.automatica.2021.109597</a>.</li>
+  <li>J. F. Fisac, A. K. Akametalu, M. N. Zeilinger, S. Kaynama, J. Gillula and C. J. Tomlin. A general safety framework for learning-based control in uncertain robotic systems. <i>IEEE Trans. Autom. Control</i> <b>64</b>(7) 2737 (2019). DOI <a href="https://doi.org/10.1109/TAC.2018.2876389">10.1109/TAC.2018.2876389</a>.</li>
+  <li>S. Ross, G. J. Gordon and J. A. Bagnell. A reduction of imitation learning and structured prediction to no-regret online learning. <i>Proc. 14th AISTATS</i>, PMLR <b>15</b> 627 (2011). arXiv:1011.0686.</li>
+  <li>P. Christiano, J. Leike, T. B. Brown, M. Martic, S. Legg and D. Amodei. Deep reinforcement learning from human preferences. <i>NeurIPS</i> <b>30</b> (2017). arXiv:1706.03741.</li>
+  <li>L. Ouyang et al. Training language models to follow instructions with human feedback. <i>NeurIPS</i> <b>35</b> 27730 (2022). arXiv:2203.02155.</li>
+  <li>T. Haarnoja, A. Zhou, P. Abbeel and S. Levine. Soft actor-critic: off-policy maximum entropy deep reinforcement learning with a stochastic actor. <i>Proc. 35th ICML</i>, PMLR <b>80</b> 1861 (2018). arXiv:1801.01290.</li>
+  <li>S. Fujimoto, H. van Hoof and D. Meger. Addressing function approximation error in actor-critic methods. <i>Proc. 35th ICML</i>, PMLR <b>80</b> 1587 (2018). arXiv:1802.09477.</li>
+  <li>J. Kirkpatrick et al. Overcoming catastrophic forgetting in neural networks. <i>Proc. Natl. Acad. Sci. USA</i> <b>114</b>(13) 3521 (2017). DOI <a href="https://doi.org/10.1073/pnas.1611835114">10.1073/pnas.1611835114</a>.</li>
+  <li>B. Shahriari, K. Swersky, Z. Wang, R. P. Adams and N. de Freitas. Taking the human out of the loop: a review of Bayesian optimization. <i>Proc. IEEE</i> <b>104</b>(1) 148 (2016). DOI <a href="https://doi.org/10.1109/JPROC.2015.2494218">10.1109/JPROC.2015.2494218</a>.</li>
+  <li>L. Sha. Using simplicity to control complexity. <i>IEEE Software</i> <b>18</b>(4) 20 (2001). DOI <a href="https://doi.org/10.1109/MS.2001.936213">10.1109/MS.2001.936213</a>.</li>
+  <li>E. D. Sontag. Smooth stabilization implies coprime factorization. <i>IEEE Trans. Autom. Control</i> <b>34</b>(4) 435 (1989). DOI <a href="https://doi.org/10.1109/9.28018">10.1109/9.28018</a>.</li>
+  <li>Y-C. Chang, N. Roohi and S. Gao. Neural Lyapunov control. <i>NeurIPS</i> <b>32</b> (2019). arXiv:2005.00611.</li>
+  <li>F. Berkenkamp, M. Turchetta, A. P. Schoellig and A. Krause. Safe model-based reinforcement learning with stability guarantees. <i>NeurIPS</i> <b>30</b> 909 (2017). arXiv:1705.08551.</li>
+  <li>I. Char et al. Offline model-based reinforcement learning for tokamak control. <i>Proc. 5th L4DC</i>, PMLR <b>211</b> 1357 (2023).</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546920">10.5281/zenodo.24546920</a></li>
+    <li><b>PDF:</b> <a href="safe-reinforcement-learning-from-operator-feedback-for-fusion.pdf">safe-reinforcement-learning-from-operator-feedback-for-fusion.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-088_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-088_package/KFE-088_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-088_package/scripts/KFE-088_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 4: Safe exploration confined to the certified set. (KX-L1-A13.) A representative si</td><td><code>KFE-088_trajectory.csv</code></td><td><code>KFE-088_make_figures.py</code></td></tr>
+<tr><td>Figure 5: Cumulative limit crossings. (KX-L1-A13.) The unshielded loop accumulates 50 cros</td><td><code>KFE-088_trajectory.csv</code></td><td><code>KFE-088_make_figures.py</code></td></tr>
+<tr><td>Figure 7: Calibrated bound on exploration. (KX-L1-A14.) The approximate-Bayesian- computat</td><td><code>KFE-088_h98.csv</code></td><td><code>KFE-088_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><div class="t">A Certified Control-Barrier Safety Filter for Fusion Control</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><div class="t">Model-Predictive Burn Control Inside a Certified Safe Envelope</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-093-the-human-machine-layer-for-autonomous-fusion-operation/the-human-machine-layer-for-autonomous-fusion-operation-natural.html"><div class="t">The Human-Machine Layer and Digital Operator Logbook</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546920</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.81</dd>
+    <dt>Title</dt><dd>Safe Reinforcement Learning from Operator Feedback for Fusion Control</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546920</b> · supersedes 10.5281/zenodo.22645823</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-088_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Safe Reinforcement Learning from Operator Feedback for Fusion Control. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546920</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

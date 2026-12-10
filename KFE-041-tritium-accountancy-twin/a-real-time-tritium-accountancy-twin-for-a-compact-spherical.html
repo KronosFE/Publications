@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="b820afcb76b66019">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Real-Time Tritium-Accountancy Twin for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy</title>
+<meta name="description" content="A deuterium-tritium breeder must know, at all times, where its tritium is. Two terms of the plant balance cannot be measured and must be computed: the tritium held inside the vessel wall, and the tritium permeating through it. A FESTIM finite-element solve of the 0.5 mm tungsten on 2 mm Eurofer first-wall stack fixes the steady permeation loss at 5.16 × 10^14 T m^-2 s^-1 (0.082 g T m^-2 fpy^-1, exact to the analytic two-layer limit, temperature-independent and linear in wall load) and the retained inventory at 8.8 micrograms per square metre on the operating gradient, with breakthrough within 30 to 190 seconds. On this measured budget a maturity-gated accountancy twin closes the tritium books live. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Real-Time Tritium-Accountancy Twin for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy">
+<meta property="og:description" content="The in-vessel tritium budget of a compact spherical-tokamak breeder is a computed, well-posed, fast-settling state: a FESTIM solve fixes the permeation loss (exact to the analytic two-layer limit) and the retained wall inventory, and on that budget a maturity-gated twin closes the tritium books live, separating the tritium bred as product from the tritium held as holdup.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-041-tritium-accountancy-twin/KFE-041_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-041-tritium-accountancy-twin/a-real-time-tritium-accountancy-twin-for-a-compact-spherical.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-041-tritium-accountancy-twin/KFE-041_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-041-tritium-accountancy-twin/a-real-time-tritium-accountancy-twin-for-a-compact-spherical.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="A Real-Time Tritium-Accountancy Twin for a Compact Spherical-Tokamak Breeder: In-Vessel Inventory, Retention, and Self-Sufficiency Bookkeeping">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546847">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-041-tritium-accountancy-twin/a-real-time-tritium-accountancy-twin-for-a-compact-spherical.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Tritium accountancy; In-vessel tritium inventory; Hydrogen permeation; McNabb-Foster diffusion-trapping; FESTIM; Tungsten first wall; Eurofer97; Digital twin; Tritium self-sufficiency; Safeguards; State estimation; Compact spherical tokamak">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"A Real-Time Tritium-Accountancy Twin for a Compact Spherical-Tokamak Breeder: In-Vessel Inventory, Retention, and Self-Sufficiency Bookkeeping",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546847",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bar-prod{fill:#1e3a6a}
+.svgfig .bar-hold{fill:var(--plasma)}
+.svgfig .line-iso{fill:none;stroke:#1e3a6a;stroke-width:2.6}
+.svgfig .line-op{fill:none;stroke:var(--kfe-gold);stroke-width:2.2;stroke-dasharray:5 3}
+.svgfig .line-inv{fill:none;stroke:var(--plasma);stroke-width:2.6}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .sq{fill:#1e3a6a}
+.svgfig .sqop{fill:var(--kfe-gold)}
+.svgfig .star{fill:var(--plasma)}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h3m1 0h1m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h4m3 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h3m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m4 0h1m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m2 0h3m1 0h1m3 0h1m-21 1h1m2 0h8m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-26 1h1m3 0h2m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h2m-28 1h1m1 0h5m2 0h2m1 0h2m1 0h2m1 0h1m3 0h2m2 0h1m-24 1h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h2m1 0h2m3 0h1m2 0h1m-29 1h2m3 0h4m1 0h6m3 0h1m2 0h2m4 0h1m-29 1h2m6 0h4m1 0h3m2 0h1m1 0h3m1 0h5m-29 1h1m1 0h1m1 0h4m1 0h1m3 0h1m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m-28 1h1m1 0h1m10 0h1m4 0h1m6 0h1m1 0h1m-28 1h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m2 0h2m2 0h1m1 0h1m-26 1h6m2 0h2m1 0h3m1 0h2m1 0h2m4 0h1m1 0h2m-28 1h2m1 0h4m1 0h3m4 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h3m5 0h1m1 0h1m1 0h1m1 0h2m2 0h6m1 0h2m-27 1h2m2 0h1m1 0h1m1 0h2m3 0h3m1 0h1m1 0h9m-20 1h1m1 0h1m3 0h7m3 0h2m-26 1h7m1 0h1m1 0h3m1 0h2m3 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m5 0h1m2 0h1m1 0h1m7 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h3m3 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h1m2 0h4m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m7 0h1m1 0h1m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · In-vessel tritium accountancy</div>
+  <h1 class="cover-title">A Real-Time Tritium-Accountancy Twin</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.34</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546847</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · In-vessel tritium accountancy</div>
+  <h1 class="title">A Real-Time Tritium-Accountancy Twin</h1>
+  <p class="claim">A deuterium-tritium breeder must know, at all times, where its tritium is.
+    <em>Tritium is at once the fuel, the bred product, and the dominant radiological hazard, and it is mobile: it
+    permeates, it is trapped, and it is bred faster than it is burned. Two terms of the plant balance cannot be
+    measured directly and must be computed: how much tritium the vessel wall holds, and how much is leaking through
+    it. A FESTIM finite-element solve of the actual Hyperion first-wall stack, 0.5 mm tungsten armour on 2 mm
+    Eurofer97-class steel, fixes the steady permeation loss at 5.16 × 10<sup>14</sup> T m<sup>−2</sup> s<sup>−1</sup>,
+    exact to the analytic two-layer limit, temperature-independent and linear in wall load, and the retained
+    inventory at 8.8 micrograms per square metre on the operating gradient, with breakthrough reached within 30 to
+    190 seconds. On this measured budget we specify a maturity-gated accountancy twin that closes the tritium books
+    live, separating the tritium bred as product from the tritium held as holdup.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">In-vessel transport · FESTIM</span>
+    <span class="badge cross">Tritium accountancy · digital twin</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.34</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546847</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645876</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the problem is that tritium is mobile and two of its terms, the inventory held in the wall and the flux permeating through it, cannot be measured and must be computed; a finite-element solve of the first-wall stack measures the budget, a permeation loss of about 0.082 grams of tritium per square metre per full-power year and a retained inventory of 8.8 micrograms per square metre that settles within 30 to 190 seconds; and the result is a maturity-gated twin that closes the books live by separating the kilogram-scale bred product from the gram-scale and milligram-scale holdup.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the problem: where is the tritium -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PROBLEM · WHERE IS THE TRITIUM</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- a wall slab with implant, re-emit, permeate, trap -->
+          <rect x="30" y="40" width="26" height="120" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <rect x="56" y="40" width="70" height="120" fill="#eef1f6" stroke="#9aa6b6"/>
+          <text x="43" y="176" text-anchor="middle" class="lbl" font-size="8">W</text>
+          <text x="91" y="176" text-anchor="middle" class="lbl" font-size="8">Eurofer</text>
+          <!-- implant arrow in -->
+          <path d="M14 70 H28" stroke="var(--plasma)" stroke-width="2" fill="none"/>
+          <path d="M28 70 l-7 -3.5 0 7 z" fill="var(--plasma)"/>
+          <text x="2" y="62" class="lbl" font-size="8.5">implant</text>
+          <!-- re-emit arrow out -->
+          <path d="M28 96 H14" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+          <path d="M14 96 l7 -3.5 0 7 z" fill="var(--kfe-gold)"/>
+          <text x="2" y="112" class="lbl" font-size="8.5" fill="#8a6a1e">re-emit ~99.9995%</text>
+          <!-- permeate arrow out right -->
+          <path d="M126 100 H150" stroke="var(--plasma)" stroke-width="2" fill="none"/>
+          <path d="M150 100 l-7 -3.5 0 7 z" fill="var(--plasma)"/>
+          <text x="132" y="92" class="lbl" font-size="8.5" fill="#9b2f6e">permeate</text>
+          <text x="132" y="126" class="lbl" font-size="8.5">trapped</text>
+          <text x="20" y="196" class="val" font-size="10" fill="#9b2f6e">two terms cannot be measured</text>
+          <text x="20" y="210" class="lbl" font-size="10">the wall inventory and the permeation flux</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the measurement -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE MEASUREMENT · IN-VESSEL BUDGET</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="40" class="lbl" font-size="9.5">FESTIM solve · 0.5 mm W + 2 mm Eurofer</text>
+          <!-- two stat tiles -->
+          <rect x="16" y="52" width="94" height="58" rx="8" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="63" y="72" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">0.082</text>
+          <text x="63" y="86" text-anchor="middle" class="lbl" font-size="8">g T m⁻² fpy⁻¹</text>
+          <text x="63" y="100" text-anchor="middle" class="lbl" font-size="7.5">permeation loss</text>
+          <rect x="120" y="52" width="94" height="58" rx="8" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="167" y="72" text-anchor="middle" class="val" font-size="11" fill="#1e3a6a">8.8 µg</text>
+          <text x="167" y="86" text-anchor="middle" class="lbl" font-size="8">per m²</text>
+          <text x="167" y="100" text-anchor="middle" class="lbl" font-size="7.5">retained inventory</text>
+          <!-- exact + fast chips -->
+          <rect x="16" y="120" width="198" height="22" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="115" y="135" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">exact to the analytic limit · R_p 0.999997</text>
+          <text x="20" y="166" class="val" font-size="10" fill="#1e3a6a">small, bounded, and fast</text>
+          <text x="20" y="180" class="lbl" font-size="9.5">breakthrough within 30 to 190 s</text>
+          <text x="20" y="202" class="lbl" font-size="9">a computed, well-posed state</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result: books close -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · BOOKS CLOSE LIVE</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- two ledgers, orders apart -->
+          <text x="16" y="38" class="lbl" font-size="9" fill="#1e3a6a">PRODUCT (bred, kg-scale)</text>
+          <rect x="16" y="44" width="180" height="14" rx="3" class="bar-prod"/>
+          <text x="20" y="54.5" class="val" font-size="8.5" fill="#fff">surplus 1.62 to 3.82 kg-T/fpy</text>
+          <text x="16" y="86" class="lbl" font-size="9" fill="#9b2f6e">HOLDUP (held, g and mg)</text>
+          <rect x="16" y="92" width="52" height="14" rx="3" class="bar-hold"/>
+          <text x="72" y="103" class="lbl" font-size="8.5" fill="#9b2f6e">permeation 8 to 10 g-T/fpy</text>
+          <rect x="16" y="112" width="20" height="14" rx="3" class="bar-hold"/>
+          <text x="40" y="123" class="lbl" font-size="8.5" fill="#9b2f6e">retained wall ~0.9 mg</text>
+          <!-- separation note -->
+          <line x1="16" y1="140" x2="196" y2="140" class="limline"/>
+          <text x="20" y="162" class="val" font-size="10" fill="#9b2f6e">orders of magnitude apart</text>
+          <text x="20" y="178" class="lbl" font-size="9.5">so both ledgers close independently</text>
+          <text x="20" y="200" class="lbl" font-size="9">a maturity-gated twin closes the books live</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The accountancy case in three steps. Tritium is <b>mobile</b>, and
+    two terms of the plant balance, the inventory <b>held in the wall</b> and the flux <b>permeating through it</b>,
+    cannot be measured and must be computed. A FESTIM finite-element solve of the real first-wall stack
+    <b>measures the budget</b>: a permeation loss of <b>0.082 g T m<sup>−2</sup> fpy<sup>−1</sup></b> (exact to the
+    analytic two-layer limit, with <b>R<sub>p</sub> = 0.999997</b>) and a retained inventory of
+    <b>8.8 µg m<sup>−2</sup></b> on the operating gradient that settles within <b>30 to 190 s</b>. Because the
+    kilogram-scale <b>bred product</b> sits orders of magnitude above the gram-scale and milligram-scale
+    <b>holdup</b>, a maturity-gated twin closes both the fuel-cycle and safeguards books live.
+    <span class="chart-note">Alt text: a three-panel diagram, a wall slab with implant, re-emission, permeation and
+    trapping marking the two unmeasured terms; two stat tiles reading 0.082 grams per square metre per full-power
+    year and 8.8 micrograms per square metre, labelled exact and fast; and two ledger bars, a long kilogram-scale
+    product bar above two short gram-scale and milligram-scale holdup bars.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion plant that burns heavy hydrogen (deuterium) and super-heavy
+    hydrogen (tritium) has to make its own tritium, because tritium barely exists in nature and decays away. That
+    makes tritium three things at once: the fuel, the product the plant manufactures, and the main radioactive
+    hazard it must keep account of. The hard part is that tritium does not sit still. Some of it soaks into the
+    metal wall of the vessel, a little of it leaks straight through the wall, and the rest is bred, burned, or
+    slowly decays. To keep an honest ledger, an operator needs two numbers that no gauge can read directly: how much
+    tritium is hiding inside the wall, and how fast it is leaking through. This paper computes both from first
+    principles for the real wall of our breeder, a thin tungsten face on a steel backing, using a standard
+    hydrogen-transport solver. The leak turns out to be tiny and completely predictable: only about half a percent
+    of what hits the wall goes through, the rest bounces back, and the amount that leaks does not change with
+    temperature and scales cleanly with power. The amount hiding in the wall is larger and depends strongly on
+    temperature, which gives a simple operating rule: run the wall hot and it holds very little. Both numbers settle
+    within a couple of minutes of starting a burn, so they are a steady, knowable state rather than a slowly
+    drifting mystery. On that measured footing we lay out a real-time model, a twin of the plant, that keeps the
+    tritium books balanced live and, crucially, keeps two ledgers separate: the kilograms of tritium the plant
+    breeds as product, and the grams and milligrams it holds inside the machine. Because those two are thousands of
+    times apart in size, the plant can satisfy the people who need the surplus fuel and the people who need the
+    hazard bounded, with one balance, at the same time. The honest cautions are stated plainly: the wall-inventory
+    number is a floor that rises once radiation damage is folded in, and the leak has been verified against exact
+    mathematics rather than a second independent code, a cross-check that is scoped but not yet done.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / δ = <b>−0.30</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076 <span style="color:var(--muted)">(elongation κ = 2.0)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Tritium burn rate / half-life</td><td><b>4.769 kg-T/fpy</b> / 12.32 yr</td><td>BR-L1-A6</td></tr>
+      <tr><td>Steady permeation flux, operating gradient</td><td><b>5.16 × 10<sup>14</sup></b> T m<sup>−2</sup> s<sup>−1</sup> <span style="color:var(--muted)">(0.082 g T m<sup>−2</sup> fpy<sup>−1</sup>)</span></td><td>BR-L2-A25</td></tr>
+      <tr><td>Permeated fraction / re-emitted</td><td><b>0.00052 to 0.00060%</b> / ~99.9995%</td><td>BR-L2-A25</td></tr>
+      <tr><td>Isothermal permeation flux (temperature-independent)</td><td><b>6.00 × 10<sup>14</sup></b> T m<sup>−2</sup> s<sup>−1</sup></td><td>BR-L2-A25</td></tr>
+      <tr><td>Two-layer series-resistance ratio</td><td>R<sub>p</sub> = <b>0.999997</b> <span style="color:var(--muted)">(tungsten-diffusion-limited)</span></td><td>BR-L2-A25</td></tr>
+      <tr><td>Retained in-wall inventory (operating gradient / cold bound)</td><td><b>8.8 µg/m²</b> / 0.42 mg/m²</td><td>BR-L2-A25</td></tr>
+      <tr><td>Breakthrough (lag) time</td><td><b>30 to 190 s</b> <span style="color:var(--muted)">(192 s at 600 K; 29 s at 800 K)</span></td><td>BR-L2-A25</td></tr>
+      <tr><td>First-wall-integrated permeation (~100 m²)</td><td><b>8 to 10 g T/fpy</b></td><td>BR-L2-A25 · BR-L1-A6</td></tr>
+      <tr><td>Breeding surplus / break-even shift from loss</td><td><b>1.62 to 3.82 kg-T/fpy</b> / TBR<sub>c</sub> ≈ 1.002</td><td>BR-L1-A6 · BR-OUT-1</td></tr>
+      <tr><td>Start-up inventory (0.5 / 1 / 2 yr reserve)</td><td><b>2.38 / 4.77 / 9.54 kg</b> <span style="color:var(--muted)">(tritium-plant start-up ~1.07 kg; in-process ~675 g)</span></td><td>BR-L1-A6 · BR-SX-17</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Tritium is the state a breeder must track</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Two quantities the plant cannot measure and must compute</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: the balance, in-wall transport, and the accountancy state</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the finite-element solve and its analytic verification</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The permeation loss: diffusion-limited, temperature-independent, linear</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The retained inventory and breakthrough</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Closing the top-level ledger: self-sufficiency and start-up</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The accountancy twin and the product-versus-holdup split</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Discussion, the honest gates, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#perm-cap">The permeation loss is temperature-independent and linear</a></li>
+  <li><span class="fn">Figure 2</span><a href="#inv-cap">Retained inventory versus wall temperature</a></li>
+  <li><span class="fn">Figure 3</span><a href="#ledger-cap">The product and holdup ledgers</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced finite-element transport solve and its analytic verification. <b>Honest finding</b> = a real, named
+  gate carried openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The permeation loss is exact to the analytic limit
+      <small>The FESTIM steady permeation flux reproduces the exact two-layer series-resistance solution to seven significant figures; the stack is tungsten-diffusion-limited, so the resistance ratio evaluates to R_p = 0.999997 and the loss term is exact within the model</small></div>
+    <div class="band"><span class="val">R_p = 0.999997</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Permeation is temperature-independent and linear in wall load
+      <small>Every isothermal case gives the same 6.00 × 10^14 T m^-2 s^-1, as the diffusion-limited limit requires, and sweeping the wall load confirms exact linearity (J = 6.0 × 10^-6 times the implantation flux): the loss term scales cleanly with fusion power and holds no transient surprise</small></div>
+    <div class="band"><span class="val">6.00 × 10¹⁴ · J ∝ φ</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The loss is negligible against the breeding surplus
+      <small>Integrated over a ~100 m² first wall the permeation term is ~8 to 10 g T/fpy, small against a per-unit breeding surplus of 1.62 to 3.82 kg-T/fpy; the per-cent-level loss moves the self-sufficiency break-even ratio only to TBR_c ≈ 1.002</small></div>
+    <div class="band"><span class="val">8 to 10 g vs kg-scale</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The retained inventory is a resolved function of temperature
+      <small>The held in-wall inventory ranges from 8.8 µg/m² on the operating gradient (800 to 600 K) to 0.42 mg/m² in the cold 600 K bound, dominated by the high-energy tungsten trap: a resolved function of a measured quantity, so the estimator tracks a determined state</small></div>
+    <div class="band"><span class="val">8.8 µg to 0.42 mg/m²</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The tracked state is fast and well-posed
+      <small>Breakthrough is reached within 30 to 190 s of a burn start (192 s at 600 K, 29 s at 800 K), and the analytic time-lag law reproduces both frozen points: the inventory settles to quasi-steady within minutes rather than drifting slowly</small></div>
+    <div class="band"><span class="val">30 to 190 s</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Product and holdup ledgers are independently closable
+      <small>The bred product (surplus 1.62 to 3.82 kg, start-up ~1.07 kg, in-process ~675 g) is kilogram-scale, while the in-vessel holdup (permeation 8 to 10 g/fpy, retained wall ~0.9 mg) is grams and below: the orders-of-magnitude separation lets one balance close against both the fuel cycle and the safeguards frame</small></div>
+    <div class="band"><span class="val">kg vs g and mg</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The retained inventory is a lower bound
+      <small>The solve omits neutron-damage traps, so the held inventory is a lower bound; irradiation-induced traps in tungsten can raise it by one to two orders of magnitude as displacement damage accumulates. The twin carries a damage-dependent trap population that grows with fluence, and the steady permeation loss is unaffected</small></div>
+    <div class="band"><span class="val">floor; +1 to 2 orders with damage</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Independent verification is analytic, a second code is open
+      <small>The loss term is verified against the exact analytic two-layer series-resistance solution that the TMAP verification suite itself uses as its reference; a dedicated TMAP8 code-to-code cross-check is scoped but the local build was incomplete, so it is recorded as an open cross-code item rather than claimed</small></div>
+    <div class="band"><span class="val">analytic; second code queued</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Tritium is the state a breeder must track</h2>
+<p class="lead">In a deuterium-tritium fusion breeder the tritium is not an inert working fluid. It is the fuel, the
+  bred product, and the dominant radiological source term, and it is mobile on every timescale of interest: it is
+  implanted into and re-emitted from plasma-facing surfaces, it diffuses and is trapped in the structure, it is bred
+  in the blanket faster than it is burned, and it decays with a <strong>12.32-year</strong> half-life into helium-3.
+  Knowing how much tritium is where, continuously, and closing the balance to safeguards tolerance is therefore a
+  first-order operational requirement, not a back-office audit. It is also the quantity on which the two headline
+  claims of a breeder rest: that the plant is tritium self-sufficient with a bankable surplus, and that its mobile
+  in-vessel inventory is bounded well below licensing limits.</p>
+
+<p>This paper treats the in-vessel tritium budget of the Hyperion breeder (R<sub>0</sub> = <strong>1.20 m</strong>,
+  aspect ratio <strong>2.5</strong>, B<sub>0</sub> = 8.0 T, I<sub>p</sub> = <strong>9.66 MA</strong>, negative
+  triangularity δ = <strong>−0.30</strong>, P<sub>fus</sub> = <strong>85.04 MW</strong>, gain Q =
+  <strong>3.076</strong>) as an accountancy state to be computed and tracked. At that fusion power the plant burns
+  <strong>4.769 kg</strong> of tritium per full-power year, so a permeation loss measured in grams per full-power
+  year is a small but real term in a kilogram-scale ledger, and the held wall inventory is the state a safeguards
+  estimator must follow. We fix the balance (§3), solve the in-wall transport by finite elements and verify it
+  against the exact analytic limit (§4), report the measured permeation loss (§5) and the retained inventory and its
+  breakthrough time (§6), close the top-level self-sufficiency and start-up ledger (§7), and specify the real-time
+  accountancy twin that tracks it, separating bred product from structural holdup (§8). Every quantitative claim
+  traces to a frozen result in the Kronos Physics De-Risking Register, and the governing serial (BR-L2-A25, FESTIM)
+  is cited inline so each number is auditable.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Two quantities the plant cannot measure and must compute</h2>
+<p>Tritium accountancy in a fusion plant differs from fissile-material accountancy in a way that makes it harder, not
+  easier: a large fraction of the tritium at any instant is not in a tank where it can be assayed but is distributed
+  through the machine, implanted in walls, trapped at defects, dissolved in coolant, and resident in the breeder
+  ceramic. Two of these terms cannot be measured directly at operating temperature and pressure and must instead be
+  computed from transport physics and tracked by a model: the tritium held inside the vessel wall, and the tritium
+  permeating through it into the structure and coolant. The accountancy problem is therefore a filtering problem over
+  a state whose two most slippery components are supplied not by a gauge but by known physics.</p>
+
+<p>The transport physics of hydrogen isotopes in tungsten and reduced-activation ferritic-martensitic steel is
+  mature. Frauenfelder's diffusion and solubility data for hydrogen in tungsten and the McNabb-Foster
+  diffusion-trapping formalism underpin essentially all first-wall retention modelling; deuterium-retention
+  measurements in tungsten established the intrinsic-trap populations used here, and permeation and trapping in
+  Eurofer97 have been characterised over the relevant temperature window. These data are now assembled into open
+  finite-element transport codes, so that the retention and permeation of a specified plasma-facing stack are
+  computable rather than assumed. On the systems side, the conditions for tritium self-sufficiency and the required
+  start-up inventory have been analysed for demonstration-class plants, and the digital-twin formalism, a model of a
+  specific asset updated by that asset's data and used to predict and steer it, has matured to the point where a
+  real-time transport model can run inside the plant control cycle. What is missing, and what this paper supplies, is
+  the bridge from these computed transport numbers to a real-time accountancy state that closes the tritium books
+  live. Within the Kronos series the surrounding fuel-cycle results are frozen: the breeding ladder and fleet
+  doubling path, the net-TBR case for multi-unit tritium export, the tritium safety and source-term case, and the
+  permeation-barrier wall-chemistry choice that bounds the loss term are each developed in their own records and
+  linked below.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: the balance, in-wall transport, and the accountancy state</h2>
+<p>The quantity accountancy exists to track is the total mobile tritium inventory I<sub>T</sub>(t) of the plant. Its
+  balance collects breeding, burn, radioactive decay, and processing and structural losses,
+  dI<sub>T</sub>/dt = Ṅ<sub>bred</sub> − Ṅ<sub>burn</sub> − λ<sub>T</sub> I<sub>T</sub> − Ṅ<sub>loss</sub>, with
+  the decay constant λ<sub>T</sub> = ln 2 / t<sub>1/2</sub> and t<sub>1/2</sub> = <strong>12.32 yr</strong> (gates
+  BR-L1-A6, BR-L1-A8). Here Ṅ<sub>burn</sub> = P<sub>fus</sub> / (E<sub>DT</sub> f<sub>b</sub>) is fixed by the
+  fusion power and the fractional burn-up; at P<sub>fus</sub> = <strong>85.04 MW</strong> the frozen burn rate is
+  <strong>4.769 kg-T/fpy</strong>. The breeding source is Ṅ<sub>bred</sub> = TBR times the 14 MeV neutron rate, and
+  the loss term is the sum of processing losses and the in-vessel permeation flux integrated over the first-wall
+  area, the quantity this paper computes.</p>
+
+<p><strong>The self-sufficiency condition.</strong> Writing the fractional loss ε = Ṅ<sub>loss</sub> /
+  Ṅ<sub>bred</sub>, the steady-state surplus per unit time is S = Ṅ<sub>burn</sub> [ TBR (1 − ε) − 1 ] =
+  Ṅ<sub>burn</sub> Λ, with the closure margin <strong>Λ = TBR (1 − ε) − 1 ≥ 0</strong>. The plant closes its own
+  fuel cycle when Λ ≥ 0 and exports a surplus otherwise. The critical break-even ratio is
+  TBR<sub>c</sub> = 1 / (1 − ε), so a per-cent-level loss shifts the self-sufficiency threshold by the same per cent.
+  This is the top-level ledger the accountancy twin must satisfy; the whole of the transport analysis below exists to
+  supply ε through the permeation loss and to bound the in-vessel holdup.</p>
+
+<p><strong>In-wall transport: McNabb-Foster diffusion-trapping.</strong> The loss and holdup terms are set by
+  hydrogen-isotope transport through the plasma-facing stack. Let c<sub>m</sub>(x,t) be the mobile
+  (lattice-dissolved) tritium concentration and c<sub>t,i</sub> the concentration trapped in trap population i.
+  Conservation of mobile tritium with an implantation source and trapping exchange is the McNabb-Foster system:
+  ∂c<sub>m</sub>/∂t = ∇·(D(T) ∇c<sub>m</sub>) + Γ − Σ<sub>i</sub> ∂c<sub>t,i</sub>/∂t, with each trapped field advanced
+  by its own rate equation at trap rate ν<sub>0</sub> exp(−E<sub>d,i</sub> / k<sub>B</sub>T) and detrap rate
+  ν<sub>0</sub> exp(−E<sub>p,i</sub> / k<sub>B</sub>T). Here D(T) = D<sub>0</sub> exp(−E<sub>D</sub> / k<sub>B</sub>T)
+  is the Arrhenius lattice diffusivity. The equations are solved on the two-layer domain with tungsten
+  (L<sub>W</sub> = 0.5 mm) facing the plasma on Eurofer97-class steel (L<sub>E</sub> = 2 mm). At first-wall energies
+  the implantation range is a few nanometres, so on the millimetre scale the source is effectively a surface flux φ.</p>
+
+<p><strong>Interface continuity and the series-resistance limit.</strong> Tungsten and steel have very different
+  solubilities, so the mobile concentration is discontinuous at the interface while the chemical potential is
+  continuous. In the Sieverts (dilute) regime continuity of chemical potential reduces to continuity of the Sieverts
+  partial pressure, c<sub>m</sub><sup>W</sup> / c<sub>m</sub><sup>E</sup> = S<sub>W</sub>(T) / S<sub>E</sub>(T),
+  imposed in FESTIM as a conservative chemical-potential interface. At steady state the flux is uniform through the
+  stack; with each layer's permeation resistance R<sub>j</sub> = L<sub>j</sub> / P<sub>j</sub> (permeability
+  P<sub>j</sub> = D<sub>j</sub> S<sub>j</sub>), the steady diffusion-limited permeation flux is
+  J = φ (R<sub>impl</sub> / L<sub>W</sub>) R<sub>p</sub>, where R<sub>impl</sub> is the implantation range and
+  R<sub>p</sub> = R<sub>W</sub> / (R<sub>W</sub> + R<sub>E</sub>) is the tungsten share of the total permeation
+  resistance, a dimensionless ratio rather than a permeated fraction. The permeated fraction is
+  J/φ = (R<sub>impl</sub> / L<sub>W</sub>) R<sub>p</sub>, a few parts per million for a range of a few nanometres across
+  0.5 mm of tungsten; the rest of the implanted flux re-emits to the plasma. Because tungsten has a far larger activation energy sum and lower permeability than
+  Eurofer97 over 600 to 800 K, the solubility partition is S<sub>W</sub> / S<sub>E</sub> ~ 10<sup>−4</sup> to
+  10<sup>−5</sup> and R<sub>W</sub> dominates R<sub>E</sub>, so R<sub>p</sub> approaches 1 from below and the stack
+  is <em>tungsten-diffusion-limited</em>. Two operational facts follow: the steady permeation flux is
+  <em>temperature-independent</em> (the Arrhenius factors cancel in the diffusion-limited fraction to leading order)
+  and <em>exactly linear in the wall load</em> φ.</p>
+
+<p><strong>Breakthrough and the accountancy filter.</strong> The transient before the steady flux is established is
+  set by the diffusion time across the rate-limiting tungsten layer: the classical time-lag result gives a
+  breakthrough time τ<sub>bt</sub> ≈ L<sub>W</sub><sup>2</sup> / (6 D<sub>W</sub>(T)), so the in-vessel inventory
+  settles to quasi-steady within a diffusion time of a burn start. Given the transport model, accountancy is a state
+  estimation problem. Collecting the accountancy state x = (I<sub>T</sub>, I<sub>wall</sub>, I<sub>blkt</sub>,
+  I<sub>proc</sub>), plant mobile inventory, retained wall inventory, blanket-resident bred tritium, and
+  processing-line inventory, evolving under the balance and observed through plant diagnostics (assays, flow meters,
+  ionisation chambers, calorimetry), the estimator is a Kalman or observer recursion on that state. The two transport
+  terms that are not directly measured, I<sub>wall</sub> and the permeation component of the loss, enter the model
+  through the FESTIM-computed budget below. The accountancy closure is the requirement that the innovation, the gap
+  between measured and predicted diagnostics, stay within safeguards tolerance; because I<sub>wall</sub> and the
+  permeation loss are supplied by known physics rather than fitted, the filter tracks a determined state rather than
+  an open unknown.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the finite-element solve and its analytic verification</h2>
+<p>The transport equations are discretised and solved with FESTIM, an open-source finite-element hydrogen-transport
+  code built on the FEniCS platform (serial BR-L2-A25). The weak form is assembled with continuous Lagrange (P1)
+  elements on 573 nodes graded toward the plasma surface and the tungsten-Eurofer interface, where the concentration
+  gradients are steepest; the Sieverts interface is imposed conservatively through the chemical-potential
+  formulation, which carries the discontinuous mobile concentration without loss of flux continuity. Time integration
+  uses backward Euler with adaptive steps, and the nonlinear trapping coupling is resolved by a Newton iteration each
+  step. The quantity of interest, the steady permeation flux and the steady retained inventory, is obtained from the
+  steady-state solve; the transient time-lag is taken from the analytic result, which reproduces the frozen
+  breakthrough points.</p>
+
+<p><strong>Material properties.</strong> The transport coefficients (below) are literature values assembled through
+  the open h-transport-materials database. Tungsten uses Frauenfelder diffusivity and solubility with
+  Ogorodnikova-class intrinsic traps; Eurofer97 uses the Montupet-Leblond permeation and trapping data, whose fit
+  range spans the wall temperature. No neutron-damage traps are included, which makes the retained inventory a lower
+  bound (§9).</p>
+
+<div class="tablewrap"><table class="data">
+  <thead><tr><th>Layer</th><th>D<sub>0</sub> (m²/s)</th><th>E<sub>D</sub> (eV)</th><th>S<sub>0</sub> (m⁻³ Pa<sup>−1/2</sup>)</th><th>E<sub>S</sub> (eV)</th><th>Traps (E<sub>p</sub>; density)</th></tr></thead>
+  <tbody>
+    <tr><td>W armour, 0.5 mm</td><td>4.1 × 10⁻⁷</td><td>0.390</td><td>8.88 × 10²³</td><td>1.041</td><td>0.87 eV at 1.3 × 10⁻³; 1.00 eV at 4 × 10⁻⁴</td></tr>
+    <tr><td>Eurofer97, 2 mm</td><td>2.52 × 10⁻⁷</td><td>0.160</td><td>1.06 × 10²³</td><td>0.27</td><td>0.80 eV at 1 × 10⁻⁴</td></tr>
+  </tbody>
+</table></div>
+<p class="rail small" style="margin-top:8px">Hydrogen-transport properties of the first-wall stack used in the FESTIM
+  solve (BR-L2-A25). The permeability is P = D<sub>0</sub> S<sub>0</sub> exp(−(E<sub>D</sub> + E<sub>S</sub>) /
+  k<sub>B</sub>T); the large tungsten activation-energy sum makes it the rate-limiting layer.</p>
+
+<p><strong>Verification against the analytic limit.</strong> FESTIM is verified against the exact steady two-layer
+  series-resistance solution. Across all isothermal cases the code-to-analytic flux ratio is 1.000000 to seven
+  significant figures: the finite-element steady flux reproduces the analytic diffusion-limited limit exactly within
+  the model, and the two-layer resistance ratio evaluates to <strong>R<sub>p</sub> = 0.999997</strong> (Eurofer
+  negligible). A dedicated TMAP8 code-to-code cross-check was scoped but the local build was incomplete, so the
+  independent verification is the analytic solution that the TMAP verification suite itself uses as its reference;
+  this is recorded as an open cross-code item rather than claimed as a completed second-code run. The independent
+  analytic reproduction is what licenses the permeation loss as exact within the model.</p>
+
+<p><strong>The computational campaign.</strong> The frozen result set was produced on a GPU
+  high-performance-computing campaign, the same campaign that ran the surrounding neutronics, activation and
+  materials gates so that all fuel-cycle numbers share one provenance chain. The tritium-transport gate (BR-L2-A25)
+  ran the FESTIM and FEniCS solves, the nominal operating gradient, the isothermal 600, 700 and 800 K cases, and a
+  wall-load sweep, as a parameter batch, with the analytic verification evaluated alongside each solve. The upstream
+  terms of the balance are supplied by codes run in the same campaign: the 14 MeV source and net TBR by OpenMC with
+  DAGMC CAD geometry on ENDF/B-VIII.0 data, and the breeder-zone activation inventory, which underlies the
+  bred-product separation of §8, by the ALARA, PyNE and pypact activation chain (BR-L2-A23). The finite-element
+  transport solves themselves are modest and complete in seconds per case, so the campaign's value is throughput and
+  one-provenance reproducibility; the reduced-order integrations were cross-checked on an in-house verification node.
+  No hardware model or vendor is named, and no compute-cost information is part of this record.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The permeation loss: diffusion-limited, temperature-independent, linear</h2>
+<p>Figure 1 reports the loss term. The steady permeation flux is <strong>5.16 × 10<sup>14</sup> T m<sup>−2</sup>
+  s<sup>−1</sup></strong> in the nominal operating-gradient case (800 to 600 K across the stack), equal to
+  <strong>0.082 g T m<sup>−2</sup> fpy<sup>−1</sup></strong>: only <strong>0.00052 to 0.00060%</strong> of the implanted
+  flux crosses the wall, with <strong>~99.9995%</strong> re-emitted to the plasma. Over a ~100 m² first wall this is
+  <strong>8 to 10 g T/fpy</strong> passing into structure and coolant, a bounded holdup term for the fuel-cycle
+  balance, small against the kilogram-scale surplus. The isothermal cases all give <strong>6.00 ×
+  10<sup>14</sup></strong> T m<sup>−2</sup> s<sup>−1</sup>: the diffusion-limited steady flux is
+  temperature-independent, as the series-resistance limit requires. Sweeping the wall load confirms exact linearity,
+  φ = 10<sup>21</sup> giving J = 6.00 × 10<sup>15</sup>, on the law J = 6.0 × 10<sup>−6</sup> φ. The nominal implantation flux is therefore φ = 10<sup>20</sup>
+  T m<sup>−2</sup> s<sup>−1</sup>, and the permeated fraction J/φ is 5.2 to 6.0 × 10<sup>−6</sup>, the coefficient
+  R<sub>impl</sub>/L<sub>W</sub> of the law (an implantation range near 3 nm across 0.5 mm of tungsten). The stack is
+  tungsten-diffusion-limited: the tungsten permeation resistance exceeds Eurofer's by about 3 × 10<sup>5</sup> over
+  the operating window, so the two-layer series-resistance ratio is <strong>0.999997</strong> and the loss term is
+  exact to the analytic limit.</p>
+
+<figure aria-labelledby="perm-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 310" role="img" id="fig1perm"
+         aria-label="Steady permeation flux versus wall temperature. The isothermal flux is a flat line at 6.00 times ten to the fourteenth tritium per square metre per second across 600 to 800 kelvin, with the operating-gradient case a dashed line slightly below at 5.16 times ten to the fourteenth; a boxed note states the linear wall-load law.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The permeation loss: temperature-independent</text>
+        <text x="20" y="44" class="lbl">steady permeation flux versus wall temperature (BR-L2-A25); the diffusion-limited flux carries no hidden temperature dependence</text>
+        <!-- axes: x T 600..800 -> 120..700 ; y flux 0..7e14 -> 270..70 ; y(v)=270-(v/7)*200 (v in 1e14) -->
+        <line x1="120" y1="270" x2="700" y2="270" class="ax"/>
+        <line x1="120" y1="270" x2="120" y2="66" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="120" y="286">600</text><text x="410" y="286">700</text><text x="700" y="286">800</text>
+        </g>
+        <text x="410" y="302" text-anchor="middle" class="lbl">first-wall temperature (K)</text>
+        <g class="lbl" text-anchor="end">
+          <text x="112" y="270">0</text><text x="112" y="213">2</text><text x="112" y="156">4</text><text x="112" y="99">6</text>
+        </g>
+        <text x="40" y="168" class="lbl" transform="rotate(-90 40 168)" text-anchor="middle">permeation flux (10¹⁴ T m⁻² s⁻¹)</text>
+        <!-- isothermal flat line at 6.00e14 : y=270-(6/7)*200=98.6 -->
+        <line class="line-iso" x1="120" y1="99" x2="700" y2="99"/>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 600 K: steady permeation flux 6.00e14 T m^-2 s^-1; diffusion-limited, temperature-independent.">
+          <rect class="sq" x="114" y="93" width="12" height="12" rx="2"/>
+        </g>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 700 K: steady permeation flux 6.00e14 T m^-2 s^-1.">
+          <rect class="sq" x="404" y="93" width="12" height="12" rx="2"/>
+        </g>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 800 K: steady permeation flux 6.00e14 T m^-2 s^-1.">
+          <rect class="sq" x="694" y="93" width="12" height="12" rx="2"/>
+        </g>
+        <text x="300" y="90" class="val" font-size="10.5" fill="#1e3a6a">isothermal: 6.00 × 10¹⁴ (flat)</text>
+        <!-- operating gradient dashed at 5.16e14 : y=270-(5.16/7)*200=122.6 -->
+        <line class="line-op" x1="120" y1="123" x2="700" y2="123"/>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Operating gradient 800 to 600 K: steady permeation flux 5.16e14 T m^-2 s^-1 = 0.082 g T m^-2 fpy^-1; 0.00052 to 0.00060% permeates, ~99.9995% re-emitted.">
+          <path class="sqop" d="M410 131 l6 11 -12 0 z"/>
+        </g>
+        <text x="420" y="140" class="lbl" font-size="10" fill="#8a6a1e">operating gradient: 5.16 × 10¹⁴ (0.082 g m⁻² fpy⁻¹)</text>
+        <!-- linearity note box -->
+        <rect x="430" y="176" width="268" height="60" rx="8" fill="var(--panel)" stroke="#c9d2e0"/>
+        <text x="444" y="196" class="lbl" font-size="9.5" fill="#1e3a6a" font-weight="700">exactly linear in wall load</text>
+        <text x="444" y="212" class="lbl" font-size="9.5">J = 6.0 × 10⁻⁶ φ ; φ = 10²¹ → J = 6.00 × 10¹⁵</text>
+        <text x="444" y="228" class="lbl" font-size="9.5">R_p = 0.999997 (tungsten-diffusion-limited)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="perm-cap"><b>Figure 1. The permeation loss is temperature-independent and linear.</b> Steady
+    permeation flux versus wall temperature (BR-L2-A25). The isothermal flux is flat at <b>6.00 × 10<sup>14</sup>
+    T m<sup>−2</sup> s<sup>−1</sup></b>; the operating-gradient case sits slightly below at <b>5.16 ×
+    10<sup>14</sup></b> (0.082 g T m<sup>−2</sup> fpy<sup>−1</sup>), of which only 0.00052 to 0.00060% permeates and about
+    99.9995% re-emits. The boxed note records the exact linearity in wall load and the resistance ratio
+    R<sub>p</sub> = 0.999997. Hover a marker for its gate and conditions. Gate BR-L2-A25.
+    <span class="chart-note">Alt text: a flat navy line of permeation flux at 6.00 times ten to the fourteenth
+    across wall temperatures 600 to 800 kelvin, with three square markers on it, a dashed gold line slightly below
+    at 5.16 times ten to the fourteenth marked by a triangle, and a boxed note giving the linear wall-load law and
+    the resistance ratio 0.999997.</span></figcaption>
+</figure>
+
+<p>The temperature independence and the exact linearity are the two properties that make the loss term trivial to
+  carry in the plant balance: the permeation debit scales cleanly with fusion power and holds no transient surprise,
+  and because R<sub>p</sub> = 0.999997 the Eurofer layer adds negligible resistance, so the loss is set by tungsten
+  lattice diffusion alone. The wall-chemistry choice that holds this holdup ledger where it sits, a permeation
+  barrier that can lower the loss further, is treated in the permeation-barrier companion.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The retained inventory and breakthrough</h2>
+<p>The retained in-wall inventory is the quantity the estimator must follow, and it is a strong function of wall
+  temperature (Figure 2). On the operating gradient the wall holds only <strong>8.8 µg/m²</strong>
+  (1.75 × 10<sup>18</sup> T/m²); in the cold 600 K isothermal bound the tungsten traps fill and the inventory rises
+  nearly two orders of magnitude to <strong>0.42 mg/m²</strong> (8.38 × 10<sup>19</sup> T/m²); at 700 K it is
+  6.2 × 10<sup>18</sup> T/m², and at 800 K it falls to 9.5 × 10<sup>17</sup> T/m² (about 4.8 µg/m²). The high-energy
+  tungsten trap, with a detrapping energy of 1.00 eV, dominates the retained inventory, so a cold spot holds
+  disproportionately more tritium than a hot one. Two operational conclusions follow directly: hot-wall operation
+  minimises the held inventory, and the estimator must be temperature-aware, because the inventory hides where the
+  wall runs cold. Breakthrough is fast, about <strong>190 s</strong> at 600 K and about <strong>30 s</strong> at
+  800 K, so the in-vessel inventory reaches quasi-steady within minutes of a burn start; the analytic time-lag law,
+  evaluated with the tungsten diffusivity of the property table, reproduces both frozen points (192 s and 29 s),
+  confirming that the transient is governed by tungsten lattice diffusion. The twin therefore tracks a fast-settling
+  state rather than a slowly drifting unknown, a property that matters for a safeguards estimator, which must be able
+  to bound the inventory promptly after any operating-point change.</p>
+
+<figure aria-labelledby="inv-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 310" role="img" id="fig2inv"
+         aria-label="Retained in-wall tritium inventory versus wall temperature on a logarithmic axis, falling nearly two orders of magnitude from 8.38 times ten to the nineteenth at 600 kelvin through 6.2 times ten to the eighteenth at 700 kelvin to 9.5 times ten to the seventeenth at 800 kelvin, with the operating-gradient case marked near the hot end at 1.75 times ten to the eighteenth, and breakthrough times of about 190 and 30 seconds annotated.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Retained inventory: strongly temperature-dependent</text>
+        <text x="20" y="44" class="lbl">held in-wall tritium inventory versus wall temperature (BR-L2-A25), log axis; hot-wall operation minimises it</text>
+        <!-- axes: x T 600..800 -> 120..700 ; y log10(T/m2) 17..20 -> 270..70 ; y(L)=270-(L-17)/3*200 -->
+        <line x1="120" y1="270" x2="700" y2="270" class="ax"/>
+        <line x1="120" y1="270" x2="120" y2="60" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="120" y="286">600</text><text x="410" y="286">700</text><text x="700" y="286">800</text>
+        </g>
+        <text x="410" y="302" text-anchor="middle" class="lbl">first-wall temperature (K)</text>
+        <!-- gridlines at log 17,18,19,20 : y=270,203.3,136.7,70 -->
+        <line x1="120" y1="270" x2="700" y2="270" class="gridline"/>
+        <line x1="120" y1="203" x2="700" y2="203" class="gridline"/>
+        <line x1="120" y1="137" x2="700" y2="137" class="gridline"/>
+        <line x1="120" y1="70" x2="700" y2="70" class="gridline"/>
+        <g class="lbl" text-anchor="end">
+          <text x="112" y="273">10¹⁷</text><text x="112" y="206">10¹⁸</text><text x="112" y="140">10¹⁹</text><text x="112" y="73">10²⁰</text>
+        </g>
+        <text x="40" y="165" class="lbl" transform="rotate(-90 40 165)" text-anchor="middle">retained inventory (T m⁻²)</text>
+        <!-- isothermal curve: 600K(120,75) 700K(410,150) 800K(700,205) -->
+        <polyline class="line-inv" points="120,75 410,150 700,205"/>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 600 K (cold bound): retained inventory 8.38e19 T/m2 = 0.42 mg/m2; breakthrough ~190 s. The tungsten traps fill; a cold wall holds the most.">
+          <circle cx="120" cy="75" r="6" fill="var(--plasma)"/>
+          <text x="130" y="70" class="val" font-size="9.5" fill="#9b2f6e">0.42 mg/m² · ~190 s</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 700 K: retained inventory 6.2e18 T/m2.">
+          <circle cx="410" cy="150" r="6" fill="var(--plasma)"/>
+          <text x="420" y="146" class="lbl" font-size="9.5" fill="#9b2f6e">6.2 × 10¹⁸</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 800 K: retained inventory 9.5e17 T/m2 = about 4.8 ug/m2; breakthrough ~30 s. Hot-wall operation minimises the held inventory.">
+          <circle cx="700" cy="205" r="6" fill="var(--plasma)"/>
+          <text x="690" y="224" class="lbl" font-size="9.5" fill="#9b2f6e" text-anchor="end">9.5 × 10¹⁷ (4.8 µg/m²) · ~30 s</text>
+        </g>
+        <!-- operating gradient marker at 1.75e18 : log=18.243 -> y=187, plot near hot end x~560 -->
+        <line x1="120" y1="187" x2="700" y2="187" class="line-op"/>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Operating gradient 800 to 600 K: retained inventory 1.75e18 T/m2 = 8.8 ug/m2; the design operating point, near the hot end.">
+          <rect class="sqop" x="554" y="181" width="12" height="12" rx="2"/>
+          <text x="548" y="177" class="val" font-size="9.5" fill="#8a6a1e" text-anchor="end">operating gradient 8.8 µg/m²</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="inv-cap"><b>Figure 2. Retained inventory versus wall temperature.</b> The held in-wall tritium
+    inventory from the FESTIM solve (BR-L2-A25) spans nearly two orders of magnitude across 600 to 800 K, from
+    <b>0.42 mg/m²</b> in the cold bound to <b>9.5 × 10<sup>17</sup> T/m²</b> (about 4.8 µg/m²) at the hot end; the
+    operating-gradient case (dashed) sits near the hot end at <b>8.8 µg/m²</b>. Breakthrough falls from about 190 s
+    at 600 K to about 30 s at 800 K. Hot-wall operation minimises the held inventory. Hover a marker for its gate and
+    conditions. Gate BR-L2-A25.
+    <span class="chart-note">Alt text: a descending plasma-pink curve of retained inventory on a logarithmic axis
+    versus wall temperature, from 0.42 milligrams per square metre at 600 kelvin through 6.2 times ten to the
+    eighteenth at 700 kelvin to 9.5 times ten to the seventeenth at 800 kelvin, with a gold operating-gradient
+    marker near the hot end at 8.8 micrograms per square metre and breakthrough times of 190 and 30 seconds
+    annotated.</span></figcaption>
+</figure>
+
+<p>The in-vessel budget is delivered as a single table of gate results below: the permeation flux, the retained
+  inventory and the breakthrough time together, each a frozen result carrying its serial. The roster is sortable and
+  filterable.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the in-vessel tritium budget gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="steady permeation loss" data-value="5.16" data-basis="exact to analytic limit" data-code="festim" data-serial="BR-L2-A25"><td>Steady permeation loss (operating gradient)</td><td>5.16 × 10¹⁴ T m⁻² s⁻¹</td><td>0.082 g T m⁻² fpy⁻¹; 0.00052 to 0.00060% permeates, ~99.9995% re-emitted; exact to the analytic two-layer limit</td><td>FESTIM</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="temperature independence" data-value="6.00" data-basis="isothermal flux flat" data-code="festim" data-serial="BR-L2-A25"><td>Temperature independence (isothermal)</td><td>6.00 × 10¹⁴ T m⁻² s⁻¹</td><td>identical at 600 / 700 / 800 K; diffusion-limited steady flux</td><td>FESTIM</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="linearity in wall load" data-value="6.0e-6" data-basis="J proportional to phi" data-code="festim" data-serial="BR-L2-A25"><td>Linearity in wall load</td><td>J = 6.0 × 10⁻⁶ φ</td><td>φ = 10²¹ gives J = 6.00 × 10¹⁵; exact linearity</td><td>FESTIM</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="series resistance ratio" data-value="0.999997" data-basis="tungsten diffusion limited" data-code="analytic" data-serial="BR-L2-A25"><td>Two-layer series-resistance ratio</td><td>R_p = 0.999997</td><td>tungsten resistance exceeds Eurofer by ~3 × 10⁵; Eurofer negligible</td><td>analytic</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="retained inventory operating" data-value="8.8" data-basis="operating gradient" data-code="festim" data-serial="BR-L2-A25"><td>Retained inventory (operating gradient)</td><td>8.8 µg/m²</td><td>1.75 × 10¹⁸ T/m²; near the hot end; the estimator state</td><td>FESTIM</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="retained inventory cold bound" data-value="0.42" data-basis="cold 600 K bound" data-code="festim" data-serial="BR-L2-A25"><td>Retained inventory (cold 600 K bound)</td><td>0.42 mg/m²</td><td>8.38 × 10¹⁹ T/m²; tungsten traps fill; a cold wall holds the most</td><td>FESTIM</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="breakthrough time" data-value="190" data-basis="analytic reproduces festim" data-code="analytic" data-serial="BR-L2-A25"><td>Breakthrough (lag) time</td><td>30 to 190 s</td><td>192 s at 600 K, 29 s at 800 K; time-lag law reproduces both points</td><td>analytic</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="self sufficiency surplus" data-value="3.82" data-basis="loss moves break-even 0.2%" data-code="ode" data-serial="BR-L1-A6"><td>Self-sufficiency surplus / break-even</td><td>1.62 to 3.82 kg-T/fpy</td><td>burn 4.769 kg-T/fpy; permeation moves break-even only to TBR_c ≈ 1.002</td><td>fuel-cycle ODE</td><td>BR-L1-A6</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="start-up inventory" data-value="9.54" data-basis="reserve horizon scaling" data-code="ode" data-serial="BR-SX-17"><td>Start-up inventory (reserve horizon)</td><td>2.38 / 4.77 / 9.54 kg</td><td>0.5 / 1 / 2 yr reserve; tritium-plant start-up ~1.07 kg, in-process ~675 g</td><td>fuel-cycle ODE</td><td>BR-SX-17</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="ceramic in-process inventory" data-value="4.8" data-basis="he-purge recovery" data-code="activation" data-serial="BR-CX-17"><td>In-process ceramic inventory</td><td>~4.8 g</td><td>He-purge recovery ~98% at ~10.9 h pebble residence; bred product, not waste</td><td>activation chain</td><td>BR-CX-17</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-result="real-time accountancy module" data-value="balance closure" data-basis="closes to safeguards tolerance" data-code="estimator" data-serial="BR-034"><td>Real-time accountancy module</td><td>balance closes to tolerance</td><td>full tritium balance I_T; closure test pre-registered as a target</td><td>Kalman estimator</td><td>BR-034</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-result="in-vessel inventory estimator" data-value="inventory closure" data-basis="tracks held wall inventory" data-code="estimator" data-serial="BR-081"><td>In-vessel inventory estimator</td><td>inventory within tolerance</td><td>tracks I_wall(T) against the FESTIM budget; target</td><td>Kalman estimator</td><td>BR-081</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-result="corrosion and waste monitors" data-value="ACP and waste class" data-basis="shared activation provenance" data-code="activation" data-serial="BR-084"><td>Corrosion / waste-classification monitors</td><td>ACP and waste class in band</td><td>share the BR-L2-A23 activation state; targets</td><td>activation chain</td><td>BR-084</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-result="tmap8 cross-code check" data-value="second code" data-basis="scoped, build incomplete" data-code="tmap8" data-serial="BR-L2-A25"><td>TMAP8 code-to-code cross-check</td><td>second independent code</td><td>scoped; local build incomplete; open cross-code item (loss verified analytically)</td><td>TMAP8</td><td>BR-L2-A25</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the twin
+  modules carried as pre-registered targets and the open cross-code item, named openly.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Closing the top-level ledger: self-sufficiency and start-up</h2>
+<p>With the loss term fixed, the self-sufficiency condition can be evaluated against the frozen breeding anchors. At a
+  burn rate of <strong>4.769 kg-T/fpy</strong> the plant exports a surplus of <strong>1.62 kg-T/fpy</strong> at net
+  TBR 1.34 and <strong>3.82 kg-T/fpy</strong> at net TBR 1.80 (BR-L1-A6, BR-OUT-1); the per-cent-level permeation
+  loss shifts the break-even ratio only to <strong>TBR<sub>c</sub> ≈ 1.002</strong>, so the first-wall permeation
+  term is not what decides self-sufficiency, the net TBR is. The honest lower bound is also worth marking: an
+  as-drawn net TBR of 0.742 makes the plant a net tritium consumer that depletes a 2 kg inventory in about 1.49
+  full-power years, which is exactly the NO-GO that the breeding-lever study resolves by adding a dedicated
+  multiplier layer to reach net TBR at or above 1.05.</p>
+
+<p>The start-up inventory scales with the required reserve horizon: <strong>2.38</strong>, <strong>4.77</strong> and
+  <strong>9.54 kg</strong> for reserve times of 0.5, 1 and 2 years (BR-L1-A6), with the tritium-plant start-up itself
+  at about <strong>1.07 kg</strong> and an in-process inventory of about <strong>675 g</strong> (BR-SX-17). These are
+  the numbers the balance integrates, and they are what the accountancy twin reconciles against the measured plant
+  state. The global tritium-supply picture is consistent with this framing: the binding constraint on a fusion fuel
+  cycle is the start-up inventory of order a kilogram, not the steady in-vessel permeation, which at 8 to 10 g T/fpy
+  moves the break-even ratio by only about 0.2%.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The accountancy twin and the product-versus-holdup split</h2>
+<p>On the measured budget we specify a real-time in-vessel tritium twin. Each module runs the transport and inventory
+  physics live against plant diagnostics and is admitted to authority only after it closes its balance to safeguards
+  tolerance in simulation, the maturity-gated pattern of the Kronos control architecture applied to accountancy.
+  Three modules carry the core balance: a <strong>real-time accountancy module</strong> (BR-034) that tracks the full
+  tritium balance I<sub>T</sub>, an <strong>in-vessel inventory estimator</strong> (BR-081) that tracks the held wall
+  inventory I<sub>wall</sub>(T), and a <strong>lithium-6 tracker</strong> that anchors the breeding side of the
+  ledger. Two coupled monitors extend it to the corrosion-transported and waste-classification terms that share the
+  same neutronics and activation provenance (BR-084, BR-085, on the BR-L2-A23 activation state). The accountancy
+  module's closure depends on the inventory estimator's held-inventory number and on the permeation loss, while the
+  lithium-6 tracker lets the tritium produced be reconciled against the tritium accounted for. The acceptance
+  contract is a set of pre-registered inequalities: each module clears a closure test before it is granted authority,
+  and control authority is capped by verification maturity until the test is met. Because the mapping from criterion
+  to authority is explicit, the path from a verified estimator to a live safeguards instrument is a defined, testable
+  sequence rather than an assertion. Two criteria are already <em>demonstrated</em>, the permeation loss exact to the
+  analytic limit and the retained inventory as a resolved function of temperature; the balance-closure and
+  inventory-closure tests are carried as <em>targets</em>.</p>
+
+<p><strong>Separating product from holdup.</strong> Accountancy must not confuse tritium bred as <em>product</em> with
+  tritium held as <em>holdup</em>. The breeder-zone activation inventory (BR-L2-A23) makes the distinction concrete:
+  at long cooling times the breeder ceramic's residual activity is essentially all bred tritium held in the lithium
+  ceramic, an artefact of no-purge bookkeeping, since in operation that tritium is the recovered product (helium-purge
+  extraction recovers about 98% at a roughly 10.9 hour pebble residence, giving an in-process ceramic inventory of
+  about <strong>4.8 g</strong>; BR-CX-17), not waste. The twin encodes exactly this separation: bred tritium in the
+  blanket is credited to the product ledger and routed to recovery, while the small permeation term and the trapped
+  wall inventory are debited to the holdup ledger. The scale separation is what makes the two ledgers reconcilable
+  (Figure 3). The product terms are kilogram-scale, a breeding surplus of 1.62 to 3.82 kg-T/fpy, a start-up inventory
+  of order 1 kg, an in-process inventory of about 675 g. The in-vessel holdup terms are grams and below, a permeation
+  loss of 8 to 10 g T/fpy and a retained wall inventory over the whole 100 m² first wall of only about
+  <strong>0.9 mg</strong> on the operating gradient, rising to about 42 mg in the cold bound. Keeping the two ledgers
+  distinct is what lets the balance close simultaneously against the fuel cycle, which needs the surplus, and the
+  safeguards frame, which needs the holdup bounded.</p>
+
+<figure aria-labelledby="ledger-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig3ledger"
+         aria-label="A logarithmic bar chart separating the product ledger from the holdup ledger. The product bars, in navy, are kilogram-scale: a breeding surplus of 1.62 to 3.82 kilograms of tritium per full-power year, a tritium-plant start-up of about 1.07 kilograms, and an in-process inventory of about 675 grams. The holdup bars, in plasma-pink, are grams and below: a permeation loss of 8 to 10 grams per full-power year and a retained wall inventory of about 0.9 milligrams. The two ledgers are orders of magnitude apart.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Product versus holdup: orders of magnitude apart</text>
+        <text x="20" y="44" class="lbl">the bred product (navy, kg-scale) sits far above the in-vessel holdup (plasma, g and mg); log axis in grams</text>
+        <!-- axes: x bars ; y log10(grams) -4..4 -> 285..55 ; h(L)=(L+4)*28.75 ; top=285-h -->
+        <line x1="150" y1="285" x2="720" y2="285" class="ax"/>
+        <line x1="150" y1="285" x2="150" y2="55" class="ax"/>
+        <!-- gridlines at log -3..3 (1 mg .. 1 kg) ; y=285-(L+4)*28.75 -->
+        <g>
+          <line x1="150" y1="256" x2="720" y2="256" class="gridline"/><text x="144" y="259" class="lbl" text-anchor="end" font-size="9">1 mg</text>
+          <line x1="150" y1="228" x2="720" y2="228" class="gridline"/><text x="144" y="231" class="lbl" text-anchor="end" font-size="9">10 mg</text>
+          <line x1="150" y1="199" x2="720" y2="199" class="gridline"/><text x="144" y="202" class="lbl" text-anchor="end" font-size="9">100 mg</text>
+          <line x1="150" y1="170" x2="720" y2="170" class="gridline"/><text x="144" y="173" class="lbl" text-anchor="end" font-size="9">1 g</text>
+          <line x1="150" y1="142" x2="720" y2="142" class="gridline"/><text x="144" y="145" class="lbl" text-anchor="end" font-size="9">10 g</text>
+          <line x1="150" y1="113" x2="720" y2="113" class="gridline"/><text x="144" y="116" class="lbl" text-anchor="end" font-size="9">100 g</text>
+          <line x1="150" y1="84" x2="720" y2="84" class="gridline"/><text x="144" y="87" class="lbl" text-anchor="end" font-size="9">1 kg</text>
+        </g>
+        <!-- legend: product (navy) vs holdup (plasma) -->
+        <rect x="250" y="52" width="11" height="11" rx="2" class="bar-prod"/>
+        <text x="266" y="61" class="lbl" font-size="9.5" fill="#1e3a6a">product (bred, kg-scale)</text>
+        <rect x="430" y="52" width="11" height="11" rx="2" class="bar-hold"/>
+        <text x="446" y="61" class="lbl" font-size="9.5" fill="#9b2f6e">holdup (held, g and mg)</text>
+        <!-- product bars (navy): surplus log~3.4 top72 ; start-up log3.03 top83 ; in-process log2.83 top89 -->
+        <g class="barg" data-gate="BR-L1-A6" data-cond="Breeding surplus 1.62 to 3.82 kg-T/fpy (net TBR 1.34 to 1.80). Product ledger, kilogram-scale.">
+          <rect class="bar-prod" x="184" y="72" width="48" height="213" rx="2"/>
+          <text x="208" y="66" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">1.62–3.82 kg</text>
+          <text x="208" y="299" text-anchor="middle" class="lbl" font-size="8.5">surplus/fpy</text>
+        </g>
+        <g class="barg" data-gate="BR-SX-17" data-cond="Tritium-plant start-up inventory about 1.07 kg. Product ledger.">
+          <rect class="bar-prod" x="256" y="83" width="48" height="202" rx="2"/>
+          <text x="280" y="77" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">~1.07 kg</text>
+          <text x="280" y="297" text-anchor="middle" class="lbl" font-size="8.5">start-up</text>
+        </g>
+        <g class="barg" data-gate="BR-CX-17" data-cond="In-process ceramic inventory about 675 g (helium-purge recovery ~98% at ~10.9 h residence). Product ledger.">
+          <rect class="bar-prod" x="328" y="89" width="48" height="196" rx="2"/>
+          <text x="352" y="83" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">~675 g</text>
+          <text x="352" y="297" text-anchor="middle" class="lbl" font-size="8.5">in-process</text>
+        </g>
+        <!-- divider -->
+        <line x1="430" y1="60" x2="430" y2="285" stroke="#c9d2e0" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <!-- holdup bars (plasma): permeation log~0.95 top143 ; retained log-3.05 top258 -->
+        <g class="barg" data-gate="BR-L2-A25" data-cond="First-wall-integrated permeation loss 8 to 10 g T/fpy over the ~100 m2 first wall. Holdup ledger.">
+          <rect class="bar-hold" x="482" y="143" width="48" height="142" rx="2"/>
+          <text x="506" y="137" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">8–10 g</text>
+          <text x="506" y="299" text-anchor="middle" class="lbl" font-size="8.5">permeation/fpy</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Retained wall inventory over the whole 100 m2 first wall about 0.9 mg on the operating gradient (rising to ~42 mg in the cold bound). Holdup ledger.">
+          <rect class="bar-hold" x="554" y="258" width="48" height="27" rx="2"/>
+          <text x="578" y="252" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">~0.9 mg</text>
+          <text x="578" y="299" text-anchor="middle" class="lbl" font-size="8.5">retained wall</text>
+        </g>
+        <text x="648" y="110" class="lbl" font-size="9" fill="#9b2f6e" text-anchor="middle">orders of</text>
+        <text x="648" y="122" class="lbl" font-size="9" fill="#9b2f6e" text-anchor="middle">magnitude</text>
+        <text x="648" y="134" class="lbl" font-size="9" fill="#9b2f6e" text-anchor="middle">apart</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ledger-cap"><b>Figure 3. The product and holdup ledgers.</b> The bred <b>product</b> (navy) is
+    kilogram-scale, a breeding surplus of 1.62 to 3.82 kg-T/fpy, a start-up inventory of about 1.07 kg and an
+    in-process inventory of about 675 g; the in-vessel <b>holdup</b> (plasma-pink) is grams and below, a permeation
+    loss of 8 to 10 g T/fpy and a retained wall inventory of about 0.9 mg. The orders-of-magnitude separation is what
+    makes the two ledgers independently closable, so one balance satisfies both the fuel cycle and the safeguards
+    frame. Values from BR-L1-A6, BR-SX-17, BR-CX-17 and BR-L2-A25.
+    <span class="chart-note">Alt text: a logarithmic bar chart in grams, three tall navy product bars (surplus 1.62
+    to 3.82 kilograms, start-up about 1.07 kilograms, in-process about 675 grams) on the left and two short
+    plasma-pink holdup bars (permeation 8 to 10 grams, retained wall about 0.9 milligrams) on the right, separated
+    by a dashed divider, the two groups orders of magnitude apart.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Discussion, the honest gates, and conclusion</h2>
+<p>The accountancy case is strong precisely because its two governing numbers are computed rather than fitted. The
+  permeation loss is exact to the analytic two-layer limit and sits in a regime the transport literature would
+  predict: with tungsten armour the stack is diffusion-limited, and the parts-per-million permeation fraction (0.00052 to
+  0.00060%) with about 99.9995% re-emission is consistent with the strong recombination-limited re-emission seen for
+  hydrogen on tungsten. The retained inventory's temperature dependence, a near-two-order-of-magnitude rise from a
+  hot to a cold wall dominated by the 1.00 eV tungsten trap, is the expected signature of high-energy intrinsic traps
+  filling as detrapping slows, and it identifies the operationally useful lever: run the wall hot. At the systems
+  level, the self-sufficiency framing is the same closure-margin condition analysed for demonstration-class plants;
+  our contribution is to supply the loss fraction ε from a first-principles in-vessel transport solve and to show
+  that at 8 to 10 g T/fpy the first-wall permeation term moves the break-even ratio by only about 0.2%. Relative to a
+  periodic mass-balance audit, the twin turns accountancy into a continuously closed balance, and three properties
+  make that feasible here: the tracked state is fast (breakthrough within minutes), well-posed (the loss is exact and
+  the inventory is a resolved function of a measured temperature), and scale-separated (the holdup ledger sits orders
+  of magnitude below the product ledger), so a bounded, computed holdup term cannot corrupt the kilogram-scale
+  surplus accounting.</p>
+
+<p>The honest gates are carried plainly. First, the FESTIM solve omits neutron-damage traps and is therefore a
+  <strong>lower bound</strong> on the held inventory: irradiation-induced traps in tungsten can raise the retained
+  inventory by one to two orders of magnitude as displacement damage accumulates, and the twin accommodates this by
+  carrying a damage-dependent trap population that grows with fluence, so the inventory estimate is conservative until
+  the damage-trap term is folded in. Crucially, the steady permeation loss is <em>unaffected</em>, because traps delay
+  the flux but do not change its steady value, so the loss term and the self-sufficiency bookkeeping stand as computed
+  while only the inventory estimate carries the damage-trap conservatism. Second, the independent verification of the
+  loss term is <strong>analytic rather than a second code</strong>: the TMAP8 cross-check is scoped but not completed,
+  and is recorded as an open cross-code item. Neither gate is buried; both are stated as binding items on the record.</p>
+
+<p>The in-vessel tritium budget of a compact spherical-tokamak breeder is a computed, well-posed, fast-settling
+  state. A FESTIM finite-element solve of the actual 0.5 mm tungsten on 2 mm Eurofer first-wall stack fixes the
+  permeation loss at <strong>5.16 × 10<sup>14</sup> T m<sup>−2</sup> s<sup>−1</sup></strong> (0.082 g T m<sup>−2</sup>
+  fpy<sup>−1</sup>, exact to the analytic two-layer limit, temperature-independent and linear in wall load) and the
+  retained inventory at <strong>8.8 µg/m²</strong> on the operating gradient, strongly temperature-dependent and
+  lowest at a hot wall, with breakthrough within <strong>30 to 190 s</strong>. Integrated over the first wall the
+  permeation term is 8 to 10 g T/fpy, orders below the 1.62 to 3.82 kg-T/fpy breeding surplus, so it moves the
+  self-sufficiency threshold by only about 0.2%. On this measured budget the accountancy twin, a real-time balance,
+  an in-vessel inventory estimator, a lithium-6 tracker, and coupled corrosion and waste-classification monitors,
+  each gated to close to safeguards tolerance, closes the tritium books live, separating the tritium bred as product
+  from the tritium held as holdup so that one balance satisfies both the fuel cycle and the safeguards frame. No
+  net-electricity claim is made, and no economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-040-tritium-fuel-cycle-and-breeding-ladder/the-tritium-breeding-ladder-for-a-compact-spherical-tokamak.html">The Tritium Breeding Ladder for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546844" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-042-helium-3-fuel-cycle/the-d-3he-fuel-cycle-does-not-close-indigenously-helium-3-supply.html">The D-3He Fuel Cycle Does Not Close Indigenously</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546848" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-038-beryllium-be12ti-multipliers/beryllium-and-be12ti-neutron-multipliers-for-a-compact-spherical.html">Beryllium and Be12Ti Neutron Multipliers for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546841" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-043-neutronics-activation-twin/a-neutronics-and-activation-digital-twin-with-rigorous-two-step.html">A Neutronics and Activation Digital Twin with Rigorous-Two-Step Shutdown-Dose …</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546851" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the tritium-accountancy twin at the centre, linking to the four-coupled-twins control architecture, the permeation-barrier coatings, the net blanket TBR breeding lever, the register, and the breeder platform.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">four twins</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">perm. barrier</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">net TBR</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">breeder</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">accountancy</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder tritium safety and self-sufficiency case:</b> the in-vessel budget
+  computed here is the holdup side of the fuel-cycle balance and the state a safeguards estimator follows. Its gate
+  serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the net TBR and the loss fraction it feeds are in the breeding lever
+  (<a href="../KFE-031-blanket-tritium-breeding-lever/from-tritium-consumer-to-breeding-fleet-net-blanket-tbr-and-the.html"><i>From Tritium Consumer to Breeding Fleet</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546825" title="DOI">DOI</a>); the per-unit inventory and doubling dynamics it reconciles against are in the breeding ladder;
+  the wall chemistry that holds the holdup ledger is in the permeation-barrier coatings; the control
+  architecture it is the tritium instance of is the four-coupled-twins paper (<a href="../KFE-080-four-coupled-digital-twins-for-a-compact-spherical-toka/four-coupled-digital-twins-for-a-compact-spherical-tokamak.html"><i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546907" title="DOI">DOI</a>); and the machine whose tritium
+  it tracks is the breeder platform (<a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><i>Hyperion as a Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a>). The corrosion and waste-classification monitors share the activation
+  state of the activation-and-decommissioning paper (<a href="../KFE-036-activation-waste-and-decommissioning/component-activation-waste-class-routing-and-decommissioning-of.html"><i>Component Activation, Waste-Class Routing and Decommissioning</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546836" title="DOI">DOI</a>), and the surrounding safety and source-term case is the
+  environmental study (<a href="../KFE-114-inherent-safety-and-environmental-case/environmental-profile-accident-analysis-and-the-tritium-safety.html"><i>Environmental Profile &amp; Accident Analysis</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546966" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L2-A25 · FESTIM permeation &amp; inventory</span>
+  <span class="gatechip">BR-L1-A6 · burn rate, surplus &amp; start-up</span>
+  <span class="gatechip">BR-L1-A8 · coverage-honest consumer bound</span>
+  <span class="gatechip">BR-OUT-1 · export-scale surplus</span>
+  <span class="gatechip">BR-SX-17 · tritium-plant start-up</span>
+  <span class="gatechip">BR-CX-17 · in-process ceramic inventory</span>
+  <span class="gatechip">BR-L2-A23 · activation provenance</span>
+  <span class="gatechip">BR-034/081/084/085 · twin modules (open)</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community
+    codes. The permeation loss and the retained inventory come from FESTIM, an open-source finite-element
+    hydrogen-transport code on the FEniCS platform, solving the McNabb-Foster diffusion-trapping system on the
+    two-layer first-wall stack with a conservative Sieverts chemical-potential interface; the material properties are
+    assembled through the open h-transport-materials database. The steady flux is verified against the exact analytic
+    two-layer series-resistance solution, which is what the TMAP verification suite uses as its own reference; a
+    dedicated TMAP8 code-to-code cross-check is scoped and carried as an open item. The upstream terms of the plant
+    balance, the 14 MeV source and net TBR, come from continuous-energy Monte-Carlo neutron transport (OpenMC) with a
+    DAGMC direct-CAD pipeline on the ENDF/B-VIII.0 library, and the breeder-zone activation inventory behind the
+    product-versus-holdup split comes from the ALARA, PyNE and pypact activation chain. The accountancy state is
+    tracked by a Kalman or observer recursion over the plant tritium balance. The first-principles transport and
+    activation ran on a GPU high-performance-computing campaign; the reduced-order integrations were cross-checked on
+    an in-house verification node.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">FESTIM / FEniCS (transport)</span>
+    <span class="codechip">h-transport-materials</span>
+    <span class="codechip">analytic two-layer verification</span>
+    <span class="codechip">OpenMC · DAGMC · ENDF/B-VIII.0</span>
+    <span class="codechip">ALARA · PyNE · pypact (activation)</span>
+    <span class="codechip">Kalman / observer estimator</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546847">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546847">10.5281/zenodo.24546847</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-041_package/</code>: the frozen public anchors, the permeation budget, the retained-inventory
+    and breakthrough data, and the product-versus-holdup ledger as data, the figure scripts, a reproduce notebook,
+    and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate
+    serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), FESTIM on the
+    FEniCS platform (finite-element McNabb-Foster diffusion-trapping transport of the two-layer 0.5 mm tungsten on
+    2 mm Eurofer97 stack, with a conservative Sieverts chemical-potential interface, P1 elements on 573 graded
+    nodes), verified against the exact analytic two-layer series-resistance solution; a TMAP8 code-to-code
+    cross-check is scoped and carried as an open item. The upstream source and net TBR come from OpenMC with a DAGMC
+    pipeline on ENDF/B-VIII.0, and the breeder-zone activation inventory from the ALARA, PyNE and pypact chain. The
+    first-principles transport and activation ran on a GPU high-performance-computing campaign; the reduced-order
+    fuel-cycle integrations were cross-checked on an in-house verification node, with no hardware model or vendor
+    named and no economic quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the
+    reproduction steps are in <code>KFE-041_package/KFE-041_PROVENANCE.md</code> and
+    <code>KFE-041_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546847">10.5281/zenodo.24546847</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_34_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{A Real-Time Tritium-Accountancy Twin for a Compact
+               Spherical-Tokamak Breeder: In-Vessel Inventory, Retention,
+               and Self-Sufficiency Bookkeeping}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546847},
+  url       = {https://doi.org/10.5281/zenodo.24546847},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - A Real-Time Tritium-Accountancy Twin for a Compact Spherical-Tokamak
+      Breeder: In-Vessel Inventory, Retention, and Self-Sufficiency Bookkeeping
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546847
+UR  - https://doi.org/10.5281/zenodo.24546847
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "A Real-Time Tritium-Accountancy Twin for a Compact Spherical-Tokamak
+  Breeder: In-Vessel Inventory, Retention, and Self-Sufficiency Bookkeeping"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546847"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>From Tritium Consumer to Breeding Fleet: Net Blanket TBR and the Cross-Library Case for Multi-Unit Tritium Export from a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546825">10.5281/zenodo.24546825</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Tritium Breeding Ladder for a Compact Spherical-Tokamak Breeder: Per-Unit Inventory, Doubling Time and the Fleet Path to Tritium Self-Sufficiency.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546844">10.5281/zenodo.24546844</a>.</li>
+  <li>P. I. Ford. <i>Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak Breeder: The Liquid-Lithium-over-Tin Wall-Chemistry Choice.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546868">10.5281/zenodo.24546868</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder: Multi-Rate Co-Simulation, Propagated Uncertainty, and a Real-Time Self-Consistency Monitor.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546907">10.5281/zenodo.24546907</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Component Activation, Waste-Class Routing, and Decommissioning of a Low-Activation Compact Spherical-Tokamak Breeder: No Long-Lived Activity Above Clearance-Relevant Levels.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546836">10.5281/zenodo.24546836</a>.</li>
+  <li>R. Frauenfelder. Solution and diffusion of hydrogen in tungsten. <i>J. Vac. Sci. Technol.</i> <b>6</b> 388 (1969). DOI <a href="https://doi.org/10.1116/1.1492699">10.1116/1.1492699</a>.</li>
+  <li>A. McNabb and P. K. Foster. A new analysis of the diffusion of hydrogen in iron and ferritic steels. <i>Trans. Metall. Soc. AIME</i> <b>227</b> 618 (1963).</li>
+  <li>O. V. Ogorodnikova, J. Roth and M. Mayer. Deuterium retention in tungsten in dependence of the surface conditions. <i>J. Nucl. Mater.</i> <b>313-316</b> 469 (2003). DOI <a href="https://doi.org/10.1016/S0022-3115(02)01375-2">10.1016/S0022-3115(02)01375-2</a>.</li>
+  <li>F. Montupet-Leblond et al. Permeation and trapping of hydrogen in Eurofer97. <i>Nucl. Mater. Energy</i> <b>29</b> 101062 (2021). DOI <a href="https://doi.org/10.1016/j.nme.2021.101062">10.1016/j.nme.2021.101062</a>.</li>
+  <li>R. Delaporte-Mathurin, E. A. Hodille, J. Mougenot, Y. Charles and C. Grisolia. Finite-element analysis of hydrogen retention in ITER plasma-facing components using FESTIM. <i>Nucl. Mater. Energy</i> <b>21</b> 100709 (2019). DOI <a href="https://doi.org/10.1016/j.nme.2019.100709">10.1016/j.nme.2019.100709</a>.</li>
+  <li>R. Delaporte-Mathurin, J. Dark, G. Ferrero, E. A. Hodille, V. Kulagin and S. Meschini. FESTIM: an open-source code for hydrogen transport simulations. <i>Int. J. Hydrogen Energy</i> <b>63</b> 786 (2024). DOI <a href="https://doi.org/10.1016/j.ijhydene.2024.03.184">10.1016/j.ijhydene.2024.03.184</a>.</li>
+  <li>M. S. Alnaes et al. The FEniCS Project version 1.5. <i>Arch. Numer. Software</i> <b>3</b> 100 (2015). DOI <a href="https://doi.org/10.11588/ans.2015.100.20553">10.11588/ans.2015.100.20553</a>.</li>
+  <li>G. R. Longhurst. <i>TMAP7 User Manual.</i> Idaho National Laboratory report INL/EXT-04-02352 (rev. 2008).</li>
+  <li>R. A. Causey. Hydrogen isotope retention and recycling in fusion reactor plasma-facing components. <i>J. Nucl. Mater.</i> <b>300</b> 91 (2002).</li>
+  <li>M. Abdou et al. Physics and technology considerations for the deuterium-tritium fuel cycle and conditions for tritium fuel self-sufficiency. <i>Nucl. Fusion</i> <b>61</b> 013001 (2021). DOI <a href="https://doi.org/10.1088/1741-4326/abbf35">10.1088/1741-4326/abbf35</a>.</li>
+  <li>M. E. Sawan and M. A. Abdou. Physics and technology conditions for attaining tritium self-sufficiency for the DT fuel cycle. <i>Fusion Eng. Des.</i> <b>81</b> 1131 (2006). DOI <a href="https://doi.org/10.1016/j.fusengdes.2005.07.035">10.1016/j.fusengdes.2005.07.035</a>.</li>
+  <li>M. Kovari, M. Coleman, I. Cristescu and R. Smith. Tritium resources available for fusion reactors. <i>Nucl. Fusion</i> <b>58</b> 026010 (2018). DOI <a href="https://doi.org/10.1088/1741-4326/aa9d25">10.1088/1741-4326/aa9d25</a>.</li>
+  <li>R. J. Pearson, A. B. Antoniazzi and W. J. Nuttall. Tritium supply and use: a key issue for the development of nuclear fusion energy. <i>Fusion Eng. Des.</i> <b>136</b> 1140 (2018). DOI <a href="https://doi.org/10.1016/j.fusengdes.2018.04.090">10.1016/j.fusengdes.2018.04.090</a>.</li>
+  <li>M. Glugla et al. The ITER tritium systems. <i>Fusion Eng. Des.</i> <b>82</b> 472 (2007). DOI <a href="https://doi.org/10.1016/j.fusengdes.2007.02.025">10.1016/j.fusengdes.2007.02.025</a>.</li>
+  <li>M. G. Kapteyn, J. V. R. Pretorius and K. E. Willcox. A probabilistic graphical model foundation for enabling predictive digital twins at scale. <i>Nat. Comput. Sci.</i> <b>1</b> 337 (2021). DOI <a href="https://doi.org/10.1038/s43588-021-00069-0">10.1038/s43588-021-00069-0</a>.</li>
+  <li>R. E. Kalman. A new approach to linear filtering and prediction problems. <i>J. Basic Eng.</i> <b>82</b> 35 (1960). DOI <a href="https://doi.org/10.1115/1.3662552">10.1115/1.3662552</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546847">10.5281/zenodo.24546847</a></li>
+    <li><b>PDF:</b> <a href="a-real-time-tritium-accountancy-twin-for-a-compact-spherical.pdf">a-real-time-tritium-accountancy-twin-for-a-compact-spherical.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-041_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-041_package/KFE-041_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-041_package/scripts/KFE-041_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: The permeation loss is temperature-independent and linear (BR-L2-A25)</td><td><code>KFE-041_permeation.csv</code></td><td><code>KFE-041_make_figures.py</code></td></tr>
+<tr><td>Figure 2: Retained in-wall inventory versus wall temperature (BR-L2-A25), log axis</td><td><code>KFE-041_inventory.csv</code></td><td><code>KFE-041_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Product versus holdup ledger (BR-L1-A6, BR-SX-17, BR-CX-17, BR-L2-A25), </td><td><code>KFE-041_ledger.csv</code></td><td><code>KFE-041_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-040-tritium-fuel-cycle-and-breeding-ladder/the-tritium-breeding-ladder-for-a-compact-spherical-tokamak.html"><div class="t">The Tritium Breeding Ladder</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-057-tritium-permeation-barrier-coatings-for-a-compact-spher/tritium-permeation-barrier-coatings-for-a-compact-spherical.html"><div class="t">Tritium Permeation-Barrier Coatings</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-080-four-coupled-digital-twins-for-a-compact-spherical-toka/four-coupled-digital-twins-for-a-compact-spherical-tokamak.html"><div class="t">Four Coupled Digital Twins</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546847</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.34</dd>
+    <dt>Title</dt><dd>A Real-Time Tritium-Accountancy Twin</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546847</b> · supersedes 10.5281/zenodo.22645876</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-041_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). A Real-Time Tritium-Accountancy Twin. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546847</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1perm","fig2inv","fig3ledger"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

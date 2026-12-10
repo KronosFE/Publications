@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="0d7eacd1b7bdf568">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural-Operator Flux Surrogates for Control-Latency Transport: Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics with Manifold-Abstention Monitoring, Kronos Fusion Energy</title>
+<meta name="description" content="A predictive digital twin must evaluate turbulent transport faster than the plasma evolves, yet a nonlinear gyrokinetic flux is many orders of magnitude too slow for a control loop. We cast transport emulation as the learning of a solution operator between function spaces and demonstrate a control-latency flux surrogate for the Hyperion breeder: a degree-three ridge operator reaches held-out R2 = 0.998 and RMSE 0.088 in Q across a factor-of-ten range, and recovers the frozen anchor Q = 3.076 as 2.998. It is anchored to a native gyrokinetic spectrum (gamma = +0.318 c_s/a, byte-reproduced), differentiable end-to-end, and guarded by a manifold-abstention monitor; the companion equilibrium operator sets control latency at 0.87 ms (2877x, 0.139% RMS flux error). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Neural-Operator Flux Surrogates for Control-Latency Transport, Kronos Fusion Energy">
+<meta property="og:description" content="A learned flux operator returns the turbulent-transport response of a compact spherical-tokamak breeder at control latency: a demonstrated degree-three surrogate reaches held-out R2 = 0.998 and recovers the frozen design-point gain it was never given, anchored to a native gyrokinetic spectrum, differentiable end-to-end, and guarded by a manifold-abstention monitor, with the companion equilibrium operator sub-millisecond at a 2877-fold speedup.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-079-neural-operator-flux-surrogates-for-control-latency-tra/KFE-079_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-079-neural-operator-flux-surrogates-for-control-latency-tra/neural-operator-flux-surrogates-for-control-latency-transport.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-079-neural-operator-flux-surrogates-for-control-latency-tra/KFE-079_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-079-neural-operator-flux-surrogates-for-control-latency-tra/neural-operator-flux-surrogates-for-control-latency-transport.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Neural-Operator Flux Surrogates for Control-Latency Transport: Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics with Manifold-Abstention Monitoring">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546906">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-079-neural-operator-flux-surrogates-for-control-latency-tra/neural-operator-flux-surrogates-for-control-latency-transport.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Neural operator; DeepONet; Fourier neural operator; Transport surrogate; Gyrokinetics; CGYRO; TGYRO; TGLF; Differentiable digital twin; Real-time control; Conformal prediction; Manifold abstention; Negative triangularity; Compact spherical tokamak">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Neural-Operator Flux Surrogates for Control-Latency Transport: Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics with Manifold-Abstention Monitoring",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546906",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bar-pos{fill:#1e3a6a}
+.svgfig .bar-free{fill:var(--kfe-gold)}
+.svgfig .bar-flag{fill:#2f7a44}
+.svgfig .bar-out{fill:#9b2f6e}
+.svgfig .clean{stroke:#2f7a44}
+.svgfig .dirty{stroke:#9b2f6e}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h3m1 0h3m4 0h1m2 0h7m-29 1h1m5 0h1m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h4m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m4 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h1m2 0h4m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m1 0h1m1 0h5m-21 1h1m1 0h2m1 0h3m1 0h1m2 0h1m4 0h4m1 0h1m2 0h1m1 0h2m-29 1h1m2 0h2m2 0h3m1 0h2m1 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-29 1h1m3 0h1m1 0h2m5 0h1m2 0h1m4 0h4m1 0h2m-27 1h5m2 0h1m2 0h3m5 0h3m1 0h2m3 0h1m-28 1h6m1 0h1m1 0h1m4 0h3m2 0h1m4 0h2m-27 1h1m2 0h1m1 0h1m1 0h6m1 0h2m1 0h1m1 0h5m2 0h3m-28 1h6m5 0h2m2 0h1m1 0h2m2 0h2m2 0h3m-29 1h2m2 0h2m1 0h2m2 0h2m2 0h2m2 0h4m4 0h1m-28 1h5m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m-27 1h1m3 0h1m3 0h2m1 0h1m2 0h3m5 0h1m1 0h3m-28 1h1m3 0h1m1 0h1m2 0h1m1 0h5m1 0h1m5 0h1m2 0h1m-25 1h1m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m-26 1h7m1 0h3m1 0h2m2 0h10m-19 1h1m1 0h3m4 0h4m3 0h5m-29 1h7m1 0h2m1 0h1m2 0h1m3 0h3m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m4 0h3m2 0h3m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m7 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m5 0h1m3 0h2m3 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h4m3 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h2m3 0h1m1 0h1m2 0h1m1 0h3m4 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · Computation &amp; control · Transport surrogate</div>
+  <h1 class="cover-title">Neural-Operator Flux Surrogates for Control-Latency Transport</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.72</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546906</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · Computation &amp; control · Transport surrogate</div>
+  <h1 class="title">Neural-Operator Flux Surrogates for Control-Latency Transport</h1>
+  <p class="claim">A predictive digital twin is only useful if it runs <em>ahead</em> of the plant, and that means
+    evaluating turbulent transport faster than the plasma evolves.
+    <em>The trouble is that transport is the most expensive quantity in the whole plasma model: a nonlinear gyrokinetic
+    flux costs thousands of GPU-hours per point and returns after hours, and even a reduced quasilinear model is a heavy
+    call at the kilohertz rates a control loop needs. This record resolves that tension with a learned flux operator. We
+    cast transport emulation as the learning of a solution operator between the local-state and turbulent-flux function
+    spaces, and demonstrate a control-latency surrogate for the Hyperion compact spherical-tokamak breeder. A
+    closed-form degree-three ridge operator reproduces the integrated-transport gain to a held-out R2 of 0.998 and an
+    RMSE of 0.088 in Q across a factor-of-ten range, and recovers the frozen design-point anchor Q = 3.076 as 2.998, a
+    number it was never given. The operator is anchored to a native gyrokinetic spectrum that byte-reproduces its
+    reference growth rate, it is differentiable end-to-end so the controller gets a local linear model for free, and it
+    is guarded by a manifold-abstention monitor that hands authority to a deterministic floor out of distribution. On
+    this demonstrated base the neural-operator build carries the same pattern to full profile fidelity.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · Computation &amp; control</span>
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Differentiable twin · control latency</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.72</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546906</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645803</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the problem is that turbulent transport sets confinement but is the most expensive quantity in the plasma model, with a nonlinear gyrokinetic flux costing thousands of GPU-hours and even a quasilinear model too slow for a kilohertz control loop, so first-principles fidelity and control latency are in direct tension; the resolution is a learned flux operator that is anchored case by case to a native gyrokinetic spectrum, differentiable end-to-end so the controller linearises the response on the fly, and guarded by a manifold-abstention monitor that hands authority to a deterministic floor out of distribution; and the result is a demonstrated degree-three surrogate reaching held-out R squared 0.998 and recovering the frozen gain 3.076 as 2.998, with the companion equilibrium operator sub-millisecond at a 2877-fold speedup, setting the acceptance-gated path to a full neural flux operator at a flux normalised RMSE below five percent inside a fifty-millisecond shadow lead.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the problem -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PROBLEM · TRANSPORT IS EXPENSIVE</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="26" text-anchor="middle" class="val" font-size="10.5">the twin must run ahead</text>
+          <rect x="16" y="38" width="204" height="30" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="51" text-anchor="middle" class="lbl" font-size="9">nonlinear gyrokinetics:</text>
+          <text x="118" y="62" text-anchor="middle" class="lbl" font-size="9">thousands of GPU-hours / point</text>
+          <rect x="16" y="76" width="204" height="30" rx="6" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="118" y="89" text-anchor="middle" class="lbl" font-size="9">quasilinear model: seconds</text>
+          <text x="118" y="100" text-anchor="middle" class="lbl" font-size="9">still too slow for the loop</text>
+          <line x1="16" y1="118" x2="220" y2="118" class="limline"/>
+          <text x="20" y="138" class="val" font-size="9.5" fill="#9b2f6e">two needs in tension</text>
+          <text x="20" y="154" class="lbl" font-size="9">first-principles fidelity, and</text>
+          <text x="20" y="166" class="lbl" font-size="9">control latency at kilohertz</text>
+          <text x="20" y="190" class="lbl" font-size="9">a control decision wants the</text>
+          <text x="20" y="201" class="lbl" font-size="9">flux many times per tick</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the resolution -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESOLUTION · A LEARNED FLUX OPERATOR</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="22" width="200" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="38" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">anchored</text>
+          <text x="116" y="52" text-anchor="middle" class="lbl" font-size="8.5">to a native gyrokinetic spectrum</text>
+          <rect x="16" y="70" width="200" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="86" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">differentiable</text>
+          <text x="116" y="100" text-anchor="middle" class="lbl" font-size="8.5">a local linear model for the controller</text>
+          <rect x="16" y="118" width="200" height="40" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="116" y="134" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">guarded</text>
+          <text x="116" y="148" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">manifold-abstention to a safe floor</text>
+          <line x1="16" y1="170" x2="216" y2="170" class="limline"/>
+          <text x="116" y="188" text-anchor="middle" class="lbl" font-size="9">learns a map between</text>
+          <text x="116" y="200" text-anchor="middle" class="lbl" font-size="9">function spaces, not vectors</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · ACCURATE, ANCHORED, FAST</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="208" height="34" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="35" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">held-out R&#178; = 0.998</text>
+          <text x="120" y="48" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">RMSE 0.088 in Q</text>
+          <text x="16" y="74" class="lbl" font-size="9">anchor <tspan class="val" fill="#1e3a6a">3.076</tspan> recovered as <tspan class="val" fill="#1e3a6a">2.998</tspan></text>
+          <text x="16" y="90" class="lbl" font-size="9">range <tspan class="val" fill="#1e3a6a">Q in [1.19, 12.44]</tspan></text>
+          <text x="16" y="106" class="lbl" font-size="9">GK anchor <tspan class="val" fill="#1e3a6a">&#947; = +0.318 c&#8347;/a</tspan></text>
+          <text x="16" y="122" class="lbl" font-size="9">equilibrium op <tspan class="val" fill="#1e3a6a">0.87 ms</tspan> (<tspan class="val" fill="#1e3a6a">2877&#215;</tspan>)</text>
+          <line x1="16" y1="134" x2="224" y2="134" class="limline"/>
+          <text x="16" y="152" class="lbl" font-size="8.5" fill="#8a6a1e">the path the build extends</text>
+          <rect x="16" y="160" width="208" height="42" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="120" y="176" text-anchor="middle" class="lbl" font-size="8">full neural flux operator, target</text>
+          <text x="120" y="189" text-anchor="middle" class="lbl" font-size="8">NRMSE &lt; 5% inside a 50 ms shadow</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The argument in three steps. <b>The problem</b>: turbulent transport
+    sets confinement, yet it is the most expensive quantity in the plasma model, so first-principles fidelity and control
+    latency pull against each other. <b>The resolution</b>: a learned flux operator that is <b>anchored</b> to a native
+    gyrokinetic spectrum, <b>differentiable</b> end-to-end so the controller receives a local linear model directly, and
+    <b>guarded</b> by a manifold-abstention monitor that hands authority to a deterministic floor out of distribution.
+    <b>The result</b>: a demonstrated degree-three surrogate at held-out R2 = 0.998 and RMSE 0.088 in Q, recovering the
+    frozen gain 3.076 as 2.998, with the companion equilibrium operator at 0.87 ms (a 2877-fold speedup), setting the
+    acceptance-gated path to a full neural flux operator at a normalised RMSE below 5% inside a 50 ms shadow lead.
+    <span class="chart-note">Alt text: a three-panel diagram, the cost and latency problem of turbulent transport; a
+    learned flux operator that is anchored, differentiable and guarded; and the demonstrated accuracy, anchor recovery,
+    sub-millisecond equilibrium latency and the pre-registered neural-operator target.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion machine has to be flown, not just built, and the Kronos plan is to
+    fly it with a digital twin that runs a step ahead of the real plasma and asks, many times a second, what the plasma
+    is about to do. The hardest thing to predict is turbulence, the swirling heat loss that decides how well the plasma
+    holds its energy. Predicting it properly means a simulation so heavy it can take hours and a small supercomputer for
+    a single answer, which is useless to a control loop that has to decide in a fraction of a millisecond. Our answer is
+    to train a fast stand-in. We treat the heavy simulation as a function, the thing that turns the plasma's state into
+    its heat loss, and we teach a compact model to copy that function. The demonstrated version is deliberately simple, a
+    smooth polynomial over the three knobs an operator actually turns, and it works: tested on cases it never saw it
+    reproduces the machine's performance almost perfectly, and when asked for the official design-point number, a value
+    it was never shown, it returns an answer that is right to within a few percent. We do three things that separate this
+    from a hopeful curve-fit. We tie the stand-in to the real turbulence physics, through a first-principles calculation
+    that we can reproduce down to the last digit. We make it differentiable, which means it can hand the controller not
+    just a prediction but the exact way that prediction changes, the sensitivity a controller needs, for free. And we
+    give it a conscience: a monitor that watches whether a question has strayed outside the range the model was trained
+    on, and, if it has, hands control back to a simple, safe rule rather than letting the model guess. We also
+    measured how fast each piece runs; the companion that reconstructs the machine's magnetic shape returns a
+    solver-grade answer in under a millisecond, far inside the time budget. The honest limit is stated plainly: the
+    simple stand-in is proven, and the full, more capable version, a neural operator trained on the heavy simulations, is
+    the next step, with its accuracy target set in advance rather than already met.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Breeder design point: plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / δ = <b>&minus;0.30</b> <span style="color:var(--muted)">(κ = 2.0)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / <b>3.076</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Demonstrated surrogate: held-out R<sup>2</sup> / RMSE in Q</td><td><b>0.998</b> / <b>0.088</b> <span style="color:var(--muted)">(worst case 0.35)</span></td><td>BR-L2-A12</td></tr>
+      <tr><td>Held-out gain range / anchor recovery (3.076 unseen)</td><td>Q in <b>[1.19, 12.44]</b> / returns <b>2.998</b></td><td>BR-L2-A12</td></tr>
+      <tr><td>Training / held-out samples / monomial features</td><td><b>500</b> / <b>100</b> / 20 (degree 3)</td><td>BR-L2-A12</td></tr>
+      <tr><td>Design box (f<sub>G</sub> × T<sub>i0</sub> × H<sub>98</sub>)</td><td>[<b>0.24</b>, <b>0.36</b>] × [12, 18] keV × [0.85, 1.15]</td><td>BR-L2-A12</td></tr>
+      <tr><td>Linear-gyrokinetic growth rate (byte-reproduced)</td><td>γ = <b>+0.318 c<sub>s</sub>/a</b> <span style="color:var(--muted)">(ω = &minus;0.2384, γ = +0.3179)</span></td><td>BR-L2-A18 · A18b</td></tr>
+      <tr><td>Negative-triangularity linear-drive suppression</td><td><b>31 to 60%</b> across k<sub>y</sub>ρ<sub>s</sub> in [0.1, 6.0]</td><td>BR-L2-A18c</td></tr>
+      <tr><td>Nonlinear suppression (ion / electron scale) · mass ratio</td><td>~40% / ~80% · m<sub>i</sub>/m<sub>e</sub> = <b>3672</b></td><td>BR-L2-A1/A13</td></tr>
+      <tr><td>Flux-driven confinement τ<sub>E</sub> / H<sub>98</sub> <span style="color:var(--muted)">(analytic 0.358)</span></td><td><b>0.410 s</b> / ~<b>0.94</b></td><td>BR-L1-A11</td></tr>
+      <tr><td>Equilibrium operator: latency / speedup / RMS ψ error</td><td><b>0.87 ms</b> / <b>2877&times;</b> / <b>0.139%</b> <span style="color:var(--muted)">(was 1.79%)</span></td><td>KX-L1-A11</td></tr>
+      <tr><td>Fast loop / predictive-shadow lead / Jacobian tolerance</td><td><b>50</b> µs / <b>50 to 100 ms</b> / 10<sup>&minus;3</sup></td><td>BR-L2-A12</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point and surrogate anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Transport sets confinement, and transport is expensive</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Neural operators as the resolution</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations and the formal surrogate problem</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Computational methodology: the GPU HPC campaign</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The demonstrated flux surrogate</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Transport ground truth: the gyrokinetic anchor and the quiet basin</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Control latency and the shadow budget</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Manifold-abstention monitoring and model promotion</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>From surrogate to neural operator, discussion, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#designpoint-cap">The breeder design point the surrogate emulates</a></li>
+  <li><span class="fn">Figure 2</span><a href="#ladder-cap">The multi-fidelity ground-truth ladder</a></li>
+  <li><span class="fn">Figure 3</span><a href="#designbox-cap">The design box and its sampling</a></li>
+  <li><span class="fn">Figure 4</span><a href="#response-cap">The demonstrated surrogate response</a></li>
+  <li><span class="fn">Figure 5</span><a href="#degree-cap">Operator-order selection</a></li>
+  <li><span class="fn">Figure 6</span><a href="#spectrum-cap">The linear-gyrokinetic spectrum</a></li>
+  <li><span class="fn">Figure 7</span><a href="#nonlinear-cap">The nonlinear turbulence anchor</a></li>
+  <li><span class="fn">Figure 8</span><a href="#latency-cap">Control latency and the shadow budget</a></li>
+  <li><span class="fn">Figure 9</span><a href="#eqaccuracy-cap">Equilibrium-operator accuracy against its target</a></li>
+  <li><span class="fn">Figure 10</span><a href="#abstain-cap">The manifold-abstention monitor</a></li>
+  <li><span class="fn">Figure 11</span><a href="#loop-cap">The differentiable flux surrogate in the predictive control loop</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced surrogate fit, gyrokinetic and flux-driven solves and their verification. <b>Honest finding</b> = a real,
+  named gate carried openly, not a completed production measurement.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The demonstrated surrogate reproduces the confinement response
+      <small>A closed-form degree-three ridge operator over the three operating variables reaches a held-out coefficient of determination R2 = 0.998 and an RMSE of 0.088 in Q, with a pre-registered worst case of 0.35, fit on 500 training and 100 held-out samples over 20 monomial features (gate BR-L2-A12)</small></div>
+    <div class="band"><span class="val">R&#178; 0.998 · RMSE 0.088 in Q</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">It recovers the frozen design-point gain it was never given
+      <small>At the design point the surrogate returns Q = 2.998 against the frozen anchor 3.076, a 2.5% offset on a number held out of training; this is the sharp test of whether the operator learned the physics rather than memorised the box</small></div>
+    <div class="band"><span class="val">3.076 recovered as 2.998</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The accuracy holds across a factor of ten in gain
+      <small>The held-out set spans Q in [1.19, 12.44], a factor of ten, reflecting the threshold-like sensitivity of a confinement-limited gain to temperature and confinement; the error distribution is centred and tight, with no heavy tail</small></div>
+    <div class="band"><span class="val">Q in [1.19, 12.44]</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">It is anchored to a native, byte-reproduced gyrokinetic spectrum
+      <small>A native linear-gyrokinetic (CGYRO) spectrum byte-reproduces its reference growth rate, gamma = +0.318 c_s/a (eigenvalue omega = minus 0.2384, gamma = +0.3179, byte-identical to the bundled reference reg01), so the turbulence anchor is not merely converged but bit-reproducible (gates BR-L2-A18, A18b)</small></div>
+    <div class="band"><span class="val">γ = +0.318 c<sub>s</sub>/a, byte-reproduced</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Negative triangularity suppresses the turbulent drive
+      <small>Across the resolved spectrum k_y rho_s in [0.1, 6.0] negative triangularity suppresses the linear drive by 31 to 60% below the positive-triangularity reference; the reference nonlinear solve suppresses the turbulent transport by about 40% at the ion scale and about 80% at the electron scale at the real mass ratio 3672, robust across a factor-of-sixteen collisionality span (gates BR-L2-A18c, BR-L2-A1/A13)</small></div>
+    <div class="band"><span class="val">31 to 60% linear suppression</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A flux-driven solve sets the integrated confinement at the design point
+      <small>A flux-driven integrated transport solve (TGYRO) returns an energy confinement time tau_E = 0.410 s at an effective H98 of about 0.94, consistent with and supporting the Q = 3.076 design point, against a companion analytic estimate of 0.358 (gate BR-L1-A11)</small></div>
+    <div class="band"><span class="val">τ<sub>E</sub> 0.410 s · H<sub>98</sub> ~ 0.94</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Control latency is measured, not promised
+      <small>The companion physics-informed equilibrium operator returns a solver-grade poloidal-flux map in 0.87 ms, a 2877-fold speedup over the free-boundary Grad-Shafranov solve, at an RMS flux error of 0.139%, inside the 0.5% target and below an earlier 1.79%; every online call clears the 50 ms shadow budget by more than an order of magnitude (gate KX-L1-A11)</small></div>
+    <div class="band"><span class="val">0.87 ms · 2877&times; · 0.139%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">It is differentiable and guarded
+      <small>The operator is closed-form and infinitely differentiable, so the same evaluation returns the gain and its exact sensitivities, giving the controller a local linear model without a finite-difference sweep (Jacobian accepted against finite differences to 10 to the minus 3); a manifold-abstention monitor hands authority to a deterministic floor when a query leaves the validated envelope (gates BR-L2-A12, BR-L1-A11)</small></div>
+    <div class="band"><span class="val">Jacobian for free · abstention guard</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The full-profile neural operator is the one open modelling item
+      <small>The demonstrated operator is a reduced operating-variable surrogate; the full-profile neural flux operator (DeepONet/FNO, NeuralCGYRO) against held-out gyrokinetics is the open item, and its acceptance bound, a flux normalised RMSE below 5% at a shadow lead-time of at least 50 ms, is pre-registered rather than yet measured (gate BR-L2-A12)</small></div>
+    <div class="band"><span class="val">neural operator NRMSE &lt; 5%, pre-registered</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The marginal-point confinement anchor is supported, not converged
+      <small>The flux-driven TGYRO solve at the negative-triangularity marginal point shows limit-cycle behaviour with a residual of 0.61, so the tau_E = 0.410 s anchor is reported as supported rather than converged to machine tolerance; the manifold-abstention monitor is the designed mitigation, since it is precisely this marginal regime where authority returns to the deterministic floor (gate BR-L1-A11)</small></div>
+    <div class="band"><span class="val">τ<sub>E</sub> supported; residual 0.61</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+<h2 class="sec" id="s1"><span class="n">1</span> Transport sets confinement, and transport is expensive</h2>
+<p class="lead">The confinement of a compact spherical tokamak is governed by turbulent transport, the most expensive
+  quantity in the whole plasma model to compute. The gold standard is a nonlinear gyrokinetic simulation, which resolves
+  the five-dimensional perturbed distribution function on a flux tube and integrates it for many correlation times; a
+  single converged flux point costs thousands of GPU-hours and returns after hours of wall clock. Reduced quasilinear
+  models compress that physics into a fast surrogate of the linear spectrum and a saturation rule, and run in seconds,
+  but seconds is still far too slow for a control loop that must close at kilohertz.</p>
+<p>The machine that anchors this study is the Hyperion breeder, a compact, high-power-density device: it holds a plasma
+  current I<sub>p</sub> = <strong>9.66 MA</strong> at a major radius of only R<sub>0</sub> = <strong>1.20 m</strong>
+  behind a centrepost magnet at a peak field of <strong>16.84 T</strong>, on-axis field B<sub>0</sub> = 8.0 T,
+  elongation κ = <strong>2.0</strong>, aspect ratio 2.5, in a negative-triangularity (δ = <strong>&minus;0.30</strong>)
+  regime chosen for its quiet, edge-localised-mode-free edge, at a fusion gain Q = <strong>3.076</strong> and fusion
+  power P<sub>fus</sub> = <strong>85.04 MW</strong>. In a machine this compact the characteristic times of vertical
+  instability, thermal transients and profile evolution are short, and the premise of the Kronos control architecture is
+  a digital twin that runs <em>ahead</em> of the plant and evaluates transport many times per control decision. The two
+  requirements, first-principles fidelity and control latency, are in direct tension, and closing that gap is the
+  subject of this record. Hyperion is treated throughout as a breeder, a strategic-materials machine; no net-electricity
+  claim is made for it. Every quantitative claim traces to a frozen result in the Kronos Physics De-Risking Register,
+  with serial identifiers (for example BR-L2-A12, BR-L2-A18, KX-L1-A11) given inline so each number is auditable.</p>
+
+<figure class="full" aria-labelledby="designpoint-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img"
+         aria-label="A poloidal cross-section of the Hyperion breeder plasma drawn to scale from its frozen shape parameters: a compact, strongly elongated reversed-D at major radius 1.20 metres, minor radius 0.48 metres, elongation 2.0 and negative triangularity minus 0.30, so the top and bottom points sit outboard of the geometric centre. Beside it a panel lists the frozen design-point anchors: plasma current 9.66 megaamperes, on-axis field 8.0 tesla, centrepost peak field 16.84 tesla, fusion gain 3.076 and fusion power 85.04 megawatts.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The machine the transport twin emulates</text>
+        <text x="20" y="44" class="lbl">Hyperion breeder poloidal cross-section, drawn to scale from the frozen shape; design-point anchors at right (BR-L1-A12)</text>
+
+        <!-- R-Z axes (uniform scale 114 px/m on BOTH R and Z, so the kappa=2 elongation renders true to scale) -->
+        <line x1="143" y1="70" x2="143" y2="310" class="ax"/>
+        <line x1="143" y1="310" x2="372" y2="310" class="ax"/>
+        <!-- R (major-radius) ticks at 114 px/m, R0=1.20 -> x=280: 0->143, 0.5->200, 1.0->257, 1.5->314 -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="143" y="324">0</text><text x="200" y="324">0.5</text><text x="257" y="324">1.0</text>
+          <text x="314" y="324">1.5</text>
+          <text x="258" y="340" font-weight="700">major radius R (m)</text>
+        </g>
+        <!-- Z (height) ticks: +1.0->76, +0.5->133, 0->190, -0.5->247, -1.0->304 (114 px/m) -->
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <text x="137" y="79">+1.0</text><text x="137" y="136">+0.5</text><text x="137" y="193">0</text>
+          <text x="137" y="250">&minus;0.5</text><text x="137" y="307">&minus;1.0</text>
+        </g>
+        <text x="109" y="190" class="lbl" font-size="9" transform="rotate(-90 109 190)" text-anchor="middle">height Z (m)</text>
+
+        <!-- plasma boundary (reversed-D, negative triangularity); R0=1.20, a=0.48, kappa=2.0, delta=-0.30 at 114 px/m -->
+        <polygon points="334.7,190.0 333.8,161.7 331.0,135.3 326.1,112.6 318.8,95.2 308.9,84.3 296.4,80.6 281.8,84.3 265.9,95.2 250.5,112.6 237.3,135.3 228.4,161.7 225.3,190.0 228.4,218.3 237.3,244.7 250.5,267.4 265.9,284.8 281.8,295.7 296.4,299.4 308.9,295.7 318.8,284.8 326.1,267.4 331.0,244.7 333.8,218.3"
+                 fill="#fdeef7" stroke="#1e3a6a" stroke-width="2.4"/>
+
+        <!-- geometric centre R0 = 1.20 m -->
+        <line x1="280" y1="82" x2="280" y2="298" class="gridline" stroke-dasharray="4 3"/>
+        <text x="280" y="74" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">R&#8320; = 1.20 m</text>
+
+        <!-- minor radius a along the midplane, centre (280) to outboard edge (334.7) = 0.48 m -->
+        <line x1="280" y1="190" x2="334.7" y2="190" stroke="#8a6a1e" stroke-width="1.4"/>
+        <line x1="280" y1="185" x2="280" y2="195" stroke="#8a6a1e" stroke-width="1.4"/>
+        <line x1="334.7" y1="185" x2="334.7" y2="195" stroke="#8a6a1e" stroke-width="1.4"/>
+        <text x="307" y="183" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">a = 0.48 m (A = 2.5)</text>
+
+        <!-- vertical extent 2 kappa a = 1.92 m, offset to the right of the plasma -->
+        <line x1="360" y1="80.6" x2="360" y2="299.4" stroke="#9aa6b6" stroke-width="1.2"/>
+        <line x1="355" y1="80.6" x2="365" y2="80.6" stroke="#9aa6b6" stroke-width="1.2"/>
+        <line x1="355" y1="299.4" x2="365" y2="299.4" stroke="#9aa6b6" stroke-width="1.2"/>
+        <text x="374" y="190" class="lbl" font-size="8.5" transform="rotate(-90 374 190)" text-anchor="middle">2&#954;a = 1.92 m (&#954; = 2.0)</text>
+
+        <!-- negative-triangularity callout on the top vertex (outboard of R0) -->
+        <circle cx="296.4" cy="80.6" r="3" fill="#9b2f6e"/>
+        <text x="302" y="66" class="lbl" font-size="8.5" fill="#9b2f6e">&#948; = &minus;0.30: top and bottom outboard</text>
+
+        <!-- anchor panel -->
+        <rect x="498" y="78" width="242" height="222" rx="8" fill="var(--panel)" stroke="#c9d2e0"/>
+        <text x="512" y="100" class="val" font-size="10">Frozen design-point anchors</text>
+        <line x1="512" y1="108" x2="726" y2="108" class="gridline"/>
+        <g font-size="10">
+          <text x="512" y="134" class="lbl">Plasma current I&#8346;</text><text x="726" y="134" text-anchor="end" class="val" fill="#1e3a6a">9.66 MA</text>
+          <text x="512" y="166" class="lbl">On-axis field B&#8320;</text><text x="726" y="166" text-anchor="end" class="val" fill="#1e3a6a">8.0 T</text>
+          <text x="512" y="198" class="lbl">Centrepost peak field</text><text x="726" y="198" text-anchor="end" class="val" fill="#1e3a6a">16.84 T</text>
+          <text x="512" y="230" class="lbl">Fusion gain Q</text><text x="726" y="230" text-anchor="end" class="val" fill="#2f6b43">3.076</text>
+          <text x="512" y="262" class="lbl">Fusion power P&#8347;&#8336;&#8339;</text><text x="726" y="262" text-anchor="end" class="val" fill="#2f6b43">85.04 MW</text>
+        </g>
+        <line x1="512" y1="278" x2="726" y2="278" class="gridline"/>
+        <text x="512" y="292" class="lbl" font-size="8.5" textLength="240.0" lengthAdjust="spacingAndGlyphs">compact spherical tokamak; breeder, no net-electricity claim</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="designpoint-cap"><b>Figure 1. The breeder design point the surrogate emulates.</b> The Hyperion
+    poloidal cross-section, drawn to scale from its frozen shape parameters, major radius <b>R<sub>0</sub> = 1.20 m</b>,
+    minor radius <b>a = 0.48 m</b> (aspect ratio <b>2.5</b>), elongation <b>&#954; = 2.0</b> and negative triangularity
+    <b>&#948; = &minus;0.30</b>, so the top and bottom points sit outboard of the geometric centre, the reversed-D of the
+    quiet-basin regime. The panel lists the frozen scalar anchors the transport twin holds fixed while it sweeps the
+    operating variables: plasma current <b>9.66 MA</b>, on-axis field <b>8.0 T</b>, centrepost peak field <b>16.84 T</b>,
+    fusion gain <b>Q = 3.076</b> and fusion power <b>85.04 MW</b>. Values are the breeder rows of
+    <code>KFE-079_canonical_anchors.csv</code> (columns <code>quantity</code>, <code>symbol</code>, <code>value</code>,
+    <code>unit</code>), gate BR-L1-A12.
+    <span class="chart-note">Alt text: a scale drawing of the compact, strongly elongated reversed-D plasma at major
+    radius 1.20 metres and minor radius 0.48 metres, with a side panel listing plasma current 9.66 megaamperes, on-axis
+    field 8.0 tesla, centrepost field 16.84 tesla, gain 3.076 and power 85.04 megawatts.</span></figcaption>
+</figure>
+<h2 class="sec" id="s2"><span class="n">2</span> Neural operators as the resolution</h2>
+<p>The resolution is a <strong>learned flux operator</strong>: an emulator trained against the trusted physics that
+  returns the transport response at control latency, with its error bounded and its gradients available to the
+  controller. Three developments make this feasible. First, neural operators learn maps between infinite-dimensional
+  function spaces rather than between fixed vectors: the deep operator network (DeepONet) realises the universal
+  operator-approximation theorem with a branch and trunk factorisation, and the Fourier neural operator (FNO)
+  parametrises the map by learned spectral convolutions, so a single trained network emulates an entire family of
+  partial differential equations and generalises across resolutions. Second, physics-informed training embeds the
+  governing residual and the critical-gradient threshold behaviour into the loss, so the surrogate respects the physics
+  where data are sparse. Third, in fusion specifically, neural-network surrogates of quasilinear gyrokinetic transport
+  already run three-to-five orders of magnitude faster than the code they replace, and surrogate-accelerated optimisers
+  now drive profile prediction with gyrokinetic-fidelity fluxes in the loop.</p>
+<p>What has not been established for a compact nuclear spherical tokamak is a transport emulator that is
+  <em>simultaneously</em> three things: anchored, case by case, to a native first-principles gyrokinetic spectrum rather
+  than to a reduced model; differentiable end-to-end, so the controller linearises the transport response on the fly
+  rather than re-querying a black box; and guarded by a monitor that detects when a query has left the validated
+  manifold and hands authority back to a deterministic floor. This record contributes exactly that. We cast transport
+  emulation as the learning of a solution operator between function spaces (&sect;3); describe the computational
+  campaign that produced the ground truth and the surrogate, naming every code, its numerical formulation and
+  convergence, and the byte-level reproducibility gate (&sect;4); report the demonstrated flux surrogate, held-out
+  R<sup>2</sup> = 0.998, RMSE 0.088 in Q, anchor recovery 3.076 to 2.998 (&sect;5); report the gyrokinetic and
+  flux-driven ground truth the surrogate is anchored to (&sect;6); establish control latency as a measured property of
+  the companion equilibrium operator, 0.87 ms at a 2877-fold speedup (&sect;7); give the manifold-abstention monitor
+  (&sect;8); and state the acceptance-gated path from the demonstrated surrogate to the full-profile neural operator,
+  with discussion and the honest gate (&sect;9).</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations and the formal surrogate problem</h2>
+<p><strong>The gyrokinetic transport map we emulate.</strong> Turbulent transport in the core is described by the
+  electromagnetic gyrokinetic Vlasov-Maxwell system. The turbulent radial energy and particle fluxes are the
+  flux-surface averages of the fluctuating advection, and they depend on the local plasma state only through a small set
+  of dimensionless drives: the normalised temperature and density gradients, the safety factor and magnetic shear, the
+  collisionality, the electron beta, the temperature ratio, and the shaping (triangularity and elongation). Collecting
+  these into a local-state field <em>a</em>, the nonlinear gyrokinetic simulation defines a deterministic
+  <strong>solution operator</strong> u = G(a) that maps the local-state function space to the turbulent-flux function
+  space of the ion and electron heat fluxes and the particle flux. That operator is the object we emulate; its reference
+  realisation is the code CGYRO, and its quasilinear reduction is TGLF, which factorises the operator into a saturation
+  rule acting on the linear growth-rate spectrum.</p>
+<p><strong>From fluxes to the operating-variable gain.</strong> The transport operator does not act in isolation; it
+  closes a flux-driven profile problem whose steady state fixes the confinement. The stationary solution is the
+  flux-matching condition in which turbulent-plus-neoclassical outflow balances the integrated source, solved for the
+  gradient profile. From the resulting profiles the global figures follow: the stored energy, the energy confinement
+  time τ<sub>E</sub> and its normalisation H<sub>98</sub>, and the fusion gain Q. Holding the machine geometry fixed at
+  the frozen design point and sweeping the three controllable operating variables, the Greenwald fraction f<sub>G</sub>,
+  the core ion temperature T<sub>i0</sub>, and the confinement multiplier H<sub>98</sub>, reduces the transport problem
+  to a smooth scalar response Q = S(f<sub>G</sub>, T<sub>i0</sub>, H<sub>98</sub>) over the design box
+  <strong>B = [0.24, 0.36] × [12, 18] keV × [0.85, 1.15]</strong>. This reduced response is what the demonstrated
+  surrogate learns; the full operator u = G(a) is the target of the neural-operator build (&sect;9).</p>
+<p><strong>The ridge realisation and its acceptance.</strong> Given a training set drawn from the trusted physics, we
+  seek the operator in a hypothesis class that minimises the held-out risk under a complexity penalty, with acceptance
+  stated as a normalised held-out error bound, a flux NRMSE below <strong>5%</strong>. For the reduced response the
+  demonstrated realisation is a degree-three polynomial ridge operator: standardising the three operating variables to
+  the box centre and half-width and forming the <strong>20</strong> monomial features of total degree at most three, the
+  surrogate is a linear combination of those features with weights from the regularised normal equations. Ridge
+  regularisation conditions the design matrix and controls variance; the degree and the penalty are fixed by held-out
+  model selection (&sect;5). This closed-form operator is smooth and infinitely differentiable, which is what lets it
+  supply the controller not only the gain Q but its exact local sensitivities.</p>
+<p><strong>The multi-fidelity ground-truth ladder.</strong> The training targets are not drawn from a single code but
+  from a <em>ladder</em> of solvers that trade fidelity against cost by orders of magnitude (Figure 2). At the top sits
+  nonlinear gyrokinetics, the saturated turbulence at real electron mass, thousands of GPU-hours per flux point; beneath
+  it the linear-gyrokinetic spectrum (GPU-minutes), the quasilinear flux-driven solve (seconds), and, at the bottom, the
+  closed-form operator (microseconds). A surrogate trained naively on the cheapest tier inherits its model-form bias; a
+  surrogate trained only on the most expensive tier starves for data. The principled resolution is multi-fidelity
+  fusion: model the high-fidelity response as a scaled image of the low-fidelity one plus an explicit discrepancy term,
+  itself given a Gaussian-process prior so the fused predictor returns a calibrated uncertainty rather than a bare point
+  estimate. The size of that discrepancy is precisely what the manifold-abstention monitor of &sect;8 watches.</p>
+
+<figure aria-labelledby="ladder-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="figladder"
+         aria-label="A descending staircase of four fidelity tiers from top-left to bottom-right. Nonlinear gyrokinetics (CGYRO) sits highest at thousands of GPU-hours per flux point; the linear-gyrokinetic spectrum below it at GPU-minutes; the quasilinear flux-driven solve (TGLF and TGYRO) at seconds; and the demonstrated degree-three operator at microseconds. Per-call cost collapses by roughly ten orders of magnitude down the ladder, adjacent tiers bridged by an additive discrepancy term, with a fifty-to-one-hundred-millisecond predictive-shadow band marked.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The multi-fidelity ground-truth ladder</text>
+        <text x="20" y="44" class="lbl">per-call cost collapses by roughly ten orders of magnitude from reference truth to the closed-form operator</text>
+        <!-- vertical cost axis annotation -->
+        <text x="30" y="70" class="lbl" font-size="9" transform="rotate(-90 30 180)">per-call cost (order of magnitude)</text>
+        <!-- tier 1 -->
+        <g>
+          <rect x="70" y="64" width="300" height="46" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="84" y="84" class="val" font-size="11" fill="#1e3a6a">nonlinear gyrokinetics (CGYRO)</text>
+          <text x="84" y="100" class="lbl" font-size="9">reference truth · thousands of GPU-hours / flux point</text>
+          <text x="384" y="90" class="lbl" font-size="9">anchor: ~40% ion / ~80% electron suppression</text>
+        </g>
+        <!-- tier 2 -->
+        <g>
+          <rect x="140" y="124" width="300" height="46" rx="8" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="154" y="144" class="val" font-size="11" fill="#1e3a6a">linear-gyrokinetic spectrum</text>
+          <text x="154" y="160" class="lbl" font-size="9">GPU-minutes · byte-reproduced γ = +0.318 c<tspan font-size="7" dy="2">s</tspan><tspan dy="-2">/a</tspan></text>
+          <text x="454" y="150" class="lbl" font-size="9">BR-L2-A18</text>
+        </g>
+        <!-- tier 3 -->
+        <g>
+          <rect x="210" y="184" width="300" height="46" rx="8" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="224" y="204" class="val" font-size="11" fill="#1e3a6a">quasilinear flux-driven solve (TGLF, TGYRO)</text>
+          <text x="224" y="220" class="lbl" font-size="9">seconds · τ<tspan font-size="7" dy="2">E</tspan><tspan dy="-2"></tspan> = 0.410 s, H98 ~ 0.94</text>
+          <text x="524" y="210" class="lbl" font-size="9">BR-L1-A11</text>
+        </g>
+        <!-- tier 4 -->
+        <g>
+          <rect x="280" y="244" width="300" height="46" rx="8" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="294" y="264" class="val" font-size="11" fill="#2f6b43">degree-three operator (demonstrated)</text>
+          <text x="294" y="280" class="lbl" font-size="9">microseconds · R² = 0.998, RMSE 0.088 in Q</text>
+          <text x="594" y="270" class="lbl" font-size="9" fill="#2f6b43">BR-L2-A12</text>
+        </g>
+        <!-- discrepancy arrows -->
+        <path d="M120 110 L160 124" stroke="var(--kfe-gold)" stroke-width="1.6" fill="none"/>
+        <path d="M190 170 L230 184" stroke="var(--kfe-gold)" stroke-width="1.6" fill="none"/>
+        <path d="M260 230 L300 244" stroke="var(--kfe-gold)" stroke-width="1.6" fill="none"/>
+        <text x="612" y="120" class="lbl" font-size="8" fill="#8a6a1e">adjacent tiers bridged</text>
+        <text x="612" y="131" class="lbl" font-size="8" fill="#8a6a1e">by an additive discrepancy</text>
+        <!-- shadow band -->
+        <rect x="620" y="188" width="120" height="100" rx="6" class="bandpink"/>
+        <text x="680" y="210" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">predictive-shadow</text>
+        <text x="680" y="224" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">50 to 100 ms</text>
+        <text x="680" y="244" text-anchor="middle" class="lbl" font-size="8">online calls run</text>
+        <text x="680" y="256" text-anchor="middle" class="lbl" font-size="8">ahead of the plant</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ladder-cap"><b>Figure 2. The multi-fidelity ground-truth ladder.</b> Descending from nonlinear CGYRO
+    (reference truth) through the linear-gyrokinetic spectrum and the quasilinear TGLF and TGYRO flux-driven solve to
+    the demonstrated degree-three operator, per-call cost collapses by roughly ten orders of magnitude. Adjacent tiers
+    are bridged by an additive discrepancy term that carries the model-form error the cheap tier omits; the demonstrated
+    operator learns the quasilinear-anchored gain directly, while the nonlinear tier supplies the turbulence-drive
+    anchor against which its physics is judged. Online calls run inside the 50 to 100 ms predictive-shadow lead.
+    <span class="chart-note">Alt text: a four-step descending staircase of fidelity tiers, nonlinear gyrokinetics at
+    thousands of GPU-hours, the linear spectrum at GPU-minutes, the quasilinear flux-driven solve at seconds, and the
+    demonstrated operator at microseconds, with a 50 to 100 ms shadow band at the right.</span></figcaption>
+</figure>
+
+<p><strong>The equilibrium operator, differentiability, and the abstention formalism.</strong> The controller also needs
+  the magnetic geometry in real time. The axisymmetric equilibrium is governed by the Grad-Shafranov equation for the
+  poloidal flux; a physics-informed neural operator reconstructs that flux from the magnetics and coil currents at
+  kilohertz rates, with acceptance stated as a relative flux error below 0.5% against a free-boundary reference solver.
+  Both operators are once-continuously-differentiable and are differentiated by reverse-mode automatic differentiation,
+  so the twin exposes its Jacobian to the controller directly and the twin is accepted only when that
+  automatic-differentiation Jacobian matches a finite-difference reference to 10<sup>&minus;3</sup>. Finally, a learned
+  operator is trustworthy only inside the manifold it was trained on: the monitor tracks the Mahalanobis distance of
+  each query to the training manifold and abstains once that distance exceeds the threshold at which the held-out error
+  would breach the 5% bound, with a distribution-free conformal interval attached in parallel, and gates on the
+  epistemic (reducible) part of the predictive variance rather than the aleatoric (irreducible) part. When the monitor
+  abstains, authority is handed to a deterministic reduced-order floor.</p>
+
+<figure class="full" aria-labelledby="designbox-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="The two-dimensional projection of the surrogate design box: Greenwald fraction from 0.24 to 0.36 on the horizontal axis against core ion temperature from 12 to 18 kiloelectronvolts on the vertical axis, drawn as a rectangle with the box centre marked at Greenwald fraction 0.30 and temperature 15 kiloelectronvolts. An inset shows the third axis, confinement multiplier from 0.85 to 1.15 about a centre of 1.00, and a note records 500 training and 100 held-out Latin-hypercube samples fit by a degree-three surrogate of 20 monomials.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The design box B and its sampling</text>
+        <text x="20" y="44" class="lbl">three operating variables swept at fixed machine geometry; 500 training / 100 held-out samples (BR-L2-A12)</text>
+
+        <!-- axes: f_G x 0.20->130 .. 0.40->690 ; T_i0 y 11->290 .. 19->50 -->
+        <line x1="110" y1="50" x2="110" y2="290" class="ax"/>
+        <line x1="110" y1="290" x2="710" y2="290" class="ax"/>
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="130" y="305">0.20</text><text x="270" y="305">0.25</text><text x="410" y="305">0.30</text>
+          <text x="550" y="305">0.35</text><text x="690" y="305">0.40</text>
+          <text x="410" y="324" font-weight="700">Greenwald fraction f_G</text>
+        </g>
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <text x="102" y="293">11</text><text x="102" y="233">13</text><text x="102" y="173">15</text>
+          <text x="102" y="113">17</text><text x="102" y="53">19</text>
+        </g>
+        <text x="34" y="170" class="lbl" font-size="9" transform="rotate(-90 34 170)" text-anchor="middle">core ion temperature T_i0 (keV)</text>
+
+        <!-- design box rectangle: f_G [0.24->242, 0.36->578] x T_i0 [12->260, 18->80] -->
+        <rect x="242" y="80" width="336" height="180" fill="#eef2f8" stroke="#1e3a6a" stroke-width="1.6"/>
+        <text x="410" y="96" text-anchor="middle" class="lbl" font-size="9" fill="#1e3a6a">design box B (f_G, T_i0 face)</text>
+        <!-- box edge value callouts -->
+        <text x="242" y="274" text-anchor="middle" class="lbl" font-size="8">0.24</text>
+        <text x="578" y="274" text-anchor="middle" class="lbl" font-size="8">0.36</text>
+        <text x="236" y="263" text-anchor="end" class="lbl" font-size="8">12</text>
+        <text x="236" y="83" text-anchor="end" class="lbl" font-size="8">18</text>
+
+        <!-- box centre / standardisation origin at (0.30, 15) = (410,170) -->
+        <circle cx="410" cy="170" r="5.5" fill="var(--plasma)"/>
+        <text x="420" y="166" class="val" font-size="9" fill="#9b2f6e">box centre</text>
+        <text x="420" y="178" class="lbl" font-size="8">standardisation origin (0.30, 15 keV, 1.00)</text>
+
+        <!-- third-axis inset: H98 range -->
+        <rect x="520" y="104" width="178" height="56" rx="6" fill="var(--panel)" stroke="#c9d2e0"/>
+        <text x="609" y="120" text-anchor="middle" class="lbl" font-size="8.5" font-weight="700">third axis: confinement H98</text>
+        <line x1="538" y1="140" x2="680" y2="140" stroke="#9aa6b6" stroke-width="1.4"/>
+        <line x1="538" y1="135" x2="538" y2="145" stroke="#9aa6b6" stroke-width="1.4"/>
+        <line x1="680" y1="135" x2="680" y2="145" stroke="#9aa6b6" stroke-width="1.4"/>
+        <circle cx="609" cy="140" r="3.2" fill="var(--kfe-gold)"/>
+        <text x="538" y="156" class="lbl" font-size="8">0.85</text>
+        <text x="609" y="156" text-anchor="middle" class="lbl" font-size="8">1.00</text>
+        <text x="680" y="156" text-anchor="end" class="lbl" font-size="8">1.15</text>
+
+        <!-- sampling note -->
+        <rect x="130" y="60" width="300" height="16" rx="4" fill="#eef5ef" stroke="#bcd8c2"/>
+        <text x="138" y="72" class="lbl" font-size="8.5" fill="#2f6b43">500 training + 100 held-out, Latin-hypercube; degree 3, 20 monomials</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="designbox-cap"><b>Figure 3. The design box and its sampling.</b> The reduced surrogate learns the
+    gain over a fixed three-variable box, drawn here as the Greenwald-fraction by ion-temperature face
+    <b>[0.24, 0.36] &#215; [12, 18] keV</b>, with the confinement multiplier <b>H<sub>98</sub> &#8712; [0.85, 1.15]</b> the
+    third axis (inset); the plasma-pink marker is the box centre (0.30, 15 keV, 1.00), the origin to which the three
+    variables are standardised. The box is sampled by <b>500</b> training and <b>100</b> held-out Latin-hypercube points
+    and fit by a degree-three operator of <b>20</b> monomials. The box bounds are the frozen design box B of &sect;3; the
+    sample and feature counts are from <code>KFE-079_surrogate_metrics.csv</code> (columns <code>quantity</code>,
+    <code>value</code>: training samples, held-out samples, monomial features), gate BR-L2-A12.
+    <span class="chart-note">Alt text: a rectangle spanning Greenwald fraction 0.24 to 0.36 against ion temperature 12 to
+    18 kiloelectronvolts, the box centre marked at 0.30 and 15 kiloelectronvolts, an inset giving the confinement-multiplier
+    range 0.85 to 1.15 about 1.00, and a note of 500 training and 100 held-out samples at degree three.</span></figcaption>
+</figure>
+<h2 class="sec" id="s4"><span class="n">4</span> Computational methodology: the GPU HPC campaign</h2>
+<p>Every number in this record is produced by a GPU high-performance-computing campaign; no result rests on an
+  unverified or unarchived run, and no hardware model, vendor, or compute-cost figure enters the record. This section
+  names each code, its numerical formulation and convergence, and the reproducibility gate, so the ground-truth chain
+  beneath the surrogate is auditable.</p>
+<p>Four solvers produce the ground truth and the demonstrated surrogate (Table 1). The linear-gyrokinetic spectrum is
+  computed with <strong>CGYRO</strong>, an Eulerian delta-f gyrokinetic solver that discretises the perturbed
+  distribution on a spectral grid in the binormal wavenumber, a radial-mode expansion, and a velocity space of pitch
+  angle and energy, advancing the linearised form to the dominant eigenmode. The flux-driven integrated solve uses
+  <strong>TGYRO</strong>, which drives the flux-matching condition to steady state by a multi-radius Newton iteration on
+  the gradient profiles. The quasilinear cross-check is <strong>TGLF</strong>, whose two-code agreement with nonlinear
+  CGYRO is reported in the companion cross-validation. The equilibrium operator is trained against the free-boundary
+  <strong>FreeGS/FreeGSNKE</strong> Grad-Shafranov solver. The neural flux operator itself is a Fourier/DeepONet network
+  trained on the CGYRO run archive; the demonstrated reduced surrogate is fit and evaluated on the same operating-point
+  samples.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Codes run for this record, each with its role and frozen result. Serials reference the Kronos Physics
+  De-Risking Register. Compute is described only by the codes run and the problem scale; no hardware model or
+  vendor is named.</caption>
+<thead><tr><th>Code</th><th>Role in this record</th><th>Serial / result</th></tr></thead>
+<tbody>
+  <tr><td>CGYRO</td><td>linear-gyrokinetic spectrum γ(k<sub>y</sub>)</td><td>BR-L2-A18: γ = +0.318, byte-match</td></tr>
+  <tr><td>TGYRO</td><td>flux-driven integrated confinement</td><td>BR-L1-A11: τ<sub>E</sub> = 0.410 s</td></tr>
+  <tr><td>TGLF</td><td>quasilinear cross-check of the spectrum</td><td>cross-validation (<a href="https://doi.org/10.5281/zenodo.24546949"><i>Two-Code Cross-Validation of NT Turbulence Suppression</i></a>)</td></tr>
+  <tr><td>FreeGS/FreeGSNKE</td><td>equilibrium reference for the operator</td><td>KX-L1-A11: RMS ψ = 0.139%</td></tr>
+  <tr><td>degree-3 ridge</td><td>demonstrated reduced flux surrogate</td><td>BR-L2-A12: R<sup>2</sup> = 0.998</td></tr>
+  <tr><td>DeepONet/FNO</td><td>neural flux operator (target build)</td><td>NeuralCGYRO: NRMSE &lt; 5% (pre-registered)</td></tr>
+</tbody></table></div>
+
+<p><strong>Problem scale and GPU acceleration.</strong> CGYRO is domain-decomposed across GPUs by wavenumber and
+  velocity blocks; the linearised eigenvalue advance is memory-bandwidth bound and maps efficiently to the accelerator
+  memory hierarchy, so a converged linear spectrum over k<sub>y</sub>ρ<sub>s</sub> in [0.1, 6.0] is returned in
+  GPU-minutes rather than the hours a nonlinear flux point costs. The flux-matching Newton solve is a small dense system
+  at each of a handful of radii, with the transport-model calls dominating the cost. The demonstrated ridge operator is
+  fit by the closed-form solve on <strong>500</strong> Latin-hypercube training samples over the design box and
+  evaluated on <strong>100</strong> held-out samples, a negligible cost whose value is entirely in the physics that
+  generated the targets. Neural-operator training runs offline on the campaign and inference online in milliseconds,
+  while the reduced-order and analytic layers run on an in-house node so the fastest protective loops never contend with
+  the training fleet.</p>
+<p><strong>Convergence and byte-level reproducibility.</strong> The ground-truth chain is verified at two levels.
+  <em>Physics convergence</em>: the CGYRO linear spectrum is resolved from ion to low-electron scales; the reported
+  growth rate is converged for k<sub>y</sub>ρ<sub>s</sub> up to 6, while the k<sub>y</sub>ρ<sub>s</sub> = 10 point is
+  flagged as under-resolved and excluded, and k<sub>y</sub>ρ<sub>s</sub> of 14 and above is damped in both triangularity
+  signs. <em>Byte-level reproducibility</em>: the CGYRO precision output is byte-identical to the bundled reference case,
+  and the linear eigenvalue reproduces the reference to ω = <strong>&minus;0.2384</strong> and γ =
+  <strong>+0.3179</strong> in c<sub>s</sub>/a units, so the gyrokinetic anchor is not merely converged but
+  bit-reproducible. The flux-driven solve returns τ<sub>E</sub> = 0.410 s at effective H<sub>98</sub> of about 0.94
+  against a companion analytic estimate of <strong>0.358</strong>, with a residual of <strong>0.61</strong> from the
+  negative-triangularity marginal limit-cycle behaviour noted honestly in &sect;9. The surrogate is admitted only on top
+  of a ground-truth chain that clears both gates.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The demonstrated flux surrogate</h2>
+<p>The reduced operator is fit on 500 samples over the design box and tested on 100 held-out samples (BR-L2-A12). Across
+  a range that spans a factor of ten in gain (Q in <strong>[1.19, 12.44]</strong>) it reaches a held-out coefficient of
+  determination R<sup>2</sup> = <strong>0.998</strong> and an RMSE of <strong>0.088</strong> in Q, with a worst-case
+  held-out error of <strong>0.35</strong>. At the frozen design point it returns Q = <strong>2.998</strong> against the
+  anchor <strong>3.076</strong>, a 2.5% offset on a number it was never given, which is the sharp test of whether
+  the operator has learned the physics rather than memorised the box. The error distribution is tight and centred: the
+  bulk sits inside the RMSE and even the tail stays within the pre-registered worst case.</p>
+
+<figure aria-labelledby="response-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="figresponse"
+         aria-label="A response chart of fusion gain Q against core ion temperature from 12 to 18 keV at Greenwald fraction 0.30, for three confinement multipliers H98 of 0.90, 1.00 and 1.10. All three curves rise smoothly and steeply on a logarithmic gain axis, spanning roughly a factor of ten across the box, and a star marks the design point at Q equals 3.076 on the H98 equals 1.00 curve, returned by the surrogate as 2.998.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The surrogate response is smooth, monotone and steep</text>
+        <text x="20" y="44" class="lbl">gain Q against core ion temperature at f_G = 0.30, three confinement multipliers (BR-L2-A12); log gain axis</text>
+        <!-- axes: x 100..700 (Ti 12..18 keV); y 70..300 log Q 1..13 -->
+        <line x1="100" y1="70" x2="100" y2="300" class="ax"/>
+        <line x1="100" y1="300" x2="710" y2="300" class="ax"/>
+        <!-- y ticks log: Q=1 at y=300, Q=3.076 at y~206, Q=10 at y~110, Q=13 ~88 -->
+        <g class="lbl" text-anchor="end" font-size="8.5">
+          <text x="92" y="303">1</text><text x="92" y="252">2</text><text x="92" y="209">3</text>
+          <text x="92" y="160">5</text><text x="92" y="113">10</text>
+        </g>
+        <text x="60" y="185" class="lbl" font-size="9" transform="rotate(-90 60 185)">fusion gain Q (log)</text>
+        <!-- x ticks 12..18 -->
+        <g class="lbl" text-anchor="middle" font-size="8.5">
+          <text x="100" y="316">12</text><text x="200" y="316">13</text><text x="300" y="316">14</text>
+          <text x="400" y="316">15</text><text x="500" y="316">16</text><text x="600" y="316">17</text><text x="710" y="316">18</text>
+        </g>
+        <text x="405" y="328" text-anchor="middle" class="lbl">core ion temperature T_i0 (keV)</text>
+        <!-- H98=1.10 (top) -->
+        <polyline points="100,214 200,188 300,160 400,134 500,112 600,96 710,82" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <text x="712" y="80" class="lbl" font-size="8.5" fill="#1e3a6a">H98 1.10</text>
+        <!-- H98=1.00 (mid) with design point -->
+        <polyline points="100,244 200,224 300,206 400,180 500,156 600,134 710,116" fill="none" stroke="#9b2f6e" stroke-width="2.6"/>
+        <text x="712" y="118" class="lbl" font-size="8.5" fill="#9b2f6e">H98 1.00</text>
+        <!-- H98=0.90 (bottom) -->
+        <polyline points="100,270 200,256 300,242 400,224 500,206 600,190 710,174" fill="none" stroke="#9aa6b6" stroke-width="2.2"/>
+        <text x="712" y="176" class="lbl" font-size="8.5">H98 0.90</text>
+        <!-- design point star at Ti~14 keV, Q=3.076, on mid curve (x=300,y=206) -->
+        <g transform="translate(300,206)">
+          <path d="M0,-9 L2.6,-2.6 9,-2.6 3.6,2 5.6,8.8 0,4.6 -5.6,8.8 -3.6,2 -9,-2.6 -2.6,-2.6 Z" fill="var(--kfe-gold)" stroke="#8a6a1e" stroke-width="0.8"/>
+        </g>
+        <text x="312" y="200" class="val" font-size="9.5" fill="#8a6a1e">design point Q = 3.076</text>
+        <text x="312" y="213" class="lbl" font-size="8.5">surrogate returns 2.998</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="response-cap"><b>Figure 4. The demonstrated surrogate response.</b> Flux-surrogate gain Q(T<sub>i0</sub>)
+    at f<sub>G</sub> = 0.30 for three confinement multipliers (BR-L2-A12). The gain is smooth, monotone and strongly
+    sensitive to temperature and confinement, spanning a factor of ten across the box; the star marks the design point
+    Q = 3.076 on the H<sub>98</sub> = 1.00 slice, returned by the surrogate as 2.998. Because the operator is a
+    closed-form polynomial, the same evaluation that returns Q returns its exact sensitivities, the local linear model
+    the controller consumes. The vertical axis is logarithmic to show the factor-of-ten span.
+    <span class="chart-note">Alt text: three smooth rising curves of fusion gain against ion temperature on a log axis,
+    for confinement multipliers 0.90, 1.00 and 1.10, with a gold star on the middle curve at the design-point gain
+    3.076.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Demonstrated flux-surrogate metrics and the ground truth they are anchored to. Serials reference the
+  Kronos Physics De-Risking Register.</caption>
+<thead><tr><th>Quantity</th><th>Value</th><th>Serial</th></tr></thead>
+<tbody>
+  <tr><td>Held-out coefficient of determination R<sup>2</sup></td><td><b>0.998</b></td><td>BR-L2-A12</td></tr>
+  <tr><td>Held-out RMSE in Q</td><td><b>0.088</b></td><td>BR-L2-A12</td></tr>
+  <tr><td>Worst-case held-out error in Q</td><td>0.35</td><td>BR-L2-A12</td></tr>
+  <tr><td>Range of held-out gain Q</td><td>[1.19, 12.44]</td><td>BR-L2-A12</td></tr>
+  <tr><td>Anchor recovery (Q = 3.076 unseen)</td><td>surrogate <b>2.998</b></td><td>BR-L2-A12</td></tr>
+  <tr><td>Training / held-out samples</td><td>500 / 100</td><td>BR-L2-A12</td></tr>
+  <tr><td>Linear-gyrokinetic growth rate γ</td><td>+0.318 c<sub>s</sub>/a</td><td>BR-L2-A18</td></tr>
+  <tr><td>Flux-driven confinement τ<sub>E</sub></td><td>0.410 s, H<sub>98</sub> ~ 0.94</td><td>BR-L1-A11</td></tr>
+  <tr><td>Equilibrium-operator latency / speedup</td><td>0.87 ms, 2877&times;</td><td>KX-L1-A11</td></tr>
+  <tr><td>Equilibrium-operator RMS ψ error</td><td>0.139%</td><td>KX-L1-A11</td></tr>
+</tbody></table></div>
+
+<p><strong>Operator-order selection.</strong> The degree of the ridge operator is not assumed but selected against
+  held-out error. A linear operator underfits the threshold-like response badly (RMSE about 0.6); a quadratic operator
+  recovers most of the structure; the degree-three operator reaches the knee at RMSE about 0.088, and higher orders buy
+  only marginal, non-monotone change at the cost of parameters and variance. Degree three is therefore the parsimonious
+  choice that clears the accuracy target without over-parametrising the box, exactly the frozen selection of BR-L2-A12.
+  The package figure <code>KFE-079_fig2_degree</code> plots the held-out RMSE against degree, and
+  <code>KFE-079_fig1_latency</code> places every online call against the shadow budget.</p>
+
+<figure class="full" aria-labelledby="degree-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="A bar chart of held-out root-mean-square error in fusion gain against polynomial operator degree from one to five. A linear operator sits highest at 0.600, a quadratic drops to 0.170, and the degree-three operator reaches the accuracy knee at 0.088, marked selected. Degrees four and five are essentially flat at 0.090 and 0.093, buying no accuracy, so the error falls steeply to degree three and then plateaus.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Degree three is the accuracy knee</text>
+        <text x="20" y="44" class="lbl">held-out RMSE in Q against operator degree; degree 3 is the frozen, parsimonious selection (BR-L2-A12)</text>
+
+        <!-- axes: y linear 0..0.65 (290..70); x 5 categories -->
+        <line x1="90" y1="70" x2="90" y2="290" class="ax"/>
+        <line x1="90" y1="290" x2="710" y2="290" class="ax"/>
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <text x="82" y="293">0</text><text x="82" y="259">0.1</text><text x="82" y="225">0.2</text>
+          <text x="82" y="191">0.3</text><text x="82" y="158">0.4</text><text x="82" y="124">0.5</text><text x="82" y="90">0.6</text>
+        </g>
+        <text x="34" y="180" class="lbl" font-size="9" transform="rotate(-90 34 180)" text-anchor="middle">held-out RMSE in Q</text>
+
+        <!-- accuracy-knee reference line at 0.088 (y=260) -->
+        <line x1="90" y1="260" x2="710" y2="260" class="limline"/>
+        <text x="706" y="256" text-anchor="end" class="lbl" font-size="8.5" fill="#8a6a1e">accuracy knee, RMSE 0.088 in Q</text>
+
+        <!-- bars: centres 170,290,410,530,650; width 72 -->
+        <rect x="134" y="87"  width="72" height="203" fill="#1e3a6a"/>
+        <rect x="254" y="233" width="72" height="57"  fill="#1e3a6a"/>
+        <rect x="374" y="260" width="72" height="30"  fill="#1e3a6a"/>
+        <rect x="494" y="260" width="72" height="30"  fill="#9aa6b6"/>
+        <rect x="614" y="258" width="72" height="32"  fill="#9aa6b6"/>
+
+        <!-- selected marker on degree 3 -->
+        <circle cx="410" cy="260" r="5" fill="var(--plasma)"/>
+        <text x="410" y="246" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">selected</text>
+
+        <!-- value labels -->
+        <g text-anchor="middle" class="val" font-size="9.5">
+          <text x="170" y="80" fill="#1e3a6a">0.600</text>
+          <text x="290" y="226" fill="#1e3a6a">0.170</text>
+          <text x="410" y="236" fill="#1e3a6a">0.088</text>
+          <text x="530" y="252" fill="#9aa6b6">0.090</text>
+          <text x="650" y="250" fill="#9aa6b6">0.093</text>
+        </g>
+
+        <!-- x labels -->
+        <g class="lbl" font-size="10" text-anchor="middle">
+          <text x="170" y="306">1</text><text x="290" y="306">2</text><text x="410" y="306">3</text>
+          <text x="530" y="306">4</text><text x="650" y="306">5</text>
+          <text x="400" y="326" font-weight="700">polynomial operator degree</text>
+        </g>
+
+        <!-- underfit / plateau annotations -->
+        <text x="170" y="178" text-anchor="middle" class="lbl" font-size="8" fill="#ffffff">underfit</text>
+        <text x="590" y="250" text-anchor="middle" class="lbl" font-size="8">plateau, variance grows</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="degree-cap"><b>Figure 5. Operator-order selection.</b> Held-out RMSE in Q against the degree of the
+    ridge operator. A linear operator underfits the threshold-like confinement response badly (<b>0.600</b>); a quadratic
+    recovers most of the structure (<b>0.170</b>); the <b>degree-three</b> operator reaches the accuracy knee at
+    <b>0.088</b> and is the frozen selection, while degrees four and five are flat at <b>0.090</b> and <b>0.093</b>,
+    buying no accuracy for added parameters and variance. Degree three is therefore the parsimonious choice that clears
+    the target without over-parametrising the box. Values are <code>KFE-079_degree_selection.csv</code> (columns
+    <code>degree</code>, <code>heldout_rmse_Q</code>, <code>selected</code>), gate BR-L2-A12.
+    <span class="chart-note">Alt text: five bars of held-out RMSE by degree, 0.600 then 0.170 then 0.088 at degree three
+    marked selected, then a flat 0.090 and 0.093, with a dashed line at the 0.088 accuracy knee.</span></figcaption>
+</figure>
+<h2 class="sec" id="s6"><span class="n">6</span> Transport ground truth: the gyrokinetic anchor and the quiet basin</h2>
+<p>The surrogate is only as good as the physics beneath it, and that physics is established independently. A native
+  linear-gyrokinetic spectrum (CGYRO, BR-L2-A18) byte-reproduces its reference growth rate, γ = <strong>+0.318</strong>
+  c<sub>s</sub>/a, establishing that a first-principles gyrokinetic spectrum can stand in for TGLF-fidelity transport at
+  the design freeze. Across the resolved wavenumber range the negative-triangularity configuration suppresses the linear
+  drive by <strong>31 to 60%</strong> relative to the positive-triangularity reference at every k<sub>y</sub>ρ<sub>s</sub>
+  in [0.1, 6.0] (Figure 6, BR-L2-A18c), corroborating the quiet-basin advantage that motivates the δ = &minus;0.30
+  choice.</p>
+
+<figure aria-labelledby="spectrum-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="figspectrum"
+         aria-label="A linear growth-rate spectrum, growth rate against binormal wavenumber from 0.1 to 6.0, with two curves: an upper grey positive-triangularity reference and a lower navy negative-triangularity curve, the shaded gap between them marking a 31 to 60 percent suppression that grows with wavenumber. A plasma-pink marker sits on the negative-triangularity curve at the byte-reproduced anchor growth rate of plus 0.318 in sound-speed-over-minor-radius units.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Negative triangularity opens a quiet basin</text>
+        <text x="20" y="44" class="lbl">linear growth-rate spectrum γ(k_y ρ_s) from CGYRO (BR-L2-A18); shaded gap = 31 to 60% suppression</text>
+        <!-- axes x 100..710 (ky 0..6); y 70..290 (gamma 0..0.8) -->
+        <line x1="100" y1="70" x2="100" y2="290" class="ax"/>
+        <line x1="100" y1="290" x2="710" y2="290" class="ax"/>
+        <g class="lbl" text-anchor="end" font-size="8.5">
+          <text x="92" y="293">0</text><text x="92" y="235">0.2</text><text x="92" y="180">0.4</text>
+          <text x="92" y="125">0.6</text><text x="92" y="73">0.8</text>
+        </g>
+        <text x="58" y="180" class="lbl" font-size="9" transform="rotate(-90 58 180)">growth rate γ (c_s/a)</text>
+        <g class="lbl" text-anchor="middle" font-size="8.5">
+          <text x="100" y="306">0.1</text><text x="200" y="306">1</text><text x="320" y="306">2</text>
+          <text x="440" y="306">3</text><text x="560" y="306">4</text><text x="680" y="306">6</text>
+        </g>
+        <text x="405" y="320" text-anchor="middle" class="lbl">binormal wavenumber k_y ρ_s</text>
+        <!-- PT reference curve (upper, grey). map gamma g -> y=290-275*g ; ky->x -->
+        <!-- points: 0.1->x100, 1->x200, 2->x320, 3->x440, 4->x560, 6->x680 -->
+        <!-- PT gamma: .085,.70,.58,.44,.30,.11 -->
+        <polyline points="100,267 200,98 320,131 440,169 560,208 680,260" fill="none" stroke="#9aa6b6" stroke-width="2.2"/>
+        <!-- NT curve (lower, navy). gamma: .058,.37,.272,.198,.129,.044 -->
+        <polyline points="100,274 200,188 320,215 440,236 560,255 680,278" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <!-- shaded suppression gap between curves -->
+        <path d="M100,267 L200,98 L320,131 L440,169 L560,208 L680,260 L680,278 L560,255 L440,236 L320,215 L200,188 L100,274 Z" fill="#eef3ec" opacity="0.65"/>
+        <!-- anchor marker on NT peak region: ky~0.45 -> x~150 ; gamma 0.318 -> y=290-275*0.318=202 -->
+        <circle cx="150" cy="202" r="5.5" fill="#9b2f6e"/>
+        <text x="160" y="196" class="val" font-size="9" fill="#9b2f6e">anchor γ = +0.318 c_s/a</text>
+        <text x="160" y="208" class="lbl" font-size="8">byte-reproduced (reg01)</text>
+        <!-- legend -->
+        <line x1="470" y1="96" x2="498" y2="96" stroke="#9aa6b6" stroke-width="2.2"/>
+        <text x="504" y="99" class="lbl" font-size="8.5">positive triangularity (reference)</text>
+        <line x1="470" y1="112" x2="498" y2="112" stroke="#1e3a6a" stroke-width="2.6"/>
+        <text x="504" y="115" class="lbl" font-size="8.5">negative triangularity (δ = &minus;0.30)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="spectrum-cap"><b>Figure 6. The linear-gyrokinetic spectrum.</b> Growth rate γ(k<sub>y</sub>ρ<sub>s</sub>)
+    from CGYRO (BR-L2-A18). Negative triangularity (δ = &minus;0.30) suppresses the linear drive by 31 to 60% below the
+    positive-triangularity reference across the resolved range (shaded); the marker is the byte-reproduced anchor
+    γ = +0.318 c<sub>s</sub>/a. Curves are drawn from the frozen spectrum descriptors; the anchor point is the register
+    value.
+    <span class="chart-note">Alt text: two growth-rate curves against wavenumber, a grey positive-triangularity
+    reference above a navy negative-triangularity curve, the shaded gap marking a suppression that grows from about 31
+    to about 60 percent, with a plasma-pink marker on the anchor at plus 0.318.</span></figcaption>
+</figure>
+
+<p>The linear anchor is not the surrogate's only tie to first-principles turbulence. The reference <em>nonlinear</em>
+  CGYRO calculation on the frozen configuration (BR-L2-A1/A13), converged and saturated at the real electron mass ratio
+  m<sub>i</sub>/m<sub>e</sub> = <strong>3672</strong>, returns a negative-triangularity turbulent-transport suppression
+  of about 40% at the ion scale and about 80% at the electron scale, robust across a factor-of-sixteen span in
+  collisionality, four independent, mutually consistent gyrokinetic calculations that fix the top rung of the fidelity
+  ladder. The two-code confirmation that quasilinear TGLF reproduces this nonlinear CGYRO result is carried in the
+  companion cross-validation (<a href="https://doi.org/10.5281/zenodo.24546949"><i>Two-Code Cross-Validation of NT Turbulence Suppression</i></a>).</p>
+<p><strong>The quiet basin and the Dimits knee.</strong> The reference nonlinear calculation does more than fix a
+  suppression fraction; it locates the operating point on the turbulence-onset curve, and that location is what makes
+  the reduced response learnable by a low-order operator. Near marginal stability the turbulent ion heat flux is a
+  stiff, threshold-like function of the driving gradient, the Dimits picture in which the flux is held near zero by
+  self-generated zonal flows below a shifted critical gradient and then rises steeply above it. On the frozen
+  configuration the nonlinear solve places the operating gradient <em>at the Dimits knee</em>, a/L<sub>T</sub> of about
+  2.0 to 2.3, inside a sub-Dimits quiet basin. Two consequences follow. First, the stiffness explains the factor-of-ten
+  spread in Q across a modest box: a confinement-limited gain is set by how far the profile sits above threshold, so a
+  degree-three operator can capture the response only because the box straddles the knee smoothly rather than the branch
+  discontinuity itself. Second, the quiet-basin margin is precisely the physical width the manifold-abstention monitor
+  must respect: a query that drives the emulated gradient past the knee leaves the validated basin, the manifold
+  distance grows, and authority returns to the deterministic floor before the stiff branch is ever extrapolated.</p>
+
+<figure class="full" aria-labelledby="nonlinear-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="A bar chart of nonlinear turbulent-transport suppression under negative triangularity, measured against the positive-triangularity reference. The ion-scale bar reaches about 40 percent and the electron-scale bar about 80 percent, so the electron-scale suppression is roughly twice the ion-scale value. A side panel records that the reference nonlinear solve is at the real mass ratio 3672, robust across a factor-of-sixteen collisionality span, with the operating gradient at the Dimits knee.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The nonlinear anchor: turbulence suppressed at both scales</text>
+        <text x="20" y="44" class="lbl">reference nonlinear CGYRO at &#948; = &minus;0.30; saturated transport, distinct from the linear spectrum (BR-L2-A1/A13)</text>
+
+        <!-- axes: y suppression % 0..100 (290..70) -->
+        <line x1="110" y1="70" x2="110" y2="290" class="ax"/>
+        <line x1="110" y1="290" x2="710" y2="290" class="ax"/>
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <text x="102" y="293">0</text><text x="102" y="249">20</text><text x="102" y="205">40</text>
+          <text x="102" y="161">60</text><text x="102" y="117">80</text><text x="102" y="73">100</text>
+        </g>
+        <text x="40" y="180" class="lbl" font-size="9" transform="rotate(-90 40 180)" text-anchor="middle">transport suppression vs positive triangularity (%)</text>
+
+        <!-- bars: ion center 250, electron center 470; width 120 -->
+        <rect x="190" y="202" width="120" height="88"  fill="#1e3a6a"/>
+        <rect x="410" y="114" width="120" height="176" fill="#2f6b43"/>
+
+        <!-- value labels -->
+        <text x="250" y="194" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">~40%</text>
+        <text x="470" y="106" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">~80%</text>
+
+        <!-- baseline note -->
+        <text x="706" y="286" text-anchor="end" class="lbl" font-size="8.5">positive-triangularity reference = 0 (no suppression)</text>
+
+        <!-- category labels -->
+        <g class="lbl" font-size="10" text-anchor="middle">
+          <text x="250" y="306">ion scale</text>
+          <text x="470" y="306">electron scale</text>
+          <text x="360" y="326" font-weight="700">turbulence scale</text>
+        </g>
+
+        <!-- conditions panel -->
+        <rect x="560" y="96" width="150" height="104" rx="6" fill="var(--panel)" stroke="#c9d2e0"/>
+        <text x="572" y="114" class="lbl" font-size="8.5" font-weight="700">reference conditions</text>
+        <text x="572" y="134" class="lbl" font-size="8.5">mass ratio m&#8346;/m&#8337; = 3672</text>
+        <text x="572" y="152" class="lbl" font-size="8.5">robust across a &#215;16</text>
+        <text x="572" y="163" class="lbl" font-size="8.5">collisionality span</text>
+        <circle cx="576" cy="180" r="3" fill="var(--plasma)"/>
+        <text x="584" y="183" class="lbl" font-size="8.5" fill="#9b2f6e">Dimits knee a/L_T 2.0 to 2.3</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="nonlinear-cap"><b>Figure 7. The nonlinear turbulence anchor.</b> Negative-triangularity suppression
+    of the saturated turbulent transport from the reference nonlinear CGYRO solve, measured against the
+    positive-triangularity reference. The suppression is about <b>40%</b> at the ion scale and about <b>80%</b> at the
+    electron scale, at the real mass ratio <b>m<sub>i</sub>/m<sub>e</sub> = 3672</b> and robust across a factor-of-sixteen
+    collisionality span, with the operating gradient at the Dimits knee <b>a/L<sub>T</sub> &#8776; 2.0 to 2.3</b>. This is
+    the nonlinear, saturated-flux anchor at the top of the fidelity ladder, a separate result from the linear-spectrum
+    suppression of the earlier figure. Values are <code>KFE-079_gates.csv</code> (row <code>BR-L2-A1/A13</code>, columns
+    <code>serial</code>, <code>title</code>).
+    <span class="chart-note">Alt text: two bars of turbulent-transport suppression under negative triangularity, about 40
+    percent at the ion scale and about 80 percent at the electron scale, with a panel noting the mass ratio 3672, a
+    sixteen-fold collisionality span, and the Dimits-knee operating gradient.</span></figcaption>
+</figure>
+<h2 class="sec" id="s7"><span class="n">7</span> Control latency and the shadow budget</h2>
+<p>Control latency is not a promise but a measured property of the companion physics-informed equilibrium operator
+  (KX-L1-A11). Against the free-boundary Grad-Shafranov solver, the operator returns a solver-grade poloidal-flux map in
+  <strong>0.87 ms</strong>, a <strong>2877-fold</strong> speedup, at an RMS flux error of <strong>0.139%</strong>,
+  already inside the 0.5% target and well below its earlier <strong>1.79%</strong>. The control architecture is
+  explicitly two-tiered, and the flux surrogate lives in the slower of the two. A deterministic <em>fast loop</em>,
+  sensor acquisition, a compact state estimate, the certified safety-clamp projection and the actuator write, runs on an
+  FPGA and bare-metal edge with a worst-case execution time bounded at <strong>50</strong> µs, so the plant's last line
+  of defence never waits on a learned model. Above it, the <em>predictive-shadow</em> tier runs the twin
+  <strong>50 to 100 ms</strong> ahead of the plant.</p>
+<p>The transport and equilibrium surrogates are shadow-tier calls, and at these speeds they sit comfortably inside that
+  lead (Figure 8): the free-boundary solve costs about 2.5 seconds, the equilibrium operator 0.87 ms, the demonstrated
+  polynomial flux evaluation microseconds, and the neural-operator inference target a few milliseconds. Every online
+  call clears the 50 ms lead by more than an order of magnitude, while the protective loop remains a separate,
+  model-free 50 µs tier beneath it. Placed together on an accuracy-latency map, the demonstrated polynomial surrogate
+  and the equilibrium operator both sit deep inside the acceptance region, latency below 50 ms and normalised error
+  below the 5% and 0.5% bounds, while the full neural-operator flux and equilibrium targets are placed at their
+  pre-registered bounds, tightening accuracy at a latency that remains inside budget.</p>
+
+<figure aria-labelledby="latency-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="figlatency"
+         aria-label="A logarithmic latency axis from microseconds to seconds with markers for each operator: the model-free fast loop at 50 microseconds, the demonstrated polynomial flux surrogate in microseconds, the physics-informed equilibrium operator at 0.87 milliseconds, the neural-operator target at a few milliseconds, and the free-boundary Grad-Shafranov solve at about 2.5 seconds. A plasma-pink dashed line marks the 50 millisecond shadow-lead budget; every online call sits far to its left.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Every online call clears the shadow budget by orders of magnitude</text>
+        <text x="20" y="44" class="lbl">inference latency per call (KX-L1-A11, BR-L2-A12); logarithmic axis</text>
+        <!-- log axis x: decades us(100), ms(300), 10ms(410), 100ms(480)... let me place: 10us=120, 100us=200, 1ms=300, 10ms=400, 100ms=500, 1s=600, 2.5s=640 -->
+        <line x1="100" y1="250" x2="710" y2="250" class="ax"/>
+        <g class="lbl" text-anchor="middle" font-size="8.5">
+          <text x="120" y="268">10 µs</text><text x="220" y="268">100 µs</text><text x="320" y="268">1 ms</text>
+          <text x="420" y="268">10 ms</text><text x="520" y="268">100 ms</text><text x="620" y="268">1 s</text>
+        </g>
+        <text x="405" y="286" text-anchor="middle" class="lbl">latency per call (log)</text>
+        <!-- shadow budget 50 ms -> between 10ms(420) and 100ms(520): 50ms ~ x=490 -->
+        <line x1="490" y1="70" x2="490" y2="250" stroke="var(--plasma)" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <text x="490" y="64" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">50 ms shadow budget</text>
+        <!-- markers: fast loop 50us ~ x=190 ; surrogate ~5us ~ x=95 ; equil 0.87ms ~ x=294 ; neural ~3ms ~ x=348 ; free-boundary 2.5s ~ x=660 -->
+        <g>
+          <circle cx="95" cy="130" r="7" fill="#2f7a44"/>
+          <text x="95" y="118" text-anchor="middle" class="lbl" font-size="8">surrogate</text>
+          <text x="95" y="150" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">µs</text>
+        </g>
+        <g>
+          <circle cx="190" cy="170" r="7" fill="#2f7a44"/>
+          <text x="190" y="158" text-anchor="middle" class="lbl" font-size="8">fast loop</text>
+          <text x="190" y="190" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">50 µs</text>
+        </g>
+        <g>
+          <circle cx="294" cy="130" r="7" fill="#1e3a6a"/>
+          <text x="294" y="118" text-anchor="middle" class="lbl" font-size="8">equilibrium op</text>
+          <text x="294" y="150" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">0.87 ms</text>
+        </g>
+        <g>
+          <circle cx="348" cy="170" r="7" fill="#1e3a6a"/>
+          <text x="348" y="158" text-anchor="middle" class="lbl" font-size="8">neural target</text>
+          <text x="348" y="190" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">~3 ms</text>
+        </g>
+        <g>
+          <circle cx="660" cy="130" r="7" fill="#9aa6b6"/>
+          <text x="660" y="118" text-anchor="middle" class="lbl" font-size="8">free-boundary solve</text>
+          <text x="660" y="150" text-anchor="middle" class="val" font-size="8.5">~2.5 s</text>
+        </g>
+        <!-- arrow from free-boundary to equilibrium op : the replacement, 2877x -->
+        <path d="M648 130 C520 96, 360 96, 306 124" fill="none" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+        <path d="M306 124 l7 -3 -1 7 z" fill="var(--kfe-gold)"/>
+        <text x="470" y="92" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">equilibrium operator replaces the solve · 2877&times;</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="latency-cap"><b>Figure 8. Control latency and the shadow budget.</b> Inference latency per call
+    (KX-L1-A11, BR-L2-A12). The free-boundary Grad-Shafranov solve (about 2.5 s) is replaced by the physics-informed
+    equilibrium operator at 0.87 ms (a 2877-fold speedup); the demonstrated flux surrogate evaluates in microseconds and
+    the neural-operator inference target in a few milliseconds. The dashed line is the 50 ms shadow-lead budget; the
+    model-free fast loop runs at 50 µs beneath everything. Logarithmic axis.
+    <span class="chart-note">Alt text: a logarithmic latency axis with five markers, a free-boundary solve near 2.5
+    seconds at the right and the equilibrium operator, neural target, fast loop and demonstrated surrogate all far to
+    the left of the 50 ms shadow-budget line.</span></figcaption>
+</figure>
+
+<figure class="full" aria-labelledby="eqaccuracy-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img"
+         aria-label="A log-scale bar chart of the equilibrium operator's RMS poloidal-flux error against the free-boundary solver. An earlier operator sits at 1.79 percent, above the 0.5 percent acceptance target. The demonstrated operator sits at 0.139 percent, inside a shaded band below the target, about 3.6 times inside the target and about 13 times below the earlier value.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The equilibrium operator is accurate, not only fast</text>
+        <text x="20" y="44" class="lbl">RMS poloidal-flux error against the free-boundary solver; logarithmic axis (KX-L1-A11)</text>
+
+        <!-- inside-target band (error < 0.5%, y 172..290) -->
+        <rect x="110" y="172" width="600" height="118" fill="#eef5ef"/>
+        <text x="704" y="286" text-anchor="end" class="lbl" font-size="9" fill="#2f6b43">inside the 0.5% acceptance target</text>
+
+        <!-- axes: log y 0.1%..2% (290..70) -->
+        <line x1="110" y1="70" x2="110" y2="290" class="ax"/>
+        <line x1="110" y1="290" x2="710" y2="290" class="ax"/>
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <text x="102" y="293">0.1</text><text x="102" y="242">0.2</text><text x="102" y="175">0.5</text>
+          <text x="102" y="124">1.0</text><text x="102" y="73">2.0</text>
+        </g>
+        <text x="40" y="180" class="lbl" font-size="9" transform="rotate(-90 40 180)" text-anchor="middle">RMS poloidal-flux error (%, log)</text>
+
+        <!-- 0.5% acceptance target -->
+        <line x1="110" y1="172" x2="710" y2="172" class="limline"/>
+        <text x="114" y="168" class="lbl" font-size="9" fill="#8a6a1e">0.5% acceptance target</text>
+
+        <!-- bars: earlier center 270 (grey), current center 520 (green); width 130 -->
+        <rect x="205" y="78"  width="130" height="212" fill="#9aa6b6"/>
+        <rect x="455" y="266" width="130" height="24"  fill="#2f6b43"/>
+
+        <!-- key-result marker on the demonstrated bar -->
+        <circle cx="520" cy="266" r="5" fill="var(--plasma)"/>
+
+        <!-- value labels -->
+        <text x="270" y="72"  text-anchor="middle" class="val" font-size="10" fill="#9aa6b6">1.79%</text>
+        <text x="520" y="258" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">0.139%</text>
+
+        <!-- category labels -->
+        <g class="lbl" font-size="10" text-anchor="middle">
+          <text x="270" y="306">earlier operator</text>
+          <text x="520" y="306">demonstrated operator</text>
+        </g>
+
+        <!-- improvement annotation -->
+        <text x="395" y="330" text-anchor="middle" class="lbl" font-size="8.5">demonstrated error is ~3.6&#215; inside the target and ~13&#215; below the earlier operator</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="eqaccuracy-cap"><b>Figure 9. Equilibrium-operator accuracy against its target.</b> The companion
+    physics-informed equilibrium operator returns the poloidal-flux map at an RMS error of <b>0.139%</b> against the
+    free-boundary solver, inside the <b>0.5%</b> acceptance target by about <b>3.6&#215;</b> and below an earlier
+    <b>1.79%</b> by about <b>13&#215;</b>. This is the accuracy of the operator whose latency the preceding figure
+    measures, the second half of why it can close a loop: fast and inside tolerance. The demonstrated value is
+    <code>KFE-079_canonical_anchors.csv</code> (row <code>e_psi</code>, columns <code>quantity</code>, <code>value</code>,
+    <code>unit</code>, gate KX-L1-A11); the 0.5% target and the earlier 1.79% are the stated acceptance target and prior
+    value of &sect;7.
+    <span class="chart-note">Alt text: a log-scale chart with a grey earlier-operator bar at 1.79 percent above a dashed
+    0.5 percent target line, and a green demonstrated-operator bar at 0.139 percent inside a shaded band below the
+    target.</span></figcaption>
+</figure>
+<h2 class="sec" id="s8"><span class="n">8</span> Manifold-abstention monitoring and model promotion</h2>
+<p>A fast, accurate operator is safe to close a loop with only if it declares when it is out of its depth. The monitor
+  tracks the Mahalanobis distance of each query to the training manifold and abstains once that distance exceeds the
+  threshold at which the held-out error would breach the 5% bound (Figure 10). Inside the validated envelope the expected
+  surrogate error stays below the bound and the operator carries full authority; beyond the threshold the expected error
+  climbs and the monitor hands authority to a deterministic reduced-order floor rather than extrapolating a network into
+  a regime it never saw. A distribution-free conformal interval supplies an error bar in parallel, so the handback fires
+  either on geometric distance or on an inflated predictive interval. This is the same calibrated-abstention discipline
+  applied across the Kronos control stack (<a href="https://doi.org/10.5281/zenodo.24546914"><i>Calibrated Uncertainty, Conformal Prediction and Abstention</i></a>) and recorded as a machine-readable extrapolation ledger (<a href="https://doi.org/10.5281/zenodo.24546916"><i>Out-of-Distribution Detection and Epistemic Gating</i></a>).</p>
+
+<figure aria-labelledby="abstain-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="figabstain"
+         aria-label="A monitor characteristic: expected surrogate normalised error on the vertical axis against distance to the training manifold on the horizontal axis. A green shaded region on the left marks the validated envelope where the error stays below the five percent bound and the operator holds authority. A vertical threshold line divides it from a plasma-pink region on the right where the error climbs steeply and the monitor abstains, handing authority to a deterministic floor.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The monitor abstains before it extrapolates</text>
+        <text x="20" y="44" class="lbl">expected surrogate NRMSE against distance to the training manifold (schematic of the monitor logic)</text>
+        <line x1="100" y1="70" x2="100" y2="250" class="ax"/>
+        <line x1="100" y1="250" x2="710" y2="250" class="ax"/>
+        <!-- 5% bound line y=150 -->
+        <line x1="100" y1="150" x2="710" y2="150" class="limline"/>
+        <text x="104" y="144" class="lbl" font-size="8.5">5% acceptance bound</text>
+        <!-- threshold d* at x=400 -->
+        <!-- validated envelope (green) left of threshold -->
+        <rect x="100" y="70" width="300" height="180" class="band" opacity="0.55"/>
+        <!-- abstain region (pink) right of threshold -->
+        <rect x="400" y="70" width="310" height="180" class="bandpink" opacity="0.6"/>
+        <line x1="400" y1="70" x2="400" y2="250" stroke="var(--plasma)" stroke-width="1.6"/>
+        <text x="400" y="64" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">threshold d*</text>
+        <!-- error curve: flat-low then steep rise -->
+        <path d="M100,224 C250,222 360,214 400,196 C460,168 520,120 620,92 L700,80" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <text x="150" y="212" class="val" font-size="9" fill="#2f6b43">operator holds authority</text>
+        <text x="150" y="226" class="lbl" font-size="8.5">error below the bound</text>
+        <text x="470" y="110" class="val" font-size="9" fill="#9b2f6e">monitor abstains</text>
+        <text x="470" y="124" class="lbl" font-size="8.5">authority to the deterministic floor</text>
+        <text x="405" y="272" text-anchor="middle" class="lbl">distance to the training manifold d(a)</text>
+        <text x="58" y="160" class="lbl" font-size="9" transform="rotate(-90 58 160)">expected NRMSE</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="abstain-cap"><b>Figure 10. The manifold-abstention monitor.</b> Expected surrogate NRMSE against
+    distance to the training manifold. Inside the validated envelope (distance below the threshold d*) the error stays
+    below the 5% bound and the operator holds authority; beyond it the monitor abstains and hands back to the
+    deterministic floor. The curve is illustrative of the monitor logic, not measured data.
+    <span class="chart-note">Alt text: a schematic with a green validated-envelope region on the left where the error
+    stays below the 5 percent bound, a threshold line, and a plasma-pink abstain region on the right where the error
+    rises steeply.</span></figcaption>
+</figure>
+
+<p><strong>Model promotion and distribution-drift monitoring.</strong> The manifold monitor guards a fixed operator
+  against out-of-envelope queries; a complementary guard protects the loop against a changing operator and a drifting
+  plant. No surrogate reaches an actuator un-validated: a candidate must first reproduce the deposited anchors to the
+  byte-level tolerance of &sect;4 and then clear the tolerance-bounded checks against held-out physics before it is
+  eligible for the loop, and it is versioned together with its training data and configuration so that a regression is a
+  one-command rollback. Online, a drift detector compares the live input and output distributions against the training
+  reference by a kernel two-sample statistic on a sliding window; once that statistic exceeds its calibrated bound the
+  operator is frozen and the loop falls back to the deterministic floor until a re-validated model is promoted. The
+  manifold distance and the drift statistic are the two halves of one discipline: the first asks whether <em>this
+  query</em> sits inside the trained envelope, the second whether <em>the world</em> still matches the envelope the
+  operator was trained on, and either one firing routes authority to the same conservative floor.</p>
+
+<h3 class="sub" style="margin-top:4px"><span class="n" style="opacity:.6">◧</span> The public gate roster</h3>
+<p class="rail small">Every headline result resolves to a frozen gate in the Physics De-Risking Register. The
+  roster is sortable (click a column) and filterable. <b>reproduced</b> = re-run from frozen inputs and matched;
+  <b>deferred</b> = a pre-registered target or an open refinement, named openly in &sect;9.</p>
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="design point" data-value="3.076" data-basis="equilibrium" data-code="toolkit" data-serial="BR-L1-A12"><td>Breeder design point</td><td>Q 3.076 · 85.04 MW · 9.66 MA · 8.0 T · 16.84 T · δ &minus;0.30 · κ 2.0</td><td>the machine the transport twin emulates</td><td>KRONOS_TOOLKIT</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="demonstrated surrogate" data-value="0.998" data-basis="ridge held-out fit" data-code="ridge" data-serial="BR-L2-A12"><td>Demonstrated flux surrogate</td><td>R² 0.998 · RMSE 0.088 in Q · Q in [1.19, 12.44] · 500/100 · 20 monomials</td><td>closed-form, differentiable; worst case 0.35</td><td>degree-3 ridge</td><td>BR-L2-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="anchor recovery" data-value="2.998" data-basis="unseen design point" data-code="ridge" data-serial="BR-L2-A12"><td>Anchor recovery (3.076 unseen)</td><td>surrogate returns 2.998 against the frozen anchor 3.076</td><td>a 2.5% offset on a number held out of training</td><td>degree-3 ridge</td><td>BR-L2-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="linear gyrokinetic anchor" data-value="0.318" data-basis="native CGYRO spectrum" data-code="cgyro" data-serial="BR-L2-A18"><td>Linear-gyrokinetic growth rate</td><td>γ = +0.318 c_s/a, the first-principles turbulence anchor</td><td>native CGYRO linear spectrum</td><td>CGYRO</td><td>BR-L2-A18</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="byte reproducibility" data-value="0.3179" data-basis="byte-identical reference" data-code="cgyro" data-serial="BR-L2-A18b"><td>Byte-level reproducibility</td><td>eigenvalue ω &minus;0.2384, γ +0.3179; out.cgyro.prec byte-identical to reg01</td><td>the anchor is bit-reproducible, not merely converged</td><td>CGYRO</td><td>BR-L2-A18b</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="negative triangularity suppression" data-value="60" data-basis="linear drive" data-code="cgyro" data-serial="BR-L2-A18c"><td>NT linear-drive suppression</td><td>31 to 60% across k_y ρ_s in [0.1, 6.0]; k_y ρ_s = 10 excluded</td><td>quiet-basin advantage of δ &minus;0.30</td><td>CGYRO</td><td>BR-L2-A18c</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="nonlinear suppression" data-value="3672" data-basis="saturated turbulence" data-code="cgyro" data-serial="BR-L2-A1/A13"><td>Nonlinear CGYRO reference</td><td>~40% ion / ~80% electron suppression · mass ratio 3672 · Dimits knee a/L_T 2.0 to 2.3</td><td>robust across a factor-of-sixteen collisionality span</td><td>CGYRO</td><td>BR-L2-A1/A13</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="flux-driven confinement" data-value="0.410" data-basis="TGYRO integrated solve" data-code="tgyro" data-serial="BR-L1-A11"><td>Flux-driven confinement</td><td>τ_E 0.410 s at H98 ~ 0.94, against analytic 0.358</td><td>supports the Q 3.076 design point</td><td>TGYRO</td><td>BR-L1-A11</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="control latency" data-value="0.87" data-basis="equilibrium operator" data-code="pinn" data-serial="KX-L1-A11"><td>Equilibrium-operator latency</td><td>0.87 ms · 2877&times; · 0.139% RMS ψ (was 1.79%, target 0.5%)</td><td>control latency is a measured property</td><td>PINN vs FreeGS/FreeGSNKE</td><td>KX-L1-A11</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="neural flux operator" data-value="5" data-basis="held-out gyrokinetics" data-code="deeponet" data-serial="BR-L2-A12"><td>Full-profile neural flux operator</td><td>flux NRMSE &lt; 5% at a shadow lead of at least 50 ms, differentiable</td><td>DeepONet/FNO (NeuralCGYRO); pre-registered, the one open item</td><td>DeepONet/FNO</td><td>BR-L2-A12</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="neural equilibrium" data-value="0.5" data-basis="kilohertz reconstruction" data-code="pinn" data-serial="KX-L1-A11"><td>Neural-operator equilibrium (kilohertz)</td><td>RMS ψ &lt; 0.5% at kilohertz rates against the free-boundary solver</td><td>the kilohertz target beyond the demonstrated operator</td><td>neural operator</td><td>KX-L1-A11</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="marginal-point convergence" data-value="0.61" data-basis="limit-cycle residual" data-code="tgyro" data-serial="BR-L1-A11"><td>Marginal-point convergence</td><td>converge the NT marginal-point solve past its residual of 0.61 to machine tolerance</td><td>τ_E reported as supported, not converged; mitigation is abstention</td><td>TGYRO</td><td>BR-L1-A11</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s9"><span class="n">9</span> From surrogate to neural operator, discussion, and conclusion</h2>
+<p><strong>The acceptance-gated path.</strong> The demonstrated polynomial operator proves the pattern, an accurate,
+  anchored, differentiable transport emulator with a calibrated abstention guard, and sets the target for the full
+  neural-operator build (Figure 11). Three components carry it from the reduced operating-variable surrogate to full
+  profile fidelity, each admitted to the loop only after clearing a pre-registered bound: a <em>neural flux operator</em>
+  (NeuralCGYRO), a Fourier and DeepONet network trained directly on the CGYRO run archive, with acceptance of a flux
+  NRMSE below 5% on held-out gyrokinetic cases at a shadow lead-time of at least 50 ms; a <em>neural-operator
+  equilibrium</em> that reconstructs the poloidal flux to an RMS below 0.5% at kilohertz rates; and a <em>fully
+  differentiable twin</em> whose automatic-differentiation gradients match finite differences to 10<sup>&minus;3</sup>,
+  so the controller linearises the transport response on the fly rather than re-querying a black box. Where a
+  physics-informed network solves a single configuration, a neural operator learns the solution map of an entire family,
+  so one trained network answers the whole design box at inference time. Both realisations are trained with a
+  physics-informed objective that adds the governing residual and the critical-gradient threshold to the data loss, so
+  that off-distribution the network relaxes toward the governing equation rather than confidently extrapolating, and its
+  failure mode is conservative. Training is a two-stage lifecycle: the operator is fit offline on the HPC tier against
+  the deposited archive, then distilled to a compact inference network for the millisecond online tier, and any
+  retraining is a versioned, feedback-gated event rather than a silent update.</p>
+
+<figure aria-labelledby="loop-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="figloop"
+         aria-label="A closed control loop: the plant feeds sensors; the differentiable flux surrogate and its Jacobian feed a reference-governor and model-predictive controller, which writes to actuators bounded by a certified safe set that drives the plant. A manifold-abstention monitor sits above the surrogate and hands authority to a deterministic floor when a query leaves the validated envelope.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The differentiable surrogate in the predictive control loop</text>
+        <!-- plant -->
+        <rect x="320" y="60" width="120" height="44" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="380" y="86" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">plasma / plant</text>
+        <!-- sensors -->
+        <rect x="560" y="60" width="120" height="44" rx="8" fill="#eef1f6" stroke="#c9d2e0"/>
+        <text x="620" y="80" text-anchor="middle" class="lbl" font-size="9">sensors ·</text>
+        <text x="620" y="94" text-anchor="middle" class="lbl" font-size="9">state estimate</text>
+        <!-- surrogate -->
+        <rect x="560" y="150" width="120" height="52" rx="8" fill="#eaf3ec" stroke="#bcd8c2"/>
+        <text x="620" y="170" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">flux surrogate</text>
+        <text x="620" y="184" text-anchor="middle" class="lbl" font-size="8.5">+ Jacobian (local</text>
+        <text x="620" y="195" text-anchor="middle" class="lbl" font-size="8.5">linear model)</text>
+        <!-- controller -->
+        <rect x="320" y="150" width="120" height="52" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="380" y="172" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">governor / MPC</text>
+        <text x="380" y="188" text-anchor="middle" class="lbl" font-size="8.5">controller</text>
+        <!-- actuators / safe set -->
+        <rect x="90" y="150" width="130" height="52" rx="8" fill="#fdeef7" stroke="var(--plasma)"/>
+        <text x="155" y="170" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">actuators</text>
+        <text x="155" y="186" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">certified safe set</text>
+        <!-- abstention monitor -->
+        <rect x="560" y="218" width="120" height="26" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+        <text x="620" y="235" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">abstention monitor → floor</text>
+        <!-- arrows -->
+        <path d="M440 82 H560" fill="none" stroke="var(--kfe-gold)" stroke-width="1.8"/><path d="M560 82 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <path d="M620 104 V150" fill="none" stroke="var(--kfe-gold)" stroke-width="1.8"/><path d="M620 150 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+        <path d="M560 176 H440" fill="none" stroke="var(--kfe-gold)" stroke-width="1.8"/><path d="M440 176 l8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <path d="M320 176 H220" fill="none" stroke="var(--kfe-gold)" stroke-width="1.8"/><path d="M220 176 l8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <path d="M155 150 V120 C155 100 240 90 320 86" fill="none" stroke="var(--kfe-gold)" stroke-width="1.8"/><path d="M320 86 l-8 -3 1 8 z" fill="var(--kfe-gold)"/>
+        <path d="M620 218 V202" fill="none" stroke="var(--plasma)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="250" y="110" class="lbl" font-size="8">bounded actuation</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="loop-cap"><b>Figure 11. The differentiable flux surrogate in the predictive control loop.</b> The
+    operator and its Jacobian feed a reference-governor and model-predictive controller; the manifold-abstention monitor
+    hands authority to a deterministic floor when a query leaves the validated envelope; actuation is bounded by the
+    certified safe set. Structure only; no data values shown.
+    <span class="chart-note">Alt text: a closed loop from plant to sensors to the flux surrogate and its Jacobian, to
+    the governor and model-predictive controller, to actuators bounded by a certified safe set and back to the plant,
+    with an abstention monitor handing authority to a deterministic floor.</span></figcaption>
+</figure>
+
+<p><strong>Discussion.</strong> The flux surrogate answers the central objection to a predictive twin, that turbulent
+  transport is too expensive to run in real time, with a measured result: an operator reproduces the confinement
+  response to R<sup>2</sup> = 0.998 and recovers a frozen anchor over a factor-of-ten range in gain, at a latency the
+  companion equilibrium operator shows to be sub-millisecond. The accuracy sits inside the envelope established by the
+  fusion transport-surrogate literature, where neural emulators of quasilinear gyrokinetic transport reproduce their
+  reference fluxes to a few percent while running three-to-five orders of magnitude faster; our 0.088 RMSE in Q, a
+  normalised error of order a percent, is squarely in that regime, with the distinguishing property that it is anchored,
+  case by case, to a native gyrokinetic spectrum rather than to a reduced model. Two features separate this work from a
+  curve-fit-and-hope surrogate. First, differentiability: because the operator exposes its Jacobian, the controller
+  receives a local linear model for free rather than paying for a finite-difference sweep at every control tick. Second,
+  calibrated abstention: the manifold-distance and conformal guards give the surrogate a principled envelope, so it is
+  trusted only where it has been validated and hands back to a deterministic floor otherwise. Together these make the
+  emulator a component that a safety-critical control stack can actually admit, rather than a fast black box, and it
+  slots directly beneath the coupled digital-twin architecture of the breeder (<a href="https://doi.org/10.5281/zenodo.24546907"><i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</i></a>) as its transport channel.</p>
+<p><strong>The honest gate.</strong> Two limits are carried plainly. The demonstrated surrogate is a reduced
+  operating-variable operator over the design box; the full-profile neural operator against held-out gyrokinetics is the
+  one open modelling item, and its acceptance bound (flux NRMSE below 5%) is pre-registered rather than yet measured.
+  And one physics caveat attaches to the ground truth: the flux-driven TGYRO solve at the negative-triangularity
+  marginal point shows limit-cycle behaviour with a residual of <strong>0.61</strong>, so the τ<sub>E</sub> = 0.410 s
+  anchor is reported as <em>supported</em> rather than converged to machine tolerance, and the surrogate inherits that
+  as an operating window rather than a point guarantee. The manifold-abstention monitor is the designed mitigation: it
+  is precisely the marginal, off-anchor regime where the manifold distance grows and authority is handed to the
+  deterministic floor. Neither limit weakens the method, which surfaces both openly rather than burying them.</p>
+<p><strong>Conclusion.</strong> Control-latency transport for the Hyperion breeder is demonstrated by a flux surrogate
+  that reproduces the integrated-transport gain to R<sup>2</sup> = 0.998 and RMSE 0.088 across Q in [1.19, 12.44],
+  recovers the frozen anchor Q = 3.076 as 2.998, and is anchored to a native gyrokinetic spectrum (γ = +0.318 c<sub>s</sub>/a,
+  byte-reproduced) and a flux-driven confinement solve (τ<sub>E</sub> = 0.410 s, H<sub>98</sub> about 0.94). The operator
+  is differentiable, so it hands the controller a local linear model directly, and it is guarded by a manifold-abstention
+  monitor that hands authority to a deterministic floor out of distribution. With the companion equilibrium operator at
+  0.87 ms and 0.139% RMS flux error, the transport emulator is accurate, physics-anchored, and fast enough to run ahead
+  of the plant, and the neural-operator build carries the same pattern to full profile fidelity within a 50 ms shadow
+  lead-time. No economic analysis appears in this record.</p>
+</div><!-- /prose -->
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html">The Aegis Forward-Base Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24899190" title="DOI">DOI</a><span class="d">Pillar · Burner (Aegis) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-004-metrovolt-burner/the-metrovolt-data-center-burner-direct-dc-campus-power.html">The MetroVolt Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546743" title="DOI">DOI</a><span class="d">Pillar · Burner (MetroVolt) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.html">Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546903" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-080-four-coupled-digital-twins-for-a-compact-spherical-toka/four-coupled-digital-twins-for-a-compact-spherical-tokamak.html">Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546907" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html">Maturity-Gated Actuation Authority</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html">Model-Predictive Burn Control Inside a Certified Safe Envelope</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546908" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the neural-operator flux surrogate for control-latency transport at the centre, linking to the de-risking register, the companion sub-millisecond neural equilibrium operator, the four-coupled-twin architecture it is the transport channel of, the model-predictive controller it feeds, and the two-code cross-validation that confirms its gyrokinetic anchor.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">twins</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">equilibrium</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">MPC</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">cross-val</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">surrogate</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the autonomous-control de-risking case:</b> this record is the transport channel of the
+  Kronos control twin, a learned flux operator accurate and fast enough to run ahead of the plant. Its gate serials
+  resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>). The latency it reports is measured by the companion sub-millisecond neural
+  equilibrium operator; the twin architecture it slots beneath is the four-coupled-twin record (<a href="../KFE-080-four-coupled-digital-twins-for-a-compact-spherical-toka/four-coupled-digital-twins-for-a-compact-spherical-tokamak.html"><i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546907" title="DOI">DOI</a>); the
+  controller it hands a local linear model is the model-predictive burn controller (<a href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><i>Model-Predictive Burn Control Inside a Certified Safe Envelope</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546908" title="DOI">DOI</a>); the abstention discipline
+  it applies is the calibrated-uncertainty and conformal record, recorded as a machine-readable extrapolation
+  ledger in the out-of-distribution-gating record; the gyrokinetic anchor it is tied to is confirmed by the
+  two-code cross-validation; and the broader programme it is a channel of is the AI-and-quantum control record
+  (<a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html"><i>AI and Quantum Computing for Fusion</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a>). The machine it emulates is the Hyperion breeder (<a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><i>Hyperion as a Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L2-A12 · demonstrated surrogate R² 0.998</span>
+  <span class="gatechip">BR-L2-A18 / A18b/c · gyrokinetic anchor, byte-reproduced</span>
+  <span class="gatechip">BR-L2-A1/A13 · nonlinear suppression &amp; quiet basin</span>
+  <span class="gatechip">BR-L1-A11 · flux-driven τ_E</span>
+  <span class="gatechip">KX-L1-A11 · 0.87 ms equilibrium latency</span>
+  <span class="gatechip">BR-L1-A12 · breeder design point</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The linear-gyrokinetic spectrum and the nonlinear turbulence anchor come from CGYRO, an Eulerian delta-f gyrokinetic
+    solver, with the reported linear growth rate byte-reproduced against the bundled reference. The integrated
+    confinement comes from the TGYRO flux-driven solve, and the quasilinear cross-check from TGLF, confirmed against the
+    nonlinear result in the companion cross-validation. The equilibrium operator is trained against the free-boundary
+    FreeGS and FreeGSNKE Grad-Shafranov solver. The demonstrated flux surrogate is the closed-form degree-three ridge
+    operator; the target full-profile operator is a DeepONet and Fourier-neural-operator build on the CGYRO run archive.
+    The gyrokinetic and surrogate training ran on a GPU high-performance-computing campaign; the reduced-order and
+    analytic layers ran on an in-house node, with no hardware model or vendor named and no economic quantity anywhere in
+    the campaign.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">CGYRO (linear &amp; nonlinear gyrokinetics)</span>
+    <span class="codechip">TGYRO (flux-driven solve)</span>
+    <span class="codechip">TGLF (quasilinear cross-check)</span>
+    <span class="codechip">FreeGS / FreeGSNKE (equilibrium reference)</span>
+    <span class="codechip">degree-3 ridge (demonstrated surrogate)</span>
+    <span class="codechip">DeepONet / FNO (target neural operator)</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546906">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546906">10.5281/zenodo.24546906</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-079_package/</code>: the frozen public anchors, the surrogate metrics, the operator-order selection,
+    the linear-gyrokinetic spectrum, and the latency map as data, the figure scripts, a reproduce notebook, and full
+    provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Byte-reproduced anchor</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point and surrogate anchors, each carrying its
+    gate serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX); CGYRO for
+    the linear-gyrokinetic spectrum (γ = +0.318 c_s/a, byte-reproduced; eigenvalue ω &minus;0.2384, γ +0.3179) and the
+    nonlinear turbulence anchor (about 40% ion and 80% electron suppression at mass ratio 3672, Dimits knee a/L_T 2.0 to
+    2.3); TGYRO for the flux-driven integrated solve (τ_E 0.410 s at H98 ~ 0.94, against an analytic 0.358, with a
+    marginal-point residual of 0.61); TGLF for the quasilinear cross-check; FreeGS and FreeGSNKE as the free-boundary
+    equilibrium reference for the physics-informed operator (0.87 ms, 2877&times;, 0.139% RMS ψ, inside the 0.5% target
+    and below an earlier 1.79%); the degree-three ridge operator fit on 500 training and 100 held-out samples over 20
+    monomials as the demonstrated reduced flux surrogate (R² 0.998, RMSE 0.088 in Q, anchor recovery 3.076 to 2.998);
+    and a DeepONet and Fourier-neural-operator build as the pre-registered target (flux NRMSE below 5% at a shadow lead
+    of at least 50 ms). The gyrokinetic and surrogate training ran on a GPU high-performance-computing campaign; the
+    reduced-order and analytic layers ran on an in-house node, with no hardware model or vendor named and no economic
+    quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-079_package/KFE-079_PROVENANCE.md</code> and <code>KFE-079_package/KFE-079_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546906">10.5281/zenodo.24546906</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_72_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Neural-Operator Flux Surrogates for Control-Latency
+               Transport: Differentiable DeepONet-FNO Emulation of
+               Nonlinear Gyrokinetics with Manifold-Abstention Monitoring}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546906},
+  url       = {https://doi.org/10.5281/zenodo.24546906},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Neural-Operator Flux Surrogates for Control-Latency Transport:
+      Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics
+      with Manifold-Abstention Monitoring
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546906
+UR  - https://doi.org/10.5281/zenodo.24546906
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Neural-Operator Flux Surrogates for Control-Latency Transport:
+  Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics with
+  Manifold-Abstention Monitoring"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546906"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546903">10.5281/zenodo.24546903</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder: Multi-Rate Co-Simulation, Propagated Uncertainty, and a Real-Time Self-Consistency Monitor.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546907">10.5281/zenodo.24546907</a>.</li>
+  <li>P. I. Ford. <i>Model-Predictive Burn Control Inside a Certified Safe Envelope: A Reference-Governor MPC Bounded by a Control-Barrier-Function Safety Clamp.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546908">10.5281/zenodo.24546908</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a>.</li>
+  <li>P. I. Ford. <i>Two-Code Cross-Validation of Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Quasilinear TGLF Confirms Nonlinear CGYRO.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546949">10.5281/zenodo.24546949</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>J. Candy, E. A. Belli and R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas. <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>J. Candy and R. E. Waltz. An Eulerian gyrokinetic-Maxwell solver. <i>J. Comput. Phys.</i> <b>186</b> 545 (2003). DOI <a href="https://doi.org/10.1016/S0021-9991(03)00079-2">10.1016/S0021-9991(03)00079-2</a>.</li>
+  <li>G. M. Staebler, J. E. Kinsey and R. E. Waltz. A theory-based transport model with comprehensive physics. <i>Phys. Plasmas</i> <b>14</b> 055909 (2007). DOI <a href="https://doi.org/10.1063/1.2436852">10.1063/1.2436852</a>.</li>
+  <li>J. Candy, C. Holland, R. E. Waltz, M. R. Fahey and E. Belli. Tokamak profile prediction using direct gyrokinetic and neutral transport simulations. <i>Phys. Plasmas</i> <b>16</b> 060704 (2009). DOI <a href="https://doi.org/10.1063/1.3167820">10.1063/1.3167820</a>.</li>
+  <li>L. Lu, P. Jin, G. Pang, Z. Zhang and G. E. Karniadakis. Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators. <i>Nat. Mach. Intell.</i> <b>3</b> 218 (2021). DOI <a href="https://doi.org/10.1038/s42256-021-00302-5">10.1038/s42256-021-00302-5</a>.</li>
+  <li>Z. Li, N. Kovachki, K. Azizzadenesheli, B. Liu, K. Bhattacharya, A. Stuart and A. Anandkumar. Fourier neural operator for parametric partial differential equations. <i>Int. Conf. on Learning Representations</i> (2021). arXiv:2010.08895.</li>
+  <li>N. Kovachki, Z. Li, B. Liu, K. Azizzadenesheli, K. Bhattacharya, A. Stuart and A. Anandkumar. Neural operator: learning maps between function spaces with applications to PDEs. <i>J. Mach. Learn. Res.</i> <b>24</b> 1 (2023).</li>
+  <li>M. Raissi, P. Perdikaris and G. E. Karniadakis. Physics-informed neural networks: a deep learning framework for forward and inverse problems involving nonlinear PDEs. <i>J. Comput. Phys.</i> <b>378</b> 686 (2019). DOI <a href="https://doi.org/10.1016/j.jcp.2018.10.045">10.1016/j.jcp.2018.10.045</a>.</li>
+  <li>K. L. van de Plassche, J. Citrin, C. Bourdelle et al. Fast modeling of turbulent transport in fusion plasmas using neural networks. <i>Phys. Plasmas</i> <b>27</b> 022310 (2020). DOI <a href="https://doi.org/10.1063/1.5134126">10.1063/1.5134126</a>.</li>
+  <li>P. Rodriguez-Fernandez et al. Enhancing predictive capabilities in fusion burning plasmas through surrogate-based optimization of core transport solvers (PORTALS). <i>Nucl. Fusion</i> (2024). DOI <a href="https://doi.org/10.1088/1741-4326/ad26ac">10.1088/1741-4326/ad26ac</a>.</li>
+  <li>N. C. Amorisco et al. FreeGSNKE: a Python-based dynamic free-boundary toroidal plasma equilibrium solver. <i>Phys. Plasmas</i> <b>31</b> 042517 (2024). DOI <a href="https://doi.org/10.1063/5.0188467">10.1063/5.0188467</a>.</li>
+  <li>A. M. Dimits et al. Comparisons and physics basis of tokamak transport models and turbulence simulations. <i>Phys. Plasmas</i> <b>7</b> 969 (2000). DOI <a href="https://doi.org/10.1063/1.873896">10.1063/1.873896</a>.</li>
+  <li>M. E. Austin et al. Achievement of reactor-relevant performance in negative-triangularity shape in the DIII-D tokamak. <i>Phys. Rev. Lett.</i> <b>122</b> 115001 (2019). DOI <a href="https://doi.org/10.1103/PhysRevLett.122.115001">10.1103/PhysRevLett.122.115001</a>.</li>
+  <li>A. Marinoni, O. Sauter and S. Coda. A brief history of negative-triangularity tokamak plasmas. <i>Rev. Mod. Plasma Phys.</i> <b>5</b> 6 (2021). DOI <a href="https://doi.org/10.1007/s41614-021-00054-0">10.1007/s41614-021-00054-0</a>.</li>
+  <li>C. Bourdelle, J. Citrin, B. Baiocchi et al. Core turbulent transport in tokamak plasmas: bridging theory and experiment with QuaLiKiz. <i>Plasma Phys. Control. Fusion</i> <b>58</b> 014036 (2016). DOI <a href="https://doi.org/10.1088/0741-3335/58/1/014036">10.1088/0741-3335/58/1/014036</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>M. G. Kapteyn, J. V. R. Pretorius and K. E. Willcox. A probabilistic graphical model foundation for enabling predictive digital twins at scale. <i>Nat. Comput. Sci.</i> <b>1</b> 337 (2021). DOI <a href="https://doi.org/10.1038/s43588-021-00069-0">10.1038/s43588-021-00069-0</a>.</li>
+  <li>A. N. Angelopoulos and S. Bates. Conformal prediction: a gentle introduction. <i>Found. Trends Mach. Learn.</i> <b>16</b> 494 (2023). DOI <a href="https://doi.org/10.1561/2200000101">10.1561/2200000101</a>.</li>
+  <li>K. Lee, K. Lee, H. Lee and J. Shin. A simple unified framework for detecting out-of-distribution samples and adversarial attacks. <i>Adv. Neural Inf. Process. Syst.</i> <b>31</b> (2018).</li>
+  <li>M. C. Kennedy and A. O'Hagan. Bayesian calibration of computer models. <i>J. R. Stat. Soc. B</i> <b>63</b> 425 (2001). DOI <a href="https://doi.org/10.1111/1467-9868.00294">10.1111/1467-9868.00294</a>.</li>
+  <li>A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Scholkopf and A. Smola. A kernel two-sample test. <i>J. Mach. Learn. Res.</i> <b>13</b> 723 (2012).</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546906">10.5281/zenodo.24546906</a></li>
+    <li><b>PDF:</b> <a href="neural-operator-flux-surrogates-for-control-latency-transport.pdf">neural-operator-flux-surrogates-for-control-latency-transport.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-079_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-079_package/KFE-079_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-079_package/scripts/KFE-079_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 6: Linear-gyrokinetic growth-rate spectrum (BR-L2-A18)</td><td><code>KFE-079_gk_spectrum.csv</code></td><td><code>KFE-079_make_figures.py</code></td></tr>
+<tr><td>Figure 8: Control latency and the shadow budget. Inference latency per call (KX-L1-A11, BR</td><td><code>KFE-079_latency.csv</code></td><td><code>KFE-079_make_figures.py</code></td></tr>
+<tr><td>Package figure: Operator-order selection (BR-L2-A12)</td><td><code>KFE-079_degree_selection.csv</code></td><td><code>KFE-079_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.html"><div class="t">Sub-Millisecond Neural Equilibrium Reconstruction</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-105-two-code-cross-validation-of-negative-triangularity-tur/two-code-cross-validation-of-negative-triangularity-turbulence.html"><div class="t">Two-Code Cross-Validation of NT Turbulence Suppression</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html"><div class="t">AI and Quantum Computing for Fusion</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546906</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.72</dd>
+    <dt>Title</dt><dd>Neural-Operator Flux Surrogates for Control-Latency Transport</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546906</b> · supersedes 10.5281/zenodo.22645803</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-079_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Neural-Operator Flux Surrogates for Control-Latency Transport. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546906</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</article>
+</body>
+</html>

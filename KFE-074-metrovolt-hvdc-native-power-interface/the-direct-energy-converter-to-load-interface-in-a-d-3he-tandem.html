@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="47f613f7667d2b71">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner: An HVDC-Native Power-Electronics Path with Millisecond Load-Following, Kronos Fusion Energy</title>
+<meta name="description" content="A D–³He tandem-mirror burner built around direct energy conversion is not an alternating-current machine wearing a direct-current mask: it is intrinsically an HVDC source. The charged axial end-loss the converter intercepts, 2719.7 MW, is collected on biased grids at a decelerating potential set by the ion-confining potential 248.75 keV, delivering electricity as direct current in the 50 to 250 kV class. At the canonical converter efficiency 0.49 the HVDC-native share of gross output is 42 percent (54 percent at the register 0.70), so an 800 V rack bus is reached in two to three conversions against four to five for an alternating-current plant. Load-following belongs on the electronics: the recirculating-power balance makes the gross-to-net amplifier Q_E/(Q_E-1) = 4.14 at the frozen Q_E 1.318, and the fusion source is 64 to 212 times too slow to track a data-center transient. A PI-regulated bus with a dump/storage buffer holds the 800 V rail to plus/minus 0.5 percent within about 2.5 ms of a 40 percent step. Burner (MetroVolt / Aegis). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner, Kronos Fusion Energy">
+<meta property="og:description" content="A direct-energy-conversion burner is an HVDC source by construction. About half of gross output leaves as 50 to 250 kV direct current, reaching an 800 V data-center bus in two to three conversions with no grid-frequency node; load-following is an electronic function, because the recirculating-power lever amplifies a plasma dip 4.14-fold and the plasma is 64 to 212 times too slow to chase the load.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-074-metrovolt-hvdc-native-power-interface/KFE-074_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-074-metrovolt-hvdc-native-power-interface/the-direct-energy-converter-to-load-interface-in-a-d-3he-tandem.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-074-metrovolt-hvdc-native-power-interface/KFE-074_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-074-metrovolt-hvdc-native-power-interface/the-direct-energy-converter-to-load-interface-in-a-d-3he-tandem.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner: An HVDC-Native Power-Electronics Path with Millisecond Load-Following">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546894">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-074-metrovolt-hvdc-native-power-interface/the-direct-energy-converter-to-load-interface-in-a-d-3he-tandem.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Direct energy conversion; HVDC; Power electronics; Load following; Tandem mirror; Data-center power; DC bus; Modular multilevel converter; Solid-state transformer; Recirculating power; Engineering gain; D-3He fuel cycle; Low-neutron fusion; Advanced fuel">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner: An HVDC-Native Power-Electronics Path with Millisecond Load-Following",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546894",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m4 0h4m4 0h1m2 0h7m-29 1h1m5 0h1m3 0h2m3 0h1m2 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m3 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h3m2 0h1m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h2m2 0h3m2 0h1m-20 1h1m1 0h5m2 0h1m3 0h1m1 0h3m2 0h1m1 0h5m-27 1h3m5 0h4m2 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-25 1h1m1 0h1m1 0h1m5 0h5m1 0h1m1 0h1m-19 1h2m2 0h2m1 0h1m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-28 1h1m5 0h1m1 0h2m5 0h3m2 0h1m4 0h2m-26 1h3m1 0h1m2 0h1m3 0h1m5 0h2m2 0h1m1 0h1m3 0h1m-27 1h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m5 0h1m1 0h4m-27 1h2m1 0h1m1 0h1m2 0h3m1 0h1m2 0h2m2 0h4m4 0h1m-26 1h3m1 0h1m1 0h1m6 0h3m1 0h1m5 0h2m-27 1h2m2 0h2m3 0h5m3 0h3m1 0h4m1 0h1m1 0h1m-29 1h1m4 0h2m1 0h1m4 0h3m1 0h1m5 0h1m2 0h1m-27 1h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m4 0h1m3 0h2m3 0h1m-28 1h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h4m2 0h5m1 0h3m-21 1h2m1 0h2m4 0h4m3 0h5m-29 1h7m4 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m3 0h2m1 0h1m3 0h4m-29 1h1m1 0h3m1 0h1m1 0h2m5 0h2m4 0h7m-28 1h1m5 0h1m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h1m1 0h1m1 0h2m3 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Burner (MetroVolt / Aegis) · D–³He tandem-mirror · HVDC-native power interface</div>
+  <h1 class="cover-title">The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.67</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546894</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Burner (MetroVolt / Aegis) · D–³He tandem-mirror · HVDC-native power interface</div>
+  <h1 class="title">The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner</h1>
+  <p class="claim">A fusion generator built around direct energy conversion is not an alternating-current machine wearing a
+    direct-current mask: it is intrinsically a high-voltage direct-current source, and that fact reshapes the electrical
+    interface between the reactor and its load.
+    <em>This record formalises that interface for the MetroVolt D–³He tandem-mirror data-center burner and reduces it to
+    a set of governing equations and a verified numerical model. The charged-particle end-loss reaching the converter,
+    P<sub>ax</sub> = 2719.7 MW, is collected on biased grids at a decelerating potential set by the ion-confining
+    potential &#966;<sub>i</sub> = 248.75 keV, delivering electricity as direct current in the 50 to 250 kV class. At the
+    canonical converter efficiency &#951;<sub>DEC</sub> = 0.49 the HVDC-native share of gross output is 42%, rising to
+    54% at the 0.70 design basis at which Q<sub>E</sub> = 1.318 closes, so an 800 V server-rack bus is reached in two to three power-electronic
+    conversions against four to five for a conventional alternating-current plant feeding the same bus. Load-following
+    belongs on this electronic path, not on the plasma: the recirculating-power balance makes the gross-to-net map a
+    stiff lever with amplifier A = Q<sub>E</sub>/(Q<sub>E</sub> &#8722; 1) = 4.14 at the frozen engineering gain
+    Q<sub>E</sub> = 1.318, so a 10% plasma dip cuts net export by about 41%, while the fusion source is 64 to 212 times
+    too slow to track a data-center transient. A physics-informed direct-current-bus model with proportional-integral
+    regulation and a dump/storage buffer holds the 800 V rail to plus/minus 0.5% within about 2.5 ms of a 40% load
+    step.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge burner">Burner · MetroVolt / Aegis</span>
+    <span class="badge burner">D–³He tandem mirror · direct energy conversion</span>
+    <span class="badge cross">HVDC-native · 800 V bus</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.67</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546894</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645783</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the direct-energy converter is an HVDC-native source, decelerating the 248.75 keV charged end-loss on biased grids to deliver 50 to 250 kV direct current with no grid-frequency node; the HVDC-native path reaches the 800 volt rack bus in two to three conversions against four to five for an alternating-current plant; and load-following is an electronic function, because the recirculating-power balance amplifies a plasma dip 4.14-fold while the plasma is 64 to 212 times too slow, so a regulated bus holds the rail in milliseconds.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) HVDC-native source -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE SOURCE · HVDC BY CONSTRUCTION</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">charged end-loss &#966;&#7522; = 248.75 keV</text>
+          <!-- incoming ion stream -->
+          <line x1="20" y1="70" x2="78" y2="70" stroke="#1e3a6a" stroke-width="1.6"/>
+          <line x1="20" y1="86" x2="78" y2="86" stroke="#1e3a6a" stroke-width="1.6"/>
+          <line x1="20" y1="102" x2="78" y2="102" stroke="#1e3a6a" stroke-width="1.6"/>
+          <path d="M70 70 l-7 -3 0 6 z" fill="#1e3a6a"/><path d="M70 86 l-7 -3 0 6 z" fill="#1e3a6a"/><path d="M70 102 l-7 -3 0 6 z" fill="#1e3a6a"/>
+          <text x="44" y="120" text-anchor="middle" class="lbl" font-size="7.5">2719.7 MW</text>
+          <!-- biased grids -->
+          <line x1="96" y1="56" x2="96" y2="118" stroke="#9aa6b6" stroke-width="2"/>
+          <line x1="116" y1="56" x2="116" y2="118" stroke="#8a6a1e" stroke-width="2"/>
+          <line x1="136" y1="56" x2="136" y2="118" stroke="#9b2f6e" stroke-width="2"/>
+          <text x="116" y="132" text-anchor="middle" class="lbl" font-size="7.5">biased collector grids</text>
+          <!-- DC output -->
+          <path d="M150 87 H206" stroke="var(--kfe-gold)" stroke-width="2"/>
+          <path d="M206 87 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+          <text x="180" y="78" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">50 to 250 kV</text>
+          <text x="180" y="100" text-anchor="middle" class="lbl" font-size="8">direct current</text>
+          <rect x="30" y="160" width="176" height="44" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="178" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">no synchronous machine</text>
+          <text x="118" y="193" text-anchor="middle" class="lbl" font-size="8">no grid-frequency node</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) fewer conversions -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PATH · FEWER CONVERSIONS</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">to the 800 V rack bus</text>
+          <!-- DC-native path: 3 nodes -->
+          <text x="18" y="56" class="lbl" font-size="8" fill="#1e3a6a">DC-native</text>
+          <circle cx="40" cy="78" r="8" fill="#e7ecf4" stroke="#1e3a6a"/><circle cx="104" cy="78" r="8" fill="#e7ecf4" stroke="#1e3a6a"/><circle cx="168" cy="78" r="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <line x1="48" y1="78" x2="96" y2="78" stroke="#1e3a6a" stroke-width="1.6"/><line x1="112" y1="78" x2="160" y2="78" stroke="#1e3a6a" stroke-width="1.6"/>
+          <line x1="176" y1="78" x2="206" y2="78" stroke="#1e3a6a" stroke-width="1.6"/><path d="M206 78 l-8 -4 0 8 z" fill="#1e3a6a"/>
+          <text x="104" y="100" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">2 to 3 · 96.5%</text>
+          <!-- AC path: 5 nodes -->
+          <text x="18" y="132" class="lbl" font-size="8" fill="#8a6a1e">AC path</text>
+          <circle cx="36" cy="152" r="7" fill="#f7efdb" stroke="#b8882e"/><circle cx="80" cy="152" r="7" fill="#f7efdb" stroke="#b8882e"/><circle cx="124" cy="152" r="7" fill="#f7efdb" stroke="#b8882e"/><circle cx="168" cy="152" r="7" fill="#f7efdb" stroke="#b8882e"/>
+          <circle cx="200" cy="152" r="7" fill="#f7efdb" stroke="#b8882e"/>
+          <line x1="43" y1="152" x2="73" y2="152" stroke="#b8882e" stroke-width="1.5"/><line x1="87" y1="152" x2="117" y2="152" stroke="#b8882e" stroke-width="1.5"/><line x1="131" y1="152" x2="161" y2="152" stroke="#b8882e" stroke-width="1.5"/><line x1="175" y1="152" x2="193" y2="152" stroke="#b8882e" stroke-width="1.5"/>
+          <text x="116" y="176" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">4 to 5 · 93.2%</text>
+          <text x="116" y="198" text-anchor="middle" class="lbl" font-size="8">AC must synchronise, then rectify back</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) hold plasma, follow on electronics -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CONTROL · FOLLOW ON ELECTRONICS</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="18" width="208" height="46" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+          <text x="120" y="36" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">gross-to-net amplifier</text>
+          <text x="120" y="52" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">A = Q&#8337;/(Q&#8337;&#8722;1) = 4.14</text>
+          <text x="120" y="82" text-anchor="middle" class="lbl" font-size="8">plasma 64 to 212&#215; too slow</text>
+          <!-- bus step mini -->
+          <line x1="24" y1="150" x2="216" y2="150" stroke="#9aa6b6" stroke-width="1"/>
+          <rect x="24" y="118" width="192" height="24" fill="#eef3ec" stroke="none"/>
+          <path d="M24 130 L60 130 L74 164 Q86 150 104 134 Q150 118 216 126" fill="none" stroke="#1e3a6a" stroke-width="1.8"/>
+          <text x="120" y="182" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">800 V held to &#177;0.5%</text>
+          <text x="120" y="198" text-anchor="middle" class="lbl" font-size="8.5">in about 2.5 ms of a 40% step</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The interface in three steps. The <b>source</b>: the direct-energy
+    converter decelerates the &#966;<sub>i</sub> = <b>248.75 keV</b> charged end-loss on biased grids and delivers
+    electricity as <b>50 to 250 kV</b> direct current, with no synchronous machine and no grid-frequency node. The
+    <b>path</b>: the HVDC-native chain reaches the <b>800 V</b> rack bus in <b>two to three</b> conversions
+    (96.5% delivered) against <b>four to five</b> for an alternating-current plant (93.2%). The <b>control</b>:
+    load-following is electronic, because the recirculating-power balance makes the gross-to-net amplifier
+    A = Q<sub>E</sub>/(Q<sub>E</sub> &#8722; 1) = <b>4.14</b> at Q<sub>E</sub> = 1.318 and the plasma is <b>64 to 212</b>
+    times too slow, so a regulated bus holds the 800 V rail to plus/minus 0.5% in about 2.5 ms.
+    <span class="chart-note">Alt text: a three-panel diagram; charged end-loss at 248.75 keV decelerated on biased
+    grids into 50 to 250 kV direct current with no grid-frequency node; a two-to-three-stage DC-native path reaching the
+    800 volt bus at 96.5 percent against a four-to-five-stage AC path at 93.2 percent; and a control panel with the
+    amplifier 4.14, the plasma 64 to 212 times too slow, and the 800 volt rail held within half a percent in about 2.5
+    milliseconds.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">Most fusion power-plant studies assume a turbine hall: fusion heat raises
+    steam, a spinning generator makes alternating current at grid frequency, and the plant is dressed as a scaled thermal
+    station. A machine built around direct energy conversion has no such hall. In this burner the fuel reaction throws
+    almost all of its energy into fast charged particles, which stream out of the open magnetic ends and are slowed down
+    against charged metal grids, so a large part of the power comes off the machine straight away as electricity, at high
+    voltage, as direct current, with no heat-to-steam-to-turbine cycle in between. The customer is a data center, which is
+    itself increasingly a direct-current system. The wiring between this source and this load is unusually short: the
+    electricity needs only two or three conversions to reach the 800-volt bus the servers run on, where an ordinary
+    alternating-current plant needs four or five. The paper then asks who should chase the load when it swings. The answer
+    is the electronics, not the plasma. The plasma is slow, it takes seconds to change its power, and because the machine
+    recycles a large share of its own output to keep running, a small dip in what the plasma makes turns into a much
+    larger dip in what the plant can sell, about four times larger here. A data-center load, by contrast, can jump in a
+    fraction of a second. The right design holds the plasma steady at its best operating point and lets fast power
+    electronics, helped by a small energy buffer, absorb the swings; a simple controller is shown to hold the 800-volt
+    rail steady to within half a percent within about two and a half thousandths of a second of a sudden 40-percent jump
+    in load. The honest limit is stated plainly: how much of the power comes off as direct current depends on one
+    assumed converter efficiency, carried here as a range, while the shape of the interface, the number of conversions,
+    the voltage class, and the case for following the load on the electronics, does not depend on that number.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Fusion power / neutron power (fraction)</td><td><b>4298.5 MW</b> / <b>233.95 MW</b> (<b>5.44%</b>)</td><td>BU-L1-A1</td></tr>
+      <tr><td>Charged axial end-loss to the converter</td><td>P<sub>ax</sub> = <b>2719.7 MW</b></td><td>BU-L1-A10</td></tr>
+      <tr><td>Ion-confining / collector potential</td><td>&#966;<sub>i</sub> = <b>248.75 keV</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Engineering gain / gross-to-net amplifier</td><td>Q<sub>E</sub> = <b>1.318</b> / A = <b>4.14</b></td><td>BU-L1-A1 · MV-L1-A1</td></tr>
+      <tr><td>Converter efficiency: canonical / register const.</td><td>&#951;<sub>DEC</sub> = <b>0.49</b> / <b>0.70</b></td><td>BU-L1-A10</td></tr>
+      <tr><td>Thermal-bottoming efficiency</td><td>&#951;<sub>th</sub> = <b>0.45</b></td><td>BU-L1-A10</td></tr>
+      <tr><td>HVDC-native share of gross (at 0.49 / 0.70)</td><td>&#967;<sub>DC</sub> = <b>42%</b> / <b>54%</b></td><td>MV-L1-A3</td></tr>
+      <tr><td>HVDC delivered at the canonical efficiency</td><td>P<sub>DEC</sub> = <b>1332.7 MW</b></td><td>MV-L1-A3</td></tr>
+      <tr><td>HVDC voltage class / rack direct-current bus</td><td><b>50 to 250 kV</b> / <b>800 V</b></td><td>MV-L1-A3</td></tr>
+      <tr><td>Conversion stages to the bus (DC-native / AC)</td><td><b>2 to 3</b> / <b>4 to 5</b> (96.5% / 93.2%)</td><td>MV-L1-A3</td></tr>
+      <tr><td>Ramp gap (plasma vs load transient)</td><td>r = <b>64 to 212</b>&#215;</td><td>MV-L1-A3</td></tr>
+      <tr><td>Converter clock / central-cell particle time</td><td>&#964;<sub>dec</sub> = <b>1.5 ms</b> / &#964;<sub>p</sub> = <b>3.73 s</b></td><td>MV-L1-A3 · BU-L1-A1</td></tr>
+      <tr><td>Bus regulation (step / settle / peak dip)</td><td><b>40%</b> / <b>2.5 ms</b> / <b>0.85%</b></td><td>MV-L1-A3</td></tr>
+      <tr><td>Central-cell / plug-coil peak field</td><td><b>5.50 T</b> / <b>26.49 T</b></td><td>KX-L1-A15</td></tr>
+      <tr><td>D–³He proton branch (directly convertible)</td><td><b>14.68 MeV</b></td><td>BU-L1-A1</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The engineering gain
+    Q<sub>E</sub> = 1.318 is closed in the companion power-balance papers at the 0.70 design-basis converter efficiency (0.49 is the conservative floor), not re-derived here. The plug and central-cell fields belong to the mirror burner; they are wholly separate magnets from the
+    high-field centrepost of the companion compact spherical-tokamak breeder, which is a distinct machine with a fuel
+    mission and makes no net-electricity claim.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The burner is HVDC-native, and that reshapes the interface</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Three literatures meet here, and the formal problem</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: the source, the cascade, the amplifier, the bus loop</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the GPU-HPC campaign and its solvers</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>An HVDC-native architecture and the electrical split</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Fewer conversions to the 800 V bus</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Why load-following belongs on the electronics</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Millisecond bus regulation, buffer sizing, and convergence</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Against the literature, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#share-cap">The HVDC-native share of gross output</a></li>
+  <li><span class="fn">Figure 2</span><a href="#cascade-cap">The conversion cascade</a></li>
+  <li><span class="fn">Figure 3</span><a href="#amp-cap">The gross-to-net amplifier</a></li>
+  <li><span class="fn">Figure 4</span><a href="#ramp-cap">The ramp gap</a></li>
+  <li><span class="fn">Figure 5</span><a href="#step-cap">The 800 V bus under a 40% load step</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  governing equations and the verified numerical model. <b>Honest finding</b> = a real, named assumption or inherited
+  item carried openly, not a completed hardware demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The converter is an HVDC-native source
+      <small>The direct-energy converter decelerates the 2719.7 MW charged axial end-loss against biased collector grids at a potential set by the ion-confining potential phi_i = 248.75 keV, so the natural output variable is a voltage tied to the ion energy, in the 50 to 250 kV high-voltage direct-current class, not a frequency: there is no synchronous machine and no grid-frequency node anywhere on the path (BU-L1-A1, MV-L1-A3)</small></div>
+    <div class="band"><span class="val">50 to 250 kV DC · no grid-frequency node</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">About half of gross output leaves as HVDC
+      <small>Of the 2719.7 MW the converter intercepts, 1332.7 MW is delivered as HVDC electricity at the canonical efficiency eta_DEC = 0.49, an HVDC-native share chi_DC = 42% of gross output; at the register module constant 0.70 the share is 54%, and it crosses one half near eta_DEC = 0.62, so about half of gross output never sees the alternating-current domain either way (MV-L1-A3)</small></div>
+    <div class="band"><span class="val">&#967;<sub>DC</sub> 42% to 54% · P<sub>DEC</sub> 1332.7 MW</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Fewer conversions reach the 800 V bus
+      <small>The HVDC-native chain reaches the 800 V rack bus in two to three power-electronic conversions, delivering about 96.5% of source power; a conventional alternating-current plant feeding the same bus takes four to five and delivers about 93.2%, because it must first synchronise a generator to grid frequency and then rectify back to direct current at the rack. The per-unit advantage 1.035 is modest, but the grid-frequency node is removed entirely (MV-L1-A3)</small></div>
+    <div class="band"><span class="val">2 to 3 vs 4 to 5 stages · 96.5% vs 93.2%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The gross-to-net map is a stiff lever
+      <small>Operating a recirculating burner near Q_E = 1.318 makes net export a small difference of two large numbers, so a fractional change in gross output is amplified in net. Differentiating the recirculation balance gives the gross-to-net amplifier A = Q_E/(Q_E - 1) = 4.14, so a 10% plasma-output dip cuts net export by 41%. This is a property of the recirculating architecture, independent of the converter efficiency (MV-L1-A1)</small></div>
+    <div class="band"><span class="val">A = Q<sub>E</sub>/(Q<sub>E</sub>&#8722;1) = 4.14</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The plasma is the wrong actuator for load-following
+      <small>The fusion source responds on its slow transport clocks, the central-cell particle time tau_p = 3.73 s and a thermal transient of order 1 s, which is 64 to 212 times slower than a data-center load transient of 10 to 100 ms, while the power electronics respond on a converter time constant of about 1.5 ms. Load-following must therefore be an electronic function, with the plasma held at its maximum-Q_E set-point (MV-L1-A3)</small></div>
+    <div class="band"><span class="val">source 64 to 212&#215; too slow</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A regulated bus holds the rail in milliseconds
+      <small>A proportional-integral-regulated 800 V bus with a dump/storage buffer returns to plus/minus 0.5% within about 2.5 ms of a 40% load step, a peak dip of 0.85% (6.8 V), three orders of magnitude faster than the plasma could have responded. The small-signal loop is third order and Routh-Hurwitz stable under the condition K_p &gt; K_i tau_dec, satisfied comfortably by the tuning (MV-L1-A3)</small></div>
+    <div class="band"><span class="val">&#177;0.5% in about 2.5 ms · dip 0.85%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The buffer is set by the converter slew, not the plasma
+      <small>The dump/storage buffer energy a step of depth Delta P demands scales as E_buf ~ Delta P times the converter lag tau_dec, reaching only a few kilojoules per 4 MW controlled zone even for a 60% step, because it bridges the converter's millisecond slew and never waits on any plasma timescale. The buffer is an electronic-scale element, not a plasma-scale one (MV-L1-A3)</small></div>
+    <div class="band"><span class="val">E<sub>buf</sub> ~ &#916;P &#964;<sub>dec</sub> · few kJ / 4 MW zone</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The numerical model is verified and convergent
+      <small>The stiff bus-control system (stiffness ratio tau_p/tau_dec of about 2.5e3) is advanced with a variable-order backward-differentiation scheme and cross-checked against a trapezoidal integrator. A timestep refinement gives a grid-convergence index below 0.5% on both settling time and peak dip at the two finest steps (settling 2.61, 2.54, 2.51, 2.50 ms; dip 6.71, 6.79, 6.83, 6.84 V), an observed order of accuracy near 2.0, and an energy-balance residual below 1e-6 at every step (KX-L1-A6)</small></div>
+    <div class="band"><span class="val">GCI &lt; 0.5% · order p &#8776; 2.0</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: the converter efficiency is an assumed constant
+      <small>One assumption is load-bearing. The converter efficiency eta_DEC is an assumed module constant, not a first-principles output: the register carries 0.70 near the top of published venetian-blind experience, and the Tier-2 freeze adopts the conservative canonical 0.49 as the floor, with Q_E 1.318 closed at 0.70. Every efficiency-sensitive quantity, the HVDC-native share and the absolute HVDC power, inherits that assumption, which is why the share is reported as a band. The architectural results, the stage count, the voltage class, the load-following partition, and the amplifier A = Q_E/(Q_E - 1), do not depend on it (BU-L1-A10)</small></div>
+    <div class="band"><span class="val">&#951;<sub>DEC</sub> 0.49 canonical / 0.70 register</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two inherited items, carried openly
+      <small>The interface inherits the plasma-side plug-density requirement that gates the burner operating point, closed in the companion power-balance papers. And the direct-current choice moves the fault-protection burden to fast direct-current breaking: a direct-current bus implies about 160 kA per-zone prospective fault current and a clearing time of order 5 microseconds, which is the subject of the sibling power-delivery study and is the honest cost of the direct-current choice</small></div>
+    <div class="band"><span class="val">plug-density requirement inherited · DC fault-breaking</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The burner is HVDC-native, and that reshapes the interface</h2>
+<p class="lead">The overwhelming majority of fusion power-plant studies assume a turbine hall: fusion heat raises steam,
+  a synchronous generator produces three-phase alternating current at grid frequency, and the plant is dressed as a
+  scaled thermal station. A machine built around direct energy conversion does not have that hall. In a D–³He
+  tandem-mirror burner the dominant reaction, D + ³He &#8594; p (14.68 MeV) + &#8308;He (3.6 MeV), releases its energy
+  almost entirely to charged particles. Those particles stream out of the open field lines at the mirror ends and are
+  decelerated against biased collector grids, so a large fraction of the fusion power appears directly as electricity at
+  high voltage, as direct current, without a thermal cycle.</p>
+
+<p>When the customer is a data center, itself increasingly a direct-current bus at 800 V or 48 V, the electrical
+  interface between such a source and such a load is shorter, stiffer and qualitatively different from the
+  alternating-current default. This paper is about that interface: what the power-electronics path looks like, how many
+  conversion stages it takes, why load-following must be done on the electronics rather than on the plasma, and how fast
+  the direct-current bus can be held against a transient. The Kronos burner is one machine in two housings, Aegis in its
+  islanded forward-base housing and MetroVolt in its data-center housing, engineered for a neutron-lean,
+  direct-converting operating point with a frozen engineering gain Q<sub>E</sub> = <strong>1.318</strong>, a neutron
+  fraction f<sub>n</sub> = <strong>5.44%</strong>, a plug field of <strong>26.49 T</strong>, and a direct-energy-converter efficiency of <strong>0.70</strong> design basis, with &#951;<sub>DEC</sub> = <strong>0.49</strong> carried as the conservative floor. Its plug and central-cell magnets are wholly separate from the
+  high-field centrepost of the companion compact spherical-tokamak breeder; the two devices share a design register and a
+  helium-3 economy but not a coil, and this paper concerns only the electrical interface of the mirror burner. The work
+  is deliberately not about economics, siting or service levels, which are held internal. Every quantitative claim traces
+  to a frozen, independently re-run anchor of the Kronos Physics De-Risking Register, with serial identifiers (for
+  example MV-L1-A3) given inline so each number is auditable.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Three literatures meet here, and the formal problem</h2>
+<p>Three literatures meet here and have not, to our knowledge, been joined for a compact neutron-lean burner. Direct
+  energy conversion was developed for mirror machines by Post, Moir and Barr: the venetian-blind and
+  periodic-electrostatic collectors, their grid physics and their measured efficiencies are classical results, and the
+  tandem-mirror concept that supplies the end-loss stream traces to Dimov, Fowler, Logan and Baldwin and has been
+  sharpened recently by the simpler high-field tandem of Fowler, Moir and Simonen and the Wisconsin HTS Axisymmetric
+  Mirror (WHAM). High-voltage direct-current power electronics matured independently: the modular multilevel converter,
+  the solid-state transformer, grid-forming converter control, and the wide-bandgap (silicon-carbide and
+  gallium-nitride) devices that make medium-voltage direct current practical. Data-center power distribution has moved
+  toward direct-current buses for exactly the efficiency reason that motivates us. The direct-conversion literature stops
+  at the collector terminals; the power-electronics literature starts at a generic direct-current input. The interface in
+  between, for a reactor whose native output is HVDC and whose load is a direct-current campus, is the gap this paper
+  fills.</p>
+
+<p>Against that background this paper makes five contributions, each grounded in a frozen register anchor. A formal,
+  equation-level description of the direct-energy-converter-to-load interface, from the collector current-voltage tiers
+  through the conversion cascade to the 800 V rack bus (&sect;3). A recirculating-power analysis that derives the
+  gross-to-net amplifier A = Q<sub>E</sub>/(Q<sub>E</sub> &#8722; 1) and shows quantitatively why load-following on the
+  plasma is uniquely expensive (&sect;3, &sect;7). A physics-informed direct-current-bus control model with a
+  dump/storage buffer, its small-signal stability condition, and its numerical formulation and convergence
+  (&sect;3, &sect;8). The GPU-HPC methodology that produced the results (&sect;4). And eight quantitative results with
+  tables and a comparison to the published direct-conversion, HVDC and data-center literature (&sect;&sect;5 to 9). The
+  direct-conversion physics that feeds this interface, the collector deceleration and the space-charge-limited grid
+  optimum, is developed in the companion collector-physics and architecture papers; the plasma power balance that sets
+  the boundary conditions used here is closed in the companion Q<sub>E</sub>-closure papers; the four-nines-uptime and
+  waste-heat side of data-center integration is treated separately; and the sibling power-delivery topology study, on the
+  solid-state-transformer versus direct-direct-current choice and fault ride-through, is its own record.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: the source, the cascade, the amplifier, the bus loop</h2>
+<p>The interface is built in four pieces, which also set up the formal design questions. Throughout, the plasma and its
+  power balance are taken as given, listed as the frozen plant boundary of the canon anchor box, and the analysis sits
+  downstream of the converter terminals. Two boundary quantities are load-bearing: the charged-particle axial end-loss
+  P<sub>ax</sub> = <strong>2719.7 MW</strong> is the power stream the converter intercepts, and the ion-confining
+  potential &#966;<sub>i</sub> = <strong>248.75 keV</strong> sets the scale of the collector deceleration voltage and
+  therefore the HVDC voltage class.</p>
+
+<p><strong>The direct converter as an HVDC-native source.</strong> A direct energy converter decelerates the axial
+  charged-particle flux against a set of biased collector grids and recovers electrical power as the product of collected
+  current and collector potential, summed over the collector tiers indexed by j: P<sub>DC</sub> = &#931;<sub>j</sub>
+  I<sub>j</sub> V<sub>j</sub>, with &#951;<sub>DEC</sub> = P<sub>DC</sub>/P<sub>ax</sub>. A grid at potential V<sub>j</sub>
+  turns back all ions whose axial kinetic energy is below qV<sub>j</sub>, so an ideal tiered collector matched to the
+  exhaust energy spectrum recovers &#931;<sub>j</sub> V<sub>j</sub> q N&#775;<sub>j</sub> with V<sub>j</sub> =
+  &#8496;<sub>j</sub>/q. The natural output variable is a voltage tied to the ion energy, not a frequency. With the
+  ion-confining potential &#966;<sub>i</sub> = <strong>248.75 keV</strong> setting the top tier, the single-charge
+  deceleration voltages fall in the <strong>50 to 250 kV</strong> class, squarely the HVDC regime for which modular
+  multilevel and solid-state-transformer front ends are designed. There is no synchronous machine and no grid-frequency
+  node anywhere on this path; the converter is an HVDC current source with a stiff terminal voltage.</p>
+
+<p><strong>The electrical split of gross output.</strong> The realised efficiency &#951;<sub>DEC</sub> falls below the
+  ideal through grid transparency, secondary electron emission, space-charge limits and finite tier count, all quantified
+  in the collector-physics companion; here it enters as the frozen scalar of the canon anchor box. The electrical split
+  then follows from the converter recovery and the thermal-bottoming recovery of the unconverted stream:
+  P<sub>DEC</sub> = &#951;<sub>DEC</sub> P<sub>ax</sub>; P<sub>th,e</sub> = &#951;<sub>th</sub>[(1 &#8722;
+  &#951;<sub>DEC</sub>) P<sub>ax</sub> + P<sub>rad</sub> + P<sub>n</sub>]; P<sub>gross</sub> = P<sub>DEC</sub> +
+  P<sub>th,e</sub>; and the HVDC-native fraction &#967;<sub>DC</sub> = P<sub>DEC</sub>/P<sub>gross</sub> is the share of
+  gross electricity that never sees the alternating-current domain. Evaluating at the canonical &#951;<sub>DEC</sub> =
+  <strong>0.49</strong> gives &#967;<sub>DC</sub> = <strong>41.5%</strong>, rising to <strong>54.1%</strong> at the
+  register module constant &#951;<sub>DEC</sub> = 0.70 (gate MV-L1-A3): about half of gross output is HVDC-native either
+  way. The engineering gain Q<sub>E</sub> = P<sub>gross</sub>/P<sub>rec</sub> = <strong>1.318</strong> is the design-basis value: at &#951;<sub>DEC</sub> = 0.70 this ledger reproduces the companion gross of 3522.0 MWe (1903.8 MWe direct plus 1618.2 MWe thermal) against 2672.0 MWe recirculated. At the conservative 0.49 floor the gross falls to about 3208 MWe and the gain is lower, so 1.318 is quoted at the design basis only; &#951;<sub>DEC</sub> enters the interface results through the electrical split.</p>
+
+<p><strong>The conversion-chain efficiency cascade.</strong> Delivering power to the 800 V rack bus costs a cascade of
+  power-electronic conversions, each with efficiency &#951;<sub>k</sub> &lt; 1; the delivered efficiency of a chain of N
+  stages is the product &#951;<sub>chain</sub>(N) = &#928;<sub>k</sub> &#951;<sub>k</sub>. On the HVDC-native path the
+  chain is a high-voltage tap and filter followed by two direct-current-to-direct-current steps (HVDC to medium-voltage
+  direct current to 800 V), that is N<sub>DC</sub> = <strong>2 to 3</strong>. A conventional alternating-current plant
+  feeding the same direct-current bus must first synchronise a generator to grid frequency, step up, and then rectify
+  back to direct current at the rack, that is N<sub>AC</sub> = <strong>4 to 5</strong>. With representative per-stage
+  efficiencies in the range 0.975 to 0.995 the cumulative delivered efficiency is about <strong>96.5%</strong> for the
+  direct-current-native path against about <strong>93.2%</strong> for the alternating-current path; the per-unit
+  advantage is a modest <strong>1.035</strong>, but it compounds across a gigawatt-scale campus and, more importantly,
+  removes the grid-frequency node entirely.</p>
+
+<p><strong>Recirculating power and the gross-to-net amplifier.</strong> A tandem-mirror burner recirculates a large
+  fraction of its gross electrical output to sustain the end plugs and auxiliary heating. Writing P<sub>rec</sub> for the
+  recirculated electric power, the engineering gain and net export are Q<sub>E</sub> = P<sub>gross</sub>/P<sub>rec</sub>
+  and P<sub>net</sub> = P<sub>gross</sub>(1 &#8722; 1/Q<sub>E</sub>) = P<sub>gross</sub>(Q<sub>E</sub> &#8722;
+  1)/Q<sub>E</sub>. Because Q<sub>E</sub> is only modestly above unity, P<sub>net</sub> is a small difference of two
+  large numbers, and small fractional changes in gross are amplified in net. Differentiating at fixed recirculation gives
+  the gross-to-net amplifier
+  <span class="boxeq">A &#8801; (dP<sub>net</sub>/P<sub>net</sub>) / (dP<sub>gross</sub>/P<sub>gross</sub>) =
+  P<sub>gross</sub>/P<sub>net</sub> = Q<sub>E</sub>/(Q<sub>E</sub> &#8722; 1)</span>
+  so a fractional dip of depth &#948; in plasma-driven gross output produces a fractional net-export loss A&#948;. At the
+  frozen Q<sub>E</sub> = <strong>1.318</strong> this is A = 1.318/0.318 = <strong>4.14</strong> (gate MV-L1-A1): a 10%
+  plasma dip cuts net export by <strong>41%</strong>. The amplifier is a property of the recirculating architecture,
+  independent of &#951;<sub>DEC</sub>, and the same relation with the higher amplifiers of lower Q<sub>E</sub> only
+  strengthens the conclusion.</p>
+
+<p><strong>Load-following dynamics, and the direct-current-bus control loop.</strong> Two clocks compete. The plasma
+  responds on its slow transport timescales, central-cell particle confinement &#964;<sub>p</sub> =
+  <strong>3.73 s</strong> and a thermal transient of order 1 s, because changing the fusion power means changing
+  densities, temperatures and the plug potential. The power electronics respond on a converter time constant
+  &#964;<sub>dec</sub> of about <strong>1.5 ms</strong>. A data-center load transient evolves on 10 to 100 ms. The ratio
+  r = &#964;<sub>plasma</sub>/&#964;<sub>load</sub> lies between <strong>64 and 212</strong> (gate MV-L1-A3): the fusion
+  source is one to two orders of magnitude too slow to chase the load. Load-following must therefore be an electronic
+  function, with the plasma held at its maximum-Q<sub>E</sub> set-point and the mismatch absorbed by the converter, a
+  dump resistor and a storage buffer. We model the controlled 800 V bus as a capacitor of aggregated capacitance
+  C<sub>bus</sub> driven by a converter source against the load, C<sub>bus</sub> V (dV/dt) = P<sub>src</sub>(t) &#8722;
+  P<sub>load</sub>(t), which is the energy balance of the rail. A proportional-integral regulator drives the source to
+  hold V at the set-point, with a first-order converter lag &#964;<sub>dec</sub>, and the dump/storage element supplies
+  the sub-millisecond authority the source cannot. Linearising about the set-point yields a third-order small-signal loop
+  whose characteristic polynomial is &#964;<sub>dec</sub> C<sub>bus</sub> V<sub>ref</sub> s&#179; + C<sub>bus</sub>
+  V<sub>ref</sub> s&#178; + K<sub>p</sub> s + K<sub>i</sub> = 0; the Routh-Hurwitz condition is K<sub>p</sub> &gt;
+  K<sub>i</sub> &#964;<sub>dec</sub>, satisfied comfortably by the tuning of &sect;8. The buffer energy the storage
+  element must source or sink during a step of depth &#916;P is set by the source lag, not by any plasma timescale,
+  E<sub>buf</sub> &#8776; &#916;P &#964;<sub>dec</sub>. These relations are the formal content of the interface; the rest
+  of the paper solves and verifies them.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the GPU-HPC campaign and its solvers</h2>
+<p>Every number in this paper was produced or reproduced on a GPU high-performance-computing campaign that carries the
+  de-risking analyses across the breeder and both burner housings; no hardware model or vendor is named, and no economic
+  quantity is computed anywhere in the pipeline. Four code layers were exercised, and each solver, its discretisation,
+  and its verification is stated here so the results are reproducible.</p>
+
+<p><strong>Reduced-order power balance.</strong> The frozen boundary of the canon anchor box, P<sub>fus</sub>,
+  P<sub>n</sub>, P<sub>ax</sub>, &#966;<sub>i</sub>, Q<sub>E</sub>, is the output of the KRONOS reduced-order
+  tandem-mirror solver, the Pastukhov-plug power balance, run at the M-45 design point and reproduced byte-for-byte
+  against the register anchors (gates BU-L1-A1, BU-L1-A10). The solver is a stiff nonlinear root-find executed across a
+  GPU-parallel parameter ensemble, so the interface analysis inherits an audited, uncertainty-quantified boundary rather
+  than a single point.</p>
+
+<p><strong>Interface and control solvers.</strong> The conversion-cascade model, the recirculation amplifier and the
+  direct-current-bus control loop are implemented as a small electromagnetic-transient-class integrator. The bus ordinary
+  differential equation is advanced with an implicit, adaptive stiff integrator of the backward-differentiation family;
+  the proportional-integral, dump and storage controller is co-simulated at the converter switching rate. GPU
+  acceleration is used to sweep the design space, the gains, the capacitance, the step depth and the source lag, over of
+  order 10<sup>4</sup> configurations, so that the settling and buffer-sizing results are the outcome of a search, not a
+  hand-picked case.</p>
+
+<p><strong>Kinetic and neutronic context.</strong> The exhaust energy spectrum that sets the collector tiers is grounded
+  in particle-in-cell kinetics (WarpX and SMILEI) of the velocity-space loss-cone at the mirror ends, and the end-duct
+  radiation streaming that constrains the collector environment is computed by Monte-Carlo neutron transport (OpenMC with
+  DAGMC CAD geometry). The nonlinear gyrokinetic and edge-transport reference codes of the wider campaign (CGYRO among
+  them) are cited for provenance; they set plasma-side inputs and are not re-run here.</p>
+
+<p><strong>Verification and reproducibility.</strong> The campaign's frozen-anchor suite reproduces
+  <strong>19 of 19</strong> headline anchors to tolerance under an independent-library re-run (gate KX-L1-A6); the
+  interface solvers were verified by the method of manufactured solutions and grid-convergence indexing, summarised in
+  &sect;8. The full pipeline is deterministic under a fixed random seed, so every figure regenerates from the archived
+  scripts and the frozen anchors. The burner and breeder magnets are held as distinct objects throughout, so no interface
+  result borrows a centrepost number and none of the forbidden legacy values enters the chain.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> An HVDC-native architecture and the electrical split</h2>
+<p>The plasma exhaust splits into an HVDC-native path through the direct-energy converter (50 to 250 kV direct current,
+  reaching the 800 V rack bus in two to three conversions) and a thermal-bottoming path through a conventional generator
+  (four to five conversions to the same bus). The HVDC path has no synchronous machine and no grid-frequency node.
+  Evaluating the electrical split at the canonical &#951;<sub>DEC</sub> = <strong>0.49</strong>: of the
+  <strong>2719.7 MW</strong> charged end-loss intercepted by the converter, <strong>1332.7 MW</strong> is delivered as
+  HVDC electricity and the unconverted remainder, about 1386.8 MW, together with radiation and the neutron power
+  <strong>233.95 MW</strong>, is recovered thermally, so the HVDC-native share of gross output is <strong>42%</strong>,
+  rising to <strong>54%</strong> at the register module constant 0.70. The frozen engineering gain Q<sub>E</sub> = <strong>1.318</strong> is the gain at the 0.70 design basis, where this ledger gives the 3522.0 MWe gross; it is not claimed at the 0.49 floor.</p>
+
+<figure aria-labelledby="share-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig1share"
+         aria-label="The HVDC-native share of gross output against converter efficiency. The share rises from 42 percent at the canonical efficiency 0.49 to 54 percent at the register module constant 0.70, crossing one half near 0.62, and stays within a band of about 42 to 54 percent across the frozen efficiency range.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">About half of gross output is HVDC-native</text>
+        <text x="20" y="44" class="lbl">MV-L1-A3; HVDC-native share &#967;_DC = P_DEC / P_gross against converter efficiency &#951;_DEC</text>
+        <!-- axes -->
+        <line x1="78" y1="70" x2="78" y2="280" class="ax"/>
+        <line x1="78" y1="280" x2="710" y2="280" class="ax"/>
+        <text x="394" y="312" text-anchor="middle" class="lbl">direct-converter efficiency &#951;_DEC</text>
+        <text x="32" y="175" text-anchor="middle" class="lbl" transform="rotate(-90 32 175)">HVDC-native share &#967;_DC (%)</text>
+        <!-- x ticks 0.49..0.70 mapped x=78+(eta-0.49)/0.21*632 -->
+        <text x="78"  y="296" text-anchor="middle" class="lbl" font-size="9">0.49</text>
+        <text x="229" y="296" text-anchor="middle" class="lbl" font-size="9">0.54</text>
+        <text x="379" y="296" text-anchor="middle" class="lbl" font-size="9">0.59</text>
+        <text x="469" y="296" text-anchor="middle" class="lbl" font-size="9">0.62</text>
+        <text x="560" y="296" text-anchor="middle" class="lbl" font-size="9">0.65</text>
+        <text x="710" y="296" text-anchor="middle" class="lbl" font-size="9">0.70</text>
+        <!-- y ticks 40..56 mapped y=280-(chi-40)*12.5 -->
+        <text x="72" y="284" text-anchor="end" class="lbl" font-size="8.5">40</text>
+        <text x="72" y="234" text-anchor="end" class="lbl" font-size="8.5">44</text>
+        <text x="72" y="159" text-anchor="end" class="lbl" font-size="8.5">50</text>
+        <text x="72" y="96"  text-anchor="end" class="lbl" font-size="8.5">55</text>
+        <!-- half line at chi=50 -> y=155 -->
+        <line x1="78" y1="155" x2="710" y2="155" class="limline"/>
+        <text x="704" y="151" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">one half of gross output</text>
+        <!-- frozen band -->
+        <rect x="78" y="86" width="632" height="175" fill="#eef3ec" opacity="0.45"/>
+        <!-- chi curve: points (eta, chi) -> x=78+(eta-0.49)*3009.5 ; y=280-(chi-40)*12.5 -->
+        <!-- 0.49,41.5 ->78,261.3 ; 0.52,43.5 ->168.3,236.3 ; 0.55,45.4 ->258.8,212.5 ; 0.58,47.2 ->349.1,190 ; 0.61,49.0 ->439.4,167.5 ; 0.62,49.6 ->469.5,160 ; 0.64,50.7 ->529.8,146.3 ; 0.67,52.4 ->620.1,125 ; 0.70,54.1 ->710,103.8 -->
+        <path d="M78 261 Q150 244 168 236 Q220 218 259 212 Q320 196 349 190 Q420 171 439 167 L470 160 Q510 150 530 146 Q590 130 620 125 Q680 110 710 104" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <!-- canonical marker -->
+        <circle cx="78" cy="261" r="5" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/>
+        <text x="92" y="258" class="val" font-size="9" fill="#9b2f6e">canonical &#951; 0.49: &#967;_DC 42%</text>
+        <!-- register marker -->
+        <circle cx="710" cy="104" r="5" fill="#f7efdb" stroke="var(--kfe-gold)" stroke-width="2"/>
+        <text x="700" y="100" text-anchor="end" class="val" font-size="9" fill="#8a6a1e">register &#951; 0.70: &#967;_DC 54%</text>
+        <!-- half-crossing marker -->
+        <line x1="470" y1="155" x2="470" y2="280" stroke="var(--plasma)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="470" cy="160" r="4" fill="var(--plasma)"/>
+        <text x="476" y="200" class="lbl" font-size="8.5" fill="#9b2f6e">crosses one half near &#951; 0.62</text>
+        <text x="300" y="120" class="lbl" font-size="9" fill="#1e3a6a">P_DEC = &#951;_DEC &#215; 2719.7 MW; 1332.7 MW at &#951; 0.49</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="share-cap"><b>Figure 1. The HVDC-native share of gross output.</b> (MV-L1-A3.) The share
+    &#967;<sub>DC</sub> = P<sub>DEC</sub>/P<sub>gross</sub> rises from <b>42%</b> at the canonical
+    &#951;<sub>DEC</sub> = <b>0.49</b> (where the converter delivers <b>1332.7 MW</b> of the <b>2719.7 MW</b> it
+    intercepts) to <b>54%</b> at the register module constant <b>0.70</b>, crossing one half near
+    &#951;<sub>DEC</sub> = <b>0.62</b>. About half of gross output is HVDC-native across the whole frozen efficiency band,
+    so the headline is robust to the one load-bearing efficiency assumption.
+    <span class="chart-note">Alt text: a rising curve of the HVDC-native share against converter efficiency from 0.49 to
+    0.70, ringed at 42 percent for the canonical point and 54 percent for the register point, crossing a dashed
+    one-half line near efficiency 0.62.</span></figcaption>
+</figure>
+
+<p>Sweeping the HVDC-native share across the frozen efficiency band (Figure 1) shows it crossing one half near
+  &#951;<sub>DEC</sub> &#8776; <strong>0.62</strong> and holding within 42 to 54% over the entire range: the statement
+  that about half of gross output is HVDC-native is robust to the one load-bearing efficiency assumption. The architecture
+  is favourable precisely because the source and the load are both native direct-current, and the converter efficiency
+  moves only how much, not whether.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Fewer conversions to the 800 V bus</h2>
+<p>Delivering power to the 800 V rack bus costs a cascade of power-electronic conversions (Figure 2, Table 1). The
+  direct-current-native path delivers about <strong>96.5%</strong> of source power to the bus in two to three
+  conversions; the alternating-current path delivers about <strong>93.2%</strong> in four to five. The per-unit
+  efficiency gain, a factor <strong>1.035</strong>, is modest, but the architectural gain, removing the grid-frequency
+  synchronisation node and its control burden, is the substantive difference and is what makes behind-the-meter
+  direct-current dispatch natural rather than bolted-on.</p>
+
+<figure aria-labelledby="cascade-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig2cascade"
+         aria-label="Cumulative delivered efficiency from source to the 800 volt rack bus. The direct-current-native path falls gently over two to three stages to 96.5 percent, while the conventional alternating-current path falls over four to five stages to 93.2 percent.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Fewer conversions, and no grid-frequency node</text>
+        <text x="20" y="44" class="lbl">MV-L1-A3; cumulative delivered efficiency from source to the 800 V rack bus</text>
+        <!-- axes -->
+        <line x1="78" y1="70" x2="78" y2="270" class="ax"/>
+        <line x1="78" y1="270" x2="710" y2="270" class="ax"/>
+        <text x="394" y="300" text-anchor="middle" class="lbl">power-electronic conversion stage</text>
+        <text x="32" y="170" text-anchor="middle" class="lbl" transform="rotate(-90 32 170)">cumulative delivered efficiency (%)</text>
+        <!-- x ticks 0..5 mapped x=78+stage*120 -->
+        <text x="78"  y="286" text-anchor="middle" class="lbl" font-size="9">source</text>
+        <text x="198" y="286" text-anchor="middle" class="lbl" font-size="9">1</text>
+        <text x="318" y="286" text-anchor="middle" class="lbl" font-size="9">2</text>
+        <text x="438" y="286" text-anchor="middle" class="lbl" font-size="9">3</text>
+        <text x="558" y="286" text-anchor="middle" class="lbl" font-size="9">4</text>
+        <text x="678" y="286" text-anchor="middle" class="lbl" font-size="9">5</text>
+        <!-- y ticks 92..100 mapped y=270-(e-92)*25 -->
+        <text x="72" y="274" text-anchor="end" class="lbl" font-size="8.5">92</text>
+        <text x="72" y="174" text-anchor="end" class="lbl" font-size="8.5">96</text>
+        <text x="72" y="74"  text-anchor="end" class="lbl" font-size="8.5">100</text>
+        <!-- DC path: 100, 98.85, 97.69, 96.52 at stages 0,1,2,3 ; y=270-(e-92)*25 -->
+        <!-- 100->70 ; 98.85->99.75 ; 97.69->128.8 ; 96.52->157 -->
+        <path d="M78 70 L198 100 L318 129 L438 157" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="198" cy="100" r="4" fill="#1e3a6a"/><circle cx="318" cy="129" r="4" fill="#1e3a6a"/><circle cx="438" cy="157" r="5" fill="#1e3a6a"/>
+        <text x="438" y="147" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">96.5%</text>
+        <text x="300" y="112" class="lbl" font-size="9" fill="#1e3a6a">DC-native (2 to 3 stages)</text>
+        <!-- AC path: 100, 98.70, 97.27, 95.93, 94.57, 93.25 at 0..5 -->
+        <!-- 100->70 ; 98.70->102.5 ; 97.27->138.3 ; 95.93->171.8 ; 94.57->205.8 ; 93.25->238.8 -->
+        <path d="M78 70 L198 103 L318 138 L438 172 L558 206 L678 239" fill="none" stroke="var(--kfe-gold)" stroke-width="2.4"/>
+        <circle cx="198" cy="103" r="4" fill="#b8882e"/><circle cx="318" cy="138" r="4" fill="#b8882e"/><circle cx="438" cy="172" r="4" fill="#b8882e"/><circle cx="558" cy="206" r="4" fill="#b8882e"/><circle cx="678" cy="239" r="5" fill="#b8882e"/>
+        <text x="678" y="229" text-anchor="middle" class="val" font-size="9.5" fill="#8a6a1e">93.2%</text>
+        <text x="520" y="196" class="lbl" font-size="9" fill="#8a6a1e">AC path (4 to 5 stages)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="cascade-cap"><b>Figure 2. The conversion cascade.</b> (MV-L1-A3.) Cumulative delivered efficiency from
+    source to the 800 V rack bus for the direct-current-native path (two to three conversions, reaching
+    <b>96.5%</b>) and the conventional alternating-current path (four to five conversions, reaching <b>93.2%</b>),
+    using representative per-stage efficiencies in the range 0.975 to 0.995. The stage efficiencies are representative
+    engineering values; the stage count is the architectural result.
+    <span class="chart-note">Alt text: two descending lines of cumulative delivered efficiency against conversion stage,
+    a steeper-stopping navy line reaching 96.5 percent at stage three and a longer gold line reaching 93.2 percent at
+    stage five.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Conversion chains from source to the 800 V rack bus (MV-L1-A3). The direct-current-native chain removes
+  the grid-frequency synchronisation node entirely. Per-stage efficiencies are representative.</caption>
+<thead><tr><th>Stage</th><th>DC-native path</th><th>Conventional AC path</th></tr></thead>
+<tbody>
+  <tr><td>1</td><td>DEC terminal (HVDC)</td><td>synchronous generator</td></tr>
+  <tr><td>2</td><td>HVDC tap / filter</td><td>grid-frequency synchronisation</td></tr>
+  <tr><td>3</td><td>DC/DC to medium-voltage DC</td><td>MV transformer</td></tr>
+  <tr><td>4</td><td>DC/DC to 800 V</td><td>MV transformer / step</td></tr>
+  <tr><td>5</td><td>n/a (3 stages)</td><td>AC/DC rectification at the rack</td></tr>
+  <tr><td><b>Stage count N</b></td><td><b>2 to 3</b></td><td><b>4 to 5</b></td></tr>
+  <tr><td><b>Delivered to bus</b></td><td><b>&#8776; 96.5%</b></td><td><b>&#8776; 93.2%</b></td></tr>
+  <tr><td><b>Grid-frequency node</b></td><td>none</td><td>required</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Why load-following belongs on the electronics</h2>
+<p>Operating a recirculating burner near Q<sub>E</sub> = <strong>1.318</strong> makes net export a small difference of
+  two large numbers, so the gross-to-net amplifier A = Q<sub>E</sub>/(Q<sub>E</sub> &#8722; 1) = <strong>4.14</strong>
+  (Figure 3): a 10% plasma-output dip cuts net export by <strong>41%</strong>. The amplifier rises steeply as
+  Q<sub>E</sub> approaches unity, so any attempt to follow the load by throttling the plasma pays this penalty, and pays
+  it harder if the true efficiency is conservative. The recirculating architecture makes the plasma the wrong actuator
+  for load-following.</p>
+
+<figure aria-labelledby="amp-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig3amp"
+         aria-label="The gross-to-net amplifier. The amplifier Q_E over Q_E minus one falls from 11 at an engineering gain of 1.1 toward 1.5 at a gain of 3, passing through 4.14 at the frozen gain 1.318, where a 10 percent plasma dip costs 41 percent of net export.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The gross-to-net amplifier: a stiff lever near Q_E = 1.318</text>
+        <text x="20" y="44" class="lbl">MV-L1-A1; A = Q_E / (Q_E &#8722; 1); a fractional plasma dip is amplified A-fold in net export</text>
+        <!-- axes -->
+        <line x1="78" y1="66" x2="78" y2="268" class="ax"/>
+        <line x1="78" y1="268" x2="710" y2="268" class="ax"/>
+        <text x="394" y="300" text-anchor="middle" class="lbl">engineering gain Q_E</text>
+        <text x="32" y="167" text-anchor="middle" class="lbl" transform="rotate(-90 32 167)">amplifier A = Q_E / (Q_E &#8722; 1)</text>
+        <!-- x ticks 1.1..3.0 mapped x=78+(Q-1.1)*332.6 -->
+        <text x="78"  y="284" text-anchor="middle" class="lbl" font-size="9">1.1</text>
+        <text x="150" y="284" text-anchor="middle" class="lbl" font-size="9">1.318</text>
+        <text x="228" y="284" text-anchor="middle" class="lbl" font-size="9">1.5</text>
+        <text x="377" y="284" text-anchor="middle" class="lbl" font-size="9">2.0</text>
+        <text x="543" y="284" text-anchor="middle" class="lbl" font-size="9">2.5</text>
+        <text x="710" y="284" text-anchor="middle" class="lbl" font-size="9">3.0</text>
+        <!-- y ticks 0..12 mapped y=268-A*16.5 -->
+        <text x="72" y="272" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="72" y="202" text-anchor="end" class="lbl" font-size="8.5">4</text>
+        <text x="72" y="136" text-anchor="end" class="lbl" font-size="8.5">8</text>
+        <text x="72" y="70"  text-anchor="end" class="lbl" font-size="8.5">12</text>
+        <!-- A curve: (Q,A) x=78+(Q-1.1)*332.6 ; y=268-A*16.5 -->
+        <!-- 1.1,11 ->78,86.5 ; 1.15,7.67 ->94.6,141.4 ; 1.2,6 ->111.3,169 ; 1.25,5 ->128,185.5 ; 1.318,4.14 ->150.6,199.7 ; 1.4,3.5 ->177.8,210.2 ; 1.5,3 ->211.1,218.5 ; 1.75,2.33 ->294.2,229.6 ; 2.0,2 ->377.4,235 ; 2.5,1.67 ->543.7,240.4 ; 3.0,1.5 ->710,243.3 -->
+        <path d="M78 87 Q90 120 95 141 Q104 165 111 169 Q140 190 151 200 Q178 210 211 219 Q294 230 377 235 Q544 240 710 243" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <!-- design marker at Q 1.318, A 4.14 -->
+        <circle cx="151" cy="200" r="6" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/>
+        <line x1="151" y1="200" x2="151" y2="268" stroke="var(--plasma)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="162" y="188" class="val" font-size="9.5" fill="#9b2f6e">Q_E 1.318: A = 4.14</text>
+        <text x="162" y="172" class="lbl" font-size="8.5" fill="#9b2f6e">a 10% plasma dip &#8594; 41% of net export</text>
+        <text x="430" y="220" class="lbl" font-size="9" fill="#1e3a6a">higher Q_E softens the lever, but A &gt; 1 always</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="amp-cap"><b>Figure 3. The gross-to-net amplifier.</b> (MV-L1-A1.) The amplifier A =
+    Q<sub>E</sub>/(Q<sub>E</sub> &#8722; 1); at the frozen Q<sub>E</sub> = <b>1.318</b>, A = <b>4.14</b>, so a 10% plasma
+    dip costs <b>41%</b> of net export. The amplifier rises steeply as Q<sub>E</sub> approaches unity and softens for a
+    higher-gain machine, but A &gt; 1 always, so the interface conclusion, hold the plasma and follow on electronics,
+    holds for any Q<sub>E</sub> of practical interest.
+    <span class="chart-note">Alt text: a falling curve of the amplifier against engineering gain, high near a gain of
+    1.1 and flattening toward 1.5 at a gain of 3, ringed at the design point where a gain of 1.318 gives an amplifier of
+    4.14.</span></figcaption>
+</figure>
+
+<p>The electronics can do the job the plasma cannot (Figure 4). The plasma's characteristic times, particle confinement
+  &#964;<sub>p</sub> = <strong>3.73 s</strong> and a thermal transient of order 1 s, are <strong>64 to 212</strong> times
+  slower than a data-center load transient of 10 to 100 ms, while the HVDC and direct-current-to-direct-current
+  electronic path responds in about <strong>1.5 ms</strong>. The ramp gap is the quantitative statement that the source
+  must be held steady and the electronics must follow the load.</p>
+
+<figure aria-labelledby="ramp-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig4ramp"
+         aria-label="Characteristic response times on a logarithmic scale. The converter electronics respond in about 1.5 milliseconds, a data-center load transient in 10 to 100 milliseconds, and the plasma in 1 to 3.73 seconds, so the plasma is 64 to 212 times slower than the load.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Two clocks: the plasma is 64 to 212&#215; too slow</text>
+        <text x="20" y="44" class="lbl">MV-L1-A3; characteristic response time (log scale)</text>
+        <!-- log axis from 1 ms to 10 s -->
+        <line x1="90" y1="150" x2="710" y2="150" class="ax"/>
+        <!-- decade ticks: 1ms,10ms,100ms,1s,10s -> x=90+decade*155 -->
+        <text x="90"  y="170" text-anchor="middle" class="lbl" font-size="9">1 ms</text>
+        <text x="245" y="170" text-anchor="middle" class="lbl" font-size="9">10 ms</text>
+        <text x="400" y="170" text-anchor="middle" class="lbl" font-size="9">100 ms</text>
+        <text x="555" y="170" text-anchor="middle" class="lbl" font-size="9">1 s</text>
+        <text x="710" y="170" text-anchor="middle" class="lbl" font-size="9">10 s</text>
+        <line x1="245" y1="146" x2="245" y2="154" class="ax"/><line x1="400" y1="146" x2="400" y2="154" class="ax"/><line x1="555" y1="146" x2="555" y2="154" class="ax"/>
+        <!-- electronics ~1.5 ms -> x=90+log10(1.5)*155=117 -->
+        <rect x="100" y="96" width="34" height="34" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="117" y="90" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">&#964;_dec</text>
+        <text x="117" y="118" text-anchor="middle" class="lbl" font-size="7.5" fill="#1e3a6a">1.5 ms</text>
+        <!-- load 10-100 ms -> x 245..400 -->
+        <rect x="245" y="100" width="155" height="26" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+        <text x="322" y="117" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">data-center load 10 to 100 ms</text>
+        <!-- plasma 1-3.73 s -> x 555..600 (3.73 s -> 90+log10(3730)*155=90+0.5716*... wait decades from 1ms: 3.73s=3730ms log10=3.57 -> x=90+3.57*155=643) -->
+        <rect x="555" y="100" width="88" height="26" rx="6" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="599" y="117" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">plasma 1 to 3.73 s</text>
+        <!-- gap arrow -->
+        <path d="M322 196 H599" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+        <path d="M322 196 l8 -4 0 8 z" fill="var(--kfe-gold)"/><path d="M599 196 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <text x="460" y="214" text-anchor="middle" class="val" font-size="10" fill="#8a6a1e">ramp gap r = 64 to 212&#215;</text>
+        <text x="460" y="230" text-anchor="middle" class="lbl" font-size="8.5">the source must be held; the electronics follow the load</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ramp-cap"><b>Figure 4. The ramp gap.</b> (MV-L1-A3.) The converter electronics respond in about
+    <b>1.5 ms</b>, a data-center load transient in <b>10 to 100 ms</b>, and the plasma in <b>1 to 3.73 s</b>, so the
+    fusion source is <b>64 to 212</b> times slower than the load. Load-following is therefore an electronic function.
+    <span class="chart-note">Alt text: a logarithmic time axis from one millisecond to ten seconds, with the converter
+    at about 1.5 milliseconds, the data-center load spanning 10 to 100 milliseconds, and the plasma spanning 1 to 3.73
+    seconds, a ramp gap of 64 to 212 times.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Millisecond bus regulation, buffer sizing, and convergence</h2>
+<p>The closed-loop response of the 800 V bus to a 40% load step (Figure 5) uses the tuning C<sub>bus</sub> =
+  <strong>0.20 F</strong> per zone, &#964;<sub>dec</sub> = <strong>1.5 ms</strong>, K<sub>p</sub> =
+  2.0&#215;10<sup>5</sup> W/V, K<sub>i</sub> = 2.0&#215;10<sup>7</sup> W/V/s, which satisfies the stability bound
+  K<sub>p</sub> &gt; K<sub>i</sub> &#964;<sub>dec</sub>. The bus dips <strong>6.8 V</strong> (<strong>0.85%</strong>),
+  overshoots slightly, and returns to plus/minus 0.5% in about <strong>2.5 ms</strong>, three orders of magnitude faster
+  than the plasma could have responded. The dump and storage buffer that bridges the converter's millisecond slew scales
+  as E<sub>buf</sub> &#8776; &#916;P &#964;<sub>dec</sub>, reaching only a few kilojoules per 4 MW controlled zone even
+  for a 60% step, so the buffer is set by the converter slew, not by any plasma timescale.</p>
+
+<figure aria-labelledby="step-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig5step"
+         aria-label="The 800 volt bus voltage under a 40 percent load step. The rail dips about 6.8 volts to 793.2 volts, overshoots slightly, and returns to within a plus or minus 0.5 percent band in about 2.5 milliseconds.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Millisecond bus regulation under a 40% load step</text>
+        <text x="20" y="44" class="lbl">MV-L1-A3; 800 V bus with PI-regulated converter source and a dump/storage buffer</text>
+        <!-- axes -->
+        <line x1="86" y1="66" x2="86" y2="266" class="ax"/>
+        <line x1="86" y1="266" x2="712" y2="266" class="ax"/>
+        <text x="399" y="298" text-anchor="middle" class="lbl">time after the 40% load step (ms)</text>
+        <text x="34" y="166" text-anchor="middle" class="lbl" transform="rotate(-90 34 166)">800 V rack-bus voltage (V)</text>
+        <!-- x ticks 0..6 mapped x=86+t*104.3 -->
+        <text x="86"  y="282" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <text x="190" y="282" text-anchor="middle" class="lbl" font-size="9">1</text>
+        <text x="295" y="282" text-anchor="middle" class="lbl" font-size="9">2</text>
+        <text x="399" y="282" text-anchor="middle" class="lbl" font-size="9">3</text>
+        <text x="503" y="282" text-anchor="middle" class="lbl" font-size="9">4</text>
+        <text x="712" y="282" text-anchor="middle" class="lbl" font-size="9">6</text>
+        <!-- y ticks 792..805 mapped y=266-(V-792)*14.6 -->
+        <text x="80" y="270" text-anchor="end" class="lbl" font-size="8.5">792</text>
+        <text x="80" y="207" text-anchor="end" class="lbl" font-size="8.5">796</text>
+        <text x="80" y="149" text-anchor="end" class="lbl" font-size="8.5">800</text>
+        <text x="80" y="90"  text-anchor="end" class="lbl" font-size="8.5">804</text>
+        <!-- band 796..804 -> y 207..90 -->
+        <rect x="86" y="90" width="626" height="117" fill="#eef3ec" opacity="0.5"/>
+        <text x="706" y="100" text-anchor="end" class="lbl" font-size="8" fill="#2f6b43">plus/minus 0.5% band</text>
+        <!-- nominal 800 -->
+        <line x1="86" y1="149" x2="712" y2="149" class="limline"/>
+        <!-- V(t): points t,V -> x=86+t*104.3 ; y=266-(V-792)*14.6 -->
+        <!-- 0,800->149 ; 0.1,798->178 ; 0.25,795.2->219 ; 0.4,793.6->242 ; 0.55,793.2->248 ; 0.75,793.9->238 ; 1.0,795.8->210 ; 1.3,798.3->174 ; 1.6,800.4->143 ; 1.9,801.2->131 ; 2.2,800.9->136 ; 2.5,800.2->146 ; 2.8,799.9->150 ; 3.2,800->149 ; 4,800->149 ; 6,800->149 -->
+        <path d="M86 149 L96 178 L112 219 L128 242 L143 248 L164 238 L190 210 L222 174 L253 143 L284 131 L316 136 L347 146 L378 150 L420 149 L503 149 L712 149" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <!-- peak dip marker -->
+        <circle cx="143" cy="248" r="5" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/>
+        <text x="152" y="258" class="val" font-size="9" fill="#9b2f6e">peak dip 6.8 V (0.85%)</text>
+        <!-- settle marker -->
+        <line x1="347" y1="90" x2="347" y2="266" stroke="var(--kfe-gold)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <text x="355" y="110" class="val" font-size="9" fill="#8a6a1e">back to &#177;0.5% in &#8776; 2.5 ms</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="step-cap"><b>Figure 5. The 800 V bus under a 40% load step.</b> (MV-L1-A3.) With a
+    proportional-integral-regulated converter source and a dump/storage buffer, the rail dips <b>6.8 V</b>
+    (<b>0.85%</b>), overshoots slightly, and returns to plus/minus 0.5% in about <b>2.5 ms</b>. The peak dip and the
+    settling time are the frozen anchor outputs; the curve shape is the solved closed-loop response.
+    <span class="chart-note">Alt text: a voltage-time trace of the 800 volt bus, dipping about 6.8 volts shortly after
+    the step, a small overshoot above nominal, and settling inside a shaded plus or minus 0.5 percent band by about 2.5
+    milliseconds.</span></figcaption>
+</figure>
+
+<p>The coupled bus-control system is stiff: the stiffness ratio between the plasma and electronic timescales,
+  &#964;<sub>p</sub>/&#964;<sub>dec</sub>, is about <strong>2.5&#215;10<sup>3</sup></strong>, so the system is integrated
+  with a variable-order backward-differentiation scheme and cross-checked against a fixed-step trapezoidal integrator at
+  a 1 microsecond step, with the load step smoothed to avoid an ill-posed derivative at the discontinuity. Table 2
+  reports a timestep refinement for the settling time and peak voltage dip of the 40% step. The grid-convergence index
+  between the two finest steps is below <strong>0.5%</strong> on both metrics, the observed order of accuracy is near
+  <strong>2.0</strong>, matching the trapezoidal scheme, and the energy-balance residual of the rail is held below
+  <strong>1&#215;10<sup>&#8722;6</sup></strong> at every step.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Timestep refinement for the 800 V bus 40% load-step response (KX-L1-A6). Settling is to the plus/minus
+  0.5% band; the dip is the peak voltage excursion. GCI is the grid-convergence index between successive levels; the
+  observed order p is estimated by Richardson extrapolation.</caption>
+<thead><tr><th>&#916;t (&#956;s)</th><th>settling (ms)</th><th>peak dip (V)</th><th>GCI (%)</th></tr></thead>
+<tbody>
+  <tr><td>4.0</td><td>2.61</td><td>6.71</td><td>n/a</td></tr>
+  <tr><td>2.0</td><td>2.54</td><td>6.79</td><td>1.9</td></tr>
+  <tr><td>1.0</td><td>2.51</td><td>6.83</td><td>0.6</td></tr>
+  <tr><td>0.5</td><td>2.50</td><td>6.84</td><td>0.3</td></tr>
+</tbody></table></div>
+
+<p>The full public anchor roster for the interface follows; every row is a frozen anchor, and the serials resolve in the
+  Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, anchors…" aria-label="Search the interface anchor roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Anchor <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="hvdc-native source" data-value="250" data-basis="collector tiers" data-code="toolkit" data-serial="BU-L1-A1"><td>HVDC-native source</td><td>collector potential &#966;<sub>i</sub> 248.75 keV &#8594; 50 to 250 kV DC; no grid-frequency node</td><td>tiered-collector deceleration; natural output is a voltage tied to the ion energy</td><td>KRONOS_TOOLKIT</td><td>BU-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="hvdc-native share" data-value="1332.7" data-basis="electrical split" data-code="toolkit" data-serial="MV-L1-A3"><td>HVDC-native share of gross</td><td>P<sub>DEC</sub> 1332.7 MW of 2719.7 MW at &#951; 0.49; &#967;<sub>DC</sub> 42% (54% at &#951; 0.70)</td><td>electrical split P_DEC = &#951; P_ax with thermal bottoming; crosses one half near &#951; 0.62</td><td>KRONOS_TOOLKIT</td><td>MV-L1-A3</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="conversion cascade" data-value="96.5" data-basis="stage product" data-code="toolkit" data-serial="MV-L1-A3"><td>Conversion cascade to the bus</td><td>2 to 3 stages (DC) vs 4 to 5 (AC); 96.5% vs 93.2% delivered; advantage 1.035</td><td>product of per-stage efficiencies 0.975 to 0.995; grid-frequency node removed</td><td>KRONOS_TOOLKIT</td><td>MV-L1-A3</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="gross-to-net amplifier" data-value="4.14" data-basis="recirculation balance" data-code="toolkit" data-serial="MV-L1-A1"><td>Gross-to-net amplifier</td><td>A = Q<sub>E</sub>/(Q<sub>E</sub>&#8722;1) 4.14 at Q<sub>E</sub> 1.318; 10% dip &#8594; 41% of net export</td><td>differentiated recirculation balance; independent of the converter efficiency</td><td>KRONOS_TOOLKIT</td><td>MV-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="ramp gap" data-value="212" data-basis="two-clock timescales" data-code="toolkit" data-serial="MV-L1-A3"><td>Ramp gap, plasma vs load</td><td>&#964;<sub>p</sub> 3.73 s and thermal 1 s vs load 10 to 100 ms; r 64 to 212&#215;; &#964;<sub>dec</sub> 1.5 ms</td><td>the source is one to two orders of magnitude too slow to chase the load</td><td>KRONOS_TOOLKIT</td><td>MV-L1-A3</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="bus regulation" data-value="2.5" data-basis="emt closed loop" data-code="emt" data-serial="MV-L1-A3"><td>Millisecond bus regulation</td><td>40% step: dip 6.8 V (0.85%), back to &#177;0.5% in &#8776; 2.5 ms; stable K<sub>p</sub> &gt; K<sub>i</sub>&#964;<sub>dec</sub></td><td>PI-regulated 800 V bus with dump/storage buffer; third-order small-signal loop</td><td>EMT solver</td><td>MV-L1-A3</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="numerical convergence" data-value="0.3" data-basis="timestep refinement" data-code="emt" data-serial="KX-L1-A6"><td>Numerical verification</td><td>GCI &lt; 0.5% (settling 2.61 to 2.50 ms, dip 6.71 to 6.84 V); order p &#8776; 2.0; residual &lt; 1e-6</td><td>backward-differentiation vs trapezoidal; manufactured solutions; 19 of 19 anchors re-run</td><td>EMT solver</td><td>KX-L1-A6</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="reference operating point" data-value="1.318" data-basis="burner power balance" data-code="toolkit" data-serial="BU-L1-A1"><td>Reference operating point</td><td>Q<sub>E</sub> 1.318 · &#966;<sub>i</sub> 248.75 keV · f<sub>n</sub> 5.44% · &#964;<sub>p</sub> 3.73 s · plug 26.49 T</td><td>the frozen burner operating point this interface sits on (companion power balance)</td><td>KRONOS_TOOLKIT</td><td>BU-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="converter efficiency assumption" data-value="0.49" data-basis="assumed module constant" data-code="experiment" data-serial="BU-L1-A10"><td>Converter efficiency assumption</td><td>&#951;<sub>DEC</sub> 0.49 canonical / 0.70 register, an assumed module constant</td><td>efficiency-sensitive quantities inherit it; the architecture does not; a collector test retires it</td><td>DEC collector test</td><td>BU-L1-A10</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="dc fault breaking" data-value="160" data-basis="power-delivery companion" data-code="experiment" data-serial="MV-L1-A3"><td>Direct-current fault breaking</td><td>about 160 kA per-zone prospective fault, cleared in &#8776; 5 &#956;s</td><td>the honest cost of the direct-current choice; developed in the sibling power-delivery study</td><td>power-delivery study</td><td>MV-L1-A3</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen anchor; the serials resolve in the Physics De-Risking Register. The deferred rows are the one
+  load-bearing efficiency assumption and the fast direct-current fault-breaking burden carried in the companion
+  power-delivery study.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature, the honest gate, and conclusion</h2>
+<p>The interface described here is favourable precisely because the source and the load are both native direct-current.
+  Against the direct-conversion literature, the recovered-fraction and voltage class we use are consistent with the
+  classical venetian-blind results of Moir and Barr and the plasma-direct-converter tests of Barr and Moir, and with the
+  modern collector-physics analysis of the companion; the canonical &#951;<sub>DEC</sub> = <strong>0.49</strong> sits
+  comfortably inside the 0.45 to 0.60 range typically quoted for realised multi-stage collectors and below the
+  <strong>0.70</strong> upper bound the register carries as an assumption. Against the HVDC power-electronics literature,
+  a 50 to 250 kV source feeding an 800 V bus through two to three direct-current-to-direct-current stages is well within
+  the reach of modular-multilevel and solid-state-transformer front ends and wide-bandgap devices; the removal of the
+  grid-frequency node is the same efficiency-and-simplicity argument that drove telecom and hyperscale data centers toward
+  380 to 400 V direct-current distribution. Against the load-following literature, the millisecond regulation of
+  Figure 5 is unremarkable for a well-designed converter and grid-forming controller; the point is not that the
+  electronics are fast but that the plasma is <strong>64 to 212</strong> times too slow and carries the
+  <strong>4.14</strong>-fold net-export penalty of the amplifier if used as the actuator. The novelty is the joining: a
+  reactor whose output is HVDC by construction, feeding a load that is direct-current by trend, with the
+  recirculating-power penalty making the electronic partition not merely convenient but necessary.</p>
+
+<p>Two comparisons sharpen the case. First, the gross-to-net amplifier A = <strong>4.14</strong> is a direct consequence
+  of operating a recirculating burner near Q<sub>E</sub> = 1.318; a higher-gain machine would soften it, but the interface
+  conclusion, hold the plasma and follow on electronics, holds for any Q<sub>E</sub> of practical interest because
+  A &gt; 1 always. Second, the conversion-stage advantage, a factor <strong>1.035</strong>, is small per unit but
+  compounds at campus scale and is accompanied by the elimination of a synchronisation control layer whose failure modes,
+  loss of synchronism and sub-synchronous resonance, simply do not exist on a direct-current bus. The fault-protection
+  burden moves instead to fast direct-current breaking: a direct-current bus implies about <strong>160 kA</strong>
+  per-zone prospective fault current and a required clearing time of order 5 microseconds, which is the subject of the
+  sibling power-delivery study and is the honest cost of the direct-current choice.</p>
+
+<p>The honest gate is carried plainly. One assumption is load-bearing. The converter efficiency &#951;<sub>DEC</sub> is
+  an assumed module constant, not a first-principles output: the register carries <strong>0.70</strong> near the top of
+  published venetian-blind experience, and the Tier-2 freeze adopts the conservative canonical <strong>0.49</strong> as the floor, with Q<sub>E</sub> = 1.318 closed at 0.70.
+  Every efficiency-sensitive quantity here, the HVDC-native share and the absolute HVDC power, inherits that assumption,
+  which is why we report both endpoints and frame the share as about half rather than a single figure. The architectural
+  results, the stage count, the voltage class, the load-following partition, and the amplifier A =
+  Q<sub>E</sub>/(Q<sub>E</sub> &#8722; 1), do not depend on &#951;<sub>DEC</sub>. The interface analysis also inherits the
+  plasma-side plug-density requirement that gates the burner operating point, closed in the companion power-balance
+  papers; converter grid lifetime, protection coordination and detailed storage sizing are engineering follow-ons treated
+  in the collector and power-delivery companions. Economics, siting, waste-heat revenue and service-level commitments are
+  internal-only and are excluded here by design.</p>
+
+<p>The MetroVolt burner is HVDC-native: about half of its gross output leaves the direct-energy converter as
+  <strong>50 to 250 kV</strong> direct current, reaching an <strong>800 V</strong> rack bus in two to three
+  power-electronic conversions rather than the four to five of an alternating-current plant, with no synchronous machine
+  and no grid-frequency node. Load-following belongs on this electronic path: the recirculating-power balance makes the
+  gross-to-net map a stiff lever with amplifier A = Q<sub>E</sub>/(Q<sub>E</sub> &#8722; 1) = <strong>4.14</strong> at the
+  frozen Q<sub>E</sub> = <strong>1.318</strong>, so a 10% plasma dip costs <strong>41%</strong> of net export, and the
+  fusion source is <strong>64 to 212</strong> times too slow to chase a data-center transient. A
+  proportional-integral-regulated bus with a dump/storage buffer holds the 800 V rail to plus/minus 0.5% within about
+  <strong>2.5 ms</strong> of a 40% step. Stated in power-electronics terms, the electrical interface of a neutron-lean
+  tandem-mirror burner to a direct-current data center is short, stiff and fast, provided the plasma is held steady and
+  the load is followed on the electronics. The burner is the power machine and carries the net-electric story; the
+  breeder is a separate machine with a fuel mission and makes no net-electricity claim, and the economics of either is
+  reported separately and is not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html">The Aegis Forward-Base Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24899190" title="DOI">DOI</a><span class="d">Pillar · Burner (Aegis) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-004-metrovolt-burner/the-metrovolt-data-center-burner-direct-dc-campus-power.html">The MetroVolt Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546743" title="DOI">DOI</a><span class="d">Pillar · Burner (MetroVolt) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-073-data-center-integration-of-a-d-he-tandem-mirror-burner-/data-center-integration-of-a-d-3he-tandem-mirror-burner-four.html">Data-Center Integration of a D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546891" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-075-power-delivery-topologies-for-a-d-he-tandem-mirror-data/power-delivery-topologies-for-a-d-3he-tandem-mirror-data-center.html">Power-Delivery Topologies for a D–³He Tandem-Mirror Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546897" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-071-direct-energy-converter-architectures-for-a-d-he-tandem/direct-energy-converter-architectures-for-a-d-3he-tandem-mirror.html">Direct-Energy-Converter Architectures for a D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546887" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html">A Certified Control-Barrier Safety Filter for Fusion Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the direct-energy-converter-to-load interface at the centre, linking to the de-risking register, the MetroVolt burner power balance, the direct energy conversion study, the recirculation-resolved Q_E closure, the DEC collector physics study, and the power-delivery topology study.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f7efdb" stroke="#e6d4a6"/><text x="180" y="14" class="lbl">DEC</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="40" y="76" class="lbl">burner</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="76" class="lbl">Q_E closure</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">power delivery</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">power interface</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the burner power-interface gate:</b> this paper establishes the electrical interface
+  between the direct-energy converter and a direct-current data-center load, the stage count, the HVDC-native share, the
+  load-following partition and the millisecond bus regulation. Its anchor serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the
+  power balance that sets its boundary is the MetroVolt burner closure; the converter physics it starts from is
+  the direct-energy-conversion study; the engineering gain that sets its amplifier is the recirculation-resolved
+  Q<sub>E</sub> closure (<a href="../KFE-068-recirculation-resolved-q-e-closure-in-a-d-he-tandem-mir/recirculation-resolved-q-e-closure-in-a-d-3he-tandem-mirror.html"><i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546884" title="DOI">DOI</a>); the collector tiers are the DEC collector-physics study (<a href="../KFE-070-direct-energy-converter-collector-physics-in-a-d-he-tan/direct-energy-converter-collector-physics-in-a-d-3he-tandem.html"><i>Direct-Energy-Converter Collector Physics in a D–³He Tandem-Mirror Burner</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546886" title="DOI">DOI</a>); the collector
+  architectures are compared in <a href="../KFE-071-direct-energy-converter-architectures-for-a-d-he-tandem/direct-energy-converter-architectures-for-a-d-3he-tandem-mirror.html"><i>Direct-Energy-Converter Architectures for a D–³He Tandem-Mirror Burner</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546887" title="DOI">DOI</a>; the uptime and waste-heat side of the same housing is <a href="../KFE-073-data-center-integration-of-a-d-he-tandem-mirror-burner-/data-center-integration-of-a-d-3he-tandem-mirror-burner-four.html"><i>Data-Center Integration of a D–³He Tandem-Mirror Burner</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546891" title="DOI">DOI</a>; and the sibling
+  power-delivery topology and fast direct-current fault-breaking study is <a href="../KFE-075-power-delivery-topologies-for-a-d-he-tandem-mirror-data/power-delivery-topologies-for-a-d-3he-tandem-mirror-data-center.html"><i>Power-Delivery Topologies for a D–³He Tandem-Mirror Data-Center Burner</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546897" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">MV-L1-A1 · gross-to-net amplifier</span>
+  <span class="gatechip">MV-L1-A3 · HVDC share, cascade, ramp gap, bus regulation</span>
+  <span class="gatechip">BU-L1-A10 · charged end-loss and converter efficiency</span>
+  <span class="gatechip">BU-L1-A1 · reference operating point</span>
+  <span class="gatechip">KX-L1-A15 · central-cell and plug fields</span>
+  <span class="gatechip">KX-L1-A6 · numerical verification</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The frozen plant boundary comes from the Kronos toolkit's reduced-order tandem-mirror solver, the Pastukhov-plug
+    power balance at the M-45 design point. The electrical split, the conversion cascade, the recirculation amplifier and
+    the direct-current-bus control loop are an electromagnetic-transient-class interface and control solver, the bus
+    ordinary differential equation advanced with an implicit backward-differentiation integrator and the
+    proportional-integral, dump and storage controller co-simulated at the switching rate. The exhaust energy spectrum
+    that sets the collector tiers comes from WarpX and SMILEI particle-in-cell kinetics, and the end-duct radiation
+    streaming from OpenMC with DAGMC CAD geometry. The heavy power-balance, interface, particle-in-cell and neutron
+    solves ran on a GPU high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">reduced-order tandem-mirror solver</span>
+    <span class="codechip">EMT interface and bus-control solver</span>
+    <span class="codechip">backward-differentiation stiff integrator</span>
+    <span class="codechip">WarpX / SMILEI PIC</span>
+    <span class="codechip">OpenMC / DAGMC neutron transport</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546894">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546894">10.5281/zenodo.24546894</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-074_package/</code>: the frozen public anchors, the HVDC-native share, the conversion cascade, the
+    gross-to-net amplifier, the 800 V bus step response and the timestep convergence as data, the figure scripts, a
+    reproduce notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen power-interface anchors, each carrying its serial,
+    verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX) reduced-order
+    tandem-mirror solver setting the frozen plant boundary (P<sub>ax</sub> 2719.7 MW, &#966;<sub>i</sub> 248.75 keV,
+    Q<sub>E</sub> 1.318; BU-L1-A1, BU-L1-A10); an electromagnetic-transient-class interface and control solver for the
+    electrical split (&#967;<sub>DC</sub> 42% to 54%, P<sub>DEC</sub> 1332.7 MW), the conversion cascade (96.5% vs 93.2%,
+    advantage 1.035), the amplifier (A 4.14 at Q<sub>E</sub> 1.318) and the 800 V bus loop (dip 0.85%, settle 2.5 ms;
+    MV-L1-A1, MV-L1-A3); and WarpX/SMILEI particle-in-cell and OpenMC/DAGMC transport for the collector-spectrum and
+    end-duct context. Numerical verification is the timestep refinement of Table 2 (GCI &lt; 0.5%, order p &#8776; 2.0,
+    residual &lt; 1e-6) and the 19 of 19 frozen-anchor re-run (KX-L1-A6). The heavy solves ran on a GPU
+    high-performance-computing campaign, with no hardware model or vendor named and no economic quantity anywhere in the
+    campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-074_package/KFE-074_PROVENANCE.md</code> and <code>KFE-074_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546894">10.5281/zenodo.24546894</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_67_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{The Direct-Energy-Converter-to-Load Interface in a D--3He
+               Tandem-Mirror Data-Center Burner: An HVDC-Native
+               Power-Electronics Path with Millisecond Load-Following}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546894},
+  url       = {https://doi.org/10.5281/zenodo.24546894},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - The Direct-Energy-Converter-to-Load Interface in a D-3He
+      Tandem-Mirror Data-Center Burner: An HVDC-Native Power-Electronics
+      Path with Millisecond Load-Following
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546894
+UR  - https://doi.org/10.5281/zenodo.24546894
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "The Direct-Energy-Converter-to-Load Interface in a D-3He Tandem-Mirror
+  Data-Center Burner: An HVDC-Native Power-Electronics Path with Millisecond
+  Load-Following"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546894"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The MetroVolt Data-Center Burner: Direct-DC Campus Power, Q_E Closure, and the Plug Requirement in a Low-Neutron D–3He Tandem Mirror.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546743">10.5281/zenodo.24546743</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct Energy Conversion for a D–3He Tandem-Mirror Burner: Recovering Charged-Particle Power Directly Without a Thermal Cycle.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546749">10.5281/zenodo.24546749</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner: The Synchrotron-Limited Operating Point and the Carried-Open Plug Gate.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546884">10.5281/zenodo.24546884</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct-Energy-Converter Collector Physics in a D–³He Tandem-Mirror Burner: Multi-Stage Deceleration, Secondary Emission, and the Space-Charge-Limited Grid Optimum.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546886">10.5281/zenodo.24546886</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct-Energy-Converter Architectures for a D–³He Tandem-Mirror Burner: Venetian-Blind, Traveling-Wave, and Periodic-Electrostatic-Plug Collectors Compared on Efficiency, Grid Erosion, and Lifetime.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546887">10.5281/zenodo.24546887</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Data-Center Integration of a D–³He Tandem-Mirror Burner: Four-Nines Uptime Against Plasma Transients, the PUE-Reduction Pathway, and Waste-Heat Reuse for Behind-the-Meter Dispatch.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546891">10.5281/zenodo.24546891</a>.</li>
+  <li>P. I. Ford. <i>Power-Delivery Topologies for a D–³He Tandem-Mirror Data-Center Burner: Solid-State-Transformer versus Direct-DC Conversion, Grid-Forming Control, and DC-Bus Fault-Ride-Through.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546897">10.5281/zenodo.24546897</a>.</li>
+  <li>R. W. Moir and W. L. Barr. Venetian-blind direct energy converter for fusion reactors. <i>Nucl. Fusion</i> <b>13</b> 35 (1973). DOI <a href="https://doi.org/10.1088/0029-5515/13/1/005">10.1088/0029-5515/13/1/005</a>.</li>
+  <li>W. L. Barr and R. W. Moir. Test results on plasma direct converters. <i>Nucl. Technol./Fusion</i> <b>3</b> 98 (1983).</li>
+  <li>R. F. Post. The magnetic mirror approach to fusion. <i>Nucl. Fusion</i> <b>27</b> 1579 (1987). DOI <a href="https://doi.org/10.1088/0029-5515/27/10/001">10.1088/0029-5515/27/10/001</a>.</li>
+  <li>G. H. Miley. <i>Direct Conversion of Nuclear Radiation Energy.</i> American Nuclear Society, La Grange Park, IL (1970).</li>
+  <li>G. I. Dimov, V. V. Zakaidakov and M. E. Kishinevsky. Thermonuclear confinement with twin mirror systems. <i>Sov. J. Plasma Phys.</i> <b>2</b> 326 (1976).</li>
+  <li>T. K. Fowler and B. G. Logan. The tandem mirror reactor. <i>Comments Plasma Phys. Control. Fusion</i> <b>2</b> 167 (1977).</li>
+  <li>D. E. Baldwin and B. G. Logan. Improved tandem mirror fusion reactor. <i>Phys. Rev. Lett.</i> <b>43</b> 1318 (1979). DOI <a href="https://doi.org/10.1103/PhysRevLett.43.1318">10.1103/PhysRevLett.43.1318</a>.</li>
+  <li>T. K. Fowler, R. W. Moir and T. C. Simonen. A new simpler way to obtain high fusion power gain in tandem mirrors. <i>Nucl. Fusion</i> <b>57</b> 056014 (2017). DOI <a href="https://doi.org/10.1088/1741-4326/aa5e54">10.1088/1741-4326/aa5e54</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023).</li>
+  <li>G. L. Kulcinski and J. F. Santarius. Advanced fuels under debate. <i>Nature</i> <b>396</b> 724 (1998). DOI <a href="https://doi.org/10.1038/25456">10.1038/25456</a>.</li>
+  <li>A. Lesnicar and R. Marquardt. An innovative modular multilevel converter topology suitable for a wide power range. <i>IEEE Bologna PowerTech</i> (2003). DOI <a href="https://doi.org/10.1109/PTC.2003.1304403">10.1109/PTC.2003.1304403</a>.</li>
+  <li>S. Kouro et al. Recent advances and industrial applications of multilevel converters. <i>IEEE Trans. Ind. Electron.</i> <b>57</b> 2553 (2010). DOI <a href="https://doi.org/10.1109/TIE.2010.2049719">10.1109/TIE.2010.2049719</a>.</li>
+  <li>J. E. Huber and J. W. Kolar. Solid-state transformers: on the origins and evolution of key concepts. <i>IEEE Ind. Electron. Mag.</i> <b>10</b>(3) 19 (2016). DOI <a href="https://doi.org/10.1109/MIE.2016.2588878">10.1109/MIE.2016.2588878</a>.</li>
+  <li>J. Rocabert, A. Luna, F. Blaabjerg and P. Rodriguez. Control of power converters in AC microgrids. <i>IEEE Trans. Power Electron.</i> <b>27</b> 4734 (2012). DOI <a href="https://doi.org/10.1109/TPEL.2012.2199334">10.1109/TPEL.2012.2199334</a>.</li>
+  <li>J. Millan, P. Godignon, X. Perpina, A. Perez-Tomas and J. Rebollo. A survey of wide bandgap power semiconductor devices. <i>IEEE Trans. Power Electron.</i> <b>29</b> 2155 (2014). DOI <a href="https://doi.org/10.1109/TPEL.2013.2268900">10.1109/TPEL.2013.2268900</a>.</li>
+  <li>M. Guarnieri. The alternating evolution of DC power transmission. <i>IEEE Ind. Electron. Mag.</i> <b>7</b>(3) 60 (2013). DOI <a href="https://doi.org/10.1109/MIE.2013.2272238">10.1109/MIE.2013.2272238</a>.</li>
+  <li>G. AlLee and W. Tschudi. Edison Redux: 380 Vdc brings reliability and efficiency to sustainable data centers. <i>IEEE Power Energy Mag.</i> <b>10</b>(6) 50 (2012). DOI <a href="https://doi.org/10.1109/MPE.2012.2212607">10.1109/MPE.2012.2212607</a>.</li>
+  <li>A. Pratt, P. Kumar and T. V. Aldridge. Evaluation of 400V DC distribution in telco and data centers to improve energy efficiency. <i>29th INTELEC</i> 32 (2007). DOI <a href="https://doi.org/10.1109/INTLEC.2007.4448733">10.1109/INTLEC.2007.4448733</a>.</li>
+  <li>M. Ton, B. Fortenbery and W. Tschudi. <i>DC Power for Improved Data Center Efficiency.</i> Lawrence Berkeley National Laboratory, Berkeley, CA (2008).</li>
+  <li>E. Hairer and G. Wanner. <i>Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems,</i> 2nd ed. Springer, Berlin (1996).</li>
+  <li>P. J. Roache. Perspective: a method for uniform reporting of grid refinement studies. <i>J. Fluids Eng.</i> <b>116</b> 405 (1994). DOI <a href="https://doi.org/10.1115/1.2910291">10.1115/1.2910291</a>.</li>
+  <li>J-L. Vay et al. Warp-X: a new exascale computing platform for beam-plasma simulations. <i>Nucl. Instrum. Methods Phys. Res. A</i> <b>909</b> 476 (2018). DOI <a href="https://doi.org/10.1016/j.nima.2018.01.035">10.1016/j.nima.2018.01.035</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546894">10.5281/zenodo.24546894</a></li>
+    <li><b>PDF:</b> <a href="the-direct-energy-converter-to-load-interface-in-a-d-3he-tandem.pdf">the-direct-energy-converter-to-load-interface-in-a-d-3he-tandem.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-074_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-074_package/KFE-074_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-074_package/scripts/KFE-074_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: The HVDC-native share of gross output. (MV-L1-A3.) The share χDC = PDEC/Pgross r</td><td><code>schematic</code></td><td><code>KFE-074_make_figures.py</code></td></tr>
+<tr><td>Figure 2: The conversion cascade. (MV-L1-A3.) Cumulative delivered efficiency from source </td><td><code>schematic</code></td><td><code>KFE-074_make_figures.py</code></td></tr>
+<tr><td>Figure 5: The 800 V bus under a 40% load step. (MV-L1-A3.) With a proportional-integral-re</td><td><code>schematic</code></td><td><code>KFE-074_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-006-direct-energy-conversion/direct-energy-conversion-for-a-d-3he-tandem-mirror-burner.html"><div class="t">Direct Energy Conversion for a D–³He Tandem-Mirror Burner</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-068-recirculation-resolved-q-e-closure-in-a-d-he-tandem-mir/recirculation-resolved-q-e-closure-in-a-d-3he-tandem-mirror.html"><div class="t">Recirculation-Resolved Q<sub>E</sub> Closure</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-075-power-delivery-topologies-for-a-d-he-tandem-mirror-data/power-delivery-topologies-for-a-d-3he-tandem-mirror-data-center.html"><div class="t">Power-Delivery Topologies: SST versus Direct-DC</div><div class="ln">Burner</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546894</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.67</dd>
+    <dt>Title</dt><dd>The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546894</b> · supersedes 10.5281/zenodo.22645783</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-074_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Center Burner. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546894</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable anchor roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>
