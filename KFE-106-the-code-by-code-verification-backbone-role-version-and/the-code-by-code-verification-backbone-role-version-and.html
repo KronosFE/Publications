@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="eb80031fe69554fd">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Code-by-Code Verification Backbone: Role, Version, and Reference-Benchmark Provenance for Every Solver in a Multi-Product Fusion Design Campaign, Kronos Fusion Energy</title>
+<meta name="description" content="The verification backbone of the Kronos physics de-risking campaign: a catalog of 47 named solvers across nine physics domains, each assigned a role (reference, surrogate, or gate), a pinned version, and a reference benchmark it must reproduce. The backbone is demonstrated rather than asserted: the formal verification-and-validation suite passes 19 of 19 frozen anchors across the breeder and the burner, the CGYRO linear gyrokinetic reference returns a growth rate of +0.3179 byte-identically to its shipped benchmark, a CAD-faithful neutronics chain reproduces the net tritium-breeding ratio to 1.014 plus or minus 0.004 against the 1.026 of the frozen recipe (the one-dimensional as-drawn rung; the full 3-D CAD values are 1.12 single-null / 1.07 double-null), and two independent density-functional-theory codes agree on a divertor-alloy formation energy to 0.002 eV/atom. Every headline number carries a traceable computational provenance and an independent check behind it. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Code-by-Code Verification Backbone for a Multi-Product Fusion Design Campaign">
+<meta property="og:description" content="47 solvers, nine physics domains, one discipline: every frozen number carries a role, a pinned version, a reference benchmark, and an independent check. 19 of 19 anchors pass; the CGYRO reference reproduces to the bit.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-106-the-code-by-code-verification-backbone-role-version-and/KFE-106_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-106-the-code-by-code-verification-backbone-role-version-and/the-code-by-code-verification-backbone-role-version-and.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-106-the-code-by-code-verification-backbone-role-version-and/KFE-106_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-106-the-code-by-code-verification-backbone-role-version-and/the-code-by-code-verification-backbone-role-version-and.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="The Code-by-Code Verification Backbone: Role, Version, and Reference-Benchmark Provenance for Every Solver in a Multi-Product Fusion Design Campaign">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546950">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-106-the-code-by-code-verification-backbone-role-version-and/the-code-by-code-verification-backbone-role-version-and.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Verification and validation; Reproducibility and computational provenance; Reference codes and benchmark reproduction; Richardson extrapolation and the grid-convergence index; Method of manufactured solutions; Monte-Carlo statistical convergence; Sobol variance-based global sensitivity; Conformal prediction and out-of-distribution epistemic gating; Hash-chained tamper-evident provenance ledger; Gyrokinetics, neutronics, and density-functional theory; Compact spherical-tokamak breeder and D-3He tandem-mirror burner">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"The Code-by-Code Verification Backbone: Role, Version, and Reference-Benchmark Provenance for Every Solver in a Multi-Product Fusion Design Campaign",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546950",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bound{stroke:var(--plasma);stroke-width:1.8;stroke-dasharray:6 4}
+.svgfig .bar-ref{fill:#1e3a6a}
+.svgfig .bar-ext{fill:#9aa6b6}
+.svgfig .bar-gold{fill:var(--kfe-gold)}
+.svgfig .curve-fw{fill:none;stroke:#1e3a6a;stroke-width:2.8}
+.svgfig .thr{stroke:var(--kfe-gold);stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .mk{stroke:var(--plasma);stroke-width:1.6}
+.svgfig .zone{fill:var(--panel);stroke:#c9d2e0}
+.svgfig .node-ref{fill:#eef2f8;stroke:#1e3a6a;stroke-width:2}
+.svgfig .node-sur{fill:#fdeef7;stroke:var(--plasma);stroke-width:2}
+.svgfig .node-gate{fill:#f6efd9;stroke:var(--kfe-gold);stroke-width:2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h2m6 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h4m1 0h2m3 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h7m4 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h3m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m5 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m2 0h1m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h5m2 0h1m3 0h1m-21 1h1m2 0h9m3 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-26 1h1m4 0h2m1 0h1m3 0h3m1 0h2m2 0h2m1 0h2m-27 1h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m3 0h2m2 0h1m-27 1h1m1 0h1m1 0h1m3 0h5m4 0h2m1 0h2m3 0h1m2 0h1m-27 1h2m2 0h3m3 0h4m3 0h1m2 0h2m4 0h1m-29 1h4m3 0h4m2 0h3m2 0h1m1 0h3m1 0h5m-29 1h2m1 0h1m2 0h1m1 0h1m1 0h4m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m-27 1h4m1 0h4m1 0h1m1 0h1m4 0h1m6 0h1m1 0h1m-26 1h2m1 0h3m1 0h2m2 0h3m2 0h2m2 0h1m1 0h1m-26 1h1m1 0h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h2m4 0h1m1 0h2m-28 1h4m1 0h2m2 0h3m3 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h2m1 0h1m1 0h1m2 0h3m3 0h2m2 0h6m1 0h2m-27 1h4m2 0h3m2 0h5m1 0h1m1 0h9m-20 1h2m1 0h1m2 0h7m3 0h2m-26 1h7m1 0h1m1 0h2m2 0h2m3 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h2m2 0h1m1 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m7 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m3 0h2m3 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m4 0h5m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m1 0h1m1 0h2m6 0h1m1 0h1m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · The code-by-code verification backbone</div>
+  <h1 class="cover-title">The Code-by-Code Verification Backbone: Role, Version, and Reference-Benchmark Provenance for Every Solver in a Multi-Product Fusion Design Campaign</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.99</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546950</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · The code-by-code verification backbone</div>
+  <h1 class="title">The Code-by-Code Verification Backbone: Role, Version, and Reference-Benchmark Provenance for Every Solver in a Multi-Product Fusion Design Campaign</h1>
+  <p class="claim">A design frozen for construction is only as credible as the solvers behind it, and a solver is only as credible as its provenance.
+    <em>This record documents the verification backbone of the Kronos physics de-risking campaign: a catalog of <strong>47 named solvers</strong>
+    across <strong>nine physics domains</strong>, each assigned a formal role (reference, surrogate, or gate), a pinned version (git commit,
+    build environment, data library), and a reference benchmark it must reproduce within a stated tolerance. The backbone is demonstrated
+    rather than asserted. The formal verification-and-validation suite passes <strong>19 of 19</strong> frozen anchors across the compact
+    spherical-tokamak breeder and the D-<sup>3</sup>He tandem-mirror burner; the CGYRO linear gyrokinetic reference returns a growth rate of
+    <strong>&gamma; = +0.3179</strong> byte-identically to its shipped benchmark; a CAD-faithful neutronics chain reproduces the net
+    tritium-breeding ratio to <strong>1.014 &plusmn; 0.004</strong> against the <strong>1.026</strong> of the frozen recipe (the one-dimensional as-drawn rung; the full 3-D CAD values are 1.12 single-null / 1.07 double-null); and two independent
+    density-functional-theory codes agree on a divertor-alloy formation energy to <strong>0.002 eV/atom</strong>. Every headline number in the
+    campaign thus carries a traceable computational provenance and an independent check behind it.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting</span>
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge burner">Burner · tandem mirror</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.99</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546950</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645866</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="The backbone in three steps. Every solver is assigned a role, version, and reference benchmark triple. A three-tier ladder of open reference, fast surrogate, and formal acceptance gate governs which numbers enter the frozen register. The result is a set of demonstrated cross-checks: 19 of 19 anchors pass, the CGYRO growth rate reproduces byte-identically, the net tritium-breeding ratio agrees across two neutronics paths at 1.014 against 1.026 on the as-drawn rung, and two density-functional-theory codes agree on a formation energy to 0.002 electron-volts per atom.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the triple per solver -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">EVERY SOLVER · A TRIPLE</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect class="node-ref" x="28" y="26" width="180" height="40" rx="7"/>
+          <text x="40" y="44" class="lbl" font-size="9">ROLE</text>
+          <text x="40" y="58" class="val" font-size="10" fill="#1e3a6a">reference · surrogate · gate</text>
+          <rect class="node-gate" x="28" y="80" width="180" height="40" rx="7"/>
+          <text x="40" y="98" class="lbl" font-size="9">VERSION</text>
+          <text x="40" y="112" class="val" font-size="10" fill="#8a5a12">git commit · build · data lib</text>
+          <rect class="node-sur" x="28" y="134" width="180" height="40" rx="7"/>
+          <text x="40" y="152" class="lbl" font-size="9">REFERENCE BENCHMARK</text>
+          <text x="40" y="166" class="val" font-size="10" fill="#9b2f6e">a case it must reproduce</text>
+          <text x="118" y="196" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">47 solvers · 9 domains</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (2) the three-tier ladder + promotion rule -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">ONE PROMOTION RULE</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect class="node-ref" x="26" y="24" width="180" height="34" rx="7"/>
+          <text x="116" y="45" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">open reference (expensive)</text>
+          <path d="M116 58 V74" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect class="node-sur" x="26" y="74" width="180" height="34" rx="7"/>
+          <text x="116" y="95" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">fast surrogate (reduced-order)</text>
+          <path d="M116 108 V124" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect class="node-gate" x="26" y="124" width="180" height="34" rx="7"/>
+          <text x="116" y="145" text-anchor="middle" class="val" font-size="10" fill="#8a5a12">formal acceptance gate</text>
+          <text x="116" y="182" text-anchor="middle" class="val" font-size="9" fill="var(--head)">promote iff</text>
+          <text x="116" y="198" text-anchor="middle" class="lbl" font-size="8.5" textLength="217.0" lengthAdjust="spacingAndGlyphs">reproduces &and; covers &and; in-distribution &and; mature</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (3) demonstrated results -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">DEMONSTRATED · NOT ASSERTED</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <circle cx="30" cy="34" r="6" fill="#1e7a46"/><text x="44" y="38" class="val" font-size="10.5" fill="var(--head)">19 / 19 anchors PASS</text>
+          <circle cx="30" cy="74" r="6" fill="var(--plasma)"/><text x="44" y="78" class="val" font-size="10.5" fill="var(--head)">CGYRO &gamma; = +0.3179</text>
+          <text x="44" y="92" class="lbl" font-size="8.5">byte-identical to reg01</text>
+          <circle cx="30" cy="124" r="6" fill="#1e3a6a"/><text x="44" y="128" class="val" font-size="10.5" fill="var(--head)">net TBR 1.014 vs 1.026</text>
+          <text x="44" y="142" class="lbl" font-size="8.5">two independent neutronics paths</text>
+          <circle cx="30" cy="174" r="6" fill="var(--kfe-gold)"/><text x="44" y="178" class="val" font-size="10.5" fill="var(--head)">DFT &Delta;E = 0.002 eV/atom</text>
+          <text x="44" y="192" class="lbl" font-size="8.5">two-code agreement, absolute scale</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The backbone in three steps. Every solver in the campaign carries a
+    <em>role, version, reference-benchmark</em> triple (left): what part it plays, exactly which build produced a number, and the case it must
+    reproduce before that number is trusted. A single promotion rule (centre) runs the three-tier ladder of open reference, fast surrogate, and
+    formal acceptance gate: a surrogate number enters the frozen register only if it reproduces its reference within tolerance, covers held-out
+    data at its nominal level, sits inside the validated distribution, and clears a maturity floor. The backbone is then demonstrated rather than
+    asserted (right): a 19-of-19 anchor pass across breeder and burner, a byte-identical gyrokinetic reference, a net tritium-breeding ratio that
+    agrees across two neutronics paths, and two density-functional-theory codes agreeing on a near-zero formation energy to 0.002 eV/atom.
+    <span class="chart-note">Alt text: a three-panel flow from a role/version/benchmark triple, through a reference-surrogate-gate ladder with a
+    four-condition promotion rule, to four demonstrated cross-checks.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion machine is too complicated for any single program to simulate all at once, so the design
+    is worked out with many specialist programs, one for each kind of physics: one for the swirling heat in the core, one for the neutrons, one
+    for the magnetic shape, one for the behaviour of the metals. The danger is that a number from any one of these programs could be a quiet
+    mistake that only shows up after the machine is built. This paper describes the discipline that guards against that. Every program is given
+    three labels: what job it does, exactly which version of it was run, and a known test problem it has to get right before anyone trusts its
+    answers. A fast in-house program is allowed to stand in for a slow, trusted one only after it matches the trusted one closely enough, stays
+    honest on fresh cases, and passes a maturity check. The paper then shows the discipline working: a suite of nineteen frozen design numbers
+    all check out across both machines, one core-physics program reproduces its reference answer down to the exact bits, two different neutron
+    programs agree on how much tritium fuel the machine breeds, and two different materials programs agree on an alloy energy to a tiny margin.
+    One item is named openly as not yet finished: a new generation of fast learned models that will run at control speed is being checked program
+    by program against its references on a schedule, and until each one passes it is never allowed to supply a frozen number and never allowed to
+    act alone.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Breeder gain / fusion power</td><td><b>Q = 3.076</b> / <b>85.04 MW</b> <span style="color:var(--muted)">(D-T)</span></td><td>BR-L1-A1</td></tr>
+      <tr><td>Breeder plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A1</td></tr>
+      <tr><td>Breeder shape</td><td><b>R<sub>0</sub> = 1.20 m</b> / A = 2.5 / &delta; = <b>&minus;0.30</b> <span style="color:var(--muted)">(&kappa; = 2.0)</span></td><td>BR-L1-A1</td></tr>
+      <tr><td>Breeder equilibrium</td><td><b>&beta;<sub>N</sub> = 2.13</b> / q<sub>95</sub> = 2.90 / &ell;<sub>i3</sub> = 1.40</td><td>BR-L1-A12</td></tr>
+      <tr><td>Burner (D-<sup>3</sup>He tandem mirror)</td><td><b>Q<sub>E</sub> = 1.318</b> / f<sub>n</sub> = 5.44% <span style="color:var(--muted)">(end-plug 26.49 T; &eta;<sub>DEC</sub> = 0.70 (design basis; 0.49 floor))</span></td><td>BU-L1-A1</td></tr>
+      <tr><td>The backbone</td><td><b>47 solvers</b> / 9 domains / <b>19 of 19</b> anchors PASS</td><td>KX-L1-A6</td></tr>
+      <tr><td>Gyrokinetic reference (CGYRO)</td><td><b>&gamma; = +0.3179</b> / &omega; = &minus;0.2384 <span style="color:var(--muted)">(a/c<sub>s</sub>; byte-identical to case reg01)</span></td><td>BR-L2-A18b</td></tr>
+      <tr><td>Neutronics reference (CAD-faithful)</td><td><b>net TBR 1.014 &plusmn; 0.004</b> vs recipe <b>1.026</b> <span style="color:var(--muted)">(N = 1.2 &times; 10<sup>8</sup>, leakage 0.121)</span></td><td>BR-L2-A22</td></tr>
+      <tr><td>Materials reference (two-code DFT)</td><td><b>+0.0147</b> vs <b>+0.016 eV/atom</b> <span style="color:var(--muted)">(agree to 0.002 on the absolute scale)</span></td><td>BR-L2-A9</td></tr>
+      <tr><td>Grid-convergence index safety factor</td><td><b>F<sub>s</sub> = 1.25</b> <span style="color:var(--muted)">(three-or-more-mesh studies)</span></td><td>KX-L1-A6</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before publication. This record holds them
+    exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The breeder centrepost field (16.84 T) and the burner end-plug
+    field (26.49 T) are two physically distinct magnet systems and are never conflated.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Why a frozen design register needs a verification backbone</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The register, the solvers, and the promotion rule</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>The verification mathematics that makes the backbone auditable</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Distribution-free acceptance: coverage, epistemic gating, and a safety envelope</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The reference solvers and the catalog</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Methods: the GPU high-performance-computing campaign</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Results: the worked cross-checks</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Discussion: why byte-level and cross-code reproduction matter</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Limitations, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#cat-cap">The 47-solver catalog by domain</a></li>
+  <li><span class="fn">Figure 2</span><a href="#ladder-cap">The three-tier ladder and the promotion rule</a></li>
+  <li><span class="fn">Figure 3</span><a href="#dag-cap">The hash-chained provenance ledger</a></li>
+  <li><span class="fn">Figure 4</span><a href="#agree-cap">Every headline number reproduced by an independent path</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the reproduced, independently
+  re-run result. <b>Honest finding</b> = a real, named strengthening item carried openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Every solver carries a role, version, and reference benchmark
+      <small>The backbone is a catalog of 47 named solvers across nine physics domains; each is assigned a formal role (reference, surrogate, or gate), a pinned version (git commit, build environment, and data library), and a reference benchmark it must reproduce within a stated tolerance before its number is frozen</small></div>
+    <div class="band"><span class="val">47 solvers · 9 domains</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The formal verification-and-validation suite passes every frozen anchor
+      <small>The method-of-manufactured-solutions, grid-convergence-index, Sobol and maturity-model harness passes all 19 frozen anchors across the compact spherical-tokamak breeder and the D-<sup>3</sup>He tandem-mirror burner</small></div>
+    <div class="band"><span class="val">19 / 19 PASS</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The reduced-order engine reproduces the anchors independently
+      <small>The fast 0-D/1-D engine that drives design sweeps reproduces the same 19 anchors against its references to the digits carried in the ledger, so the fast and reference paths agree where the frozen numbers live</small></div>
+    <div class="band"><span class="val">19 / 19 reproduced</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The gyrokinetic reference reproduces to the bit
+      <small>The CGYRO linear reference returns a growth rate &gamma; = +0.3179 and real frequency &omega; = &minus;0.2384 (in a/c<sub>s</sub> units), and its output file matches the shipped benchmark case reg01 byte-identically, the strongest possible evidence that the recorded number is the code&rsquo;s number</small></div>
+    <div class="band"><span class="val">&gamma; = +0.3179 · byte-identical</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Independent neutronics paths agree on the breeding ratio
+      <small>The frozen 3-D Monte-Carlo balance returns a net tritium-breeding ratio of 1.026 at 1.2 &times; 10<sup>8</sup> histories, and a CAD-faithful DAGMC geometry chain independently reproduces (n,Xt) = 1.014 &plusmn; 0.004, the two paths agreeing within the stated statistical bar</small></div>
+    <div class="band"><span class="val">TBR 1.014 vs 1.026</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two DFT codes agree on the near-zero formation energy
+      <small>Quantum ESPRESSO places the divertor alloy at a formation energy of +0.0147 eV/atom and an independent density-functional-theory solver at +0.016 eV/atom, an agreement of 0.002 eV/atom on the absolute scale on which a near-zero quantity must be compared</small></div>
+    <div class="band"><span class="val">0.002 eV/atom (absolute)</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The promotion rule is explicit and auditable
+      <small>A fast engine&rsquo;s number enters the frozen register only if it reproduces its reference within tolerance, attains its nominal conformal coverage on held-out data, sits inside the validated distribution, and clears the maturity floor; every step is recorded in a hash-chained, tamper-evident provenance ledger</small></div>
+    <div class="band"><span class="val">reproduce &and; cover &and; in-dist &and; mature</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The forward neural-operator surrogate layer is not yet fully closed
+      <small>The learned control-latency surrogates that will emulate the references online are validated code by code on a staged schedule; their gates are carried in the ledger as planned features rather than executed runs, and until each clears the sharpened promotion rule its number does not enter the register and at runtime it stays subordinate to a formally verified baseline</small></div>
+    <div class="band"><span class="val">staged · ledger-carried</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Self-verification has a ceiling, so the top rung is external
+      <small>The conformal and out-of-distribution instruments rest on an exchangeability assumption between calibration and deployment; sustained plant drift is monitored and triggers recalibration, and a standing independent-replication and adversarial red-team program sits above self-verification and reruns the deposited methodology</small></div>
+    <div class="band"><span class="val">independent red-team</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Why a frozen design register needs a verification backbone</h2>
+<p>A compact fusion device is a coupled multiphysics system, and no single monolithic solver captures its behaviour faithfully. The Kronos
+  campaign therefore uses the right community-standard code for each domain: gyrokinetics for core turbulence, Monte-Carlo transport for
+  neutronics, free-boundary Grad-Shafranov for equilibrium, plane-wave density-functional theory for materials, and it treats its own
+  reduced-order and learned engines as <em>surrogates</em> that must reproduce those references before their numbers are trusted. What binds
+  these solvers into a credible whole is not any one of them but the <em>backbone</em>: the discipline that records, for every solver, what role
+  it plays, exactly which version produced a number, and which reference benchmark it was shown to reproduce. This paper documents that backbone
+  and gives the mathematics that makes it auditable.</p>
+<p>The stakes are concrete. Kronos freezes a design point for construction: a compact spherical-tokamak breeder holding I<sub>p</sub> =
+  <strong>9.66 MA</strong> at a major radius of only R<sub>0</sub> = <strong>1.20 m</strong> behind a centrepost magnet peaking at
+  <strong>16.84 T</strong>, operated at negative triangularity (&delta; = <strong>&minus;0.30</strong>) so that good confinement is reached
+  without an edge pressure pedestal; and, as a separate product line, a D-<sup>3</sup>He tandem-mirror burner whose end-plug magnet reaches
+  <strong>26.49 T</strong>, a physically distinct magnet from the breeder centrepost. The breeder is a neutron source with a tritium-breeding
+  mission, and no net-electricity claim is made for it here. A frozen number that later proves to be a numerical artefact is not an academic
+  embarrassment but a construction risk. The backbone exists to make that failure mode detectable in advance and reproducible after the fact.</p>
+<p>Verification and validation is a mature discipline with a standard vocabulary. <em>Code verification</em> establishes that a discretization
+  solves the intended equations at its formal order of accuracy, most rigorously by the method of manufactured solutions. <em>Solution
+  verification</em> estimates the discretization error of a particular calculation, canonically by Richardson extrapolation and the
+  grid-convergence index. <em>Validation</em> compares a verified calculation with data using a quantitative metric, and uncertainty
+  quantification propagates and apportions the remaining error, with variance-based global sensitivity indices and Bayesian model calibration the
+  workhorses. Alongside this methodological literature sits a reproducibility literature that asks for provenance to be captured as data, from
+  the FAIR principles to community rules for reproducible computation. The contribution here is not to invent these methods but to bind them,
+  code by code, to a specific multi-product fusion register so that every frozen number inherits a verification pedigree.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The register, the solvers, and the promotion rule</h2>
+<p>Let the frozen design register be a finite set of quantities of interest, comprising the anchors (the gain Q, the fusion power P<sub>fus</sub>,
+  the plasma current I<sub>p</sub>, the tritium-breeding ratio, the burner engineering gain Q<sub>E</sub>) and the derived gates that support
+  them. For each quantity the campaign maintains up to three computational objects: a <em>reference model</em>, a community-standard solver with a
+  published verification pedigree, typically expensive; a <em>surrogate model</em>, a fast in-house reduced-order or learned engine used for
+  design sweeps and, ultimately, real-time control; and a <em>gate</em>, an acceptance predicate that decides whether a computed value may enter
+  the register. The credibility question is: under what conditions may a surrogate value be written into the register as the frozen number?</p>
+<p>The answer is an explicit <em>promotion rule</em>. Let the reproduction distance of a surrogate be its discrepancy from the reference it
+  emulates, and let a Predictive Capability Maturity Model assign to each gate an integer level on each attribute (geometric fidelity,
+  physics and material model, code verification, solution verification, validation, and uncertainty quantification), with the aggregate
+  credibility taken as the minimum across attributes. A fast engine&rsquo;s number is then promoted to the frozen register if and only if it
+  reproduces its reference within the pre-registered tolerance <em>and</em> the gate has cleared the required maturity floor. The same maturity
+  gate is used downstream to bind runtime control authority to verified credibility, so the discipline that admits a number to the register is
+  the discipline that later decides how much authority a controller is allowed. Figure 2 renders the three-tier ladder and the rule.</p>
+<p>Auditability requires that each computed number be reconstructible from a record. For each gate the backbone stores a record of the input
+  digest (configuration and the nuclear-data or pseudopotential library), the code identity, the pinned version (git commit, build environment,
+  compiler, accelerator), the run parameters (random seed, mesh, history count), and a cryptographic digest of the output bundle. The records are
+  chained, each hash taking the previous head and the current record as input, which yields a <em>tamper-evidence</em> property: if any record is
+  altered, then, except with probability negligible in the security parameter of the hash, the chain head changes for every record from that
+  point on. The provenance record also defines reproducibility precisely. Re-executing a gate under its recorded inputs, code, version, and
+  parameters yields an output digest; the run is <em>byte-reproducible</em> if that digest equals the recorded one and <em>value-reproducible</em>
+  if the recomputed quantity lies within tolerance of the recorded one. The CGYRO linear reference achieves the stronger, byte-reproducible
+  standard against its shipped case.</p>
+
+<figure aria-labelledby="cat-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig1catalog"
+         aria-label="Horizontal bar chart of the number of named solvers in each of the nine physics domains, summing to 47. Core turbulence, equilibrium and MHD, edge and scrape-off-layer, nuclear data, and materials each hold six; kinetic and radio-frequency and thermo-structural each hold five; neutronics holds four; systems and quantum holds three. The core-turbulence, equilibrium, neutronics and materials domains are drawn in navy to mark that they carry a frozen anchor.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The code-by-code backbone: 47 solvers across nine physics domains</text>
+        <text x="20" y="44" class="lbl">navy = the domain carries a frozen anchor; grey = the extended open-source toolchain closing its own gates</text>
+        <!-- axis baseline -->
+        <line x1="250" y1="70" x2="250" y2="330" class="ax"/>
+        <!-- bars: x scale 0..6 -> 0..430 px (per unit 71.7) from x0=250 -->
+        <g>
+          <!-- core turbulence 6 ref -->
+          <rect class="bar-ref" x="250" y="76" width="430" height="20" rx="2"/><text x="244" y="91" text-anchor="end" class="lbl">core turbulence</text><text x="688" y="91" class="val" font-size="10">6</text>
+          <!-- equilibrium 6 ref -->
+          <rect class="bar-ref" x="250" y="104" width="430" height="20" rx="2"/><text x="244" y="119" text-anchor="end" class="lbl">equilibrium / MHD</text><text x="688" y="119" class="val" font-size="10">6</text>
+          <!-- edge 6 ext -->
+          <rect class="bar-ext" x="250" y="132" width="430" height="20" rx="2"/><text x="244" y="147" text-anchor="end" class="lbl">edge / SOL</text><text x="688" y="147" class="val" font-size="10">6</text>
+          <!-- kinetic 5 ext -->
+          <rect class="bar-ext" x="250" y="160" width="358" height="20" rx="2"/><text x="244" y="175" text-anchor="end" class="lbl">kinetic / RF</text><text x="616" y="175" class="val" font-size="10">5</text>
+          <!-- neutronics 4 ref -->
+          <rect class="bar-ref" x="250" y="188" width="287" height="20" rx="2"/><text x="244" y="203" text-anchor="end" class="lbl">neutronics / geometry</text><text x="545" y="203" class="val" font-size="10">4</text>
+          <!-- nuclear data 6 ext -->
+          <rect class="bar-ext" x="250" y="216" width="430" height="20" rx="2"/><text x="244" y="231" text-anchor="end" class="lbl">nuclear data / activation</text><text x="688" y="231" class="val" font-size="10">6</text>
+          <!-- materials 6 ref -->
+          <rect class="bar-ref" x="250" y="244" width="430" height="20" rx="2"/><text x="244" y="259" text-anchor="end" class="lbl">materials / DFT / MD</text><text x="688" y="259" class="val" font-size="10">6</text>
+          <!-- thermo-structural 5 ext -->
+          <rect class="bar-ext" x="250" y="272" width="358" height="20" rx="2"/><text x="244" y="287" text-anchor="end" class="lbl">thermo-structural</text><text x="616" y="287" class="val" font-size="10">5</text>
+          <!-- systems 3 ext -->
+          <rect class="bar-ext" x="250" y="300" width="215" height="20" rx="2"/><text x="244" y="315" text-anchor="end" class="lbl">systems / quantum</text><text x="473" y="315" class="val" font-size="10">3</text>
+        </g>
+        <!-- x ticks -->
+        <g class="lbl" text-anchor="middle">
+          <text x="250" y="344">0</text><text x="393" y="344">2</text><text x="537" y="344">4</text><text x="680" y="344">6</text>
+        </g>
+        <text x="465" y="356" text-anchor="middle" class="lbl">named solvers in the domain</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="cat-cap"><b>Figure 1. The 47-solver catalog by domain.</b> The backbone spans 47 named solvers across nine physics domains,
+    dominated by the core-transport and neutron-transport domains that carry the breeder physics case. The navy domains (core turbulence,
+    equilibrium, neutronics, materials) carry the frozen anchors demonstrated in this paper; the grey domains are the extended open-source
+    toolchain that closes its own gates on the same platform and under the same ledger. Counting the marquee references together with that
+    toolchain, roughly twenty established community codes span every physics family, so no family rests on a bespoke in-house solver.
+    <span class="chart-note">Alt text: nine horizontal bars of solver counts summing to 47, four drawn in navy to mark the anchor-carrying
+    domains.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s3"><span class="n">3</span> The verification mathematics that makes the backbone auditable</h2>
+<p>The error of the fast engine relative to truth decomposes exactly, by telescoping, into three terms: a <em>surrogate</em> term, the difference
+  between the surrogate and the reference at finite resolution; a <em>discretization</em> term, the difference between the reference at finite
+  resolution and its resolution-free limit; and a <em>model-form</em> term, the difference between the resolution-free reference and the true
+  value. The triangle inequality turns this identity into a working bound in which each term is controlled by a distinct instrument: the
+  surrogate term by reproduction of the reference, the discretization term by solution verification, and the model-form term by validation against
+  data or an independent method. When a term is stochastic, as for Monte-Carlo transport, it enters the bound as a confidence half-width rather
+  than a deterministic bound.</p>
+<p>For a smooth discretization of formal order p, a quantity computed on a mesh of characteristic spacing h admits an asymptotic expansion whose
+  leading error scales as h<sup>p</sup>. Given three systematically refined meshes at a constant refinement ratio r, the <em>observed order of
+  accuracy</em> follows from the ratio of successive solution differences, and the Richardson-extrapolated estimate of the resolution-free value
+  follows from the finest two. The discretization uncertainty of the fine-grid solution is then reported as a grid-convergence index, with the
+  safety factor F<sub>s</sub> = <strong>1.25</strong> recommended for three-or-more-mesh studies, and the calculation is accepted as being in the
+  asymptotic range only if successive indices satisfy a consistency check. These instruments are applied to every deterministic reference solver
+  in the backbone (equilibrium, density-functional theory, finite-element thermomechanics), converting a single mesh number into a value with a
+  stated numerical error bar. For code verification, the method of manufactured solutions substitutes a chosen analytic solution into the
+  governing operator, adds the resulting source term, and confirms that the solution-error norm decays along the formal-order line as the mesh is
+  refined.</p>
+<p>For a Monte-Carlo tally the resolution parameter is the history count N, and the discretization term is replaced by a stochastic term governed
+  by the central limit theorem: the standard error of the sample mean decays as N<sup>&minus;1/2</sup>, and a converged tally has a stationary
+  figure of merit. The frozen 3-D transport calculation uses N = <strong>1.2 &times; 10<sup>8</sup></strong> neutron histories to reach a net
+  tritium-breeding ratio of <strong>1.026</strong> with a leakage fraction of <strong>0.121</strong>, a first-wall fast flux of
+  <strong>7.0 &times; 10<sup>14</sup></strong> n cm<sup>&minus;2</sup> s<sup>&minus;1</sup>, and nuclear heating of <strong>74.6 MW</strong>;
+  the CAD-faithful chain reports a representative tally standard error of <strong>&plusmn;0.004</strong> on the breeding reaction rate. Figure 3
+  places both frozen runs on the N<sup>&minus;1/2</sup> law.</p>
+<p>Where independent data or a second independent method exist, the model-form term is bounded by a validation metric. For scalar quantities the
+  discrepancy is measured relatively where the quantity is far from zero and on an <em>absolute</em> scale where it is near zero, as for an alloy
+  formation energy, where a relative metric is uninformative. When a full distribution rather than a scalar is available, the model-data
+  disagreement is quantified by the Minkowski-L1 area validation metric, the integrated absolute difference between the model and empirical
+  cumulative distributions. To apportion the residual uncertainty of a quantity across its inputs, the backbone uses the Sobol-Hoeffding
+  variance decomposition, estimating first-order and total indices with the Saltelli sampling scheme. The campaign&rsquo;s
+  <strong>4 &times; 10<sup>4</sup></strong>-sample global uncertainty study ranks the confinement multiplier H<sub>98</sub> as the dominant driver
+  of the breeder gain (Pearson r = <strong>0.60</strong> with Q), with the frozen Q = 3.076 sitting inside the P5 to P95 band
+  <strong>1.34 to 8.51</strong>; the burner clears engineering breakeven on every sampled point. These are reported in full in the global
+  uncertainty companion and used here only to close the sensitivity term of the error budget.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Distribution-free acceptance: coverage, epistemic gating, and a safety envelope</h2>
+<p>The reproduction test controls the surrogate term on average over the gates already run. For a fast engine that will be queried online at
+  unseen operating points, the forward neural-operator layer, a per-query guarantee is also needed, and it must hold without assuming the
+  surrogate&rsquo;s error distribution. Split conformal prediction supplies exactly that. Reserving a calibration set of reference-surrogate pairs
+  disjoint from training and forming the nonconformity scores, the empirical quantile of those scores sets a prediction interval whose marginal
+  coverage, the probability that the reference value lies inside the interval, is at least the nominal level in finite samples, distribution-free
+  and model-agnostic. It wraps any surrogate without retraining. Figure 4 shows the construction and the achieved coverage across a sweep of
+  nominal levels.</p>
+<p>Coverage is a statement <em>inside</em> the training support. The complementary hazard, confident error at states unlike anything in the
+  calibration set, is controlled by an out-of-distribution epistemic gate: a Mahalanobis distance in a feature embedding flags off-distribution
+  queries, and equivalently the epistemic variance of a deep ensemble separates model ignorance from irreducible noise. A flagged query is not
+  actuated on; the decision defers to the reference solver or to a human, so the loop degrades toward caution exactly where the surrogate is least
+  trustworthy. The acceptance rule is then sharpened: a surrogate number enters the frozen register only if it reproduces its reference within
+  tolerance, attains its nominal conformal coverage on held-out data, sits inside the validated distribution, and clears the maturity floor.
+  Finally, at runtime the accepted surrogate never holds unconditional authority. It is embedded in a Simplex architecture whose switching law
+  hands control to a formally verified baseline whenever the state approaches the boundary of the verified-safe region, itself certified by
+  reachability analysis. The sharpened rule governs <em>admission</em> to the register, and the Simplex envelope governs <em>authority</em> in the
+  loop. These layers are carried in the ledger as staged, code-by-code-validated features; no learned surrogate presently supplies a frozen
+  anchor.</p>
+
+<figure aria-labelledby="ladder-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig2ladder"
+         aria-label="The three-tier verification ladder. An open reference solver feeds a fast surrogate, which feeds a formal acceptance gate. The acceptance gate admits the surrogate number to the frozen register only when four conditions hold at once: it reproduces the reference within tolerance, attains its nominal conformal coverage, sits inside the validated distribution, and clears the maturity floor. Once admitted, the surrogate runs at runtime behind a Simplex envelope that hands control to a formally verified baseline near the safety boundary.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The three-tier ladder and the promotion rule</text>
+        <!-- tier 1 reference -->
+        <rect class="node-ref" x="40" y="54" width="200" height="66" rx="10"/>
+        <text x="140" y="84" text-anchor="middle" class="val" font-size="12" fill="#1e3a6a">open reference</text>
+        <text x="140" y="102" text-anchor="middle" class="lbl" font-size="9.5">CGYRO · OpenMC · FreeGS · QE</text>
+        <!-- arrow down -->
+        <path d="M140 120 V150" class="mk" marker-end="url(#ar)"/>
+        <!-- tier 2 surrogate -->
+        <rect class="node-sur" x="40" y="150" width="200" height="66" rx="10"/>
+        <text x="140" y="180" text-anchor="middle" class="val" font-size="12" fill="#9b2f6e">fast surrogate</text>
+        <text x="140" y="198" text-anchor="middle" class="lbl" font-size="9.5">reduced-order engine · neural operator</text>
+        <!-- arrow down -->
+        <path d="M140 216 V246" class="mk" marker-end="url(#ar)"/>
+        <!-- tier 3 gate -->
+        <rect class="node-gate" x="40" y="246" width="200" height="54" rx="10"/>
+        <text x="140" y="270" text-anchor="middle" class="val" font-size="12" fill="#8a5a12">acceptance gate</text>
+        <text x="140" y="287" text-anchor="middle" class="lbl" font-size="9.5">admits to the frozen register</text>
+        <!-- promotion rule box -->
+        <rect class="zone" x="300" y="70" width="430" height="150" rx="10"/>
+        <text x="320" y="96" class="val" font-size="11">Promote the surrogate if and only if</text>
+        <g font-size="11">
+          <text x="330" y="122" class="val" fill="#1e3a6a">&bull; it reproduces the reference within tolerance</text>
+          <text x="330" y="146" class="val" fill="#1e3a6a">&bull; it covers held-out data at its nominal level</text>
+          <text x="330" y="170" class="val" fill="#1e3a6a">&bull; it sits inside the validated distribution</text>
+          <text x="330" y="194" class="val" fill="#1e3a6a">&bull; it clears the maturity floor</text>
+        </g>
+        <!-- simplex envelope -->
+        <rect class="zone" x="300" y="238" width="430" height="62" rx="10" fill="#f6efd9" stroke="var(--kfe-gold)"/>
+        <text x="320" y="262" class="val" font-size="11" fill="#8a5a12">At runtime: a Simplex envelope</text>
+        <text x="320" y="282" class="lbl" font-size="9.5">hands control to a formally verified baseline near the safety boundary</text>
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--plasma)"/>
+          </marker>
+        </defs>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ladder-cap"><b>Figure 2. The three-tier ladder and the promotion rule.</b> An open reference solver feeds a fast surrogate,
+    which feeds a formal acceptance gate. A surrogate number is admitted to the frozen register only when all four conditions hold at once:
+    reproduction within tolerance, nominal conformal coverage on held-out data, in-distribution validity, and a cleared maturity floor. Once
+    admitted, the surrogate runs behind a Simplex runtime-assurance envelope that hands control to a formally verified baseline near the safety
+    boundary, so the learned policy never bets plant safety on itself. <span class="chart-note">Alt text: a three-box vertical ladder from open
+    reference to fast surrogate to acceptance gate, beside a four-condition promotion rule and a runtime Simplex envelope.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The reference solvers and the catalog</h2>
+<p>The backbone&rsquo;s guarantees rest on the discretizations of the individual references. The core-turbulence reference, CGYRO, solves the
+  gyrokinetic-Maxwell system on an Eulerian grid, spectral in the binormal angle and finite-difference or spectral in the radial and parallel
+  coordinates; linear growth rates are read from the asymptotic slope of the field energy, converged in the poloidal, energy, pitch, and radial
+  resolutions, and the frozen linear case returns &gamma; = <strong>+0.3179</strong> and &omega; = <strong>&minus;0.2384</strong> and matches the
+  bundled benchmark case reg01 to the byte. The neutron-transport reference, OpenMC coupled through DAGMC to CAD-faithful geometry, solves the
+  steady linear Boltzmann transport equation by continuous-energy Monte Carlo on ENDF/B-VIII.0 data, with track-length estimators for the
+  tritium-production reaction rate; the frozen balance gives the 1.026 net breeding ratio, and the CAD-faithful chain independently reproduces
+  1.014 &plusmn; 0.004. The equilibrium reference, FreeGS, solves the free-boundary Grad-Shafranov equation on a 129 &times; 129 grid, verified
+  against the analytic Solov&rsquo;ev equilibrium, and reproduces the frozen anchors I<sub>p</sub> = 9.66 MA, &beta;<sub>N</sub> = 2.13, and
+  q<sub>95</sub> = 2.90. The materials reference, Quantum ESPRESSO, solves the Kohn-Sham equations self-consistently in a plane-wave
+  pseudopotential basis on 16-atom special quasi-random supercells, converging the divertor-alloy formation energy to +0.0147 eV/atom, reproduced
+  by a second independent density-functional-theory solver at +0.016 eV/atom.</p>
+<p>The fast engine is the KRONOS reduced-order toolkit, which solves the coupled 0-D and 1-D power, particle, and current balances that define the
+  anchors with a quasilinear confinement closure calibrated to the gyrokinetic reference. It reproduces all 19 frozen anchors, returning the
+  breeder gain, fusion power, and plasma current and the burner engineering gain, fusion power, and neutron power to the digits carried in the
+  ledger, values identical to the reference anchors it is gated against. The forward neural-operator surrogate is the planned control-latency
+  layer: where a physics-informed network solves one boundary-value problem, a neural operator learns the solution map of an entire equation
+  family and evaluates in microseconds online. Two architectures are used, a branch-and-trunk DeepONet and a spectral-domain Fourier neural
+  operator, and each is verified against the very reference it emulates, wrapped by the conformal interval, and fenced by the out-of-distribution
+  gate. It is admitted to the register only through the sharpened rule; until then its predictions serve exploration inside the digital twin,
+  never a frozen anchor.</p>
+<p>The backbone spans 47 named solvers across nine physics domains (Figure 1), dominated appropriately by the core-transport and neutron-transport
+  domains that carry the breeder physics case. A governing principle of the catalog is code coverage across physics families: counting the marquee
+  references together with the extended open-source toolchain, roughly twenty established community codes span every physics family, so that no
+  family rests on a bespoke in-house solver. Beyond the anchor-carrying references, this extended toolchain closes its own gates on the same
+  platform and under the same ledger. For example FESTIM returns a steady tritium permeation of <strong>5.2 &times; 10<sup>14</sup></strong> T
+  m<sup>&minus;2</sup> s<sup>&minus;1</sup>, about 0.6% of the incident flux and tungsten-diffusion-limited, and RustBCA sweeps the full
+  <strong>36-case</strong> D, T and He erosion matrix on the tungsten wall and the refractory wall alloy, finding sub-monolayer physical
+  sputtering per pulse at the design-point flux. The reduced-order engine is validated against this whole cross-family reference set, not against
+  a single privileged solver.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Methods: the GPU high-performance-computing campaign</h2>
+<p>All results in this paper were produced on a GPU high-performance-computing campaign, which runs the cataloged community reference codes
+  together with the in-house reduced-order and verification harness. The codes actually executed for the results reported here are CGYRO, the
+  gyrokinetic reference, run as a GPU-resident spectral and finite-difference solver on accelerators of the GPU fleet, with the linear reference
+  case reproduced byte-identically to its shipped benchmark; OpenMC with DAGMC, the neutron-transport reference, run as continuous-energy Monte
+  Carlo on ENDF/B-VIII.0 with history counts to 1.2 &times; 10<sup>8</sup> for the frozen 3-D balance and a CAD-faithful geometry chain for the
+  independent breeding-ratio check; Quantum ESPRESSO, the electronic-structure reference, run as GPU-accelerated plane-wave density-functional
+  theory on special quasi-random supercells with a second independent solver for the cross-check; FreeGS, the equilibrium reference, run on a
+  CPU node and verified against the analytic Solov&rsquo;ev solution; and the KRONOS toolkit verification harness, the reduced-order engine and
+  formal verification-and-validation driver that runs the method-of-manufactured-solutions, grid-convergence-index, Sobol, and maturity-model
+  protocols and stamps each gate into the provenance ledger.</p>
+<p>GPU acceleration matters at two points. First, it makes the references affordable enough to run at converged resolution, the growth-rate and
+  flux-map convergence studies for CGYRO and the hundred-million-history neutronics balance, so that the discretization and statistical terms of
+  the error budget are genuinely small rather than assumed small. Second, it makes the large-sample uncertainty study tractable, the
+  4 &times; 10<sup>4</sup> evaluations of the reduced-order engine, which is what lets the sensitivity term be quantified rather than guessed.
+  Reproducibility is engineered into the campaign: every run is executed from a pinned software environment, with fixed random-number seeds and
+  recorded stream partitions for the Monte-Carlo codes, and a cryptographic digest of every output bundle written into the hash-chained ledger.
+  Re-running a gate against a freshly built reference from source is the campaign&rsquo;s standard acceptance test, and the CGYRO byte-identical
+  reproduction is its strongest instance. The ledger is purely technical; no hardware model or vendor is named, and no cost information is attached
+  to any run.</p>
+
+<figure aria-labelledby="dag-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig5dag"
+         aria-label="The hash-chained provenance ledger. A genesis hash feeds a chain of per-gate records, each one binding the gate inputs, the code version, the run parameters, and an output digest, and each hash taking the previous head and the current record as input. Altering any record changes every chain head after it, which is the tamper-evidence property.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The hash-chained provenance ledger (one append-only entry per gate)</text>
+        <text x="20" y="44" class="lbl">each head takes the previous head and the current record; altering any record changes every head after it</text>
+        <!-- genesis -->
+        <rect class="zone" x="24" y="96" width="78" height="60" rx="8"/>
+        <text x="63" y="122" text-anchor="middle" class="val" font-size="10">genesis</text>
+        <text x="63" y="138" text-anchor="middle" class="lbl" font-size="9">h&#8320;</text>
+        <!-- three records -->
+        <g>
+          <!-- rec g-1 -->
+          <path d="M102 126 H140" class="mk" marker-end="url(#ar2)"/>
+          <rect class="node-ref" x="140" y="86" width="150" height="80" rx="8"/>
+          <text x="215" y="106" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">record g&minus;1</text>
+          <text x="215" y="123" text-anchor="middle" class="lbl" font-size="8.5">inputs · code · version</text>
+          <text x="215" y="137" text-anchor="middle" class="lbl" font-size="8.5">params · output digest</text>
+          <text x="215" y="156" text-anchor="middle" class="val" font-size="9" fill="#8a5a12">h&#7735;&#8331;&#8321;</text>
+          <!-- rec g -->
+          <path d="M290 126 H328" class="mk" marker-end="url(#ar2)"/>
+          <rect class="node-sur" x="328" y="86" width="150" height="80" rx="8"/>
+          <text x="403" y="106" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">record g</text>
+          <text x="403" y="123" text-anchor="middle" class="lbl" font-size="8.5">inputs · code · version</text>
+          <text x="403" y="137" text-anchor="middle" class="lbl" font-size="8.5">params · output digest</text>
+          <text x="403" y="156" text-anchor="middle" class="val" font-size="9" fill="#8a5a12">h&#7735; = H(h&#7735;&#8331;&#8321; &#8214; rec&#7735;)</text>
+          <!-- rec g+1 -->
+          <path d="M478 126 H516" class="mk" marker-end="url(#ar2)"/>
+          <rect class="node-gate" x="516" y="86" width="150" height="80" rx="8"/>
+          <text x="591" y="106" text-anchor="middle" class="val" font-size="10" fill="#8a5a12">record g+1</text>
+          <text x="591" y="123" text-anchor="middle" class="lbl" font-size="8.5">inputs · code · version</text>
+          <text x="591" y="137" text-anchor="middle" class="lbl" font-size="8.5">params · output digest</text>
+          <text x="591" y="156" text-anchor="middle" class="val" font-size="9" fill="#8a5a12">h&#7735;&#8330;&#8321;</text>
+          <path d="M666 126 H706" class="mk" marker-end="url(#ar2)"/>
+          <text x="724" y="130" class="lbl" font-size="10">head</text>
+        </g>
+        <text x="340" y="206" class="val" font-size="10.5" fill="var(--head)" textLength="412.0" lengthAdjust="spacingAndGlyphs">Tamper-evidence: alter any record and every head from that point changes, except with negligible probability.</text>
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--plasma)"/>
+          </marker>
+        </defs>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="dag-cap"><b>Figure 3. The hash-chained provenance ledger.</b> One append-only, tamper-evident entry per gate binds the inputs,
+    the code identity, the pinned version, the run parameters, and an output digest; each head is the hash of the previous head concatenated with
+    the current record. Re-running a gate under its recorded inputs either matches the recorded output digest (byte-reproducible) or lands within
+    tolerance of the recorded quantity (value-reproducible). <span class="chart-note">Alt text: a left-to-right chain from a genesis hash through
+    three per-gate records to a head, with the tamper-evidence property stated below.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Results: the worked cross-checks</h2>
+<p>Each solver is assigned a role, a pinned version, and a reference benchmark it must reproduce; the role, version, and reference-benchmark triple
+  for the solvers that carry the frozen anchors is the paper&rsquo;s central artifact, collected in Table 1. The worked cross-checks that
+  demonstrate the backbone are collected in Table 2. The verification-and-validation suite passes all 19 anchors across breeder and burner; the
+  reduced-order engine reproduces the same 19 independently; the CGYRO linear reference is byte-identical to reg01; the CAD-faithful neutronics
+  chain reproduces the net breeding ratio; and two density-functional-theory codes agree on the alloy formation energy. Independent agreement,
+  between codes, between methods, and, in the CGYRO case, to the bit, is the currency the backbone trades in.</p>
+
+<p class="rail small"><b>Table 1.</b> Role, version-pinning, and reference-benchmark provenance for the solvers that carry the frozen anchors.
+  Version is pinned by git commit, build environment, and data library in the ledger record (abbreviated here); the reference benchmark is the case
+  each solver must reproduce before its number is frozen.</p>
+<div class="tablewrap">
+<table class="data" aria-label="Role, version, and reference-benchmark provenance">
+  <thead><tr><th>Solver</th><th>Role</th><th>Version pin</th><th>Reference benchmark</th><th>Gate</th></tr></thead>
+  <tbody>
+    <tr><td>CGYRO</td><td>reference (gyrokinetics)</td><td>GACODE build, data-library-independent</td><td>shipped case reg01 (&gamma; = +0.3179), byte-identical</td><td>BR-L2-A18b</td></tr>
+    <tr><td>OpenMC</td><td>reference (neutron transport)</td><td>OpenMC + ENDF/B-VIII.0</td><td>analog balance; net TBR 1.026</td><td>BR-L1-A5</td></tr>
+    <tr><td>DAGMC / paramak</td><td>reference (CAD geometry)</td><td>DAGMC / h5m chain</td><td>(n,Xt) = 1.014 &plusmn; 0.004 vs recipe</td><td>BR-L2-A22</td></tr>
+    <tr><td>FreeGS</td><td>reference (equilibrium)</td><td>FreeGS 129 &times; 129</td><td>analytic Solov&rsquo;ev; I<sub>p</sub> = 9.66 MA</td><td>BR-L1-A12</td></tr>
+    <tr><td>Quantum ESPRESSO</td><td>reference (DFT)</td><td>pw.x, SQS 16-atom</td><td>2nd DFT solver, &Delta;E<sub>f</sub> to 0.002 eV/atom</td><td>BR-L2-A9</td></tr>
+    <tr><td>KRONOS toolkit</td><td>surrogate (0-D / 1-D)</td><td>pinned commit, verify harness</td><td>19 of 19 anchors reproduced</td><td>KX-L1-A10</td></tr>
+    <tr><td>V&amp;V harness</td><td>gate (MMS / GCI / Sobol / PCMM)</td><td>verify suite</td><td>19 of 19 anchors PASS</td><td>KX-L1-A6</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Figure 4 collects the headline cross-checks on a single agreement axis: every frozen number is reproduced by an independent path within
+  tolerance, with the CGYRO growth rate and the reduced-order anchors matching to the digits carried, the net breeding ratio agreeing across two
+  neutronics paths, and the near-zero formation energy compared on its proper absolute scale. In turbulence, the gyrokinetic reference confirms
+  the negative-triangularity heat-flux suppression at both scales: ion-scale heat flux falls from <strong>64.2</strong> at positive triangularity
+  to <strong>37.2</strong> at &delta; = &minus;0.30, and electron-scale heat flux from <strong>110.7</strong> to <strong>23.4</strong>, a 42 to
+  79% suppression that survives finite-pressure kinetic-electron runs and is reproduced by a second turbulence code in the companion
+  cross-validation.</p>
+
+<figure aria-labelledby="agree-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig4agree"
+         aria-label="Every headline number reproduced by an independent path, plotted as the ratio of the independent check to the reference value on an axis centred on one. The CGYRO growth rate and the four reduced-order anchors sit exactly on unity inside a tolerance band. The net tritium-breeding ratio sits just left of the band at 0.988, the ratio of 1.014 to 1.026. The near-zero divertor-alloy formation energy sits to the right of the band, with its ratio marked uninformative and its absolute agreement of 0.002 electron-volts per atom annotated.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Every headline number reproduced by an independent path</text>
+        <text x="20" y="44" class="lbl">ratio of the independent check to its reference value; unity is exact reproduction (band shows a 3% tolerance)</text>
+        <!-- band and unity: x maps 0.90..1.13 -> 300..720 ; unity 1.0 -> 300 + (0.10/0.23)*420 = 482.6 -->
+        <rect x="428" y="66" width="110" height="226" fill="#f1ecf6"/>
+        <line x1="483" y1="66" x2="483" y2="292" class="thr"/>
+        <text x="483" y="308" text-anchor="middle" class="lbl">1.00</text>
+        <text x="300" y="308" text-anchor="middle" class="lbl">0.90</text>
+        <text x="720" y="308" text-anchor="middle" class="lbl">1.13</text>
+        <!-- rows -->
+        <g font-size="10.5">
+          <!-- CGYRO ratio 1.000 -->
+          <text x="292" y="86" text-anchor="end" class="lbl">CGYRO &gamma; (reg01 rebuilt)</text>
+          <line x1="483" y1="82" x2="483" y2="82" class="ax"/>
+          <circle cx="483" cy="82" r="6" fill="var(--plasma)"/>
+          <!-- breeder Q -->
+          <text x="292" y="114" text-anchor="end" class="lbl">breeder gain Q</text>
+          <circle cx="483" cy="110" r="6" fill="#1e3a6a"/>
+          <!-- breeder P_fus -->
+          <text x="292" y="142" text-anchor="end" class="lbl">breeder P_fus</text>
+          <circle cx="483" cy="138" r="6" fill="#1e3a6a"/>
+          <!-- breeder I_p -->
+          <text x="292" y="170" text-anchor="end" class="lbl">breeder I_p</text>
+          <circle cx="483" cy="166" r="6" fill="#1e3a6a"/>
+          <!-- burner Q_E -->
+          <text x="292" y="198" text-anchor="end" class="lbl">burner Q_E</text>
+          <circle cx="483" cy="194" r="6" fill="#1e3a6a"/>
+          <!-- net TBR ratio 0.988 -> x = 300 + (0.988-0.90)/0.23*420 = 300+160.7=461 -->
+          <text x="292" y="226" text-anchor="end" class="lbl">net TBR (CAD vs recipe)</text>
+          <line x1="483" y1="222" x2="461" y2="222" stroke="#1e3a6a" stroke-width="1.4" opacity="0.5"/>
+          <circle cx="461" cy="222" r="6" fill="#1e3a6a"/>
+          <text x="452" y="217" text-anchor="end" class="val" font-size="9" fill="#1e3a6a">1.014 / 1.026</text>
+          <!-- DFT ratio 1.088 -> x = 300 + (1.088-0.90)/0.23*420 = 300+343.3=643 -->
+          <text x="292" y="254" text-anchor="end" class="lbl">divertor-alloy formation energy</text>
+          <line x1="483" y1="250" x2="643" y2="250" stroke="var(--kfe-gold)" stroke-width="1.4" opacity="0.6"/>
+          <circle cx="643" cy="250" r="6" fill="var(--plasma)"/>
+          <text x="636" y="245" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">absolute: 0.002 eV/atom</text>
+        </g>
+        <text x="300" y="286" class="val" font-size="9.5" fill="var(--head)" textLength="452.0" lengthAdjust="spacingAndGlyphs">unity = exact reproduction · the CGYRO growth rate and the reduced-order anchors match to the digits carried</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="agree-cap"><b>Figure 4. Every headline number reproduced by an independent path.</b> Each check is plotted as the ratio of the
+    independent value to the reference value, on an axis centred on unity with a 3% tolerance band. The CGYRO growth rate and the four
+    reduced-order anchors sit exactly on unity; the net breeding ratio sits just left of the band at 1.014/1.026; and the near-zero divertor-alloy
+    formation energy, for which a ratio metric is uninformative, is annotated with its absolute discrepancy of 0.002 eV/atom.
+    <span class="chart-note">Alt text: a horizontal agreement plot of independent-to-reference ratios, five on unity, one just left, and the
+    near-zero formation energy to the right annotated with its absolute agreement.</span></figcaption>
+</figure>
+
+<p class="rail small"><b>Table 2.</b> Worked reproducibility results underpinning the backbone. Sources are frozen gates in the de-risking register.</p>
+<div class="tablewrap">
+<table class="data" aria-label="Worked reproducibility results">
+  <thead><tr><th>Check</th><th>Result</th><th>Standard</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>formal V&amp;V suite</td><td>19 of 19 frozen anchors PASS (breeder + burner)</td><td>value-reproducible</td><td>KX-L1-A6</td></tr>
+    <tr><td>reduced-order engine</td><td>19 of 19 anchors reproduced independently</td><td>value-reproducible</td><td>KX-L1-A10</td></tr>
+    <tr><td>CGYRO linear reference</td><td>&gamma; = +0.3179, byte-identical to reg01</td><td>byte-reproducible</td><td>BR-L2-A18b</td></tr>
+    <tr><td>CAD-faithful neutronics</td><td>net TBR 1.014 &plusmn; 0.004 vs recipe 1.026</td><td>cross-code</td><td>BR-L2-A22</td></tr>
+    <tr><td>two-code DFT agreement</td><td>+0.0147 vs +0.016 eV/atom</td><td>cross-code</td><td>BR-L2-A9</td></tr>
+    <tr><td>two-method He swelling</td><td>rate theory agrees with kinetic Monte Carlo; sub-1% swell</td><td>cross-method</td><td>BR-L2-A26</td></tr>
+    <tr><td>tritium permeation (FESTIM)</td><td>5.2 &times; 10<sup>14</sup> T m<sup>&minus;2</sup> s<sup>&minus;1</sup>, tungsten-limited</td><td>closed-on-model</td><td>BR-L2-A25</td></tr>
+    <tr><td>PMI erosion (RustBCA)</td><td>36-case D/T/He matrix, sub-monolayer per pulse</td><td>closed-on-model</td><td>BR-L2-A27</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Table 3 lists a representative subset of the 19 frozen anchors that the reduced-order surrogate reproduces against its references. The values
+  are quoted to the digits carried in the ledger, and the reference and surrogate coincide, which is what makes the independent reproduction a
+  statement about numbers rather than about rounding.</p>
+
+<p class="rail small"><b>Table 3.</b> Frozen anchors reproduced by the reduced-order surrogate against its references (a representative subset of the
+  19 of 19). Values are quoted to the digits carried in the ledger; reference and surrogate coincide.</p>
+<div class="tablewrap">
+<table class="data" aria-label="Frozen anchors reproduced by the reduced-order surrogate">
+  <thead><tr><th>Machine</th><th>Anchor</th><th>Value</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>breeder</td><td>gain Q</td><td>3.0763264804593597</td><td>BR-L1-A1/A7</td></tr>
+    <tr><td>breeder</td><td>fusion power P<sub>fus</sub></td><td>85.04057711654414 MW</td><td>BR-L1-A1</td></tr>
+    <tr><td>breeder</td><td>plasma current I<sub>p</sub></td><td>9.65648253968254 MA</td><td>BR-L1-A1/A7</td></tr>
+    <tr><td>breeder</td><td>energy confinement &tau;<sub>E</sub></td><td>0.35776196030103585 s (H<sub>98</sub> = 1.0)</td><td>BR-L1-A4</td></tr>
+    <tr><td>breeder</td><td>normalized beta &beta;<sub>N</sub></td><td>2.13 (vs Troyon 3.5)</td><td>BR-L1-A12</td></tr>
+    <tr><td>breeder</td><td>net TBR</td><td>1.026</td><td>BR-L1-A5</td></tr>
+    <tr><td>burner</td><td>engineering gain Q<sub>E</sub></td><td>1.318120832690072</td><td>BU-L1-A1</td></tr>
+    <tr><td>burner</td><td>fusion power P<sub>fus</sub></td><td>4298.4993041163425 MW</td><td>BU-L1-A1</td></tr>
+    <tr><td>burner</td><td>neutron power P<sub>n</sub></td><td>233.9509435440827 MW (f<sub>n</sub> = 5.44%)</td><td>BU-L1-A1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Discussion: why byte-level and cross-code reproduction matter</h2>
+<p>Each demonstrated result reads well against the external literature. The Monte-Carlo standard-error law is the textbook N<sup>&minus;1/2</sup>
+  scaling; the frozen tally&rsquo;s &plusmn;0.004 error on the breeding rate at 10<sup>8</sup> histories is consistent with converged
+  fusion-neutronics practice, and the net breeding ratio closing above unity is in line with the breeding margins reported for compact high-field
+  concepts such as ARC. The solution- and code-verification instruments, Richardson extrapolation, the grid-convergence index, and the method of
+  manufactured solutions, are the procedures codified by Roache, Celik, and Salari and Knupp and endorsed in the ASME standard; the
+  backbone&rsquo;s contribution is to apply them uniformly and record the result as provenance. The negative-triangularity suppression confirmed by
+  the gyrokinetic reference is consistent with the improved-confinement, edge-localised-mode-free behaviour reviewed for negative triangularity,
+  and the two-code density-functional-theory agreement to 0.002 eV/atom sits inside the few-meV-per-atom spread typical of reproducible plane-wave
+  calculations across independent implementations, so the near-neutral formation energy is a genuine result and not a single-code artefact.</p>
+<p>Most computational claims in fusion are validated at the level of &ldquo;the numbers agree within error&rdquo;. The backbone deliberately
+  reaches for two stronger standards where they are attainable. Byte-identical reproduction of the CGYRO reference removes numerical
+  non-determinism from the audit entirely: an external reviewer who rebuilds the reference from source and reruns the shipped case obtains not
+  merely a compatible growth rate but the same output bits, which is the strongest possible evidence that the recorded number is the code&rsquo;s
+  number. Cross-code agreement, OpenMC against a CAD-faithful DAGMC chain for the breeding ratio, Quantum ESPRESSO against a second solver for the
+  formation energy, CGYRO against the quasilinear TGLF model for the turbulence suppression, removes single-implementation bias from the
+  model-form term. Provenance recorded as a hash chain makes both kinds of check re-runnable and tamper-evident. The three together are what let
+  the campaign claim that every headline number carries a traceable computational provenance and an independent check.</p>
+<p>The backbone is also the substrate on which the forward control program is built. The reduced-order engine that reproduces the anchors is the
+  same engine the four coupled digital twins run in the shadow-control architecture, and the maturity gate that admits a number to the register is
+  the same gate that binds runtime actuation authority to verified credibility. The distribution-free acceptance layer is what makes that
+  extension safe rather than merely fast: the forward neural operators inherit a per-query coverage guarantee and an out-of-distribution gate, so
+  their numbers are trusted only where they are demonstrably valid, and the Simplex envelope keeps a formally verified baseline underneath at all
+  times, so the learned policy never bets plant safety on itself. The same discipline maps cleanly onto the assurance standards the program is
+  drafted to, in which machine-learning outputs are advisory and clamp-gated rather than directly actuating: the hash-chained ledger is the
+  evidence base of a structured safety case, and the promotion rule is its admissibility criterion. Self-verification has a ceiling, so the top
+  rung of the ladder is external: a standing independent-replication and adversarial red-team program reruns the deposited methodology and probes
+  the models and the safety case.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Limitations, the honest gate, and conclusion</h2>
+<p>One honest gate is open. The neural-operator surrogate layer that will run each reference at control latency is validated code by code against
+  its reference on a staged schedule and is not yet fully closed: the corresponding gates are carried in the ledger as planned features rather than
+  executed runs. The results reported here rest on the reference codes and the frozen reduced-order engine, both already closed, so the forward
+  surrogates extend an established validation pattern rather than introduce an unproven one; but until each surrogate has cleared the sharpened
+  promotion rule, reproduction and attained conformal coverage and in-distribution validity and maturity floor, its number does not enter the
+  register, and at runtime it remains subordinate to the Simplex baseline. The conformal and out-of-distribution instruments themselves rest on an
+  exchangeability assumption between calibration and deployment; sustained plant drift is therefore monitored and triggers recalibration, and is a
+  reason the independent red-team program sits above self-verification. Separately, the near-neutral alloy formation energy is, by construction, a
+  borderline quantity: the two-code agreement is on the absolute scale (0.002 eV/atom), and a relative-error metric there is uninformative, as
+  Figure 4 makes explicit.</p>
+<p>The Kronos physics program is built on a code-by-code verification backbone: a catalog of <strong>47 solvers across nine domains</strong>, each
+  assigned a role (reference, surrogate, or gate), a pinned version, and a reference benchmark it must reproduce, bound together by an error
+  decomposition, standard solution- and code-verification instruments, a Sobol sensitivity apportionment, an area validation metric, and a
+  hash-chained, tamper-evident provenance ledger. A single promotion rule, reproduce the reference within tolerance and clear the maturity floor,
+  governs which numbers enter the frozen register. The backbone is demonstrated, not asserted: a <strong>19 of 19</strong> frozen-anchor pass
+  across breeder and burner, a byte-identical CGYRO gyrokinetic reference (&gamma; = +0.3179), a CAD-faithful neutronics chain reproducing the net
+  breeding ratio to <strong>1.014 &plusmn; 0.004</strong>, and two-code density-functional-theory agreement to <strong>0.002 eV/atom</strong>.
+  Every headline result in the campaign thus carries a traceable computational provenance and a reproducible reference behind it, which is the
+  standard a frozen-for-construction design should meet. No economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html">AI and Quantum Computing for Fusion</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a><span class="d">Cluster lead · AI &amp; quantum control · cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-104-verification-and-validation-47-code-provenance/verification-first-fusion-modeling-frozen-anchors-independent.html">Verification-First Fusion Modeling</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546948" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-107-admissible-operating-window-synthesis/lifetime-constrained-operating-window-synthesis-for-a-compact.html">Lifetime-Constrained Operating-Window Synthesis for a Compact Spherical-Tokama…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546951" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-108-red-team-of-the-binding-gates/red-teaming-the-frozen-design-point-current-drive-and-beta.html">Red-Teaming the Frozen Design Point</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546954" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-102-quantum-chemistry-beyond-dft-for-low-activation-fusion-/quantum-chemistry-beyond-dft-for-low-activation-fusion-alloys.html">Quantum Chemistry Beyond DFT for Low-Activation Fusion Alloys</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546944" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper&rsquo;s node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 250" role="img" aria-label="This paper, the code-by-code verification backbone, at the centre, linking to the verification-first provenance catalog companion, the de-risking register, the two-code cross-validation, the CAD-faithful neutronics, the global uncertainty quantification, the maturity-gated authority, and the digital twins.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="128" x2="180" y2="46"  stroke="var(--line)"/>
+        <line x1="180" y1="128" x2="64"  y2="86"  stroke="var(--line)"/>
+        <line x1="180" y1="128" x2="296" y2="86"  stroke="var(--line)"/>
+        <line x1="180" y1="128" x2="70"  y2="196" stroke="var(--line)"/>
+        <line x1="180" y1="128" x2="290" y2="196" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="36" r="18" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="18" class="lbl">provenance twin</text></g>
+          <g class="hubnode"><circle cx="58" cy="84" r="17" fill="var(--kfe-navy)"/><text x="40" y="68" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="302" cy="84" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="320" y="68" class="lbl">two-code</text></g>
+          <g class="hubnode"><circle cx="66" cy="196" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="66" y="224" class="lbl">global UQ</text></g>
+          <g class="hubnode"><circle cx="294" cy="196" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="294" y="224" class="lbl">authority</text></g>
+          <g class="hubnode"><circle cx="180" cy="132" r="25" fill="#f6efd9" stroke="var(--kfe-gold)" stroke-width="2"/><text x="180" y="143" font-size="8.5" fill="#1e3a6a">backbone</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the campaign&rsquo;s computational-credibility case:</b> the backbone layer that assigns every solver a role, a
+  pinned version, and a reference benchmark, and gives the mathematics that admits a number to the frozen register. Its gate serials resolve in
+  the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the frozen-anchor side of the same catalog is the verification-first provenance companion; the two-code
+  turbulence cross-check is <a href="../KFE-105-two-code-cross-validation-of-negative-triangularity-tur/two-code-cross-validation-of-negative-triangularity-turbulence.html"><i>Two-Code Cross-Validation of NT Turbulence Suppression</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546949" title="DOI">DOI</a>; the breeding-ratio neutronics chain is <a href="../KFE-032-cad-faithful-neutronics-for-a-compact-spherical-tokamak/cad-faithful-neutronics-for-a-compact-spherical-tokamak-breeder.html"><i>CAD-Faithful Neutronics (STEP-to-DAGMC)</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546830" title="DOI">DOI</a>; the sensitivity term is closed by the global uncertainty
+  study; the maturity gate is bound to control authority in <a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html"><i>Maturity-Gated Actuation Authority</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a>; and the reduced-order engine runs the shadow-control twins
+  (<a href="../KFE-080-four-coupled-digital-twins-for-a-compact-spherical-toka/four-coupled-digital-twins-for-a-compact-spherical-tokamak.html"><i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546907" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A6 · V&amp;V harness, 19/19 PASS</span>
+  <span class="gatechip">BR-L2-A18b · CGYRO byte-identical</span>
+  <span class="gatechip">BR-L2-A22 · CAD-faithful TBR</span>
+  <span class="gatechip">BR-L2-A9 · two-code DFT</span>
+  <span class="gatechip">KX-L1-A10 · reduced-order engine</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code family, <strong>KODEX</strong>,
+    is published openly and re-runs each anchor alongside the standard community codes. The gyrokinetic growth rate comes from CGYRO (GACODE); the
+    net breeding ratio from OpenMC coupled to CAD geometry through DAGMC on ENDF/B-VIII.0; the equilibrium anchors from the free-boundary
+    Grad-Shafranov solver FreeGS; the divertor-alloy formation energy from Quantum ESPRESSO with an independent second density-functional-theory
+    solver for the cross-check; and the frozen design-point anchor set from the KRONOS reduced-order toolkit, with its verification-and-validation
+    harness driving the method-of-manufactured-solutions, grid-convergence-index, Sobol, and maturity-model protocols and stamping each gate into
+    the hash-chained provenance ledger. The references are run at converged resolution, so the discretization and statistical terms of the error
+    budget are measured rather than assumed, and the CGYRO linear case reproduces its shipped benchmark byte-identically. The Monte-Carlo and
+    density-functional stages ran on a GPU high-performance-computing campaign; the equilibrium and harness stages were evaluated on an in-house
+    verification node, with no hardware model or vendor named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT · verify</span>
+    <span class="codechip">CGYRO · TGLF (GACODE)</span>
+    <span class="codechip">OpenMC · DAGMC</span>
+    <span class="codechip">FreeGS · FreeGSNKE</span>
+    <span class="codechip">Quantum ESPRESSO</span>
+    <span class="codechip">FESTIM · RustBCA</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546950">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546950">10.5281/zenodo.24546950</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-106_package/</code>: the frozen public anchors, the 47-solver catalog, the role/version/reference-benchmark provenance table, the
+    worked cross-checks, the Monte-Carlo convergence and cross-code agreement as data, the figure scripts, a reproduce notebook, and full
+    provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Byte-reproducible reference</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate serial, verified against the public
+    canon freeze before publication. Codes: KRONOS_TOOLKIT with its verification-and-validation harness (KODEX); CGYRO for the gyrokinetic growth
+    rate (BR-L2-A18b); OpenMC with DAGMC on ENDF/B-VIII.0 for the net breeding ratio (BR-L1-A5, BR-L2-A22); FreeGS free-boundary Grad-Shafranov for
+    the equilibrium anchors (BR-L1-A12); Quantum ESPRESSO with an independent second density-functional-theory solver for the divertor-alloy
+    formation energy (BR-L2-A9); and FESTIM and RustBCA for the extended-toolchain permeation and erosion checks (BR-L2-A25, BR-L2-A27). The
+    verification mathematics (error decomposition, Richardson extrapolation and the grid-convergence index with F<sub>s</sub> = 1.25, the
+    method of manufactured solutions, the Monte-Carlo standard-error law, the Sobol variance decomposition, the Minkowski-L1 area metric, and the
+    hash-chained provenance ledger) is applied uniformly, so each anchor carries a stated numerical error bar and an independent check. The
+    Monte-Carlo and density-functional stages ran on a GPU high-performance-computing campaign; the equilibrium and harness stages were evaluated
+    on an in-house verification node, with no hardware model or vendor named and no compute-cost figure reported. Full provenance, the v1 to v2
+    changelog, and the reproduction steps are in <code>KFE-106_package/KFE-106_PROVENANCE.md</code> and <code>KFE-106_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546950">10.5281/zenodo.24546950</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_99_2026,
+  author    = {Ford, P. I.},
+  title     = {{The Code-by-Code Verification Backbone: Role, Version, and
+               Reference-Benchmark Provenance for Every Solver in a
+               Multi-Product Fusion Design Campaign}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546950},
+  url       = {https://doi.org/10.5281/zenodo.24546950},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - The Code-by-Code Verification Backbone: Role, Version, and
+      Reference-Benchmark Provenance for Every Solver in a Multi-Product
+      Fusion Design Campaign
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546950
+UR  - https://doi.org/10.5281/zenodo.24546950
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "The Code-by-Code Verification Backbone: Role, Version, and
+  Reference-Benchmark Provenance for Every Solver in a Multi-Product
+  Fusion Design Campaign"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546950"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>Verification-First Fusion Modeling: Frozen Anchors, Independent-Library Gate Reproduction, and a Byte-for-Byte Computational-Provenance Catalog for a Breeder-and-Burner Design Register.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546948">10.5281/zenodo.24546948</a>.</li>
+  <li>P. I. Ford. <i>Two-Code Cross-Validation of Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Quasilinear TGLF Confirms Nonlinear CGYRO.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546949">10.5281/zenodo.24546949</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>CAD-Faithful Neutronics for a Compact Spherical-Tokamak Breeder: STEP-to-DAGMC Monte-Carlo Transport Reproducing the 3-D Net Tritium-Breeding Ratio.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546830">10.5281/zenodo.24546830</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Global Sensitivity and Uncertainty Quantification across the Breeder and Burner Design Planes: A 40,000-Sample Monte-Carlo Ranking of the Frozen Anchors.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546932">10.5281/zenodo.24546932</a>.</li>
+  <li>W. L. Oberkampf, C. J. Roy. <i>Verification and Validation in Scientific Computing.</i> Cambridge University Press (2010). DOI <a href="https://doi.org/10.1017/CBO9780511760396">10.1017/CBO9780511760396</a>.</li>
+  <li>American Society of Mechanical Engineers. <i>Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer.</i> ASME V&amp;V 20-2009 (2009).</li>
+  <li>K. Salari, P. Knupp. Code verification by the method of manufactured solutions. <i>Sandia National Laboratories</i> SAND2000-1444 (2000). DOI <a href="https://doi.org/10.2172/759450">10.2172/759450</a>.</li>
+  <li>P. J. Roache. Perspective: a method for uniform reporting of grid refinement studies. <i>J. Fluids Eng.</i> <b>116</b> 405 (1994). DOI <a href="https://doi.org/10.1115/1.2910291">10.1115/1.2910291</a>.</li>
+  <li>I. B. Celik, U. Ghia, P. J. Roache, C. J. Freitas, H. Coleman, P. E. Raad. Procedure for estimation and reporting of uncertainty due to discretization in CFD applications. <i>J. Fluids Eng.</i> <b>130</b> 078001 (2008). DOI <a href="https://doi.org/10.1115/1.2960953">10.1115/1.2960953</a>.</li>
+  <li>S. Ferson, W. L. Oberkampf, L. Ginzburg. Model validation and predictive capability for the thermal challenge problem. <i>Comput. Methods Appl. Mech. Engrg.</i> <b>197</b> 2408 (2008). DOI <a href="https://doi.org/10.1016/j.cma.2007.07.030">10.1016/j.cma.2007.07.030</a>.</li>
+  <li>I. M. Sobol. Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates. <i>Math. Comput. Simul.</i> <b>55</b> 271 (2001). DOI <a href="https://doi.org/10.1016/S0378-4754(00)00270-6">10.1016/S0378-4754(00)00270-6</a>.</li>
+  <li>A. Saltelli, P. Annoni, I. Azzini, F. Campolongo, M. Ratto, S. Tarantola. Variance based sensitivity analysis of model output. <i>Comput. Phys. Commun.</i> <b>181</b> 259 (2010). DOI <a href="https://doi.org/10.1016/j.cpc.2009.09.018">10.1016/j.cpc.2009.09.018</a>.</li>
+  <li>M. D. Wilkinson et al. The FAIR Guiding Principles for scientific data management and stewardship. <i>Sci. Data</i> <b>3</b> 160018 (2016). DOI <a href="https://doi.org/10.1038/sdata.2016.18">10.1038/sdata.2016.18</a>.</li>
+  <li>J. Candy, E. A. Belli, R. E. Waltz. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas. <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>G. M. Staebler, J. E. Kinsey, R. E. Waltz. A theory-based transport model with comprehensive physics. <i>Phys. Plasmas</i> <b>14</b> 055909 (2007). DOI <a href="https://doi.org/10.1063/1.2436852">10.1063/1.2436852</a>.</li>
+  <li>P. K. Romano, N. E. Horelik, B. R. Herman, A. G. Nelson, B. Forget, K. Smith. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>D. A. Brown et al. ENDF/B-VIII.0: the 8th major release of the nuclear reaction data library. <i>Nucl. Data Sheets</i> <b>148</b> 1 (2018). DOI <a href="https://doi.org/10.1016/j.nds.2018.02.001">10.1016/j.nds.2018.02.001</a>.</li>
+  <li>P. Giannozzi et al. QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials. <i>J. Phys.: Condens. Matter</i> <b>21</b> 395502 (2009). DOI <a href="https://doi.org/10.1088/0953-8984/21/39/395502">10.1088/0953-8984/21/39/395502</a>.</li>
+  <li>L. L. Lao, H. St. John, R. D. Stambaugh, A. G. Kellman, W. Pfeiffer. Reconstruction of current profile parameters and plasma shapes in tokamaks. <i>Nucl. Fusion</i> <b>25</b> 1611 (1985). DOI <a href="https://doi.org/10.1088/0029-5515/25/11/007">10.1088/0029-5515/25/11/007</a>.</li>
+  <li>L. Lu, P. Jin, G. Pang, Z. Zhang, G. E. Karniadakis. Learning nonlinear operators via DeepONet. <i>Nat. Mach. Intell.</i> <b>3</b> 218 (2021). DOI <a href="https://doi.org/10.1038/s42256-021-00302-5">10.1038/s42256-021-00302-5</a>.</li>
+  <li>Z. Li et al. Fourier Neural Operator for parametric partial differential equations. <i>Int. Conf. on Learning Representations (ICLR)</i> (2021). arXiv:2010.08895.</li>
+  <li>V. Vovk, A. Gammerman, G. Shafer. <i>Algorithmic Learning in a Random World.</i> Springer (2005). DOI <a href="https://doi.org/10.1007/b106715">10.1007/b106715</a>.</li>
+  <li>A. N. Angelopoulos, S. Bates. Conformal prediction: a gentle introduction. <i>Found. Trends Mach. Learn.</i> <b>16</b> 494 (2023). DOI <a href="https://doi.org/10.1561/2200000101">10.1561/2200000101</a>.</li>
+  <li>K. Lee, K. Lee, H. Lee, J. Shin. A simple unified framework for detecting out-of-distribution samples and adversarial attacks. <i>Advances in Neural Information Processing Systems (NeurIPS)</i> <b>31</b> 7167 (2018).</li>
+  <li>L. Sha. Using simplicity to control complexity. <i>IEEE Software</i> <b>18</b> 20 (2001). DOI <a href="https://doi.org/10.1109/MS.2001.936213">10.1109/MS.2001.936213</a>.</li>
+  <li>S. Bansal, M. Chen, S. Herbert, C. J. Tomlin. Hamilton-Jacobi reachability: a brief overview and recent advances. <i>IEEE Conf. on Decision and Control (CDC)</i> 2242 (2017). DOI <a href="https://doi.org/10.1109/CDC.2017.8263977">10.1109/CDC.2017.8263977</a>.</li>
+  <li>M. E. Austin et al. Achievement of reactor-relevant performance in negative-triangularity shape in the DIII-D tokamak. <i>Phys. Rev. Lett.</i> <b>122</b> 115001 (2019). DOI <a href="https://doi.org/10.1103/PhysRevLett.122.115001">10.1103/PhysRevLett.122.115001</a>.</li>
+  <li>B. N. Sorbom et al. ARC: a compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. <i>Fusion Eng. Des.</i> <b>100</b> 378 (2015). DOI <a href="https://doi.org/10.1016/j.fusengdes.2015.07.008">10.1016/j.fusengdes.2015.07.008</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546950">10.5281/zenodo.24546950</a></li>
+    <li><b>PDF:</b> <a href="the-code-by-code-verification-backbone-role-version-and.pdf">the-code-by-code-verification-backbone-role-version-and.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-106_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-106_package/KFE-106_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-106_package/scripts/KFE-106_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: The code-by-code backbone: 47 solvers across nine physics domains, with </td><td><code>KFE-106_catalog.csv</code></td><td><code>KFE-106_make_figures.py</code></td></tr>
+<tr><td>Figure 4: Every headline number reproduced by an independent path. Each check is plotted a</td><td><code>KFE-106_agreement.csv</code></td><td><code>KFE-106_make_figures.py</code></td></tr>
+<tr><td>Package figure: Statistical convergence of the neutronics reference: the standard error </td><td><code>KFE-106_mc_convergence.csv</code></td><td><code>KFE-106_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-104-verification-and-validation-47-code-provenance/verification-first-fusion-modeling-frozen-anchors-independent.html"><div class="t">Verification-First Fusion Modeling and the Provenance Catalog</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><div class="t">The Physics De-Risking Register</div><div class="ln">Evidence register</div></a>
+  <a class="rn-card" href="../KFE-095-global-sensitivity-and-uncertainty-quantification-acros/global-sensitivity-and-uncertainty-quantification-across-the.html"><div class="t">Global Sensitivity and Uncertainty Quantification</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546950</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.99</dd>
+    <dt>Title</dt><dd>The Code-by-Code Verification Backbone: Role, Version, and Reference-Benchmark Provenance for Every Solver in a Multi-Product Fusion Design Campaign</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546950</b> · supersedes 10.5281/zenodo.22645866</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-106_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). The Code-by-Code Verification Backbone: Role, Version, and Reference-Benchmark Provenance for Every Solver in a Multi-Product Fusion Design Campaign. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546950</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

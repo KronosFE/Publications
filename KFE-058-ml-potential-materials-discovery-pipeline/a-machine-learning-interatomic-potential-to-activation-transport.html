@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="eb697ba62f94fcac">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Machine-Learning Interatomic-Potential to Activation-Transport Pipeline for Low-Activation Fusion Alloy Discovery: CHGNet Screening, DFT Confirmation, and OpenMC/FISPACT Down-Selection, Kronos Fusion Energy</title>
+<meta name="description" content="Selecting a plasma-facing structural alloy for a fusion power plant is a search against two filters a human cannot apply by hand: thermodynamic stability and neutron activation. We demonstrate a three-stage GPU discovery pipeline that carries activation as a first-class filter from the first stage. A CHGNet machine-learning interatomic potential screens 3,162 candidate compositions to 2,853 single-phase body-centred-cubic survivors; plane-wave density-functional theory confirms the survivors and measures the surrogate error (0.1 to 0.3 eV/atom over-bound), re-basing a strongly negative ranking to a near-neutral, entropy-stabilized set from minus 0.015 to plus 0.021 eV/atom; and an OpenMC to FISPACT/ALARA activation calculation down-selects, so the clean W-Ta-V-Ti-Cr palette clears to a zero long-lived fraction by 100 years while dirty Nb/Zr/Mo references do not. The method is the contribution. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Machine-Learning Interatomic-Potential to Activation-Transport Pipeline for Low-Activation Fusion Alloy Discovery, Kronos Fusion Energy">
+<meta property="og:description" content="A three-stage GPU pipeline turns the intractable fusion plasma-facing-alloy search into an automated funnel from thousands of candidates to a qualified handful, with neutron activation enforced as a first-class filter co-equal with stability: CHGNet screen of 3,162 compositions, plane-wave DFT confirmation that measures the surrogate error and re-bases to near-neutral, and an OpenMC to FISPACT/ALARA activation down-select.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-058-ml-potential-materials-discovery-pipeline/KFE-058_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-058-ml-potential-materials-discovery-pipeline/a-machine-learning-interatomic-potential-to-activation-transport.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-058-ml-potential-materials-discovery-pipeline/KFE-058_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-058-ml-potential-materials-discovery-pipeline/a-machine-learning-interatomic-potential-to-activation-transport.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="A Machine-Learning Interatomic-Potential to Activation-Transport Pipeline for Low-Activation Fusion Alloy Discovery: CHGNet Screening, DFT Confirmation, and OpenMC/FISPACT Down-Selection">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546869">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-058-ml-potential-materials-discovery-pipeline/a-machine-learning-interatomic-potential-to-activation-transport.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Materials discovery pipeline; Machine-learning interatomic potential; CHGNet; Density-functional theory; Special quasi-random structures; Neutron activation; Activation transport; Low-activation materials; Refractory high-entropy alloy; Entropy stabilization; Waste classification; OpenMC; FISPACT; Compact spherical tokamak">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"A Machine-Learning Interatomic-Potential to Activation-Transport Pipeline for Low-Activation Fusion Alloy Discovery: CHGNet Screening, DFT Confirmation, and OpenMC/FISPACT Down-Selection",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546869",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bar-pos{fill:#1e3a6a}
+.svgfig .bar-free{fill:var(--kfe-gold)}
+.svgfig .bar-flag{fill:#2f7a44}
+.svgfig .bar-out{fill:#9b2f6e}
+.svgfig .clean{stroke:#2f7a44}
+.svgfig .dirty{stroke:#9b2f6e}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h6m4 0h1m2 0h7m-29 1h1m5 0h1m2 0h1m2 0h1m2 0h1m2 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h4m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m1 0h1m2 0h2m2 0h1m-20 1h1m1 0h5m2 0h3m1 0h1m1 0h3m2 0h1m1 0h5m-25 1h1m5 0h2m3 0h2m2 0h1m1 0h1m1 0h4m3 0h1m-28 1h2m2 0h3m7 0h4m1 0h1m1 0h1m-23 1h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-27 1h1m3 0h3m1 0h2m4 0h3m2 0h1m4 0h2m-24 1h2m3 0h5m5 0h2m2 0h1m1 0h1m3 0h1m-28 1h1m1 0h1m2 0h1m3 0h3m2 0h1m5 0h1m1 0h4m-27 1h3m4 0h2m2 0h2m2 0h2m2 0h4m4 0h1m-26 1h1m2 0h3m4 0h1m2 0h3m1 0h1m5 0h2m-27 1h2m1 0h2m4 0h1m1 0h1m1 0h1m3 0h3m1 0h4m1 0h1m1 0h1m-29 1h1m1 0h1m3 0h2m1 0h2m2 0h3m1 0h1m5 0h1m2 0h1m-27 1h1m2 0h2m2 0h2m2 0h1m1 0h1m4 0h1m3 0h2m3 0h1m-28 1h1m2 0h1m1 0h2m1 0h4m2 0h4m2 0h5m1 0h3m-21 1h2m7 0h4m3 0h5m-29 1h7m2 0h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h2m4 0h1m3 0h2m1 0h1m3 0h4m-29 1h1m1 0h3m1 0h1m1 0h6m1 0h2m4 0h7m-28 1h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h1m2 0h4m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · Materials-discovery pipeline</div>
+  <h1 class="cover-title">A Machine-Learning to Activation-Transport Discovery Pipeline</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.51</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546869</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · Materials-discovery pipeline</div>
+  <h1 class="title">A Machine-Learning to Activation-Transport Discovery Pipeline</h1>
+  <p class="claim">Choosing a plasma-facing structural alloy for a fusion power plant is a search through a combinatorial
+    composition space against two filters a human cannot apply by hand: thermodynamic stability and neutron activation.
+    <em>A refractory palette that is mechanically excellent but activates into a long-lived waste class is useless to a
+    plant, and discovering that only after the mechanical case is built wastes the search. This record demonstrates a three-stage pipeline that carries activation as a first-class filter, co-equal with stability, from the
+    first stage. A universal machine-learning interatomic potential (CHGNet) screens 3,162 candidate compositions to
+    2,853 single-phase body-centred-cubic survivors; plane-wave density-functional theory confirms them and measures
+    the surrogate error, which runs 0.1 to 0.3 eV/atom over-bound and swaps one stability ordering, re-basing a strongly
+    negative ranking to a near-neutral, entropy-stabilized set from minus 0.015 to plus 0.021 eV/atom; and an OpenMC to
+    FISPACT/ALARA activation calculation down-selects, so the clean W-Ta-V-Ti-Cr palette clears to a long-lived fraction
+    of zero by 100 years while dirty Nb/Zr/Mo references stay intermediate-level waste. The method is the reusable
+    contribution: a search that spends its DFT budget only on compositions the activation filter will accept.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · materials-discovery pipeline</span>
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Low-activation · clean palette</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.51</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546869</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645797</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the problem is that a fusion plasma-facing alloy must pass two filters in genuine tension, a stability filter that favours heavy cohesive refractory metals and an activation filter that favours light short-activating elements, and discovering an activation failure only after the mechanical case is built wastes the search; the funnel is a three-stage pipeline, a CHGNet machine-learning interatomic-potential screen of 3,162 compositions narrowing to 2,853 single-phase body-centred-cubic survivors, a plane-wave density-functional-theory confirm of order ten near-neutral leads that also measures the surrogate error, and an OpenMC to FISPACT and ALARA activation down-select to a qualified handful; and the pipeline is the reusable contribution, with activation enforced early, so the clean tungsten-tantalum-vanadium-titanium-chromium palette clears while dirty niobium-zirconium-molybdenum references are rejected on activation.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the problem -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PROBLEM · TWO FILTERS IN TENSION</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="26" text-anchor="middle" class="val" font-size="10.5">one alloy must pass both</text>
+          <rect x="16" y="38" width="204" height="34" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="52" text-anchor="middle" class="lbl" font-size="9">stability: a single-phase solid</text>
+          <text x="118" y="64" text-anchor="middle" class="lbl" font-size="9">solution (heavy, cohesive metals)</text>
+          <rect x="16" y="80" width="204" height="34" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="118" y="94" text-anchor="middle" class="lbl" font-size="9" fill="#9b2f6e">activation: a clearable waste class</text>
+          <text x="118" y="106" text-anchor="middle" class="lbl" font-size="9" fill="#9b2f6e">(light, short-activating elements)</text>
+          <line x1="16" y1="126" x2="220" y2="126" class="limline"/>
+          <text x="20" y="146" class="val" font-size="9.5" fill="#9b2f6e">the two pull opposite ways</text>
+          <text x="20" y="162" class="lbl" font-size="9">neither can be inferred from</text>
+          <text x="20" y="174" class="lbl" font-size="9">the other; both must be applied</text>
+          <text x="20" y="196" class="lbl" font-size="9">checking activation late</text>
+          <text x="20" y="206" class="lbl" font-size="9">wastes the DFT budget</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the funnel -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE FUNNEL · SCREEN, CONFIRM, DOWN-SELECT</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="24" width="200" height="24" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="40" text-anchor="middle" class="lbl" font-size="8.5">1 · CHGNet screen · 3,162 compositions</text>
+          <path d="M116 48 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="40" y="60" width="152" height="24" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="76" text-anchor="middle" class="lbl" font-size="8.5">2,853 single-phase BCC</text>
+          <path d="M116 84 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="52" y="96" width="128" height="30" rx="5" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="110" text-anchor="middle" class="lbl" font-size="8">2 · DFT confirm · order ten leads</text>
+          <text x="116" y="121" text-anchor="middle" class="lbl" font-size="7.5">measures the surrogate error</text>
+          <path d="M116 126 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="52" y="138" width="128" height="30" rx="5" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="116" y="152" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">3 · activation down-select</text>
+          <text x="116" y="163" text-anchor="middle" class="lbl" font-size="7.5" fill="#9b2f6e">OpenMC to FISPACT/ALARA</text>
+          <path d="M116 168 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="40" y="180" width="152" height="24" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="116" y="196" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">a qualified handful</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the pipeline -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE METHOD · ACTIVATION IS FIRST-CLASS</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="208" height="30" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="33" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">clean W-Ta-V-Ti-Cr palette</text>
+          <text x="120" y="45" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">clears · long-lived fraction 0</text>
+          <rect x="16" y="56" width="208" height="26" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="120" y="73" text-anchor="middle" class="lbl" font-size="9" fill="#9b2f6e">dirty Nb/Zr/Mo rejected (fraction 1)</text>
+          <text x="16" y="100" class="lbl" font-size="9">screen cost <tspan class="val" fill="#1e3a6a">~1000x</tspan> below DFT</text>
+          <text x="16" y="116" class="lbl" font-size="9">surrogate offset <tspan class="val" fill="#1e3a6a">0.1 to 0.3</tspan> eV/atom</text>
+          <text x="16" y="132" class="lbl" font-size="9">confirmed band <tspan class="val" fill="#2f6b43">-0.015 to +0.021</tspan></text>
+          <line x1="16" y1="144" x2="224" y2="144" class="limline"/>
+          <text x="16" y="162" class="lbl" font-size="8.5" fill="#8a6a1e">the reusable contribution is the method</text>
+          <rect x="16" y="170" width="208" height="32" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="120" y="184" text-anchor="middle" class="lbl" font-size="8">DFT budget spent only on alloys</text>
+          <text x="120" y="195" text-anchor="middle" class="lbl" font-size="8">the activation filter will accept</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The pipeline in three steps. A fusion plasma-facing alloy must pass
+    <b>two filters in genuine tension</b>: a stability filter favouring heavy cohesive refractory metals, and an
+    activation filter favouring light short-activating elements. The <b>funnel</b> applies both in order: a CHGNet
+    machine-learning interatomic-potential <b>screen</b> of 3,162 compositions keeps 2,853 single-phase body-centred-cubic
+    survivors; a plane-wave density-functional-theory <b>confirm</b> of order ten near-neutral leads also measures the
+    surrogate error; and an OpenMC to FISPACT/ALARA activation <b>down-select</b> qualifies a handful. The reusable
+    contribution is the <b>method</b>: activation is a first-class filter enforced early, so the clean
+    <b>W-Ta-V-Ti-Cr</b> palette clears while dirty Nb/Zr/Mo references are rejected on activation, and the DFT budget is
+    spent only on compositions the activation filter will accept.
+    <span class="chart-note">Alt text: a three-panel diagram, two opposing filters a single alloy must satisfy; a
+    narrowing funnel from 3,162 screened compositions to 2,853 single-phase survivors to about ten confirmed leads to a
+    qualified handful; and the method, with activation enforced early so a clean palette clears and a dirty palette is
+    rejected.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">Picking the metal for the inside of a fusion machine is really two problems at
+    once, and they fight each other. The metal has to hold together as one clean crystal rather than crumbling into
+    brittle lumps, which favours heavy, strongly bonded metals; and, after years of being hit by fusion neutrons, it has
+    to calm down to a harmless waste class within a human lifetime rather than staying radioactive for ages, which
+    favours light metals that settle quickly. The usual way to search is to find a mechanically good recipe first and
+    check the radioactivity at the end, but if the radioactivity turns out to be a problem you have wasted the whole
+    search. We built a funnel that checks both from the start. A fast machine-learning model ranks more than three
+    thousand candidate recipes in the time it would take to test one carefully, keeping the roughly two thousand eight
+    hundred that look like a single clean crystal. A slow, accurate quantum-mechanical calculation then re-checks the
+    survivors, and this step earns its keep: the fast model turns out to consistently over-estimate how tightly the
+    recipes bind, and even gets two of them in the wrong order, so the careful calculation corrects the picture, showing
+    the leads are held together not by a deep energy well but by the disorder of mixing several metals in near-equal
+    amounts. Finally a neutron-and-decay calculation throws out any recipe whose radioactivity is unacceptable, no
+    matter how good the mechanics. Recipes built from a clean set of metals, tungsten, tantalum, vanadium, titanium and
+    chromium, calm down to a clearable level within a century; recipes that include niobium, zirconium or molybdenum do
+    not, and are rejected. The thing we are publishing is not any one alloy, those are reported in companion papers, but
+    the funnel itself: a way of searching that never spends its expensive calculations on a recipe the radioactivity
+    test will later reject. The honest caution is stated plainly: the fast model's ranking has to be confirmed, not
+    trusted, and the final proof of any recipe is to make it and measure it, which this paper does not claim to have
+    done.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Breeder design point: plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / δ = <b>&minus;0.30</b> <span style="color:var(--muted)">(κ = 2.0)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Fusion power / gain Q <span style="color:var(--muted)">(14 MeV source normalization)</span></td><td><b>85.04 MW</b> / 3.076</td><td>BR-L1-A12</td></tr>
+      <tr><td>Stage 1 · machine-learning screen / single-phase BCC survivors</td><td><b>3162</b> compositions / <b>2853</b> survivors</td><td>BR-SX-01</td></tr>
+      <tr><td>Stage 1 · CHGNet role ranking (blanket / divertor / first wall / DEC)</td><td>&minus;0.393 / &minus;0.286 / &minus;0.231 / &minus;0.209 eV/atom</td><td>BR-L2-A8</td></tr>
+      <tr><td>Stage 2 · measured surrogate error (typical / blanket outlier)</td><td><b>0.1 to 0.3</b> / &minus;0.41 eV/atom over-bound</td><td>BR-L2-A9</td></tr>
+      <tr><td>Stage 2 · DFT-confirmed near-neutral band</td><td><b>&minus;0.015 to +0.021 eV/atom</b> <span style="color:var(--muted)">(flagship +0.003)</span></td><td>BR-L2-A35</td></tr>
+      <tr><td>Stage 2 · two-code cross-validation (QE / second solver)</td><td>+<b>0.0147</b> / +0.016 eV/atom <span style="color:var(--muted)">(agree 0.002)</span></td><td>BR-L2-A9</td></tr>
+      <tr><td>Entropy term at fabrication T ≈ 1800 K</td><td>T ΔS<sub>conf</sub> ≈ <b>0.25 eV/atom</b> <span style="color:var(--muted)">(dwarfs the enthalpies)</span></td><td>BR-L2-A35</td></tr>
+      <tr><td>Stage 3 · activation flux, bounding (total / above 10 MeV)</td><td><b>6.30&times;10<sup>16</sup></b> / 4.04&times;10<sup>15</sup> n·cm⁻²·s⁻¹ <span style="color:var(--muted)">(about 110&times; the design first-wall flux 5.63&times;10<sup>14</sup>, BR-L2-A23)</span></td><td>ENV-A2</td></tr>
+      <tr><td>Stage 3 · transport / inventory discretisation</td><td><b>175</b>-group VITAMIN-J / <b>315</b> inventory rows</td><td>ENV-A2</td></tr>
+      <tr><td>Stage 3 · clean palette / dirty reference (long-lived fraction)</td><td>clearable by <b>100 yr</b>, f<sub>LL</sub> <b>0.0</b> / stays ILW+, f<sub>LL</sub> 1.0</td><td>BR-L1-A10 · ENV-A2</td></tr>
+      <tr><td>Reproducibility seed / cross-section library</td><td>SQS seed <b>20260726</b> / ENDF/B-VIII.0</td><td>KX-L1-A4</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point and pipeline anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The two-filter problem for a fusion structural alloy</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Previous work: three literatures, one filter each</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations and the formal discovery problem</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Numerical formulation and the GPU pipeline</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Stage 1: the machine-learning screen</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The measured surrogate error</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Stage 2: DFT confirmation re-bases to near-neutral</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Stage 3: activation down-select and the joint acceptance region</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Discussion, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#offset-cap">The measured surrogate error</a></li>
+  <li><span class="fn">Figure 2</span><a href="#confirm-cap">The DFT-confirmed near-neutral set</a></li>
+  <li><span class="fn">Figure 3</span><a href="#act-cap">The activation down-select</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion of the pipeline with its frozen value and status. <b>Met</b> = holds
+  on the reproduced screen, electronic-structure and activation solves and their verification. <b>Honest finding</b> = a
+  real, named gate carried openly, not a completed production measurement.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Activation promoted to a first-class, first-stage filter
+      <small>The pipeline applies a stability filter and an activation filter in the right order, with activation enforced from the first stage rather than audited after the mechanical case is built; a thermodynamically sound alloy is still rejected if its palette activates, by construction (gate KX-L1-A4)</small></div>
+    <div class="band"><span class="val">two filters, applied in order</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Stage 1: the machine-learning screen reduces thousands to a ranked survivor set
+      <small>A universal CHGNet interatomic potential relaxes and ranks each candidate at near-DFT accuracy and roughly three orders of magnitude lower cost per relaxation; a single-phase body-centred-cubic acceptance test reduces 3,162 candidate compositions to 2,853 survivors, with the four primary leads bound from minus 0.393 to minus 0.209 eV/atom</small></div>
+    <div class="band"><span class="val">3162 → 2853 survivors</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The surrogate error is measured, not assumed
+      <small>Against DFT the CHGNet formation energies run 0.1 to 0.3 eV/atom over-bound and swap the first-wall/DEC stability order; the blanket lead is a flagged minus 0.41 eV/atom outlier, an Al-Ti intermetallic off the BCC manifold the proxy assumes. This is a concrete, measured value of the surrogate bound, and exactly why a strongly negative MLIP ranking cannot be a stability claim without DFT</small></div>
+    <div class="band"><span class="val">0.1 to 0.3 eV/atom over-bound</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Stage 2: DFT re-bases the leads to a near-neutral, entropy-stabilized set
+      <small>Full plane-wave DFT on the 16-atom SQS leads returns formation energies from +0.021 eV/atom (blanket) down to minus 0.015 eV/atom (tantalum-free DEC), all inside the acceptance band set by the configurational free energy; at a fabrication temperature of order 1800 K the entropy term T dS_conf is about 0.25 eV/atom, dwarfing every enthalpy, so each lead is a single-phase solid solution</small></div>
+    <div class="band"><span class="val">&minus;0.015 to +0.021 eV/atom</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two independent DFT solvers agree
+      <small>The central divertor-alloy formation energy is reproduced by Quantum ESPRESSO (+0.0147 eV/atom) and a second independent plane-wave code (+0.016 eV/atom), agreeing to 0.002 eV/atom at the third decimal; a tungsten BCC smoke test returns minus 12.76 eV/atom against the tracker reference. The agreement is what promotes the number from candidate to validated result</small></div>
+    <div class="band"><span class="val">+0.0147 / +0.016, agree 0.002</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Stage 3: the activation down-select separates clean from dirty by construction
+      <small>At a bounding activation flux of 6.30e16 n/cm2/s (about 110 times the design first-wall flux), the clean {W,Ta,V,Ti,Cr} palette follows an ILW+ to LLW to clearable trajectory with a long-lived fraction of 0.0 at every cooling time, and the full-chain ALARA classification keeps every component at or below Class C; dirty Nb/Zr/Mo references stay intermediate-level waste with a long-lived fraction of 1.0. The clearable endpoint is bought by the palette, enforced early</small></div>
+    <div class="band"><span class="val">clean clears, dirty rejected</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The stage-1 score is a hull proxy, so the DFT confirm stage is load-bearing
+      <small>The stage-1 stability score is a formation energy against elemental references only, a hull proxy rather than a true convex-hull test against competing binary and intermetallic phases, so it can misrank near-degenerate compositions and, for off-BCC chemistries such as the Al-rich blanket lead, mis-state the magnitude by up to about 0.4 eV/atom; this is exactly why the DFT confirm stage is load-bearing rather than optional, and the pipeline surfaces the error early where it can steer the search</small></div>
+    <div class="band"><span class="val">hull proxy; confirm load-bearing</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Full thermodynamic qualification and a three-dimensional activation map are open
+      <small>Full thermodynamic qualification requires a finite-temperature free-energy calculation against competing phases and, ultimately, experimental single-phase confirmation, carried in the materials companions; and the stage-3 activation model here is a single-spectrum, first-wall-flux inventory whose class boundaries would shift with the local spectrum, with the full three-dimensional rigorous-two-step shutdown-dose mapping carried in the neutronics companion. Neither caveat weakens the method, which surfaces both early rather than late</small></div>
+    <div class="band"><span class="val">finite-T + experiment; 3D R2S open</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The two-filter problem for a fusion structural alloy</h2>
+<p class="lead">A structural alloy for the first wall, divertor and direct-energy-converter (DEC) electrodes of a compact
+  spherical-tokamak breeder must satisfy two independent hard filters that are rarely satisfied together. It must be
+  <strong>thermodynamically viable</strong>, a single-phase solid solution, or at least a metastable one that does not
+  decompose in service; and it must be <strong>low-activation</strong>, so that after a plant lifetime under 14 MeV
+  neutron loading it decays to a manageable waste class within a human-relevant time rather than producing a long-lived,
+  high-level-waste tail. The design point that anchors this study is the Hyperion breeder (major radius
+  R<sub>0</sub> = <strong>1.20 m</strong>, aspect ratio 2.5, toroidal field B<sub>0</sub> = 8.0 T, elongation κ = 2.0,
+  negative triangularity δ = <strong>&minus;0.30</strong>, plasma current I<sub>p</sub> = <strong>9.66 MA</strong>, fusion
+  gain Q = <strong>3.076</strong>, fusion power P<sub>fus</sub> = <strong>85.04 MW</strong>, centrepost peak field
+  <strong>16.84 T</strong>), a strategic-materials machine whose value proposition rests on producing tritium, helium-3
+  and 14 MeV neutrons without a long-lived activation legacy.</p>
+
+<p>The composition space is enormous. A refractory high-entropy-alloy (RHEA) palette of five or more transition metals,
+  each varied over a realistic concentration range, generates more candidate compositions than any team can evaluate by
+  density-functional theory (DFT) directly; and for fusion each candidate must pass not only a stability test but an
+  activation test whose answer depends on the isotopic content of every element chosen. Searching that space by hand is
+  impossible, and searching it with DFT alone is intractable: a single variable-cell relaxation of a disordered
+  16-atom supercell is already a substantial calculation, and there are thousands of compositions to consider. What is
+  required is a method fast enough to screen thousands, accurate enough to be believed after confirmation, and strict
+  enough to make activation a filter rather than an afterthought. The two constraints are in genuine tension, because
+  the palette that minimises the activation penalty, light and short-activating elements, is not the palette that
+  minimises the stability penalty, refractory and cohesive elements, which is why both must be applied and neither can
+  be inferred from the other. Every quantitative claim traces to a frozen result in the Kronos Physics De-Risking
+  Register, with serial identifiers (for example KX-L1-A4, BR-L2-A9, ENV-A2) given inline so each number is auditable.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Previous work: three literatures, one filter each</h2>
+<p>Three literatures meet in this pipeline, and each treats only one filter. First, <strong>machine-learned interatomic
+  potentials</strong> (MLIPs) have made near-DFT energy and force evaluation available at a tiny fraction of the cost.
+  The idea of learning the potential-energy surface from a local atomic descriptor dates to the neural-network
+  potentials of Behler and Parrinello and the Gaussian-approximation potentials of Bartok and co-workers; the recent
+  generation of <em>universal</em> graph-network potentials, trained across the periodic table on large first-principles
+  databases, can relax an arbitrary crystal without a composition-specific fit. CHGNet, the charge-informed potential
+  used here, and its relatives M3GNet and MACE report formation-energy errors of a few tens of meV per atom on held-out
+  first-principles data, which is why they have become the default front end for high-throughput screening. Second,
+  <strong>high-throughput first-principles databases and workflows</strong>, the Materials Project, the Open Quantum
+  Materials Database, AFLOW and the pymatgen toolchain, provide the reference energies and the automation that make a
+  funnel possible, and machine learning is now routinely used to accelerate materials discovery. Third, the
+  <strong>fusion low-activation materials</strong> tradition has long recognised that the choice of alloying elements
+  sets the activation outcome: niobium, molybdenum, nickel and several others breed long-lived isotopes under a fusion
+  spectrum and are excluded from reduced-activation designs, while the refractory and high-entropy-alloy route offers
+  high melting points and radiation tolerance if the palette can be kept clean.</p>
+
+<p>Each of these literatures treats one filter: MLIP screening ranks by stability; activation studies classify a fixed
+  alloy after the fact. What is missing, and what a fusion plant actually needs, is a single pipeline that applies both
+  filters, in the right order, with activation promoted to a first-stage design constraint rather than a post-hoc audit,
+  and with the surrogate's error budget honestly measured against the DFT it approximates. This record contributes
+  exactly that: a formal statement of the discovery problem as constrained combinatorial optimisation and the governing
+  equations of each stage (&sect;3); the numerical formulation and the GPU pipeline that ran it (&sect;4); the results,
+  including the measured surrogate error, the DFT-confirmed near-neutral leads and the activation down-select
+  (&sect;5 to &sect;8); and one honest limitation, that the surrogate's elemental-reference hull is a proxy rather than
+  a true convex hull, so the DFT confirm stage is load-bearing, not optional (&sect;9). The alloy <em>results</em>, the
+  qualified leads and their full mechanical qualification, are reported in the companion low-activation-alloy records;
+  this record reports and validates the <em>method</em>.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations and the formal discovery problem</h2>
+<p>The pipeline evaluates one formal object, and each of its three stages is a specific model. The four questions are
+  posed here explicitly.</p>
+
+<p><strong>The discovery problem.</strong> Let a candidate alloy be a composition vector x = (x<sub>1</sub>, &hellip;,
+  x<sub>n</sub>) on the simplex over a fixed elemental palette {W, Ta, V, Ti, Cr, &hellip;}. The discovery task is to
+  return the subset of compositions that jointly satisfy a stability constraint and an activation constraint,
+  g<sub>stab</sub>(x) &le; 0 <em>and</em> g<sub>act</sub>(x) &le; 0, where g<sub>stab</sub> measures thermodynamic
+  viability (single-phase formation energy relative to competing states) and g<sub>act</sub> measures the activation
+  penalty (long-lived specific activity or waste class after a reference irradiation). Its difficulty is that
+  g<sub>stab</sub> requires a quantum-mechanical energy and g<sub>act</sub> requires a neutron-transport and
+  transmutation calculation, neither of which is cheap, and the two constraints pull opposite ways. This is the precise
+  sense in which the problem is a constrained combinatorial optimisation that neither filter alone can solve.</p>
+
+<p><strong>Stage 1: the machine-learned surrogate.</strong> The energy of a relaxed configuration is approximated by a
+  message-passing graph network that sums a local, charge-informed energy density over atomic environments,
+  E<sub>MLIP</sub> = Σ<sub>i</sub> ε(D<sub>i</sub>; θ), with learned weights θ and analytic forces from automatic
+  differentiation of the network. The surrogate is useful only inside a validated error band relative to the ground
+  truth, ‖E<sub>MLIP</sub> &minus; E<sub>DFT</sub>‖ &le; δ, and one of the results of this record is a
+  <em>measurement</em> of δ for our alloy family rather than an assumption of it (&sect;6). The stability score is the
+  formation energy per atom against elemental references, E<sub>f</sub> = (E<sub>alloy</sub> &minus; Σ<sub>i</sub>
+  x<sub>i</sub> E<sub>i</sub><sup>bulk</sup>) / N, and stage one applies the screening filter on this quantity together
+  with a single-phase BCC-lattice acceptance test.</p>
+
+<p><strong>Stage 2: the Kohn-Sham ground truth.</strong> The survivors are recomputed with plane-wave DFT. The
+  Kohn-Sham system replaces the interacting electron gas by non-interacting particles in an effective potential,
+  [&minus;(ℏ&sup2;/2m)∇&sup2; + V<sub>ext</sub> + V<sub>H</sub>[n] + V<sub>xc</sub>[n]] φ<sub>i</sub> =
+  ε<sub>i</sub> φ<sub>i</sub>, with the electron density and Hartree potential closing the self-consistent loop and the
+  exchange-correlation term treated in the generalised-gradient approximation of Perdew, Burke and Ernzerhof. The
+  confirmed formation energy is the same formation-energy expression evaluated with the converged DFT total energies,
+  and the stage-two filter accepts a near-neutral formation energy within a band set by the configurational free energy
+  below.</p>
+
+<p><strong>The entropy-stabilised stability criterion.</strong> A refractory high-entropy alloy need not have a negative
+  formation <em>enthalpy</em> to be a stable single phase; the configurational entropy of mixing can carry it. The
+  relevant object is the Gibbs free energy of mixing, ΔG<sub>mix</sub>(x, T) = ΔH<sub>mix</sub>(x) &minus; T
+  ΔS<sub>conf</sub>(x), with ΔS<sub>conf</sub> = &minus;k<sub>B</sub> Σ<sub>i</sub> x<sub>i</sub> ln x<sub>i</sub> and
+  ΔH<sub>mix</sub> ≈ E<sub>f</sub> at 0 K. For an equiatomic quinary, ΔS<sub>conf</sub> = k<sub>B</sub> ln 5 =
+  <strong>1.39&times;10⁻⁴ eV·atom⁻¹·K⁻¹</strong>, so at a representative fabrication temperature T ≈ 1800 K the entropic
+  term T ΔS<sub>conf</sub> ≈ <strong>0.25 eV/atom</strong>. This dwarfs the near-neutral formation enthalpies confirmed
+  in &sect;7 (+0.007 to +0.021 eV/atom), so ΔG<sub>mix</sub> &lt; 0 and the single-phase solid solution is
+  thermodynamically preferred. Equation this is the precise sense in which a near-neutral DFT formation energy is a
+  <em>pass</em>: it sets the acceptance band and identifies the design as entropy-stabilised rather than
+  enthalpy-stabilised.</p>
+
+<p><strong>Stage 3: activation transport and inventory.</strong> The activation filter couples a neutron-transport
+  calculation to a transmutation-decay inventory. The angular neutron flux satisfies the steady linear Boltzmann
+  transport equation, solved by Monte-Carlo transport (OpenMC) with the fixed 14 MeV source normalised to
+  P<sub>fus</sub> = 85.04 MW. The resulting multigroup flux drives the coupled Bateman transmutation-decay equations for
+  the nuclide inventory, integrated by a FISPACT/ALARA-class inventory solver, with decay constants, spectrum-averaged
+  transmutation cross-sections and the scalar flux. The activation penalty is read from the cooled inventory as the
+  specific activity and the regulatory waste-class index, the waste-disposal rating WDR(t) = Σ<sub>j</sub>
+  C<sub>j</sub>(t) / C<sub>j</sub><sup>limit</sup> (concentrations normalised to their class limits, here NRC 10CFR61),
+  with g<sub>act</sub> = WDR(t<sub>100</sub>) &minus; 1 at a 100-year cooling endpoint. A composition passes stage three
+  only if it is at or below the accepted waste class at 100 years with an acceptable decay heat. The palette itself is
+  the primary lever: excluding Nb, Zr, Mo, Hf and Al removes the dominant long-lived channels (Nb-94, Zr-93, Mo
+  isotopes) before any transport is run.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Numerical formulation and the GPU pipeline</h2>
+<p>Every interatomic-potential, electronic-structure and activation number in this record was produced on a
+  first-principles, multi-code compute programme whose results are deposited and reproducible under CC BY 4.0.
+  Reproducibility is built in: a fixed random seed (<strong>20260726</strong>) for every special-quasirandom-structure
+  (SQS) decoration, a fixed cross-section library (ENDF/B-VIII.0), and frozen anchors in the register mean the pipeline
+  is deterministic up to Monte-Carlo statistics. No result depends on wall-clock or cost figures, and none is reported;
+  the compute is described only by the codes run and the problem scale.</p>
+
+<p><strong>Configuration model and relaxation.</strong> Each disordered composition is represented by a 16-atom
+  body-centred-cubic 2&times;2&times;2 supercell with a seeded SQS decoration, so that the short-range order of the true
+  random solid solution is approximated in a finite cell. The same seed is used throughout so that the stage-1 and
+  stage-2 cells are identical and the surrogate error is measured on matched geometries. In stage one the cell is
+  relaxed on the MLIP potential-energy surface to a force and stress tolerance; in stage two the same cell is relaxed by
+  variable-cell BFGS on the DFT surface. Formation energies are taken relative to CHGNet-relaxed elemental references in
+  stage one and BCC elemental references in stage two, consistent within each stage.</p>
+
+<p><strong>Plane-wave DFT discretisation and convergence.</strong> The DFT calculations use plane-wave pseudopotential
+  theory (Quantum ESPRESSO pw.x) with the PBE functional, a Monkhorst-Pack k-mesh and variable-cell BFGS relaxation to
+  force and stress tolerances. Convergence is demonstrated by the divertor lead (BR-L2-A9): the variable-cell
+  relaxation converges in <strong>12 ionic steps</strong> to a total energy of &minus;8118.06554 Ry, a relaxation
+  energy of &minus;0.0205 eV/atom below the ideal-Vegard SQS starting geometry (&minus;8118.04145 Ry), and a formation
+  energy of <strong>+0.0156 eV/atom</strong> against BCC elemental references. Cross-validation against a second,
+  independent solver gives <strong>+0.0147</strong> and <strong>+0.016 eV/atom</strong>, agreement to the third decimal
+  place, and a tungsten BCC smoke test returns <strong>&minus;12.76 eV/atom</strong>, matching the tracker reference.
+  These are the numerical-fidelity checks that license the stage-2 formation energies.</p>
+
+<p><strong>Transport and inventory discretisation.</strong> The neutron-transport solution is obtained by Monte-Carlo
+  particle tracking (OpenMC) with ENDF/B-VIII.0 cross-sections, tallied on a <strong>175</strong>-group VITAMIN-J energy
+  structure at the first wall. The alloy inventory is evaluated at a bounding flux of
+  <strong>6.30&times;10<sup>16</sup> n·cm⁻²·s⁻¹</strong>, of which <strong>4.04&times;10<sup>15</sup> n·cm⁻²·s⁻¹</strong> lies above
+  10 MeV, about 110 times the design first-wall flux of 5.63&times;10<sup>14</sup> n·cm⁻²·s⁻¹ (1.07&times;10<sup>14</sup> above
+  10 MeV) that the 1.885 MW m⁻² wall load gives at 85.04 MW (BR-L2-A23). Activation scales with flux, so the waste classes
+  reported here bound the design case. The Bateman network is integrated over the
+  irradiation and cooling schedule by the inventory solver; the reported inventory spans <strong>315</strong> rows
+  across 20 nuclides per composition. The stage-3 model here is a single-spectrum, first-wall-flux inventory (its one
+  caveat, &sect;9); the full three-dimensional rigorous-two-step shutdown-dose mapping is carried in the neutronics
+  companions.</p>
+
+<p><strong>The three-stage division of labour.</strong> The heavy relaxations and cascades ran on a GPU
+  high-performance-computing campaign, with the reduced-order and inventory post-processing on an in-house verification
+  node; no hardware model or vendor is named, and no economic quantity enters the computation. The division of labour
+  follows the funnel. <em>Stage 1, CHGNet through pymatgen</em>: the universal potential evaluates energy and forces for
+  an N-atom cell in a single forward and backward pass, so thousands of candidate supercells are relaxed and ranked at a
+  cost per candidate roughly <strong>three orders of magnitude</strong> below a plane-wave relaxation, which is what
+  makes screening the full palette feasible. <em>Stage 2, Quantum ESPRESSO pw.x</em>: the confirmed subset (tens of
+  compositions) is relaxed by plane-wave DFT, each a self-consistent-field calculation of a 16-atom metallic supercell
+  with a dense k-mesh. <em>Stage 3, OpenMC to FISPACT/ALARA</em>: the Monte-Carlo transport is history-parallel and maps
+  naturally onto the campaign, and the inventory integration is a stiff-ODE post-process on the verification node.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Stage 1: the machine-learning screen</h2>
+<p>The universal-potential screen ranks all candidate leads bound relative to elemental references (BR-L2-A8). The four
+  primary leads relax to CHGNet formation energies of <strong>&minus;0.393 eV/atom</strong> (blanket
+  Al<sub>50</sub>Ti<sub>33</sub>Zr<sub>10</sub>Cr<sub>7</sub>), <strong>&minus;0.286</strong> (divertor
+  Ta<sub>32</sub>Re<sub>26</sub>W<sub>18</sub>Ti<sub>14</sub>V<sub>10</sub>), <strong>&minus;0.231</strong> (first wall
+  Ti<sub>47</sub>W<sub>25</sub>Fe<sub>20</sub>Cr<sub>8</sub>) and <strong>&minus;0.209</strong> (DEC electrode
+  W<sub>48</sub>Ti<sub>33</sub>Cr<sub>10</sub>Ta<sub>4</sub>V<sub>4</sub>); the tantalum- and rhenium-free A37 family
+  holds together at &minus;0.213, &minus;0.174 and &minus;0.126 eV/atom, so removing rhenium from the divertor lead
+  costs only about 0.11 eV/atom of binding. A single-phase BCC-lattice test reduces the broader
+  <strong>3162</strong>-composition screen to <strong>2853</strong> single-phase survivors (BR-SX-01). The MLIP thus
+  does exactly its job: it discards the unstable majority cheaply and hands a ranked, bounded candidate set to the
+  confirm stage, at a cost per candidate roughly three orders of magnitude below a plane-wave relaxation.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The measured surrogate error</h2>
+<p>The confirm stage is not a formality, and Figure 1 is the reason. Comparing the CHGNet formation energies of the four
+  screen families against their DFT values shows that the surrogate is systematically <strong>over-bound</strong>: every
+  point lies well below the parity line, with the MLIP predicting formation energies <strong>0.1 to 0.3 eV/atom</strong>
+  more negative than DFT. Worse for a ranking method, the surrogate swaps the first-wall/DEC stability ordering: CHGNet
+  places the first wall (&minus;0.231) below the DEC (&minus;0.209 eV/atom), whereas screen-grade DFT places the DEC
+  (&minus;0.028) below the first wall (+0.090 eV/atom). The offset is largest for the blanket lead
+  (<strong>&minus;0.41 eV/atom</strong>), which is Al-Ti intermetallic chemistry sitting off the BCC manifold the proxy
+  assumes, a flagged case rather than a random error. This is a concrete, measured value of the surrogate bound δ for
+  our alloy family, and it is exactly why a strongly negative MLIP ranking cannot be taken as a stability claim without
+  DFT.</p>
+
+<figure aria-labelledby="offset-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig1offset"
+         aria-label="A horizontal bar chart of the measured surrogate offset, CHGNet formation energy minus DFT formation energy, in electron-volts per atom, for four screen families. Every bar is negative, so the surrogate over-binds: the divertor at minus 0.30, the first wall at minus 0.32 and the DEC electrode at minus 0.18 in navy, and the blanket at minus 0.41 in plasma-pink, a flagged Al-Ti intermetallic outlier off the body-centred-cubic manifold. A shaded band marks the typical 0.1 to 0.3 over-binding range.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The surrogate runs over-bound against DFT</text>
+        <text x="20" y="44" class="lbl">measured offset E(CHGNet) &minus; E(DFT) by screen family (BR-L2-A9); linear axis in eV/atom</text>
+        <!-- plot: x(0)=640 ; 0.1 eV = 110 px ; x(v)=640+v*1100 (v negative -> left) -->
+        <!-- over-binding band -0.3..-0.1 : x(-0.3)=310 x(-0.1)=530 -->
+        <rect class="band" x="310" y="62" width="220" height="194" rx="3" opacity="0.7"/>
+        <text x="420" y="57" class="lbl" font-size="8.5" text-anchor="middle" fill="#2f6b43">typical over-binding band 0.1 to 0.3 eV/atom</text>
+        <line x1="640" y1="62" x2="640" y2="256" class="zero"/>
+        <text x="640" y="272" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <!-- x ticks -0.4,-0.3,-0.2,-0.1,0 : x=200,310,420,530,640 -->
+        <g class="lbl" text-anchor="middle" font-size="8.5">
+          <text x="200" y="272">&minus;0.4</text><text x="310" y="272">&minus;0.3</text>
+          <text x="420" y="272">&minus;0.2</text><text x="530" y="272">&minus;0.1</text>
+        </g>
+        <text x="420" y="290" text-anchor="middle" class="lbl">measured surrogate offset E(CHGNet) &minus; E(DFT) (eV / atom)</text>
+        <!-- rows: y centres 84,128,172,216 ; bar height 30 ; bars from x=640 leftward -->
+        <!-- divertor -0.30 : x=310 w=330 -->
+        <g class="barg" data-gate="BR-L2-A9" data-cond="Divertor Ta32Re26W18Ti14V10: CHGNet over-bound by 0.30 eV/atom against screen-grade DFT.">
+          <rect class="bar-pos" x="310" y="69" width="330" height="30" rx="2"/>
+          <text x="644" y="88" class="lbl" font-size="9">divertor</text>
+          <text x="302" y="88" text-anchor="end" class="val" font-size="9.5" fill="#1e3a6a">&minus;0.30</text>
+        </g>
+        <!-- first wall -0.32 : x=288 w=352 -->
+        <g class="barg" data-gate="BR-L2-A9" data-cond="First wall Ti47W25Fe20Cr8: CHGNet over-bound by 0.32 eV/atom; its order with the DEC is swapped between the two methods.">
+          <rect class="bar-pos" x="288" y="113" width="352" height="30" rx="2"/>
+          <text x="644" y="132" class="lbl" font-size="9">first wall</text>
+          <text x="280" y="132" text-anchor="end" class="val" font-size="9.5" fill="#1e3a6a">&minus;0.32</text>
+        </g>
+        <!-- DEC -0.18 : x=442 w=198 -->
+        <g class="barg" data-gate="BR-L2-A9" data-cond="DEC electrode W48Ti33Cr10Ta4V4: CHGNet over-bound by 0.18 eV/atom; DFT places the DEC below the first wall, reversing the screen order.">
+          <rect class="bar-pos" x="442" y="157" width="198" height="30" rx="2"/>
+          <text x="644" y="176" class="lbl" font-size="9">DEC electrode</text>
+          <text x="434" y="176" text-anchor="end" class="val" font-size="9.5" fill="#1e3a6a">&minus;0.18</text>
+        </g>
+        <!-- blanket -0.41 : x=189 w=451 (outlier, plasma) -->
+        <g class="barg" data-gate="BR-L2-A9" data-cond="Blanket Al50Ti33Zr10Cr7: CHGNet over-bound by 0.41 eV/atom; an Al-Ti intermetallic off the BCC manifold, a flagged case not a random error.">
+          <rect class="bar-out" x="189" y="201" width="451" height="30" rx="2"/>
+          <text x="644" y="220" class="lbl" font-size="9">blanket (outlier)</text>
+          <text x="181" y="220" text-anchor="end" class="val" font-size="9.5" fill="#9b2f6e">&minus;0.41</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="offset-cap"><b>Figure 1. The measured surrogate error.</b> Per-family offset E(CHGNet) &minus; E(DFT)
+    for the four screen leads (BR-L2-A9). Every point is negative, so the universal potential runs <b>over-bound</b>
+    against DFT, by a typical <b>0.1 to 0.3 eV/atom</b> (divertor &minus;0.30, first wall &minus;0.32, DEC electrode
+    &minus;0.18). The blanket lead is an Al-Ti intermetallic outlier off the BCC manifold the proxy assumes, at
+    <b>&minus;0.41 eV/atom</b>, a flagged case not a random error. The surrogate also swaps the first-wall/DEC order,
+    which is why a strongly negative MLIP ranking cannot be a stability claim without the DFT confirm stage. Hover a bar
+    for its composition and offset. Gate BR-L2-A9.
+    <span class="chart-note">Alt text: a horizontal bar chart of the measured surrogate offset in electron-volts per
+    atom for four screen families, all negative, divertor minus 0.30, first wall minus 0.32 and DEC electrode minus 0.18
+    in navy, and a blanket outlier at minus 0.41 in plasma-pink, with a shaded band marking the typical 0.1 to 0.3
+    over-binding range.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Stage 2: DFT confirmation re-bases to near-neutral</h2>
+<p>Full plane-wave DFT re-bases the strongly negative MLIP ranking to a near-neutral, entropy-stabilised set (Figure 2,
+  Table 1). The confirmed 16-atom-SQS formation energies span <strong>+0.021 eV/atom</strong> (blanket
+  Cr<sub>3</sub>Ta<sub>3</sub>Ti<sub>3</sub>V<sub>3</sub>W<sub>4</sub>), <strong>+0.0156</strong> (divertor
+  Cr<sub>1</sub>Ta<sub>5</sub>Ti<sub>3</sub>V<sub>3</sub>W<sub>4</sub>), <strong>+0.007</strong> (first wall
+  Cr<sub>1</sub>Ta<sub>4</sub>Ti<sub>5</sub>V<sub>3</sub>W<sub>3</sub>) and <strong>+0.003</strong> (WTaVTi equiatomic,
+  chromium-free), down to <strong>&minus;0.002</strong> (tantalum-free divertor and first-wall variants) and
+  <strong>&minus;0.015 eV/atom</strong> (tantalum-free DEC Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub>). All
+  are near-neutral within the acceptance band set by the configurational free energy; at a fabrication temperature of
+  order 1800 K the entropy term (about 0.25 eV/atom) exceeds every one of these formation enthalpies, so each lead is
+  predicted to form a single-phase solid solution. The removal of tantalum, notably, does not cost stability: the
+  tantalum-free A37 variants are as stable or slightly more stable than their tantalum-bearing parents, which is what
+  allows the tantalum- and rhenium-free family of the companion record.</p>
+
+<figure aria-labelledby="confirm-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig2confirm"
+         aria-label="A horizontal diverging bar chart of DFT-confirmed formation energy in electron-volts per atom for seven leads, all inside a shaded near-neutral acceptance band. The chromium-free WTaVTi equiatomic flagship is at plus 0.003 in green; the tantalum-bearing blanket at plus 0.021, divertor at plus 0.0156 and first wall at plus 0.007 in navy; and three tantalum-free members at minus 0.002, minus 0.002 and minus 0.015 in ochre.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">DFT re-bases the leads to a near-neutral set</text>
+        <text x="20" y="44" class="lbl">DFT-confirmed formation energy by composition (BR-L2-A35, A32, A34, A31, A37a-c); linear axis in eV/atom</text>
+        <!-- left label column ends at x=250 ; plot zero x(0)=430 ; scale 8000 px/unit ; x(v)=430+v*8000 -->
+        <rect class="band" x="256" y="62" width="444" height="248" rx="3" opacity="0.55"/>
+        <text x="694" y="57" class="lbl" font-size="8.5" text-anchor="end" fill="#2f6b43">near-neutral acceptance band |E&#8355;| &lt; 0.05 eV/atom</text>
+        <line x1="430" y1="62" x2="430" y2="310" class="zero"/>
+        <text x="430" y="326" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <!-- x ticks -0.01(350),0.01(510),0.02(590),0.03(670) -->
+        <g class="lbl" text-anchor="middle" font-size="8.5">
+          <text x="350" y="326">&minus;0.01</text>
+          <text x="510" y="326">0.01</text><text x="590" y="326">0.02</text><text x="670" y="326">0.03</text>
+        </g>
+        <text x="470" y="344" text-anchor="middle" class="lbl">DFT-confirmed formation energy (eV / atom)</text>
+        <!-- rows: label right-anchored at x=248 ; y centres 80,116,152,188,224,260,296 ; bar h 24 (y=centre-12) -->
+        <!-- blanket +0.021 navy : x 430..598 -->
+        <g class="barg" data-gate="BR-L2-A34" data-cond="Blanket Cr3Ta3Ti3V3W4: +0.021 eV/atom; the most positive confirmed enthalpy, still inside the entropy-stabilized band.">
+          <text x="248" y="84" text-anchor="end" class="lbl" font-size="9">blanket Cr&#8323;Ta&#8323;Ti&#8323;V&#8323;W&#8324;</text>
+          <rect class="bar-pos" x="430" y="68" width="168" height="24" rx="2"/>
+          <text x="602" y="84" class="val" font-size="9.5" fill="#1e3a6a">+0.021</text>
+        </g>
+        <!-- divertor +0.0156 navy : x 430..555 -->
+        <g class="barg" data-gate="BR-L2-A32" data-cond="Divertor Cr1Ta5Ti3V3W4: +0.0156 eV/atom; two-code cross-validated under BR-L2-A9.">
+          <text x="248" y="120" text-anchor="end" class="lbl" font-size="9">divertor Cr&#8321;Ta&#8325;Ti&#8323;V&#8323;W&#8324;</text>
+          <rect class="bar-pos" x="430" y="104" width="125" height="24" rx="2"/>
+          <text x="559" y="120" class="val" font-size="9.5" fill="#1e3a6a">+0.0156</text>
+        </g>
+        <!-- first wall +0.007 navy : x 430..486 -->
+        <g class="barg" data-gate="BR-L2-A31" data-cond="First wall Cr1Ta4Ti5V3W3: +0.007 eV/atom.">
+          <text x="248" y="156" text-anchor="end" class="lbl" font-size="9">first wall Cr&#8321;Ta&#8324;Ti&#8325;V&#8323;W&#8323;</text>
+          <rect class="bar-pos" x="430" y="140" width="56" height="24" rx="2"/>
+          <text x="490" y="156" class="val" font-size="9.5" fill="#1e3a6a">+0.007</text>
+        </g>
+        <!-- flagship +0.003 green : x 430..454 -->
+        <g class="barg" data-gate="BR-L2-A35" data-cond="WTaVTi equiatomic, chromium-free flagship: +0.003 eV/atom, near-neutral by design.">
+          <text x="248" y="192" text-anchor="end" class="val" font-size="9" fill="#2f6b43">flagship WTaVTi (Cr-free)</text>
+          <rect class="bar-flag" x="430" y="176" width="24" height="24" rx="2"/>
+          <text x="458" y="192" class="val" font-size="9.5" fill="#2f6b43">+0.003</text>
+        </g>
+        <!-- Ta-free divertor -0.002 ochre : x 414..430 -->
+        <g class="barg" data-gate="BR-L2-A37a" data-cond="Tantalum-free divertor Cr2Ti4V4W6: -0.002 eV/atom, enthalpy-stable.">
+          <text x="248" y="228" text-anchor="end" class="lbl" font-size="9">Ta-free div. Cr&#8322;Ti&#8324;V&#8324;W&#8326;</text>
+          <rect class="bar-free" x="414" y="212" width="16" height="24" rx="2"/>
+          <text x="410" y="228" text-anchor="end" class="val" font-size="9.5" fill="#8a6a1e">&minus;0.002</text>
+        </g>
+        <!-- Ta-free first wall -0.002 ochre : x 414..430 -->
+        <g class="barg" data-gate="BR-L2-A37b" data-cond="Tantalum-free first wall Cr1Ti7V4W4: -0.002 eV/atom, enthalpy-stable.">
+          <text x="248" y="264" text-anchor="end" class="lbl" font-size="9">Ta-free FW Cr&#8321;Ti&#8327;V&#8324;W&#8324;</text>
+          <rect class="bar-free" x="414" y="248" width="16" height="24" rx="2"/>
+          <text x="410" y="264" text-anchor="end" class="val" font-size="9.5" fill="#8a6a1e">&minus;0.002</text>
+        </g>
+        <!-- Ta-free DEC -0.015 ochre : x 310..430 -->
+        <g class="barg" data-gate="BR-L2-A37c" data-cond="Tantalum-free DEC electrode Cr2Ti5V1W8: -0.015 eV/atom; the most enthalpy-stable member.">
+          <text x="248" y="300" text-anchor="end" class="lbl" font-size="9">Ta-free DEC Cr&#8322;Ti&#8325;V&#8321;W&#8328;</text>
+          <rect class="bar-free" x="310" y="284" width="120" height="24" rx="2"/>
+          <text x="306" y="300" text-anchor="end" class="val" font-size="9.5" fill="#8a6a1e">&minus;0.015</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="confirm-cap"><b>Figure 2. The DFT-confirmed near-neutral set.</b> Formation energies of the seven
+    confirmed 16-atom-SQS leads (BR-L2-A35, A32, A34, A31, A37a-c), all inside the near-neutral acceptance band
+    <b>|E<sub>f</sub>| &lt; 0.05 eV/atom</b>. The chromium-free WTaVTi equiatomic flagship (green) sits at
+    <b>+0.003 eV/atom</b>; the tantalum-bearing members (navy) run +0.007 to +0.021, and the tantalum-free members
+    (ochre) are enthalpy-stable at &minus;0.002 to &minus;0.015. The DFT values identify the leads as entropy-stabilised
+    high-entropy alloys rather than the strongly enthalpy-bound phases the MLIP suggested. Hover a bar for its gate and
+    composition. Gates BR-L2-A35, A32, A34, A31, A37a-c.
+    <span class="chart-note">Alt text: a diverging bar chart of DFT-confirmed formation energy, seven leads within a
+    shaded near-neutral band, the WTaVTi equiatomic flagship at plus 0.003 in green, tantalum-bearing members at plus
+    0.007 to plus 0.021 in navy, and tantalum-free members at minus 0.002 to minus 0.015 in ochre.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The DFT-confirmed leads: role, composition, formation energy and register serial. All are near-neutral;
+  entropy stabilisation carries them to a single-phase free energy at fabrication temperature. The CHGNet proxy column
+  is the stage-1 ranking that the stage-2 DFT re-bases.</caption>
+<thead><tr><th>Role</th><th>Composition</th><th>CHGNet proxy (eV/at)</th><th>DFT E<sub>f</sub> (eV/at)</th><th>Serial</th></tr></thead>
+<tbody>
+  <tr><td>blanket</td><td>Cr<sub>3</sub>Ta<sub>3</sub>Ti<sub>3</sub>V<sub>3</sub>W<sub>4</sub></td><td>&minus;0.393*</td><td>+0.021</td><td>BR-L2-A34</td></tr>
+  <tr><td>divertor</td><td>Cr<sub>1</sub>Ta<sub>5</sub>Ti<sub>3</sub>V<sub>3</sub>W<sub>4</sub></td><td>&minus;0.286</td><td>+0.0156</td><td>BR-L2-A32 · A9</td></tr>
+  <tr><td>first wall</td><td>Cr<sub>1</sub>Ta<sub>4</sub>Ti<sub>5</sub>V<sub>3</sub>W<sub>3</sub></td><td>&minus;0.231</td><td>+0.007</td><td>BR-L2-A31</td></tr>
+  <tr><td>refractory (flagship)</td><td>WTaVTi equiatomic (Cr-free)</td><td>&minus;0.209</td><td>+0.003</td><td>BR-L2-A35</td></tr>
+  <tr><td>Ta-free divertor</td><td>Cr<sub>2</sub>Ti<sub>4</sub>V<sub>4</sub>W<sub>6</sub></td><td>&minus;0.213</td><td>&minus;0.002</td><td>BR-L2-A37a</td></tr>
+  <tr><td>Ta-free first wall</td><td>Cr<sub>1</sub>Ti<sub>7</sub>V<sub>4</sub>W<sub>4</sub></td><td>&minus;0.174</td><td>&minus;0.002</td><td>BR-L2-A37b</td></tr>
+  <tr><td>Ta-free DEC</td><td>Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub></td><td>&minus;0.126</td><td>&minus;0.015</td><td>BR-L2-A37c</td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:6px">*The blanket CHGNet proxy (&minus;0.393) is the Al-Ti intermetallic
+  outlier of &sect;6; the stage-1 role compositions and the confirmed BCC compositions differ because the screen ranks
+  across the full palette while the confirm stage reports the single-phase BCC leads. The point of the table is the
+  re-basing: a strongly negative proxy column becomes a near-neutral confirmed column.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Stage 3: activation down-select and the joint acceptance region</h2>
+<p>The confirmed-stable set is then filtered on activation (Figure 3; ENV-A2, BR-L1-A10). At the bounding
+  activation flux of <strong>6.30&times;10<sup>16</sup> n·cm⁻²·s⁻¹</strong>, all four qualified HEA candidates follow the same
+  trajectory: intermediate-level waste at 1 year cooling (total specific activity about 6&times;10<sup>14</sup>
+  Bq·kg⁻¹, decay heat 51 to 62 W·kg⁻¹), low-level waste at 10 years, and clearable at 100 years, with a long-lived
+  fraction of exactly <strong>0.0</strong> at every cooling time. The dominant one-year inventory is short and
+  medium-lived, W-181 (1.32&times;10<sup>15</sup>), Ta-182 (1.17&times;10<sup>15</sup>), W-185
+  (5.54&times;10<sup>14</sup>) and Sc-46 (6.97&times;10<sup>13</sup> Bq·kg⁻¹), so there is no long-lived tail. The
+  full-chain ALARA classification of the actual first-wall and blanket components (BR-L1-A10) confirms the outcome at
+  the plant level: every component is at or below NRC 10CFR61 Class C with no greater-than-Class-C material, the Class-C
+  index staying at or below 2.6&times;10⁻³ in both zones at all times. The contrast cases make the point: dirty
+  reference alloys containing Nb/Zr/Mo stay intermediate-level waste at both 10 and 100 years, with a long-lived
+  fraction that rises to <strong>1.0</strong> (Nb-94, Zr-93, Mo isotopes). The clearable endpoint is bought by the
+  palette choice, not by any post-processing.</p>
+
+<figure aria-labelledby="act-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 280" role="img" id="fig3act"
+         aria-label="A line chart of waste class against cooling time of 1, 10 and 100 years. A green clean-palette line descends from intermediate-level waste at 1 year through low-level waste at 10 years to clearable at 100 years, with a long-lived fraction of zero. Two overlapping plasma-pink dashed lines for the dirty niobium-zirconium-molybdenum references stay flat at intermediate-level waste, with a long-lived fraction of one.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The clean palette clears; the dirty palette does not</text>
+        <text x="20" y="44" class="lbl">NRC 10CFR61 waste class against cooling time at the bounding activation flux (ENV-A2); log time axis</text>
+        <!-- plot area x 170..700 (1,10,100 yr), y rows: ILW+ 78, LLW 134, very-low 190, clearable 238 -->
+        <line x1="170" y1="66" x2="170" y2="250" class="ax"/>
+        <line x1="170" y1="250" x2="710" y2="250" class="ax"/>
+        <!-- clearable band -->
+        <rect class="band" x="170" y="226" width="540" height="24" rx="2" opacity="0.7"/>
+        <!-- y labels -->
+        <g class="lbl" text-anchor="end" font-size="9">
+          <text x="162" y="81">intermediate+ (ILW+)</text>
+          <text x="162" y="137">low-level (LLW)</text>
+          <text x="162" y="193">very-low</text>
+          <text x="162" y="241">clearable</text>
+        </g>
+        <!-- x ticks 1yr(250),10yr(440),100yr(660) -->
+        <g class="lbl" text-anchor="middle" font-size="9">
+          <text x="250" y="266">1 yr</text><text x="440" y="266">10 yr</text><text x="660" y="266">100 yr</text>
+        </g>
+        <!-- dirty references (plasma, dashed) : flat at ILW+ y=78 -->
+        <g class="barg" data-gate="ENV-A2" data-cond="Dirty Nb/Zr/Mo references (WTaNbMoV, TiZrNbMoV): stay ILW+ at every cooling time; long-lived fraction 1.0 on the Nb-94/Zr-93/Mo tail.">
+          <polyline points="250,78 440,78 660,78" fill="none" class="dirty" stroke-width="2.4" stroke-dasharray="7 4"/>
+          <circle cx="250" cy="78" r="5" fill="#9b2f6e"/><circle cx="440" cy="78" r="5" fill="#9b2f6e"/><circle cx="660" cy="78" r="5" fill="#9b2f6e"/>
+          <text x="470" y="72" class="val" font-size="9" fill="#9b2f6e">dirty Nb/Zr/Mo · f&#8343;&#8343; 1.0</text>
+        </g>
+        <!-- clean palette (green) : ILW+ 78 -> LLW 134 -> clearable 238 -->
+        <g class="barg" data-gate="ENV-A2" data-cond="Clean {W,Ta,V,Ti,Cr} palette: ILW+ at 1 yr, LLW by 10 yr, clearable by 100 yr; long-lived fraction 0.0 at every cooling time.">
+          <polyline points="250,78 440,134 660,238" fill="none" class="clean" stroke-width="3" />
+          <circle cx="250" cy="78" r="6" fill="#2f7a44"/><circle cx="440" cy="134" r="6" fill="#2f7a44"/><circle cx="660" cy="238" r="6" fill="#2f7a44"/>
+          <text x="300" y="112" class="val" font-size="9" fill="#2f6b43">clean W-Ta-V-Ti-Cr · f&#8343;&#8343; 0.0</text>
+        </g>
+        <text x="250" y="243" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">clearable endpoint</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="act-cap"><b>Figure 3. The activation down-select.</b> Waste class against cooling time at the
+    bounding activation flux (ENV-A2). The clean <b>{W,Ta,V,Ti,Cr}</b> palette (green) follows an intermediate-level to low-level
+    to clearable trajectory with a long-lived fraction of <b>0.0</b> at every cooling time; the dirty Nb/Zr/Mo
+    references (plasma-pink, dashed, overlapping) stay intermediate-level waste with a long-lived fraction of
+    <b>1.0</b> on their Nb-94/Zr-93/Mo tail. The clearable endpoint is bought by the palette, enforced early by the
+    pipeline, not by any post-processing. Hover a line for its conditions. Gate ENV-A2.
+    <span class="chart-note">Alt text: a line chart of waste class against cooling time; a green clean-palette line
+    descends from intermediate-level waste to clearable while two overlapping plasma-pink dashed lines for dirty
+    references stay flat at intermediate-level waste.</span></figcaption>
+</figure>
+
+<p>Figure 3 places the whole result in the plane the pipeline actually selects on: DFT formation energy on
+  one axis, activation waste class on the other. The joint acceptance region, near-neutral formation energy
+  (|E<sub>f</sub>| &le; 0.05 eV/atom) <em>and</em> waste class at or below low-level waste, contains the qualified leads
+  and excludes the dirty references, which are thermodynamically comparable but activate into an intermediate-level
+  tail. This is the crux the pipeline exists to enforce: a thermodynamically sound alloy is still rejected if its
+  palette activates, and the rejection happens by construction rather than as an afterthought.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the pipeline gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="design point" data-value="85.04" data-basis="equilibrium" data-code="toolkit" data-serial="BR-L1-A12"><td>Breeder design point</td><td>9.66 MA · 8.0 T · 85.04 MW · Q 3.076</td><td>the machine the pipeline's alloys serve; 14 MeV source normalization</td><td>KRONOS_TOOLKIT</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="discovery pipeline" data-value="3" data-basis="screen + confirm + down-select" data-code="toolkit" data-serial="KX-L1-A4"><td>The three-stage discovery pipeline</td><td>screen → confirm → activation down-select; activation first-class</td><td>activation is a first-stage filter, co-equal with stability; seed 20260726</td><td>KRONOS_TOOLKIT</td><td>KX-L1-A4</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="mlip screen" data-value="3162" data-basis="chgnet + single-phase bcc" data-code="chgnet" data-serial="BR-SX-01"><td>Stage 1: MLIP composition screen</td><td>3,162 screened → 2,853 single-phase BCC survivors</td><td>CHGNet pre-ranks the combinatorial space at ~1000x below DFT cost</td><td>CHGNet / pymatgen</td><td>BR-SX-01</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="role ranking" data-value="-0.393" data-basis="formation-energy proxy" data-code="chgnet" data-serial="BR-L2-A8"><td>Stage 1: CHGNet role ranking</td><td>blanket &minus;0.393 · divertor &minus;0.286 · first wall &minus;0.231 · DEC &minus;0.209 eV/atom</td><td>all leads bound; Ta/Re-free A37 at &minus;0.213 / &minus;0.174 / &minus;0.126</td><td>CHGNet</td><td>BR-L2-A8</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="surrogate error" data-value="0.3" data-basis="ml vs dft offset" data-code="qe" data-serial="BR-L2-A9"><td>Stage 2: measured surrogate error</td><td>0.1 to 0.3 eV/atom over-bound; first-wall/DEC order swapped; blanket &minus;0.41 outlier</td><td>the measured value of the surrogate bound; the confirm stage is load-bearing</td><td>Quantum ESPRESSO</td><td>BR-L2-A9</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="dft confirmed flagship" data-value="0.003" data-basis="dft on sqs" data-code="qe" data-serial="BR-L2-A35"><td>Stage 2: DFT-confirmed flagship</td><td>WTaVTi equiatomic +0.003 eV/atom; band &minus;0.015 to +0.021; T dS ≈ 0.25</td><td>re-based to near-neutral, entropy-stabilized single-phase leads</td><td>Quantum ESPRESSO</td><td>BR-L2-A35</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="two-code cross-validation" data-value="0.002" data-basis="two independent solvers" data-code="qe" data-serial="BR-L2-A9"><td>Stage 2: two-code cross-validation</td><td>+0.0147 / +0.016 eV/atom, agree to 0.002; W smoke test &minus;12.76</td><td>divertor lead relaxes in 12 ionic steps; candidate promoted to result</td><td>two DFT solvers</td><td>BR-L2-A9</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="ta-free family" data-value="0.015" data-basis="ta-optional across roles" data-code="qe" data-serial="BR-L2-A37"><td>Stage 2: tantalum-free family</td><td>&minus;0.002 / &minus;0.002 / &minus;0.015 eV/atom (divertor, first wall, DEC)</td><td>removing tantalum does not cost stability; enthalpy-stable members</td><td>Quantum ESPRESSO</td><td>BR-L2-A37</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="activation down-select" data-value="100" data-basis="openmc + fispact/alara" data-code="openmc" data-serial="ENV-A2"><td>Stage 3: activation down-select</td><td>bounding flux 6.30e16 (4.04e15 &gt; 10 MeV) · 175-group · 315 rows; clean f<sub>LL</sub> 0.0, dirty 1.0</td><td>clean {W,Ta,V,Ti,Cr} clears; dirty Nb/Zr/Mo stays ILW+</td><td>OpenMC / FISPACT-ALARA</td><td>ENV-A2</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="plant activation classification" data-value="2.6e-3" data-basis="full-chain alara" data-code="openmc" data-serial="BR-L1-A10"><td>Stage 3: full-chain ALARA classification</td><td>Class C or below; Class-C index ≤ 2.6e-3; no greater-than-Class-C</td><td>every first-wall and blanket component clears at the plant level</td><td>OpenMC / ALARA</td><td>BR-L1-A10</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="hull proxy refinement" data-value="convex hull" data-basis="elemental-reference proxy" data-code="dft" data-serial="KX-L1-A4"><td>Convex-hull test (hull-proxy refinement)</td><td>a true convex hull vs competing binaries/intermetallics</td><td>the stage-1 score is an elemental-reference proxy; mis-states off-BCC magnitude by up to ~0.4 eV/atom</td><td>DFT hull</td><td>KX-L1-A4</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="finite-temperature qualification" data-value="free energy" data-basis="finite-T + experiment" data-code="dft" data-serial="BR-L2-A35"><td>Full thermodynamic qualification</td><td>finite-temperature free energy + experimental single-phase confirmation</td><td>carried in the materials companions; the honest open item</td><td>DFT + experiment</td><td>BR-L2-A35</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="three-dimensional activation" data-value="R2S" data-basis="single-spectrum caveat" data-code="openmc" data-serial="ENV-A2"><td>Three-dimensional activation map</td><td>full 3D rigorous-two-step shutdown-dose mapping</td><td>stage-3 is a single-spectrum first-wall inventory; the 3D map is the neutronics companion</td><td>OpenMC (R2S)</td><td>ENV-A2</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the open
+  refinements and the confirming experimental measurement, named openly in &sect;9.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Discussion, the honest gate, and conclusion</h2>
+<p><strong>The surrogate error against the MLIP literature.</strong> The universal potentials that front this pipeline
+  report formation-energy errors of a few tens of meV per atom on held-out first-principles data. Our measured surrogate
+  offset, 0.1 to 0.3 eV/atom, an order of magnitude larger, is not a contradiction but a statement about <em>what</em>
+  is being compared. The literature error is a like-for-like energy error against the same DFT protocol and the same
+  reference states; our offset is a formation energy computed against a hull <em>proxy</em> (elemental references only,
+  no competing binaries or intermetallics) on a disordered 16-atom cell, and it mixes a genuine over-binding of the
+  metallic solid solution with the failure of the BCC-lattice assumption for the Al-rich blanket composition. The
+  lesson is methodological and general: a universal MLIP used as a <em>ranking</em> front end inherits both its
+  training-set accuracy and the systematics of the proxy it is scored against, so its ordering must be confirmed, not
+  trusted, precisely the role stage two plays. When the confirmation is run, the qualitative screen conclusion (all
+  leads bound, divertor most stable, tantalum removable) survives, while the quantitative magnitude is corrected from
+  strongly negative to near-neutral. That the screen still points at the right region of composition space is the
+  argument for the funnel; that it mis-states the magnitude is the argument for the confirm stage.</p>
+
+<p><strong>The near-neutral result against the low-activation-materials literature.</strong> The DFT-confirmed leads
+  are near-neutral rather than strongly stable, and this is the honest and physically correct picture for a high-entropy
+  alloy: single-phase stability here is entropic, secured at fabrication temperature, not by a deep enthalpy well. This
+  places the Kronos leads squarely in the refractory and high-entropy-alloy tradition, where configurational entropy is
+  the stabilising agent and single-phase BCC solid solutions of refractory metals are the norm. On activation, the
+  result is consistent with the established reduced-activation design rules: the long-lived waste outcome is set by the
+  elemental palette, and excluding Nb, Zr, Mo and their long-lived activation products is what buys the clearable
+  endpoint. Our contrast cases quantify the rule directly, the identical alloy architecture with a dirty palette stays
+  intermediate-level waste at 100 years with a long-lived fraction of unity, while the clean palette clears, which is
+  the kind of controlled comparison that activation-ranking studies of fusion materials call for. The novelty is not
+  any single number but the placement of that number early in the search: the pipeline never spends its DFT budget on an
+  alloy the activation filter will later reject.</p>
+
+<p><strong>Relation to a beyond-DFT confirm stage.</strong> DFT itself is an approximation, and for the small formation
+  energies at issue here the exchange-correlation functional is a real source of uncertainty. The natural extension is a
+  higher-fidelity confirm stage, correlated quantum-chemistry or quantum-computed correlation energies for the same
+  compositions, which the companion quantum-chemistry record pursues on a resource-honest basis. Within the present
+  pipeline, the two-code agreement of &sect;4 (Quantum ESPRESSO +0.0147, second solver +0.016 eV/atom) bounds the
+  numerical spread, and the uncertainty-quantification companion places the alloy screen inside the broader design-plane
+  error budget. None of these change the pipeline's logic; they refine the ground truth stage two rests on.</p>
+
+<p><strong>The honest gate.</strong> One honest gate bounds the stability claim, and it is carried plainly. The stage-1
+  stability score is a formation energy against <em>elemental</em> references only, a hull proxy, not a true convex-hull
+  test against competing binary and intermetallic phases, so it can misrank near-degenerate compositions and, for
+  off-BCC chemistries such as the Al-rich blanket lead, mis-state the magnitude by up to about 0.4 eV/atom. This is
+  exactly why the DFT confirm stage is load-bearing rather than optional, and why the confirmed formation energies are
+  near-neutral: the honest current basis is that these leads are entropy-stabilised single-phase candidates within the
+  acceptance band, not deeply enthalpy-bound compounds. Two consequences follow. First, full thermodynamic qualification
+  requires a finite-temperature free-energy calculation against competing phases and, ultimately, experimental
+  single-phase confirmation, the open item carried in the materials companions. Second, the stage-3 activation model
+  here is a single-spectrum, first-wall-flux inventory; the class boundaries would shift with the local spectrum, and
+  the full three-dimensional rigorous-two-step calculation is carried in the neutronics companion. Neither caveat
+  weakens the method: the pipeline's value is that it surfaces both the surrogate error and the activation filter early,
+  where they can steer the search, rather than late, where they would only invalidate it.</p>
+
+<p>A three-stage GPU pipeline, a universal-MLIP screen, a plane-wave-DFT confirmation, and an OpenMC to FISPACT/ALARA
+  activation down-select, turns the intractable fusion plasma-facing-alloy search into an automated funnel from
+  thousands of candidates to a qualified handful, with neutron activation enforced as a first-class filter co-equal with
+  thermodynamic stability. The pipeline is validated end-to-end on the Kronos low-activation family: the MLIP screen
+  ranks all leads bound and reduces <strong>3162</strong> candidates to <strong>2853</strong> single-phase survivors;
+  the confirm stage measures a real surrogate error (<strong>0.1 to 0.3 eV/atom</strong> over-binding, with a
+  first-wall/DEC ordering swap) and re-bases the leads to a near-neutral, entropy-stabilised set
+  (<strong>&minus;0.015 to +0.021 eV/atom</strong>); and the activation down-select shows the clean
+  <strong>{W,Ta,V,Ti,Cr}</strong> palette clears to a zero long-lived fraction by 100 years while dirty Nb/Zr/Mo
+  references do not. The reusable contribution is the method: a search that spends its DFT budget only on compositions
+  the activation filter will accept, with the surrogate's error budget honestly measured rather than assumed. The
+  alloys the pipeline produced, and their full mechanical and irradiation qualification, are the subject of the
+  low-activation-alloy companions. No net-electricity claim is made for the breeder, and no economic analysis appears in
+  this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html">AI and Quantum Computing for Fusion</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a><span class="d">Cluster lead · AI &amp; quantum control · cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-057-tritium-permeation-barrier-coatings-for-a-compact-spher/tritium-permeation-barrier-coatings-for-a-compact-spherical.html">Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546868" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-063-ech-thermal-barrier-decoupling/ech-sustained-thermal-barrier-decoupling-in-the-d-3he-tandem.html">ECH-Sustained Thermal-Barrier Decoupling in the D–³He Tandem-Mirror Plug</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546874" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html">Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critic…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546914" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-086-out-of-distribution-detection-and-epistemic-gating-for-/out-of-distribution-detection-and-epistemic-gating-for.html">Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546916" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the machine-learning to activation-transport discovery pipeline at the centre, linking to the low-activation alloy family it produced, the radiation-tolerant flagship it down-selected, the tantalum-free family it confirmed, the de-risking register, and the activation and waste study.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">alloy family</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">flagship</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">Ta-free</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">activation</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">pipeline</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the low-activation-materials discovery case:</b> this record is the reusable discovery
+  method, a three-stage funnel that applies a stability filter and an activation filter in the right order. Its gate
+  serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>). The formation-energy family it produced is the first-principles
+  low-activation refractory-alloy study; the flagship it down-selected is the radiation-tolerant refractory
+  high-entropy alloy; the tantalum-free palette it confirmed is the tantalum- and rhenium-free family
+  (<a href="../KFE-055-a-tantalum-and-rhenium-free-low-activation-alloy-family/a-tantalum-and-rhenium-free-low-activation-alloy-family.html"><i>A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First Wall, Divertor and Direct-Energy-Converter Electrodes</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546866" title="DOI">DOI</a>); the higher-fidelity beyond-DFT confirm stage is the quantum-chemistry record (<a href="../KFE-102-quantum-chemistry-beyond-dft-for-low-activation-fusion-/quantum-chemistry-beyond-dft-for-low-activation-fusion-alloys.html"><i>Quantum Chemistry Beyond DFT for Low-Activation Fusion Alloys</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546944" title="DOI">DOI</a>); the design-plane
+  error budget it sits inside is the uncertainty-quantification study; and the full activation, waste-routing
+  and decommissioning case is <a href="../KFE-036-activation-waste-and-decommissioning/component-activation-waste-class-routing-and-decommissioning-of.html"><i>Component Activation, Waste-Class Routing and Decommissioning</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546836" title="DOI">DOI</a>. The machine whose hot surfaces these alloys serve is the breeder platform
+  (<a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><i>Hyperion as a Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A4 · the three-stage pipeline</span>
+  <span class="gatechip">BR-SX-01 · CHGNet screen 3162 → 2853</span>
+  <span class="gatechip">BR-L2-A8 · role ranking</span>
+  <span class="gatechip">BR-L2-A9 · surrogate error &amp; two-code</span>
+  <span class="gatechip">BR-L2-A35 / A37 · DFT-confirmed family</span>
+  <span class="gatechip">ENV-A2 / BR-L1-A10 · activation down-select</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The composition screen comes from the CHGNet universal machine-learning interatomic potential through pymatgen,
+    which pre-ranks the combinatorial refractory space at roughly three orders of magnitude below the cost of a
+    plane-wave relaxation. The formation energies come from plane-wave density-functional theory with Quantum ESPRESSO
+    (pw.x), variable-cell relaxation on special quasi-random structures generated by mcsqs with the PBE functional,
+    cross-validated against a second independent plane-wave solver to 0.002 eV/atom. The activation down-select couples
+    Monte-Carlo neutron transport in OpenMC with the fixed 14 MeV source to a FISPACT/ALARA-class transmutation-decay
+    inventory on the first-wall flux. The heavy relaxations ran on a GPU high-performance-computing campaign; the
+    reduced-order and inventory post-processing ran on an in-house verification node, with no hardware model or vendor
+    named and no economic quantity anywhere in the campaign.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">CHGNet / pymatgen (MLIP screen)</span>
+    <span class="codechip">Quantum ESPRESSO (DFT confirm)</span>
+    <span class="codechip">second plane-wave DFT (cross-check)</span>
+    <span class="codechip">mcsqs (SQS generation)</span>
+    <span class="codechip">OpenMC (neutron transport)</span>
+    <span class="codechip">FISPACT / ALARA (inventory)</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546869">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546869">10.5281/zenodo.24546869</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-058_package/</code>: the frozen public anchors, the CHGNet screen ranking, the measured surrogate
+    offset, the DFT-confirmed leads, and the activation trajectory as data, the figure scripts, a reproduce notebook,
+    and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point and pipeline anchors, each carrying its
+    gate serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), the CHGNet
+    machine-learning interatomic potential through pymatgen (stage-1 screen of 3,162 compositions to 2,853 single-phase
+    BCC survivors), Quantum ESPRESSO (pw.x) plane-wave DFT with the PBE functional and variable-cell relaxation on
+    special quasi-random structures from mcsqs (stage-2 confirm, flagship +0.003 eV/atom, divertor lead +0.0156 in 12
+    ionic steps, cross-validated against a second plane-wave solver to 0.002 eV/atom, tungsten smoke test &minus;12.76),
+    and OpenMC Monte-Carlo transport of the 14 MeV source normalized to 85.04 MW coupled to a FISPACT/ALARA-class
+    inventory on a 175-group bounding flux of 6.30e16 n/cm2/s (about 110 times the design first-wall flux) (stage-3 down-select, clean palette clearable at 100 yr
+    with a long-lived fraction of zero). A fixed SQS seed (20260726) and the ENDF/B-VIII.0 cross-section library make
+    the pipeline deterministic up to Monte-Carlo statistics. The heavy relaxations ran on a GPU high-performance-computing
+    campaign; the reduced-order and inventory layers ran on an in-house verification node, with no hardware model or
+    vendor named and no economic quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the
+    reproduction steps are in <code>KFE-058_package/KFE-058_PROVENANCE.md</code> and
+    <code>KFE-058_package/KFE-058_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546869">10.5281/zenodo.24546869</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_51_2026,
+  author    = {Ford, P. I.},
+  title     = {{A Machine-Learning Interatomic-Potential to
+               Activation-Transport Pipeline for Low-Activation Fusion
+               Alloy Discovery: CHGNet Screening, DFT Confirmation, and
+               OpenMC/FISPACT Down-Selection}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546869},
+  url       = {https://doi.org/10.5281/zenodo.24546869},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - A Machine-Learning Interatomic-Potential to Activation-Transport
+      Pipeline for Low-Activation Fusion Alloy Discovery: CHGNet
+      Screening, DFT Confirmation, and OpenMC/FISPACT Down-Selection
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546869
+UR  - https://doi.org/10.5281/zenodo.24546869
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "A Machine-Learning Interatomic-Potential to Activation-Transport
+  Pipeline for Low-Activation Fusion Alloy Discovery: CHGNet Screening,
+  DFT Confirmation, and OpenMC/FISPACT Down-Selection"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546869"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford. <i>First-Principles Near-Neutral Low-Activation Refractory Alloys for Fusion Plasma-Facing Components: Formation-Energy Screening and Entropy-Stabilized Alloy Design.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546862">10.5281/zenodo.24546862</a>.</li>
+  <li>P. I. Ford. <i>A Radiation-Tolerant Refractory High-Entropy Alloy for Fusion Plasma-Facing Components: Microstructural Stability and a Scalable Processing Route.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546865">10.5281/zenodo.24546865</a>.</li>
+  <li>P. I. Ford. <i>A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First Wall, Divertor and Direct-Energy-Converter Electrodes: A First-Principles Formation-Energy Study.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546866">10.5281/zenodo.24546866</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Quantum Chemistry Beyond DFT for Low-Activation Fusion Alloys: ADAPT-VQE Correlation Energies for Composition Screening with Fault-Tolerant Resource Estimates.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546944">10.5281/zenodo.24546944</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Global Sensitivity and Uncertainty Quantification across the Breeder and Burner Design Planes: A 40,000-Sample Monte-Carlo Ranking of the Frozen Anchors.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546932">10.5281/zenodo.24546932</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Component Activation, Waste-Class Routing, and Decommissioning of a Low-Activation Compact Spherical-Tokamak Breeder: No Long-Lived Activity Above Clearance-Relevant Levels.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546836">10.5281/zenodo.24546836</a>.</li>
+  <li>J. Behler and M. Parrinello. Generalized neural-network representation of high-dimensional potential-energy surfaces. <i>Phys. Rev. Lett.</i> <b>98</b> 146401 (2007). DOI <a href="https://doi.org/10.1103/PhysRevLett.98.146401">10.1103/PhysRevLett.98.146401</a>.</li>
+  <li>A. P. Bartok, M. C. Payne, R. Kondor and G. Csanyi. Gaussian approximation potentials: the accuracy of quantum mechanics, without the electrons. <i>Phys. Rev. Lett.</i> <b>104</b> 136403 (2010). DOI <a href="https://doi.org/10.1103/PhysRevLett.104.136403">10.1103/PhysRevLett.104.136403</a>.</li>
+  <li>B. Deng, P. Zhong, K. Jun, J. Riebesell, K. Han, C. J. Bartel and G. Ceder. CHGNet as a pretrained universal neural-network potential for charge-informed atomistic modelling. <i>Nat. Mach. Intell.</i> <b>5</b> 1031 (2023). DOI <a href="https://doi.org/10.1038/s42256-023-00716-3">10.1038/s42256-023-00716-3</a>.</li>
+  <li>I. Batatia, D. P. Kovacs, G. N. C. Simm, C. Ortner and G. Csanyi. MACE: higher-order equivariant message-passing neural networks for fast and accurate force fields. <i>Adv. Neural Inf. Process. Syst.</i> <b>35</b> (2022). DOI <a href="https://doi.org/10.48550/arXiv.2206.07697">10.48550/arXiv.2206.07697</a>.</li>
+  <li>A. Jain, S. P. Ong, G. Hautier et al. Commentary: the Materials Project, a materials genome approach to accelerating materials innovation. <i>APL Mater.</i> <b>1</b> 011002 (2013). DOI <a href="https://doi.org/10.1063/1.4812323">10.1063/1.4812323</a>.</li>
+  <li>S. Kirklin, J. E. Saal, B. Meredig et al. The Open Quantum Materials Database (OQMD): assessing the accuracy of DFT formation energies. <i>npj Comput. Mater.</i> <b>1</b> 15010 (2015). DOI <a href="https://doi.org/10.1038/npjcompumats.2015.10">10.1038/npjcompumats.2015.10</a>.</li>
+  <li>S. Curtarolo, G. L. W. Hart, M. B. Nardelli, N. Mingo, S. Sanvito and O. Levy. The high-throughput highway to computational materials design. <i>Nat. Mater.</i> <b>12</b> 191 (2013). DOI <a href="https://doi.org/10.1038/nmat3568">10.1038/nmat3568</a>.</li>
+  <li>S. P. Ong, W. D. Richards, A. Jain et al. Python Materials Genomics (pymatgen): a robust, open-source Python library for materials analysis. <i>Comput. Mater. Sci.</i> <b>68</b> 314 (2013). DOI <a href="https://doi.org/10.1016/j.commatsci.2012.10.028">10.1016/j.commatsci.2012.10.028</a>.</li>
+  <li>K. T. Butler, D. W. Davies, H. Cartwright, O. Isayev and A. Walsh. Machine learning for molecular and materials science. <i>Nature</i> <b>559</b> 547 (2018). DOI <a href="https://doi.org/10.1038/s41586-018-0337-2">10.1038/s41586-018-0337-2</a>.</li>
+  <li>A. Merchant, S. Batzner, S. S. Schoenholz, M. Aykol, G. Cheon and E. D. Cubuk. Scaling deep learning for materials discovery. <i>Nature</i> <b>624</b> 80 (2023). DOI <a href="https://doi.org/10.1038/s41586-023-06735-9">10.1038/s41586-023-06735-9</a>.</li>
+  <li>P. Hohenberg and W. Kohn. Inhomogeneous electron gas. <i>Phys. Rev.</i> <b>136</b> B864 (1964). DOI <a href="https://doi.org/10.1103/PhysRev.136.B864">10.1103/PhysRev.136.B864</a>.</li>
+  <li>W. Kohn and L. J. Sham. Self-consistent equations including exchange and correlation effects. <i>Phys. Rev.</i> <b>140</b> A1133 (1965). DOI <a href="https://doi.org/10.1103/PhysRev.140.A1133">10.1103/PhysRev.140.A1133</a>.</li>
+  <li>J. P. Perdew, K. Burke and M. Ernzerhof. Generalized gradient approximation made simple. <i>Phys. Rev. Lett.</i> <b>77</b> 3865 (1996). DOI <a href="https://doi.org/10.1103/PhysRevLett.77.3865">10.1103/PhysRevLett.77.3865</a>.</li>
+  <li>P. Giannozzi, S. Baroni, N. Bonini et al. QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials. <i>J. Phys.: Condens. Matter</i> <b>21</b> 395502 (2009). DOI <a href="https://doi.org/10.1088/0953-8984/21/39/395502">10.1088/0953-8984/21/39/395502</a>.</li>
+  <li>H. J. Monkhorst and J. D. Pack. Special points for Brillouin-zone integrations. <i>Phys. Rev. B</i> <b>13</b> 5188 (1976). DOI <a href="https://doi.org/10.1103/PhysRevB.13.5188">10.1103/PhysRevB.13.5188</a>.</li>
+  <li>A. Zunger, S-H. Wei, L. G. Ferreira and J. E. Bernard. Special quasirandom structures. <i>Phys. Rev. Lett.</i> <b>65</b> 353 (1990). DOI <a href="https://doi.org/10.1103/PhysRevLett.65.353">10.1103/PhysRevLett.65.353</a>.</li>
+  <li>A. van de Walle, P. Tiwary, M. de Jong et al. Efficient stochastic generation of special quasirandom structures. <i>Calphad</i> <b>42</b> 13 (2013). DOI <a href="https://doi.org/10.1016/j.calphad.2013.06.006">10.1016/j.calphad.2013.06.006</a>.</li>
+  <li>J-W. Yeh, S-K. Chen, S-J. Lin et al. Nanostructured high-entropy alloys with multiple principal elements. <i>Adv. Eng. Mater.</i> <b>6</b> 299 (2004). DOI <a href="https://doi.org/10.1002/adem.200300567">10.1002/adem.200300567</a>.</li>
+  <li>O. N. Senkov, G. B. Wilks, D. B. Miracle, C. P. Chuang and P. K. Liaw. Refractory high-entropy alloys. <i>Intermetallics</i> <b>18</b> 1758 (2010). DOI <a href="https://doi.org/10.1016/j.intermet.2010.05.014">10.1016/j.intermet.2010.05.014</a>.</li>
+  <li>E. P. George, D. Raabe and R. O. Ritchie. High-entropy alloys. <i>Nat. Rev. Mater.</i> <b>4</b> 515 (2019). DOI <a href="https://doi.org/10.1038/s41578-019-0121-4">10.1038/s41578-019-0121-4</a>.</li>
+  <li>E. E. Bloom. The challenge of developing structural materials for fusion power systems. <i>J. Nucl. Mater.</i> <b>258-263</b> 7 (1998). DOI <a href="https://doi.org/10.1016/S0022-3115(98)00352-3">10.1016/S0022-3115(98)00352-3</a>.</li>
+  <li>S. J. Zinkle and G. S. Was. Materials challenges in nuclear energy. <i>Acta Mater.</i> <b>61</b> 735 (2013). DOI <a href="https://doi.org/10.1016/j.actamat.2012.11.004">10.1016/j.actamat.2012.11.004</a>.</li>
+  <li>S. J. Zinkle and L. L. Snead. Designing radiation resistance in materials for fusion energy. <i>Annu. Rev. Mater. Res.</i> <b>44</b> 241 (2014). DOI <a href="https://doi.org/10.1146/annurev-matsci-070813-113627">10.1146/annurev-matsci-070813-113627</a>.</li>
+  <li>P. K. Romano, N. E. Horelik, B. R. Herman, A. G. Nelson, B. Forget and K. Smith. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>J-C. Sublet, J. W. Eastwood, J. G. Morgan, M. R. Gilbert, M. Fleming and W. Arter. FISPACT-II: an advanced simulation system for activation, transmutation and material modelling. <i>Nucl. Data Sheets</i> <b>139</b> 77 (2017). DOI <a href="https://doi.org/10.1016/j.nds.2017.01.002">10.1016/j.nds.2017.01.002</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546869">10.5281/zenodo.24546869</a></li>
+    <li><b>PDF:</b> <a href="a-machine-learning-interatomic-potential-to-activation-transport.pdf">a-machine-learning-interatomic-potential-to-activation-transport.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-058_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-058_package/KFE-058_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-058_package/scripts/KFE-058_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: The measured surrogate error (BR-L2-A9)</td><td><code>KFE-058_surrogate_offset.csv</code></td><td><code>KFE-058_make_figures.py</code></td></tr>
+<tr><td>Figure 2: Stage 2: DFT confirmation re-bases the leads to near-neutral (BR-L2-A35,</td><td><code>KFE-058_dft_confirmed.csv</code></td><td><code>KFE-058_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Stage 3: the activation down-select (ENV-A2)</td><td><code>KFE-058_activation.csv</code></td><td><code>KFE-058_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-053-low-activation-alloys/first-principles-near-neutral-low-activation-refractory-alloys.html"><div class="t">First-Principles Low-Activation Refractory Alloys</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-054-a-radiation-tolerant-refractory-high-entropy-alloy-for-/a-radiation-tolerant-refractory-high-entropy-alloy-for-fusion.html"><div class="t">A Radiation-Tolerant Refractory High-Entropy Alloy</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-036-activation-waste-and-decommissioning/component-activation-waste-class-routing-and-decommissioning-of.html"><div class="t">Activation, Waste Routing and Decommissioning</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546869</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.51</dd>
+    <dt>Title</dt><dd>A Machine-Learning to Activation-Transport Discovery Pipeline</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546869</b> · supersedes 10.5281/zenodo.22645797</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-058_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). A Machine-Learning to Activation-Transport Discovery Pipeline. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546869</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1offset","fig2confirm","fig3act"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

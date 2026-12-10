@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="cc3299ff9be4c05b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point, Kronos Fusion Energy</title>
+<meta name="description" content="A D–³He tandem mirror trades the closed field lines of a torus for an open, linear geometry whose engineering gain is set by the ambipolar potential a high-field plug can hold. A zero-dimensional power balance, closed by a Pastukhov-Fokker-Planck end-loss model, maps the design space of the Kronos burner. At the reference point the balance closes at engineering gain Q_E 1.318 and net +850.0 MWe, with only 5.44 percent of the 4298.5 MW fusion power carried by neutrons and a 248.75 keV ambipolar plug potential behind a 26.49 T plug coil. All 25 of 25 feasible samples clear Q_E &gt; 1 over 1.107 to 1.414; a 40,000-sample Monte-Carlo returns 1.317 with P(Q_E&gt;1)=1.0; global sensitivity ranks the plug density ratio first; and a WHAM benchmark validates the model in the unplugged regime, isolating the plug performance as the single experimental checkpoint. Burner (Aegis). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tandem-Mirror Design-Space Mapping for a D–³He Burner, Kronos Fusion Energy">
+<meta property="og:description" content="A 0-D power balance maps the Kronos D–³He tandem-mirror burner: net electric gain Q_E 1.318 at the reference point, all 25 of 25 samples clear net gain over 1.107 to 1.414, the plug density ratio ranked the leading driver, and a WHAM benchmark that isolates the high-field plug as the single experimental checkpoint.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-059-tandem-mirror-design-space-mapping-for-a-d-he-burner-0-/KFE-059_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-059-tandem-mirror-design-space-mapping-for-a-d-he-burner-0-/tandem-mirror-design-space-mapping-for-a-d-3he-burner-0-d-power.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-059-tandem-mirror-design-space-mapping-for-a-d-he-burner-0-/KFE-059_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-059-tandem-mirror-design-space-mapping-for-a-d-he-burner-0-/tandem-mirror-design-space-mapping-for-a-d-3he-burner-0-d-power.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546870">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-059-tandem-mirror-design-space-mapping-for-a-d-he-burner-0-/tandem-mirror-design-space-mapping-for-a-d-3he-burner-0-d-power.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Tandem mirror; Magnetic mirror; Pastukhov plug; Ambipolar potential; D-3He fuel cycle; Direct energy conversion; Net electric gain; Design-space mapping; Global sensitivity analysis; Uncertainty quantification; 0-D power balance; WHAM benchmark; Low-neutron fusion; Advanced fuel">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546870",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h1m1 0h3m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h4m1 0h2m3 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h2m5 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h1m1 0h2m2 0h1m3 0h1m-21 1h1m2 0h6m1 0h1m4 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-26 1h2m2 0h2m1 0h3m2 0h3m1 0h2m2 0h2m1 0h2m-27 1h1m2 0h1m1 0h3m2 0h2m1 0h3m1 0h1m3 0h2m2 0h1m-24 1h1m1 0h1m2 0h2m2 0h1m4 0h2m1 0h2m3 0h1m2 0h1m-29 1h2m2 0h1m1 0h2m4 0h4m3 0h1m2 0h2m4 0h1m-29 1h2m2 0h1m4 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h5m-29 1h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m-24 1h1m2 0h1m2 0h1m2 0h1m4 0h1m6 0h1m1 0h1m-27 1h3m1 0h1m1 0h1m1 0h3m1 0h3m2 0h2m2 0h1m1 0h1m-26 1h1m1 0h1m4 0h1m1 0h5m1 0h2m1 0h2m4 0h1m1 0h2m-28 1h7m3 0h1m1 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h2m1 0h3m8 0h2m2 0h6m1 0h2m-27 1h5m1 0h2m2 0h6m1 0h1m1 0h9m-20 1h2m4 0h7m3 0h2m-26 1h7m1 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m1 0h1m7 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m4 0h2m1 0h2m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m2 0h1m1 0h2m5 0h1m1 0h1m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror design space</div>
+  <h1 class="cover-title">Tandem-Mirror Design-Space Mapping for a D–³He Burner</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.52</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546870</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror design space</div>
+  <h1 class="title">Tandem-Mirror Design-Space Mapping for a D–³He Burner</h1>
+  <p class="claim">A D–³He tandem mirror trades the closed field lines of a torus for an open, linear geometry whose
+    engineering gain is set not by confinement time alone but by the ambipolar potential a high-field plug can hold.
+    <em>A zero-dimensional power balance, closed by a Pastukhov-Fokker-Planck end-loss model and solved on a verified
+    evaluator, maps the design space of the Kronos burner. At the reference point the balance closes at engineering gain
+    Q<sub>E</sub> = 1.318 and net +850.0 MWe, with only 5.44 percent of the 4298.5 MW fusion power carried by neutrons,
+    a 248.75 keV ambipolar plug potential sustained behind a 26.49 T plug coil, and the 14.68 MeV D–³He proton branch
+    recovered directly. Sampling the density-temperature plane gives a net-gain database in which all 25 of 25 feasible
+    samples clear Q<sub>E</sub> &gt; 1 over 1.107 to 1.414, with a 40,000-sample global Monte-Carlo returning 1.317 at
+    P(Q<sub>E</sub> &gt; 1) = 1.0. A global sensitivity analysis ranks the plug density ratio the leading driver; one
+    physics scales from a 55 m forward-base unit to a 440 m reference unit; and a benchmark against the Wisconsin HTS
+    Axisymmetric Mirror (WHAM) validates the model where a measurement exists and isolates the plug performance as the
+    single experimental checkpoint.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge burner">Burner · Aegis</span>
+    <span class="badge burner">D–³He tandem mirror · low-neutron</span>
+    <span class="badge cross">Net electric gain · Q<sub>E</sub> 1.318</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.52</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546870</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645911</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the machine is an open D–³He tandem mirror, a central cell at about 5.5 tesla between mirror throats at 17 tesla and a pair of high-field plug coils at 26.49 tesla, with hot electrons and sloshing ions building an ambipolar potential well that plugs the ends and the 14.68 mega-electron-volt protons direct-converted on the expander; the lever is the plug, which sets the potential depth logarithmically in the plug density ratio and the confinement exponentially in that potential through the Pastukhov factor, so the plug density ratio is the leading sensitivity driver; and the result is net electric gain Q_E 1.318 at the reference point, all 25 of 25 samples clearing Q_E greater than one from 1.107 to 1.414, with one open experimental checkpoint, the plugged-branch plug performance that a WHAM-class experiment settles.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the machine -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE MACHINE · OPEN TANDEM MIRROR</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- axis line -->
+          <line x1="16" y1="70" x2="220" y2="70" stroke="#9aa6b6" stroke-width="1"/>
+          <!-- central cell -->
+          <rect x="74" y="56" width="88" height="28" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="73" text-anchor="middle" class="lbl" font-size="8">central cell ~5.5 T</text>
+          <!-- throats -->
+          <rect x="58" y="58" width="12" height="24" rx="2" fill="#cdd8ea" stroke="#1e3a6a"/>
+          <rect x="166" y="58" width="12" height="24" rx="2" fill="#cdd8ea" stroke="#1e3a6a"/>
+          <text x="64" y="48" text-anchor="middle" class="lbl" font-size="7">17 T</text>
+          <text x="172" y="48" text-anchor="middle" class="lbl" font-size="7">17 T</text>
+          <!-- plug coils -->
+          <circle cx="40" cy="70" r="9" fill="#fdeef7" stroke="var(--plasma)"/>
+          <circle cx="196" cy="70" r="9" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="40" y="96" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">26.49 T</text>
+          <text x="196" y="96" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">plug</text>
+          <!-- expander DEC -->
+          <path d="M16 70 L4 58 M16 70 L4 82" stroke="var(--kfe-gold)" stroke-width="1.4" fill="none"/>
+          <path d="M220 70 L232 58 M220 70 L232 82" stroke="var(--kfe-gold)" stroke-width="1.4" fill="none"/>
+          <!-- potential well -->
+          <text x="118" y="120" text-anchor="middle" class="lbl" font-size="8.5">ambipolar potential well</text>
+          <path d="M24 150 L64 150 Q74 150 80 134 L92 134 Q104 134 112 150 L124 150 Q132 150 140 134 L152 134 Q162 134 170 150 L212 150" fill="none" stroke="#1e3a6a" stroke-width="1.6"/>
+          <text x="118" y="168" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">e&#966;&#7522;/T&#7522; = ln(n_plug/n_c) &#8776; 2.764</text>
+          <line x1="16" y1="180" x2="220" y2="180" class="limline"/>
+          <text x="20" y="198" class="lbl" font-size="8">D–³He protons (14.68 MeV) direct-</text>
+          <text x="20" y="208" class="lbl" font-size="8">converted on the expander field lines</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the lever -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE LEVER · THE PLUG SETS THE GAIN</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="22" width="200" height="30" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="36" text-anchor="middle" class="lbl" font-size="8.5">plug density ratio n_plug/n_c = 16</text>
+          <text x="116" y="47" text-anchor="middle" class="lbl" font-size="7.5">a high-field no-insulation REBCO plug</text>
+          <path d="M116 52 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="30" y="64" width="172" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="80" text-anchor="middle" class="lbl" font-size="8" textLength="217.0" lengthAdjust="spacingAndGlyphs">potential depth, logarithmic: e&#966;/T = ln(ratio)</text>
+          <path d="M116 90 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="30" y="102" width="172" height="26" rx="4" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="118" text-anchor="middle" class="lbl" font-size="8">confinement, exponential: &#964;&#8741; &#8733; &#966;&#770; e^&#966;&#770;</text>
+          <path d="M116 128 l0 10" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="40" y="140" width="152" height="34" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="116" y="156" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">leading sensitivity driver</text>
+          <text x="116" y="168" text-anchor="middle" class="lbl" font-size="8">plug density ratio: S&#8321; = 0.41</text>
+          <text x="116" y="196" text-anchor="middle" class="lbl" font-size="8">the plug is the subsystem to engineer first</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · A MAPPED WINDOW</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="208" height="30" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="33" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">net electric gain</text>
+          <text x="120" y="45" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">Q&#8337; = 1.318 · +850.0 MWe</text>
+          <text x="16" y="70" class="lbl" font-size="9">net-gain box <tspan class="val" fill="#1e3a6a">25 of 25 clear</tspan></text>
+          <text x="16" y="86" class="lbl" font-size="9">range <tspan class="val" fill="#1e3a6a">Q&#8337; 1.107 to 1.414</tspan></text>
+          <text x="16" y="102" class="lbl" font-size="9">Monte-Carlo <tspan class="val" fill="#1e3a6a">1.317, P = 1.0</tspan></text>
+          <text x="16" y="118" class="lbl" font-size="9">neutron fraction <tspan class="val" fill="#1e3a6a">f_n 5.44%</tspan></text>
+          <line x1="16" y1="130" x2="224" y2="130" class="limline"/>
+          <text x="16" y="148" class="lbl" font-size="8.5" fill="#9b2f6e">one open checkpoint</text>
+          <rect x="16" y="156" width="208" height="44" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="120" y="172" text-anchor="middle" class="lbl" font-size="8">plugged-branch plug performance at</text>
+          <text x="120" y="184" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">e&#966;&#7522;/T&#7522; = 2.764</text>
+          <text x="120" y="195" text-anchor="middle" class="lbl" font-size="8">settled by a plugged-mirror experiment</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The burner case in three steps. The <b>machine</b> is an open D–³He
+    tandem mirror: a central cell at about 5.5 T between mirror throats at 17 T and a pair of high-field plug coils at
+    <b>26.49 T</b>, with hot electrons and sloshing ions building an ambipolar potential well
+    (e&#966;<sub>i</sub>/T<sub>i</sub> &#8776; <b>2.764</b>) that plugs the ends, and the <b>14.68 MeV</b> D–³He protons
+    direct-converted on the expander. The <b>lever</b> is the plug: it sets the potential depth logarithmically in the
+    plug density ratio and the confinement exponentially in that potential, which is why global sensitivity ranks the
+    plug density ratio the leading driver (S<sub>1</sub> = <b>0.41</b>). The <b>result</b> is net electric gain
+    Q<sub>E</sub> = <b>1.318</b> and net <b>+850.0 MWe</b> at the reference point, with all <b>25 of 25</b> samples
+    clearing Q<sub>E</sub> &gt; 1 over <b>1.107 to 1.414</b>, and one open experimental checkpoint, the plugged-branch
+    plug performance.
+    <span class="chart-note">Alt text: a three-panel diagram, an open tandem-mirror schematic with a central cell,
+    17 T throats, 26.49 T plug coils and an ambipolar potential well; a lever chain from the plug density ratio through
+    a logarithmic potential and an exponential confinement to the leading sensitivity driver; and the result, net
+    electric gain Q_E 1.318, a net-gain box of 25 of 25 samples from 1.107 to 1.414, and one open plug
+    checkpoint.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">Most fusion machines are doughnuts, closed loops of magnetic field that hold
+    the hot fuel on circulating field lines. A tandem mirror is the other shape: a straight tube, open at both ends,
+    that confines the fuel between two magnetic pinch points. The catch with any open machine is that fuel leaks out the
+    ends, so the trick that makes it work is to park a very dense, very strong magnet plug at each end. That plug builds
+    an electrical hill that the fuel ions have to climb to escape, and a deep enough hill holds them in for seconds
+    rather than microseconds. The Kronos burner is built around exactly this trade, and it runs on a clean fuel,
+    deuterium and helium-3, that releases almost all of its energy as charged particles you can turn straight into
+    electricity rather than as neutrons. This paper asks three fair questions of that machine before committing to it.
+    Is net electric gain a comfortable interior of the operating box, or a knife-edge? We scanned a grid of densities
+    and temperatures and every single one of the twenty-five settings produced net gain, and a separate run of forty
+    thousand random cases never once failed. Which knob actually controls the gain, so we know what to engineer first? A
+    formal sensitivity analysis points squarely at the plug, which the physics explains: a small change in how dense the
+    plug is moves the confinement a lot, because it enters through an exponential. And does the model agree with the one
+    real machine in this class? Benchmarked against the Wisconsin WHAM experiment, it reproduces the measured fields,
+    voltage and neutron rate, and where it does not match, the machine is running without a plug, outside where the model
+    is meant to apply, and the model is conservative there rather than optimistic. The honest limit is stated plainly:
+    no experiment has yet run a plug as deep as this design needs, so the one open question is the plug itself, and that
+    is a single, well-posed thing a plugged-mirror experiment is built to answer.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Engineering gain (reference point)</td><td>Q<sub>E</sub> = <b>1.318</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Fusion power / D–³He channel power</td><td><b>4298.5 MW</b> / 3868.0 MW</td><td>BU-L1-A1</td></tr>
+      <tr><td>Neutron power / neutron fraction</td><td><b>233.95 MW</b> / f<sub>n</sub> = <b>5.44%</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Plug ambipolar potential / normalised depth</td><td><b>248.75 keV</b> / e&#966;<sub>i</sub>/T<sub>i</sub> = <b>2.764</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Plug density ratio / effective mirror ratio</td><td>n<sub>plug</sub>/n<sub>c</sub> = <b>16</b> / R<sub>m</sub> = <b>4.61</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Loss-cone half-angle / plugged confinement time</td><td>&#952;<sub>lc</sub> = <b>27.77°</b> / &#964;<sub>p</sub> = <b>3.73 s</b></td><td>BU-L1-A1 · BU-L2-A2</td></tr>
+      <tr><td>Central-cell field / mirror-throat field / plug-coil peak field</td><td>&#8776;5.5 T / 17 T / <b>26.49 T</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Reference power flow (440 m): output / input / net</td><td><b>3522.0</b> / <b>2672.0</b> / <b>+850.0 MWe</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Effective charge / proton branch energy</td><td>Z<sub>eff</sub> = <b>1.462</b> / <b>14.68 MeV</b></td><td>BU-L1-A1</td></tr>
+      <tr><td>Net-gain database (5×5 grid): feasible / range</td><td><b>25 of 25</b> clear / Q<sub>E</sub> <b>1.107 to 1.414</b></td><td>BU-L2-A2</td></tr>
+      <tr><td>Global Monte-Carlo (40,000 samples)</td><td>Q<sub>E</sub> = <b>1.317</b> (spread 0.14 over the bounded input ranges) · P(Q<sub>E</sub>&gt;1) = <b>1.0</b></td><td>KX-L1-A5-BU</td></tr>
+      <tr><td>Global sensitivity: plug ratio / central-cell β</td><td>S<sub>1</sub> = <b>0.41</b> / S<sub>T</sub> = <b>0.87</b></td><td>HX-05</td></tr>
+      <tr><td>DEC ladder: anchor / break-even / design / ceiling</td><td><b>0.49</b> / <b>0.52</b> / <b>0.70</b> / <b>0.85</b></td><td>BU-SX-01 · BU-L1-A10</td></tr>
+      <tr><td>Two-housing scaling: Aegis 55 m / reference 440 m</td><td>+<b>104.2 MWe</b> (Q<sub>E</sub> 1.309) / +850.0 MWe</td><td>AG-L1-A1</td></tr>
+      <tr><td>WHAM benchmark: central field / vacuum mirror ratio</td><td><b>0.828 T</b> vs 0.86 / <b>20.5</b> vs <b>19.8</b></td><td>BU-L2-A3</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. Two distinct magnets
+    appear throughout: the 17 T mirror throat and the separate 26.49 T plug coil.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Open systems and the Kronos burner</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The question this paper answers, and the formal problem</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: loss cone, plug potential, Pastukhov closure, power budget</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the 0-D evaluator and the GPU-HPC campaign</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The reference power balance</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The net-gain database and its global uncertainty quantification</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>What drives the gate: global sensitivity and the DEC ladder</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>One physics, two housings: power-class scaling</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>The WHAM benchmark, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#ng-cap">The net-gain database</a></li>
+  <li><span class="fn">Figure 2</span><a href="#so-cap">Global sensitivity of the engineering gain</a></li>
+  <li><span class="fn">Figure 3</span><a href="#dec-cap">The direct-conversion efficiency ladder and the net-gain crossover</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced 0-D power balance and its verification. <b>Honest finding</b> = a real, named gate carried openly, not a
+  completed plugged-mirror measurement.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Net electric gain at the reference point
+      <small>The 0-D power balance closes at engineering gain Q_E = 1.318 with gross output 3522.0 MWe against recirculated input 2672.0 MWe, for net +850.0 MWe at the 440 m reference unit; the full-precision evaluator value reproduces to 1.318120832690072 (BU-L1-A1)</small></div>
+    <div class="band"><span class="val">Q<sub>E</sub> 1.318 · +850.0 MWe</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Net gain is a broad interior, not a knife-edge
+      <small>Scanning the density-temperature plane on a 5 by 5 grid, all 25 of 25 feasible samples clear net gain Q_E > 1 over Q_E 1.107 to 1.414, and the design point sits in the interior of the box, below a gain ridge near 85 keV whose design-density value is 1.375 (BU-L2-A2)</small></div>
+    <div class="band"><span class="val">25 of 25 · 1.107 to 1.414</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Robust under correlated uncertainty
+      <small>An independent 40,000-sample global Monte-Carlo over the density, helium-3 fraction, ion temperature, central-cell beta and mirror field returns Q_E = 1.317 (spread 0.14 over the bounded input ranges) with P(Q_E > 1) = 1.0: not a single sample in forty thousand fails net gain, and the mean coincides with the reference anchor (KX-L1-A5-BU)</small></div>
+    <div class="band"><span class="val">1.317 (spread 0.14 over the bounded input ranges) · P = 1.0</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The pacing lever is identified and ranked
+      <small>A Saltelli-Sobol decomposition ranks the plug density ratio the leading first-order driver (S1 = 0.41), with central-cell beta carrying a large total-order index (S_T = 0.87) through interactions; the ranking follows analytically from the exponential Pastukhov dependence on the plug potential, identifying the high-field plug as the subsystem to engineer first (HX-05)</small></div>
+    <div class="band"><span class="val">plug S<sub>1</sub> 0.41 · β S<sub>T</sub> 0.87</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Neutron-lean by construction
+      <small>Only f_n = 5.44 percent of the 4298.5 MW fusion power is carried by neutrons (233.95 MW), an order of magnitude below a deuterium-tritium system, because the dominant D–³He channel delivers 18.35 MeV entirely as charged particles (a 14.68 MeV proton and a 3.67 MeV alpha); the wall-averaged neutron loading is below 0.1 MW per square metre (BU-L1-A1)</small></div>
+    <div class="band"><span class="val">f<sub>n</sub> 5.44% · 18.35 MeV charged</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">One physics scales across two housings
+      <small>The two burner housings share identical plug and confinement physics and differ only in central-cell length, so the balance closes at Q_E 1.309 and net +104.2 MWe for the 55 m forward-base unit (P_fus 537.3 MW) and Q_E 1.318 and net +850.0 MWe for the 440 m reference unit, net power scaling nearly linearly with length at a near-constant recirculation fraction of about 0.76 (AG-L1-A1)</small></div>
+    <div class="band"><span class="val">+104.2 to +850.0 MWe</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Benchmarked against the one operating machine in its class
+      <small>Against the Wisconsin HTS Axisymmetric Mirror the model reproduces the measured fields (central 0.828 T modelled versus 0.86 T, vacuum mirror ratio 20.5 versus 19.8, both within about 5 percent), the kilovolt-class ambipolar potential, and the D-D neutron rate bracketed within a factor of order six, with the unplugged confinement scaling reproduced (BU-L2-A3)</small></div>
+    <div class="band"><span class="val">fields · potential · rate reproduced</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The one open checkpoint: plugged-branch plug performance
+      <small>WHAM is an unplugged simple mirror operating at e phi_i/T_i between 0.03 and 0.07, far below the 0.5 Pastukhov plugging threshold, so it cannot by itself validate the plugged, net-gain branch on which the burner depends (design point e phi_i/T_i 2.764, tau_p 3.73 s). The quantitative performance of the high-field plug at the design potential is the single open experimental item, addressed by the 26.49 T plug-coil qualification and ultimately by a plugged end-cell test</small></div>
+    <div class="band"><span class="val">plug at e&#966;<sub>i</sub>/T<sub>i</sub> 2.764 awaits a plugged test</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two secondary caveats, carried openly
+      <small>The central-cell beta_c of 0.55 is an assumed input rather than an MHD-solved equilibrium (its stability is treated in the companion transport-and-MHD study), and the warm-fill that stabilises the DCLC loss-cone leaves a residual Alfven-ion-cyclotron branch that is a plug-gate caveat, not a showstopper; the database and sensitivity results are 0-D on a verified evaluator, with higher-dimensional kinetic effects carried in the companion end-cell and recirculation studies</small></div>
+    <div class="band"><span class="val">β assumed · residual AIC branch</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Open systems and the Kronos burner</h2>
+<p class="lead">A magnetic mirror confines a plasma between two regions of intensified field, so that particles whose
+  velocity lies outside a loss cone are reflected and the rest stream out along the open field lines. The appeal of the
+  geometry is engineering, not merely physical: an open, axisymmetric device is linear, has no toroidal field-coil
+  interlinking, converts its escaping charged-particle power directly to electricity on the fanned field lines of an
+  expander, and, because it need not sustain a large bootstrap current, recirculates a low fraction of its output. The
+  historic liability of the simple mirror is that collisional scattering fills the loss cone: absent an extra confining
+  mechanism, the parallel confinement time is only of order the ion-ion collision time, and the fusion gain is small.
+  The <em>tandem</em> mirror removes that liability by placing high-field, high-density end plugs that build a positive
+  ambipolar potential, electrostatically confining the central-cell ions between two potential hills. The confinement
+  of the central cell then rises exponentially with the depth of that potential, and the machine's gain is set by how
+  deep a potential the plug can hold.</p>
+
+<p>The Kronos burner is a D–³He tandem mirror designed around exactly this trade. Its central cell operates at an ion
+  temperature T<sub>i</sub> &#8776; 90 keV behind mirror throats at <strong>17 T</strong>, and it is plugged by a pair
+  of no-insulation REBCO plug coils that reach a peak field of <strong>26.49 T</strong>. Two housings share the
+  identical physics and diverge only at balance of plant, a fixed forward-base unit (Aegis) and a data-centre unit
+  (MetroVolt), so that the same power balance describes both. The reference point delivers net electric gain: an
+  engineering gain Q<sub>E</sub> = <strong>1.318</strong> at fusion power P<sub>fus</sub> = <strong>4298.5 MW</strong>,
+  with only f<sub>n</sub> = <strong>5.44%</strong> of that power carried by neutrons and the 14.68 MeV proton branch of
+  the D–³He reaction recovered directly. Every quantitative claim traces to a frozen result in the Kronos Physics
+  De-Risking Register, with serial identifiers (for example BU-L1-A1) given inline so each number is auditable. The
+  de-risking programme spans the whole Kronos line, the breeder and both burners, and this paper is the burner slice
+  of that evidence set.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The question this paper answers, and the formal problem</h2>
+<p>A single operating point is not a design. Before a burner program commits, it must show three things: that net gain
+  is the interior of a broad feasible box rather than a knife-edge optimum; that the physical levers controlling the
+  gain are identified and ranked, so the pacing subsystem is known; and that the model is benchmarked against the one
+  operating machine in its class, with the residual physics stated plainly rather than diffused across the whole
+  device. This paper establishes all three. It derives the governing equations from first principles (&sect;3), gives
+  the numerical formulation and the compute campaign that produced the results (&sect;4), and then presents, in turn,
+  the reference power balance (&sect;5), the 25-point net-gain database and its 40,000-sample uncertainty
+  quantification (&sect;6), the global-sensitivity ranking and the direct-conversion efficiency ladder (&sect;7), the
+  two-housing power-class scaling (&sect;8), and the WHAM benchmark with the honest gate (&sect;9).</p>
+
+<p>The physics assembled here is individually classical. Pastukhov gave the collisional loss rate of a species confined
+  in a mirror by an electrostatic potential; Cohen, Rognlien and Baldwin and later Najmabadi, Conn and Cohen refined
+  the closure into the form used in tandem-mirror reactor studies. The tandem-mirror confinement principle was
+  demonstrated with kilovolt-class plug potentials on TMX-U and GAMMA-10, and Fowler, Moir and Simonen have argued that
+  a high-field, sloshing-ion plug returns the tandem mirror to a simple, high-gain configuration. Direct energy
+  conversion of mirror end-loss was measured on the venetian-blind and later converters of Moir and Barr, and the
+  low-neutron D–³He fuel cycle has a long analysis literature. What has been missing for a specific compact burner is a
+  single, verification-grounded synthesis: a power balance whose every anchor is independently reproduced, mapped
+  across its operating plane, ranked by global sensitivity, tied to the plug physics through an explicit analytic
+  argument, and benchmarked against a real high-field mirror with the modelled-versus-measured boundary drawn honestly.
+  That synthesis is the contribution here, and it places the companion subsystem studies, the 26.49 T plug coil, the
+  sloshing-ion ambipolar potential, the velocity-space microstability of the warm-fill, the synchrotron-pinned electron
+  temperature, the recirculation-resolved gain closure, and the cross-machine uncertainty quantification, on a common,
+  sensitivity-mapped operating window.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: loss cone, plug potential, Pastukhov closure, power budget</h2>
+<p>The burner power balance is a zero-dimensional (0-D) model of a single flux tube through the central cell, closed by
+  a kinetic end-loss law. It is built in four steps, which also set up the formal design-space problem.</p>
+
+<p><strong>The mirror loss cone.</strong> In the slowly varying field of the mirror the magnetic moment
+  &#956; = mv<sub>&#8869;</sub>&sup2;/2B is an adiabatic invariant, and with energy conserved a particle launched from
+  the field minimum is reflected before the field maximum provided its pitch angle exceeds the loss-cone angle given by
+  sin&sup2;&#952;<sub>lc</sub> = B<sub>min</sub>/B<sub>max</sub> = 1/R<sub>m</sub>, with R<sub>m</sub> the mirror
+  ratio. At the reference point the effective confining ratio is R<sub>m</sub> = <strong>4.61</strong>, giving a
+  loss-cone half-angle &#952;<sub>lc</sub> = <strong>27.77°</strong>. A Maxwellian without an electrostatic barrier
+  would empty its loss cone on the ion-ion scattering time, so the loss cone alone confines only weakly; the plug
+  potential is what suppresses it.</p>
+
+<p><strong>The ambipolar plug potential.</strong> Electrons, being far more collisional and mobile than ions, escape
+  the plug faster; charge quasineutrality forces a positive electrostatic potential to build until the electron loss is
+  throttled to the ion loss. With the electrons obeying a Boltzmann relation along the field line, the potential peak
+  seen by a central-cell ion is e&#966;<sub>i</sub>/T<sub>i</sub> &#8776; ln(n<sub>plug</sub>/n<sub>c</sub>). At the
+  design ratio n<sub>plug</sub>/n<sub>c</sub> = <strong>16</strong> this gives ln 16 = 2.773, in agreement with the
+  frozen evaluator value e&#966;<sub>i</sub>/T<sub>i</sub> = <strong>2.764</strong> (&#966;<sub>i</sub> =
+  <strong>248.75 keV</strong> at T<sub>i</sub> &#8776; 90 keV). The logarithmic dependence here is the analytic root of
+  the sensitivity ranking of &sect;7: the potential depth, and through the exponential below the confinement, is set by
+  the plug density ratio.</p>
+
+<p><strong>The Pastukhov-Fokker-Planck end-loss closure.</strong> An ion confined in the central cell by the barrier
+  escapes only when pitch-angle scattering carries it across the barrier and into the loss cone. Solving the
+  Fokker-Planck equation for the loss rate over a potential well, Pastukhov, as refined by Cohen, Rognlien and Baldwin
+  and by Najmabadi, Conn and Cohen, gives a parallel confinement time of the form &#964;<sub>&#8741;</sub> =
+  &#964;<sub>ii</sub> &#8730;&#960; g(R<sub>m</sub>) &#966;&#770; e<sup>&#966;&#770;</sup>, with &#966;&#770; &#8801;
+  e&#966;<sub>i</sub>/T<sub>i</sub> and g(R<sub>m</sub>) = [(2R<sub>m</sub>+1)/2R<sub>m</sub>] ln(4R<sub>m</sub>+2).
+  The decisive feature is the factor &#966;&#770; e<sup>&#966;&#770;</sup>: confinement rises <em>exponentially</em> in
+  the normalised potential, and hence exponentially in ln(n<sub>plug</sub>/n<sub>c</sub>), that is, linearly in the
+  density ratio itself. At the reference point (&#966;&#770; = 2.764, R<sub>m</sub> = 4.61) the enhancement is
+  &#966;&#770; e<sup>&#966;&#770;</sup> &#8776; 43.8 and g(R<sub>m</sub>) &#8776; 3.34, and the evaluator returns a
+  plugged confinement time &#964;<sub>p</sub> = <strong>3.73 s</strong>, more than two orders of magnitude above the
+  unplugged scattering time. The closure is valid only for a genuine barrier, &#966;&#770; &#8805; 0.5; below that the
+  potential no longer plugs and the expression must not be applied, a point that governs the WHAM benchmark of
+  &sect;9.</p>
+
+<p><strong>The central-cell power budget.</strong> The 0-D fusion power density sums over reacting pairs with
+  Maxwellian-averaged reactivities from the Bosch-Hale parametrisation. The dominant channel is
+  D + ³He &#8594; p (14.68 MeV) + &#945; (3.67 MeV), whose <strong>14.68 MeV</strong> proton and 3.67 MeV alpha are
+  entirely charged, so their 18.35 MeV is directly convertible; the parasitic D-D branches, and the D-T burn of the
+  tritium they breed, supply the only neutrons. At the reference point P<sub>fus</sub> = <strong>4298.5 MW</strong>, of
+  which the D–³He channel carries P<sub>D³He</sub> = <strong>3868.0 MW</strong> and the D-D side reactions the balance,
+  so the neutron power is P<sub>n</sub> = <strong>233.95 MW</strong> and the neutron fraction f<sub>n</sub> =
+  <strong>5.44%</strong>, an order of magnitude below a D-T system and the origin of the machine's neutron-lean siting
+  case. The charged power is depleted by bremsstrahlung (with Z<sub>eff</sub> = <strong>1.462</strong>) and by
+  cyclotron radiation, which at the high field and high electron temperature of the plug is significant and pins the
+  electron temperature; the surviving charged power flows out of the mirror ends to the direct converters.</p>
+
+<p><strong>Engineering gain and the formal problem.</strong> The engineering gain is the ratio of gross electric output
+  to recirculated electric input, Q<sub>E</sub> &#8801; P<sub>out</sub>/P<sub>in</sub>, with P<sub>out</sub> the sum of
+  the directly converted axial charged power and the thermally recovered remainder. Net electric gain requires
+  Q<sub>E</sub> &gt; 1; at the reference point P<sub>out</sub> = <strong>3522.0 MWe</strong> and P<sub>in</sub> =
+  <strong>2672.0 MWe</strong> give P<sub>net</sub> = <strong>+850.0 MWe</strong> and Q<sub>E</sub> =
+  <strong>1.318</strong>. The design task is to maximise the gain over the operating variables (central-cell density
+  and temperature, plug density ratio, central-cell beta) subject to the physics constraints: plug validity
+  (&#966;&#770; &#8805; 0.5), central-cell MHD (&#946;<sub>c</sub> &#8804; &#946;<sub>c</sub><sup>max</sup>), the plug-coil
+  field limit (26.49 T), loss-cone microstability (a warm-fill requirement), and a radiation ceiling. The remainder of
+  the paper characterises the feasible set: its interior (the net-gain database), its dominant active constraint (the
+  plug, via global sensitivity), and the one constraint whose quantitative form is not yet measured (plug validity, via
+  the WHAM benchmark).</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the 0-D evaluator and the GPU-HPC campaign</h2>
+<p>Every number in this paper is produced by the Kronos toolkit's mirror evaluator and its companion kinetic codes, run
+  on a GPU high-performance-computing campaign; no hardware model or vendor is named, and no economic quantity enters
+  the computation. The power balance of &sect;3 is a coupled nonlinear algebraic system in the state
+  (n<sub>c</sub>, T<sub>i</sub>, T<sub>e</sub>, &#966;<sub>i</sub>, &#964;<sub>p</sub>). The Maxwellian reactivity
+  integrals are evaluated by adaptive Gauss-Legendre quadrature over the Bosch-Hale cross-sections, converged to a
+  relative tolerance of 10<sup>&#8722;8</sup>; the electron temperature is obtained from the radiation-transport
+  balance including the synchrotron closure. The full system is solved by a damped Newton iteration with a backtracking
+  line search until the residual falls below 10<sup>&#8722;10</sup>, and the converged reference point is reproducible
+  to the full printed precision of the evaluator, Q<sub>E</sub> = 1.318120832690072.</p>
+
+<p>The net-gain database (&sect;6) evaluates the full balance at each node of a 5 by 5 grid spanning electron density
+  n<sub>e</sub> = 2.2 to 3.0 &#215; 10<sup>20</sup> m<sup>&#8722;3</sup> and ion temperature T<sub>i</sub> = 80 to
+  100 keV. The Saltelli-Sobol variance decomposition (&sect;7) is computed with the SALib estimator from a Saltelli
+  sample of the input hypercube, returning the first-order and total-order indices. An independent 40,000-sample global
+  Monte-Carlo draws the density, helium-3 fraction, ion temperature, central-cell beta and mirror field over their
+  design ranges and propagates them through the same evaluator. All sampling and evaluation are embarrassingly
+  parallel and were distributed across the compute campaign. Three kinetic codes bound the reduced-order closure
+  without entering the 0-D anchors: the velocity-space microstability of the plugged distribution (the
+  drift-cyclotron-loss-cone and Alfven-ion-cyclotron branches that set the warm-fill requirement) is computed by
+  particle-in-cell simulation, and the Fokker-Planck plug and end-loss kinetics, with the WHAM cross-check of &sect;9,
+  use a CQL3D-class mirror solver with ray tracing for the plug-heating deposition. The evaluator is a frozen anchor in
+  the de-risking register: an independent re-run reproduces Q<sub>E</sub> = 1.3181, P<sub>fus</sub> = 4298.5 MW,
+  P<sub>n</sub> = 233.95 MW and &#966;<sub>i</sub> = 248.75 keV to the reported precision, and the design-space and
+  sensitivity results are regenerable from the archived scan and the figure-generation script deposited with this
+  paper.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The reference power balance</h2>
+<p>Table 1 collects the frozen reference anchors reproduced by the local 0-D evaluator. The machine is neutron-lean by
+  construction: with f<sub>n</sub> = <strong>5.44%</strong> the wall-averaged neutron loading is below 0.1 MW per square
+  metre, and 94.6 percent of the fusion power appears as charged particles, of which the axial fraction is routed to
+  the direct converters. The plug holds the design potential &#966;<sub>i</sub> = <strong>248.75 keV</strong> at a
+  density ratio n<sub>plug</sub>/n<sub>c</sub> = <strong>16</strong>, consistent with the Boltzmann closure to better
+  than one part in a thousand. The reference power flow that closes at Q<sub>E</sub> = <strong>1.318</strong> is gross
+  output P<sub>out</sub> = <strong>3522.0 MWe</strong> against recirculated input P<sub>in</sub> =
+  <strong>2672.0 MWe</strong>, for net <strong>+850.0 MWe</strong> at the 440 m reference unit.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Reference burner power balance: frozen anchors reproduced by the local 0-D evaluator (BU-L1-A1). Two
+  distinct magnets appear, the 17 T mirror throat and the separate 26.49 T plug coil.</caption>
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th></tr></thead>
+<tbody>
+  <tr><td>engineering gain</td><td>Q<sub>E</sub></td><td><b>1.318</b></td></tr>
+  <tr><td>fusion power</td><td>P<sub>fus</sub></td><td>4298.5 MW</td></tr>
+  <tr><td>D–³He channel power</td><td>P<sub>D³He</sub></td><td>3868.0 MW</td></tr>
+  <tr><td>neutron power</td><td>P<sub>n</sub></td><td>233.95 MW</td></tr>
+  <tr><td>neutron fraction</td><td>f<sub>n</sub></td><td><b>5.44%</b></td></tr>
+  <tr><td>plug ambipolar potential</td><td>&#966;<sub>i</sub></td><td>248.75 keV</td></tr>
+  <tr><td>normalised potential</td><td>e&#966;<sub>i</sub>/T<sub>i</sub></td><td>2.764</td></tr>
+  <tr><td>plug density ratio</td><td>n<sub>plug</sub>/n<sub>c</sub></td><td>16</td></tr>
+  <tr><td>effective mirror ratio</td><td>R<sub>m</sub></td><td>4.61</td></tr>
+  <tr><td>loss-cone half-angle</td><td>&#952;<sub>lc</sub></td><td>27.77°</td></tr>
+  <tr><td>plugged confinement time</td><td>&#964;<sub>p</sub></td><td>3.73 s</td></tr>
+  <tr><td>effective charge</td><td>Z<sub>eff</sub></td><td>1.462</td></tr>
+  <tr><td>central-cell / throat / plug-coil field</td><td>B<sub>c</sub> / B<sub>m</sub> / B<sub>plug</sub></td><td>&#8776;5.5 T / 17 T / 26.49 T</td></tr>
+  <tr><td>DEC efficiency (frozen anchor)</td><td>&#951;<sub>DEC</sub></td><td>0.49</td></tr>
+  <tr><td>gross output / input / net (440 m)</td><td>P<sub>out</sub> / P<sub>in</sub> / P<sub>net</sub></td><td>3522.0 / 2672.0 / +850.0 MWe</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The net-gain database and its global uncertainty quantification</h2>
+<p>To show that the reference point is representative rather than singular, the density-temperature plane was scanned on
+  the 5 by 5 grid, evaluating the full balance at each node. Every node is feasible, and <strong>all 25 of 25
+  samples</strong> clear net gain, Q<sub>E</sub> &gt; 1, over Q<sub>E</sub> = <strong>1.107 to 1.414</strong> (Figure 1,
+  Table 2). The design point (n<sub>e</sub> = 2.6 &#215; 10<sup>20</sup> m<sup>&#8722;3</sup>, T<sub>i</sub> = 90 keV,
+  Q<sub>E</sub> = 1.318) lies in the interior of this box, not on a cliff edge. Two structural features stand out.
+  First, Q<sub>E</sub> rises monotonically with central-cell density across the whole grid: higher density lifts the
+  fusion power faster than it raises the plugging cost. Second, at fixed density the gain peaks on an ion-temperature
+  ridge near 85 keV; at the design density the ridge value is Q<sub>E</sub> = <strong>1.375</strong>, against 1.318 at
+  the slightly hotter reference T<sub>i</sub> = 90 keV. The reference point deliberately sits a little below the ridge,
+  trading a few percent of gain for margin against the steepening temperature sensitivity above 90 keV, where the D–³He
+  reactivity flattens while bremsstrahlung continues to rise.</p>
+
+<figure aria-labelledby="ng-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig1netgain"
+         aria-label="A five by five heat grid of engineering gain Q_E over central-cell density (2.2 to 3.0e20 per cubic metre, rows) and ion temperature (80 to 100 keV, columns). Every one of the 25 cells exceeds one, from 1.107 at the hot low-density corner to 1.414 on the 85 keV ridge; the 85 keV column is the gain ridge and the design point at density 2.6 and 90 keV is Q_E 1.318, ringed in green.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The net-gain database: all 25 of 25 clear Q_E &gt; 1</text>
+        <text x="20" y="44" class="lbl">engineering gain Q_E over the density-temperature plane (BU-L2-A2); every node feasible, Q_E 1.107 to 1.414</text>
+        <text x="205" y="66" text-anchor="middle" class="lbl" font-size="9.5">80</text>
+        <text x="315" y="66" text-anchor="middle" class="lbl" font-size="9.5">85</text>
+        <text x="425" y="66" text-anchor="middle" class="lbl" font-size="9.5">90</text>
+        <text x="535" y="66" text-anchor="middle" class="lbl" font-size="9.5">95</text>
+        <text x="645" y="66" text-anchor="middle" class="lbl" font-size="9.5">100</text>
+        <text x="425" y="302" text-anchor="middle" class="lbl">central-cell ion temperature T_i (keV)</text>
+        <rect x="260" y="72" width="110" height="200" fill="none" stroke="var(--kfe-gold)" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="315" y="58" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e" font-weight="700">ridge</text>
+        <text x="138" y="96" text-anchor="end" class="lbl" font-size="9.5">2.2</text>
+        <rect x="150" y="72" width="107" height="37" rx="3" fill="#8ba6c8"/>
+        <text x="204" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#12233f">1.308</text>
+        <rect x="260" y="72" width="107" height="37" rx="3" fill="#8ba6c8"/>
+        <text x="314" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#12233f">1.329</text>
+        <rect x="370" y="72" width="107" height="37" rx="3" fill="#8ba6c8"/>
+        <text x="424" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#12233f">1.266</text>
+        <rect x="480" y="72" width="107" height="37" rx="3" fill="#c6d3e6"/>
+        <text x="534" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.184</text>
+        <rect x="590" y="72" width="107" height="37" rx="3" fill="#e7ecf4"/>
+        <text x="644" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.107</text>
+        <text x="138" y="136" text-anchor="end" class="lbl" font-size="9.5">2.4</text>
+        <rect x="150" y="112" width="107" height="37" rx="3" fill="#8ba6c8"/>
+        <text x="204" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#12233f">1.325</text>
+        <rect x="260" y="112" width="107" height="37" rx="3" fill="#4f6f93"/>
+        <text x="314" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.353</text>
+        <rect x="370" y="112" width="107" height="37" rx="3" fill="#8ba6c8"/>
+        <text x="424" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#12233f">1.292</text>
+        <rect x="480" y="112" width="107" height="37" rx="3" fill="#c6d3e6"/>
+        <text x="534" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.206</text>
+        <rect x="590" y="112" width="107" height="37" rx="3" fill="#e7ecf4"/>
+        <text x="644" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.125</text>
+        <text x="138" y="176" text-anchor="end" class="lbl" font-size="9.5">2.6</text>
+        <rect x="150" y="152" width="107" height="37" rx="3" fill="#4f6f93"/>
+        <text x="204" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.340</text>
+        <rect x="260" y="152" width="107" height="37" rx="3" fill="#4f6f93"/>
+        <text x="314" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.375</text>
+        <rect x="370" y="152" width="107" height="37" rx="3" fill="#8ba6c8"/>
+        <text x="424" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#12233f">1.318</text>
+        <rect x="480" y="152" width="107" height="37" rx="3" fill="#c6d3e6"/>
+        <text x="534" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.227</text>
+        <rect x="590" y="152" width="107" height="37" rx="3" fill="#e7ecf4"/>
+        <text x="644" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.142</text>
+        <text x="138" y="216" text-anchor="end" class="lbl" font-size="9.5">2.8</text>
+        <rect x="150" y="192" width="107" height="37" rx="3" fill="#4f6f93"/>
+        <text x="204" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.353</text>
+        <rect x="260" y="192" width="107" height="37" rx="3" fill="#4f6f93"/>
+        <text x="314" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.395</text>
+        <rect x="370" y="192" width="107" height="37" rx="3" fill="#4f6f93"/>
+        <text x="424" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.343</text>
+        <rect x="480" y="192" width="107" height="37" rx="3" fill="#c6d3e6"/>
+        <text x="534" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.247</text>
+        <rect x="590" y="192" width="107" height="37" rx="3" fill="#c6d3e6"/>
+        <text x="644" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.158</text>
+        <text x="138" y="256" text-anchor="end" class="lbl" font-size="9.5">3.0</text>
+        <rect x="150" y="232" width="107" height="37" rx="3" fill="#4f6f93"/>
+        <text x="204" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.365</text>
+        <rect x="260" y="232" width="107" height="37" rx="3" fill="#1e3a6a"/>
+        <text x="314" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.414</text>
+        <rect x="370" y="232" width="107" height="37" rx="3" fill="#4f6f93"/>
+        <text x="424" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1.366</text>
+        <rect x="480" y="232" width="107" height="37" rx="3" fill="#8ba6c8"/>
+        <text x="534" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#12233f">1.266</text>
+        <rect x="590" y="232" width="107" height="37" rx="3" fill="#c6d3e6"/>
+        <text x="644" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2431">1.174</text>
+        <circle cx="424" cy="172" r="21" fill="none" stroke="#2f7a44" stroke-width="2.4"/>
+        <text x="424" y="286" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43" font-weight="700">design point</text>
+        <text x="30" y="172" text-anchor="middle" class="lbl" transform="rotate(-90 30 172)">central-cell density n_e (1e20 / m3)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ng-cap"><b>Figure 1. The net-gain database.</b> Engineering gain Q<sub>E</sub> over the
+    density-temperature plane (BU-L2-A2); the value at each of the 25 grid nodes is printed. Every node exceeds unity,
+    from <b>1.107</b> at the hot, low-density corner to <b>1.414</b> on the 85 keV ridge (dashed gold); the design point
+    at density 2.6 and 90 keV is Q<sub>E</sub> <b>1.318</b>, ringed in green. The gain is a smooth, single-ridged
+    surface with the design point in the feasible interior.
+    <span class="chart-note">Alt text: a five by five heat grid of Q_E over central-cell density (rows, 2.2 to 3.0) and
+    ion temperature (columns, 80 to 100 keV); every cell exceeds one, darkest on the 85 keV ridge, with the design cell
+    at 2.6 and 90 ringed.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Net-gain database: Q<sub>E</sub> at each grid node (BU-L2-A2). All 25 values exceed unity; boldface
+  marks the design-density ridge value (1.375) and the reference point (1.318), and the global maximum (1.414).</caption>
+<thead><tr><th>n<sub>e</sub> (10<sup>20</sup> m<sup>&#8722;3</sup>)</th><th>T<sub>i</sub> 80</th><th>85</th><th>90</th><th>95</th><th>100</th></tr></thead>
+<tbody>
+  <tr><td>2.2</td><td>1.308</td><td>1.329</td><td>1.266</td><td>1.184</td><td>1.107</td></tr>
+  <tr><td>2.4</td><td>1.325</td><td>1.353</td><td>1.292</td><td>1.206</td><td>1.125</td></tr>
+  <tr><td>2.6</td><td>1.340</td><td><b>1.375</b></td><td><b>1.318</b></td><td>1.227</td><td>1.142</td></tr>
+  <tr><td>2.8</td><td>1.353</td><td>1.395</td><td>1.343</td><td>1.247</td><td>1.158</td></tr>
+  <tr><td>3.0</td><td>1.365</td><td><b>1.414</b></td><td>1.366</td><td>1.266</td><td>1.174</td></tr>
+</tbody></table></div>
+
+<p>The grid scan fixes the plug density ratio; to probe robustness against simultaneous variation of all the leading
+  inputs, an independent 40,000-sample global Monte-Carlo draws the density, helium-3 fraction, ion temperature,
+  central-cell beta and mirror field over their design ranges and propagates them through the evaluator. The resulting
+  gain distribution is Q<sub>E</sub> = <strong>1.317</strong> (spread 0.14 over the bounded input ranges) with <strong>P(Q<sub>E</sub> &gt; 1) =
+  1.0</strong>: not a single sample in forty thousand fails net gain, and the mean coincides with the reference anchor
+  to three digits. The dominant correlate of Q<sub>E</sub> in the ensemble is the central-cell beta (correlation 0.93),
+  foreshadowing the sensitivity decomposition below. The propagated result confirms that the net-gain box is not an
+  artefact of holding other variables fixed: net gain survives correlated excursions across the whole design plane.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> What drives the gate: global sensitivity and the DEC ladder</h2>
+<p>Knowing that gain is broadly feasible, the operative question is which parameter governs it. The Saltelli-Sobol
+  decomposition resolves the plug density ratio as the leading first-order driver, S<sub>1</sub> = <strong>0.41</strong>,
+  and central-cell beta as carrying a large total-order index, S<sub>T</sub> = <strong>0.87</strong> (Figure 2). The
+  reading is physical and follows directly from the governing equations. The plug density ratio sets the potential depth
+  logarithmically; the confinement, and hence the gain, then rises exponentially in that potential through the Pastukhov
+  factor &#966;&#770; e<sup>&#966;&#770;</sup>. Differentiating, a fractional change in the density ratio moves the
+  confinement by the large factor (1 + &#966;&#770;) &#8776; 3.8 times the exponential enhancement, the strongest single
+  lever in the model. Central-cell beta enters largely through interactions (S<sub>T</sub> &#8811; S<sub>1</sub> for
+  beta): it multiplies the fusion power density that the plug then confines, rather than adding an independent
+  contribution, so plug performance and central-cell pressure must be co-designed. The practical consequence is that the
+  high-field plug coil is the pacing subsystem of the burner program, which is why its structural and quench
+  qualification is carried as a dedicated study.</p>
+
+<figure aria-labelledby="so-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig2sobol"
+         aria-label="A horizontal bar chart of Sobol global-sensitivity indices for the burner engineering gain. The plug density ratio has a first-order index of 0.41 and is the leading driver; the central-cell beta has a total-order index of 0.87, entering largely through interactions.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The plug density ratio leads the gate</text>
+        <text x="20" y="44" class="lbl">global sensitivity of Q_E (Saltelli-Sobol, HX-05); index on 0 to 1</text>
+        <line x1="170" y1="66" x2="170" y2="196" class="ax"/>
+        <line x1="170" y1="196" x2="690" y2="196" class="ax"/>
+        <line x1="170" y1="66" x2="170" y2="196" class="gridline"/>
+        <text x="170" y="210" text-anchor="middle" class="lbl" font-size="9">0.0</text>
+        <line x1="274" y1="66" x2="274" y2="196" class="gridline"/>
+        <text x="274" y="210" text-anchor="middle" class="lbl" font-size="9">0.2</text>
+        <line x1="378" y1="66" x2="378" y2="196" class="gridline"/>
+        <text x="378" y="210" text-anchor="middle" class="lbl" font-size="9">0.4</text>
+        <line x1="482" y1="66" x2="482" y2="196" class="gridline"/>
+        <text x="482" y="210" text-anchor="middle" class="lbl" font-size="9">0.6</text>
+        <line x1="586" y1="66" x2="586" y2="196" class="gridline"/>
+        <text x="586" y="210" text-anchor="middle" class="lbl" font-size="9">0.8</text>
+        <line x1="690" y1="66" x2="690" y2="196" class="gridline"/>
+        <text x="690" y="210" text-anchor="middle" class="lbl" font-size="9">1.0</text>
+        <text x="430" y="232" text-anchor="middle" class="lbl">Sobol sensitivity index</text>
+        <rect x="170" y="86" width="213" height="34" rx="2" fill="#12233f"/>
+        <text x="176" y="101" class="val" font-size="9.5" fill="#fff">plug density ratio n_plug/n_c</text>
+        <text x="176" y="114" class="lbl" font-size="8.5" fill="#dce4f0">first-order S1</text>
+        <text x="391" y="107" class="val" font-size="11" fill="#12233f">0.41</text>
+        <rect x="170" y="134" width="452" height="34" rx="2" fill="#1e3a6a"/>
+        <text x="176" y="149" class="val" font-size="9.5" fill="#fff">central-cell beta</text>
+        <text x="176" y="162" class="lbl" font-size="8.5" fill="#dce4f0">total-order S_T</text>
+        <text x="630" y="155" class="val" font-size="11" fill="#1e3a6a">0.87</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="so-cap"><b>Figure 2. Global sensitivity of the engineering gain.</b> Saltelli-Sobol indices (HX-05).
+    The plug density ratio is the leading first-order driver (S<sub>1</sub> = <b>0.41</b>); central-cell beta enters
+    largely through interactions (total-order S<sub>T</sub> = <b>0.87</b>), consistent with the analytic lever, a
+    fractional change in the density ratio moving the confinement by about (1 + e&#966;<sub>i</sub>/T<sub>i</sub>)
+    &#8776; 3.8 times the exponential Pastukhov enhancement.
+    <span class="chart-note">Alt text: a horizontal bar chart of Sobol indices, the plug density ratio first-order index
+    at 0.41 and the central-cell beta total-order index at 0.87.</span></figcaption>
+</figure>
+
+<p>The gain has one more genuine edge, the efficiency of the direct converter. The frozen DEC anchor &#951;<sub>DEC</sub>
+  = <strong>0.49</strong> is deliberately conservative. Direct conversion of the 14.68 MeV proton channel has an
+  established performance ladder: an engineering floor near <strong>0.56</strong>, the Moir-Barr reference-design value
+  <strong>0.70</strong>, and an ideal proton-only ceiling of <strong>0.85</strong>. The reference power flow that
+  closes at Q<sub>E</sub> = 1.318 adopts the design value; the frozen anchor 0.49 is quoted as a pessimistic bound below
+  the floor. Because &#951;<sub>DEC</sub> enters the gain linearly through the large charged-particle term, net gain
+  requires &#951;<sub>DEC</sub> &#8805; <strong>0.52</strong>, and the ladder (Figure 3) makes explicit that the
+  reference design sits comfortably above that crossover while the conservative anchor sits just below it. The DEC
+  efficiency is therefore a genuine edge of the operating window, treated quantitatively rather than assumed away, and
+  the converter architecture that realises the design value is developed in the companion converter study.</p>
+
+<figure aria-labelledby="dec-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="fig3dec"
+         aria-label="A horizontal bar chart of direct-energy-conversion efficiency on an axis from 0 to 0.9, with a dashed net-gain break-even line at 0.52. The frozen conservative anchor is 0.49 (just below break-even), the engineering floor 0.56, the Moir-Barr design value 0.70 (adopted) and the ideal proton-only ceiling 0.85.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The direct-conversion efficiency ladder</text>
+        <text x="20" y="44" class="lbl">net electric gain requires eta_DEC &#8805; 0.52 (BU-L1-A10, BU-SX-01)</text>
+        <line x1="170" y1="62" x2="170" y2="236" class="ax"/>
+        <line x1="170" y1="236" x2="700" y2="236" class="ax"/>
+        <text x="170" y="250" text-anchor="middle" class="lbl" font-size="9">0.0</text>
+        <text x="288" y="250" text-anchor="middle" class="lbl" font-size="9">0.2</text>
+        <text x="406" y="250" text-anchor="middle" class="lbl" font-size="9">0.4</text>
+        <text x="523" y="250" text-anchor="middle" class="lbl" font-size="9">0.6</text>
+        <text x="641" y="250" text-anchor="middle" class="lbl" font-size="9">0.8</text>
+        <text x="430" y="272" text-anchor="middle" class="lbl">direct-energy-conversion efficiency eta_DEC</text>
+        <line x1="476" y1="56" x2="476" y2="236" stroke="var(--plasma)" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="481" y="70" class="lbl" font-size="8.5" fill="#9b2f6e">net-gain break-even 0.52</text>
+        <rect x="170" y="84" width="501" height="28" rx="2" fill="#1e3a6a"/>
+        <text x="176" y="102" class="val" font-size="9.5" fill="#fff">ideal proton-only ceiling</text>
+        <text x="679" y="102" class="val" font-size="10.5" fill="#1e3a6a">0.85</text>
+        <rect x="170" y="122" width="412" height="28" rx="2" fill="#2f7a44"/>
+        <text x="176" y="140" class="val" font-size="9.5" fill="#fff">Moir-Barr design value (adopted)</text>
+        <text x="590" y="140" class="val" font-size="10.5" fill="#2f7a44">0.70</text>
+        <rect x="170" y="160" width="330" height="28" rx="2" fill="#1e3a6a"/>
+        <text x="176" y="178" class="val" font-size="9.5" fill="#fff">engineering floor</text>
+        <text x="508" y="178" class="val" font-size="10.5" fill="#1e3a6a">0.56</text>
+        <rect x="170" y="198" width="289" height="28" rx="2" fill="#b8882e"/>
+        <text x="176" y="216" class="val" font-size="9.5" fill="#fff">frozen conservative anchor</text>
+        <text x="467" y="216" class="val" font-size="10.5" fill="#b8882e">0.49</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="dec-cap"><b>Figure 3. The direct-conversion efficiency ladder and the net-gain crossover.</b>
+    (BU-L1-A10, BU-SX-01.) Net electric gain requires &#951;<sub>DEC</sub> &#8805; <b>0.52</b> (dashed pink); the frozen
+    conservative anchor (<b>0.49</b>), the engineering floor (<b>0.56</b>), the Moir-Barr design value (<b>0.70</b>,
+    adopted) and the ideal proton-only ceiling (<b>0.85</b>) are marked. The reference design sits well above the
+    crossover; the conservative anchor sits just below it.
+    <span class="chart-note">Alt text: a horizontal bar chart of DEC efficiency from 0.49 to 0.85 with a dashed
+    break-even line at 0.52; the frozen anchor 0.49 just below it and the adopted design value 0.70 well
+    above.</span></figcaption>
+</figure>
+
+<p>The full public gate roster for the burner follows. Every row is a frozen gate; the serials resolve in the Physics
+  De-Risking Register. The deferred rows are the one open experimental checkpoint and the two secondary
+  caveats, named openly in &sect;9.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the burner gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="reference power balance" data-value="1.318" data-basis="0-d evaluator" data-code="toolkit" data-serial="BU-L1-A1"><td>Reference power balance</td><td>Q<sub>E</sub> 1.318 · P<sub>fus</sub> 4298.5 MW · f<sub>n</sub> 5.44% · &#966;<sub>i</sub> 248.75 keV · &#964;<sub>p</sub> 3.73 s</td><td>damped-Newton solve to residual below 1e-10; full precision 1.318120832690072</td><td>KRONOS_TOOLKIT</td><td>BU-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="net-gain database" data-value="25" data-basis="5x5 design-space scan" data-code="toolkit" data-serial="BU-L2-A2"><td>Net-gain database</td><td>all 25 of 25 clear Q<sub>E</sub> &gt; 1 over 1.107 to 1.414; ridge near 85 keV</td><td>full balance at each node of the density-temperature grid</td><td>KRONOS_TOOLKIT</td><td>BU-L2-A2</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="global monte-carlo" data-value="1.317" data-basis="40,000-sample uq" data-code="salib" data-serial="KX-L1-A5-BU"><td>Global uncertainty quantification</td><td>Q<sub>E</sub> 1.317 (spread 0.14 over the bounded input ranges) · P(Q<sub>E</sub>&gt;1) = 1.0</td><td>correlated draw of density, ³He fraction, T<sub>i</sub>, β and mirror field</td><td>evaluator ensemble</td><td>KX-L1-A5-BU</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="global sensitivity" data-value="0.41" data-basis="saltelli-sobol" data-code="salib" data-serial="HX-05"><td>Global sensitivity (Saltelli-Sobol)</td><td>plug density ratio S<sub>1</sub> 0.41 (leading); central-cell β S<sub>T</sub> 0.87</td><td>variance decomposition; the plug is the pacing subsystem</td><td>SALib</td><td>HX-05</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="dec break-even" data-value="0.52" data-basis="linear in charged term" data-code="toolkit" data-serial="BU-L1-A10"><td>DEC net-gain break-even</td><td>net electric gain requires &#951;<sub>DEC</sub> &#8805; 0.52</td><td>&#951;<sub>DEC</sub> enters Q<sub>E</sub> linearly through the large charged-particle term</td><td>KRONOS_TOOLKIT</td><td>BU-L1-A10</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="dec ladder" data-value="0.49" data-basis="converter performance ladder" data-code="toolkit" data-serial="BU-SX-01"><td>DEC efficiency ladder</td><td>0.49 anchor · 0.56 floor · 0.70 design · 0.85 ceiling</td><td>conservative anchor below floor; reference adopts the 0.70 design value</td><td>KRONOS_TOOLKIT</td><td>BU-SX-01</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="two-housing scaling" data-value="104.2" data-basis="central-cell length" data-code="toolkit" data-serial="AG-L1-A1"><td>One physics, two housings</td><td>Aegis 55 m: Q<sub>E</sub> 1.309, +104.2 MWe (P<sub>fus</sub> 537.3 MW); reference 440 m: +850.0 MWe</td><td>net power scales with length at near-constant gain and recirculation ~0.76</td><td>KRONOS_TOOLKIT</td><td>AG-L1-A1</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="wham benchmark" data-value="0.828" data-basis="cql3d-class cross-check" data-code="cql3d"  data-serial="BU-L2-A3"><td>WHAM benchmark (unplugged)</td><td>central field 0.828 T vs 0.86; mirror ratio 20.5 vs 19.8; potential and D-D rate reproduced</td><td>model matches the one operating machine where a measurement exists</td><td>CQL3D-class</td><td>BU-L2-A3</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="dclc warm-fill" data-value="warm-fill" data-basis="particle-in-cell" data-code="pic" data-serial="BU-L2-A5"><td>DCLC warm-fill requirement</td><td>loss-cone microstability bounded; warm-fill set</td><td>drift-cyclotron-loss-cone branch from particle-in-cell simulation</td><td>WarpX-class PIC</td><td>BU-L2-A5</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="deferred" data-result="plugged-branch validation" data-value="2.764" data-basis="plugged-mirror experiment" data-code="experiment" data-serial="BU-L2-A3"><td>Plugged-branch plug performance (experimental)</td><td>design potential e&#966;<sub>i</sub>/T<sub>i</sub> 2.764 · &#964;<sub>p</sub> 3.73 s</td><td>the single open checkpoint; WHAM validates only the unplugged regime (0.03 to 0.07)</td><td>plugged-mirror test</td><td>BU-L2-A3</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="residual aic branch" data-value="AIC" data-basis="after warm-fill" data-code="pic" data-serial="BU-L2-A7"><td>Residual Alfven-ion-cyclotron branch</td><td>a plug-gate caveat, not a showstopper</td><td>the warm-fill stabilises DCLC; a residual AIC branch remains, carried in the microstability study</td><td>WarpX-class PIC</td><td>BU-L2-A7</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="central-cell beta" data-value="0.55" data-basis="assumed input" data-code="mhd" data-serial="BU-L1-A1"><td>Central-cell beta (equilibrium)</td><td>&#946;<sub>c</sub> 0.55 is an assumed input</td><td>not an MHD-solved equilibrium; its stability is treated in the companion transport-and-MHD study</td><td>MHD (companion)</td><td>BU-L1-A1</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the one open
+  experimental checkpoint and the two secondary caveats, named openly.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> One physics, two housings: power-class scaling</h2>
+<p>The design space extends along a third axis, the central-cell length, because the two burner housings share identical
+  plug and confinement physics and differ only in scale. The balance closes at Q<sub>E</sub> = <strong>1.309</strong>
+  and net <strong>+104.2 MWe</strong> for the 55 m Aegis unit (P<sub>fus</sub> = <strong>537.3 MW</strong>,
+  P<sub>out</sub> = 441.1 MWe, P<sub>in</sub> = 336.9 MWe, recirculation 0.764) and at Q<sub>E</sub> = 1.318 and net
+  <strong>+850.0 MWe</strong> for the 440 m reference unit, so the net power scales essentially linearly with length
+  while the engineering gain is nearly length-invariant (Table 3). The near-constant recirculation fraction, about 0.76
+  across this factor-of-eight range in length, is the signature of an open system whose gain is set by the plug rather
+  than by size: lengthening the central cell adds fusion power and export power in the same proportion. This is the
+  physical basis for a single design serving both a compact forward-base unit (Aegis) and a large data-centre unit
+  (MetroVolt), the two housings differing only at balance of plant.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 3.</b> One physics, two housings (AG-L1-A1, BU-L1-A1). Net electric power scales with central-cell length at
+  nearly constant engineering gain and recirculation fraction.</caption>
+<thead><tr><th>Housing</th><th>Length</th><th>P<sub>fus</sub></th><th>P<sub>out</sub></th><th>P<sub>in</sub></th><th>P<sub>net</sub></th><th>Q<sub>E</sub></th><th>recirc.</th></tr></thead>
+<tbody>
+  <tr><td>Aegis (forward-base)</td><td>55 m</td><td>537.3 MW</td><td>441.1 MWe</td><td>336.9 MWe</td><td>+104.2 MWe</td><td>1.309</td><td>0.764</td></tr>
+  <tr><td>reference (data-centre class)</td><td>440 m</td><td>4298.5 MW</td><td>3522.0 MWe</td><td>2672.0 MWe</td><td>+850.0 MWe</td><td>1.318</td><td>0.758</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s9"><span class="n">9</span> The WHAM benchmark, the honest gate, and conclusion</h2>
+<p>The one operating machine relevant to this model class is the Wisconsin HTS Axisymmetric Mirror (WHAM), a 17 T HTS
+  simple mirror, the exact field regime the burner throats assume. Benchmarking the Kronos mirror model against WHAM has
+  a clear, honest result (Table 4). Where a measurement exists, the model agrees: the fields and geometry match within
+  about 5 percent (central field <strong>0.828 T</strong> modelled versus 0.86 T measured; vacuum mirror ratio
+  <strong>20.5</strong> modelled versus <strong>19.8</strong>), the kilovolt-class ambipolar potential and its
+  e&#966;<sub>e</sub>/T<sub>e</sub> &#8776; 5 are reproduced, and the D-D neutron rate is bracketed within a factor of
+  order six (6.2 &#215; 10<sup>13</sup> s<sup>&#8722;1</sup> measured, inside the modelled band of 1.1 &#215;
+  10<sup>13</sup> to 1.0 &#215; 10<sup>14</sup>). The unplugged confinement scaling is likewise reproduced, rising with
+  mirror ratio from about 2.3 &#956;s at R<sub>m</sub> &#8776; 2 to about 15 &#956;s at R<sub>m</sub> &#8776; 12.</p>
+
+<p>The one channel that disagrees is the absolute confinement time in WHAM's regime, and it disagrees
+  <em>conservatively</em>. WHAM is an unplugged simple mirror operating at e&#966;<sub>i</sub>/T<sub>i</sub> between 0.03
+  and 0.07, far below the Pastukhov plugging threshold of about 0.5; the closure is not valid there, and applied outside
+  its domain it underpredicts the measured confinement by two to three orders (modelled 73 &#956;s versus about 7.2 ms
+  derived). The disagreement is therefore never optimistic: the model is pessimistic exactly where it does not apply.
+  WHAM does not operate a Pastukhov plug, so it cannot by itself validate the plugged, net-gain branch on which the
+  burner depends; the burner design point sits at e&#966;<sub>i</sub>/T<sub>i</sub> = <strong>2.764</strong>, deep in
+  the plugged regime, with &#964;<sub>p</sub> = <strong>3.73 s</strong>. The benchmark thus delivers what a benchmark
+  should: it confirms the code where a measurement exists, and it localises the remaining physics to one well-posed
+  question, the quantitative performance of the high-field plug, that a plugged-mirror experiment is built to answer.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 4.</b> WHAM benchmark of the Kronos mirror model (BU-L2-A3). The model reproduces the measured fields,
+  potential and neutron rate; the absolute confinement disagrees only in the <em>unplugged</em> regime, where the
+  Pastukhov closure is out of its validity domain and errs conservatively.</caption>
+<thead><tr><th>Quantity</th><th>WHAM (measured / derived)</th><th>Kronos model</th></tr></thead>
+<tbody>
+  <tr><td>central field B<sub>0</sub></td><td>0.86 T</td><td>0.828 T (&lt;5%)</td></tr>
+  <tr><td>vacuum mirror ratio</td><td>19.8</td><td>20.5 (&lt;5%)</td></tr>
+  <tr><td>normalised potential e&#966;<sub>e</sub>/T<sub>e</sub></td><td>&#8776;5</td><td>reproduced</td></tr>
+  <tr><td>D-D neutron rate (s<sup>&#8722;1</sup>)</td><td>6.2 &#215; 10<sup>13</sup></td><td>1.1 &#215; 10<sup>13</sup> to 1.0 &#215; 10<sup>14</sup></td></tr>
+  <tr><td>regime e&#966;<sub>i</sub>/T<sub>i</sub></td><td>0.03 to 0.07 (unplugged)</td><td>below the 0.5 plug threshold</td></tr>
+  <tr><td>confinement &#964;</td><td>&#8776;7.2 ms (derived)</td><td>73 &#956;s (conservative, out of domain)</td></tr>
+  <tr><td colspan="3"><em>Burner design point (plugged):</em> e&#966;<sub>i</sub>/T<sub>i</sub> = 2.764, &#964;<sub>p</sub> = 3.73 s</td></tr>
+</tbody></table></div>
+
+<p>The six results compose into a coherent design case. The reference balance closes at net electric gain with a
+  neutron-lean, directly converted output; the net-gain database and its 40,000-sample uncertainty quantification show
+  that gain is the interior of a broad box rather than a fragile optimum, with a deliberate margin against the
+  temperature ridge; the global sensitivity ranks the plug density ratio and its coupling to central-cell beta as the
+  physical levers, tying the ranking analytically to the Pastukhov exponential; the DEC ladder places the conversion
+  efficiency edge of the window quantitatively; and the two-housing scaling shows one physics serving a factor-of-eight
+  range in machine length at nearly constant gain. Quantitatively the picture is consistent with the published
+  tandem-mirror and advanced-fuel literature: the plugging mechanism is the same positive ambipolar potential
+  demonstrated at kilovolt scale on TMX-U and GAMMA-10, and the burner simply asks a high-field REBCO plug to hold a
+  deeper potential than those experiments reached, which is precisely the extrapolation the sensitivity analysis flags
+  as load-bearing. The present Q<sub>E</sub> = 1.318 is an engineering gain that already includes
+  recirculation and closes at the 0.70 design DEC value (the 0.49 anchor is a below-floor bound), rather than a physics Q; the DEC ladder floor and design values sit within
+  the range measured on the Moir-Barr converters; and the neutron fraction f<sub>n</sub> = 5.44% is the expected order
+  for a D–³He system with a modest D-D side burn.</p>
+
+<p>The honest gate is carried plainly. One gate bounds the claims. The plugged, net-gain branch has not been validated
+  against a plugged-mirror measurement: WHAM benchmarks only the unplugged regime (e&#966;<sub>i</sub>/T<sub>i</sub>
+  between 0.03 and 0.07, below the 0.5 plug threshold), so the quantitative performance of the high-field plug at the
+  design potential e&#966;<sub>i</sub>/T<sub>i</sub> = 2.764 is the one open experimental item. It is addressed by the
+  26.49 T plug-coil qualification and, ultimately, by a plugged end-cell test. Two secondary caveats follow the same
+  line: the central-cell &#946;<sub>c</sub> = 0.55 is an assumed input rather than an MHD-solved equilibrium (its
+  stability is treated in the companion transport-and-MHD study), and the warm-fill that stabilises the DCLC loss-cone
+  leaves a residual Alfven-ion-cyclotron branch that is a plug-gate caveat, not a showstopper. The database and
+  sensitivity results are 0-D on a verified evaluator; higher-dimensional kinetic effects are carried in the companion
+  end-cell and recirculation studies.</p>
+
+<p>The Kronos D–³He tandem-mirror burner reaches net electric gain at Q<sub>E</sub> = <strong>1.318</strong> and holds
+  Q<sub>E</sub> &gt; 1 across all 25 samples of a broad density-temperature box (Q<sub>E</sub> = 1.107 to 1.414), with a
+  40,000-sample global Monte-Carlo returning 1.317 at P(Q<sub>E</sub> &gt; 1) = 1.0. Global sensitivity ranks the plug
+  density ratio as the leading driver (S<sub>1</sub> = 0.41), coupled to central-cell beta (S<sub>T</sub> = 0.87), and
+  this follows analytically from the exponential Pastukhov dependence on the plug potential, identifying the high-field
+  plug as the subsystem to engineer first. One physics scales across two housings, from +104.2 MWe net at 55 m to
+  +850.0 MWe net at 440 m, at nearly constant gain and recirculation. A WHAM benchmark validates the model in the
+  unplugged regime, matching fields, potential and neutron rate, and isolates the plugged-branch plug performance as the
+  single experimental checkpoint. The burner enters detailed design with a demonstrated, sensitivity-mapped operating
+  window and one well-posed open question. No net-electricity claim is made for the breeder, which is a separate machine
+  with a fuel mission; the burner is the power machine, and the economics of either is reported separately and is not
+  part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html">The Aegis Forward-Base Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24899190" title="DOI">DOI</a><span class="d">Pillar · Burner (Aegis) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-004-metrovolt-burner/the-metrovolt-data-center-burner-direct-dc-campus-power.html">The MetroVolt Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546743" title="DOI">DOI</a><span class="d">Pillar · Burner (MetroVolt) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-064-sloshing-ion-ambipolar-potential-formation-in-a-d-he-ta/sloshing-ion-ambipolar-potential-formation-in-a-d-3he-tandem.html">Sloshing-Ion Ambipolar-Potential Formation in a D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546875" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-065-central-cell-radial-transport-and-interchange-balloonin/central-cell-radial-transport-and-interchange-ballooning-mhd.html">Central-Cell Radial Transport and Interchange/Ballooning MHD Stability in a D–…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546876" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-066-end-cell-expander-and-halo-physics-in-a-d-3he-tandem-mi/end-cell-expander-and-halo-physics-in-a-d-3he-tandem-mirror.html">End-Cell, Expander, and Halo Physics in a D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546878" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-067-tandem-mirror-end-cell-and-plug-alternatives-for-a-d-he/tandem-mirror-end-cell-and-plug-alternatives-for-a-d-3he-burner.html">Tandem-Mirror End-Cell and Plug Alternatives for a D–³He Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546881" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the tandem-mirror design-space mapping at the centre, linking to the de-risking register, the Aegis forward-base burner, the 26.49 T plug coil, the direct energy conversion study, the sloshing-ion ambipolar potential, and the global sensitivity and uncertainty quantification.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f7efdb" stroke="#e6d4a6"/><text x="180" y="14" class="lbl">Aegis</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="40" y="76" class="lbl">plug coil</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="76" class="lbl">DEC</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">UQ</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">design space</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the burner net-gain case:</b> this paper maps the operating window of the D–³He
+  tandem-mirror burner, showing net electric gain is a broad interior with the plug identified as the pacing subsystem
+  and one experimental checkpoint. Its gate serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the forward-base housing whose
+  window it maps is the Aegis burner; the pacing plug subsystem is the 26.49 T plug-coil engineering study
+ ; the converter that realises the DEC ladder is the direct-energy-conversion study; the
+  self-consistent plug-potential formation is the sloshing-ion study; the electron-temperature closure is the
+  synchrotron-transport study; the recirculation-resolved gain and the carried-open plug gate are <a href="../KFE-068-recirculation-resolved-q-e-closure-in-a-d-he-tandem-mir/recirculation-resolved-q-e-closure-in-a-d-3he-tandem-mirror.html"><i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546884" title="DOI">DOI</a>;
+  and the cross-machine uncertainty analysis this is the burner slice of is <a href="../KFE-095-global-sensitivity-and-uncertainty-quantification-acros/global-sensitivity-and-uncertainty-quantification-across-the.html"><i>Global Sensitivity and Uncertainty Quantification</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546932" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">BU-L1-A1 · reference power balance</span>
+  <span class="gatechip">BU-L2-A2 · net-gain database</span>
+  <span class="gatechip">KX-L1-A5-BU · 40,000-sample UQ</span>
+  <span class="gatechip">HX-05 · global sensitivity</span>
+  <span class="gatechip">BU-L1-A10 / BU-SX-01 · DEC ladder</span>
+  <span class="gatechip">AG-L1-A1 · two-housing scaling</span>
+  <span class="gatechip">BU-L2-A3 · WHAM benchmark</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The reference power balance and the design-space scan come from the Kronos toolkit's 0-D mirror evaluator, which
+    closes the Pastukhov-Fokker-Planck end-loss model by a damped Newton iteration to a residual below 10<sup>&#8722;10</sup>,
+    with Maxwellian reactivities from the Bosch-Hale parametrisation evaluated by adaptive Gauss-Legendre quadrature. The
+    global sensitivity indices come from the Saltelli-Sobol estimator (SALib), and the 40,000-sample uncertainty
+    quantification from the same evaluator run as an embarrassingly parallel ensemble. Three kinetic codes bound the
+    reduced-order closure without entering the 0-D anchors: a particle-in-cell code for the drift-cyclotron-loss-cone and
+    Alfven-ion-cyclotron microstability that sets the warm-fill, and a CQL3D-class mirror solver with ray tracing for the
+    Fokker-Planck plug and end-loss kinetics and the WHAM cross-check. The heavy sampling and kinetic solves ran on a GPU
+    high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">0-D mirror evaluator (solve_mirror)</span>
+    <span class="codechip">Bosch-Hale reactivities</span>
+    <span class="codechip">SALib (Saltelli-Sobol)</span>
+    <span class="codechip">WarpX-class PIC (DCLC / AIC)</span>
+    <span class="codechip">CQL3D-class mirror solver + ray tracing</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546870">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-059_package/</code>: the frozen public anchors, the reference power balance, the 25-point net-gain
+    database, the Sobol indices, the DEC ladder, the two-housing scaling and the WHAM benchmark as data, the figure
+    scripts, a reproduce notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen reference and design-space anchors, each carrying its
+    gate serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX) 0-D mirror
+    evaluator closing the Pastukhov-Fokker-Planck end-loss model by a damped Newton solve to a residual below
+    10<sup>&#8722;10</sup> (reference balance Q<sub>E</sub> 1.318, P<sub>fus</sub> 4298.5 MW, &#966;<sub>i</sub>
+    248.75 keV, &#964;<sub>p</sub> 3.73 s), Bosch-Hale reactivities by adaptive Gauss-Legendre quadrature, the SALib
+    Saltelli-Sobol estimator (plug density ratio S<sub>1</sub> 0.41, central-cell β S<sub>T</sub> 0.87), a 40,000-sample
+    evaluator ensemble (Q<sub>E</sub> 1.317 (spread 0.14 over the bounded input ranges), P(Q<sub>E</sub>&gt;1) 1.0), a particle-in-cell code for the DCLC and
+    AIC microstability, and a CQL3D-class mirror solver with ray tracing for the Fokker-Planck kinetics and the WHAM
+    cross-check (central field 0.828 T, mirror ratio 20.5). The heavy sampling and kinetic solves ran on a GPU
+    high-performance-computing campaign, with no hardware model or vendor named and no economic quantity anywhere in the
+    campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-059_package/KFE-059_PROVENANCE.md</code> and <code>KFE-059_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_52_2026,
+  author    = {Ford, P. I.},
+  title     = {{Tandem-Mirror Design-Space Mapping for a D--3He Burner:
+               0-D Power Balance Benchmarked against WHAM and the
+               Pastukhov-Plug Operating Point}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546870},
+  url       = {https://doi.org/10.5281/zenodo.24546870},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Tandem-Mirror Design-Space Mapping for a D-3He Burner: 0-D Power
+      Balance Benchmarked against WHAM and the Pastukhov-Plug Operating
+      Point
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546870
+UR  - https://doi.org/10.5281/zenodo.24546870
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Tandem-Mirror Design-Space Mapping for a D-3He Burner: 0-D Power
+  Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546870"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Aegis Forward-Base Burner: Q_E Closure, Plug Requirement, and Mirror Confinement in an Islanded Low-Neutron D–3He Tandem Mirror.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24899190">10.5281/zenodo.24899190</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Engineering the 26.49 T Plug Coil of a D–³He Tandem-Mirror Burner: Three-Dimensional Structural FEA, No-Insulation REBCO Quench Margin and Throat-Conductor Stress.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546820">10.5281/zenodo.24546820</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct Energy Conversion for a D–3He Tandem-Mirror Burner: Recovering Charged-Particle Power Directly Without a Thermal Cycle.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546749">10.5281/zenodo.24546749</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Sloshing-Ion Ambipolar-Potential Formation in a D–³He Tandem-Mirror Burner: The Density-Ratio–Potential Pareto and Non-Maxwellian Tail Control.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546875">10.5281/zenodo.24546875</a>.</li>
+  <li>P. I. Ford. <i>Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner: Pinning the Electron Temperature at the Maximum-Q_E Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546873">10.5281/zenodo.24546873</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner: The Synchrotron-Limited Operating Point and the Carried-Open Plug Gate.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546884">10.5281/zenodo.24546884</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Global Sensitivity and Uncertainty Quantification across the Breeder and Burner Design Planes: A 40,000-Sample Monte-Carlo Ranking of the Frozen Anchors.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546932">10.5281/zenodo.24546932</a>.</li>
+  <li>V. P. Pastukhov. Collisional losses of electrons from an adiabatic trap in a plasma with a positive potential. <i>Nucl. Fusion</i> <b>14</b> 3 (1974). DOI <a href="https://doi.org/10.1088/0029-5515/14/1/001">10.1088/0029-5515/14/1/001</a>.</li>
+  <li>R. H. Cohen, T. D. Rognlien and D. E. Baldwin. Collisional loss of electrostatically confined species in a magnetic mirror. <i>Nucl. Fusion</i> <b>18</b> 1229 (1978).</li>
+  <li>F. Najmabadi, R. W. Conn and R. H. Cohen. Collisional end loss of electrostatically confined particles in a magnetic mirror field. <i>Nucl. Fusion</i> <b>24</b> 75 (1984).</li>
+  <li>T. K. Fowler and B. G. Logan. The tandem mirror reactor. <i>Comments Plasma Phys. Control. Fusion</i> <b>2</b> 167 (1977).</li>
+  <li>D. E. Baldwin and B. G. Logan. Improved tandem mirror fusion reactor. <i>Phys. Rev. Lett.</i> <b>43</b> 1318 (1979). DOI <a href="https://doi.org/10.1103/PhysRevLett.43.1318">10.1103/PhysRevLett.43.1318</a>.</li>
+  <li>T. C. Simonen et al. Operation of the tandem mirror plasma experiment with thermal barriers. <i>Phys. Rev. Lett.</i> <b>50</b> 1668 (1983). DOI <a href="https://doi.org/10.1103/PhysRevLett.50.1668">10.1103/PhysRevLett.50.1668</a>.</li>
+  <li>T. Cho et al. Observation and control of transverse energy-transport barrier in the GAMMA 10 tandem mirror. <i>Phys. Rev. Lett.</i> <b>94</b> 085002 (2005). DOI <a href="https://doi.org/10.1103/PhysRevLett.94.085002">10.1103/PhysRevLett.94.085002</a>.</li>
+  <li>T. K. Fowler, R. W. Moir and T. C. Simonen. A new simpler way to obtain high fusion power gain in tandem mirrors. <i>Nucl. Fusion</i> <b>57</b> 056014 (2017). DOI <a href="https://doi.org/10.1088/1741-4326/aa5e54">10.1088/1741-4326/aa5e54</a>.</li>
+  <li>R. W. Moir and W. L. Barr. Venetian-blind direct energy converter for fusion reactors. <i>Nucl. Fusion</i> <b>13</b> 35 (1973). DOI <a href="https://doi.org/10.1088/0029-5515/13/1/005">10.1088/0029-5515/13/1/005</a>.</li>
+  <li>W. L. Barr and R. W. Moir. Test results on plasma direct converters. <i>Nucl. Technol. Fusion</i> <b>3</b> 98 (1983).</li>
+  <li>H-S. Bosch and G. M. Hale. Improved formulas for fusion cross-sections and thermal reactivities. <i>Nucl. Fusion</i> <b>32</b> 611 (1992). DOI <a href="https://doi.org/10.1088/0029-5515/32/4/I07">10.1088/0029-5515/32/4/I07</a>.</li>
+  <li>W. M. Nevins. A review of confinement requirements for advanced fuels. <i>J. Fusion Energy</i> <b>17</b> 25 (1998). DOI <a href="https://doi.org/10.1023/A:1022513215080">10.1023/A:1022513215080</a>.</li>
+  <li>G. L. Kulcinski and J. F. Santarius. Advanced fuels under debate. <i>Nature</i> <b>396</b> 724 (1998). DOI <a href="https://doi.org/10.1038/25456">10.1038/25456</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023). DOI <a href="https://doi.org/10.1017/S0022377823000806">10.1017/S0022377823000806</a>.</li>
+  <li>J. Egedal, D. Endrizzi, C. B. Forest and T. K. Fowler. Fusion by beam ions in a low collisionality, high mirror ratio magnetic mirror. <i>Nucl. Fusion</i> <b>62</b> 126053 (2022). DOI <a href="https://doi.org/10.1088/1741-4326/ac99ec">10.1088/1741-4326/ac99ec</a>.</li>
+  <li>A. Saltelli et al. Variance based sensitivity analysis of model output: design and estimator for the total sensitivity index. <i>Comput. Phys. Commun.</i> <b>181</b> 259 (2010). DOI <a href="https://doi.org/10.1016/j.cpc.2009.09.018">10.1016/j.cpc.2009.09.018</a>.</li>
+  <li>I. M. Sobol'. Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates. <i>Math. Comput. Simul.</i> <b>55</b> 271 (2001). DOI <a href="https://doi.org/10.1016/S0378-4754(00)00270-6">10.1016/S0378-4754(00)00270-6</a>.</li>
+  <li>R. F. Post. The magnetic mirror approach to fusion. <i>Nucl. Fusion</i> <b>27</b> 1579 (1987). DOI <a href="https://doi.org/10.1088/0029-5515/27/10/001">10.1088/0029-5515/27/10/001</a>.</li>
+  <li>D. D. Ryutov. Open-ended traps. <i>Sov. Phys. Usp.</i> <b>31</b> 300 (1988). DOI <a href="https://doi.org/10.1070/PU1988v031n04ABEH005747">10.1070/PU1988v031n04ABEH005747</a>.</li>
+  <li>G. I. Dimov, V. V. Zakaidakov and M. E. Kishinevsky. Thermonuclear confinement with twin mirror systems. <i>Sov. J. Plasma Phys.</i> <b>2</b> 326 (1976).</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a></li>
+    <li><b>PDF:</b> <a href="tandem-mirror-design-space-mapping-for-a-d-3he-burner-0-d-power.pdf">tandem-mirror-design-space-mapping-for-a-d-3he-burner-0-d-power.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-059_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-059_package/KFE-059_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-059_package/scripts/KFE-059_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: The net-gain database (BU-L2-A2)</td><td><code>KFE-059_database.csv</code></td><td><code>KFE-059_make_figures.py</code></td></tr>
+<tr><td>Figure 2: Global sensitivity of the burner engineering gain (Saltelli-Sobol, HX-05</td><td><code>KFE-059_sensitivity.csv</code></td><td><code>KFE-059_make_figures.py</code></td></tr>
+<tr><td>Figure 3: The direct-energy-conversion efficiency ladder and the net-gain crossove</td><td><code>KFE-059_dec_ladder.csv</code></td><td><code>KFE-059_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html"><div class="t">The Aegis Forward-Base Burner</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-028-burner-plug-coil-engineering/engineering-the-26-49-t-plug-coil-of-a-d-3he-tandem-mirror.html"><div class="t">Engineering the 26.49 T Plug Coil</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-006-direct-energy-conversion/direct-energy-conversion-for-a-d-3he-tandem-mirror-burner.html"><div class="t">Direct Energy Conversion</div><div class="ln">Burner</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546870</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.52</dd>
+    <dt>Title</dt><dd>Tandem-Mirror Design-Space Mapping for a D–³He Burner</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546870</b> · supersedes 10.5281/zenodo.22645911</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-059_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Tandem-Mirror Design-Space Mapping for a D–³He Burner. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546870</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

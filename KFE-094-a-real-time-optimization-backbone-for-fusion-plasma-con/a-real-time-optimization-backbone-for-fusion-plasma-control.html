@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="53a5d2ee80a0779a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Real-Time Optimization Backbone for Fusion Plasma Control: Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity Engines at Control Latency, Kronos Fusion Energy</title>
+<meta name="description" content="Real-time control of a compact spherical tokamak is a constrained optimization that must be solved to a certified answer inside each control period. This record formalises the four-engine optimization backbone for the Hyperion breeder (I_p 9.66 MA, Q 3.076, P_fus 85.04 MW, negative triangularity -0.30). A control-barrier quadratic program renders the operating set forward-invariant: a perturbation sequence driving the unclamped loop to normalised beta 4.20 with 50/100 violations is held by the clamped loop at a maximum 3.500 with 0/100 violations using a bounded command u in [1.06, 1.25]. A reduced-basis POD-Galerkin solver reaches 2.9e-6 relative error at rank 8 in 0.19x the storage at the Eckart-Young-optimal rate. A coupled setpoint optimizer returns the admissible current window 8.779 to 9.656 MA, its fluence-limited upper edge recovering the design point. An adjoint-sensitivity engine supplies exact, parameter-dimension-independent gradients matching finite differences to better than 1e-3. Cross-cutting control substrate. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Real-Time Optimization Backbone for Fusion Plasma Control, Kronos Fusion Energy">
+<meta property="og:description" content="A certified control-barrier QP (0/100 forward invariance), a reduced-basis POD-Galerkin solver (2.9e-6 at rank 8, 0.19x storage), a coupled setpoint window (8.779 to 9.656 MA recovering the 9.66 MA design point) and an adjoint engine (gradients to 1e-3) define a real-time optimization substrate for an autonomous compact-ST breeder controller.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/KFE-094_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/a-real-time-optimization-backbone-for-fusion-plasma-control.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/KFE-094_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/a-real-time-optimization-backbone-for-fusion-plasma-control.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="A Real-Time Optimization Backbone for Fusion Plasma Control: Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity Engines at Control Latency">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546929">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/a-real-time-optimization-backbone-for-fusion-plasma-control.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Real-time control; Quadratic program; Control barrier function; Forward invariance; Reduced-order model; POD-Galerkin; Adjoint sensitivity; Setpoint optimization; Model predictive control; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"A Real-Time Optimization Backbone for Fusion Plasma Control: Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity Engines at Control Latency",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546929",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">&#9680; Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m3 0h2m4 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h5m5 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m1 0h1m3 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m4 0h1m2 0h1m-20 1h1m5 0h1m1 0h1m1 0h4m1 0h3m2 0h3m2 0h3m-28 1h1m3 0h2m1 0h1m2 0h1m2 0h1m1 0h3m1 0h2m2 0h2m1 0h2m-28 1h1m2 0h1m1 0h5m5 0h4m1 0h1m1 0h1m-23 1h2m1 0h3m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-26 1h3m1 0h4m3 0h5m3 0h1m2 0h2m4 0h1m-29 1h2m13 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-28 1h2m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m5 0h1m1 0h4m-27 1h2m7 0h1m1 0h1m2 0h1m4 0h1m6 0h1m1 0h1m-28 1h1m1 0h1m1 0h2m1 0h4m3 0h3m1 0h1m5 0h2m-27 1h1m1 0h2m1 0h1m1 0h2m1 0h4m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h2m1 0h2m1 0h1m1 0h4m3 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h1m2 0h1m1 0h4m1 0h2m1 0h1m2 0h1m2 0h3m-24 1h1m4 0h7m2 0h4m2 0h5m1 0h3m-21 1h2m2 0h1m1 0h7m3 0h2m-26 1h7m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m4 0h2m1 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m5 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m3 0h2m4 0h7m-28 1h1m5 0h1m3 0h1m4 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m1 0h3m4 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy &middot; Cross-cutting &middot; Real-time control substrate for the breeder and the burner</div>
+  <h1 class="cover-title">A Real-Time Optimization Backbone for Fusion Plasma Control</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.87</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546929</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition &middot; The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy &middot; Cross-cutting &middot; Real-time control substrate for the breeder and the burner</div>
+  <h1 class="title">A Real-Time Optimization Backbone for Fusion Plasma Control</h1>
+  <p class="claim">Real-time control of a compact, high-power-density spherical tokamak is a constrained optimization that
+    must be solved to a certified answer inside each control period, every period; the controller is only as trustworthy
+    as its ability to solve that program fast, accurately, and safely.
+    <em>This record formalises the optimization backbone that makes this tractable for the Hyperion breeder and
+    demonstrates three of its four engines at the kernel level. A control-barrier quadratic program renders the operating
+    set <strong>&#946;<sub>N</sub> &#8804; 3.5</strong> forward-invariant: a perturbation sequence that drives the
+    unclamped loop to <strong>&#946;<sub>N</sub> = 4.20</strong> with <strong>50/100</strong> steps in violation is held
+    by the clamped loop at a maximum <strong>3.500</strong> with minimum barrier value <strong>+0.000</strong> and
+    <strong>0/100</strong> violations, using only a bounded, non-saturating command <strong>u &#8712; [1.06, 1.25]</strong>.
+    A reduced-basis (POD-Galerkin) kinetic solver converges at the Schmidt-Eckart-Young-Mirsky-optimal rate: on a
+    <strong>128&#215;64</strong> Bhatnagar-Gross-Krook problem the relative error falls to <strong>2.9&#215;10<sup>&#8722;6</sup></strong>
+    at rank 8 in <strong>0.1885</strong> (about <strong>0.19&#215;</strong>) the dense storage, the quantitative basis for
+    a <strong>&#8776; 100&#215;</strong> real-time speed-up. A coupled setpoint optimizer returns the admissible
+    plasma-current window <strong>I<sub>p</sub> &#8712; [8.779, 9.656] MA</strong>, its fluence-limited upper edge
+    reproducing the design point. An adjoint-sensitivity engine supplies the exact, parameter-dimension-independent
+    gradients the other three consume, matching finite differences to better than <strong>10<sup>&#8722;3</sup></strong>.
+    Each engine is derived, verified against a published benchmark, and gated by an explicit within-period acceptance
+    test.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting &middot; control substrate</span>
+    <span class="badge breeder">Breeder &middot; Hyperion anchor</span>
+    <span class="badge burner">Burner &middot; shared backbone</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span><b><a href="https://doi.org/10.5281/zenodo.24546929"><i>A Real-Time Optimization Backbone for Fusion Plasma Control</i></a></b> &middot; canonical 2.87</span>
+    <span>Version <b>v2 &middot; Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546929</b> <span style="color:var(--muted);font-weight:400">&middot; supersedes 10.5281/zenodo.22645899</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ==================== VISUAL ABSTRACT ==================== -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: a setpoint service, a reduced-basis surrogate and an adjoint engine advise, returning the admissible current window 8.779 to 9.656 megaamperes, a rank-8 reduced-basis error of 2.9 times ten to the minus six and exact gradients; a certified control-barrier quadratic program enforces, holding the normalised beta at a maximum 3.500 with zero of one hundred violations against an unclamped peak of 4.20; and a hard real-time boundary places the optimization engines above a sub-millisecond field-programmable-gate-array line while the actuator gates below ten microseconds enforce, so authority follows latency.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the engines advise -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE ENGINES &middot; ADVISE</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">setpoint &middot; reduced basis &middot; adjoint</text>
+          <!-- setpoint window strip -->
+          <text x="16" y="48" class="lbl" font-size="8">admissible current window</text>
+          <rect x="16" y="54" width="204" height="14" rx="3" fill="#eef2f8" stroke="#c9d2e0"/>
+          <rect x="70" y="54" width="110" height="14" rx="3" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="70" y="82" text-anchor="middle" class="lbl" font-size="7">8.779</text>
+          <text x="180" y="82" text-anchor="middle" class="lbl" font-size="7">9.656 MA</text>
+          <!-- reduced-basis decay -->
+          <text x="16" y="104" class="lbl" font-size="8">reduced-basis error vs rank</text>
+          <polyline points="22,150 70,132 118,116 166,106" fill="none" stroke="#1e3a6a" stroke-width="2"/>
+          <circle cx="70" cy="132" r="3" fill="var(--plasma)"/>
+          <text x="118" y="150" class="val" font-size="9" fill="#1e3a6a">rank 8: 2.9e-6</text>
+          <!-- adjoint gradient -->
+          <rect x="16" y="166" width="204" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="184" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">adjoint &#8711;J exact</text>
+          <text x="118" y="199" text-anchor="middle" class="lbl" font-size="8">matches finite differences to &lt; 1e-3</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the certified QP enforces -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CERTIFIED QP &middot; ENFORCES</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">forward invariance of {betaN &#8804; 3.5}</text>
+          <!-- mini beta plot -->
+          <line x1="26" y1="54" x2="206" y2="54" class="limline"/>
+          <text x="204" y="50" text-anchor="end" class="lbl" font-size="7.5">ceiling 3.5</text>
+          <path d="M26 120 Q80 40 116 44 Q152 40 206 120" fill="none" stroke="#b8882e" stroke-width="1.8"/>
+          <text x="116" y="40" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">unclamped 4.20</text>
+          <path d="M26 120 L70 54 L162 54 L206 120" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+          <rect x="18" y="150" width="196" height="54" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="170" text-anchor="middle" class="val" font-size="11" fill="#1e3a6a">0/100 violations</text>
+          <text x="116" y="186" text-anchor="middle" class="lbl" font-size="8.5">held at max 3.500 &middot; h_min +0.000</text>
+          <text x="116" y="198" text-anchor="middle" class="lbl" font-size="8">command u in [1.06, 1.25]</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the boundary -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE BOUNDARY &middot; LAST LINE</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">solvers advise &middot; the boundary enforces</text>
+          <rect x="18" y="40" width="204" height="30" rx="5" fill="#f1ecf6" stroke="#ddd2e6"/>
+          <text x="120" y="59" text-anchor="middle" class="val" font-size="9" fill="#5a4a6e">L3 to L4 solvers &middot; governor</text>
+          <!-- boundary line -->
+          <line x1="18" y1="94" x2="222" y2="94" stroke="var(--plasma)" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <text x="120" y="88" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">sub-millisecond FPGA boundary</text>
+          <rect x="18" y="116" width="204" height="30" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="120" y="135" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">actuator gates &lt; 10 us</text>
+          <rect x="18" y="168" width="204" height="36" rx="6" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="120" y="185" text-anchor="middle" class="lbl" font-size="8">closed feedback loop &lt; 1 ms</text>
+          <text x="120" y="198" text-anchor="middle" class="lbl" font-size="8">the AI never actuates directly</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The optimization backbone in three steps. The <b>engines advise</b>: a
+    setpoint service returns the admissible current window <b>8.779 to 9.656 MA</b>, a reduced-basis surrogate reaches a
+    rank-8 relative error of <b>2.9&#215;10<sup>&#8722;6</sup></b>, and an adjoint engine supplies exact gradients
+    matching finite differences to <b>&lt; 10<sup>&#8722;3</sup></b>. The <b>certified QP enforces</b>: it projects the
+    resulting command onto the forward-invariant safe set every period, holding <b>&#946;<sub>N</sub></b> at a maximum
+    <b>3.500</b> with <b>0/100</b> violations against an unclamped peak of <b>4.20</b>, using a bounded command
+    <b>u &#8712; [1.06, 1.25]</b>. The <b>boundary</b>: the optimization layers sit above a sub-millisecond
+    field-programmable-gate-array line with actuator gates below <b>10 &#181;s</b>, so the higher layers advise and the
+    boundary enforces, and no learned component is ever the last line of protection.
+    <span class="chart-note">Alt text: a three-panel diagram; a panel of advisory engines showing the admissible current
+    window from 8.779 to 9.656 megaamperes, a falling reduced-basis error curve marked rank 8 at 2.9 times ten to the
+    minus six, and an exact adjoint gradient; a certified quadratic program panel showing an unclamped normalised-beta
+    curve peaking at 4.20 above a 3.5 ceiling and a clamped curve held flat beneath it with zero of one hundred
+    violations and a command band from 1.06 to 1.25; and a boundary panel placing the solver and governor layers above a
+    dashed sub-millisecond field-programmable-gate-array line with actuator gates below ten microseconds and a closed
+    feedback loop below one millisecond.</span></figcaption>
+</figure>
+
+<!-- ==================== PLAIN-LANGUAGE SUMMARY ==================== -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A tokamak controller does not simply react. At every tick it has to solve a
+    small optimization problem: hold the plasma inside its safe operating box, track the target the physics has chosen,
+    and respect the limits of the actuators, and it has to return a safe, checked command before the control period runs
+    out, or it is useless. Two things make this hard for a compact breeder. The machine is small and fast, so the
+    controller has less than a thousandth of a second to answer. And every command carries a nuclear-safety consequence,
+    so the answer has to be not just quick but provably safe. This record builds the numerical machinery that answers
+    both, and it builds it as four interchangeable engines. The first is a safety filter written as a tiny optimization
+    that can never let the plasma pressure cross its ceiling: on a deliberately harsh test that pushes an unprotected
+    controller well past the limit on half of its steps, the protected controller holds exactly at the ceiling on every
+    step, and the mathematics proves it will always do so. The second replaces a slow, full physics calculation with a
+    compact low-rank approximation that is as accurate as the controller needs while being small enough to evaluate many
+    times inside a single control tick, with a provable guarantee that no approximation of that size could do better. The
+    third works out the operating current the machine should run at, landing on the frozen design value from the physical
+    limits alone, which is the strongest internal check available. The fourth computes exact sensitivities, the
+    derivatives the other three need, at a fixed cost no matter how many knobs there are to turn. All four sit in a fixed
+    control architecture whose single organising rule is that authority follows speed: the learned and model-based layers
+    advise, and a dedicated hardware boundary below them, faster than any of them, is the only thing that ever touches an
+    actuator. The honest limits are stated plainly. The engines are demonstrated at the kernel level, on reduced models
+    and canonical test problems rather than the full six-dimensional plasma; the full-machine solvers are built to the
+    same demonstrated patterns and admitted through the same acceptance tests, and that bridge is an engineering sequence,
+    not a finished claim.</p>
+</div>
+
+<!-- ==================== PUBLIC-CANON ANCHOR BOX ==================== -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters &middot; public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / fusion gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>KX-L1-A11 &middot; KX-L1-A5</td></tr>
+      <tr><td>Major / minor radius &middot; aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> &middot; A = <b>2.5</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Elongation / triangularity &middot; on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> &middot; B<sub>0</sub> = <b>8 T</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Safe-set ceiling / unclamped peak / clamped maximum</td><td>&#946;<sub>N</sub> &#8804; <b>3.5</b> / <b>4.20</b> / <b>3.500</b> (<b>0/100</b> vs <b>50/100</b>)</td><td>KX-L1-A13</td></tr>
+      <tr><td>Clamp command band / actuator floor / barrier gain</td><td><b>u &#8712; [1.06, 1.25]</b> / <b>0.5</b> / &#945; = <b>2.0 s<sup>&#8722;1</sup></b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Power-balance coefficients (W / &#964;<sub>E</sub> / &#946;<sub>N</sub><sup>DP</sup>)</td><td><b>16.06 MJ</b> / <b>0.358 s</b> / <b>1.53</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Reduced-basis error at rank 4 / 8 / 16</td><td><b>4.7&#215;10<sup>&#8722;3</sup></b> / <b>2.9&#215;10<sup>&#8722;6</sup></b> / <b>2.2&#215;10<sup>&#8722;10</sup></b></td><td>KX-L1-A16</td></tr>
+      <tr><td>Rank-8 storage fraction &middot; real-time target</td><td><b>0.1885</b> (&#8776; <b>0.19&#215;</b>) &middot; &#8776; <b>100&#215;</b></td><td>KX-L1-A16</td></tr>
+      <tr><td>Admissible current window (lower / upper)</td><td><b>8.779 MA</b> (q<sub>95</sub> = <b>3.3</b>) / <b>9.656 MA</b> (<b>18.85</b> dpa/fpy)</td><td>KX-L1-A21</td></tr>
+      <tr><td>Tritium production floor / minimum over the window</td><td><b>1.87 kg/yr</b> / <b>3.17 kg/yr</b> (non-binding)</td><td>KX-L1-A21</td></tr>
+      <tr><td>Adjoint vs finite-difference gate &middot; design-point regression</td><td>&lt; <b>10<sup>&#8722;3</sup></b> &middot; Q <b>3.076326</b>, I<sub>p</sub> <b>9.656 MA</b></td><td>SH-184 &middot; KX-L1-A21</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The design-point geometry
+    is the frozen negative-triangularity configuration. The gain Q = 3.076 and fusion power P<sub>fus</sub> = 85.04 MW are
+    the fusion performance the control stack holds, not a net-power claim: Hyperion is a breeder with a fuel mission. The
+    centrepost at 16.84 T is the breeder magnet; the burner plug coil at <b>26.49 T</b> is a wholly separate magnet of the
+    distinct D-<sup>3</sup>He tandem-mirror burner, whose own frozen control anchors are engineering gain <b>1.318</b> and
+    neutron fraction <b>5.44%</b>.</p>
+</div>
+
+<!-- ==================== CONTENTS ==================== -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">&#9776;</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Control as an optimization solved every period</span><span class="sn">&#167;1</span></a></li>
+  <li><a href="#s2"><span>The compact breeder, the four engines, and the gap</span><span class="sn">&#167;2</span></a></li>
+  <li><a href="#s3"><span>The per-period program and the certified control-barrier QP</span><span class="sn">&#167;3</span></a></li>
+  <li><a href="#s4"><span>The reduced-basis kinetic solver</span><span class="sn">&#167;4</span></a></li>
+  <li><a href="#s5"><span>The adjoint-sensitivity engine</span><span class="sn">&#167;5</span></a></li>
+  <li><a href="#s6"><span>The coupled setpoint program</span><span class="sn">&#167;6</span></a></li>
+  <li><a href="#s7"><span>The eight-layer stack and the hard real-time boundary</span><span class="sn">&#167;7</span></a></li>
+  <li><a href="#s8"><span>The backbone, productized, and the acceptance roster</span><span class="sn">&#167;8</span></a></li>
+  <li><a href="#s9"><span>Against the literature, two magnets, and conclusion</span><span class="sn">&#167;9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#fig1-cap">The certified control-barrier QP clamp</a></li>
+  <li><span class="fn">Figure 2</span><a href="#command-cap">The clamp seen from the actuator: bounded command, authority to spare</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fig2-cap">Reduced-basis kinetic solve</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig3-cap">Adjoint-sensitivity verification</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig4-cap">The coupled setpoint window</a></li>
+  <li><span class="fn">Figure 6</span><a href="#tritium-cap">The breeding floor is non-binding across the window</a></li>
+  <li><span class="fn">Figure 7</span><a href="#latency-cap">Authority follows latency</a></li>
+  <li><span class="fn">Figure 8</span><a href="#magnets-cap">Two distinct magnets, one shared backbone</a></li>
+</ol></div>
+
+
+<!-- ==================== RESULTS SCORECARD ==================== -->
+<h2 class="sec" id="results"><span class="n">&#9670;</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, reproducible kernels, or a demonstrated architectural property. <b>Honest finding</b> = a real, named assumption
+  or limitation carried openly, not a completed full-plant demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The certified QP renders the safe set forward-invariant
+      <small>Driven by a seeded perturbation ramp, the unclamped greedy loop reaches a normalised beta of 4.20 and violates the barrier on 50 of 100 steps; the control-barrier-QP-clamped loop, applying the closed-form clamp every step, holds a maximum 3.500 with minimum barrier value exactly +0.000 and 0/100 violations, using only a bounded, non-saturating command in [1.06, 1.25] that never reaches the 0.5 floor (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">0/100 violations &middot; max 3.500 &middot; u in [1.06, 1.25]</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Forward invariance is proven, not merely observed
+      <small>A comparison-lemma argument (Theorem 1) shows that if the barrier constraint holds along the trajectory and the state starts safe, then h(x(t)) is at least h(x(0)) e^(-alpha t), which stays non-negative, so the safe set is forward-invariant for the barrier gain alpha = 2.0 per second. The 0/100 discrete result is the numerical confirmation of this continuous guarantee (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">h(t) &#8805; h(0) e<sup>&#8722;&#945;t</sup> &#8805; 0</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The reduced-basis solve is Eckart-Young optimal
+      <small>On a 128x64 Bhatnagar-Gross-Krook problem the reduced-basis relative error falls from 4.7e-3 at rank 4 to 2.9e-6 at rank 8 and 2.2e-10 at rank 16, the Schmidt-Eckart-Young-Mirsky-optimal rate: no rank-r approximation can do better. The rank-8 solve, already at part-per-million accuracy, is carried in 0.1885 (about 0.19x) the dense storage (KX-L1-A16)</small></div>
+    <div class="band"><span class="val">rank-8 error 2.9&#215;10<sup>&#8722;6</sup> &middot; 0.1885 storage</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Accuracy per rank sets a real-time speed-up target
+      <small>Accuracy grows exponentially in retained rank while storage grows only linearly, and the accuracy-controlled speed-up scales as the dense-to-reduced cost ratio of order mn/r-squared. A rank-8 surrogate holds sub-10^-5 fidelity, comfortably inside the control tolerance, which is the quantitative basis for the approximately 100x real-time target (KX-L1-A16)</small></div>
+    <div class="band"><span class="val">O(mn/r<sup>2</sup>) speed-up &middot; &#8776; 100&#215; target</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The adjoint supplies exact gradients at dimension-independent cost
+      <small>The adjoint (reverse-mode) gradients match finite differences component by component to better than the 10^-3 acceptance gate in the infinity norm. The adjoint delivers the entire gradient with one forward and one adjoint solve, independent of the parameter dimension P, whereas a finite-difference gradient costs P+1 forward solves and its error is irreducibly floored near a step of 10^-8 (SH-032, SH-184)</small></div>
+    <div class="band"><span class="val">matches finite differences to &lt; 10<sup>&#8722;3</sup></span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The setpoint optimizer recovers the design point from physics alone
+      <small>The coupled setpoint program returns the admissible current window 8.779 to 9.656 MA. The fluence-limited upper edge, where the centrepost damage rate meets its 18.85 dpa/fpy ceiling, reproduces the canonical design point 9.66 MA; the lower edge is set by the MHD safety factor at q95 = 3.3. The optimizer, given only physical limits, lands on the frozen design point (KX-L1-A21)</small></div>
+    <div class="band"><span class="val">window 8.779 to 9.656 MA &middot; recovers 9.66 MA</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The tritium-production floor is non-binding across the window
+      <small>The tritium-production requirement of 1.87 kg/yr is non-binding across the whole admissible window, whose minimum production is 3.17 kg/yr, so the operating window is set entirely by the fluence-MHD pair rather than the breeding floor. The breeder mission is held throughout, with no net-electricity claim (KX-L1-A21)</small></div>
+    <div class="band"><span class="val">min 3.17 vs 1.87 kg/yr floor</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Authority follows latency: the AI never actuates directly
+      <small>The four engines live low in an eight-layer (L0 to L7) stack: the certified QP, reduced-basis and adjoint engines at the numerical-solver layer L3, the setpoint governor at the advanced-control layer L4. A strict sub-millisecond field-programmable-gate-array boundary, with synchronised actuator gates below 10 microseconds, stands between the optimization layers and the plant. The higher layers advise; the boundary enforces (KFE-CF-BR-112)</small></div>
+    <div class="band"><span class="val">sub-ms FPGA boundary &middot; gates &lt; 10 &#181;s</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Every engine is gated by a within-period acceptance test
+      <small>The three demonstrated kernels, plus the adjoint engine, become four productized backbone components, each mapped to a frozen kernel and a productization serial and each admitted to control authority only after clearing a within-period acceptance test: the QP solved within the control period, the reduced-basis error within tolerance at the speed target, the setpoint objective improved against baseline, and the adjoint gradients matching finite differences (KFE-CF-SH-184)</small></div>
+    <div class="band"><span class="val">4 productized components &middot; KFE-CF serials</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: the kernels are at the reduced-model level
+      <small>The demonstrated kernels are at the reduced-model level. The control-barrier clamp is a one-dimensional, design-point-anchored surrogate of the normalised-beta power-balance dynamics, and the reduced-basis result is on a canonical 128x64 Bhatnagar-Gross-Krook test problem rather than the full six-dimensional gyrokinetic field. The full-plant multivariable solvers are built to these demonstrated patterns and gated by the within-period acceptance tests</small></div>
+    <div class="band"><span class="val">1-D betaN clamp &middot; canonical 128&#215;64 BGK</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Scalar to multivariable, under relative-degree-one
+      <small>The closed-form scalar clamp generalises to the multivariable QP only under the standard assumption that the safety-critical constraints remain of relative degree one, which higher-order barrier constructions relax at additional cost. The multivariable program is a standard convex QP solvable by operator-splitting or active-set solvers at the required rate; bridging from the kernels to the full plant is the acceptance-gated engineering sequence</small></div>
+    <div class="band"><span class="val">closed form generalises, standard assumption</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">One backbone, two distinct magnets
+      <small>The same four engines close the loop on the separate D-3He tandem-mirror burner, whose certified-clamp kernel reproduces its own design-point anchors (engineering gain 1.318, neutron fraction 5.44 percent, plug field 26.49 T) on the burner's distinct high-field plug magnet. The breeder centrepost (16.84 T) and the burner plug (26.49 T) are two different magnets serving two different confinement concepts; the optimization substrate is shared, the anchors are not (KX-L1-A13-BU)</small></div>
+    <div class="band"><span class="val">breeder centrepost 16.84 T &middot; burner plug 26.49 T</span><span class="pill met">Met</span></div>
+  </div>
+</div>
+
+<!-- ==================== BODY ==================== -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Control as an optimization solved every period</h2>
+<p class="lead">A tokamak controller does not merely react. At each sampling instant it solves a constrained optimization,
+  hold the plasma inside its safe set, track a physics-chosen setpoint, respect actuator limits, and it must return a
+  feasible, certified command before the control period elapses, or it is useless. Feedback control of tokamak equilibria
+  and profiles is a mature discipline: magnetic diagnostics feed real-time equilibrium reconstruction, shape and position
+  controllers close the loop on the resulting estimate, and physics-based profile simulators now run inside the control
+  cycle.</p>
+
+<p>The next generation of devices raises the stakes on both speed and guarantees. ITER-class control couples
+  current-profile regulation, tearing-mode suppression and kinetic control into a single real-time budget, and learned
+  controllers have entered the loop directly: a deep reinforcement-learning agent has been trained to command tokamak coil
+  voltages and realise a variety of plasma shapes, negative triangularity among them, from magnetic measurements alone,
+  while deep networks forecast disruptive instabilities across machines. Every one of these advances is bounded by the
+  same two quantities: how fast the underlying optimization can be solved, and whether its answer can be certified before
+  it reaches the actuators. This record is about that optimization substrate, the <em>backbone</em> beneath the autonomy
+  programme rather than any single controller.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The compact breeder, the four engines, and the gap</h2>
+<p>A spherical tokamak confines a large plasma current in a small volume, which is precisely what makes it an attractive
+  neutron source and breeder platform and, at the same time, what makes it demanding to control. The Hyperion breeder
+  holds I<sub>p</sub> = <strong>9.66 MA</strong> at a major radius of only R<sub>0</sub> = <strong>1.20 m</strong>, behind
+  a centrepost magnet at a peak field of <strong>16.84 T</strong>, in a negative-triangularity
+  (&#948; = <strong>&#8722;0.30</strong>) regime chosen because it accesses good confinement without the edge pressure
+  pedestal and the edge-localised-mode cycle of conventional H-mode. In a device this compact the characteristic times of
+  the excursions that matter, normalised-pressure transients, vertical instability, magnet events, are short, and every
+  actuation carries a nuclear-safety consequence, so the controller cannot afford either a slow model or an uncertified
+  command. Hyperion is a breeder with a fuel mission, not a net-electricity machine; its gain Q = <strong>3.076</strong>
+  and fusion power P<sub>fus</sub> = <strong>85.04 MW</strong> are the fusion performance the control stack must hold, and
+  its high-field centrepost is a wholly separate magnet from the burner plug coil of the distinct Kronos burner product.</p>
+
+<p>Four capabilities make within-period control possible: a quadratic-programming (QP) solver fast enough to run every
+  period; a reduced-basis solver that replaces a full physics solve with a low-rank one at controlled accuracy; an adjoint
+  engine that supplies exact gradients at a cost independent of the parameter dimension; and a setpoint optimizer that
+  chooses the operating target under coupled physical limits. Individually these are standard tools, control-barrier
+  functions and their QP realisation, projection-based model reduction, the adjoint-state method, and constrained
+  optimization. What has been missing for the compact-ST breeder is a single, coherent backbone in which the four engines
+  are each derived against the frozen design point, each demonstrated on a concrete kernel whose numbers are reproducible,
+  and each bound to an explicit within-period acceptance test that must pass before the engine is granted control
+  authority. This record contributes that backbone, and sits inside the broader Kronos control programme: the AI and
+  real-time-control foundation, the negative-triangularity confinement anchor that fixes its operating point, the
+  standalone certified control-barrier safety filter whose forward-invariance guarantee the QP engine inherits, the
+  neural-operator flux surrogates the adjoint engine differentiates, the model-predictive burn controller that consumes
+  the QP, and the runtime-assurance boundary beneath it all. Every quantitative claim traces to a frozen anchor in the
+  Kronos Physics De-Risking Register, cited inline by its serial identifier (for example KX-L1-A13) so each number is
+  auditable.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> The per-period program and the certified control-barrier QP</h2>
+<p>Let the plasma state be <b>x</b>, the actuator command <b>u</b> in a box <b>U</b>, and the reduced-order plant
+  control-affine, <span class="boxeq">&#7819; = <b>f</b>(<b>x</b>) + <b>g</b>(<b>x</b>) <b>u</b>, &#160;&#160; <b>y</b> = <b>c</b>(<b>x</b>)</span>
+  with <b>f</b>, <b>g</b> locally Lipschitz. Every control period &#916;t<sub>c</sub> the backbone assembles and solves a
+  single composite program: a setpoint service returns a physics-admissible reference <b>r</b>*; a tracking layer proposes
+  a desired command <b>u</b><sub>des</sub> that would drive <b>y</b> toward <b>r</b>* using a fast surrogate; and a
+  certified safety filter projects <b>u</b><sub>des</sub> onto the set of commands that keep the state in its safe set,
+  <span class="boxeq"><b>u</b>* = arg min<sub><b>u</b> &#8712; <b>U</b></sub> &#189; (<b>u</b> &#8722; <b>u</b><sub>des</sub>)<sup>&#8868;</sup> <b>R</b> (<b>u</b> &#8722; <b>u</b><sub>des</sub>) &#160; s.t. &#160; &#7813;(<b>x</b>, <b>u</b>) &#8805; &#8722;&#945; h(<b>x</b>)</span>
+  where h(<b>x</b>) is a control-barrier function. This is a quadratic program: a convex quadratic objective subject to a
+  control-affine (hence linear in <b>u</b>) inequality plus the box. The four engines populate its ingredients, the
+  surrogate that evaluates <b>y</b>(<b>u</b>) (&#167;4), the gradients that build <b>u</b><sub>des</sub> (&#167;5), the
+  barrier that forms the constraint (here), and the reference <b>r</b>* (&#167;6), and the solve must complete within
+  &#916;t<sub>c</sub>.</p>
+
+<p><strong>The safe set and its barrier.</strong> The safety-critical controlled quantity for the breeder is the
+  normalised beta &#946;<sub>N</sub>, whose ceiling protects the plasma against the ideal-MHD &#946;-limit. Define the
+  safe set <b>C</b> = {<b>x</b> : h(<b>x</b>) &#8805; 0} with h(<b>x</b>) = &#946;<sub>N</sub><sup>max</sup> &#8722;
+  &#946;<sub>N</sub>(<b>x</b>) and &#946;<sub>N</sub><sup>max</sup> = <strong>3.5</strong>. Because &#946;<sub>N</sub> has
+  relative degree one with respect to the confinement command u (an H<sub>98</sub>-equivalent modulation of the power
+  balance), the barrier constraint is a single scalar inequality affine in u, and the QP admits a closed-form solution by
+  projecting u<sub>des</sub> onto the feasible interval. With the linear class-K function &#945;(h) = &#945;h and gain
+  &#945; = <strong>2.0 s<sup>&#8722;1</sup></strong>, the KKT conditions give the clamp
+  <span class="boxeq">u* = sat<sub>[u<sub>min</sub>, u<sub>max</sub>]</sub>( u<sub>des</sub> if a + b&#183;u<sub>des</sub> &#8805; 0, else &#8722;a/b )</span>
+  with a(<b>x</b>) = L<sub><b>f</b></sub>h + &#945;h, b(<b>x</b>) = L<sub><b>g</b></sub>h, and the saturation onto the
+  actuator box [u<sub>min</sub>, u<sub>max</sub>] = [0.5, 1.25]. The certificate is authority-limited only if the clamp
+  value &#8722;a/b falls outside the box; the demonstration below shows it does not on the test sequence.</p>
+
+<div class="boxthm" style="border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;margin:16px 0;background:var(--panel)">
+  <p style="margin:0 0 6px"><strong>Theorem 1 (Forward invariance).</strong> Let u(t) satisfy the barrier constraint
+  &#7813; &#8805; &#8722;&#945;h along the closed-loop trajectory for all t &#8805; 0, and let h(<b>x</b>(0)) &#8805; 0.
+  Then h(<b>x</b>(t)) &#8805; h(<b>x</b>(0)) e<sup>&#8722;&#945;t</sup> &#8805; 0 for all t, so <b>C</b> is forward-invariant.</p>
+  <p style="margin:0;font-size:13.5px;color:var(--muted)"><em>Proof.</em> Let &#981;(t) = h(<b>x</b>(t)) e<sup>&#945;t</sup>.
+  Then &#981;&#775; = e<sup>&#945;t</sup>(&#7813; + &#945;h) &#8805; 0, so &#981; is non-decreasing and &#981;(t) &#8805;
+  &#981;(0), that is h(<b>x</b>(t)) &#8805; h(<b>x</b>(0)) e<sup>&#8722;&#945;t</sup>. Since h(<b>x</b>(0)) &#8805; 0 and the
+  exponential is positive, h stays non-negative and <b>x</b>(t) remains in <b>C</b>. The comparison step is the
+  continuous-time form of the discrete guarantee the 0/100 result confirms.</p>
+</div>
+
+<p><strong>The power-balance dynamics and the clamp kernel.</strong> The reduced dynamics for &#946;<sub>N</sub> follow
+  from the global energy balance: with stored energy W, confinement time &#964;<sub>E</sub>, alpha heating P<sub>&#945;</sub>,
+  confinement power P<sub>ext</sub>u modulated by the command, and an exogenous disturbance P<sub>d</sub>(t),
+  &#946;&#775;<sub>N</sub> = k<sub>W</sub>(P<sub>&#945;</sub> + P<sub>ext</sub>u + P<sub>d</sub>) &#8722;
+  &#946;<sub>N</sub>/&#964;<sub>E</sub>. The coefficients are anchored to the frozen design point: Q = 3.076,
+  P<sub>fus</sub> = 85.04 MW, P<sub>ext</sub> = P<sub>fus</sub>/Q, P<sub>&#945;</sub> = P<sub>fus</sub>/5, stored energy
+  W = <strong>16.06 MJ</strong>, &#964;<sub>E</sub> = <strong>0.358 s</strong>, and &#946;<sub>N</sub><sup>DP</sup> =
+  <strong>1.53</strong> so that k<sub>W</sub> = &#946;<sub>N</sub><sup>DP</sup>/W. The dynamics are integrated with an
+  explicit step at the &#916;t<sub>c</sub> = 10 ms control period over a 100-step horizon, the barrier clamp applied at
+  every step and the box saturation enforced last. This is the kernel the real-time QP solver evaluates every period;
+  Figure 1 is its numerical demonstration.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig1cbf"
+         aria-label="Normalised beta against control step over a 100-step horizon. The unclamped greedy loop rises to a peak of 4.20, above the dashed 3.5 safe-set ceiling, with the over-ceiling excursion shaded; the control-barrier-clamped loop is held flat at 3.500 beneath the ceiling, with zero of one hundred violations against fifty of one hundred unclamped.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Certified control-barrier QP: forward invariance of the safe set</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; normalised beta over a 100-step, 10 ms/step horizon under a transient disturbance ramp</text>
+        <!-- axes -->
+        <line x1="78" y1="64" x2="78" y2="290" class="ax"/>
+        <line x1="78" y1="290" x2="712" y2="290" class="ax"/>
+        <text x="30" y="180" text-anchor="middle" class="lbl" transform="rotate(-90 30 180)">normalised beta</text>
+        <!-- y ticks: beta 1.5 (y=290) .. 4.5 (y=66) ; y(b)=290-(b-1.5)*74.67 -->
+        <text x="72" y="294" text-anchor="end" class="lbl" font-size="8.5">1.5</text>
+        <text x="72" y="256" text-anchor="end" class="lbl" font-size="8.5">2.0</text>
+        <text x="72" y="182" text-anchor="end" class="lbl" font-size="8.5">3.0</text>
+        <text x="72" y="145" text-anchor="end" class="lbl" font-size="8.5">3.5</text>
+        <text x="72" y="108" text-anchor="end" class="lbl" font-size="8.5">4.0</text>
+        <!-- ceiling 3.5 at y=141.7 -->
+        <line x1="78" y1="142" x2="712" y2="142" class="limline"/>
+        <text x="706" y="138" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">safe-set ceiling betaN = 3.5</text>
+        <!-- shaded over-ceiling excursion -->
+        <path d="M253 142 L335 98 L404 82 L478 98 L561 142 Z" class="bandpink"/>
+        <!-- unclamped (gold): x(step)=78+step*6.34 ; y(b)=290-(b-1.5)*74.67 -->
+        <polyline points="78,268 160,219 253,139 335,98 404,82 478,98 561,139 637,216 706,283"
+                  fill="none" stroke="#b8882e" stroke-width="2.2"/>
+        <circle cx="404" cy="82" r="4.5" fill="#9b2f6e"/>
+        <text x="404" y="72" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">unclamped peak 4.20</text>
+        <text x="470" y="120" class="lbl" font-size="8.5" fill="#8a6a1e">50/100 violations</text>
+        <!-- clamped (navy): flat at ceiling across the excursion -->
+        <polyline points="78,268 160,219 253,142 561,142 637,216 706,283"
+                  fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <text x="300" y="158" class="val" font-size="9.5" fill="#1e3a6a">clamped: held at 3.500 &middot; 0/100 violations</text>
+        <text x="300" y="306" text-anchor="middle" class="lbl" font-size="8.5">control step (0 to 99)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 1. The certified control-barrier QP clamp.</b> (KX-L1-A13.) Driven by a seeded
+    perturbation ramp, the unclamped (greedy u = 1.25) loop reaches <b>&#946;<sub>N</sub> = 4.20</b> and violates the
+    barrier on <b>50 of 100</b> steps (shaded); the CBF-clamped loop holds a maximum <b>3.500</b> with minimum barrier
+    value exactly <b>+0.000</b> and <b>0 of 100</b> violations, the discrete realisation of Theorem 1. The clamp uses
+    actuator authority u in [1.06, 1.25] and never reaches the 0.5 floor, so the certificate is not authority-limited on
+    this sequence.
+    <span class="chart-note">Alt text: a time series of normalised beta over a hundred control steps; the unclamped curve
+    rises to a peak of 4.20 above a dashed 3.5 ceiling with the over-ceiling region shaded, and the clamped curve is held
+    flat at 3.500 beneath the ceiling, annotated zero of one hundred violations against fifty of one hundred.</span></figcaption>
+</figure>
+
+<p>The unclamped loop reaches <strong>4.20</strong> and the clamped loop holds a maximum <strong>3.500</strong> with
+  <strong>0/100</strong> violations and a barrier minimum of exactly <strong>+0.000</strong>: forward invariance of the
+  safe set holds numerically across the entire sequence, the discrete confirmation of Theorem 1. The clamp rides a
+  bounded, non-saturating command band <strong>u &#8712; [1.06, 1.25]</strong> and never reaches the
+  <strong>0.5</strong> floor, so the guarantee comes with authority to spare. This is the kernel the real-time QP solver
+  productizes.</p>
+
+<figure class="full" aria-labelledby="command-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="The certified-clamp actuator command over a 100-step, 10 millisecond per step horizon. The command rides the greedy ceiling of 1.25 while the plasma is safe, is pulled down to a minimum of 1.06 as the disturbance peaks near the middle of the run, then returns to 1.25; it stays inside the shaded command band from 1.06 to 1.25 and never approaches the actuator floor of 0.5, leaving a wide margin of unused downward authority.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Certified clamp, viewed from the actuator: a bounded, non-saturating command</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; clamp command u_clamped over the 100-step, 10 ms/step horizon</text>
+        <!-- axes -->
+        <line x1="78" y1="62" x2="78" y2="290" class="ax"/>
+        <line x1="78" y1="290" x2="712" y2="290" class="ax"/>
+        <text x="30" y="178" text-anchor="middle" class="lbl" transform="rotate(-90 30 178)">actuator command u</text>
+        <!-- y ticks: y(u)=290-(u-0.4)*244.44 -->
+        <text x="72" y="86" text-anchor="end" class="lbl" font-size="8.5">1.25</text>
+        <text x="72" y="147" text-anchor="end" class="lbl" font-size="8.5">1.00</text>
+        <text x="72" y="208" text-anchor="end" class="lbl" font-size="8.5">0.75</text>
+        <text x="72" y="270" text-anchor="end" class="lbl" font-size="8.5">0.50</text>
+        <!-- command band [1.06, 1.25]: y 82 to 129 -->
+        <rect x="78" y="82" width="634" height="47" class="band"/>
+        <text x="706" y="78" text-anchor="end" class="lbl" font-size="8.5" fill="#2f6b43">command band u in [1.06, 1.25]</text>
+        <!-- greedy ceiling 1.25 at y=82 -->
+        <line x1="78" y1="82" x2="712" y2="82" class="gridline"/>
+        <text x="150" y="76" class="lbl" font-size="8.5" fill="#1e3a6a">greedy ceiling u = 1.25</text>
+        <!-- actuator floor 0.5 at y=266 (never reached) -->
+        <line x1="78" y1="266" x2="712" y2="266" class="limline"/>
+        <text x="84" y="262" class="lbl" font-size="8.5" fill="#9aa6b6">actuator floor u = 0.5 (never reached)</text>
+        <!-- unused-authority bracket from 1.06 (y=129) down to 0.5 (y=266) -->
+        <line x1="694" y1="129" x2="694" y2="266" stroke="#9aa6b6" stroke-width="1.2"/>
+        <path d="M690 129 h8 M690 266 h8" stroke="#9aa6b6" stroke-width="1.2"/>
+        <text x="688" y="198" class="lbl" font-size="8.5" fill="#9aa6b6" text-anchor="middle" transform="rotate(-90 688 198)">authority to spare</text>
+        <!-- command curve (navy): x(step)=78+step*6.40 ; y(u)=290-(u-0.4)*244.44 -->
+        <polyline points="78,82 244,82 251,85 308,109 334,118 360,124 404,129 411,129 456,124 481,118 507,109 564,85 571,82 712,82"
+                  fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <!-- minimum-command accent at steps 51 to 52 -->
+        <circle cx="407" cy="129" r="4.5" fill="var(--plasma)"/>
+        <text x="407" y="146" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">minimum command 1.06</text>
+        <text x="407" y="159" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">command bottoms as betaN meets the 3.5 ceiling</text>
+        <!-- x ticks -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="78" y="305">0</text><text x="238" y="305">25</text><text x="398" y="305">50</text><text x="558" y="305">75</text><text x="712" y="305">99</text>
+          <text x="395" y="324" font-weight="700">control step (0 to 99)</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="command-cap"><b>Figure 2. The clamp seen from the actuator: bounded command, authority to spare.</b>
+    (KX-L1-A13.) The certified-clamp command, column <code>u_clamped</code> of the per-step clamp trace, rides the greedy
+    ceiling <b>u = 1.25</b> while the plasma is safe and is pulled to a minimum of <b>u = 1.06</b> at the peak of the
+    disturbance (steps 51 to 52), exactly where the clamped &#946;<sub>N</sub> meets its 3.5 ceiling. The command stays
+    inside the <b>[1.06, 1.25]</b> band for the whole run and never approaches the <b>0.5</b> actuator floor, so the
+    forward-invariance guarantee is delivered with roughly half the downward actuator range still unused: the certificate
+    is not authority-limited on this sequence.
+    <span class="chart-note">Alt text: a time series of the actuator command over a hundred control steps, flat at 1.25
+    while safe, dipping to a flat minimum of 1.06 near the middle of the run and returning to 1.25, held inside a shaded
+    1.06 to 1.25 band far above a dashed 0.5 actuator floor, with a bracket marking the unused authority between
+    1.06 and 0.5.</span></figcaption>
+</figure>
+<h2 class="sec" id="s4"><span class="n">4</span> The reduced-basis kinetic solver</h2>
+<p>The tracking layer needs a plant model it can evaluate many times within &#916;t<sub>c</sub>; a full kinetic solve is
+  far too slow. We replace it with a reduced-basis surrogate. Collecting the discrete solution of a Bhatnagar-Gross-Krook
+  kinetic model on an N<sub>x</sub>&#215;N<sub>v</sub> = <strong>128&#215;64</strong> phase-space grid into a matrix, its
+  singular value decomposition furnishes the proper-orthogonal-decomposition basis. The rank-r truncation is optimal in
+  the Schmidt-Eckart-Young-Mirsky sense: no rank-r approximation can do better in either the spectral or the Frobenius
+  norm. Projecting the kinetic model onto the leading r modes (Galerkin) yields a reduced system of dimension r much
+  smaller than the full field. For smooth kernels the singular values decay geometrically, so the relative error decays
+  exponentially in retained rank, while the storage of the rank-r factors is a fraction
+  &#961;<sub>r</sub> = r(m+n+1)/mn of the dense field. At rank 8, &#961;<sub>8</sub> = 8&#183;193/8192 =
+  <strong>0.1885</strong>, about <strong>0.19&#215;</strong> the dense storage, and since a dense propagation costs order
+  mn per step against order r-squared for the reduced system, the accuracy-controlled speed-up scales as order
+  mn/r-squared, the quantitative basis for the <strong>&#8776; 100&#215;</strong> real-time target at rank 8.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig2rb"
+         aria-label="Relative error against retained rank on a logarithmic axis for the 128 by 64 Bhatnagar-Gross-Krook problem. The error falls from 4.7 times ten to the minus three at rank 4 to 2.9 times ten to the minus six at rank 8 and 2.2 times ten to the minus ten at rank 16, along a near-geometric log-linear decay, with the rank-8 point below a sub-ten-to-the-minus-five control tolerance line.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Reduced-basis convergence at the Eckart-Young-optimal rate</text>
+        <text x="20" y="44" class="lbl">KX-L1-A16; relative error vs retained rank, with the sub-10^-5 control tolerance</text>
+        <!-- axes: x rank 2..18 -> x=90+(r-2)*36 ; y log10(err) from -1 (y=66) to -11 (y=262): y=66+(-1-log10)*19.6 -->
+        <line x1="90" y1="60" x2="90" y2="268" class="ax"/>
+        <line x1="90" y1="268" x2="712" y2="268" class="ax"/>
+        <text x="40" y="164" text-anchor="middle" class="lbl" transform="rotate(-90 40 164)">relative error</text>
+        <!-- y decade ticks 1e-1..1e-11 -->
+        <text x="84" y="70" text-anchor="end" class="lbl" font-size="8">1e-1</text>
+        <text x="84" y="129" text-anchor="end" class="lbl" font-size="8">1e-4</text>
+        <text x="84" y="168" text-anchor="end" class="lbl" font-size="8">1e-6</text>
+        <text x="84" y="227" text-anchor="end" class="lbl" font-size="8">1e-9</text>
+        <text x="84" y="266" text-anchor="end" class="lbl" font-size="8">1e-11</text>
+        <!-- x ticks ranks 4,8,16 -> x=90+2*36=162 ; 90+6*36=306 ; 90+14*36=594 -->
+        <text x="162" y="282" text-anchor="middle" class="lbl" font-size="8.5">rank 4</text>
+        <text x="306" y="282" text-anchor="middle" class="lbl" font-size="8.5">rank 8</text>
+        <text x="594" y="282" text-anchor="middle" class="lbl" font-size="8.5">rank 16</text>
+        <!-- sub-1e-5 tolerance line: log10=-5 -> y=66+4*19.6=144.4 -->
+        <line x1="90" y1="144" x2="712" y2="144" class="limline"/>
+        <text x="706" y="140" text-anchor="end" class="lbl" font-size="8.5" fill="#2f6b43">sub-10^-5 control tolerance</text>
+        <!-- fit line through the 3 points -->
+        <line x1="120" y1="86" x2="660" y2="252" class="gridline"/>
+        <!-- points: err4=4.7e-3 log10=-2.328 -> y=66+1.328*19.6=92 ; err8=2.9e-6 log10=-5.538 -> y=66+4.538*19.6=155 ; err16=2.2e-10 log10=-9.658 -> y=66+8.658*19.6=236 -->
+        <circle cx="162" cy="92" r="6" fill="#1e3a6a"/>
+        <text x="174" y="86" class="val" font-size="9" fill="#1e3a6a">4.7e-3</text>
+        <circle cx="306" cy="155" r="7" fill="var(--plasma)"/>
+        <text x="318" y="150" class="val" font-size="9.5" fill="#9b2f6e">2.9e-6</text>
+        <text x="318" y="166" class="lbl" font-size="8" fill="#9b2f6e">0.1885 (&#8776; 0.19&#215;) storage</text>
+        <circle cx="594" cy="236" r="6" fill="#1e3a6a"/>
+        <text x="582" y="230" text-anchor="end" class="val" font-size="9" fill="#1e3a6a">2.2e-10</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 3. Reduced-basis kinetic solve.</b> (KX-L1-A16.) On the <b>128&#215;64</b>
+    Bhatnagar-Gross-Krook problem the relative error falls from <b>4.7&#215;10<sup>&#8722;3</sup></b> at rank 4 to
+    <b>2.9&#215;10<sup>&#8722;6</sup></b> at rank 8 and <b>2.2&#215;10<sup>&#8722;10</sup></b> at rank 16, the
+    Schmidt-Eckart-Young-Mirsky-optimal rate. The rank-8 solve, at part-per-million accuracy and below the sub-10<sup>&#8722;5</sup>
+    control tolerance, is carried in <b>0.1885</b> (about <b>0.19&#215;</b>) the dense storage: accuracy grows
+    exponentially while storage grows only linearly in rank.
+    <span class="chart-note">Alt text: a semilog plot of relative error against retained rank with three points at ranks 4,
+    8 and 16 on a near-geometric log-linear line, a dashed sub-ten-to-the-minus-five tolerance line, and the rank-8 point
+    at 2.9 times ten to the minus six highlighted at about 0.19 times the dense storage.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The adjoint-sensitivity engine</h2>
+<p>The tracking and setpoint layers both need the gradient of a scalar objective J with respect to a possibly
+  high-dimensional parameter vector <b>p</b>, at control latency. With the surrogate state <b>y</b> satisfying a residual
+  <b>R</b>(<b>y</b>, <b>p</b>) = <b>0</b> and a Lagrangian <b>L</b> = J + <b>&#955;</b><sup>&#8868;</sup><b>R</b>,
+  stationarity with respect to <b>y</b> gives the adjoint equation, after which the total gradient dJ/d<b>p</b> is
+  assembled at negligible extra cost. The decisive property is cost: the adjoint delivers the entire gradient with one
+  forward and one adjoint solve, independent of the parameter dimension P, whereas a finite-difference gradient costs
+  P+1 forward solves. Applied to the differentiable neural-operator surrogates of the transport model, reverse-mode
+  automatic differentiation implements the adjoint exactly to machine precision. The engine is verified by the
+  finite-difference check: a forward difference of step &#916; carries a truncation error of order &#916; and a round-off
+  error of order &#949;<sub>mach</sub>/&#916;, so its total error is minimised near &#916;* &#8776;
+  &#8730;&#949;<sub>mach</sub> &#8776; <strong>10<sup>&#8722;8</sup></strong> and never reaches the adjoint's exactness.
+  The acceptance gate (SH-032, SH-184) requires the adjoint and finite-difference gradients to agree to better than
+  <strong>10<sup>&#8722;3</sup></strong> in the infinity norm.</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig3adj"
+         aria-label="Finite-difference gradient error against step size on a log-log axis, forming a V-curve with a truncation branch growing with step and a round-off branch growing as the step shrinks, with a minimum near a step of ten to the minus eight; the adjoint gradient is a flat line far below, well under the ten-to-the-minus-three acceptance gate.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Adjoint vs finite differences: exact gradients, dimension-independent cost</text>
+        <text x="20" y="44" class="lbl">SH-032 / SH-184; finite-difference error vs step size, with the exact adjoint and the 10^-3 gate</text>
+        <!-- axes: x log step 1e-14 (x=96) .. 1e-1 (x=700): x=96+(logstep+14)*46.5 ; y log err 1e-12 (y=262) .. 1e0 (y=66): y=66+(0-logerr)*16.33 -->
+        <line x1="96" y1="60" x2="96" y2="268" class="ax"/>
+        <line x1="96" y1="268" x2="712" y2="268" class="ax"/>
+        <text x="46" y="164" text-anchor="middle" class="lbl" transform="rotate(-90 46 164)">gradient error (inf-norm)</text>
+        <text x="400" y="292" text-anchor="middle" class="lbl" font-size="8.5">finite-difference step size</text>
+        <text x="96" y="282" text-anchor="middle" class="lbl" font-size="8">1e-14</text>
+        <text x="400" y="282" text-anchor="middle" class="lbl" font-size="8">1e-8</text>
+        <text x="700" y="282" text-anchor="middle" class="lbl" font-size="8">1e-1</text>
+        <!-- 1e-3 gate: logerr=-3 -> y=66+3*16.33=115 -->
+        <line x1="96" y1="115" x2="712" y2="115" class="limline"/>
+        <text x="706" y="111" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">10^-3 acceptance gate</text>
+        <!-- V-curve: round-off branch (left): at step 1e-14 err 2.2e-2 (logerr=-1.66 -> y=93) down to min at 1e-8 err 2.7e-8 (logerr=-7.57 -> y=190); truncation branch (right): min to step 1e-1 err 5e-2 (logerr=-1.3 -> y=87) -->
+        <polyline points="96,93 400,190 700,87" fill="none" stroke="#b8882e" stroke-width="2.2"/>
+        <circle cx="400" cy="190" r="4.5" fill="#9b2f6e"/>
+        <text x="400" y="206" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">FD minimum near step 1e-8</text>
+        <text x="150" y="86" class="lbl" font-size="8" fill="#8a6a1e">round-off ~ &#949;/&#916;</text>
+        <text x="640" y="80" text-anchor="end" class="lbl" font-size="8" fill="#8a6a1e">truncation ~ &#916;</text>
+        <!-- adjoint flat line at ~1e-12 logerr=-12 -> y=262 -->
+        <line x1="96" y1="258" x2="712" y2="258" stroke="#1e3a6a" stroke-width="2.4"/>
+        <text x="110" y="252" class="val" font-size="9" fill="#1e3a6a">adjoint (reverse-mode): exact to machine precision</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 4. Adjoint-sensitivity verification.</b> (SH-032, SH-184.) The finite-difference
+    error decomposes into a truncation term growing with the step and a round-off term growing as it shrinks, with an
+    irreducible minimum near a step of <b>10<sup>&#8722;8</sup></b>; the adjoint (reverse-mode) gradient is exact to
+    machine precision, far below the <b>10<sup>&#8722;3</sup></b> acceptance gate, and at a cost independent of the
+    parameter dimension. This is a representative verification on a canonical differentiable objective, not a plasma
+    measurement.
+    <span class="chart-note">Alt text: a log-log plot of finite-difference gradient error against step size forming a
+    V-curve with a minimum near a step of ten to the minus eight, and a flat adjoint line far below it, well under a
+    dashed ten-to-the-minus-three gate.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The coupled setpoint program</h2>
+<p>The setpoint service chooses the operating current I<sub>p</sub> to maximise the neutron and tritium source strength
+  subject to two coupled physical limits. The fusion source increases with current, and the centrepost neutron-damage
+  rate inherits the same scaling, D(I<sub>p</sub>) &#8733; (I<sub>p</sub>/I<sub>p</sub><sup>ceil</sup>)<sup>n</sup> with
+  n &#8776; 3; the edge safety factor falls with current, q<sub>95</sub>(I<sub>p</sub>) = K/I<sub>p</sub>. Maximising the
+  source pushes I<sub>p</sub> to the smallest active upper bound: the fluence constraint binds at
+  I<sub>p</sub><sup>ceil</sup> = <strong>9.656 MA</strong> (reproducing the canonical design point <strong>9.66 MA</strong>),
+  where the centrepost damage rate meets its <strong>18.85 dpa/fpy</strong> ceiling, while the MHD constraint
+  q<sub>95</sub> &#8804; <strong>3.3</strong> sets the lower feasible edge at <strong>8.779 MA</strong>. The tritium floor
+  of <strong>1.87 kg/yr</strong> is non-binding across the window (minimum <strong>3.17 kg/yr</strong>). By complementary
+  slackness the admissible window is the feasible interval I<sub>p</sub> &#8712; <strong>[8.779, 9.656] MA</strong>
+  (KX-L1-A21), whose edges the solver locates by bisection. The fluence-limited upper edge recovering the canonical
+  I<sub>p</sub> is the strongest internal consistency check available: the optimizer, given only physical limits, lands on
+  the frozen design point. The 19/19 frozen design-point regression (Q <strong>3.076326</strong>, I<sub>p</sub>
+  <strong>9.656 MA</strong>) remained intact across the campaign.</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig4sp"
+         aria-label="Edge safety factor and centrepost damage rate against plasma current. The falling edge-safety-factor curve crosses q95 equal to 3.3 at the 8.779 megaampere lower edge, and the rising centrepost damage-rate curve meets the 18.85 displacements-per-atom-per-full-power-year ceiling at the 9.656 megaampere upper edge; the admissible window between them is shaded and contains the 9.66 megaampere design point.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Coupled setpoint window: the fluence-limited upper edge recovers the design point</text>
+        <text x="20" y="44" class="lbl">KX-L1-A21; q95(I_p) sets the MHD lower edge, the centrepost fluence sets the upper edge</text>
+        <!-- axes: x I_p 8.4..10.0 -> x=96+(Ip-8.4)*385 ; shade window 8.779..9.656 -->
+        <line x1="96" y1="60" x2="96" y2="268" class="ax"/>
+        <line x1="96" y1="268" x2="712" y2="268" class="ax"/>
+        <text x="400" y="292" text-anchor="middle" class="lbl" font-size="8.5">plasma current I_p (MA)</text>
+        <text x="96" y="282" text-anchor="middle" class="lbl" font-size="8">8.4</text>
+        <text x="400" y="282" text-anchor="middle" class="lbl" font-size="8">9.2</text>
+        <text x="692" y="282" text-anchor="middle" class="lbl" font-size="8">10.0</text>
+        <!-- window shade: 8.779 -> x=96+0.379*385=242 ; 9.656 -> x=96+1.256*385=579 -->
+        <rect x="242" y="60" width="337" height="208" class="band" opacity="0.6"/>
+        <text x="410" y="78" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">admissible window 8.779 to 9.656 MA</text>
+        <line x1="242" y1="60" x2="242" y2="268" class="gridline"/>
+        <line x1="579" y1="60" x2="579" y2="268" class="gridline"/>
+        <!-- q95 falling (navy), left axis conceptual: draw from (96,110) to (712,210) -->
+        <polyline points="96,120 400,180 712,236" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <text x="110" y="112" class="val" font-size="9" fill="#1e3a6a">q95(I_p) = K / I_p</text>
+        <text x="250" y="200" class="lbl" font-size="8" fill="#1e3a6a">q95 = 3.3 at 8.779 MA</text>
+        <!-- dpa rising (gold): from (96,232) to (712,96) -->
+        <polyline points="96,232 400,172 712,96" fill="none" stroke="#b8882e" stroke-width="2.4"/>
+        <text x="600" y="110" text-anchor="end" class="val" font-size="9" fill="#8a6a1e">D(I_p) centrepost damage</text>
+        <text x="470" y="150" class="lbl" font-size="8" fill="#8a6a1e">18.85 dpa/fpy at 9.656 MA</text>
+        <!-- design point star at 9.66 -> x=96+1.26*385=581, on q95 curve ~ y=214 -->
+        <path d="M581 214 l3 7 7 0 -6 5 3 8 -7 -5 -7 5 3 -8 -6 -5 7 0 z" fill="#9b2f6e"/>
+        <text x="576" y="208" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">design point 9.66 MA</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 5. The coupled setpoint window.</b> (KX-L1-A21.) The edge safety factor
+    q<sub>95</sub>(I<sub>p</sub>) = K/I<sub>p</sub> sets the MHD lower edge at <b>8.779 MA</b> (q<sub>95</sub> = 3.3); the
+    centrepost damage rate sets the fluence-limited upper edge at <b>9.656 MA</b> (18.85 dpa/fpy). The admissible window
+    (shaded) contains the design point <b>9.66 MA</b> (star), which the fluence-limited upper edge recovers from physical
+    limits alone.
+    <span class="chart-note">Alt text: a dual-trend plot against plasma current; a falling edge-safety-factor curve
+    crossing q95 equal to 3.3 at 8.779 megaamperes and a rising centrepost-damage curve meeting the 18.85
+    displacements-per-atom-per-full-power-year ceiling at 9.656 megaamperes, with the window between them shaded and the
+    9.66 megaampere design point starred.</span></figcaption>
+</figure>
+
+<p>The window is not the end of the setpoint service; it is the constraint region for the layer above. The reference the
+  program returns is consumed by an operating-window model-predictive controller that holds the operating point optimally
+  inside the admissible band, and by a reference governor that reshapes the setpoint online whenever a predicted
+  trajectory would otherwise leave the safe set. Both are advisory and clamp-gated: their proposals are the desired
+  command of the composite program, never a direct actuation, so the certified QP remains the last arbiter. The static
+  window itself is chosen offline by a surrogate Bayesian optimizer whose uncertainty is respected and which is explicitly
+  barred from safety-critical online decisions, which is why the online setpoint service solves the transparent program
+  rather than querying a learned surrogate inside the loop.</p>
+
+<figure class="full" aria-labelledby="tritium-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="Tritium production rate against plasma current across the admissible operating window. Production rises steadily with current, from about 2.9 kilograms per year at 8.4 megaamperes to about 4.1 at 10.0 megaamperes. Inside the shaded window from 8.779 to 9.656 megaamperes the production never falls below 3.17 kilograms per year, well above the dashed 1.87 kilograms per year requirement, the gap between them shaded as the breeding margin.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Tritium production across the window: the breeding floor is non-binding</text>
+        <text x="20" y="44" class="lbl">KX-L1-A21; tritium source rate vs plasma current, with the 1.87 kg/yr requirement</text>
+        <!-- axes -->
+        <line x1="96" y1="60" x2="96" y2="268" class="ax"/>
+        <line x1="96" y1="268" x2="712" y2="268" class="ax"/>
+        <text x="40" y="164" text-anchor="middle" class="lbl" transform="rotate(-90 40 164)">tritium production (kg/yr)</text>
+        <!-- admissible window shade 8.779 to 9.656 : x 242 to 580 -->
+        <rect x="242" y="60" width="338" height="208" class="band" opacity="0.6"/>
+        <text x="411" y="76" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">admissible window 8.779 to 9.656 MA</text>
+        <line x1="242" y1="60" x2="242" y2="268" class="gridline"/>
+        <line x1="580" y1="60" x2="580" y2="268" class="gridline"/>
+        <!-- breeding-margin band between floor 1.87 (y=242) and window minimum 3.17 (y=152), within window -->
+        <rect x="242" y="152" width="338" height="90" fill="#eef5ef"/>
+        <text x="411" y="200" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">breeding margin: min 3.17 vs 1.87 floor</text>
+        <!-- requirement floor 1.87 kg/yr at y=242 -->
+        <line x1="96" y1="242" x2="712" y2="242" class="limline"/>
+        <text x="100" y="238" class="lbl" font-size="8.5" fill="#9aa6b6">tritium-production floor 1.87 kg/yr (non-binding)</text>
+        <!-- y ticks: y(S)=268-(S-1.5)*69.33 -->
+        <text x="90" y="236" text-anchor="end" class="lbl" font-size="8.5">2.0</text>
+        <text x="90" y="167" text-anchor="end" class="lbl" font-size="8.5">3.0</text>
+        <text x="90" y="98" text-anchor="end" class="lbl" font-size="8.5">4.0</text>
+        <!-- production curve: x(Ip)=96+(Ip-8.4)*385 ; y(S)=268-(S-1.5)*69.33 -->
+        <!-- out-of-window segments (reachable source, excluded by fluence/MHD): muted dashed -->
+        <polyline points="96,171 242,152" fill="none" stroke="#9aa6b6" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <polyline points="580,106 712,87" fill="none" stroke="#9aa6b6" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <!-- in-window segment: navy -->
+        <polyline points="242,152 327,141 404,131 481,120 558,109 580,106" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <!-- window-minimum accent at the lower edge 8.779 MA -->
+        <circle cx="242" cy="152" r="4.5" fill="var(--plasma)"/>
+        <text x="252" y="148" class="val" font-size="9.5" fill="#9b2f6e">window minimum 3.17 kg/yr</text>
+        <text x="252" y="161" class="lbl" font-size="8" fill="#9b2f6e">at the 8.779 MA lower edge</text>
+        <!-- upper-edge label -->
+        <text x="574" y="100" text-anchor="end" class="lbl" font-size="8.5" fill="#1e3a6a">3.835 kg/yr at 9.656 MA</text>
+        <!-- x ticks -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="96" y="283">8.4</text><text x="404" y="283">9.2</text><text x="712" y="283">10.0</text>
+          <text x="404" y="302" font-weight="700">plasma current I_p (MA)</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="tritium-cap"><b>Figure 6. The breeding floor is non-binding across the window.</b> (KX-L1-A21.)
+    The tritium source rate, column <code>tritium_rate_kg_yr</code> of the setpoint-window scan, rises monotonically with
+    plasma current. Across the admissible window <b>8.779 to 9.656 MA</b> (shaded), set by the fluence and MHD limits of
+    the companion setpoint figure, production never falls below its window minimum of <b>3.17 kg/yr</b> at the lower edge,
+    comfortably above the <b>1.87 kg/yr</b> requirement; the shaded gap is the breeding margin. The window is therefore
+    fixed entirely by the fluence-MHD pair, not by the breeding floor, and Hyperion holds its fuel mission throughout with
+    margin to spare.
+    <span class="chart-note">Alt text: a rising tritium-production curve against plasma current, navy inside a shaded
+    admissible window from 8.779 to 9.656 megaamperes and muted-dashed outside it, with a dashed 1.87 kilograms per year
+    requirement line far below and the breeding margin down to a window minimum of 3.17 kilograms per year shaded between
+    them.</span></figcaption>
+</figure>
+<h2 class="sec" id="s7"><span class="n">7</span> The eight-layer stack and the hard real-time boundary</h2>
+<p>The backbone does not float free; it occupies specific layers of a fixed control architecture whose organising
+  principle is that <em>authority follows latency</em>. The stack is graded into eight layers, L0 to L7, from the offline
+  compute foundation (L0) through infrastructure and validated data (L1 to L2), the numerical solvers and models (L3), the
+  advanced-control and workflow layer (L4), the operator copilots (L5), the human-experience surfaces (L6), and the
+  ecosystem layer (L7). The four engines live low in the stack: the certified QP solver and the reduced-basis and adjoint
+  engines sit at the numerical-solver layer L3, and the reference and setpoint governor at the advanced-control layer L4,
+  so every command they help form is projected onto the safe set before it can reach an actuator. The AI never actuates
+  directly: a strict sub-millisecond field-programmable-gate-array boundary, with synchronised actuator gates below
+  <strong>10 &#181;s</strong>, stands between the optimization layers and the plant. The higher layers advise; the
+  boundary enforces. This is the architectural reason the closed-form clamp is deliberately a scalar projection, cheap
+  enough to evaluate inside the hard-real-time boundary itself, where a general QP would not fit.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">Table 1. The control-stack timing matrix. Each optimization operation, the stack layer it occupies, its hard design budget, and what enforces it. The four backbone engines live in the L3 and L4 tiers, above the sub-millisecond hardware boundary that alone touches the actuators. Budgets are hard bounds, not measured latencies.</caption>
+<thead><tr><th>Operation</th><th>Layer</th><th>Budget</th><th>Enforced by</th></tr></thead>
+<tbody>
+  <tr><td>sensor sample &#8594; feature</td><td>L1 &#8594; L2</td><td>&lt; 1 &#181;s</td><td>FPGA edge</td></tr>
+  <tr><td>control command &#8594; actuator</td><td>L1</td><td>&lt; 10 &#181;s</td><td>synchronised gate</td></tr>
+  <tr><td>closed feedback loop</td><td>L1 &#8596; plant</td><td>&lt; 1 ms</td><td>hard real-time boundary</td></tr>
+  <tr><td>supervisory MPC update (setpoint QP)</td><td>L3 &#8594; L4</td><td>&#8776; ms</td><td>GPU twin</td></tr>
+  <tr><td>predictive-shadow lookahead (reduced basis)</td><td>L3</td><td>50 to 100 ms</td><td>predictive twin</td></tr>
+  <tr><td>operator copilot query</td><td>L5</td><td>&#8776; s</td><td>retrieval + language model</td></tr>
+  <tr><td>batch twin retraining</td><td>L0</td><td>&#8776; 12 h</td><td>offline HPC</td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The two actuators on the microsecond hard-real-time path are plasma shape
+  (the poloidal-field coils that hold &#948; = &#8722;0.30) and fuelling; heating, blanket-coolant and
+  <sup>6</sup>Li-enrichment trim, divertor seeding and tritium-recovery loops are supervisory millisecond-to-second
+  actuators. A zero-trust, hardware-failsafe runtime-assurance layer sits at this boundary as the last line of defence
+  beneath the AI.</p>
+
+<figure class="full" aria-labelledby="latency-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="The control-stack timing budget on a logarithmic seconds axis, one row per operation from tightest to loosest. Sensor-to-feature and command-to-actuator sit at the microsecond edge, the closed feedback loop at one millisecond on the hard real-time boundary, then supervisory control, predictive-shadow lookahead, operator copilot and batch retraining spread rightward to about twelve hours. The three fastest rows are on the enforced hard real-time path; the slower four are advisory layers to the right of the boundary.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Authority follows latency: the control-stack timing budget</text>
+        <text x="20" y="44" class="lbl">KFE-CF-BR-112; hard budget per operation, from the microsecond edge to offline retraining</text>
+        <text x="20" y="60" class="lbl" font-size="8.5">navy: on the hard real-time path, enforced by the boundary &middot; gold: advisory layers above it</text>
+        <!-- alternating row bands (rows 2,4,6) -->
+        <g>
+          <rect x="150" y="117" width="562" height="26" fill="#eef2f8"/>
+          <rect x="150" y="177" width="562" height="26" fill="#eef2f8"/>
+          <rect x="150" y="237" width="562" height="26" fill="#eef2f8"/>
+        </g>
+        <!-- decade gridlines: x(t)=150+(log10 t +6)*51.09 ; exponents -6..5 -->
+        <g class="gridline">
+          <line x1="150" y1="84" x2="150" y2="292"/><line x1="201" y1="84" x2="201" y2="292"/>
+          <line x1="252" y1="84" x2="252" y2="292"/><line x1="354" y1="84" x2="354" y2="292"/>
+          <line x1="405" y1="84" x2="405" y2="292"/><line x1="457" y1="84" x2="457" y2="292"/>
+          <line x1="508" y1="84" x2="508" y2="292"/><line x1="559" y1="84" x2="559" y2="292"/>
+          <line x1="610" y1="84" x2="610" y2="292"/><line x1="661" y1="84" x2="661" y2="292"/>
+          <line x1="712" y1="84" x2="712" y2="292"/>
+        </g>
+        <!-- decade labels every 2 decades -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="150" y="306">10<tspan baseline-shift="super" font-size="7">&#8722;6</tspan></text>
+          <text x="252" y="306">10<tspan baseline-shift="super" font-size="7">&#8722;4</tspan></text>
+          <text x="354" y="306">10<tspan baseline-shift="super" font-size="7">&#8722;2</tspan></text>
+          <text x="457" y="306">10<tspan baseline-shift="super" font-size="7">0</tspan></text>
+          <text x="559" y="306">10<tspan baseline-shift="super" font-size="7">2</tspan></text>
+          <text x="661" y="306">10<tspan baseline-shift="super" font-size="7">4</tspan></text>
+          <text x="431" y="324" font-weight="700">budget (seconds, log scale)</text>
+        </g>
+        <!-- hard real-time boundary at 1 ms (x=303): the one plasma accent -->
+        <line x1="303" y1="84" x2="303" y2="292" stroke="var(--plasma)" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="298" y="188" class="val" font-size="9" fill="#9b2f6e" text-anchor="middle" transform="rotate(-90 298 188)">sub-ms hard real-time boundary</text>
+        <!-- lollipop stems (grey) from left plot edge to each value -->
+        <g stroke="#c9d2e0" stroke-width="1.4">
+          <line x1="150" y1="130" x2="201" y2="130"/>
+          <line x1="150" y1="160" x2="303" y2="160"/>
+          <line x1="150" y1="190" x2="328" y2="190"/>
+          <line x1="150" y1="220" x2="399" y2="220"/>
+          <line x1="150" y1="250" x2="457" y2="250"/>
+          <line x1="150" y1="280" x2="693" y2="280"/>
+        </g>
+        <!-- value dots: navy = hard real-time path, gold = advisory -->
+        <g>
+          <circle cx="150" cy="100" r="5" fill="#1e3a6a"/>
+          <circle cx="201" cy="130" r="5" fill="#1e3a6a"/>
+          <circle cx="303" cy="160" r="5" fill="#1e3a6a"/>
+          <circle cx="328" cy="190" r="5" fill="#b8882e"/>
+          <circle cx="399" cy="220" r="5" fill="#b8882e"/>
+          <circle cx="457" cy="250" r="5" fill="#b8882e"/>
+          <circle cx="693" cy="280" r="5" fill="#b8882e"/>
+        </g>
+        <!-- left labels: operation and layer, right-aligned at x=144 -->
+        <g class="lbl" font-size="8" text-anchor="end">
+          <text x="144" y="103">sensor &#8594; feature &middot; L1&#8594;L2</text>
+          <text x="144" y="133">command &#8594; actuator &middot; L1</text>
+          <text x="144" y="163">closed feedback loop &middot; L1</text>
+          <text x="144" y="193">supervisory MPC &middot; L3&#8594;L4</text>
+          <text x="144" y="223">predictive shadow &middot; L3</text>
+          <text x="144" y="253">operator copilot &middot; L5</text>
+          <text x="144" y="283">batch retraining &middot; L0</text>
+        </g>
+        <!-- value labels -->
+        <g class="val" font-size="8.5">
+          <text x="158" y="103" fill="#1e3a6a">&lt; 1 &#181;s</text>
+          <text x="209" y="133" fill="#1e3a6a">&lt; 10 &#181;s</text>
+          <text x="311" y="163" fill="#1e3a6a">&lt; 1 ms</text>
+          <text x="336" y="193" fill="#8a6a1e">&#8776; ms</text>
+          <text x="407" y="223" fill="#8a6a1e">50 to 100 ms</text>
+          <text x="465" y="253" fill="#8a6a1e">&#8776; s</text>
+          <text x="685" y="283" text-anchor="end" fill="#8a6a1e">&#8776; 12 h</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="latency-cap"><b>Figure 7. Authority follows latency.</b> (KFE-CF-BR-112.) Each operation of the
+    control stack is placed at its hard budget, column <code>budget_seconds</code> of the latency-budget table, on a
+    logarithmic axis that spans more than ten orders of magnitude, from <b>&lt; 1 &#181;s</b> at the sensor-to-actuator
+    edge to <b>&#8776; 12 h</b> for offline retraining. The plasma line marks the <b>sub-millisecond</b> hard real-time
+    boundary: the three fastest operations (navy), the sensor feature path, the actuator gate below 10 &#181;s and the
+    closed feedback loop at 1 ms, are on the enforced path, while the supervisory, predictive, copilot and retraining
+    layers (gold) sit to its right and are advisory. The faster the budget, the closer to the hardware that enforces it,
+    and no learned layer actuates inside the boundary.
+    <span class="chart-note">Alt text: a log-scale timing chart with seven rows ordered tightest to loosest; three navy
+    points at the microsecond-to-millisecond edge on or inside a dashed sub-millisecond boundary line, and four gold
+    advisory points spreading rightward to about twelve hours.</span></figcaption>
+</figure>
+<h2 class="sec" id="s8"><span class="n">8</span> The backbone, productized, and the acceptance roster</h2>
+<p>The three demonstrated kernels, plus the adjoint engine, become the four productized backbone components
+  (Table 2), each gated by a within-period acceptance test and each mapped to a frozen kernel and a productization serial.
+  Control authority is graded, from shadow-only through advisory, supervised and bounded operation to full authority, and
+  each engine rises only as it clears its acceptance inequality. Because the mapping from criteria to authority is
+  explicit, the path from the demonstrated kernels to the full plant is a defined, testable sequence rather than an open
+  question.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">Table 2. The real-time optimization backbone: four components, the demonstrated kernel each is built to, the productization serial, and its within-period acceptance test.</caption>
+<thead><tr><th>Component</th><th>Built to kernel</th><th>Serial</th><th>Acceptance test</th></tr></thead>
+<tbody>
+  <tr><td>real-time QP solver</td><td>CBF clamp (KX-L1-A13)</td><td class="code">KFE-CF-BR-112</td><td>QP solved within the control period</td></tr>
+  <tr><td>reduced-basis solver</td><td>low-rank solve (KX-L1-A16)</td><td class="code">KFE-CF-SH-183</td><td>error within tolerance at &#8776; 100&#215; speed</td></tr>
+  <tr><td>setpoint-optimization service</td><td>I<sub>p</sub> window (KX-L1-A21)</td><td class="code">KFE-CF-SH-186</td><td>objective improved vs baseline</td></tr>
+  <tr><td>adjoint-sensitivity engine</td><td>differentiable surrogate</td><td class="code">KFE-CF-SH-184</td><td>gradients match finite differences</td></tr>
+</tbody></table></div>
+
+<p>Table 3 collects the acceptance criteria with their status. The certified QP, reduced-basis convergence, setpoint
+  window and adjoint check are demonstrated on the frozen, reproducible kernels; the hard real-time budget and the
+  within-period gating are demonstrated architectural properties; and the reduced-model to full-plant bridge is the
+  acceptance-gated engineering sequence. The roster is sortable and filterable.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, anchors&#8230;" aria-label="Search the acceptance-criteria roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">demonstrated / constructed</option>
+    <option value="deferred">engineering-sequence item</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Criterion / result <span class="ar">&#9650;&#9660;</span></th>
+  <th data-sort="value">Value <span class="ar">&#9650;&#9660;</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">&#9650;&#9660;</span></th>
+  <th data-sort="serial">Anchor <span class="ar">&#9650;&#9660;</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">&#9650;&#9660;</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="certified qp" data-value="0" data-basis="forward invariance" data-serial="KX-L1-A13"><td>Certified QP forward invariance</td><td>0/100 barrier violations vs 50/100 unclamped; max 3.500; command u in [1.06, 1.25]</td><td>closed-form clamp on the betaN dynamics; demonstrated</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="forward invariance proof" data-value="0" data-basis="comparison lemma" data-serial="KX-L1-A13"><td>Forward invariance, proven</td><td>h(t) &#8805; h(0) e^(-alpha t) &#8805; 0, gain alpha = 2.0 s^-1 (Theorem 1)</td><td>comparison-lemma argument; the 0/100 result confirms it</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="reduced basis" data-value="2.9e-6" data-basis="eckart young" data-serial="KX-L1-A16"><td>Reduced-basis convergence</td><td>rank-8 error 2.9e-6 (4.7e-3 at 4, 2.2e-10 at 16); 0.1885 (~0.19x) storage</td><td>Schmidt-Eckart-Young-Mirsky optimal; demonstrated on the 128x64 BGK problem</td><td>KX-L1-A16</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="real time speedup" data-value="100" data-basis="cost scaling" data-serial="KX-L1-A16"><td>Real-time speed-up basis</td><td>O(mn/r^2) speed-up; sub-10^-5 fidelity at rank 8; ~100x target</td><td>accuracy-controlled cost scaling; demonstrated</td><td>KX-L1-A16</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="adjoint" data-value="1e-3" data-basis="finite differences" data-serial="SH-184"><td>Adjoint vs finite differences</td><td>gradients match to &lt; 1e-3 (inf-norm); one forward + one adjoint, P-independent</td><td>reverse-mode AD exact to machine precision; demonstrated</td><td>SH-032/SH-184</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="setpoint window" data-value="9.656" data-basis="active constraints" data-serial="KX-L1-A21"><td>Coupled setpoint window</td><td>I_p in [8.779, 9.656] MA; fluence-limited upper edge recovers 9.66 MA</td><td>KKT of the setpoint program; demonstrated</td><td>KX-L1-A21</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="tritium floor" data-value="3.17" data-basis="non binding" data-serial="KX-L1-A21"><td>Tritium floor non-binding</td><td>minimum 3.17 kg/yr vs the 1.87 kg/yr requirement across the window</td><td>window set by the fluence-MHD pair; demonstrated</td><td>KX-L1-A21</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="hard real time" data-value="10" data-basis="authority follows latency" data-serial="KFE-CF-BR-112"><td>Hard real-time boundary</td><td>sub-ms FPGA boundary; actuator gates &lt; 10 us; the AI never actuates directly</td><td>fixed timing matrix; demonstrated architectural property</td><td>KFE-CF-BR-112</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="within period gate" data-value="4" data-basis="acceptance tests" data-serial="KFE-CF-SH-184"><td>Within-period acceptance gating</td><td>4 productized components, each admitted only after a within-period acceptance test</td><td>maturity-gated authority; demonstrated</td><td>KFE-CF-SH-184</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="deferred" data-result="reduced model" data-value="0" data-basis="kernel level" data-serial="limitations"><td>Reduced-model kernels</td><td>1-D betaN clamp and canonical 128x64 BGK, not the full multivariable plant</td><td>full-plant solvers built to these patterns; engineering sequence</td><td>limitations</td><td><span class="vtag def">engineering</span></td></tr>
+  <tr data-verdict="deferred" data-result="scalar to multivariable" data-value="0" data-basis="relative degree one" data-serial="limitations"><td>Scalar to multivariable</td><td>closed-form clamp generalises under the standard relative-degree-one assumption</td><td>multivariable QP by operator-splitting / active-set; engineering sequence</td><td>limitations</td><td><span class="vtag def">engineering</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">Every row is a frozen anchor or a named engineering item; the serials resolve
+  in the Physics De-Risking Register. The engineering-sequence items are the reduced-model to full-plant bridge,
+  built to the demonstrated kernel patterns and admitted through the same within-period acceptance tests.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature, two magnets, and conclusion</h2>
+<p>The backbone is presented kernel-first because that is where the risk lives: an autonomous control architecture is only
+  as good as its ability to solve the underlying optimization fast and safely. The certified QP realises the
+  control-barrier-function safety paradigm as a within-period projection, in the same family as the predictive safety
+  filter of Wabersich and Zeilinger but reduced here to a closed form for the safety-critical &#946;<sub>N</sub> scalar so
+  that it runs on a field-programmable-gate-array rig; the demonstrated <strong>0/100</strong> forward invariance with
+  margin is the discrete confirmation of Theorem 1. This complements, rather than replaces, learned control: a
+  reinforcement-learning shape controller or a disruption predictor can propose the desired command, which the certified
+  QP then projects onto the safe set, the pattern the companion model-predictive burn controller develops as a
+  reference-governor controller bounded by this clamp. The reduced-basis engine attains the theoretically optimal error
+  for a given rank, computed on the accelerator fleet by a randomised singular value decomposition, and the low-rank
+  compression it productizes matches the matrix-product-state result of the companion tensor-network solver. The adjoint
+  engine is the adjoint-state method realised by reverse-mode differentiation of the differentiable neural-operator
+  surrogates; its parameter-dimension-independent cost is what makes control-latency gradients feasible. The setpoint
+  program's fluence-limited upper edge reproduces the frozen design point <strong>9.66 MA</strong> from physical limits
+  alone, an independent check against the lifetime-constrained operating-window synthesis.</p>
+
+<p><strong>Two distinct magnets, one backbone.</strong> The backbone is not breeder-specific. The same four engines close
+  the loop on the D-<sup>3</sup>He tandem-mirror burner, whose certified-clamp kernel reproduces its own design-point
+  anchors (engineering gain Q<sub>E</sub> = <strong>1.318</strong>, neutron fraction f<sub>n</sub> = <strong>5.44%</strong>,
+  plug field <strong>26.49 T</strong>) on the burner's distinct high-field plug magnet. The breeder centrepost
+  (<strong>16.84 T</strong>) and the burner plug (<strong>26.49 T</strong>) are two different magnets serving two
+  different confinement concepts; the optimization substrate, certified QP, reduced-basis surrogate, adjoint gradients,
+  coupled setpoint, is shared, but each product carries its own frozen anchors and its own acceptance tests.</p>
+
+<p><strong>The honest gate.</strong> The demonstrated kernels are at the reduced-model level: the CBF clamp is a
+  one-dimensional, design-point-anchored surrogate of the &#946;<sub>N</sub> dynamics, and the reduced-basis result is on
+  a canonical Bhatnagar-Gross-Krook test problem rather than the full six-dimensional gyrokinetic field. The full-plant,
+  multivariable solvers are built to these demonstrated patterns and gated by the within-period acceptance tests; the
+  closed-form scalar clamp generalises to the multivariable QP only under the standard assumption that the
+  safety-critical constraints remain of relative degree one, which higher-order barrier constructions relax at additional
+  cost. Bridging from the demonstrated kernels to the full plant is the acceptance-gated engineering sequence, not an
+  in-scope claim of this record.</p>
+
+<p><strong>Conclusion.</strong> We have formalised a real-time optimization backbone for compact spherical-tokamak control
+  and demonstrated three of its four engines as explicit mathematical programs with frozen, reproducible kernels. A
+  control-barrier QP renders {&#946;<sub>N</sub> &#8804; 3.5} forward-invariant, proven by Theorem 1 and confirmed at
+  <strong>0/100</strong> violations with a bounded command; a POD-Galerkin reduced-basis solver reaches
+  <strong>2.9&#215;10<sup>&#8722;6</sup></strong> relative error at rank 8 in <strong>0.1885</strong> of the storage at the
+  Schmidt-Eckart-Young-Mirsky-optimal rate; and a coupled setpoint optimizer returns the admissible current window
+  <strong>[8.779, 9.656] MA</strong> from fluence and MHD limits, its upper edge recovering the design point. An
+  adjoint-sensitivity engine supplies the exact, parameter-dimension-independent gradients the other three consume.
+  Together, and each gated by an explicit within-period acceptance test, these engines constitute the certified QP
+  solver, reduced-basis solver, adjoint engine and setpoint service of a real-time control substrate for an autonomous
+  compact-ST breeder, and, with its own frozen anchors, for the tandem-mirror burner. Economics and compute cost are
+  reported separately and are not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ==================== INTERLINK WEB ==================== -->
+<figure class="full" aria-labelledby="magnets-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A comparison of the two Kronos magnets on a shared field axis from zero to thirty tesla. The breeder Hyperion centrepost bar reaches 16.84 tesla; the burner plug-coil bar reaches 26.49 tesla. Each machine carries its own control anchors on labelled pills, the breeder a fusion gain of 3.076 and a normalised-beta ceiling of 3.5, the burner an engineering gain of 1.318 and a neutron fraction of 5.44 percent. A banner notes that one shared optimization backbone closes the loop on both, with distinct frozen anchors per machine.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="18" y="26" class="val" font-size="13">Two distinct magnets, one shared optimization backbone</text>
+        <text x="18" y="44" class="lbl">KX-L1-A11 / KX-L1-A15; the breeder centrepost and the burner plug are separate magnets</text>
+        <!-- field gridlines: x(B)=180+B*17.733 ; B = 0,10,20,30 -->
+        <g class="gridline">
+          <line x1="357" y1="80" x2="357" y2="214"/>
+          <line x1="535" y1="80" x2="535" y2="214"/>
+          <line x1="712" y1="80" x2="712" y2="214"/>
+        </g>
+        <line x1="180" y1="80" x2="180" y2="214" class="ax"/>
+        <!-- breeder row -->
+        <text x="24" y="96" class="val" font-size="10" fill="#1e3a6a">BREEDER</text>
+        <text x="24" y="109" class="lbl" font-size="8.5">Hyperion &middot; centrepost</text>
+        <rect x="180" y="86" width="299" height="22" rx="2" fill="#1e3a6a"/>
+        <text x="485" y="102" class="val" font-size="10" fill="#1e3a6a">16.84 T</text>
+        <!-- breeder anchor pills -->
+        <rect x="180" y="116" width="152" height="22" rx="11" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="256" y="131" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">fusion gain Q = 3.076</text>
+        <rect x="340" y="116" width="124" height="22" rx="11" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="402" y="131" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">&#946;<tspan baseline-shift="sub" font-size="7">N</tspan> ceiling 3.5</text>
+        <!-- burner row -->
+        <text x="24" y="166" class="val" font-size="10" fill="#8a6a1e">BURNER</text>
+        <text x="24" y="179" class="lbl" font-size="8.5">D-<tspan baseline-shift="super" font-size="7">3</tspan>He tandem-mirror &middot; plug</text>
+        <rect x="180" y="156" width="470" height="22" rx="2" fill="#b8882e"/>
+        <text x="656" y="172" class="val" font-size="10" fill="#8a6a1e">26.49 T</text>
+        <!-- burner anchor pills -->
+        <rect x="180" y="186" width="192" height="22" rx="11" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="276" y="201" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">engineering gain Q<tspan baseline-shift="sub" font-size="7">E</tspan> = 1.318</text>
+        <rect x="380" y="186" width="166" height="22" rx="11" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="463" y="201" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">neutron fraction 5.44%</text>
+        <!-- field axis ticks -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="180" y="226">0</text><text x="357" y="226">10</text><text x="535" y="226">20</text><text x="712" y="226">30</text>
+          <text x="446" y="242" font-weight="700">peak magnet field (T)</text>
+        </g>
+        <!-- shared-backbone banner -->
+        <rect x="18" y="256" width="694" height="56" rx="8" fill="var(--panel)" stroke="#c9d2e0"/>
+        <text x="32" y="280" class="val" font-size="10.5" fill="var(--head)">One shared optimization backbone</text>
+        <text x="32" y="298" class="lbl" font-size="9">certified QP &middot; reduced-basis surrogate &middot; adjoint gradients &middot; coupled setpoint; distinct frozen anchors per machine</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="magnets-cap"><b>Figure 8. Two distinct magnets, one shared backbone.</b> (KX-L1-A11, KX-L1-A15,
+    KX-L1-A13-BU.) The breeder centrepost peaks at <b>16.84 T</b> and the burner plug coil at <b>26.49 T</b>, drawn to a
+    common field axis from the canonical-anchors table (column <code>value</code>): two different magnets serving two
+    different confinement concepts. Each machine carries its own frozen control anchors, the breeder a fusion gain
+    <b>Q = 3.076</b> and a &#946;<sub>N</sub> ceiling of <b>3.5</b>, the burner an engineering gain
+    <b>Q<sub>E</sub> = 1.318</b> and a neutron fraction of <b>5.44%</b>. The four-engine optimization substrate, certified
+    QP, reduced-basis surrogate, adjoint gradients and coupled setpoint, is shared across both; the anchors are not. The
+    breeder gain is fusion performance the control stack holds, not a net-power claim.
+    <span class="chart-note">Alt text: two horizontal bars on a shared zero-to-thirty-tesla axis, a navy breeder
+    centrepost bar at 16.84 tesla and a gold burner plug bar at 26.49 tesla, each with pills giving its own gain and
+    anchor, above a banner stating that one shared backbone closes the loop on both with distinct anchors per
+    machine.</span></figcaption>
+</figure>
+<h2 class="sec" id="interlink"><span class="n">&#8596;</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-083-a-real-time-control-suite-for-a-d-3he-tandem-mirror-bur/a-real-time-control-suite-for-a-d-3he-tandem-mirror-burner-plug.html">A Real-Time Control Suite for a D-3He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546911" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-105-two-code-cross-validation-of-negative-triangularity-tur/two-code-cross-validation-of-negative-triangularity-turbulence.html">Two-Code Cross-Validation of Negative-Triangularity Turbulence Suppression in …</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546949" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-072-islanded-forward-base-operation-of-the-aegis-d-he-tande/islanded-forward-base-operation-of-the-aegis-d-3he-tandem-mirror.html">Islanded Forward-Base Operation of the Aegis D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546888" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-009-advanced-fuel-scorecard/an-advanced-fuel-scorecard-for-d-t-d-d-d-3he-and-p-11b.html">An Advanced-Fuel Scorecard for D-T, D-D, D-3He and p-11B</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546753" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the real-time optimization backbone, at the centre, linking to the de-risking register, the AI and quantum-control foundation, the certified control-barrier safety filter, the model-predictive burn controller, the neural-operator flux surrogates, and the runtime-assurance boundary.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">safety clamp</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">AI/control</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">burn MPC</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">surrogates</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">backbone</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the real-time-control gates:</b> this record establishes the certified control-barrier
+  QP and its forward-invariance guarantee, the reduced-basis kinetic solver, the adjoint-sensitivity engine, and the
+  coupled setpoint window, and places all four in the eight-layer stack under a hard real-time latency budget. Its anchor
+  serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the AI and real-time-control foundation is <a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html"><i>AI and Quantum Computing for Fusion</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a>; the confinement anchor
+  that fixes the operating point is <a href="../KFE-011-negative-triangularity-confinement/negative-triangularity-turbulence-suppression-in-a-compact.html"><i>Negative-Triangularity Turbulence Suppression</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546759" title="DOI">DOI</a>; the standalone forward-invariance guarantee is the certified safety filter
+ ; the differentiable surrogates the adjoint differentiates are <a href="../KFE-079-neural-operator-flux-surrogates-for-control-latency-tra/neural-operator-flux-surrogates-for-control-latency-transport.html"><i>Neural-Operator Flux Surrogates for Control-Latency Transport</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546906" title="DOI">DOI</a>; the MPC that consumes the QP is
+  <a href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><i>Model-Predictive Burn Control Inside a Certified Safe Envelope</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546908" title="DOI">DOI</a>; and the zero-trust boundary beneath it is the runtime-assurance layer (<a href="../KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html"><i>Runtime Assurance with Signed-Ledger Provenance</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546915" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A13 &middot; certified control-barrier QP and forward invariance</span>
+  <span class="gatechip">KX-L1-A16 &middot; reduced-basis kinetic solve</span>
+  <span class="gatechip">SH-032 / SH-184 &middot; adjoint-sensitivity engine</span>
+  <span class="gatechip">KX-L1-A21 &middot; coupled setpoint window</span>
+  <span class="gatechip">KFE-CF-BR-112 &middot; hard real-time boundary and productized QP</span>
+  <span class="gatechip">KX-L1-A13-BU &middot; shared backbone, distinct burner anchors</span>
+</div>
+
+<!-- ==================== KODEX PANEL ==================== -->
+<h2 class="sec" id="kodex"><span class="n">&#9103;</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The
+    certified QP clamp is a scalar projection on the in-house real-time FPGA and edge rig, the layer on which the
+    within-period latency budget is enforced. The reduced-basis solve is a batched truncated and randomised singular value
+    decomposition of the 128&#215;64 Bhatnagar-Gross-Krook operator, mapped to GPU tensor cores. The adjoint engine is
+    reverse-mode automatic differentiation of the differentiable neural-operator surrogates. The setpoint program's
+    constraint data are physics-resolved: a FreeGS-class free-boundary equilibrium for the q<sub>95</sub> map, and
+    OpenMC with DAGMC for the CAD-faithful centrepost neutron-fluence and displacement ceiling. The reduced-order
+    transport surrogate is validated against nonlinear-gyrokinetic ground truth from CGYRO. The heavy solves ran on a GPU
+    high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">real-time FPGA / edge QP rig</span>
+    <span class="codechip">randomised SVD reduced basis</span>
+    <span class="codechip">reverse-mode adjoint (DeepONet / FNO)</span>
+    <span class="codechip">FreeGS-class equilibrium</span>
+    <span class="codechip">OpenMC + DAGMC neutronics</span>
+    <span class="codechip">CGYRO ground truth</span>
+    <span class="codechip">OSQP / qpOASES</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546929">&#9113; Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX &middot; kronos-ml &#8599;</a>
+  </div>
+</div>
+
+<!-- ==================== DATA & CODE AVAILABILITY ==================== -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">&#9093;</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546929">10.5281/zenodo.24546929</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-094_package/</code>: the frozen public anchors, the certified-QP clamp trace, the reduced-basis convergence,
+    the coupled setpoint window, the adjoint finite-difference check, the latency budget and the backbone components as
+    data, the figure scripts, a reproduce notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ==================== METHODS-PROVENANCE ==================== -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen optimization anchors, each carrying its serial,
+    verified against the public canon freeze before publication. Codes: the in-house real-time FPGA and edge rig for the
+    certified QP clamp (0/100 forward invariance, command u in [1.06, 1.25]; KX-L1-A13); a batched randomised singular
+    value decomposition for the reduced-basis solve (rank-8 error 2.9&#215;10<sup>&#8722;6</sup>, 0.1885 storage; KX-L1-A16);
+    reverse-mode automatic differentiation of the differentiable surrogates for the adjoint engine (gradients to
+    &lt; 10<sup>&#8722;3</sup>; SH-032, SH-184); a FreeGS-class equilibrium and OpenMC with DAGMC neutronics for the
+    setpoint constraints (window 8.779 to 9.656 MA; KX-L1-A21). Reproducibility is enforced by frozen random seeds and a
+    byte-for-byte provenance record: the 19/19 frozen design-point regression (Q 3.076326, I<sub>p</sub> 9.656 MA)
+    remained intact across the campaign. The heavy solves ran on a GPU high-performance-computing campaign, with no
+    hardware model or vendor named and no economic quantity anywhere in the campaign. Full provenance, the v1 to v2
+    changelog, and the reproduction steps are in <code>KFE-094_package/KFE-094_PROVENANCE.md</code> and
+    <code>KFE-094_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546929">10.5281/zenodo.24546929</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ==================== CITATION EXPORT ==================== -->
+<h2 class="sec" id="cite"><span class="n">&#10077;</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_87_2026,
+  author    = {Ford, P. I.},
+  title     = {{A Real-Time Optimization Backbone for Fusion Plasma Control:
+               Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity
+               Engines at Control Latency}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546929},
+  url       = {https://doi.org/10.5281/zenodo.24546929},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - A Real-Time Optimization Backbone for Fusion Plasma Control:
+      Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity Engines
+      at Control Latency
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546929
+UR  - https://doi.org/10.5281/zenodo.24546929
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "A Real-Time Optimization Backbone for Fusion Plasma Control:
+  Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity Engines
+  at Control Latency"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546929"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ==================== VERSION NOTE ==================== -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ==================== REFERENCES ==================== -->
+<h2 class="sec" id="refs"><span class="n">&#167;</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>P. I. Ford. <i>Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Nonlinear Gyrokinetics of Ion- and Electron-Scale Quiescence at the Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546759">10.5281/zenodo.24546759</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Neural-Operator Flux Surrogates for Control-Latency Transport: Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics with Manifold-Abstention Monitoring.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546906">10.5281/zenodo.24546906</a>.</li>
+  <li>P. I. Ford. <i>Model-Predictive Burn Control Inside a Certified Safe Envelope: A Reference-Governor MPC Bounded by a Control-Barrier-Function Safety Clamp.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546908">10.5281/zenodo.24546908</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546915">10.5281/zenodo.24546915</a>.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle and P. Tabuada. Control barrier function based quadratic programs for safety critical systems. <i>IEEE Trans. Autom. Control</i> <b>62</b> 3861 (2017). DOI <a href="https://doi.org/10.1109/TAC.2016.2638961">10.1109/TAC.2016.2638961</a>.</li>
+  <li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath and P. Tabuada. Control barrier functions: theory and applications. <i>18th European Control Conference (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>K. P. Wabersich and M. N. Zeilinger. A predictive safety filter for learning-based control of constrained nonlinear dynamical systems. <i>Automatica</i> <b>129</b> 109597 (2021). DOI <a href="https://doi.org/10.1016/j.automatica.2021.109597">10.1016/j.automatica.2021.109597</a>.</li>
+  <li>C. Eckart and G. Young. The approximation of one matrix by another of lower rank. <i>Psychometrika</i> <b>1</b> 211 (1936). DOI <a href="https://doi.org/10.1007/BF02288367">10.1007/BF02288367</a>.</li>
+  <li>P. Benner, S. Gugercin and K. Willcox. A survey of projection-based model reduction methods for parametric dynamical systems. <i>SIAM Rev.</i> <b>57</b> 483 (2015). DOI <a href="https://doi.org/10.1137/130932715">10.1137/130932715</a>.</li>
+  <li>N. Halko, P. G. Martinsson and J. A. Tropp. Finding structure with randomness: probabilistic algorithms for constructing approximate matrix decompositions. <i>SIAM Rev.</i> <b>53</b> 217 (2011). DOI <a href="https://doi.org/10.1137/090771806">10.1137/090771806</a>.</li>
+  <li>R.-E. Plessix. A review of the adjoint-state method for computing the gradient of a functional with geophysical applications. <i>Geophys. J. Int.</i> <b>167</b> 495 (2006). DOI <a href="https://doi.org/10.1111/j.1365-246X.2006.02978.x">10.1111/j.1365-246X.2006.02978.x</a>.</li>
+  <li>P. L. Bhatnagar, E. P. Gross and M. Krook. A model for collision processes in gases. I. <i>Phys. Rev.</i> <b>94</b> 511 (1954). DOI <a href="https://doi.org/10.1103/PhysRev.94.511">10.1103/PhysRev.94.511</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>D. Humphreys et al. Novel aspects of plasma control in ITER. <i>Phys. Plasmas</i> <b>22</b> 021806 (2015). DOI <a href="https://doi.org/10.1063/1.4907901">10.1063/1.4907901</a>.</li>
+  <li>F. Felici et al. Real-time physics-model-based simulation of the current density profile in tokamak plasmas. <i>Nucl. Fusion</i> <b>51</b> 083052 (2011). DOI <a href="https://doi.org/10.1088/0029-5515/51/8/083052">10.1088/0029-5515/51/8/083052</a>.</li>
+  <li>L. Lu, P. Jin, G. Pang, Z. Zhang and G. E. Karniadakis. Learning nonlinear operators via DeepONet. <i>Nat. Mach. Intell.</i> <b>3</b> 218 (2021). DOI <a href="https://doi.org/10.1038/s42256-021-00302-5">10.1038/s42256-021-00302-5</a>.</li>
+  <li>B. Stellato, G. Banjac, P. Goulart, A. Bemporad and S. Boyd. OSQP: an operator splitting solver for quadratic programs. <i>Math. Program. Comput.</i> <b>12</b> 637 (2020). DOI <a href="https://doi.org/10.1007/s12532-020-00179-2">10.1007/s12532-020-00179-2</a>.</li>
+  <li>E. Garone, S. Di Cairano and I. Kolmanovsky. Reference and command governors for systems with constraints. <i>Automatica</i> <b>75</b> 306 (2017). DOI <a href="https://doi.org/10.1016/j.automatica.2016.08.013">10.1016/j.automatica.2016.08.013</a>.</li>
+  <li>J. Candy, E. A. Belli and R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas. <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>P. K. Romano, N. E. Horelik, B. R. Herman, A. G. Nelson, B. Forget and K. Smith. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>S. Boyd and L. Vandenberghe. <i>Convex Optimization.</i> Cambridge University Press (2004).</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546929">10.5281/zenodo.24546929</a></li>
+    <li><b>PDF:</b> <a href="a-real-time-optimization-backbone-for-fusion-plasma-control.pdf">a-real-time-optimization-backbone-for-fusion-plasma-control.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-094_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-094_package/KFE-094_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-094_package/scripts/KFE-094_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: Certified control-barrier QP clamp (KX-L1-A13): the unclamped greedy loo</td><td><code>KFE-094_cbf_clamp.csv</code></td><td><code>KFE-094_make_figures.py</code></td></tr>
+<tr><td>fig2: Reduced-basis kinetic solve (KX-L1-A16): the relative error falls at the</td><td><code>KFE-094_reduced_basis.csv</code></td><td><code>KFE-094_make_figures.py</code></td></tr>
+<tr><td>Figure 5: The coupled setpoint window. (KX-L1-A21.) The edge safety factor q95(Ip) = K/Ip </td><td><code>KFE-094_setpoint_window.csv</code></td><td><code>KFE-094_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ==================== READ-NEXT STRIP ==================== -->
+<h2 class="sec" id="readnext"><span class="n">&#8594;</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><div class="t">A Certified Control-Barrier Safety Filter</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><div class="t">Model-Predictive Burn Control Inside a Certified Safe Envelope</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html"><div class="t">Runtime Assurance with Signed-Ledger Provenance</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">&#8224;</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546929</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company &middot; Dec 2026 Edition &middot; <a href="https://doi.org/10.5281/zenodo.24546929"><i>A Real-Time Optimization Backbone for Fusion Plasma Control</i></a></span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.87</dd>
+    <dt>Title</dt><dd>A Real-Time Optimization Backbone for Fusion Plasma Control</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546929</b> · supersedes 10.5281/zenodo.22645899</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-094_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). A Real-Time Optimization Backbone for Fusion Plasma Control. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546929</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle, figure tooltips, table sort/filter, citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable acceptance roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

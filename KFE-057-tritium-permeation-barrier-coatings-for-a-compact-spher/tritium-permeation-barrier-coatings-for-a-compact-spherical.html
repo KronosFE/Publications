@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="d3e831b4d3b83d2d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak Breeder: The Liquid-Lithium-over-Tin Wall-Chemistry Choice, Kronos Fusion Energy</title>
+<meta name="description" content="Two first-wall decisions set the tritium balance of a compact spherical-tokamak breeder: which liquid metal faces the plasma, and what barrier protects the structure behind it. A McNabb-Foster diffusion-trapping system with Sieverts continuity, solved by finite element (FESTIM/FEniCS) on the real 0.5 mm tungsten plus 2 mm Eurofer97 stack, returns a steady permeation flux of 5.16e14 T per square metre per second (about 0.082 g T per square metre per full-power year), only 0.00052 to 0.00060 percent of the implanted flux, with about 99.9995 percent re-emitted. The stack is tungsten-diffusion-limited, so the loss is temperature-independent and load-linear and matches the analytic two-layer limit to seven significant figures. Lithium retains tritium about 6.7 orders of magnitude more strongly than tin and 4.6 orders more than lead-lithium, so lithium is the plasma-facing liquid; an alumina/erbia barrier and an yttrium getter close the recovery loop, and the same lithium hands the exhaust a 2.8 to 6.7 MW per square metre flowing film. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tritium Permeation Barriers and the Lithium Wall Choice, Kronos Fusion Energy">
+<meta property="og:description" content="A finite-element permeation solve on the real tungsten-over-steel stack returns a tungsten-diffusion-limited loss under a percent of the implanted flux; lithium retains tritium 6.7 orders more strongly than tin, so one wall-chemistry choice protects the fuel cycle, admits a barrier, and self-heals the exhaust at once.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-057-tritium-permeation-barrier-coatings-for-a-compact-spher/KFE-057_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-057-tritium-permeation-barrier-coatings-for-a-compact-spher/tritium-permeation-barrier-coatings-for-a-compact-spherical.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-057-tritium-permeation-barrier-coatings-for-a-compact-spher/KFE-057_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-057-tritium-permeation-barrier-coatings-for-a-compact-spher/tritium-permeation-barrier-coatings-for-a-compact-spherical.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak Breeder: The Liquid-Lithium-over-Tin Wall-Chemistry Choice">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546868">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-057-tritium-permeation-barrier-coatings-for-a-compact-spher/tritium-permeation-barrier-coatings-for-a-compact-spherical.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Tritium permeation; Permeation barrier; Liquid lithium; Liquid tin; Lead-lithium; FESTIM; McNabb-Foster model; Sieverts law; First wall; Flowing-lithium divertor; Tritium fuel cycle; Compact spherical tokamak; Negative triangularity">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak Breeder: The Liquid-Lithium-over-Tin Wall-Chemistry Choice",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546868",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bar-sn{fill:#9b2f6e}
+.svgfig .bar-pbli{fill:#b8882e}
+.svgfig .bar-li{fill:#2f7a44}
+.svgfig .bar-flux{fill:#1e3a6a}
+.svgfig .bar-flux-op{fill:#2f7a44}
+.svgfig .bar-ox{fill:#1e3a6a}
+.svgfig .bar-ill{fill:#9aa6b6}
+.svgfig .line-q{fill:none;stroke:#1e3a6a;stroke-width:2.6}
+.svgfig .diffline{stroke:#b8882e;stroke-width:1.5;stroke-dasharray:7 4}
+.svgfig .refline{stroke:var(--plasma);stroke-width:1.5;stroke-dasharray:6 4}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m9 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m7 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m5 0h3m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m3 0h1m2 0h1m-20 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h3m2 0h3m-26 1h4m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m2 0h2m1 0h2m-26 1h2m2 0h1m1 0h3m4 0h4m1 0h1m1 0h1m-22 1h3m3 0h3m2 0h1m3 0h1m1 0h1m1 0h4m1 0h1m-24 1h3m1 0h3m1 0h2m1 0h3m3 0h1m2 0h2m4 0h1m-28 1h1m1 0h1m7 0h1m3 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-27 1h1m1 0h1m1 0h3m1 0h3m2 0h1m5 0h1m1 0h4m-26 1h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m6 0h1m1 0h1m-28 1h1m1 0h1m1 0h3m1 0h1m5 0h3m1 0h1m5 0h2m-27 1h2m2 0h1m6 0h1m1 0h1m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h3m3 0h7m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m2 0h1m2 0h3m-24 1h1m1 0h1m3 0h1m5 0h1m1 0h4m2 0h5m1 0h3m-21 1h1m1 0h2m2 0h7m3 0h2m-26 1h7m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m5 0h1m1 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h4m1 0h2m4 0h7m-28 1h1m5 0h1m2 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m2 0h3m3 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · First-wall tritium architecture</div>
+  <h1 class="cover-title">Tritium Permeation Barriers and the Lithium Wall</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.50</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546868</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · First-wall tritium architecture</div>
+  <h1 class="title">Tritium Permeation Barriers and the Lithium Wall</h1>
+  <p class="claim">The tritium a breeder keeps out of its structure is tritium it keeps in its fuel cycle, and the two
+    decisions that set that balance both live at the first wall: which liquid metal faces the plasma, and what barrier
+    protects the structure behind it.
+    <em>For the Hyperion compact spherical-tokamak breeder we solve the coupled first-wall transport problem, a
+    McNabb-Foster diffusion-trapping system with Sieverts continuity across a tungsten/steel interface, by finite
+    element on the real <strong>0.5 mm</strong> tungsten plus <strong>2 mm</strong> Eurofer97 stack. The steady
+    permeation flux is <strong>5.16&times;10<sup>14</sup></strong> T m<sup>&minus;2</sup>s<sup>&minus;1</sup>,
+    about <strong>0.082</strong> g T m<sup>&minus;2</sup>fpy<sup>&minus;1</sup>, only <strong>0.52</strong> to
+    <strong>0.60</strong>&thinsp;% of the implanted flux, with about <strong>99.9995</strong>&thinsp;% re-emitted; the
+    stack is tungsten-diffusion-limited and reproduces the analytic two-layer limit to seven significant figures. On
+    the liquid-metal axis, lithium retains tritium about <strong>6.7</strong> orders of magnitude more strongly than
+    tin and <strong>4.6</strong> orders more than lead-lithium, so lithium is the plasma-facing liquid; an
+    alumina/erbia barrier and an yttrium getter close the recovery loop, and the same lithium loop hands the exhaust a
+    <strong>2.8</strong> to <strong>6.7</strong> MW m<sup>&minus;2</sup> flowing film. One material choice protects
+    the fuel cycle, admits a barrier, and self-heals the exhaust at once.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion first wall &amp; fuel cycle</span>
+    <span class="badge cross">Cross-cutting · Liquid-metal &amp; permeation chemistry</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.50</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546868</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645870</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the problem is that a breeder lives on tritium bookkeeping, and two first-wall decisions set the balance, which liquid metal faces the plasma and what barrier protects the structure, with every permeated atom subtracted from the breeding margin; the method is a McNabb-Foster diffusion-trapping transport model with Sieverts chemical-potential continuity across the tungsten and steel interface, solved by finite element with FESTIM on the real half-millimetre tungsten plus two-millimetre Eurofer stack on a 573-node mesh, together with a Sieverts driving-pressure ranking of the candidate liquids; and the result is that lithium is the plasma-facing liquid, retaining tritium about 6.7 orders of magnitude more strongly than tin, the permeation loss is tungsten-diffusion-limited at 5.16e14 per square metre per second and only 0.00052 to 0.00060 percent of the implanted flux, an alumina and erbia barrier with a 92 percent cold-trap closes the recovery loop, and the same lithium hands the exhaust a 2.8 to 6.7 megawatt per square metre flowing film.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the problem -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PROBLEM · TRITIUM BOOKKEEPING</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="28" class="lbl" font-size="9" fill="#1e3a6a">a breeder must breed its own tritium</text>
+          <text x="16" y="42" class="lbl" font-size="9">and hold a surplus while it burns and decays</text>
+          <rect x="16" y="52" width="204" height="26" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="69" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">&Lambda; = TBR(1&minus;&epsilon;) &minus; 1 &ge; 0</text>
+          <text x="16" y="98" class="lbl" font-size="9">two first-wall decisions set the balance:</text>
+          <text x="20" y="114" class="val" font-size="9.5" fill="#9b2f6e">1 · which liquid metal faces the plasma</text>
+          <text x="20" y="130" class="val" font-size="9.5" fill="#9b2f6e">2 · what barrier protects the structure</text>
+          <line x1="16" y1="140" x2="220" y2="140" class="limline"/>
+          <text x="16" y="160" class="lbl" font-size="9">implanted tritium flux</text>
+          <text x="20" y="176" class="val" font-size="10" fill="#1e3a6a">&phi; = 1&times;10<tspan dy="-4" font-size="7">20</tspan><tspan dy="4"> m</tspan><tspan dy="-4" font-size="7">&minus;2</tspan><tspan dy="4">s</tspan><tspan dy="-4" font-size="7">&minus;1</tspan></text>
+          <text x="16" y="198" class="lbl" font-size="9">every atom that permeates is subtracted</text>
+          <text x="16" y="209" class="lbl" font-size="9">from the breeding margin</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the method -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE METHOD · TRANSPORT + CHEMISTRY</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="26" class="lbl" font-size="9">McNabb-Foster diffusion-trapping,</text>
+          <text x="16" y="38" class="lbl" font-size="9">Sieverts continuity across W / steel</text>
+          <!-- stack schematic -->
+          <rect x="16" y="50" width="40" height="40" fill="#1e3a6a"/>
+          <rect x="56" y="50" width="150" height="40" fill="#cdd7e6" stroke="#9aa6b6"/>
+          <text x="36" y="104" text-anchor="middle" class="lbl" font-size="8">0.5 mm W</text>
+          <text x="131" y="104" text-anchor="middle" class="lbl" font-size="8">2 mm Eurofer97</text>
+          <text x="16" y="128" class="lbl" font-size="9">finite element (FESTIM / FEniCS),</text>
+          <text x="20" y="143" class="val" font-size="9.5" fill="#1e3a6a">573-node graded mesh</text>
+          <line x1="16" y1="152" x2="216" y2="152" class="limline"/>
+          <text x="16" y="170" class="lbl" font-size="9">Sieverts driving-pressure ranking of</text>
+          <text x="16" y="182" class="lbl" font-size="9">the facing liquids (Li / PbLi / Sn)</text>
+          <text x="16" y="202" class="lbl" font-size="9">verified against the analytic two-layer</text>
+          <text x="16" y="213" class="lbl" font-size="9">series-resistance limit</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" font-size="10" fill="var(--muted)">THE RESULT · ONE LITHIUM CHOICE</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="27" class="val" font-size="9.5" fill="#2f6b43">lithium is the plasma-facing liquid</text>
+          <text x="16" y="41" class="lbl" font-size="9">6.7 orders of retention over tin</text>
+          <line x1="16" y1="50" x2="224" y2="50" class="limline"/>
+          <text x="16" y="68" class="lbl" font-size="9">permeation is tungsten-diffusion-limited:</text>
+          <text x="20" y="83" class="val" font-size="9.5" fill="#1e3a6a">5.16&times;10<tspan dy="-4" font-size="7">14</tspan><tspan dy="4"> T m</tspan><tspan dy="-4" font-size="7">&minus;2</tspan><tspan dy="4">s</tspan><tspan dy="-4" font-size="7">&minus;1</tspan></text>
+          <text x="16" y="99" class="lbl" font-size="8.5">only 0.00052 to 0.00060% of the implanted flux</text>
+          <rect x="16" y="108" width="208" height="30" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="121" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">barrier + getter close the loop</text>
+          <text x="120" y="132" text-anchor="middle" class="lbl" font-size="8">Al&#8322;O&#8323; / Er&#8322;O&#8323; · 92% cold-trap</text>
+          <text x="16" y="158" class="lbl" font-size="9">and the same lithium carries the exhaust:</text>
+          <text x="20" y="173" class="val" font-size="9.5" fill="#1e3a6a">2.8 to 6.7 MW m<tspan dy="-4" font-size="7">&minus;2</tspan><tspan dy="4"> flowing film</tspan></text>
+          <text x="16" y="196" class="lbl" font-size="8.5">one material protects the fuel cycle,</text>
+          <text x="16" y="207" class="lbl" font-size="8.5">admits a barrier, self-heals the exhaust</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The wall-chemistry choice in three steps. A breeder lives on
+    <b>tritium bookkeeping</b>: it must breed its own tritium and hold a surplus against decay and loss, so the
+    self-sufficiency margin <b>&Lambda; = TBR(1&minus;&epsilon;)&minus;1 &ge; 0</b> charges every permeation loss
+    against it, and two first-wall decisions, the facing liquid and the barrier behind it, set that balance. The
+    <b>method</b> writes the coupled transport as a McNabb-Foster diffusion-trapping system with Sieverts continuity
+    across the tungsten/steel interface and solves it by finite element (FESTIM/FEniCS) on the real
+    <b>0.5 mm W + 2 mm Eurofer97</b> stack on a <b>573</b>-node mesh, alongside a Sieverts driving-pressure ranking of
+    the candidate liquids. The <b>result</b>: lithium is the plasma-facing liquid (<b>6.7</b> orders of retention over
+    tin), the permeation loss is tungsten-diffusion-limited at <b>5.16&times;10<sup>14</sup></b> T m<sup>&minus;2</sup>s<sup>&minus;1</sup>
+    (0.00052 to 0.00060&thinsp;% of the implanted flux), an alumina/erbia barrier with a <b>92&thinsp;%</b> cold-trap closes
+    the recovery loop, and the same lithium hands the exhaust a <b>2.8 to 6.7 MW m<sup>&minus;2</sup></b> flowing film.
+    <span class="chart-note">Alt text: a three-panel diagram, a tritium-bookkeeping problem with the self-sufficiency
+    margin and two first-wall decisions; a transport-and-chemistry method with the tungsten-over-steel stack, a
+    finite-element mesh, and a liquid driving-pressure ranking; and a result panel showing lithium selected, a
+    tungsten-diffusion-limited permeation loss under a percent of the implanted flux, a barrier plus getter closing the
+    loop, and a flowing-lithium exhaust.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion breeder has to make its own tritium fuel out of lithium and keep
+    more of it than it loses, because tritium is not found in nature in any useful amount and it slowly decays away. The bookkeeping is tight, and anything that removes tritium from the cycle matters. Two things at the very
+    first surface of the machine, the wall that faces the hot plasma, decide most of that balance. The first is what
+    liquid metal, if any, is flowed over that wall. A flowing liquid metal is attractive because it cannot crack like a
+    brittle solid and it heals itself after a heat spike, but it also soaks up tritium, and how tightly it holds that
+    tritium decides how much then leaks onward. Of the candidates, lithium holds tritium far more tightly than tin,
+    about seven orders of magnitude more, because lithium chemically bonds hydrogen while tin barely does. That makes
+    lithium the safe choice for the fuel cycle. The second decision is the barrier behind the liquid: a thin, dense
+    ceramic coating that slows whatever tritium still tries to cross into the steel structure. We did not assume the
+    leak rate; we computed it, by simulating tritium moving atom by atom through the actual wall, a half-millimetre of
+    tungsten armour bonded to two millimetres of steel. The answer is reassuring: the leak is tiny, well under one
+    percent of what hits the wall, it is set by the tungsten and not by temperature, and it matches a hand calculation
+    to seven digits. A ceramic coating and a chemical trap then catch and measure what little gets through, and the
+    very same flowing lithium also cools the exhaust. One material choice protects the fuel, admits a barrier, and
+    cools the exhaust at once. The honest cautions are stated plainly: the ranking of the ceramic coatings is taken
+    from measured data rather than computed from first principles here, and the simulation leaves out the extra traps
+    that neutron damage will add, which raise how much tritium sits in the wall but not how much leaks through.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / δ = <b>&minus;0.30</b> <span style="color:var(--muted)">(κ = 2.0)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076</td><td>BR-L1-A12</td></tr>
+      <tr><td>First-wall stack / implanted flux</td><td><b>0.5 mm W + 2 mm Eurofer97</b> / φ = 1&times;10<sup>20</sup> m<sup>&minus;2</sup>s<sup>&minus;1</sup></td><td>BR-L2-A25</td></tr>
+      <tr><td>Steady permeation flux (operating)</td><td><b>5.16&times;10<sup>14</sup> T m<sup>&minus;2</sup>s<sup>&minus;1</sup></b> <span style="color:var(--muted)">(≈ 0.082 g T m<sup>&minus;2</sup>fpy<sup>&minus;1</sup>)</span></td><td>BR-L2-A25</td></tr>
+      <tr><td>Fraction of implanted flux / re-emitted</td><td><b>0.00052 to 0.00060&thinsp;%</b> / ~99.9995&thinsp;%</td><td>BR-L2-A25</td></tr>
+      <tr><td>Diffusion-limited isothermal flux</td><td><b>6.00&times;10<sup>14</sup> T m<sup>&minus;2</sup>s<sup>&minus;1</sup></b> <span style="color:var(--muted)">(600 / 700 / 800 K)</span></td><td>BR-L2-A25</td></tr>
+      <tr><td>Solubility partition / analytic agreement</td><td>S<sub>W</sub>/S<sub>E</sub> ≈ <b>2.4&times;10<sup>&minus;5</sup></b> <span style="color:var(--muted)">(at 700 K)</span> / <b>7 significant figures</b></td><td>BR-L2-A25</td></tr>
+      <tr><td>Wall holdup (~100 m<sup>2</sup> wall)</td><td><b>~8 to 10 g T fpy<sup>&minus;1</sup></b> <span style="color:var(--muted)">(kilogram-scale surplus)</span></td><td>BR-L2-A25</td></tr>
+      <tr><td>Retained inventory (operating gradient)</td><td><b>1.75&times;10<sup>18</sup> T m<sup>&minus;2</sup></b> <span style="color:var(--muted)">(≈ 8.8 µg m<sup>&minus;2</sup>; 600 K bound ≈ 0.42 mg m<sup>&minus;2</sup>)</span></td><td>BR-L2-A25</td></tr>
+      <tr><td>Breakthrough time (tungsten)</td><td><b>192 s</b> at 600 K / <b>29 s</b> at 800 K</td><td>BR-L2-A25</td></tr>
+      <tr><td>Lithium retention vs tin / vs lead-lithium</td><td><b>~6.7 orders</b> / ~4.6 orders <span style="color:var(--muted)">(PbLi ~2.1 above tin)</span></td><td>BR-SX-03</td></tr>
+      <tr><td>Lithium breakthrough buffer</td><td><b>~7000 h</b></td><td>BR-SX-03</td></tr>
+      <tr><td>Barrier ladder / fuel-cycle PRF target</td><td>Al<sub>2</sub>O<sub>3</sub> ~10<sup>3</sup> &gt; Er<sub>2</sub>O<sub>3</sub> ~3&times;10<sup>2</sup> &gt; TiC &gt; TiN / <b>~2000</b></td><td>BR-SX-03 · BR-SX-17</td></tr>
+      <tr><td>Yttrium hot-trap ΔG / cold-trap</td><td><b>&minus;83 to &minus;97 kJ mol<sup>&minus;1</sup></b> / 92&thinsp;%</td><td>BR-SX-03</td></tr>
+      <tr><td>Flowing-lithium film heat flux</td><td><b>2.8 / 4.9 / 6.7 MW m<sup>&minus;2</sup></b> <span style="color:var(--muted)">(at 2 / 5 / 10 m s<sup>&minus;1</sup>)</span></td><td>HX-16</td></tr>
+      <tr><td>Vapour-shield self-limit</td><td><b>~869 °C</b> at 8 MW m<sup>&minus;2</sup></td><td>BR-CX-25</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point and screen anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Why the first-wall tritium architecture decides a breeder</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Governing equations and the formal problem</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Methods: the finite-element solve and the wall-chemistry screen</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The plasma-facing liquid: lithium over tin</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>First-wall permeation is diffusion-limited and small</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Retained inventory, breakthrough, and the barrier ladder</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The exhaust co-benefit</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Discussion, the honest gates, and conclusion</span><span class="sn">§8</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#liq-cap">Lithium over tin</a></li>
+  <li><span class="fn">Figure 2</span><a href="#perm-cap">Diffusion-limited and small</a></li>
+  <li><span class="fn">Figure 3</span><a href="#prf-cap">The barrier ladder</a></li>
+  <li><span class="fn">Figure 4</span><a href="#div-cap">The exhaust co-benefit</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced finite-element solve and its analytic verification, or on the frozen chemistry screen. <b>Honest finding</b>
+  = a real, named gate carried openly, not a completed result.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Lithium is the plasma-facing liquid
+      <small>On the fuel-cycle figure of merit, lithium presents an equilibrium tritium driving pressure about 6.7 orders of magnitude below tin's and 4.6 orders below lead-lithium's, because lithium chemically binds hydrogen isotopes while tin does not; the lithium-loop breakthrough buffer is of order 7000 h</small></div>
+    <div class="band"><span class="val">Li ~6.7 orders over Sn; buffer ~7000 h</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">First-wall permeation is diffusion-limited and small
+      <small>The finite-element solve on the real 0.5 mm W + 2 mm Eurofer97 stack gives a steady permeation flux of 5.16e14 T per square metre per second, about 0.082 g T per square metre per full-power year, only 0.00052 to 0.00060 percent of the implanted flux, with about 99.9995 percent re-emitted; the stack is tungsten-diffusion-limited because the solubility partition is about 2e-5</small></div>
+    <div class="band"><span class="val">5.16&times;10<sup>14</sup> · 0.00052 to 0.00060&thinsp;%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The finite-element flux matches the analytic limit, and is temperature-independent and load-linear
+      <small>The finite-element permeation flux reproduces the analytic two-layer series-resistance limit to seven significant figures; being diffusion-limited the flux is 6.00e14 T per square metre per second at 600, 700 and 800 K (equal to phi times R_p over L_W) and a tenfold rise in implanted flux returns a tenfold permeation flux</small></div>
+    <div class="band"><span class="val">7 significant figures; 6.00&times;10<sup>14</sup> flat</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Retained inventory is small and the transient is short
+      <small>The retained wall inventory is about 8.8 ug per square metre on the operating gradient and hot-wall-favoured; the tungsten time-lag breakthrough is 192 s at 600 K and 29 s at 800 K, so permeation reaches steady within minutes of a burn start and holds no surprise transient</small></div>
+    <div class="band"><span class="val">~8.8 µg m<sup>&minus;2</sup>; τ 192 s → 29 s</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A barrier admits and a getter closes the loop
+      <small>A permeation-reduction-factor screen ranks Al2O3 (about 10^3) above Er2O3 (about 3x10^2), above TiC and TiN; each oxide multiplies the tungsten-limited resistance already present, and an yttrium hot-trap (hydride free energy -83 to -97 kJ/mol) with a 92 percent cold-trap closes the recovery loop into a measured circuit</small></div>
+    <div class="band"><span class="val">Al<sub>2</sub>O<sub>3</sub> ~10<sup>3</sup> &gt; Er<sub>2</sub>O<sub>3</sub>; 92&thinsp;% cold-trap</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The exhaust co-benefit: the same lithium carries the strike point
+      <small>A flowing-lithium film divertor handles 2.8, 4.9 and 6.7 MW per square metre at film velocities of 2, 5 and 10 m/s, the limit set by the evaporation ceiling, which suits the detached-operation regime; a lithium vapour shield self-limits its surface near 869 C at 8 MW per square metre</small></div>
+    <div class="band"><span class="val">2.8 to 6.7 MW m<sup>&minus;2</sup> flowing film</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The barrier ranking is from measured data, not yet computed
+      <small>The oxide barrier ranking is drawn from established permeation-reduction data and oxide chemistry; the first-principles DFT hydrogen-solution energies for the Al2O3 and Er2O3 barriers that would set their PRF from theory were not completed (the local MPI build was blocked) and are queued on the GPU campaign. The permeation loss term is robust to this because, being diffusion-limited, it is unaffected by trap detail</small></div>
+    <div class="band"><span class="val">DFT oxide PRF queued</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The retained inventory is a clean-material lower bound
+      <small>Neutron-damage traps are omitted here; they can only raise the retained inventory (by an estimated factor of 10 to 100), never the steady loss flux, which they merely delay. The retained-inventory numbers are therefore a clean-material lower bound, while the diffusion-limited loss flux stands as computed</small></div>
+    <div class="band"><span class="val">inventory a clean-material lower bound</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Why the first-wall tritium architecture decides a breeder</h2>
+<p class="lead">A deuterium-tritium breeder lives or dies on tritium bookkeeping. Tritium does not exist in nature in
+  usable quantity, so a fusion plant must breed its own from lithium and hold the resulting inventory in surplus while
+  it burns, decays (half-life <strong>12.32</strong> years), and loses a fraction of it to structure, coolant and
+  processing. The margin is narrow. Global analyses of the deuterium-tritium fuel cycle place the required breeding
+  ratio uncomfortably close to unity once realistic losses, reserves and doubling times are folded in, and they
+  identify the loss and holdup terms, not the raw breeding reaction, as the levers that decide self-sufficiency. Every
+  atom that permeates into structure is subtracted from that margin; every atom held on a plasma-facing surface is a
+  driving pressure a barrier must hold back and a safety-relevant inventory that must be accounted. For the Hyperion
+  breeder, whose whole thesis is to run as a strategic-materials and tritium platform rather than a power plant, the
+  first-wall tritium architecture is therefore not a detail but a load-bearing part of the design.</p>
+
+<p>Two decisions dominate that architecture, and both live at the first wall. The first is the plasma-facing liquid: a
+  flowing liquid-metal surface removes the brittle-solid failure modes of a refractory wall and self-heals under
+  transient heat loads, but it introduces a dissolved tritium inventory whose equilibrium partial pressure drives
+  permeation and sets the tritium hazard of the loop. The candidate liquids, lithium, tin, and lead-lithium, are not
+  close on this axis. The second is the barrier stack behind the liquid: the coating and getter chemistry that divides
+  the permeation flux and routes the residue into a measured recovery stream. This record settles both decisions
+  jointly and quantitatively for one machine. It computes the permeation loss term of the actual armour-and-steel stack
+  rather than assuming it, ranks the liquids on the single figure of merit the fuel cycle cares about, and shows that
+  the two choices reinforce each other. Every quantitative claim traces to a frozen serial in the Kronos Physics
+  De-Risking Register, given inline so each number is auditable: the finite-element permeation solve is serial
+  BR-L2-A25, the liquid-metal and barrier chemistry screen is BR-SX-03, and the flowing-lithium divertor thermofluids
+  are HX-16 and BR-CX-25.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Governing equations and the formal problem</h2>
+<p>The first-wall calculation feeds one plant-level quantity, the tritium inventory, and rests on four pieces: the
+  fuel-cycle balance that permeation enters, the diffusion-trapping transport inside the wall, the Sieverts interface
+  and boundary closure, and the liquid-metal driving-pressure model that ranks the facing liquids. Each is stated and
+  then combined into the formal problem.</p>
+
+<p><strong>The fuel-cycle balance and where permeation enters.</strong> The in-vessel tritium inventory evolves under a
+  breeding source (the breeding ratio times the burn rate), the burn rate itself, radioactive decay at the tritium
+  decay constant (half-life <strong>12.32</strong> years), and an aggregate loss. Self-sufficiency is the requirement
+  that the net breeding gain clear unity once a fractional loss &epsilon; is charged against it, written compactly as
+  &Lambda; = TBR(1&minus;&epsilon;) &minus; 1 &ge; 0. First-wall permeation is one contribution to &epsilon;:
+  integrating the permeation flux over the wall area gives a loss rate, so the whole task of this record is to compute
+  that flux from first principles and bound its contribution to &epsilon;. Everything below serves the self-sufficiency
+  condition.</p>
+
+<p><strong>Diffusion-trapping transport in the wall.</strong> Inside the solid, mobile tritium obeys a diffusion
+  equation coupled to a set of trap populations through the McNabb-Foster kinetics: the mobile concentration diffuses
+  with an Arrhenius diffusivity and exchanges with traps at temperature-dependent trapping and detrapping rates, each
+  trap carrying its own density and detrapping energy. For Hyperion the domain is a one-dimensional bilayer: a tungsten
+  armour of thickness <strong>0.5 mm</strong> facing the plasma, bonded to a Eurofer97-class reduced-activation steel
+  wall of thickness <strong>2.0 mm</strong>. Tungsten carries two intrinsic traps (detrapping energies 0.87 and
+  1.00 eV, densities 1.3&times;10<sup>&minus;3</sup> and 4&times;10<sup>&minus;4</sup> atomic fraction); the steel
+  carries one (0.80 eV, 10<sup>&minus;4</sup> atomic fraction).</p>
+
+<p><strong>Interface and boundary closure.</strong> Across the tungsten/steel interface the transported quantity is the
+  chemical potential, not the concentration. Under Sieverts' law each material relates its mobile concentration to the
+  local partial pressure through a temperature-dependent solubility, so continuity of the square root of pressure
+  imposes a Sieverts partition: the ratio of the two mobile concentrations at the interface equals the ratio of the two
+  solubilities. This concentration jump is the mathematical origin of the tungsten-diffusion-limited behaviour. At the
+  plasma-facing surface tritium is delivered by implantation, a volumetric source of implanted flux
+  &phi; = 1&times;10<sup>20</sup> m<sup>&minus;2</sup>s<sup>&minus;1</sup> deposited at a shallow range; the two free
+  surfaces recombine to molecular tritium with a second-order flux, and the coolant face additionally supports fast
+  extraction. The permeation flux of interest is the diffusive flux leaving the coolant face.</p>
+
+<p><strong>The diffusion-limited series-resistance limit.</strong> Two regimes follow. When surface recombination is
+  slow, permeation is recombination-limited. When recombination is fast relative to diffusion, the relevant regime here
+  and the conservative-high case for the loss term, permeation is diffusion-limited, and the implanted atoms partition
+  between the two faces in inverse proportion to the diffusive resistance to each. For a source implanted a depth
+  R<sub>p</sub> below the front surface of a membrane of total thickness L, the downstream fraction is the purely
+  geometric ratio R<sub>p</sub>/L: <em>the diffusion-limited permeation flux is independent of temperature and linear
+  in the implanted flux</em>. This is the sharp, testable prediction the finite-element solve must reproduce. For
+  pressure-driven permeation across the bilayer the same physics reads as a series of permeation resistances, the stack
+  resistance being the sum of each layer's thickness over its permeability. Because the tungsten solubility carries the
+  larger activation energy (1.041 eV versus 0.27 eV for the steel), the solubility partition is small, of order
+  10<sup>&minus;4</sup> to 10<sup>&minus;5</sup> over 600 to 800 K, and the tungsten term dominates: the stack is
+  tungsten-diffusion-limited, the 2 mm of steel adds negligible resistance. The transient approach to steady state is
+  set by the Daynes-Barrer time lag of the rate-controlling tungsten layer, which scales as the armour thickness
+  squared over its diffusivity.</p>
+
+<p><strong>The liquid-metal driving pressure.</strong> The choice of plasma-facing liquid is decided by the same
+  Sieverts physics applied to the melt. A liquid in contact with the plasma dissolves tritium to a concentration fixed
+  by recycling; the equilibrium partial pressure it presents to the wall behind it scales inversely with the square of
+  the liquid's Sieverts constant, and that constant carries the liquid's enthalpy of solution. Lithium chemically binds
+  hydrogen isotopes (a strongly negative enthalpy of solution, tending toward lithium-tritide formation), so its
+  Sieverts constant is large and its equilibrium driving pressure is orders of magnitude below tin's, whose weak
+  hydrogen affinity leaves a high driving pressure. Since the downstream permeation flux scales as the square root of
+  the driving pressure, the retention advantage of one liquid over another is naturally quantified in decades of
+  driving-pressure reduction, and the breakthrough buffer scales inversely with the driving pressure. This single
+  figure of merit orders the candidates. A permeation barrier is then a thin dense layer of much lower permeability
+  inserted in the series stack; its permeation-reduction factor (PRF) is the ratio of uncoated to coated flux, so a
+  dense oxide three to four decades below the metal in permeability delivers a PRF of 10<sup>2</sup> to 10<sup>3</sup>
+  at micron thickness, multiplying the tungsten-limited resistance already present. Recovery is closed by a getter
+  whose hydride-formation free energy sets its equilibrium hydrogen pressure: a sufficiently negative free energy makes
+  it a hot sink that strips tritium from the stream, and a downstream cold-trap removes it from the carrier at a fixed
+  efficiency.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Methods: the finite-element solve and the wall-chemistry screen</h2>
+<p>Every quantitative result here was produced by codes whose inputs and outputs are deposited and reproducible under
+  CC BY 4.0. The first-wall permeation problem was solved with FESTIM, an open-source finite-element
+  hydrogen-transport code built on the FEniCS platform, run as serial BR-L2-A25 of the Kronos de-risking campaign.
+  FESTIM discretises the McNabb-Foster mobile-and-trapped system with continuous Lagrange elements and advances the
+  coupled nonlinearity with a Newton solver; the Sieverts interface condition is enforced through FESTIM's
+  chemical-potential formulation, which transports the ratio of concentration to solubility continuously and lets the
+  concentration jump at the tungsten/steel interface. The liquid-metal and barrier screen (BR-SX-03) evaluated the
+  Sieverts driving pressures of the candidate liquids and the barrier PRF ladder on the same campaign, and the
+  flowing-lithium divertor thermofluids (HX-16 and BR-CX-25) were run alongside.</p>
+
+<p><strong>Discretisation, material data and mesh.</strong> The bilayer was meshed on <strong>573</strong> nodes graded
+  to resolve the implantation layer, the two free surfaces and the tungsten/steel interface, where the concentration
+  gradient and the Sieverts jump are steepest. Material properties were taken from the cited literature rather than
+  fitted: for tungsten, the Frauenfelder diffusivity (pre-exponential 4.1&times;10<sup>&minus;7</sup> m<sup>2</sup>s<sup>&minus;1</sup>,
+  activation energy 0.390 eV) and solubility (pre-exponential 8.88&times;10<sup>23</sup> m<sup>&minus;3</sup>Pa<sup>&minus;1/2</sup>,
+  activation energy 1.041 eV); for Eurofer97, the Montupet-Leblond diffusivity (2.52&times;10<sup>&minus;7</sup> m<sup>2</sup>s<sup>&minus;1</sup>,
+  0.160 eV) and solubility (1.06&times;10<sup>23</sup> m<sup>&minus;3</sup>Pa<sup>&minus;1/2</sup>, 0.27 eV), whose fit
+  range 473 to 673 K spans the operating wall. The tungsten solubility is extrapolated modestly below its
+  high-temperature fit range, standard practice for this dataset. At 700 K the solubility partition is
+  S<sub>W</sub>/S<sub>E</sub> ≈ <strong>2.4&times;10<sup>&minus;5</sup></strong>, three to five decades below unity
+  across the whole operating window, which is what makes the series stack tungsten-diffusion-limited.</p>
+
+<p><strong>Solver, convergence and verification.</strong> The transient solve diverged near 9&times;10<sup>4</sup> s
+  under adaptive stepping; because the quantity of interest is the steady permeation flux, the steady-state solve was
+  used and converged in about 25 s of wall time. Convergence was confirmed by mesh refinement at the interface and by
+  monitoring the downstream flux to a fixed tolerance. Verification was performed against the exact analytic two-layer
+  series-resistance solution: the finite-element permeation flux matches the analytic diffusion-limited limit to
+  <strong>seven significant figures</strong> on every isothermal case, and the load scaling was verified directly by
+  increasing the implanted flux tenfold and recovering a tenfold flux. A code-to-code cross-check against TMAP8 was
+  attempted but the local TMAP8 binary was unavailable (the build chain was incomplete); the analytic verification is
+  the same limit the TMAP permeation verification cases reduce to, and the geometric load scaling is the standard
+  implantation-driven diffusion-limited result. The independence of the loss flux from trap detail makes this
+  verification sufficient for the loss term. The first-wall transport and chemistry workload ran on a GPU
+  high-performance-computing campaign, with the reduced-order and analytic layers cross-checked on an in-house
+  verification node; no hardware model or vendor is named, and no compute-cost information is part of this record. The
+  figure-generation script deposited with this record recomputes the transport coefficients, breakthrough times and
+  solubility partition from the cited constants and reproduces the register anchors (breakthrough 192 s at 600 K, 29 s
+  at 800 K) without hand-tuning.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The plasma-facing liquid: lithium over tin</h2>
+<p>On the fuel-cycle figure of merit the three candidate liquids are separated by orders of magnitude (Figure 1).
+  Pure lithium presents an equilibrium tritium partial pressure about <strong>6.7</strong> decades below tin's and
+  <strong>4.6</strong> decades below lead-lithium's, because lithium chemically binds hydrogen isotopes while tin does
+  not. In loop terms this is a breakthrough buffer of order <strong>7000</strong> h before a lithium loop's tritium
+  works through a protected wall, a margin tin, with its high driving pressure and near-immediate permeation, simply
+  does not have. The same low driving pressure that makes lithium safe for the fuel cycle also makes it the liquid a
+  permeation barrier can most easily protect, since the downstream flux it drives is already small. Lead-lithium sits
+  about <strong>2.1</strong> decades above tin and keeps its proper role as a breeder and coolant medium rather than
+  the facing liquid. The choice of plasma-facing liquid is lithium.</p>
+
+<figure aria-labelledby="liq-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig1liq"
+         aria-label="A bar chart of tritium-retention advantage over tin in decades of equilibrium driving-pressure reduction: tin at the baseline, lead-lithium at about 2.1 orders in gold, and lithium at about 6.7 orders in green and marked as the selected plasma-facing liquid.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The plasma-facing liquid: lithium over tin</text>
+        <text x="20" y="44" class="lbl">tritium-retention advantage over tin (decades of equilibrium driving-pressure reduction), serial BR-SX-03</text>
+        <!-- axes: y 70..300 maps 7.8..0 ; scale 29.49 px/decade ; zero at 300 -->
+        <line x1="120" y1="70" x2="120" y2="300" class="ax"/>
+        <line x1="120" y1="300" x2="720" y2="300" class="ax"/>
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="108" y="304">0</text><text x="108" y="245">2</text><text x="108" y="186">4</text><text x="108" y="127">6</text>
+        </g>
+        <text x="52" y="185" class="lbl" transform="rotate(-90 52 185)" text-anchor="middle">retention advantage (decades)</text>
+        <!-- bars centred x=230,420,610 width 92 -->
+        <g class="barg" data-gate="BR-SX-03" data-cond="Tin (Sn): weak hydrogen affinity, high equilibrium tritium driving pressure; the baseline, near-immediate permeation; rejected.">
+          <rect class="bar-sn" x="184" y="298" width="92" height="2" rx="1"/>
+          <text x="230" y="291" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">baseline</text>
+          <text x="230" y="316" text-anchor="middle" class="lbl" font-size="9">tin (Sn)</text>
+          <text x="230" y="328" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">rejected</text>
+        </g>
+        <g class="barg" data-gate="BR-SX-03" data-cond="Lead-lithium (PbLi): about 2.1 orders above tin; retained as a coolant and breeder medium, not the facing liquid.">
+          <rect class="bar-pbli" x="374" y="238" width="92" height="62" rx="2"/>
+          <text x="420" y="230" text-anchor="middle" class="val" font-size="10.5" fill="#8a6a1e">2.1</text>
+          <text x="420" y="316" text-anchor="middle" class="lbl" font-size="9">lead-lithium (PbLi)</text>
+          <text x="420" y="328" text-anchor="middle" class="lbl" font-size="8">coolant / breeder medium</text>
+        </g>
+        <g class="barg" data-gate="BR-SX-03" data-cond="Lithium (Li): about 6.7 orders over tin, 4.6 orders over lead-lithium; breakthrough buffer about 7000 h; the selected plasma-facing liquid.">
+          <rect class="bar-li" x="564" y="102" width="92" height="198" rx="2"/>
+          <text x="610" y="94" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">6.7</text>
+          <text x="610" y="140" text-anchor="middle" class="val" font-size="10" fill="#eafff0">selected</text>
+          <text x="610" y="160" text-anchor="middle" class="lbl" font-size="8.5" fill="#eafff0">buffer ~7000 h</text>
+          <text x="610" y="316" text-anchor="middle" class="lbl" font-size="9">lithium (Li)</text>
+          <text x="610" y="328" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">selected facing liquid</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="liq-cap"><b>Figure 1. Lithium over tin.</b> Tritium-retention advantage of the candidate
+    plasma-facing liquids over tin, in decades of equilibrium driving-pressure reduction (serial BR-SX-03). Lithium
+    leads by about <b>6.7</b> orders and is the selected facing liquid; lead-lithium sits about <b>2.1</b> orders above
+    tin and is retained as a coolant and breeder medium, not the facing liquid; tin, with its high driving pressure and
+    near-immediate permeation, is rejected. Hover a bar for its gate and conditions.
+    <span class="chart-note">Alt text: a bar chart of tritium-retention advantage over tin, tin at the baseline,
+    lead-lithium at about 2.1 orders, and lithium at about 6.7 orders and marked as selected.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s5"><span class="n">5</span> First-wall permeation is diffusion-limited and small</h2>
+<p>The loss term the fuel cycle actually pays is the tritium that permeates the structure behind the liquid. Solving
+  the transport problem on the real <strong>0.5 mm</strong> tungsten plus <strong>2 mm</strong> Eurofer stack gives a
+  steady permeation flux of <strong>5.16&times;10<sup>14</sup></strong> T m<sup>&minus;2</sup>s<sup>&minus;1</sup> in
+  the operating-gradient case, about <strong>0.082</strong> g T per square metre per full-power year, only
+  <strong>0.00052</strong> to <strong>0.00060</strong>&thinsp;% of the implanted flux, with about <strong>99.9995</strong>&thinsp;%
+  re-emitted to the plasma side (Figure 2). The mechanism is exactly the tungsten-diffusion limit: the solubility
+  partition makes tungsten the rate-controlling layer, the steel adds negligible resistance, and the finite-element
+  flux reproduces the analytic two-layer limit to seven significant figures. The computed steady concentration profile
+  is a nearly linear drop across the tungsten armour, a Sieverts partition jump of about 2&times;10<sup>&minus;5</sup>
+  at the interface, and a shallow gradient across the steel that carries the same flux at much higher concentration.</p>
+
+<p>Because the flux is diffusion-limited, it is temperature-independent and linear in the implanted flux: the isothermal
+  cases at 600, 700 and 800 K all return <strong>6.00&times;10<sup>14</sup></strong> T m<sup>&minus;2</sup>s<sup>&minus;1</sup>
+  (equal to the implanted flux times the geometric ratio R<sub>p</sub>/L<sub>W</sub>), and a tenfold rise in implanted
+  flux returns a tenfold permeation flux. This is the property that lets the fuel-cycle model carry first-wall
+  permeation as a clean, load-scaled term: for an about <strong>100 m<sup>2</sup></strong> first wall the loss is about
+  <strong>8 to 10</strong> g T per full-power year into structure and coolant, a real but small holdup against a breeder
+  tritium surplus measured in kilograms.</p>
+
+<figure aria-labelledby="perm-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig2perm"
+         aria-label="A bar chart of steady permeation flux for four cases: the operating gradient at 5.16e14 in green, and the three isothermal cases at 600, 700 and 800 kelvin all at 6.00e14 in navy, with a dashed diffusion-limited line at 6.00e14 and the retained inventory labelled on the operating and 600 kelvin bars.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">First-wall permeation is diffusion-limited and small</text>
+        <text x="20" y="44" class="lbl">steady permeation flux (10&#185;&#8308; T m&#8315;&#178; s&#8315;&#185;) on the 0.5 mm W + 2 mm Eurofer97 stack, serial BR-L2-A25</text>
+        <!-- axes: y 70..300 maps 7.5..0 ; scale 30.667 px/unit ; zero at 300 -->
+        <line x1="120" y1="70" x2="120" y2="300" class="ax"/>
+        <line x1="120" y1="300" x2="720" y2="300" class="ax"/>
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="108" y="304">0</text><text x="108" y="243">2</text><text x="108" y="181">4</text><text x="108" y="120">6</text>
+        </g>
+        <text x="52" y="185" class="lbl" transform="rotate(-90 52 185)" text-anchor="middle">permeation flux (&times;10&#185;&#8308;)</text>
+        <!-- diffusion-limited line at 6.00 -> y=116 -->
+        <line x1="120" y1="116" x2="720" y2="116" class="diffline"/>
+        <text x="434" y="92" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">all three isothermal cases: diffusion-limited 6.00&times;10&#185;&#8308; (&phi; R&#8346;/L&#8356;)</text>
+        <!-- bars centred 195,350,505,660 width 92 -->
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Operating gradient (800 to 600 K): steady flux 5.16e14 T/m2/s; retained inventory 1.75e18 T/m2 (about 8.8 ug/m2).">
+          <rect class="bar-flux-op" x="149" y="142" width="92" height="158" rx="2"/>
+          <text x="195" y="134" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">5.16&times;10&#185;&#8308;</text>
+          <text x="195" y="285" text-anchor="middle" class="lbl" font-size="8" fill="#eafff0">~8.8 µg m&#8315;&#178;</text>
+          <text x="195" y="316" text-anchor="middle" class="lbl" font-size="8.5">operating</text>
+          <text x="195" y="327" text-anchor="middle" class="lbl" font-size="8">(800 → 600 K)</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 600 K (worst case): diffusion-limited flux 6.00e14 T/m2/s; retained inventory 8.38e19 T/m2 (about 0.42 mg/m2).">
+          <rect class="bar-flux" x="304" y="116" width="92" height="184" rx="2"/>
+          <text x="350" y="108" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">6.00&times;10&#185;&#8308;</text>
+          <text x="350" y="285" text-anchor="middle" class="lbl" font-size="8" fill="#eef1f6">~0.42 mg m&#8315;&#178;</text>
+          <text x="350" y="316" text-anchor="middle" class="lbl" font-size="8.5">isothermal 600 K</text>
+          <text x="350" y="327" text-anchor="middle" class="lbl" font-size="8">(worst case)</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 700 K: diffusion-limited flux 6.00e14 T/m2/s; retained inventory 6.2e18 T/m2.">
+          <rect class="bar-flux" x="459" y="116" width="92" height="184" rx="2"/>
+          <text x="505" y="108" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">6.00&times;10&#185;&#8308;</text>
+          <text x="505" y="316" text-anchor="middle" class="lbl" font-size="8.5">isothermal 700 K</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A25" data-cond="Isothermal 800 K: diffusion-limited flux 6.00e14 T/m2/s; retained inventory 9.5e17 T/m2 (lowest).">
+          <rect class="bar-flux" x="614" y="116" width="92" height="184" rx="2"/>
+          <text x="660" y="108" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">6.00&times;10&#185;&#8308;</text>
+          <text x="660" y="316" text-anchor="middle" class="lbl" font-size="8.5">isothermal 800 K</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="perm-cap"><b>Figure 2. Diffusion-limited and small.</b> Steady permeation flux for the
+    0.5 mm W + 2 mm Eurofer97 stack across the operating gradient and the three isothermal cases (serial BR-L2-A25).
+    The operating-gradient flux is <b>5.16&times;10<sup>14</sup></b> T m<sup>&minus;2</sup>s<sup>&minus;1</sup>, only
+    0.00052 to 0.00060&thinsp;% of the implanted flux with about 99.9995&thinsp;% re-emitted; the three isothermal cases all sit
+    on the diffusion-limited line at <b>6.00&times;10<sup>14</sup></b> (equal to &phi; R<sub>p</sub>/L<sub>W</sub>), so
+    the loss flux is temperature-independent. Only the retained inventory, labelled on the operating and 600 K bars,
+    varies with temperature. Hover a bar for its gate and conditions.
+    <span class="chart-note">Alt text: a bar chart of steady permeation flux, the operating gradient at 5.16e14 in
+    green and three isothermal cases at 6.00e14 in navy on a dashed diffusion-limited line, with retained inventory
+    labelled on two bars.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Retained inventory, breakthrough, and the barrier ladder</h2>
+<p>The retained wall inventory (mobile plus trapped) is small and hot-wall-favoured: about
+  <strong>8.8</strong> µg m<sup>&minus;2</sup> on the operating gradient, where the hot tungsten traps are mostly empty
+  (1.75&times;10<sup>18</sup> T m<sup>&minus;2</sup>), rising to about <strong>0.42</strong> mg m<sup>&minus;2</sup>
+  only in the cold 600 K isothermal bound (8.38&times;10<sup>19</sup> T m<sup>&minus;2</sup>), and falling to
+  9.5&times;10<sup>17</sup> T m<sup>&minus;2</sup> at 800 K. The inventory is tungsten-dominated, carried by the
+  1.00 eV trap. The transient is short: the analytic breakthrough time of the rate-controlling tungsten layer is
+  <strong>192</strong> s at 600 K and <strong>29</strong> s at 800 K, so permeation reaches steady within minutes of a
+  burn start and holds no surprise transient. Loss flux and inventory are cleanly separated: the flux is set by
+  geometry and load, the inventory by trap population and temperature.</p>
+
+<p>Even a sub-percent permeation loss is worth cutting when the coating is cheap in neutronic and thermal terms, and the
+  standalone fuel-cycle target for Hyperion (BR-SX-17) is a permeation-reduction factor of order <strong>2000</strong>.
+  A PRF screen ranks the candidate barriers Al<sub>2</sub>O<sub>3</sub> (PRF ~10<sup>3</sup>) above
+  Er<sub>2</sub>O<sub>3</sub> (~3&times;10<sup>2</sup>), above TiC and TiN (Figure 3). Alumina and erbia are the
+  standard fusion barrier oxides for good reason: a dense, adherent oxide is a low-permeability series layer that
+  <em>multiplies</em> the tungsten-limited resistance already established, so the barrier and the diffusion limit act
+  in series rather than in competition. No single oxide reaches PRF about 2000 alone, but stacked on the
+  tungsten-limited baseline the combination clears the requirement. Recovery is closed by an yttrium hot-trap, whose
+  hydride-formation free energy of &minus;83 to &minus;97 kJ mol<sup>&minus;1</sup> makes it a hot sink that getters
+  tritium from the lithium stream, and a downstream cold-trap that removes it at <strong>92</strong>&thinsp;% efficiency.
+  Retention (barrier) and recovery (getter train) together turn the first-wall tritium budget into a closed,
+  accountable circuit: what little permeates is caught, and what is caught is measured, which is what the real-time
+  tritium-accountancy twin carries as a bounded holdup.</p>
+
+<figure aria-labelledby="prf-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig3prf"
+         aria-label="A logarithmic bar chart of permeation-reduction factor: alumina near one thousand and erbia near three hundred in navy, titanium carbide and titanium nitride shown lower and lighter as illustrative placement, with a dashed plasma-pink requirement line at a permeation-reduction factor of two thousand.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The barrier ladder: oxides multiply the tungsten-limited resistance</text>
+        <text x="20" y="44" class="lbl">permeation-reduction factor (PRF, log axis); serials BR-SX-03 (oxides), BR-SX-17 (requirement)</text>
+        <!-- axes: y 70..300 maps log10 4000..10 ; scale 88.4 px/decade ; y(PRF)=300-(log10(PRF)-1)*88.4 -->
+        <line x1="130" y1="70" x2="130" y2="300" class="ax"/>
+        <line x1="130" y1="300" x2="720" y2="300" class="ax"/>
+        <g class="gridline"><line x1="130" y1="212" x2="720" y2="212"/><line x1="130" y1="123" x2="720" y2="123"/></g>
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="120" y="304">10</text><text x="120" y="216">10&#178;</text><text x="120" y="127">10&#179;</text>
+        </g>
+        <text x="58" y="185" class="lbl" transform="rotate(-90 58 185)" text-anchor="middle">permeation-reduction factor</text>
+        <!-- requirement line PRF 2000 -> y=96.6 -->
+        <line x1="130" y1="97" x2="720" y2="97" class="refline"/>
+        <text x="716" y="90" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">standalone fuel-cycle requirement PRF ~2000 (BR-SX-17)</text>
+        <!-- bars centred 205,360,515,670 width 88 -->
+        <!-- Al2O3 1000 -> y=123 ; Er2O3 300 -> y=169 ; TiC 60 -> y=231 ; TiN 20 -> y=273 -->
+        <g class="barg" data-gate="BR-SX-03" data-cond="Al2O3 (alumina): permeation-reduction factor of order 10^3; a standard, dense, adherent fusion barrier oxide.">
+          <rect class="bar-ox" x="161" y="123" width="88" height="177" rx="2"/>
+          <text x="205" y="115" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">~10&#179;</text>
+          <text x="205" y="316" text-anchor="middle" class="lbl" font-size="9.5">Al&#8322;O&#8323;</text>
+        </g>
+        <g class="barg" data-gate="BR-SX-03" data-cond="Er2O3 (erbia): permeation-reduction factor of order 3x10^2.">
+          <rect class="bar-ox" x="316" y="169" width="88" height="131" rx="2"/>
+          <text x="360" y="161" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">~3&times;10&#178;</text>
+          <text x="360" y="316" text-anchor="middle" class="lbl" font-size="9.5">Er&#8322;O&#8323;</text>
+        </g>
+        <g class="barg" data-gate="BR-SX-03" data-cond="TiC (titanium carbide): ranks below the oxides; illustrative placement only, not a committed PRF.">
+          <rect class="bar-ill" x="471" y="231" width="88" height="69" rx="2"/>
+          <text x="515" y="223" text-anchor="middle" class="lbl" font-size="8.5">below (illustrative)</text>
+          <text x="515" y="316" text-anchor="middle" class="lbl" font-size="9.5">TiC</text>
+        </g>
+        <g class="barg" data-gate="BR-SX-03" data-cond="TiN (titanium nitride): ranks below the carbide; illustrative placement only, not a committed PRF.">
+          <rect class="bar-ill" x="626" y="273" width="88" height="27" rx="2"/>
+          <text x="670" y="265" text-anchor="middle" class="lbl" font-size="8.5">below (illustrative)</text>
+          <text x="670" y="316" text-anchor="middle" class="lbl" font-size="9.5">TiN</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="prf-cap"><b>Figure 3. The barrier ladder.</b> Permeation-reduction factors of the two measured oxide
+    barriers against the standalone fuel-cycle requirement of PRF ~<b>2000</b> (log axis; serials BR-SX-03, BR-SX-17).
+    Alumina (~10<sup>3</sup>) ranks above erbia (~3&times;10<sup>2</sup>); TiC and TiN rank below the oxides
+    (illustrative placement, not committed values). Neither oxide reaches the requirement alone, but each multiplies the
+    tungsten-limited resistance already present, so the barrier and the diffusion limit act in series. Hover a bar for
+    its gate and conditions.
+    <span class="chart-note">Alt text: a logarithmic bar chart of permeation-reduction factor, alumina near one
+    thousand and erbia near three hundred in navy, titanium carbide and nitride lower and lighter as illustrative, with
+    a dashed requirement line at two thousand.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The exhaust co-benefit</h2>
+<p>The lithium choice pays a second dividend at the exhaust. A flowing-lithium film divertor handles a surface heat flux
+  of <strong>2.8</strong>, <strong>4.9</strong> and <strong>6.7</strong> MW m<sup>&minus;2</sup> at film velocities of
+  2, 5 and 10 m s<sup>&minus;1</sup> respectively (Figure 4, serial HX-16), the limit set by the evaporation
+  (surface-temperature) ceiling, which suits the detached-operation regime the breeder runs. A lithium vapour shield
+  self-limits its surface near <strong>869</strong> °C at 8 MW m<sup>&minus;2</sup> (BR-CX-25), adding a passive margin
+  at the strike point. The same lithium loop that protects the fuel cycle at the first wall therefore also carries
+  in-loop tritium recovery as a co-benefit and provides a self-healing exhaust surface, one material choice serving
+  three functions, and it is the basis of the companion flowing-lithium vapour-box divertor with in-loop tritium
+  extraction.</p>
+
+<figure aria-labelledby="div-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig4div"
+         aria-label="A line chart of evaporation-limited handled heat flux rising with film velocity from 2.8 megawatts per square metre at 2 metres per second to 4.9 at 5 and 6.7 at 10, with a dashed plasma-pink line marking the lithium vapour-shield self-limit at 8 megawatts per square metre.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The exhaust co-benefit: the same lithium carries the strike point</text>
+        <text x="20" y="44" class="lbl">evaporation-limited handled heat flux (MW m&#8315;&#178;) vs film velocity (m s&#8315;&#185;), serial HX-16</text>
+        <!-- axes: x 120..720 maps v 1..11 (60 px/unit); y 70..300 maps q 9.2..0 (25 px/unit) -->
+        <line x1="120" y1="70" x2="120" y2="300" class="ax"/>
+        <line x1="120" y1="300" x2="720" y2="300" class="ax"/>
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="110" y="304">0</text><text x="110" y="254">2</text><text x="110" y="204">4</text><text x="110" y="154">6</text><text x="110" y="104">8</text>
+        </g>
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="180" y="318">2</text><text x="360" y="318">5</text><text x="660" y="318">10</text>
+        </g>
+        <text x="420" y="334" class="lbl" text-anchor="middle">film velocity (m s&#8315;&#185;)</text>
+        <text x="54" y="185" class="lbl" transform="rotate(-90 54 185)" text-anchor="middle">handled heat flux (MW m&#8315;&#178;)</text>
+        <!-- vapour-shield self-limit at q=8 -> y=100 -->
+        <line x1="120" y1="100" x2="720" y2="100" class="refline"/>
+        <text x="128" y="94" class="val" font-size="9" fill="#9b2f6e">lithium vapour-shield self-limit ~869 °C at 8 MW m&#8315;&#178; (BR-CX-25)</text>
+        <!-- points: (2,2.8)->(180,230) (5,4.9)->(360,177.5) (10,6.7)->(660,132.5) -->
+        <polyline class="line-q" points="180,230 360,178 660,133"/>
+        <g class="barg" data-gate="HX-16" data-cond="Flowing-lithium film at 2 m/s: evaporation-limited handled heat flux 2.8 MW/m2.">
+          <circle cx="180" cy="230" r="5" fill="#1e3a6a"/>
+          <text x="180" y="218" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">2.8</text>
+        </g>
+        <g class="barg" data-gate="HX-16" data-cond="Flowing-lithium film at 5 m/s: evaporation-limited handled heat flux 4.9 MW/m2.">
+          <circle cx="360" cy="178" r="5" fill="#1e3a6a"/>
+          <text x="360" y="166" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">4.9</text>
+        </g>
+        <g class="barg" data-gate="HX-16" data-cond="Flowing-lithium film at 10 m/s: evaporation-limited handled heat flux 6.7 MW/m2; suits the detached-operation regime.">
+          <circle cx="660" cy="133" r="5" fill="#1e3a6a"/>
+          <text x="660" y="121" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">6.7</text>
+        </g>
+        <text x="712" y="286" text-anchor="end" class="lbl" font-size="9" fill="#2f6b43">2.8 to 6.7 MW m&#8315;&#178;; suits detached operation</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="div-cap"><b>Figure 4. The exhaust co-benefit.</b> Evaporation-limited handled heat flux of the
+    flowing-lithium film divertor versus film velocity (serial HX-16): <b>2.8</b>, <b>4.9</b> and <b>6.7</b>
+    MW m<sup>&minus;2</sup> at 2, 5 and 10 m s<sup>&minus;1</sup>. The dashed line marks the lithium vapour-shield
+    self-limit (about <b>869</b> °C at 8 MW m<sup>&minus;2</sup>, BR-CX-25). The wall-chemistry choice that protects the
+    fuel cycle also carries the exhaust. Hover a point for its gate and conditions.
+    <span class="chart-note">Alt text: a line chart of handled heat flux rising with film velocity from 2.8 to
+    6.7 megawatts per square metre, with a dashed line marking the vapour-shield self-limit at eight megawatts per
+    square metre.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Discussion, the honest gates, and conclusion</h2>
+<p>The two first-wall decisions are not independent trades but a single coherent choice. Lithium's low tritium driving
+  pressure is simultaneously what makes it the safe plasma-facing liquid and what makes it the liquid a barrier
+  protects most easily, because the downstream flux it drives is already small. The tungsten-diffusion-limited stack
+  holds the baseline permeation loss under a percent of the implanted flux before any coating is applied. The
+  alumina/erbia barrier plus yttrium getter train drives the residual loss down and routes it into a measured recovery
+  stream. Tin is excluded on the one axis that matters, and lead-lithium keeps its proper role as a coolant and breeder
+  medium. First-wall permeation therefore enters the self-sufficiency condition as a bounded, well-characterised term
+  rather than an open risk. The permeation number is consistent with, and more sharply bounded than, the fusion
+  permeation literature: the tungsten-diffusion-limited character follows directly from the Frauenfelder solubility
+  being three to five decades below Eurofer's over the operating window, exactly the partition that measured permeation
+  experiments on aluminised and oxide-coated steels invoke; the diffusion-limited, temperature-independent, load-linear
+  flux is the standard implantation-driven result; and recovering the analytic two-layer limit to seven significant
+  figures places the finite-element solve firmly inside the verified permeation family. The barrier ranking sits within
+  the 10<sup>2</sup> to 10<sup>4</sup> band reported for dense oxide permeation barriers, and the choice of lithium as
+  a low-recycling, tritium-retaining plasma-facing material is consistent with the lithium plasma-facing-component
+  experience on spherical tokamaks. Nothing in the architecture conflicts with the frozen machine: the stack is the
+  same the reduced-activation-steel qualification and the first-wall lifetime study carry, the flowing-lithium exhaust
+  is the same loop the divertor study develops, and the breeder operates at P<sub>fus</sub> = 85.04 MW,
+  I<sub>p</sub> = 9.66 MA, Q = 3.076, δ = &minus;0.30, B<sub>0</sub> = 8.0 T behind a centrepost peak field of
+  16.84 T; the permeation loss is a platform-level fuel-cycle number, not a function of these plasma parameters beyond
+  the implanted flux that sets its scale. The gate roster below lists the reproduced and deferred gates; every serial
+  resolves in the Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the tritium-permeation gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="design point" data-value="9.66" data-basis="frozen equilibrium" data-code="toolkit" data-serial="BR-L1-A12"><td>Design point</td><td>I<sub>p</sub> 9.66 MA; Q 3.076; P<sub>fus</sub> 85.04 MW; δ &minus;0.30</td><td>frozen Hyperion equilibrium the architecture serves; B<sub>0</sub> 8.0 T, centrepost 16.84 T, R<sub>0</sub> 1.20 m, A 2.5, κ 2.0</td><td>KRONOS_TOOLKIT</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="liquid ranking" data-value="6.7" data-basis="sieverts driving pressure" data-code="screen" data-serial="BR-SX-03"><td>Plasma-facing liquid ranking</td><td>Li ~6.7 orders over Sn; ~4.6 over PbLi</td><td>equilibrium tritium driving-pressure reduction; PbLi ~2.1 over Sn; lithium selected; buffer ~7000 h</td><td>Sieverts screen</td><td>BR-SX-03</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="permeation flux" data-value="5.16" data-basis="tungsten-diffusion-limited" data-code="festim" data-serial="BR-L2-A25"><td>First-wall permeation flux</td><td>5.16&times;10<sup>14</sup> T m<sup>&minus;2</sup>s<sup>&minus;1</sup></td><td>operating gradient; ≈ 0.082 g T m<sup>&minus;2</sup>fpy<sup>&minus;1</sup>; 0.00052 to 0.00060% of implanted, ~99.9995% re-emitted; tungsten-diffusion-limited</td><td>FESTIM / FEniCS</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="analytic verification" data-value="7" data-basis="two-layer series resistance" data-code="analytic" data-serial="BR-L2-A25"><td>Analytic verification</td><td>7 significant figures</td><td>finite-element flux matches the exact two-layer series-resistance limit; temperature-independent and load-linear (6.00&times;10<sup>14</sup> at 600/700/800 K)</td><td>analytic</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="retained inventory" data-value="8.8" data-basis="trap population" data-code="festim" data-serial="BR-L2-A25"><td>Retained inventory</td><td>~8.8 µg m<sup>&minus;2</sup> (operating)</td><td>hot-wall-favoured; 1.75&times;10<sup>18</sup> T m<sup>&minus;2</sup> operating, ~0.42 mg m<sup>&minus;2</sup> at the 600 K bound; tungsten-dominated (1.00 eV trap)</td><td>FESTIM / FEniCS</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="breakthrough time" data-value="192" data-basis="daynes-barrer time lag" data-code="analytic" data-serial="BR-L2-A25"><td>Breakthrough time</td><td>192 s at 600 K; 29 s at 800 K</td><td>time lag of the rate-controlling tungsten layer; permeation reaches steady within minutes of a burn start</td><td>analytic</td><td>BR-L2-A25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="barrier ladder" data-value="1000" data-basis="prf screen" data-code="screen" data-serial="BR-SX-03"><td>Barrier and getter ladder</td><td>Al<sub>2</sub>O<sub>3</sub> ~10<sup>3</sup> &gt; Er<sub>2</sub>O<sub>3</sub> ~3&times;10<sup>2</sup></td><td>each oxide multiplies the tungsten-limited resistance; yttrium hot-trap &minus;83 to &minus;97 kJ mol<sup>&minus;1</sup>; 92% cold-trap</td><td>Sieverts / PRF screen</td><td>BR-SX-03</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="prf requirement" data-value="2000" data-basis="fuel-cycle target" data-code="analytic" data-serial="BR-SX-17"><td>Standalone PRF requirement</td><td>PRF ~2000</td><td>no single oxide reaches it alone, but stacked on the tungsten-limited baseline the combination clears it</td><td>analytic</td><td>BR-SX-17</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="divertor heat flux" data-value="6.7" data-basis="evaporation-limited" data-code="thermofluids" data-serial="HX-16"><td>Flowing-lithium divertor</td><td>2.8 / 4.9 / 6.7 MW m<sup>&minus;2</sup></td><td>evaporation-limited handled heat flux at 2 / 5 / 10 m s<sup>&minus;1</sup>; suits detached operation</td><td>thermofluids</td><td>HX-16</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="vapour shield" data-value="869" data-basis="self-limit" data-code="thermofluids" data-serial="BR-CX-25"><td>Lithium vapour shield</td><td>~869 °C at 8 MW m<sup>&minus;2</sup></td><td>surface self-limit; a passive strike-point margin</td><td>thermofluids</td><td>BR-CX-25</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="deferred" data-result="dft oxide prf" data-value="queued" data-basis="mpi build blocked" data-code="dft" data-serial="BR-SX-03"><td>First-principles barrier PRF</td><td>DFT oxide hydrogen-solution energies</td><td>would set the Al<sub>2</sub>O<sub>3</sub>/Er<sub>2</sub>O<sub>3</sub> PRF from theory rather than measured factors; not completed (local MPI build blocked); queued on the GPU campaign</td><td>plane-wave DFT</td><td>BR-SX-03</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-result="neutron-damage traps" data-value="lower bound" data-basis="clean-material" data-code="festim" data-serial="BR-L2-A25"><td>Neutron-damage traps</td><td>inventory a lower bound</td><td>omitted here; damage traps can raise the retained inventory by a factor of 10 to 100 but not the steady loss flux, which they merely delay</td><td>FESTIM / FEniCS</td><td>BR-L2-A25</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the open
+  first-principles barrier ranking and the neutron-damage trapping, named openly.</p>
+
+<p>The honest gates are carried plainly. The single open physics item is the barrier ranking: it is drawn here from
+  established permeation-reduction data and oxide chemistry rather than computed from theory. The first-principles DFT
+  hydrogen-solution energies for the Al<sub>2</sub>O<sub>3</sub> and Er<sub>2</sub>O<sub>3</sub> barriers, which would
+  set their PRF from the oxide solution energy rather than from measured factors, were not completed (the local MPI
+  build was blocked) and are queued on the GPU campaign. The permeation loss term itself is robust to this: being
+  diffusion-limited it is unaffected by trap detail, and neutron-damage traps, omitted here, can only raise the
+  retained inventory (by an estimated factor of 10 to 100), never the steady loss flux, which they merely delay. The
+  retained-inventory numbers are therefore a clean-material lower bound, while the loss flux stands as computed. Two
+  secondary conservatisms bracket the flux the safe way: the absence of a front recombination barrier places the
+  permeation on the conservative-high side, and a thicker armour would lower it in proportion to the inverse of the
+  armour thickness.</p>
+
+<p>Lithium is the plasma-facing liquid for a compact spherical-tokamak breeder. It retains tritium some
+  <strong>6.7</strong> orders of magnitude more strongly than tin, closing off the dominant fuel-cycle hazard through
+  its low equilibrium driving pressure, and it hands the exhaust a <strong>2.8</strong> to <strong>6.7</strong>
+  MW m<sup>&minus;2</sup> flowing-film surface as a bonus. Behind it, the real <strong>0.5 mm</strong> tungsten plus
+  <strong>2 mm</strong> Eurofer stack leaks only <strong>0.082</strong> g T m<sup>&minus;2</sup>fpy<sup>&minus;1</sup>,
+  a computed, not assumed, number: tungsten-diffusion-limited, temperature-independent, load-linear, and matching the
+  analytic two-layer limit to seven significant figures. An alumina/erbia barrier and an yttrium getter train close the
+  recovery loop into a measured circuit. Together these choices make the first-wall tritium budget a small, bounded and
+  accountable term in the self-sufficiency condition &Lambda; = TBR(1&minus;&epsilon;)&minus;1 &ge; 0, and they do so
+  with a single material choice that protects the fuel cycle, admits a barrier, and self-heals the exhaust at once. No
+  net-electricity claim is made, and no economic analysis appears in this record; every headline number is a frozen
+  anchor in the de-risking register and is reproducible from the archived result set.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-058-ml-potential-materials-discovery-pipeline/a-machine-learning-interatomic-potential-to-activation-transport.html">A Machine-Learning Interatomic-Potential to Activation-Transport Pipeline for …</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546869" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-063-ech-thermal-barrier-decoupling/ech-sustained-thermal-barrier-decoupling-in-the-d-3he-tandem.html">ECH-Sustained Thermal-Barrier Decoupling in the D–³He Tandem-Mirror Plug</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546874" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html">Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critic…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546914" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-086-out-of-distribution-detection-and-epistemic-gating-for-/out-of-distribution-detection-and-epistemic-gating-for.html">Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546916" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the first-wall tritium architecture at the centre, linking to the breeding ladder, the tritium-accountancy twin, the flowing-lithium divertor, the reduced-activation steel qualification, the first-wall lifetime analysis, the register and the breeder platform.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">ladder</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">divertor</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">accountancy</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">steel</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">first-wall T</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder fuel-cycle case:</b> this record computes the first-wall permeation loss
+  term and settles the plasma-facing wall chemistry. Its gate serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the loss term
+  feeds the tritium breeding ladder and the real-time tritium-accountancy twin; the flowing-lithium
+  exhaust is developed in the divertor study; the Eurofer97 wall it runs on is qualified in the
+  reduced-activation-steel study (<a href="../KFE-056-qualifying-reduced-activation-ferritic-martensitic-stee/qualifying-reduced-activation-ferritic-martensitic-steel-for-a.html"><i>Qualifying Reduced-Activation Ferritic-Martensitic Steel</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546867" title="DOI">DOI</a>); and the neutron-damage traps omitted from the clean-material inventory are
+  the subject of the first-wall and plasma-facing-component lifetime analysis. The machine whose first wall
+  and fuel cycle this architecture serves is the breeder platform (<a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><i>Hyperion as a Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">BR-SX-03 · liquid &amp; barrier chemistry</span>
+  <span class="gatechip">BR-L2-A25 · FESTIM permeation solve</span>
+  <span class="gatechip">BR-SX-17 · standalone PRF target</span>
+  <span class="gatechip">HX-16 / BR-CX-25 · flowing-lithium exhaust</span>
+  <span class="gatechip">BR-L1-A12 · design point</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The first-wall permeation flux and the retained inventory come from FESTIM, an open-source finite-element
+    hydrogen-transport code built on the FEniCS platform, which advances the McNabb-Foster diffusion-trapping system
+    with the Sieverts chemical-potential interface condition and is verified against the exact analytic two-layer
+    series-resistance limit to seven significant figures. The plasma-facing-liquid ranking and the barrier
+    permeation-reduction-factor ladder come from a Sieverts driving-pressure screen, and the flowing-lithium divertor
+    handled heat flux and vapour-shield self-limit from the thermofluids layer. The first-wall transport and chemistry
+    workload ran on a GPU high-performance-computing campaign; the reduced-order and analytic layers were cross-checked
+    on an in-house verification node.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">FESTIM / FEniCS (finite-element permeation)</span>
+    <span class="codechip">analytic two-layer series resistance (verification)</span>
+    <span class="codechip">Sieverts driving-pressure screen (liquids &amp; barriers)</span>
+    <span class="codechip">flowing-lithium thermofluids (divertor)</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546868">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546868">10.5281/zenodo.24546868</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-057_package/</code>: the frozen public anchors, the liquid-metal retention ranking, the permeation and
+    retained-inventory cases, the barrier PRF ladder, and the flowing-lithium divertor heat flux as data, the figure
+    scripts, a reproduce notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point and screen anchors, each carrying its
+    gate serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX); FESTIM on
+    the FEniCS platform for the finite-element permeation solve (serial BR-L2-A25, McNabb-Foster diffusion-trapping with
+    the Sieverts chemical-potential interface, 573-node graded mesh, Frauenfelder tungsten and Montupet-Leblond
+    Eurofer97 transport data, verified against the analytic two-layer series-resistance limit to seven significant
+    figures); a Sieverts driving-pressure screen for the plasma-facing-liquid ranking and the oxide barrier PRF ladder
+    (serial BR-SX-03); and the flowing-lithium thermofluids for the divertor handled heat flux and vapour-shield
+    self-limit (serials HX-16 and BR-CX-25). The first-wall transport and chemistry workload ran on a GPU
+    high-performance-computing campaign; the reduced-order and analytic layers were cross-checked on an in-house
+    verification node, with no hardware model or vendor named and no economic quantity anywhere in the campaign. Full
+    provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-057_package/KFE-057_PROVENANCE.md</code> and <code>KFE-057_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546868">10.5281/zenodo.24546868</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_50_2026,
+  author    = {Ford, P. I.},
+  title     = {{Tritium Permeation-Barrier Coatings for a Compact
+               Spherical-Tokamak Breeder: The Liquid-Lithium-over-Tin
+               Wall-Chemistry Choice}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546868},
+  url       = {https://doi.org/10.5281/zenodo.24546868},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak
+      Breeder: The Liquid-Lithium-over-Tin Wall-Chemistry Choice
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546868
+UR  - https://doi.org/10.5281/zenodo.24546868
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak
+  Breeder: The Liquid-Lithium-over-Tin Wall-Chemistry Choice"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546868"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Tritium Breeding Ladder for a Compact Spherical-Tokamak Breeder: Per-Unit Inventory, Doubling Time and the Fleet Path to Tritium Self-Sufficiency.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546844">10.5281/zenodo.24546844</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>A Real-Time Tritium-Accountancy Twin for a Compact Spherical-Tokamak Breeder: In-Vessel Inventory, Retention, and Self-Sufficiency Bookkeeping.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546847">10.5281/zenodo.24546847</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>A Flowing-Lithium Vapor-Box Divertor with Molten-Salt In-Loop Tritium Extraction for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546855">10.5281/zenodo.24546855</a>.</li>
+  <li>P. I. Ford. <i>Qualifying Reduced-Activation Ferritic-Martensitic Steel for a Compact Spherical-Tokamak Breeder: Strength, DBTT Shift and Swelling under 14 MeV Neutron Loading.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546867">10.5281/zenodo.24546867</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>First-Wall and Plasma-Facing-Component Lifetime Under 14 MeV Loading: Displacement Damage, Bubble Swelling and Erosion in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546840">10.5281/zenodo.24546840</a>.</li>
+  <li>M. Abdou et al. Physics and technology considerations for the deuterium-tritium fuel cycle and conditions for tritium fuel self-sufficiency. <i>Nucl. Fusion</i> <b>61</b> 013001 (2021). DOI <a href="https://doi.org/10.1088/1741-4326/abbf35">10.1088/1741-4326/abbf35</a>.</li>
+  <li>M. E. Sawan and M. A. Abdou. Physics and technology conditions for attaining tritium self-sufficiency for the DT fuel cycle. <i>Fusion Eng. Des.</i> <b>81</b> 1131 (2006). DOI <a href="https://doi.org/10.1016/j.fusengdes.2005.07.035">10.1016/j.fusengdes.2005.07.035</a>.</li>
+  <li>R. Frauenfelder. Solution and diffusion of hydrogen in tungsten. <i>J. Vac. Sci. Technol.</i> <b>6</b> 388 (1969). DOI <a href="https://doi.org/10.1116/1.1492699">10.1116/1.1492699</a>.</li>
+  <li>A. McNabb and P. K. Foster. A new analysis of the diffusion of hydrogen in iron and ferritic steels. <i>Trans. Metall. Soc. AIME</i> <b>227</b> 618 (1963).</li>
+  <li>F. Montupet-Leblond et al. Permeation and trapping of hydrogen in Eurofer97. <i>Nucl. Mater. Energy</i> <b>29</b> 101062 (2021). DOI <a href="https://doi.org/10.1016/j.nme.2021.101062">10.1016/j.nme.2021.101062</a>.</li>
+  <li>G. A. Esteban et al. Hydrogen isotope diffusive transport parameters in reduced activating martensitic steel Eurofer'97. <i>J. Nucl. Mater.</i> <b>367-370</b> 473 (2007). DOI <a href="https://doi.org/10.1016/j.jnucmat.2007.03.243">10.1016/j.jnucmat.2007.03.243</a>.</li>
+  <li>O. V. Ogorodnikova, J. Roth and M. Mayer. Deuterium retention in tungsten in dependence of the surface conditions. <i>J. Nucl. Mater.</i> <b>313-316</b> 469 (2003). DOI <a href="https://doi.org/10.1016/S0022-3115(02)01375-2">10.1016/S0022-3115(02)01375-2</a>.</li>
+  <li>M. A. Pick and K. Sonnenberg. A model for atomic hydrogen-metal interactions, application to recycling, recombination and permeation. <i>J. Nucl. Mater.</i> <b>131</b> 208 (1985). DOI <a href="https://doi.org/10.1016/0022-3115(85)90459-3">10.1016/0022-3115(85)90459-3</a>.</li>
+  <li>G. R. Longhurst. <i>TMAP7 User Manual.</i> Idaho National Laboratory report INL/EXT-04-02352 (2008). DOI <a href="https://doi.org/10.2172/952013">10.2172/952013</a>.</li>
+  <li>R. Delaporte-Mathurin et al. Finite element analysis of hydrogen retention in ITER plasma facing components using FESTIM. <i>Nucl. Mater. Energy</i> <b>21</b> 100709 (2019). DOI <a href="https://doi.org/10.1016/j.nme.2019.100709">10.1016/j.nme.2019.100709</a>.</li>
+  <li>M. S. Alnaes et al. The FEniCS Project Version 1.5. <i>Arch. Numer. Softw.</i> <b>3</b> 100 (2015). DOI <a href="https://doi.org/10.11588/ans.2015.100.20553">10.11588/ans.2015.100.20553</a>.</li>
+  <li>R. A. Causey, R. A. Karnesky and C. San Marchi. Tritium barriers and tritium diffusion in fusion reactors. In <i>Comprehensive Nuclear Materials</i> (Elsevier) vol. 4, p. 511 (2012). DOI <a href="https://doi.org/10.1016/B978-0-08-056033-5.00116-6">10.1016/B978-0-08-056033-5.00116-6</a>.</li>
+  <li>D. Levchuk et al. Deuterium permeation through Eurofer and alpha-alumina coated Eurofer. <i>J. Nucl. Mater.</i> <b>328</b> 103 (2004). DOI <a href="https://doi.org/10.1016/j.jnucmat.2004.03.008">10.1016/j.jnucmat.2004.03.008</a>.</li>
+  <li>A. Aiello, A. Ciampichetti and G. Benamati. An overview on tritium permeation barrier development for WCLL blanket concept. <i>J. Nucl. Mater.</i> <b>329-333</b> 1398 (2004). DOI <a href="https://doi.org/10.1016/j.jnucmat.2004.04.312">10.1016/j.jnucmat.2004.04.312</a>.</li>
+  <li>G. W. Hollenberg, E. P. Simonen, G. Kalinin and A. Terlain. Tritium/hydrogen barrier development. <i>Fusion Eng. Des.</i> <b>28</b> 190 (1995). DOI <a href="https://doi.org/10.1016/0920-3796(95)90039-X">10.1016/0920-3796(95)90039-X</a>.</li>
+  <li>R. Kaita et al. Low recycling and high power density handling physics in the Current Drive Experiment-Upgrade with lithium plasma-facing components. <i>Phys. Plasmas</i> <b>14</b> 056111 (2007). DOI <a href="https://doi.org/10.1063/1.2718509">10.1063/1.2718509</a>.</li>
+  <li>M. A. Jaworski et al. Liquid lithium divertor characteristics and plasma-material interactions in NSTX high-performance plasmas. <i>Nucl. Fusion</i> <b>53</b> 083032 (2013). DOI <a href="https://doi.org/10.1088/0029-5515/53/8/083032">10.1088/0029-5515/53/8/083032</a>.</li>
+  <li>R. J. Goldston, R. Myers and J. Schwartz. The lithium vapor-box divertor. <i>Phys. Scr.</i> <b>T167</b> 014017 (2016). DOI <a href="https://doi.org/10.1088/0031-8949/2016/T167/014017">10.1088/0031-8949/2016/T167/014017</a>.</li>
+  <li>J. W. Coenen et al. Liquid metals as alternative solution for the power exhaust of future fusion devices. <i>Phys. Scr.</i> <b>T159</b> 014037 (2014). DOI <a href="https://doi.org/10.1088/0031-8949/2014/T159/014037">10.1088/0031-8949/2014/T159/014037</a>.</li>
+  <li>R. E. Nygren and F. L. Tabares. Liquid surfaces for fusion plasma facing components, a critical review. Part I: physics and PSI. <i>Nucl. Mater. Energy</i> <b>9</b> 6 (2016). DOI <a href="https://doi.org/10.1016/j.nme.2016.08.008">10.1016/j.nme.2016.08.008</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546868">10.5281/zenodo.24546868</a></li>
+    <li><b>PDF:</b> <a href="tritium-permeation-barrier-coatings-for-a-compact-spherical.pdf">tritium-permeation-barrier-coatings-for-a-compact-spherical.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-057_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-057_package/KFE-057_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-057_package/scripts/KFE-057_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: The plasma-facing liquid: lithium over tin (BR-SX-03)</td><td><code>KFE-057_liquids.csv</code></td><td><code>KFE-057_make_figures.py</code></td></tr>
+<tr><td>Figure 2: First-wall permeation is diffusion-limited and small (BR-L2-A25)</td><td><code>KFE-057_permeation.csv</code></td><td><code>KFE-057_make_figures.py</code></td></tr>
+<tr><td>Figure 3: The barrier ladder (BR-SX-03), log axis</td><td><code>KFE-057_barriers.csv</code></td><td><code>KFE-057_make_figures.py</code></td></tr>
+<tr><td>Figure 4: The exhaust co-benefit (HX-16)</td><td><code>KFE-057_divertor.csv</code></td><td><code>KFE-057_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-040-tritium-fuel-cycle-and-breeding-ladder/the-tritium-breeding-ladder-for-a-compact-spherical-tokamak.html"><div class="t">The Tritium Fuel Cycle and Breeding Ladder</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-046-flowing-lithium-vapor-box-divertor/a-flowing-lithium-vapor-box-divertor-with-molten-salt-in-loop.html"><div class="t">A Flowing-Lithium Vapor-Box Divertor</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-056-qualifying-reduced-activation-ferritic-martensitic-stee/qualifying-reduced-activation-ferritic-martensitic-steel-for-a.html"><div class="t">Qualifying Reduced-Activation Ferritic-Martensitic Steel</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546868</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.50</dd>
+    <dt>Title</dt><dd>Tritium Permeation Barriers and the Lithium Wall</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546868</b> · supersedes 10.5281/zenodo.22645870</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-057_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Tritium Permeation Barriers and the Lithium Wall. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546868</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1liq","fig2perm","fig3prf","fig4div"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

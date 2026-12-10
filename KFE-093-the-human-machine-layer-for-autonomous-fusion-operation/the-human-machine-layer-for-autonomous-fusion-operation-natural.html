@@ -1,0 +1,1682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="5f128f3302734ada">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Human-Machine Layer for Autonomous Fusion Operation: Natural-Language-Supervised Control, Autonomous Root-Cause Analysis and a Digital Operator Logbook, Kronos Fusion Energy</title>
+<meta name="description" content="Autonomous operation of a nuclear fusion plant requires the machine to act faster than any human can react, yet requires a human to remain in command of what the machine is allowed to do. This record formalises the operator interface that reconciles those requirements for the Hyperion breeder (Q 3.076, P_fus 85.04 MW, I_p 9.66 MA, negative triangularity -0.30) and demonstrates its load-bearing component. The layer rests on one demonstrated invariant: copilots advise, a certified clamp decides. A control-barrier quadratic program on the normalised beta holds the beta_N 3.5 bound with 0 of 100 violations (against 50 of 100 for a greedy loop that peaks at 4.200), peaks at exactly 3.500, holds a minimum barrier value +0.000, and bounds the control multiplier to [1.061, 1.250] without reaching the 0.5 floor. A policy-agnostic no-bypass theorem contains the reachable set inside the certified safe set for any advisory policy. Above the clamp sit three grounded, cited copilots, an orchestrator, and a hash-chained logbook, each with a pre-registered acceptance test. Cross-cutting, demonstrated on the breeder. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Human-Machine Layer for Autonomous Fusion Operation, Kronos Fusion Energy">
+<meta property="og:description" content="Copilots advise, a certified clamp decides. A control-barrier quadratic program holds the normalised-beta bound with 0 of 100 forward-invariance violations and bounded control effort; a policy-agnostic no-bypass theorem contains the reachable set inside the certified safe set for any advisory policy, and three grounded, cited copilots, an orchestrator and a hash-chained operator logbook are built on that guarantee.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-093-the-human-machine-layer-for-autonomous-fusion-operation/KFE-093_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-093-the-human-machine-layer-for-autonomous-fusion-operation/the-human-machine-layer-for-autonomous-fusion-operation-natural.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-093-the-human-machine-layer-for-autonomous-fusion-operation/KFE-093_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-093-the-human-machine-layer-for-autonomous-fusion-operation/the-human-machine-layer-for-autonomous-fusion-operation-natural.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="The Human-Machine Layer for Autonomous Fusion Operation: Natural-Language-Supervised Control, Autonomous Root-Cause Analysis and a Digital Operator Logbook">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546928">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-093-the-human-machine-layer-for-autonomous-fusion-operation/the-human-machine-layer-for-autonomous-fusion-operation-natural.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Operator interface; Human-machine teaming; Natural-language-supervised control; Control-barrier function; Runtime assurance; Retrieval-augmented generation; Conformal abstention; Causal root-cause analysis; Do-calculus; Digital operator logbook; Hash chain; Goal-Structuring-Notation assurance case; Autonomous fusion operation; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"The Human-Machine Layer for Autonomous Fusion Operation: Natural-Language-Supervised Control, Autonomous Root-Cause Analysis and a Digital Operator Logbook",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546928",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h4m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h2m5 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m1 0h1m3 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m5 0h1m2 0h1m-20 1h1m5 0h1m1 0h1m2 0h3m1 0h3m2 0h3m2 0h3m-28 1h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h2m2 0h2m1 0h2m-28 1h2m4 0h1m3 0h1m4 0h4m1 0h1m1 0h1m-20 1h2m2 0h2m3 0h1m3 0h1m1 0h1m1 0h4m1 0h1m-26 1h7m2 0h7m3 0h1m2 0h2m4 0h1m-29 1h1m2 0h2m3 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-26 1h1m2 0h2m2 0h3m2 0h1m5 0h1m1 0h4m-26 1h5m8 0h1m4 0h1m6 0h1m1 0h1m-27 1h1m2 0h2m1 0h1m1 0h3m2 0h3m1 0h1m5 0h2m-27 1h1m1 0h2m1 0h1m1 0h2m1 0h4m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h4m1 0h5m1 0h2m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m3 0h1m2 0h5m1 0h1m1 0h1m2 0h1m2 0h3m-24 1h1m1 0h2m2 0h2m4 0h1m1 0h4m2 0h5m1 0h3m-21 1h2m1 0h2m1 0h7m3 0h2m-26 1h7m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m4 0h2m1 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m7 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m3 0h2m4 0h7m-28 1h1m5 0h1m3 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m1 0h3m1 0h1m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting control, demonstrated on the Breeder (Hyperion) · The operator interface for an autonomous fusion plant</div>
+  <h1 class="cover-title">The Human-Machine Layer for Autonomous Fusion Operation</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.86</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546928</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting control, demonstrated on the Breeder (Hyperion) · The operator interface for an autonomous fusion plant</div>
+  <h1 class="title">The Human-Machine Layer for Autonomous Fusion Operation</h1>
+  <p class="claim">Autonomous operation of a nuclear fusion plant requires the machine to act faster than any human can
+    react, and yet requires a human to remain unambiguously in command of what the machine is allowed to do.
+    <em>This record formalises the operator interface that reconciles those requirements for the Hyperion breeder and
+    demonstrates its load-bearing component. The layer rests on one demonstrated invariant,
+    <strong>copilots advise, a certified clamp decides</strong>. The clamp is a control-barrier-function quadratic program
+    on the normalised beta &#946;<sub>N</sub>: on a <strong>100</strong>-trajectory Monte-Carlo test a greedy controller
+    violates the &#946;<sub>N</sub> &#8804; <strong>3.5</strong> bound on <strong>50</strong> of <strong>100</strong>
+    trajectories and peaks at <strong>4.200</strong>, whereas the clamped loop violates on <strong>0</strong> of
+    <strong>100</strong>, peaks at exactly the bound <strong>3.500</strong>, holds a minimum barrier value
+    <strong>+0.000</strong> so forward invariance is held, and keeps its control multiplier within
+    <strong>[1.061, 1.250]</strong> without reaching the authority floor <strong>0.5</strong>. A policy-agnostic
+    <strong>no-bypass</strong> theorem shows that because every applied command is the clamp projection of the proposal,
+    the reachable set of the closed loop is contained in the certified safe set for <strong>any</strong> advisory policy,
+    including an adversarial one. On that foundation sit three grounded, cited domain copilots (plasma, engineering,
+    operations), a cross-copilot orchestrator, and a hash-chained digital operator logbook, each with a governing
+    formulation, retrieval-grounded generation with conformal abstention, do-calculus root-cause ranking, and
+    tamper-evident provenance, and an explicit pre-registered acceptance test. The operator stays in command by
+    construction.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · Operator interface</span>
+    <span class="badge breeder">Breeder (Hyperion) · demonstrated clamp</span>
+    <span class="badge cross">No-bypass · 0 of 100 violations</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.86</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546928</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645909</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: a certified control-barrier clamp holds the normalised-beta safe set, with zero violations in one hundred trajectories, a peak at exactly the 3.5 bound and a minimum barrier value of plus zero; an operator-in-command decision path routes an intent through a grounded and cited copilot proposal, an operator confirmation and the clamp projection to an actuator; and a policy-agnostic no-bypass theorem contains the reachable set inside the certified safe set for any advisory policy, with every action committed to a hash-chained logbook.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the clamp decides -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CLAMP · DECIDES</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">control-barrier QP on the normalised beta</text>
+          <!-- barrier band -->
+          <rect x="24" y="44" width="188" height="92" rx="5" fill="#eef3ec" stroke="#bcd8c2"/>
+          <line x1="24" y1="56" x2="212" y2="56" stroke="#2f7a44" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="208" y="52" text-anchor="end" class="lbl" font-size="7.5" fill="#2f6b43">&#946;<tspan baseline-shift="sub" font-size="6">N</tspan> &#8804; 3.5 bound</text>
+          <!-- greedy curve crosses -->
+          <path d="M30 120 Q90 120 150 70 Q180 46 206 38" fill="none" stroke="#b8882e" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <text x="120" y="112" class="lbl" font-size="7.5" fill="#8a6a1e">greedy peaks 4.200</text>
+          <!-- clamped saturates at bound -->
+          <path d="M30 120 Q100 110 150 70 Q175 58 206 56" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+          <circle cx="206" cy="56" r="3.4" fill="var(--plasma)"/>
+          <text x="150" y="132" text-anchor="middle" class="lbl" font-size="7.5" fill="#1e3a6a">clamped saturates at 3.500</text>
+          <rect x="24" y="150" width="188" height="54" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="168" text-anchor="middle" class="val" font-size="11" fill="#1e3a6a">0 of 100 violations</text>
+          <text x="118" y="184" text-anchor="middle" class="lbl" font-size="8">h<tspan baseline-shift="sub" font-size="6">min</tspan> = +0.000 &#183; forward invariance held</text>
+          <text x="118" y="197" text-anchor="middle" class="lbl" font-size="8">control u &#8712; [1.061, 1.250]</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the decision path -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PATH · OPERATOR IN COMMAND</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">intent &#8594; cited proposal &#8594; confirm &#8594; clamp</text>
+          <!-- vertical pipeline -->
+          <g>
+            <rect x="40" y="36" width="152" height="24" rx="5" fill="#f1ecf6" stroke="#ddd2e6"/>
+            <text x="116" y="52" text-anchor="middle" class="val" font-size="8.5" fill="#5a4a6e">operator intent (natural language)</text>
+            <path d="M116 60 V70" stroke="#9aa6b6" stroke-width="1.4"/><path d="M116 70 l-4 -8 8 0 z" fill="#9aa6b6"/>
+            <rect x="40" y="72" width="152" height="26" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <text x="116" y="85" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">copilot: grounded, cited proposal</text>
+            <text x="116" y="94" text-anchor="middle" class="lbl" font-size="7">u<tspan baseline-shift="sub" font-size="6">prop</tspan> with evidence set &#8496;</text>
+            <path d="M116 98 V108" stroke="#9aa6b6" stroke-width="1.4"/><path d="M116 108 l-4 -8 8 0 z" fill="#9aa6b6"/>
+            <rect x="40" y="110" width="152" height="24" rx="5" fill="#fdeef7" stroke="#f3c9df"/>
+            <text x="116" y="126" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">operator confirmation (&#947; gate)</text>
+            <path d="M116 134 V144" stroke="#9aa6b6" stroke-width="1.4"/><path d="M116 144 l-4 -8 8 0 z" fill="#9aa6b6"/>
+            <rect x="40" y="146" width="152" height="24" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <text x="116" y="162" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">clamp projection &#928;<tspan baseline-shift="sub" font-size="6">&#8450;</tspan></text>
+            <path d="M116 170 V180" stroke="var(--kfe-gold)" stroke-width="1.6"/><path d="M116 180 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+            <rect x="64" y="182" width="104" height="22" rx="5" fill="#eef3ec" stroke="#bcd8c2"/>
+            <text x="116" y="197" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">actuator</text>
+          </g>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the guarantee -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE GUARANTEE · NO BYPASS</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">reachable set &#8838; certified safe set</text>
+          <!-- safe set circle with reachable subset -->
+          <ellipse cx="118" cy="92" rx="88" ry="52" fill="#eef3ec" stroke="#2f7a44" stroke-width="1.6"/>
+          <text x="118" y="52" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">safe set &#8450; (&#946;<tspan baseline-shift="sub" font-size="6">N</tspan> &#8804; 3.5)</text>
+          <ellipse cx="106" cy="100" rx="50" ry="29" fill="#e7ecf4" stroke="#1e3a6a" stroke-width="1.4"/>
+          <text x="106" y="104" text-anchor="middle" class="val" font-size="8" fill="#1e3a6a">reachable set</text>
+          <text x="118" y="150" text-anchor="middle" class="lbl" font-size="7.5" fill="#8a6a1e">holds for any policy, even adversarial</text>
+          <!-- logbook hash chain -->
+          <g transform="translate(26,160)">
+            <text x="94" y="-3" text-anchor="middle" class="lbl" font-size="7.5">hash-chained logbook</text>
+            <rect x="18" y="0" width="30" height="20" rx="3" fill="#f1ecf6" stroke="#ddd2e6"/>
+            <rect x="66" y="0" width="30" height="20" rx="3" fill="#f1ecf6" stroke="#ddd2e6"/>
+            <rect x="114" y="0" width="30" height="20" rx="3" fill="#f1ecf6" stroke="#ddd2e6"/>
+            <rect x="162" y="0" width="30" height="20" rx="3" fill="#f1ecf6" stroke="#ddd2e6"/>
+            <line x1="48" y1="10" x2="66" y2="10" stroke="#9aa6b6" stroke-width="1.2"/>
+            <line x1="96" y1="10" x2="114" y2="10" stroke="#9aa6b6" stroke-width="1.2"/>
+            <line x1="144" y1="10" x2="162" y2="10" stroke="#9aa6b6" stroke-width="1.2"/>
+            <text x="94" y="34" text-anchor="middle" class="lbl" font-size="7.5">every action, tamper-evident</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The human-machine layer in three steps. The <b>clamp</b>: a
+    control-barrier quadratic program on the normalised beta holds the &#946;<sub>N</sub> &#8804; <b>3.5</b> safe set
+    forward-invariant, with <b>0</b> of <b>100</b> violations, a peak at exactly <b>3.500</b>, a minimum barrier value
+    <b>+0.000</b>, and the control multiplier bounded to <b>[1.061, 1.250]</b>, against a greedy loop that peaks at
+    <b>4.200</b> and violates on <b>50</b> of <b>100</b>. The <b>path</b>: an operator intent in natural language becomes a
+    grounded, cited copilot proposal, is confirmed by the operator (the &#947; gate), and is projected by the clamp before
+    it reaches an actuator. The <b>guarantee</b>: a policy-agnostic no-bypass theorem contains the reachable set inside the
+    certified safe set for any advisory policy, including an adversarial one, and every action is committed to a
+    hash-chained operator logbook.
+    <span class="chart-note">Alt text: a three-panel diagram; a barrier plot where the clamped trajectory saturates at the
+    3.5 bound while a greedy trajectory overshoots to 4.200, annotated zero of one hundred violations and h-min plus zero;
+    a vertical decision path from operator intent through a cited copilot proposal, an operator confirmation gate and the
+    clamp projection to an actuator; and a reachable set drawn strictly inside a certified safe set, with a hash-chained
+    logbook of every action.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion power plant has to run some of its control loops on its own, because the
+    plasma physics that keeps the machine stable moves faster than a person can react. At the same time, the people in the
+    control room have to stay in charge: they must be able to say, in plain words, what the plant should do, and they must
+    be sure the machine can never be talked into crossing a safety line. These two needs look opposed, and the usual worry
+    about a fluent language assistant in a control room is exactly that it might sound convincing while being wrong. This
+    record shows they are not opposed, by building the whole interface on one thing that has actually been demonstrated: a
+    safety clamp. The clamp watches a single pressure-related number, the normalised beta, and whatever an assistant asks
+    for, it corrects the request by the smallest amount needed to keep the plant below the certified limit. In a
+    hundred simulated runs a naive controller that chases performance crosses the limit half the time and overshoots badly;
+    the clamped controller never crosses it once, sits exactly at the line, and does so while barely trimming the control
+    effort, never falling back on a last-resort cut. The key result is a short proof that this holds no matter what the
+    assistant proposes, correct or mistaken, careful or adversarial: because every command the plant accepts has passed
+    through the clamp, the plant can only ever reach states that are already known to be safe. On top of that guarantee the
+    record builds the parts people use: a plasma assistant that turns spoken intent into safe, cited proposals; an
+    engineering assistant that works out the root cause of a fault by reasoning about cause and effect, not by guessing;
+    an operations assistant for shift work; a coordinator that routes a question to the right assistant; and a logbook that
+    records every intent, answer and action in a chain that cannot be edited after the fact without the change showing. Each
+    assistant must cite its evidence or stay silent, and the whole record is organised as a living safety argument whose
+    every claim points at a piece of frozen evidence. The honest limit is stated plainly: only the clamp is demonstrated
+    here. The assistants' accuracy on scripted scenarios and the handoffs between them are written as explicit pass-or-fail
+    tests whose measured results are still being collected, and no assistant is allowed to command the plant until it has
+    passed its test and climbed an explicit ladder of authority. The clamp itself is certified on a reduced model of the
+    plant, and the step to full-plant authority is a hardware-in-the-loop bench.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Fusion gain / fusion power / plasma current</td><td>Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b> / I<sub>p</sub> = <b>9.66 MA</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Major / minor radius · aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> · A = <b>2.5</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Elongation / triangularity · on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> · B<sub>0</sub> = <b>8 T</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Design-point normalised beta · stored energy · confinement time</td><td>&#946;<sub>N</sub> = <b>1.532</b> · W = <b>16.06 MJ</b> · &#964;<sub>E</sub> = <b>0.358 s</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Certified normalised-beta bound</td><td>&#946;<sub>N</sub> &#8804; <b>3.5</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Unclamped (greedy): peak &#946;<sub>N</sub> / violations</td><td><b>4.200</b> / <b>50</b> of 100</td><td>KX-L1-A13</td></tr>
+      <tr><td>Clamped (CBF-QP): peak &#946;<sub>N</sub> / violations / barrier</td><td><b>3.500</b> / <b>0</b> of 100 / h<sub>min</sub> = <b>+0.000</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Applied control multiplier band / authority floor</td><td><b>[1.061, 1.250]</b> / floor <b>0.5</b> (untouched)</td><td>KX-L1-A13</td></tr>
+      <tr><td>Normalised-beta ladder: design / clamp / no-wall / RWM</td><td><b>1.532</b> / <b>3.5</b> / <b>4.2</b> / <b>5.5</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Monte-Carlo ensemble · integration</td><td><b>100</b> trajectories &#215; <b>100</b> explicit-Euler steps</td><td>KX-L1-A13</td></tr>
+      <tr><td>JET disruption survey (de Vries): human error second-largest cause</td><td><b>2309</b> disruptions</td><td>KX-L1-A13</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The clamp is anchored to
+    the frozen Hyperion breeder operating point, so the equilibrium reproduces Q = 3.076, P<sub>fus</sub> = 85.04 MW, the
+    design-point normalised beta 1.532, the stored energy 16.06 MJ and the confinement time 0.358 s. Hyperion is a breeder
+    with a fuel mission and makes no net-electricity claim; Q = 3.076 and P<sub>fus</sub> = 85.04 MW are the fusion
+    performance the control stack holds, never net power. The burner (Aegis and MetroVolt) is a separate machine; the
+    interface pattern is the same for either.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Autonomy and operator authority in a nuclear machine</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The demonstrated invariant, stated first, and previous work</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>The certified safety clamp: governing equations</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The decision path and the policy-agnostic no-bypass theorem</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Grounding, abstention, the copilots and the orchestrator</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Root-cause analysis, the logbook and the assurance case</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Numerical formulation and the GPU-HPC campaign</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Results, acceptance criteria and maturity-gated authority</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Against the literature, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#fig1-cap">The demonstrated safety clamp</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fig2-cap">Normalised-beta headroom</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fig3-cap">The human-machine layer</a></li>
+  <li><span class="fn">Figure 4</span><a href="#modes-cap">The no-bypass guarantee in every runtime authority mode</a></li>
+  <li><span class="fn">Figure 5</span><a href="#copilots-cap">The copilot read, write and authority contract</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig4-cap">The hash-chained operator logbook</a></li>
+  <li><span class="fn">Figure 7</span><a href="#fig5-cap">The Goal-Structuring-Notation assurance case</a></li>
+  <li><span class="fn">Figure 8</span><a href="#fig6-cap">The minimally-invasive CBF-QP filter</a></li>
+  <li><span class="fn">Figure 9</span><a href="#authladder-cap">The verification-maturity authority ladder</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen Monte-Carlo solve, or a construction with a theorem or an explicit recurrence behind it. <b>Honest finding</b> = a
+  real, named assumption or specified acceptance test carried openly, not a completed hardware demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The clamp holds the bound with zero violations
+      <small>A control-barrier-function quadratic program on the normalised beta renders the beta_N &lt;= 3.5 safe set forward-invariant. Over a 100-trajectory, 100-step explicit-Euler Monte-Carlo ensemble the clamped loop peaks at exactly 3.500, holds a minimum barrier value h_min = +0.000, and violates on 0 of 100 trajectories, against a greedy loop that peaks at 4.200 and violates on 50 of 100 (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">0 of 100 · peak 3.500 · h<sub>min</sub> +0.000</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">No advisory path can bypass the clamp
+      <small>The policy-agnostic no-bypass theorem: because every applied command is the clamp projection u_app = Pi_C(u_prop), the reachable set of the closed loop is contained in the certified safe set for any measurable advisory policy, including an adversarial one. The consequence of any copilot proposal, correct or hallucinated, is bounded by a barrier that has been demonstrated</small></div>
+    <div class="band"><span class="val">reachable set &#8838; safe set · any policy</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The certificate is not authority-limited
+      <small>The minimally-invasive filter is the identity when the request is already safe and pushes the control onto the constraint boundary only when it would breach the barrier. On the demonstrated sequence the applied multiplier stays inside [1.061, 1.250] and never reaches the u = 0.5 authority floor, so the clamp defends the bound with headroom to spare rather than by starving the actuator (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">u &#8712; [1.061, 1.250] · floor 0.5 untouched</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The clamp defends a real operating headroom
+      <small>The normalised-beta headroom the clamp holds runs from the design point (beta_N 1.532) to the certified bound (3.5), below the ideal no-wall limit (4.2) and the resistive-wall-mode limit (5.5). The clamp keeps the plant inside the certified band without sacrificing the performance headroom the design point needs (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">1.532 &#8594; 3.5 · below 4.2 and 5.5</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Every answer is grounded and cited, or the copilot abstains
+      <small>A copilot response is a claim paired with an evidence set, admissible only if a verifier certifies cited support on a non-empty evidence set; otherwise the copilot abstains and hands authority to the deterministic floor. This is retrieval-augmented generation with a hard verification gate, wrapped in a conformal predictor whose prediction set carries a marginal-coverage guarantee of at least 1 minus alpha, the countermeasure to language-model hallucination (SH-082)</small></div>
+    <div class="band"><span class="val">grounded or abstain · coverage &#8805; 1&#8722;&#945;</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Every action is logged in a tamper-evident ledger
+      <small>Each operator-interface event is committed to an append-only hash chain h_k = H(h_{k-1} || m_k); any post-hoc modification of one entry changes the hash of every later entry, so the operating history is auditable and tampering is detectable, and a Merkle-tree commitment over the same entries yields O(log n) inclusion proofs for any single event (SH-063)</small></div>
+    <div class="band"><span class="val">hash chain h<sub>k</sub> = H(h<sub>k&#8722;1</sub> &#8741; m<sub>k</sub>)</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The record is a living assurance case
+      <small>The operating record is structured as a Goal-Structuring-Notation assurance case: the top claim, the AI-controlled plant is safe, decomposes by an explicit strategy into four control contracts, forward invariance (the demonstrated clamp), no-bypass (the theorem), grounding or abstention (the conformal gate), and signed logging (the hash chain), each discharged by cited frozen evidence. It is living: a change to any subsystem re-opens exactly the subgoal it affects (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">G<sub>1</sub> &#8594; G<sub>2</sub>&#8211;G<sub>5</sub>, each cited</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The guarantee holds in every authority mode
+      <small>At run time the plant exposes an explicit, operator-visible authority mode, from manual through advisory and supervised-autonomy to autonomy with a human on the loop; the operator always sees the current mode and can step down one level in one click. The forward-invariance guarantee of the no-bypass theorem holds in every mode, so stepping the plant up to higher autonomy never widens the reachable set beyond the certified safe set (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">no-bypass holds in all 4 modes</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The copilots are specified acceptance tests, not yet measured
+      <small>The clamp is the single demonstrated component. The plasma, engineering and operations copilots' scripted-scenario task-success, and the cross-copilot handoff of the orchestrator, are specified acceptance tests whose measured results are still being logged; admitting a copilot to operational use is gated behind those measurements and the maturity ladder, which keeps each advisory until its bar is met (SH-082, SH-083, SH-086)</small></div>
+    <div class="band"><span class="val">copilot task-success: specified, being logged</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The clamp certificate is a reduced-model surrogate
+      <small>The clamp certificate is stated at the fidelity of a design-point-anchored normalised-beta surrogate, the one honest caveat carried on the clamp entry; the integrator is verified convergent by halving the step until the peak-beta and h_min statistics are stable, and forward invariance is confirmed over all 100 trajectories, but the confirming step to full-plant authority is a hardware-in-the-loop bench, as for the rest of the control stack (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">design-point-anchored &#946;<sub>N</sub> surrogate &#183; HIL to come</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Autonomy and operator authority in a nuclear machine</h2>
+<p class="lead">Autonomy and operator authority are often posed as opposites; in a nuclear machine they must be the same
+  thing. The Kronos plant is designed to run its fast control loops autonomously, because the vertical-stability,
+  current-drive and burn-control dynamics of a compact, high-power-density spherical tokamak evolve faster than a human can
+  act, while the operator remains in command of what the machine is permitted to do. The layer that reconciles those two
+  requirements is the operator interface: the surface through which a human supervises the plant in natural language, the
+  domain assistants (the copilots) that turn that supervision into grounded engineering action, the logbook that records
+  it, and, beneath all of it, a certified safety clamp that no assistant can override. This record presents that layer and
+  starts from the one component already demonstrated, the clamp.</p>
+
+<p>The design pressure is acute in a compact device. The Hyperion breeder holds I<sub>p</sub> = <strong>9.66 MA</strong> at
+  a major radius of only R<sub>0</sub> = <strong>1.20 m</strong> in a negative-triangularity
+  (&#948; = <strong>&#8722;0.30</strong>) regime, and every actuation carries a safety consequence. An autonomous
+  supervisory system for such a plant cannot be trusted on the strength of its language fluency; it must be trusted on the
+  strength of a guarantee that bounds the consequence of any proposal it can make. This record shows that a single
+  demonstrated property, forward invariance of the normalised-beta safe set under a control-barrier clamp, supplies exactly
+  that guarantee, and that the entire human-machine layer can be built on it. Hyperion is a breeder with a fuel mission,
+  not a net-electricity machine; its gain Q = <strong>3.076</strong> and fusion power P<sub>fus</sub> =
+  <strong>85.04 MW</strong> are the fusion performance the control stack must hold.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The demonstrated invariant, stated first, and previous work</h2>
+<p>The interface makes a strong promise, that no advisory component can drive the plant past a safety boundary. The clamp
+  is a control-barrier function on the normalised beta &#946;<sub>N</sub>: it defines a barrier h &#8805; 0 encoding the
+  &#946;<sub>N</sub> &#8804; <strong>3.5</strong> bound and minimally modifies any requested control to keep h non-negative.
+  On a <strong>100</strong>-trajectory Monte-Carlo test a greedy controller violates on <strong>50</strong> of
+  <strong>100</strong> trajectories and peaks at &#946;<sub>N</sub> = <strong>4.200</strong>, whereas the clamped loop
+  violates on <strong>0</strong> of <strong>100</strong>, peaks at exactly <strong>3.500</strong>, holds
+  h<sub>min</sub> = <strong>+0.000</strong>, and keeps its control multiplier in <strong>[1.061, 1.250]</strong> without
+  reaching the floor u = <strong>0.5</strong> (register entry KX-L1-A13). This is the guarantee every copilot inherits, and
+  it is stated first because everything above it depends on it.</p>
+
+<p>Four literatures meet in this layer. In the <strong>feedback and learned control of tokamaks</strong>, real-time
+  equilibrium reconstruction, shape and position control and physics-model-based profile control are mature, and learned
+  controllers have entered the loop: a deep reinforcement-learning agent has commanded coil voltages directly from
+  magnetics, including negative-triangularity shapes, another has actively avoided the tearing instability, and deep
+  networks forecast disruptions across machines. These are powerful policies on the present measurement, but a nuclear
+  operator cannot delegate command to a black-box policy without a bound on its worst case. In
+  <strong>large-language-model assistants</strong>, the transformer and large language models make natural-language
+  supervision technically feasible, and instruction tuning, chain-of-thought prompting, reasoning-and-acting agents and
+  retrieval-augmented generation turn a language model into a grounded assistant; but language models hallucinate, emitting
+  fluent, unsupported statements, which is disqualifying for a control-room assistant unless every answer is grounded in
+  citable evidence and every proposed actuation is bounded by a safety layer independent of the model. The
+  <strong>human factors of supervisory automation</strong> have warned for four decades about the failure modes of exactly
+  this arrangement, from the ironies of automation to the misuse, disuse and abuse of automation and the models for levels
+  of automation and situation awareness; a credible interface must keep the operator in the loop with grounded,
+  inspectable information and an unambiguous locus of authority. In <strong>runtime assurance and certified safety</strong>,
+  control-barrier functions render a safe set forward-invariant with a minimally-invasive correction, model-predictive
+  control supplies constrained command inside that set, the runtime-assurance or Simplex pattern places a verified safety
+  controller beneath a complex unverified one, a Goal-Structuring-Notation assurance case marshals the safety argument, and
+  a hash chain makes the operating record tamper-evident.</p>
+
+<p>Previous work treats these ingredients separately. What is missing for an autonomous nuclear spherical tokamak is a single
+  human-machine layer that inherits a demonstrated safety guarantee, proves that guarantee holds for any advisory policy,
+  makes each copilot grounded, cited and abstaining rather than fluent but unbounded, and records the whole operating
+  history in a tamper-evident ledger. This record contributes exactly that, and sits inside the broader Kronos control
+  programme: the certified control-barrier safety filter it rests on, the maturity-gated actuation-authority principle it
+  inherits, the model-predictive controller that can form its proposals, the calibrated-uncertainty and conformal layer
+  whose abstention it uses, the runtime-assurance and signed-ledger layer beneath the AI, the out-of-distribution gate it
+  defers to, the safe-reinforcement result that confines learned improvement to the safe set, and the causal-intervention
+  result behind its root-cause analysis. Every quantitative claim traces to a frozen anchor in the Kronos Physics
+  De-Risking Register, cited inline by its serial identifier (for example KX-L1-A13) so each number is auditable.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> The certified safety clamp: governing equations</h2>
+<p>The clamp acts on a reduced, design-point-anchored model of the normalised-beta dynamics. Following the register
+  formulation (KX-L1-A13), the plant is a control-affine single-input system
+  <span class="boxeq">&#7819; = f(x) + g(x) u, &#160;&#160; &#946;<sub>N</sub> = c(x)</span>
+  with state x, a scalar actuation multiplier u (a normalised heating and current-drive authority), and an output map c
+  returning the normalised beta. In the linearised design-point form used for certification this reduces to a state-space
+  pair anchored so that the equilibrium reproduces the frozen operating point Q = <strong>3.076</strong>,
+  P<sub>fus</sub> = <strong>85.04 MW</strong>, &#946;<sub>N</sub> = <strong>1.532</strong>, stored energy
+  W = <strong>16.06 MJ</strong> and confinement time &#964;<sub>E</sub> = <strong>0.358 s</strong>. Of the physics and
+  engineering constraints that define the feasible operating window, the normalised-beta bound is the safety-critical
+  member.</p>
+
+<p><strong>The control-barrier function and the safe set.</strong> Let &#946;<sub>max</sub> = <strong>3.5</strong> be the
+  certified beta bound. Define the barrier as the margin to the bound,
+  <span class="boxeq">h(x) = &#946;<sub>max</sub> &#8722; c(x), &#160;&#160; &#8450; = {x : h(x) &#8805; 0} = {x : &#946;<sub>N</sub> &#8804; &#946;<sub>max</sub>}</span>
+  so the safe set &#8450; is the zero-superlevel set of h. The function h is a (zeroing) control-barrier function on a
+  neighbourhood of &#8450; if there is an extended class-&#120968; function &#945; such that the supremum over the admissible
+  authority set of L<sub>f</sub>h + L<sub>g</sub>h&#183;u is at least &#8722;&#945;(h), where L<sub>f</sub>h and
+  L<sub>g</sub>h are the Lie derivatives of h along the drift and input vector fields. The condition says the barrier can
+  always be kept from decreasing faster than &#8722;&#945;(h); on the boundary h = 0 it forbids any motion that would leave
+  &#8450;.</p>
+
+<p><strong>The minimally-invasive safety filter.</strong> The clamp is a safety filter: it takes whatever control
+  u<sub>des</sub> an advisory component requests and returns the nearest admissible control that satisfies the barrier
+  condition. This is the control-barrier quadratic program
+  <span class="boxeq">&#928;<sub>&#8450;</sub>(u<sub>des</sub>; x) = arg min<sub>u</sub> &#189;&#8201;&#8741;u &#8722; u<sub>des</sub>&#8741;<sup>2</sup> &#160; s.t. &#160; L<sub>f</sub>h + L<sub>g</sub>h&#183;u &#8805; &#8722;&#945;(h)</span>
+  For the scalar-input clamp the projection has a closed form: when the request is already safe the filter is the identity,
+  u<sub>app</sub> = u<sub>des</sub>, and only when the request would breach the barrier does the filter push u onto the
+  constraint boundary, followed by a box clip to the admissible range. On the demonstrated sequence this correction keeps
+  the applied multiplier inside u &#8712; <strong>[1.061, 1.250]</strong>, so it never needs the u = <strong>0.5</strong>
+  floor and the certificate is not authority-limited.</p>
+
+<p><strong>Forward invariance.</strong> The guarantee the whole interface rests on is that &#8450; is forward-invariant
+  under the filtered control.</p>
+<div class="panel plain" style="border:1px dashed var(--line)">
+  <div class="lbl">Theorem 1 · Forward invariance</div>
+  <p class="rail small" style="margin-bottom:0">Let h be a control-barrier function for the plant on an open set containing
+  &#8450;, with L<sub>g</sub>h &#8800; 0 on {h = 0}, and let u<sub>app</sub> = &#928;<sub>&#8450;</sub>(u<sub>des</sub>; x)
+  be the CBF-QP output, assumed feasible on &#8450;. Then u<sub>app</sub> is locally Lipschitz on &#8450;, and for any
+  initial condition x(0) in &#8450; the solution satisfies x(t) in &#8450;, that is &#946;<sub>N</sub>(t) &#8804;
+  &#946;<sub>max</sub>, for all t &#8805; 0. <em>Proof sketch.</em> Feasibility of the QP on &#8450; gives
+  &#7813; = L<sub>f</sub>h + L<sub>g</sub>h&#183;u<sub>app</sub> &#8805; &#8722;&#945;(h) pointwise; Lipschitz continuity of
+  the min-norm solution follows from the closed form; by the comparison lemma applied to &#7813; &#8805; &#8722;&#945;(h)
+  with h(0) &#8805; 0, h(t) &#8805; 0 for all t, equivalently by Nagumo's theorem the vector field points into &#8450; on
+  its boundary, so &#8450; is forward-invariant. Since h &#8805; 0 is equivalent to &#946;<sub>N</sub> &#8804;
+  &#946;<sub>max</sub>, the beta bound holds for all time.</p>
+</div>
+
+<p><strong>The discrete realisation and the demonstrated result.</strong> The certificate is realised numerically as an
+  explicit-Euler loop over N<sub>step</sub> = <strong>100</strong> steps under a seeded perturbation that drives the
+  unclamped plant to the no-wall limit, enforcing the discrete barrier condition
+  h(x<sub>k+1</sub>) &#8722; h(x<sub>k</sub>) &#8805; &#8722;&#945;<sub>d</sub> h(x<sub>k</sub>) each step. Over a
+  <strong>100</strong>-trajectory Monte-Carlo ensemble the frozen result (KX-L1-A13) is that the greedy loop peaks at
+  &#946;<sub>N</sub> = <strong>4.200</strong> and violates the bound on <strong>50</strong> of <strong>100</strong>
+  trajectories, while the CBF-clamped loop peaks at exactly <strong>3.500</strong>, holds a minimum barrier value
+  h<sub>min</sub> = <strong>+0.000</strong>, and violates on <strong>0</strong> of <strong>100</strong> (Table 1,
+  Figure 1). The &#946;<sub>N</sub> headroom the clamp defends, design point <strong>1.532</strong>, clamp bound
+  <strong>3.5</strong>, ideal no-wall limit <strong>4.2</strong>, resistive-wall-mode limit <strong>5.5</strong>, is shown
+  in Figure 2.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig1clamp"
+         aria-label="The demonstrated clamp. Peak normalised beta: the unclamped greedy loop reaches 4.200, above the 3.5 bound, while the clamped loop saturates at exactly 3.500. Forward-invariance violations per one hundred trajectories: 50 unclamped versus 0 clamped.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The demonstrated certified clamp: 0 of 100 violations, h_min +0.000</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; 100-trajectory, 100-step Monte-Carlo ensemble; greedy vs CBF-QP-clamped</text>
+        <!-- panel (a) peak beta_N -->
+        <text x="40" y="70" class="lbl" font-weight="700">(a) peak normalised beta</text>
+        <line x1="86" y1="86" x2="86" y2="286" class="ax"/>
+        <line x1="86" y1="286" x2="330" y2="286" class="ax"/>
+        <!-- y ticks 0..5 mapped y=286-v*40 -->
+        <text x="80" y="290" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="80" y="206" text-anchor="end" class="lbl" font-size="8.5">2</text>
+        <text x="80" y="126" text-anchor="end" class="lbl" font-size="8.5">4</text>
+        <!-- 3.5 bound at y=286-3.5*40=146 -->
+        <line x1="86" y1="146" x2="330" y2="146" class="limline"/>
+        <text x="330" y="104" text-anchor="end" class="lbl" font-size="8.5" fill="#7a828e">&#946;<tspan baseline-shift="sub" font-size="6">N</tspan> &#8804; 3.5 bound (dashed)</text>
+        <!-- greedy 4.200 -> h=168 y=118 -->
+        <rect x="118" y="118" width="70" height="168" fill="#b8882e"/>
+        <text x="153" y="110" text-anchor="middle" class="val" font-size="10" fill="#8a6a1e">4.200</text>
+        <text x="153" y="300" text-anchor="middle" class="lbl" font-size="8">unclamped</text>
+        <!-- clamped 3.500 -> h=140 y=146 -->
+        <rect x="228" y="146" width="70" height="140" fill="#2f7a44"/>
+        <text x="263" y="138" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">3.500</text>
+        <text x="263" y="300" text-anchor="middle" class="lbl" font-size="8">clamped</text>
+        <!-- panel (b) violations -->
+        <text x="430" y="70" class="lbl" font-weight="700">(b) forward-invariance violations / 100</text>
+        <line x1="470" y1="86" x2="470" y2="286" class="ax"/>
+        <line x1="470" y1="286" x2="714" y2="286" class="ax"/>
+        <text x="464" y="290" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="464" y="206" text-anchor="end" class="lbl" font-size="8.5">30</text>
+        <text x="464" y="126" text-anchor="end" class="lbl" font-size="8.5">60</text>
+        <!-- greedy 50 -> scale y=286-v*(160/60)=286-50*2.667=153 -->
+        <rect x="502" y="153" width="70" height="133" fill="#b8882e"/>
+        <text x="537" y="145" text-anchor="middle" class="val" font-size="10" fill="#8a6a1e">50 / 100</text>
+        <text x="537" y="300" text-anchor="middle" class="lbl" font-size="8">unclamped</text>
+        <!-- clamped 0 -> tiny -->
+        <rect x="612" y="283" width="70" height="3" fill="#2f7a44"/>
+        <text x="647" y="276" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">0 / 100</text>
+        <text x="647" y="300" text-anchor="middle" class="lbl" font-size="8">clamped</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 1. The demonstrated safety clamp.</b> (KX-L1-A13.) <b>(a)</b> Peak normalised beta
+    over the sequence: the unclamped greedy loop reaches <b>4.200</b>, above the <b>3.5</b> bound, while the CBF-clamped
+    loop saturates at exactly <b>3.500</b>. <b>(b)</b> Forward-invariance violations per 100 trajectories: <b>50</b>
+    unclamped versus <b>0</b> clamped. Values are frozen register anchors.
+    <span class="chart-note">Alt text: two bar panels; peak normalised beta with the unclamped bar at 4.200 above a dashed
+    3.5 line and the clamped bar at 3.500 on the line; and violations per hundred trajectories with the unclamped bar at 50
+    and the clamped bar at 0.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The certified safety clamp, demonstrated (KX-L1-A13). A control-barrier quadratic program on
+  &#946;<sub>N</sub> renders the &#946;<sub>N</sub> &#8804; 3.5 set forward-invariant with bounded control effort, over 100
+  trajectories of the 100-step explicit-Euler loop.</caption>
+<thead><tr><th>Condition</th><th>Peak &#946;<sub>N</sub></th><th>Violations / 100</th><th>Barrier h<sub>min</sub></th><th>Control u</th></tr></thead>
+<tbody>
+  <tr><td>unclamped (greedy)</td><td>4.200</td><td>50</td><td>&#8212;</td><td>1.250 (fixed)</td></tr>
+  <tr><td><b>clamped (CBF-QP)</b></td><td><b>3.500</b></td><td><b>0</b></td><td><b>+0.000</b></td><td><b>[1.061, 1.250]</b></td></tr>
+</tbody></table></div>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig2ladder"
+         aria-label="The normalised-beta headroom defended by the certified clamp. The design point sits at 1.532, the clamp bound at 3.5, below the ideal no-wall limit 4.2 and the resistive-wall-mode limit 5.5. The clamp-guaranteed operating band extends up to the bound.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Normalised-beta headroom held by the certified clamp</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; the clamp-guaranteed band extends to the 3.5 bound, below the no-wall and RWM limits</text>
+        <!-- vertical scale 0..6 : y = 270 - v*38 -->
+        <line x1="150" y1="70" x2="150" y2="270" class="ax"/>
+        <text x="142" y="274" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="142" y="194" text-anchor="end" class="lbl" font-size="8.5">2</text>
+        <text x="142" y="118" text-anchor="end" class="lbl" font-size="8.5">4</text>
+        <text x="130" y="170" text-anchor="middle" class="lbl" transform="rotate(-90 130 170)">normalised beta</text>
+        <!-- clamp-guaranteed band 0..3.5 -> y 270..137 -->
+        <rect x="150" y="137" width="520" height="133" fill="#eef3ec" opacity="0.7"/>
+        <text x="660" y="152" text-anchor="end" class="lbl" font-size="8.5" fill="#2f6b43">clamp-guaranteed operating band</text>
+        <!-- design 1.532 -> y=270-58.2=212 -->
+        <line x1="150" y1="212" x2="670" y2="212" stroke="#1e3a6a" stroke-width="2"/>
+        <text x="156" y="208" class="val" font-size="9" fill="#1e3a6a">design point &#183; &#946;<tspan baseline-shift="sub" font-size="6">N</tspan> 1.532</text>
+        <!-- clamp 3.5 -> y=137 -->
+        <line x1="150" y1="137" x2="670" y2="137" stroke="#2f7a44" stroke-width="2.4"/>
+        <text x="156" y="133" class="val" font-size="9" fill="#2f6b43">clamp bound (certified) &#183; 3.5</text>
+        <!-- no-wall 4.2 -> y=270-159.6=110 -->
+        <line x1="150" y1="110" x2="670" y2="110" stroke="#b8882e" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="156" y="106" class="val" font-size="9" fill="#8a6a1e">ideal no-wall limit &#183; 4.2</text>
+        <!-- rwm 5.5 -> y=270-209=61 -> clamp near top; place at y=70 -->
+        <line x1="150" y1="78" x2="670" y2="78" stroke="#9b2f6e" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="156" y="74" class="val" font-size="9" fill="#9b2f6e">resistive-wall-mode limit &#183; 5.5</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 2. Normalised-beta headroom.</b> (KX-L1-A13.) The clamp-guaranteed operating band
+    extends to the certified bound <b>&#946;<sub>N</sub> = 3.5</b>, below the ideal no-wall (<b>4.2</b>) and
+    resistive-wall-mode (<b>5.5</b>) limits; the design point sits at <b>1.532</b>. All values are frozen register anchors.
+    <span class="chart-note">Alt text: a vertical normalised-beta scale with the design point at 1.532, the certified clamp
+    bound at 3.5 shading a guaranteed band beneath it, and the no-wall 4.2 and resistive-wall-mode 5.5 limits as dashed
+    lines above.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The decision path and the policy-agnostic no-bypass theorem</h2>
+<p>Above the clamp sit three domain copilots, a cross-copilot orchestrator, and a digital operator logbook (Figure 3). The
+  interface enforces operator authority not as a convention but as a fixed composition of maps. Let &#120484; be an operator
+  intent expressed in natural language, &#120491; the grounding database (plant telemetry together with the design
+  register), and &#960; a copilot policy. The decision path is
+  <span class="boxeq">&#120484; &#8594;<sup>&#960;</sup> (u<sub>prop</sub>, &#8496;) &#8594;<sup>confirm</sup> u<sub>prop</sub> &#8594;<sup>&#928;<sub>&#8450;</sub></sup> u<sub>app</sub> &#8594; actuator</span>
+  where &#960; maps the intent and retrieved evidence to a proposed actuation u<sub>prop</sub> and a citation set
+  &#8496; &#8838; &#120491;; the operator confirmation is a gate &#947; in {0, 1} that passes u<sub>prop</sub> only if
+  &#947; = 1; and &#928;<sub>&#8450;</sub> is the clamp projection of &#167;3. Only a proposal that is both confirmed and
+  cleared by the clamp reaches an actuator.</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig3stack"
+         aria-label="The human-machine layer. Three domain copilots (plasma, engineering, operations) and the digital logbook sit above a cross-copilot orchestrator, which defers every actuation to a single certified safety clamp. The operator supervises in natural language; grounding flows up from telemetry; copilots advise and the clamp decides.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The human-machine layer: copilots advise, the clamp decides</text>
+        <text x="20" y="44" class="lbl">SH-086 orchestrator, SH-082/083 and SH-197/198/199 copilots, SH-063 logbook, KX-L1-A13 clamp</text>
+        <!-- operator -->
+        <rect x="300" y="58" width="160" height="26" rx="6" fill="#f1ecf6" stroke="#ddd2e6"/>
+        <text x="380" y="75" text-anchor="middle" class="val" font-size="9" fill="#5a4a6e">operator (natural language)</text>
+        <path d="M380 84 V 100" stroke="#9aa6b6" stroke-width="1.4"/><path d="M380 100 l-4 -8 8 0 z" fill="#9aa6b6"/>
+        <!-- copilots row -->
+        <g>
+          <rect x="60" y="102" width="150" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="135" y="120" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">plasma copilot</text>
+          <text x="135" y="133" text-anchor="middle" class="lbl" font-size="7.5">SH-082 &#183; NL-supervised control</text>
+          <rect x="222" y="102" width="150" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="297" y="120" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">engineering copilot</text>
+          <text x="297" y="133" text-anchor="middle" class="lbl" font-size="7.5">SH-083 &#183; root-cause analysis</text>
+          <rect x="384" y="102" width="150" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="459" y="120" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">operations copilot</text>
+          <text x="459" y="133" text-anchor="middle" class="lbl" font-size="7.5">SH-197/8/9 &#183; shift ops</text>
+          <rect x="546" y="102" width="154" height="40" rx="6" fill="#f1ecf6" stroke="#ddd2e6"/>
+          <text x="623" y="120" text-anchor="middle" class="val" font-size="9" fill="#5a4a6e">digital logbook</text>
+          <text x="623" y="133" text-anchor="middle" class="lbl" font-size="7.5">SH-063 &#183; hash-chained record</text>
+        </g>
+        <!-- down to orchestrator -->
+        <path d="M135 142 V160 H460" stroke="#9aa6b6" stroke-width="1.2" fill="none"/>
+        <path d="M297 142 V160" stroke="#9aa6b6" stroke-width="1.2"/>
+        <path d="M459 142 V160" stroke="#9aa6b6" stroke-width="1.2"/>
+        <path d="M623 142 V160 H460" stroke="#9aa6b6" stroke-width="1.2" fill="none"/>
+        <!-- orchestrator -->
+        <rect x="230" y="166" width="300" height="34" rx="6" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="380" y="183" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">cross-copilot orchestrator (SH-086)</text>
+        <text x="380" y="195" text-anchor="middle" class="lbl" font-size="7.5">routes and hands off; defers every actuation to the clamp</text>
+        <path d="M380 200 V218" stroke="var(--kfe-gold)" stroke-width="1.8"/><path d="M380 218 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+        <!-- clamp -->
+        <rect x="236" y="222" width="288" height="40" rx="7" fill="#eef3ec" stroke="#2f7a44" stroke-width="1.8"/>
+        <text x="380" y="240" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">certified safety clamp &#928;<tspan baseline-shift="sub" font-size="7">&#8450;</tspan> (KX-L1-A13)</text>
+        <text x="380" y="254" text-anchor="middle" class="lbl" font-size="8">the only path to an actuator; forward-invariant by Theorem 1</text>
+        <path d="M380 262 V280" stroke="#2f7a44" stroke-width="1.8"/><path d="M380 280 l-4 -8 8 0 z" fill="#2f7a44"/>
+        <rect x="320" y="282" width="120" height="26" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="380" y="299" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">actuators</text>
+        <!-- grounding up arrow -->
+        <path d="M724 300 V96" stroke="#9b2f6e" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path d="M724 96 l-4 8 8 0 z" fill="#9b2f6e"/>
+        <text x="718" y="200" text-anchor="middle" class="lbl" font-size="7.5" fill="#9b2f6e" transform="rotate(-90 718 200)">grounding flows up from telemetry</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 3. The human-machine layer.</b> Three domain copilots (plasma SH-082, engineering
+    SH-083, operations SH-197/198/199) and the digital logbook (SH-063) sit above a cross-copilot orchestrator (SH-086),
+    which defers every actuation to a single certified safety clamp (KX-L1-A13). The operator supervises in natural
+    language; grounding flows up from telemetry; copilots advise, and the clamp decides. Structure only; no data values are
+    shown.
+    <span class="chart-note">Alt text: a layered block diagram with an operator at the top, a row of three copilots and the
+    logbook, a cross-copilot orchestrator below them, and a single certified safety clamp beneath the orchestrator feeding
+    the actuators, with grounding flowing up from telemetry.</span></figcaption>
+</figure>
+
+<p>The architectural promise, copilots advise and the clamp decides, is a theorem about the composed system, and it is the
+  reason natural-language supervision is safe to offer.</p>
+<div class="panel plain" style="border:1px dashed var(--line)">
+  <div class="lbl">Theorem 2 · Policy-agnostic no-bypass</div>
+  <p class="rail small" style="margin-bottom:0">Consider the closed loop obtained by driving the plant with
+  u<sub>app</sub>(t) = &#928;<sub>&#8450;</sub>(u<sub>prop</sub>(t); x(t)), where u<sub>prop</sub>(t) is produced by any
+  measurable copilot policy &#960; (unconstrained in value). Under the hypotheses of Theorem 1, the reachable set from
+  x(0) in &#8450; satisfies Reach(x(0)) &#8838; &#8450;; equivalently &#946;<sub>N</sub>(t) &#8804; &#946;<sub>max</sub>
+  for all t &#8805; 0, independently of &#960;. <em>Proof.</em> For every x in &#8450; and every value of u<sub>prop</sub>,
+  the projection &#928;<sub>&#8450;</sub>(u<sub>prop</sub>; x) satisfies the CBF constraint by construction, because
+  feasibility is a property of x, not of u<sub>prop</sub>. Hence &#7813; &#8805; &#8722;&#945;(h) holds along the trajectory
+  whatever policy generated u<sub>prop</sub>, and Theorem 1 applies verbatim. The bound therefore holds for the supremum
+  over all admissible policies, including an adversarial one.</p>
+</div>
+
+<p>Theorem 2 is the formal content of the operator staying in command by construction: the consequence of any copilot
+  proposal, correct or not, grounded or hallucinated, is bounded by a barrier that has been shown to hold (Table 1). The
+  copilots are then free to be helpful without being trusted with authority; authority lives in the clamp. This inverts
+  the usual assurance burden, the layer is safe because the clamp is demonstrated, not because the language model is
+  believed, and it is the same maturity-gated principle formalised in the companion actuation-authority result. A
+  predictive controller that forms u<sub>prop</sub> by model-predictive optimisation inside the certified envelope is
+  developed separately; here u<sub>prop</sub> may come from any such source and the guarantee is unchanged. Because the
+  guarantee is a property of the projection and not of the proposer, it holds in every runtime authority mode (Table 4):
+  stepping the plant up to higher autonomy never widens the reachable set beyond the certified safe set.</p>
+
+<figure class="full" aria-labelledby="modes-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" aria-label="The four runtime authority modes, in increasing order of machine autonomy: manual, where the operator hand-flies and copilots are silent unless queried; advisory, where copilots propose and the operator executes every command; supervised-autonomy, where the stack executes and the operator confirms each actuation through the gamma gate; and autonomy with a human on the loop, where the stack runs and the operator supervises and may step down. The no-bypass guarantee holds in every one of the four modes.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="28" y="30" class="val" font-size="13">Runtime authority modes: the no-bypass guarantee holds in every mode</text>
+        <text x="28" y="50" class="lbl" font-size="10">KFE-093_modes.csv (KX-L1-A13); four modes from manual to autonomy; no_bypass_holds = yes for all four</text>
+        <!-- column headers -->
+        <g class="lbl" font-size="9.5" font-weight="700">
+          <text x="36" y="78">escalation</text>
+          <text x="104" y="78">mode</text>
+          <text x="312" y="78">who commands, who is asked</text>
+          <text x="664" y="78" text-anchor="middle">no-bypass holds</text>
+        </g>
+        <line x1="28" y1="86" x2="732" y2="86" class="gridline"/>
+        <!-- banded rows (rows 0 and 2 tinted) -->
+        <rect x="28" y="96"  width="704" height="40" fill="#eef2f8"/>
+        <rect x="28" y="176" width="704" height="40" fill="#eef2f8"/>
+        <!-- escalation mini-bars (ordinal rank 1..4 in the modes' own order) -->
+        <g>
+          <!-- row0 manual: level 1 -->
+          <rect x="36" y="112" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="50" y="112" width="11" height="8" fill="#ffffff" stroke="#c9d2e0"/>
+          <rect x="64" y="112" width="11" height="8" fill="#ffffff" stroke="#c9d2e0"/>
+          <rect x="78" y="112" width="11" height="8" fill="#ffffff" stroke="#c9d2e0"/>
+          <!-- row1 advisory: level 2 -->
+          <rect x="36" y="152" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="50" y="152" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="64" y="152" width="11" height="8" fill="#ffffff" stroke="#c9d2e0"/>
+          <rect x="78" y="152" width="11" height="8" fill="#ffffff" stroke="#c9d2e0"/>
+          <!-- row2 supervised: level 3 -->
+          <rect x="36" y="192" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="50" y="192" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="64" y="192" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="78" y="192" width="11" height="8" fill="#ffffff" stroke="#c9d2e0"/>
+          <!-- row3 autonomy: level 4 -->
+          <rect x="36" y="232" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="50" y="232" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="64" y="232" width="11" height="8" fill="#1e3a6a"/>
+          <rect x="78" y="232" width="11" height="8" fill="#1e3a6a"/>
+        </g>
+        <!-- mode names -->
+        <g class="val" font-size="10.5" fill="var(--head)">
+          <text x="104" y="120">manual</text>
+          <text x="104" y="160">advisory</text>
+          <text x="104" y="200">supervised-autonomy</text>
+          <text x="104" y="234">autonomy</text>
+        </g>
+        <text x="104" y="249" class="lbl" font-size="8.5">(human-on-the-loop)</text>
+        <!-- who commands, who is asked (two lines each) -->
+        <g class="lbl" font-size="9.3">
+          <text x="312" y="113">operator hand-flies;</text>
+          <text x="312" y="128">copilots silent unless queried</text>
+          <text x="312" y="153">copilots propose;</text>
+          <text x="312" y="168">operator executes every command</text>
+          <text x="312" y="193">stack executes; operator confirms</text>
+          <text x="312" y="208">each actuation (the &#947; gate)</text>
+          <text x="312" y="233">stack runs; operator supervises,</text>
+          <text x="312" y="248">adjudicates, may step down</text>
+        </g>
+        <!-- no-bypass pills (all four: holds) -->
+        <g font-size="9.5" text-anchor="middle">
+          <rect x="612" y="105" width="104" height="22" rx="11" fill="#2f6b43"/><text x="664" y="120" fill="#ffffff">holds</text>
+          <rect x="612" y="145" width="104" height="22" rx="11" fill="#2f6b43"/><text x="664" y="160" fill="#ffffff">holds</text>
+          <rect x="612" y="185" width="104" height="22" rx="11" fill="#2f6b43"/><text x="664" y="200" fill="#ffffff">holds</text>
+          <rect x="612" y="225" width="104" height="22" rx="11" fill="#2f6b43"/><text x="664" y="240" fill="#ffffff">holds</text>
+        </g>
+        <!-- footer -->
+        <line x1="28" y1="264" x2="732" y2="264" class="gridline"/>
+        <text x="28" y="282" class="lbl" font-size="9">no_bypass_holds = yes for all four modes: forward invariance is a property of the clamp projection (Theorem 2), not of the mode.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="modes-cap"><b>Figure 4. The no-bypass guarantee in every runtime authority mode.</b> The four
+    operator-visible runtime authority modes (the <code>runtime_authority_mode</code> and <code>who_commands_who_is_asked</code>
+    columns of <code>KFE-093_modes.csv</code>), ordered by increasing machine autonomy: <b>manual</b> (operator hand-flies),
+    <b>advisory</b> (copilots propose, operator executes every command), <b>supervised-autonomy</b> (stack executes, operator
+    confirms each actuation through the &#947; gate), and <b>autonomy</b> with a human on the loop (stack runs, operator
+    supervises and may step down one level in one click). The <code>no_bypass_holds</code> column of
+    <code>KFE-093_modes.csv</code> is <b>yes</b> for all <b>four</b> modes, so stepping up to higher autonomy never widens the
+    reachable set beyond the certified safe set (KX-L1-A13).
+    <span class="chart-note">Alt text: a four-row ledger of runtime authority modes from manual to autonomy, with an
+    escalation indicator rising one to four and a green holds pill in every row showing the no-bypass guarantee is kept in all
+    four modes.</span></figcaption>
+</figure>
+<h2 class="sec" id="s5"><span class="n">5</span> Grounding, abstention, the copilots and the orchestrator</h2>
+<p>A copilot is admitted only if it is grounded: it must cite the telemetry and register entries its answer rests on, and
+  it must abstain when it cannot (SH-082, SH-083). A copilot response is a pair of a claim c and an evidence set
+  &#8496; &#8838; &#120491;, admissible only if a verifier v certifies support,
+  <span class="boxeq">emit (c, &#8496;) &#8660; v(c, &#8496;) = 1 &#8743; &#8496; &#8800; &#8709;; otherwise abstain</span>
+  This is retrieval-augmented generation with a hard verification gate, the countermeasure to language-model
+  hallucination. Uncertainty is made calibrated and abstention principled by a conformal wrapper: given a nonconformity
+  score and a calibration quantile, the copilot emits a prediction set &#915;<sub>&#945;</sub>(x) with marginal coverage
+  at least <strong>1 &#8722; &#945;</strong>, and abstains, handing authority back to the deterministic floor, when the
+  prediction set is empty or the input is flagged out-of-distribution. The abstention path composes with the clamp: an
+  abstaining copilot simply issues no u<sub>prop</sub>, and the plant holds its last cleared command. Calibrated abstention
+  and conformal grounding are treated in depth in the companion calibrated-uncertainty result.</p>
+
+<p>The domain copilots occupy the applications layer of the Kronos control stack, above a workflow-and-orchestration layer
+  and the model, data and infrastructure layers beneath it; the operator experience is rendered by a higher experience
+  layer. All copilots are retrieval-grounded in the vector-database index and advise only, they never actuate. Each is
+  defined by an explicit read-and-write contract (Table 2): it consumes a defined slice of twin state and emits a defined,
+  cited output, and any output that touches an actuator is routed through the clamp. The plasma copilot (SH-082) supplies
+  natural-language-supervised control of the discharge: it reads equilibria, stability margins and the anomaly state,
+  predicts disruption and collapse vectors from the live twin, and maps operator intent expressed in words to a ranked set
+  of grounded control proposals, each already inside the clamp, together with plain-language warnings. The engineering
+  copilot (SH-083) performs autonomous root-cause analysis across the plant subsystems (&#167;6). The operations copilot
+  (SH-197/198/199) is the shift-operations assistant for pulse preparation, vacuum checkout and cryo-sequencing,
+  cross-shift state awareness and procedures. A cross-copilot orchestrator (SH-086) routes a request to the right copilot
+  by an argmax over a relevance score and hands off between them with context intact, a plasma anomaly that resolves to a
+  magnet-cooling fault passes from plasma copilot to engineering copilot, and an escalation that would leave the autonomous
+  envelope is routed to a human-expert queue rather than executed. Every copilot answer surfaces its confidence and its
+  sources, and every operator override is captured, in one click, as a gated training signal, reinforcement learning from
+  human feedback restricted to the certified safe set, the subject of the companion safe-reinforcement-learning result.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Read-and-write contracts of the three safety-critical copilots (register serials). Each consumes a
+  defined slice of twin state and emits a defined, cited output; all are retrieval-grounded and advise only, and any output
+  touching an actuator is routed through the clamp &#928;<sub>&#8450;</sub>.</caption>
+<thead><tr><th>Copilot</th><th>Consumes (reads)</th><th>Produces (writes, cited)</th></tr></thead>
+<tbody>
+  <tr><td>plasma (SH-082)</td><td>equilibria, stability margins, anomaly state</td><td>disruption-vector predictions, ranked in-clamp mitigations, natural-language warnings</td></tr>
+  <tr><td>engineering (SH-083)</td><td>strain, fluence, thermal history (thermomechanics / neutronics twins)</td><td>causal root-cause ranking, component-life and replacement scheduling</td></tr>
+  <tr><td>operations (SH-197/198/199)</td><td>vacuum, cryo, pulse state</td><td>gated pulse-prep and sequencing plans, ledger-traceable reports</td></tr>
+</tbody></table></div>
+
+<figure class="full" aria-labelledby="copilots-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 400" role="img" aria-label="The read, write and authority contract of the five operator-interface components. The plasma copilot SH-082 reads equilibria, stability margins and anomaly state and writes disruption-vector predictions and ranked in-clamp mitigations. The engineering copilot SH-083 reads strain, fluence and thermal history and writes causal root-cause ranking and component-life scheduling. The operations copilot SH-197/198/199 reads vacuum, cryo and pulse state and writes gated pulse-prep plans and ledger-traceable reports. The orchestrator SH-086 reads operator intent and cross-copilot context and writes routing and handoff. All four are advise only, routed through the clamp. The logbook SH-063 reads every intent, answer and command and writes the append-only hash-chained record; it is record only. None holds actuation authority.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="28" y="30" class="val" font-size="13">The copilots are advisory by construction: read, write (cited), authority</text>
+        <text x="28" y="50" class="lbl" font-size="10">KFE-093_copilots.csv; five components; advise only (four, routed through the clamp) or record only (one)</text>
+        <!-- column headers -->
+        <g class="lbl" font-size="9.5" font-weight="700">
+          <text x="34" y="78">component</text>
+          <text x="150" y="78">consumes (reads)</text>
+          <text x="378" y="78">produces (writes, cited)</text>
+          <text x="666" y="78" text-anchor="middle">authority</text>
+        </g>
+        <line x1="28" y1="86" x2="732" y2="86" class="gridline"/>
+        <!-- banded rows (rows 0,2,4 tinted) -->
+        <rect x="28" y="96"  width="704" height="52" fill="#eef2f8"/>
+        <rect x="28" y="200" width="704" height="52" fill="#eef2f8"/>
+        <rect x="28" y="304" width="704" height="52" fill="#eef2f8"/>
+        <!-- component names + serials -->
+        <g>
+          <text x="34" y="117" class="val" font-size="10" fill="var(--head)">plasma</text>
+          <text x="34" y="135" class="lbl" font-size="9">SH-082</text>
+          <text x="34" y="169" class="val" font-size="10" fill="var(--head)">engineering</text>
+          <text x="34" y="187" class="lbl" font-size="9">SH-083</text>
+          <text x="34" y="221" class="val" font-size="10" fill="var(--head)">operations</text>
+          <text x="34" y="239" class="lbl" font-size="9">SH-197/198/199</text>
+          <text x="34" y="273" class="val" font-size="10" fill="var(--head)">orchestrator</text>
+          <text x="34" y="291" class="lbl" font-size="9">SH-086</text>
+          <text x="34" y="325" class="val" font-size="10" fill="var(--head)">logbook</text>
+          <text x="34" y="343" class="lbl" font-size="9">SH-063</text>
+        </g>
+        <!-- consumes (reads) -->
+        <g class="lbl" font-size="8.7">
+          <text x="150" y="117">equilibria, stability margins,</text>
+          <text x="150" y="135">anomaly state</text>
+          <text x="150" y="169">strain, fluence, thermal history</text>
+          <text x="150" y="187">(thermomechanics / neutronics twins)</text>
+          <text x="150" y="221">vacuum, cryo, pulse state</text>
+          <text x="150" y="273">operator intent,</text>
+          <text x="150" y="291">cross-copilot context</text>
+          <text x="150" y="325">every intent, answer, citation,</text>
+          <text x="150" y="343">proposed + applied command</text>
+        </g>
+        <!-- produces (writes, cited) -->
+        <g class="lbl" font-size="8.7">
+          <text x="378" y="117">disruption-vector predictions,</text>
+          <text x="378" y="135">ranked in-clamp mitigations + warnings</text>
+          <text x="378" y="169">causal root-cause ranking,</text>
+          <text x="378" y="187">component-life + replacement scheduling</text>
+          <text x="378" y="221">gated pulse-prep + sequencing plans,</text>
+          <text x="378" y="239">ledger-traceable reports</text>
+          <text x="378" y="273">routing + context-preserving handoff,</text>
+          <text x="378" y="291">human-expert escalation</text>
+          <text x="378" y="325">append-only hash-chained record,</text>
+          <text x="378" y="343">Merkle inclusion proofs</text>
+        </g>
+        <!-- authority pills -->
+        <g font-size="9.3" text-anchor="middle">
+          <rect x="606" y="111" width="120" height="22" rx="11" fill="#1e3a6a"/><text x="666" y="126" fill="#ffffff">advise only</text>
+          <rect x="606" y="163" width="120" height="22" rx="11" fill="#1e3a6a"/><text x="666" y="178" fill="#ffffff">advise only</text>
+          <rect x="606" y="215" width="120" height="22" rx="11" fill="#1e3a6a"/><text x="666" y="230" fill="#ffffff">advise only</text>
+          <rect x="606" y="267" width="120" height="22" rx="11" fill="#1e3a6a"/><text x="666" y="282" fill="#ffffff">advise only</text>
+          <rect x="606" y="319" width="120" height="22" rx="11" fill="#b8882e"/><text x="666" y="334" fill="#ffffff">record only</text>
+        </g>
+        <!-- footer -->
+        <line x1="28" y1="368" x2="732" y2="368" class="gridline"/>
+        <text x="28" y="386" class="lbl" font-size="9" textLength="724.0" lengthAdjust="spacingAndGlyphs">The authority column is advise only for the three copilots and the orchestrator, and record only for the logbook: none holds actuation authority (Theorem 2).</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="copilots-cap"><b>Figure 5. The copilot read, write and authority contract.</b> The five
+    operator-interface components of <code>KFE-093_copilots.csv</code>, each shown from its <code>consumes_reads</code>,
+    <code>produces_writes_cited</code> and <code>authority</code> columns. The plasma (SH-082), engineering (SH-083), operations
+    (SH-197/198/199) copilots and the orchestrator (SH-086) are all <b>advise only</b> and routed through the clamp; the logbook
+    (SH-063) is <b>record only</b>. None of the five holds actuation authority, which is why the no-bypass theorem (Theorem 2)
+    bounds the consequence of any proposal.
+    <span class="chart-note">Alt text: a five-row contract ledger; four copilots carry a navy advise-only pill and the logbook
+    a gold record-only pill, each row listing what the component reads and the cited output it writes, with none holding
+    actuation authority.</span></figcaption>
+</figure>
+<h2 class="sec" id="s6"><span class="n">6</span> Root-cause analysis, the logbook and the assurance case</h2>
+<p>The engineering copilot performs root-cause analysis as causal inference over a structural model of the plant, not as
+  pattern-matching. Root causes in a tokamak are identifiable rather than random: in the de Vries survey of
+  <strong>2309</strong> JET disruptions the second-largest root-cause category was human error, exactly the class of event
+  a grounded, cited engineering copilot is built to catch and explain. Let the plant be a directed acyclic causal graph
+  over subsystem variables with an anomaly indicator A. Detection is a residual test against the digital twin: with
+  predicted mean and covariance, the Mahalanobis residual d<sup>2</sup> raises A = 1 when it exceeds a chi-squared
+  quantile. Given the anomaly, the copilot ranks candidate root causes by their interventional effect using the
+  do-calculus,
+  <span class="boxeq">&#265; = arg max<sub>i</sub> [ E(A | do(x<sub>i</sub> = fault)) &#8722; E(A | do(x<sub>i</sub> = nominal)) ]</span>
+  that is, it identifies the intervention that best explains the observed anomaly, and cites the evidence chain from the
+  cause to A. Per-decision attribution is reported with a Shapley decomposition of the model's output over its inputs, so
+  the operator sees why a cause was proposed. A regulator-facing formulation of do-calculus intervention prediction and
+  per-decision explainability is developed in the companion causal-intervention result, and a ranked remaining-life
+  estimate can be handed to the prognostics companion.</p>
+
+<p>The logbook (SH-063) is the tamper-evident system of record. Each entry captures an intent, the grounded answer and its
+  citations, the proposed and applied commands, the operator confirmation and the timestamp, and entries are committed to
+  an append-only hash chain
+  <span class="boxeq">h<sub>k</sub> = H(h<sub>k&#8722;1</sub> &#8741; m<sub>k</sub>), &#160;&#160; h<sub>0</sub> = H(genesis)</span>
+  where H is a collision-resistant hash (Figure 6). Any post-hoc modification of an entry changes h<sub>k</sub> for every
+  later k, so the operating history is auditable and any tampering is detectable; a Merkle-tree commitment over the same
+  entries yields O(log n) inclusion proofs for any single event. The signed-ledger, zero-trust runtime-assurance layer
+  beneath the AI, the hardware-failsafe last line of defence and its provenance guarantees, is the subject of the companion
+  runtime-assurance result.</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="fig4log"
+         aria-label="The hash-chained digital operator logbook. Every intent, answer, citation and clamp action is committed by the recurrence h-k equals the hash of the previous hash concatenated with the entry, giving a tamper-evident, append-only operating record, with a Merkle commitment for logarithmic-size inclusion proofs.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The hash-chained digital operator logbook (SH-063)</text>
+        <text x="20" y="44" class="lbl">append-only; any edit of one entry changes every later hash; Merkle inclusion proofs O(log n)</text>
+        <!-- chain of 4 blocks -->
+        <g>
+          <rect x="40" y="86" width="150" height="80" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="115" y="104" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">entry m<tspan baseline-shift="sub" font-size="6">k&#8722;1</tspan></text>
+          <text x="115" y="120" text-anchor="middle" class="lbl" font-size="7">intent · answer · cites</text>
+          <text x="115" y="132" text-anchor="middle" class="lbl" font-size="7">u<tspan baseline-shift="sub" font-size="5">prop</tspan>, u<tspan baseline-shift="sub" font-size="5">app</tspan>, &#947;</text>
+          <text x="115" y="152" text-anchor="middle" class="val" font-size="8" fill="#8a6a1e">h<tspan baseline-shift="sub" font-size="6">k&#8722;1</tspan></text>
+
+          <rect x="300" y="86" width="150" height="80" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="375" y="104" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">entry m<tspan baseline-shift="sub" font-size="6">k</tspan></text>
+          <text x="375" y="120" text-anchor="middle" class="lbl" font-size="7">intent · answer · cites</text>
+          <text x="375" y="132" text-anchor="middle" class="lbl" font-size="7">u<tspan baseline-shift="sub" font-size="5">prop</tspan>, u<tspan baseline-shift="sub" font-size="5">app</tspan>, &#947;</text>
+          <text x="375" y="152" text-anchor="middle" class="val" font-size="8" fill="#8a6a1e">h<tspan baseline-shift="sub" font-size="6">k</tspan> = H(h<tspan baseline-shift="sub" font-size="5">k&#8722;1</tspan> &#8741; m<tspan baseline-shift="sub" font-size="5">k</tspan>)</text>
+
+          <rect x="560" y="86" width="150" height="80" rx="8" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="635" y="104" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">entry m<tspan baseline-shift="sub" font-size="6">k+1</tspan></text>
+          <text x="635" y="120" text-anchor="middle" class="lbl" font-size="7">intent · answer · cites</text>
+          <text x="635" y="132" text-anchor="middle" class="lbl" font-size="7">u<tspan baseline-shift="sub" font-size="5">prop</tspan>, u<tspan baseline-shift="sub" font-size="5">app</tspan>, &#947;</text>
+          <text x="635" y="152" text-anchor="middle" class="val" font-size="8" fill="#8a6a1e">h<tspan baseline-shift="sub" font-size="6">k+1</tspan></text>
+
+          <path d="M190 126 H300" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M300 126 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+          <path d="M450 126 H560" stroke="var(--kfe-gold)" stroke-width="2"/><path d="M560 126 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+          <text x="245" y="118" text-anchor="middle" class="lbl" font-size="7">chains</text>
+          <text x="505" y="118" text-anchor="middle" class="lbl" font-size="7">chains</text>
+        </g>
+        <text x="375" y="196" text-anchor="middle" class="lbl" font-size="8.5">a change to any earlier entry breaks every later hash, so tampering is detectable</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 6. The hash-chained operator logbook.</b> (SH-063.) Every intent, answer, citation
+    and clamp action is committed by the recurrence h<sub>k</sub> = H(h<sub>k&#8722;1</sub> &#8741; m<sub>k</sub>), giving a
+    tamper-evident, append-only operating record; a Merkle commitment over the same entries yields O(log n) inclusion
+    proofs for any single event.
+    <span class="chart-note">Alt text: three logbook entries in a row, each carrying an intent, answer, citations and clamp
+    actions and a hash, linked left to right by gold arrows labelled chains, with a note that changing any earlier entry
+    breaks every later hash.</span></figcaption>
+</figure>
+
+<p>The signed ledger is not merely an audit trail; it is the evidence base of a living safety argument, structured as a
+  Goal-Structuring-Notation assurance case (Figure 7). The top claim, the AI-controlled plant is safe, is decomposed by an
+  explicit strategy into the four control contracts of this layer: the safe set is forward-invariant, discharged by the
+  demonstrated clamp (KX-L1-A13, Table 1: 0 of 100 violations, h<sub>min</sub> +0.000); no advisory path bypasses the
+  clamp, discharged by the no-bypass proof (Theorem 2); every answer is grounded or the copilot abstains, discharged by the
+  conformal coverage guarantee; and every action is logged and signed, discharged by the hash-chain and Merkle
+  construction. The assurance case is living: because each leaf points at a ledger entry or a frozen register anchor, a
+  change to any subsystem re-opens exactly the subgoal it affects, and the disaster-recovery path reconstructs plant state
+  and model versions from the same signed ledger.</p>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig5gsn"
+         aria-label="The Goal-Structuring-Notation assurance case. The top claim, the AI-controlled plant is safe, is decomposed by a strategy into four subgoals: forward invariance discharged by the demonstrated clamp, no-bypass discharged by the theorem, grounding or abstention discharged by the conformal gate, and signed logging discharged by the hash-chained ledger.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The assurance case over the signed ledger</text>
+        <text x="20" y="44" class="lbl">GSN; the top claim decomposes into four control contracts, each discharged by cited frozen evidence</text>
+        <!-- G1 -->
+        <rect x="300" y="58" width="160" height="34" rx="6" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="380" y="75" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">G1 the AI-controlled</text>
+        <text x="380" y="87" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">plant is safe</text>
+        <path d="M380 92 V108" stroke="#9aa6b6" stroke-width="1.2"/>
+        <!-- strategy diamond -->
+        <path d="M380 108 l20 14 -20 14 -20 -14 z" fill="#f1ecf6" stroke="#ddd2e6"/>
+        <text x="380" y="126" text-anchor="middle" class="lbl" font-size="7">S1</text>
+        <path d="M380 136 V150" stroke="#9aa6b6" stroke-width="1.2"/>
+        <path d="M120 150 H640" stroke="#9aa6b6" stroke-width="1.2"/>
+        <path d="M120 150 V166" stroke="#9aa6b6" stroke-width="1.2"/>
+        <path d="M293 150 V166" stroke="#9aa6b6" stroke-width="1.2"/>
+        <path d="M467 150 V166" stroke="#9aa6b6" stroke-width="1.2"/>
+        <path d="M640 150 V166" stroke="#9aa6b6" stroke-width="1.2"/>
+        <!-- G2..G5 -->
+        <g>
+          <rect x="52" y="168" width="136" height="44" rx="6" fill="#eef3ec" stroke="#2f7a44"/>
+          <text x="120" y="184" text-anchor="middle" class="val" font-size="8.5" fill="#2f6b43">G2 forward invariance</text>
+          <text x="120" y="197" text-anchor="middle" class="lbl" font-size="7">demonstrated clamp</text>
+          <text x="120" y="207" text-anchor="middle" class="lbl" font-size="7">0/100, h_min +0.000</text>
+
+          <rect x="226" y="168" width="136" height="44" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="294" y="184" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">G3 no-bypass</text>
+          <text x="294" y="197" text-anchor="middle" class="lbl" font-size="7">Theorem 2 (any policy)</text>
+          <text x="294" y="207" text-anchor="middle" class="lbl" font-size="7">reachable set &#8838; &#8450;</text>
+
+          <rect x="400" y="168" width="136" height="44" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="468" y="184" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">G4 grounded / abstain</text>
+          <text x="468" y="197" text-anchor="middle" class="lbl" font-size="7">conformal coverage</text>
+          <text x="468" y="207" text-anchor="middle" class="lbl" font-size="7">&#8805; 1&#8722;&#945;</text>
+
+          <rect x="574" y="168" width="136" height="44" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+          <text x="642" y="184" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">G5 logged and signed</text>
+          <text x="642" y="197" text-anchor="middle" class="lbl" font-size="7">hash chain / Merkle</text>
+          <text x="642" y="207" text-anchor="middle" class="lbl" font-size="7">tamper-evident</text>
+        </g>
+        <!-- evidence row -->
+        <g>
+          <path d="M120 212 V232" stroke="#9aa6b6" stroke-width="1"/>
+          <path d="M294 212 V232" stroke="#9aa6b6" stroke-width="1"/>
+          <path d="M468 212 V232" stroke="#9aa6b6" stroke-width="1"/>
+          <path d="M642 212 V232" stroke="#9aa6b6" stroke-width="1"/>
+          <text x="120" y="248" text-anchor="middle" class="lbl" font-size="7">KX-L1-A13</text>
+          <text x="294" y="248" text-anchor="middle" class="lbl" font-size="7">proof</text>
+          <text x="468" y="248" text-anchor="middle" class="lbl" font-size="7">SH-082</text>
+          <text x="642" y="248" text-anchor="middle" class="lbl" font-size="7">SH-063</text>
+        </g>
+        <text x="380" y="278" text-anchor="middle" class="lbl" font-size="8">living: a change to any subsystem re-opens exactly the subgoal it affects</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 7. The Goal-Structuring-Notation assurance case.</b> The top claim G<sub>1</sub> is
+    decomposed by strategy S<sub>1</sub> into the four control contracts G<sub>2</sub> to G<sub>5</sub>, each discharged by
+    frozen evidence: the demonstrated clamp, the no-bypass theorem, the conformal grounding gate, and the hash-chained
+    ledger. Structure only.
+    <span class="chart-note">Alt text: a goal tree with the top claim that the plant is safe, a strategy node, and four
+    subgoals, forward invariance, no-bypass, grounding or abstention, and signed logging, each linked to a cited piece of
+    evidence.</span></figcaption>
+</figure>
+
+<p>The layer becomes legible to a person through a unified experience layer that renders one source of truth, the coupled
+  digital twin with its predictive shadow, across three operator surfaces: a main control room that renders the plant as a
+  live 3D state with spatial twin overlays and scenario planning; a distributed plant floor with embedded SCADA on the
+  cryostat bulkheads for low-latency subsystem access; and mobile engineering, with push alerts, threshold-breach warnings
+  and remote copilot queries. The operator does not read raw telemetry but the twin, annotated by the copilots: alerts are
+  model-informed rather than fixed thresholds, the anomaly ensemble raises a precursor before the hard line, and the
+  copilot proposes the mitigation in plain language, so the operator sees where the plant is going, not only where it is.
+  Every autonomous action is visible and reversible up to the safety boundary; beyond it the human is asked, not overridden.
+  The arrangement is deliberate with respect to the human-factors literature: operators are trained on the same coupled
+  twin the control system uses, across normal, off-normal and emergency scenarios, along a defined competency ladder, so
+  that automating the routine does not erode the skill needed for the residual task.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Numerical formulation and the GPU-HPC campaign</h2>
+<p>The CBF-QP is a strictly convex program with a single linear inequality constraint and box bounds, solved once per
+  control tick. Introducing a multiplier for the barrier constraint and multipliers for the box, the Karush-Kuhn-Tucker
+  conditions collapse, for the scalar clamp, to the closed-form projection followed by a box clip, so no iterative
+  interior-point solve is required and the per-tick cost is O(1); this is what allows the clamp to sit in the fast
+  protective loop. In the multi-actuator generalisation the QP is solved by an operator-splitting method to the control
+  period, and constrained optimal command inside the certified safe envelope is developed in the model-predictive-control
+  companion. The demonstration integrates the plant by explicit Euler at a fixed step over 100 steps; the discrete barrier
+  condition is the machine-checkable form of the continuous guarantee, the integrator is verified convergent by halving the
+  step until the peak-&#946;<sub>N</sub> and h<sub>min</sub> statistics are stable to their reported precision, and forward
+  invariance is confirmed numerically over all 100 trajectories with zero violations. The reduced &#946;<sub>N</sub>
+  dynamics are a design-point-anchored surrogate, the one honest caveat carried on the clamp entry, and the certificate is
+  stated at that fidelity.</p>
+
+<p>Each copilot answer is produced by a retrieval-augmented pipeline: embed the intent and retrieve the top-k evidence by
+  nearest-neighbour search over the vector index of telemetry and register (SH-199); generate a cited candidate
+  conditioned on that evidence (SH-197); verify the candidate and apply the conformal gate; if the answer proposes an
+  actuation, form u<sub>prop</sub> and pass it to the clamp; and commit the entry to the logbook. The pipeline is
+  deterministic given its retrieval index and calibration set, which is what makes the acceptance tests of &#167;8
+  reproducible. Every number in this record was produced or reproduced on a GPU high-performance-computing campaign that
+  carries the de-risking analyses across the breeder and both burner housings, with a deliberate separation between the
+  training and analysis fleet and the fast protective loop: the certified clamp (KX-L1-A13) was produced by the
+  control-analysis code that builds the reduced state-space plant, synthesises the barrier and solves the CBF-QP over the
+  100-trajectory, 100-step ensemble, with the design-point anchor reproduced against the frozen configuration and a fixed
+  random seed (20260726) for exact regeneration; the copilot models are trained and served on the same campaign; and the
+  cross-copilot orchestrator (SH-086) and the hash-chained logbook (SH-063) run on the in-house digital-twin node, so the
+  fast protective loop never contends with the training fleet. The copilots are grounded to a physics database assembled by
+  the Kronos reference-code stack, which the predictive digital twin mirrors: nonlinear gyrokinetic transport from CGYRO,
+  free-boundary equilibria from a FreeGS-family solver, and neutronics and activation from OpenMC with DAGMC geometry,
+  among the extended-MHD, edge and fast-ion codes of the wider campaign. The copilots do not re-run these solvers online;
+  they retrieve and cite their frozen outputs, which is what keeps every answer both fast and grounded. No hardware model
+  or vendor is named, and no economic quantity is computed anywhere in the pipeline.</p>
+
+<figure aria-labelledby="fig6-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 310" role="img" id="fig6cbfqp"
+         aria-label="The minimally-invasive CBF-QP safety filter. As the barrier value falls to zero the filter clips the greedy request of 1.250 down along the feasibility line to 1.061, sweeping the applied control multiplier through the demonstrated authority band without reaching the 0.5 floor.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The minimally-invasive CBF-QP filter: bounded authority, floor untouched</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13 (derived); applied multiplier u vs the barrier value h (closed form; band endpoints are anchors)</text>
+        <!-- axes: x h 0..1 -> x=110+h*560 ; y u 1.00..1.30 -> y=260-(u-1.0)*640 -->
+        <line x1="110" y1="70" x2="110" y2="276" class="ax"/>
+        <line x1="110" y1="276" x2="690" y2="276" class="ax"/>
+        <text x="400" y="303" text-anchor="middle" class="lbl">barrier value h (0 = at the safety boundary)</text>
+        <text x="40" y="173" text-anchor="middle" class="lbl" transform="rotate(-90 40 173)">applied control multiplier u</text>
+        <!-- y ticks 1.00,1.10,1.20,1.30 -> y=260-(u-1)*640 : 1.00->260,1.10->196,1.20->132,1.30->68 -->
+        <text x="104" y="264" text-anchor="end" class="lbl" font-size="8.5">1.00</text>
+        <text x="104" y="200" text-anchor="end" class="lbl" font-size="8.5">1.10</text>
+        <text x="104" y="136" text-anchor="end" class="lbl" font-size="8.5">1.20</text>
+        <text x="104" y="72" text-anchor="end" class="lbl" font-size="8.5">1.30</text>
+        <!-- x ticks 0,0.5,1.0 -> x=110,390,670 -->
+        <text x="110" y="290" text-anchor="middle" class="lbl" font-size="8.5">0</text>
+        <text x="390" y="290" text-anchor="middle" class="lbl" font-size="8.5">0.5</text>
+        <text x="670" y="290" text-anchor="middle" class="lbl" font-size="8.5">1.0</text>
+        <!-- authority band 1.061..1.250 -> y 260-(0.061)*640=221 to 260-(0.25)*640=100 -->
+        <rect x="110" y="100" width="560" height="121" fill="#eef2f8" opacity="0.7"/>
+        <!-- greedy request 1.250 line y=100 -->
+        <line x1="110" y1="100" x2="690" y2="100" stroke="#b8882e" stroke-width="1.3" stroke-dasharray="5 3"/>
+        <text x="686" y="96" text-anchor="end" class="lbl" font-size="8" fill="#8a6a1e">greedy request u = 1.250</text>
+        <!-- boundary correction 1.061 line y=221 -->
+        <line x1="110" y1="221" x2="690" y2="221" stroke="#2f7a44" stroke-width="1.3" stroke-dasharray="5 3"/>
+        <text x="116" y="217" class="lbl" font-size="8" fill="#2f6b43">boundary correction u = 1.061</text>
+        <!-- curve: points (h,u) from the CSV -> x=110+h*560, y=260-(u-1)*640 -->
+        <!-- (0,1.061)y221 (0.05,1.090)y202 (0.10,1.122)y182 (0.15,1.155)y161 (0.20,1.186)y141 (0.25,1.214)y123 (0.30,1.236)y109 (0.35,1.248)y101 (0.40,1.250)y100 (1.0,1.250)y100 -->
+        <path d="M110 221 L138 202 L166 182 L194 161 L222 141 L250 123 L278 109 L306 101 L334 100 L670 100"
+              fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="110" cy="221" r="5" fill="var(--plasma)"/>
+        <text x="150" y="240" class="val" font-size="8.5" fill="#9b2f6e">barrier at zero: minimally-invasive correction</text>
+        <text x="440" y="126" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a">request passes unchanged (filter is identity)</text>
+        <text x="400" y="262" text-anchor="middle" class="lbl" font-size="8">the u = 0.5 authority floor is never reached, so the certificate is not authority-limited</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig6-cap"><b>Figure 8. The minimally-invasive CBF-QP filter.</b> (KX-L1-A13, derived.) As the barrier
+    value h approaches zero the filter clips the greedy request u = <b>1.250</b> down along the feasibility line, sweeping
+    the applied multiplier through the demonstrated authority band to <b>1.061</b> at the boundary without reaching the
+    u = <b>0.5</b> floor. The curve is the closed form; the band endpoints are frozen anchors.
+    <span class="chart-note">Alt text: a curve of the applied control multiplier against the barrier value, flat at 1.250
+    for a large barrier where the request passes unchanged and falling to 1.061 at the boundary, shaded within the
+    demonstrated authority band and never reaching the 0.5 floor.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Results, acceptance criteria and maturity-gated authority</h2>
+<p>The single demonstrated component is the clamp (Table 1, Figures 1, 2 and 6): zero violations in 100 trajectories, peak
+  &#946;<sub>N</sub> = <strong>3.500</strong> at the bound, h<sub>min</sub> = <strong>+0.000</strong>, and a control
+  multiplier confined to <strong>[1.061, 1.250]</strong>. This is the property Theorem 2 propagates to the whole layer. No
+  copilot is granted operational use by assertion; each clears an explicit, pre-registered acceptance test, and the clamp
+  criterion, no execution path bypasses the clamp, is the non-negotiable one, guaranteed by Theorem 2. The roster below is
+  the contract that gates the interface; it is sortable and filterable, and every row carries its serial and verdict.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, serials…" aria-label="Search the acceptance-criteria roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">demonstrated / constructed</option>
+    <option value="deferred">specified acceptance test</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Component / contract <span class="ar">▲▼</span></th>
+  <th data-sort="value">What it establishes <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Serial <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="certified clamp" data-value="0 of 100" data-basis="cbf-qp forward invariance" data-serial="KX-L1-A13"><td>Certified clamp</td><td>CBF-QP holds &#946;<sub>N</sub> &#8804; 3.5 forward-invariant: 0 of 100 violations, peak 3.500, h<sub>min</sub> +0.000, against a greedy loop at 4.200 and 50 of 100</td><td>demonstrated on the frozen Monte-Carlo solve</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="no-bypass invariant" data-value="any policy" data-basis="policy-agnostic theorem" data-serial="KX-L1-A13"><td>No-bypass invariant</td><td>Reachable set &#8838; certified safe set for any advisory policy, including an adversarial one, because every applied command is the clamp projection</td><td>proven (Theorem 2)</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="bounded authority" data-value="[1.061, 1.250]" data-basis="minimally invasive filter" data-serial="KX-L1-A13"><td>Bounded authority</td><td>Applied multiplier within [1.061, 1.250] without reaching the u = 0.5 floor, so the certificate is not authority-limited</td><td>demonstrated on the frozen sequence</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="beta headroom" data-value="1.532 to 3.5" data-basis="headroom ladder" data-serial="KX-L1-A13"><td>Beta headroom</td><td>Defends the band from the design point 1.532 to the bound 3.5, below the no-wall 4.2 and resistive-wall-mode 5.5 limits</td><td>demonstrated / frozen anchors</td><td>KX-L1-A13</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="grounded abstention" data-value="coverage 1-alpha" data-basis="rag + conformal gate" data-serial="SH-082"><td>Grounded abstention</td><td>RAG with a hard verification gate and a conformal wrapper: emit cited support or abstain, with marginal coverage at least 1&#8722;&#945;</td><td>constructed; the countermeasure to hallucination</td><td>SH-082</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="reproduced" data-result="tamper-evident logbook" data-value="hash chain" data-basis="append-only ledger" data-serial="SH-063"><td>Tamper-evident logbook</td><td>Append-only hash chain h<sub>k</sub> = H(h<sub>k&#8722;1</sub> &#8741; m<sub>k</sub>); any edit breaks every later hash; Merkle O(log n) proofs</td><td>constructed; explicit recurrence</td><td>SH-063</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="reproduced" data-result="assurance case" data-value="G1 to G5" data-basis="gsn living case" data-serial="KX-L1-A13"><td>Assurance case</td><td>GSN: the top claim decomposes into forward invariance, no-bypass, grounding/abstention and signed logging, each cited</td><td>constructed; living case</td><td>KX-L1-A13</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="deferred" data-result="plasma copilot" data-value="task success" data-basis="scripted scenarios" data-serial="SH-082"><td>Plasma copilot</td><td>NL-supervised control: grounded, cited, high intent accuracy, never bypasses the clamp</td><td>specified acceptance test; being logged</td><td>SH-082</td><td><span class="vtag def">specified</span></td></tr>
+  <tr data-verdict="deferred" data-result="engineering copilot" data-value="seeded root causes" data-basis="do-calculus rca" data-serial="SH-083"><td>Engineering copilot</td><td>Autonomous root-cause analysis by do-calculus intervention ranking with Shapley attribution; identifies seeded root causes correctly</td><td>specified acceptance test; being logged</td><td>SH-083</td><td><span class="vtag def">specified</span></td></tr>
+  <tr data-verdict="deferred" data-result="operations copilot" data-value="operator task-success" data-basis="pulse prep scenarios" data-serial="SH-197/198/199"><td>Operations copilot</td><td>Grounded, cited shift-operations assistant; operator task-success on scripted scenarios</td><td>specified acceptance test; being logged</td><td>SH-197/198/199</td><td><span class="vtag def">specified</span></td></tr>
+  <tr data-verdict="deferred" data-result="orchestrator" data-value="correct handoff" data-basis="cross-copilot routing" data-serial="SH-086"><td>Orchestrator</td><td>Cross-copilot routing and context-preserving handoff, with human-expert escalation off the autonomous envelope</td><td>specified acceptance test; being logged</td><td>SH-086</td><td><span class="vtag def">specified</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every serial resolves
+  in the Physics De-Risking Register. The demonstrated rows are the clamp and the constructions that follow from
+  it; the specified rows are the copilot and orchestrator acceptance tests whose measured results are still being logged.</p>
+
+<p>Control authority is not binary. Each component is admitted to a graded level of authority, shadow-only, advisory,
+  supervised, bounded, full, and rises only as it clears successive acceptance criteria. A copilot that has passed only its
+  grounding test may advise but not command; bounded authority requires clamp clearance on every path, guaranteed here;
+  full authority additionally requires operator task-success on scripted scenarios and a hardware-in-the-loop confirmation.
+  Because the mapping from criteria to authority is explicit, the route from the demonstrated clamp to a fully autonomous,
+  operator-commanded plant is a defined, testable sequence rather than an open question. The maturity ladder gates which
+  components may ever hold authority; at run time the plant additionally exposes an explicit, operator-visible authority
+  mode (Table 4), and the forward-invariance guarantee of Theorem 2 holds in every mode, so stepping the plant up to higher
+  autonomy never widens the reachable set beyond the certified safe set.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 4.</b> Runtime authority modes, orthogonal to the verification-maturity ladder. The operator always sees the
+  current mode and can step down one level in one click; the no-bypass guarantee (Theorem 2) holds in every mode.</caption>
+<thead><tr><th>Runtime authority mode</th><th>Who commands, who is asked</th></tr></thead>
+<tbody>
+  <tr><td>manual</td><td>operator hand-flies; copilots silent unless queried</td></tr>
+  <tr><td>advisory</td><td>copilots propose; operator executes every command</td></tr>
+  <tr><td>supervised-autonomy</td><td>stack executes; operator confirms each actuation (the &#947; gate)</td></tr>
+  <tr><td>autonomy, human-on-the-loop</td><td>stack runs; operator supervises, adjudicates, may step down</td></tr>
+</tbody></table></div>
+
+<figure class="full" aria-labelledby="authladder-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 352" role="img" aria-label="The verification-maturity authority ladder as an ascending staircase of five tiers: shadow-only, advisory, supervised, bounded and full. The first four tiers are shaded as the demonstrated frontier, because the clamp-clearance requirement that gates the bounded tier is demonstrated under gate KX-L1-A13. The fifth tier, full authority, is shaded as pending and separated by a dashed frontier line, because it additionally requires the copilots' specified acceptance tests, serials SH-082, SH-083, SH-197/198/199 and SH-086, and a hardware-in-the-loop bench.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="28" y="30" class="val" font-size="13">The verification-maturity authority ladder</text>
+        <text x="28" y="50" class="lbl" font-size="10">&#167;8 (graded authority, orthogonal to the runtime mode); the demonstrated-versus-pending frontier from KFE-093_gates.csv</text>
+        <!-- vertical ordinal sense -->
+        <line x1="40" y1="300" x2="40" y2="74" stroke="#9aa6b6" stroke-width="1.4"/>
+        <path d="M40 72 l-4 8 8 0 z" fill="#9aa6b6"/>
+        <text x="22" y="192" class="lbl" font-size="8.5" fill="#7a828e" transform="rotate(-90 22 192)" text-anchor="middle">authority increases</text>
+        <!-- demonstrated bracket over tiers 1-4 -->
+        <path d="M78 90 V86 H562 V90" fill="none" stroke="#2f6b43" stroke-width="1.3"/>
+        <text x="320" y="80" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">demonstrated through the clamp-clearance (bounded) tier (KX-L1-A13)</text>
+        <!-- pending bracket over tier 5 -->
+        <path d="M590 90 V86 H690 V90" fill="none" stroke="#b8882e" stroke-width="1.3"/>
+        <text x="640" y="80" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">pending</text>
+        <!-- floor -->
+        <line x1="70" y1="300" x2="712" y2="300" class="zero"/>
+        <!-- ascending steps -->
+        <rect x="78"  y="256" width="100" height="44"  rx="4" fill="#eef3ec" stroke="#2f6b43" stroke-width="1.4"/>
+        <rect x="206" y="220" width="100" height="80"  rx="4" fill="#eef3ec" stroke="#2f6b43" stroke-width="1.4"/>
+        <rect x="334" y="184" width="100" height="116" rx="4" fill="#eef3ec" stroke="#2f6b43" stroke-width="1.4"/>
+        <rect x="462" y="148" width="100" height="152" rx="4" fill="#eef3ec" stroke="#2f6b43" stroke-width="1.4"/>
+        <rect x="590" y="112" width="100" height="188" rx="4" fill="#f7efdb" stroke="#b8882e" stroke-width="1.4"/>
+        <!-- tier names -->
+        <g class="val" font-size="9.5" fill="#1e3a6a" text-anchor="middle">
+          <text x="128" y="250">shadow-only</text>
+          <text x="256" y="214">advisory</text>
+          <text x="384" y="178">supervised</text>
+          <text x="512" y="142">bounded</text>
+          <text x="640" y="106">full</text>
+        </g>
+        <!-- glosses inside steps -->
+        <g text-anchor="middle">
+          <text x="128" y="282" class="lbl" font-size="8" fill="#2f6b43">runs in shadow</text>
+
+          <text x="256" y="244" class="lbl" font-size="8" fill="#2f6b43">clears</text>
+          <text x="256" y="256" class="lbl" font-size="8" fill="#2f6b43">grounding test</text>
+
+          <text x="384" y="208" class="lbl" font-size="8" fill="#2f6b43">operator-</text>
+          <text x="384" y="220" class="lbl" font-size="8" fill="#2f6b43">supervised</text>
+
+          <text x="512" y="172" class="lbl" font-size="8" fill="#2f6b43">clamp clearance</text>
+          <text x="512" y="184" class="lbl" font-size="8" fill="#2f6b43">on every path</text>
+          <text x="512" y="196" class="val" font-size="8" fill="#2f6b43">demonstrated</text>
+
+          <text x="640" y="136" class="lbl" font-size="8" fill="#8a6a1e">+ operator</text>
+          <text x="640" y="148" class="lbl" font-size="8" fill="#8a6a1e">task-success</text>
+          <text x="640" y="160" class="lbl" font-size="8" fill="#8a6a1e">+ HIL bench</text>
+          <text x="640" y="172" class="val" font-size="8" fill="#8a6a1e">specified</text>
+        </g>
+        <!-- frontier marker (single plasma accent) -->
+        <line x1="576" y1="96" x2="576" y2="300" stroke="var(--plasma)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="583" y="236" class="lbl" font-size="8" fill="var(--plasma)" transform="rotate(-90 583 236)" text-anchor="middle">the one remaining gate</text>
+        <!-- axis sense label -->
+        <text x="390" y="322" text-anchor="middle" class="lbl" font-size="9" font-weight="700">graded authority tier (ascending)</text>
+        <!-- footer note -->
+        <text x="28" y="342" class="lbl" font-size="8">The route from the demonstrated clamp to full autonomy is a defined, testable sequence; full awaits a hardware-in-the-loop bench.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="authladder-cap"><b>Figure 9. The verification-maturity authority ladder.</b> The graded authority
+    ladder of &#167;8, orthogonal to the runtime authority mode, by which a component rises only as it clears successive
+    acceptance criteria: <b>shadow-only</b>, <b>advisory</b>, <b>supervised</b>, <b>bounded</b> and <b>full</b>. The
+    clamp-clearance requirement that gates the <b>bounded</b> tier is demonstrated (KX-L1-A13 in <code>KFE-093_gates.csv</code>,
+    verdict reproduced: 0 of 100 violations); the step to <b>full</b> authority additionally requires the copilots'
+    pre-registered acceptance tests on scripted scenarios (SH-082, SH-083, SH-197/198/199 and SH-086, verdict deferred) and a hardware-in-the-loop bench,
+    so the route from the demonstrated clamp to full autonomy is a defined, testable sequence rather than an open question.
+    <span class="chart-note">Alt text: an ascending five-step staircase from shadow-only to full; the first four steps are
+    shaded green as the demonstrated frontier gated by clamp clearance, the fifth is shaded gold as pending, and a dashed
+    plasma line between the bounded and full steps marks the one remaining gate of copilot task-success and a
+    hardware-in-the-loop bench.</span></figcaption>
+</figure>
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature, the honest gate, and conclusion</h2>
+<p>The layer is complementary to, not a competitor of, learned control. Learned policies that command a tokamak directly
+  from measurements, from magnetic control by deep reinforcement learning to active tearing-instability avoidance, are
+  powerful; the contribution here is not another policy but the guarantee that lets any policy be used safely. By
+  Theorem 2, a learned coil-voltage or tearing-avoidance policy can generate u<sub>prop</sub> and inherit the
+  forward-invariance bound of Table 1 without being trusted with authority: the layer adds the certified clamp between
+  policy and plant, the grounding and abstention contract that keeps the language interface honest, and the tamper-evident
+  record that makes the loop auditable. Against the language-model literature the answer is architectural: large language
+  models are fluent but hallucinate, exactly the failure a control room cannot tolerate, and the layer meets it with
+  retrieval-augmented generation behind a hard verification gate, instruction-tuned models prompted to reason before
+  acting, and a conformal abstention wrapper that hands authority back to a deterministic floor out of distribution. A
+  hallucinated proposal is therefore not a safety event: it is bounded by Theorem 2 and recorded by the hash chain. Against
+  the human-factors literature the warnings are taken as requirements: the operator supervises in natural language, sees
+  the current authority mode and confirms every actuation, the copilots surface grounded, cited, inspectable evidence, and
+  both ladders keep the human's role explicit as authority is delegated.</p>
+
+<p>The honest gate is carried plainly, once. The clamp is demonstrated (Table 1) and the no-bypass property follows from it
+  by Theorem 2; but the copilots' scripted-scenario task-success and the cross-copilot handoff metrics (SH-082, SH-083,
+  SH-086) are specified acceptance tests whose measured results are still being logged, so admitting a copilot to
+  operational use is gated behind those measurements and the maturity ladder, which keeps each advisory until its bar is
+  met. The clamp certificate is further stated at the fidelity of a design-point-anchored normalised-beta surrogate; the
+  confirming step to full-plant authority is a hardware-in-the-loop bench, as for the rest of the control stack. None of
+  this bears on the demonstrated clamp or the theorem that propagates from it, and each item is a defined, testable
+  extension of the demonstrated core.</p>
+
+<p>The Kronos operator interface keeps a human in command of an autonomous fusion plant by making one property demonstrated
+  and load-bearing: copilots advise, the certified clamp decides. The control-barrier quadratic program holds
+  &#946;<sub>N</sub> to its <strong>3.5</strong> bound with <strong>0</strong> of <strong>100</strong> violations, a peak
+  of exactly <strong>3.500</strong>, h<sub>min</sub> = <strong>+0.000</strong>, and bounded control effort
+  u &#8712; <strong>[1.061, 1.250]</strong> (Table 1); the policy-agnostic no-bypass theorem propagates that bound to the
+  entire layer, so the consequence of any copilot proposal is bounded whatever the copilot proposes. Above the clamp, a
+  plasma copilot, an engineering copilot performing causal root-cause analysis, an operations copilot, a cross-copilot
+  orchestrator, and a hash-chained digital logbook give the operator a grounded, cited, natural-language surface, with every
+  actuation confirmed by the operator and cleared by the clamp, and every action recorded in a tamper-evident ledger. The
+  operator stays in command by construction, and the interface is built to the demonstrated clamp-gated pattern on a
+  staged, acceptance-gated schedule. Hyperion is a breeder with a fuel mission and makes no net-electricity claim; its
+  control stack, and the economics of the programme, are reported separately and are not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html">AI and Quantum Computing for Fusion</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a><span class="d">Cluster lead · AI &amp; quantum control · cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-092-centrepost-prognostics-and-rul-control/prognostics-and-remaining-useful-life-estimation-for-the.html">Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546927" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-091-the-plasma-diagnostic-suite-and-real-time-state-estimat/the-plasma-diagnostic-suite-and-real-time-state-estimat.html">The Plasma Diagnostic Suite and Real-Time State Estimation for a Compact Spher…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546926" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-096-bayesian-optimal-experimental-design-and-multi-fidelity/bayesian-optimal-experimental-design-and-multi-fidelity-data.html">Bayesian Optimal Experimental Design and Multi-Fidelity Data Fusion</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546936" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.html">Safe Reinforcement Learning from Operator Feedback for Fusion Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546920" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the human-machine layer, at the centre, linking to the de-risking register, the certified control-barrier clamp, the maturity-gated authority principle, the calibrated-uncertainty and conformal layer, the runtime-assurance and signed-ledger layer, and the causal-intervention root-cause result.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef3ec" stroke="#bcd8c2"/><text x="180" y="14" class="lbl">clamp</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">authority</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">conformal</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">assurance</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">interface</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the autonomous-operation and runtime-assurance gates:</b> this record establishes the
+  operator interface for an autonomous fusion plant, the certified clamp that decides, the policy-agnostic no-bypass
+  theorem that propagates its guarantee to every advisory component, the grounded and abstaining copilots and the
+  cross-copilot orchestrator that advise, and the hash-chained logbook and Goal-Structuring-Notation assurance case that
+  record. Its anchor serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the demonstrated clamp it rests on is <a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><i>A Certified Control-Barrier Safety Filter</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a>; the
+  maturity-gated authority principle is <a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html"><i>Maturity-Gated Actuation Authority</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a>; the AI and real-time-control foundation is <a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html"><i>AI and Quantum Computing for Fusion</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a>; the proposals the
+  clamp projects may come from the model-predictive controller (<a href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><i>Model-Predictive Burn Control Inside a Certified Safe Envelope</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546908" title="DOI">DOI</a>); the conformal grounding and abstention machinery
+  is <a href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html"><i>Calibrated Uncertainty, Conformal Prediction and Abstention</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546914" title="DOI">DOI</a>; the zero-trust runtime-assurance and signed-ledger layer beneath the AI is <a href="../KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html"><i>Runtime Assurance with Signed-Ledger Provenance</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546915" title="DOI">DOI</a>; the out-of-distribution
+  gate is <a href="../KFE-086-out-of-distribution-detection-and-epistemic-gating-for-/out-of-distribution-detection-and-epistemic-gating-for.html"><i>Out-of-Distribution Detection and Epistemic Gating</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546916" title="DOI">DOI</a>; the safe-reinforcement result that confines learned improvement to the safe set is <a href="../KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.html"><i>Safe Reinforcement Learning from Operator Feedback for Fusion Control</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546920" title="DOI">DOI</a>; the
+  do-calculus root-cause analysis is <a href="../KFE-089-causal-intervention-models-for-regulator-facing-plasma-/causal-intervention-models-for-regulator-facing-plasma-control.html"><i>Causal Intervention Models for Regulator-Facing Plasma Control</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546921" title="DOI">DOI</a>; and the prognostics companion the engineering copilot hands remaining-life to
+  is <a href="../KFE-092-centrepost-prognostics-and-rul-control/prognostics-and-remaining-useful-life-estimation-for-the.html"><i>Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546927" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A13 · the certified control-barrier clamp (the demonstrated invariant)</span>
+  <span class="gatechip">SH-082 / SH-083 · plasma and engineering copilots</span>
+  <span class="gatechip">SH-197 / SH-198 / SH-199 · operations copilot and retrieval index</span>
+  <span class="gatechip">SH-086 · cross-copilot orchestrator</span>
+  <span class="gatechip">SH-063 · hash-chained digital operator logbook</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The
+    certified clamp is a control-analysis CBF-QP solver that builds the reduced state-space plant, synthesises the barrier
+    h = &#946;<sub>max</sub> &#8722; &#946;<sub>N</sub>, and solves the control-barrier quadratic program over the
+    100-trajectory, 100-step Monte-Carlo ensemble; the scalar projection has a closed form and the per-step cost is O(1).
+    The grounded copilots are a retrieval-augmented generation pipeline with a hard verification gate and a conformal
+    abstention wrapper, with a do-calculus root-cause ranker and a Shapley attribution for the engineering copilot. The
+    operator logbook is an append-only hash chain with a Merkle commitment. The copilots are grounded to the Kronos
+    reference-code stack that the predictive digital twin mirrors (CGYRO for gyrokinetic transport, a FreeGS-family solver
+    for free-boundary equilibria, OpenMC with DAGMC for CAD-faithful neutronics), whose frozen outputs they retrieve and
+    cite rather than re-run online. The heavy training and analysis solves ran on a GPU high-performance-computing
+    campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">control-analysis CBF-QP solver</span>
+    <span class="codechip">retrieval-augmented generation + hard verification gate</span>
+    <span class="codechip">conformal abstention wrapper</span>
+    <span class="codechip">do-calculus root-cause ranker + Shapley</span>
+    <span class="codechip">append-only hash chain + Merkle</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546928">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546928">10.5281/zenodo.24546928</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-093_package/</code>: the frozen public anchors, the clamp summary, the normalised-beta ladder, the CBF-QP
+    authority band, the copilot read-and-write contracts, the runtime authority modes and the acceptance-criteria roster as
+    data, the figure scripts, a reproduce notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen anchors, each carrying its serial, verified against the
+    public canon freeze before publication. The load-bearing anchor is the certified clamp (KX-L1-A13): a control-analysis
+    CBF-QP solver builds the reduced state-space plant, synthesises the barrier and solves the quadratic program over a
+    100-trajectory, 100-step explicit-Euler Monte-Carlo ensemble, giving 0 of 100 violations, a peak &#946;<sub>N</sub> of
+    3.500 at the bound, a minimum barrier value +0.000, and a control multiplier confined to [1.061, 1.250] without
+    reaching the 0.5 floor, against a greedy loop at 4.200 and 50 of 100. The policy-agnostic no-bypass theorem propagates
+    that bound to any advisory policy; the grounded copilots are a retrieval-augmented generation pipeline with a hard
+    verification gate and a conformal abstention wrapper (coverage at least 1&#8722;&#945;), the engineering copilot adds a
+    do-calculus root-cause ranker with Shapley attribution, and the operator logbook is an append-only hash chain with a
+    Merkle commitment. Reproducibility is enforced by a fixed seed (20260726) and a convergent integrator. The clamp
+    demonstration and the copilot training ran on a GPU high-performance-computing campaign, with no hardware model or
+    vendor named and no economic quantity anywhere in the campaign; the fast protective loop and the orchestrator run on
+    the in-house digital-twin node. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-093_package/KFE-093_PROVENANCE.md</code> and <code>KFE-093_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546928">10.5281/zenodo.24546928</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_86_2026,
+  author    = {Ford, P. I.},
+  title     = {{The Human-Machine Layer for Autonomous Fusion Operation:
+               Natural-Language-Supervised Control, Autonomous Root-Cause
+               Analysis and a Digital Operator Logbook}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546928},
+  url       = {https://doi.org/10.5281/zenodo.24546928},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - The Human-Machine Layer for Autonomous Fusion Operation: Natural-
+      Language-Supervised Control, Autonomous Root-Cause Analysis and a
+      Digital Operator Logbook
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546928
+UR  - https://doi.org/10.5281/zenodo.24546928
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "The Human-Machine Layer for Autonomous Fusion Operation: Natural-
+  Language-Supervised Control, Autonomous Root-Cause Analysis and a Digital
+  Operator Logbook"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546928"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>P. I. Ford. <i>Model-Predictive Burn Control Inside a Certified Safe Envelope: A Reference-Governor MPC Bounded by a Control-Barrier-Function Safety Clamp.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546908">10.5281/zenodo.24546908</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546915">10.5281/zenodo.24546915</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Safe Reinforcement Learning from Operator Feedback for Fusion Control: Imitation and Policy Exploration Confined to a Control-Barrier-Certified Safe Set.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546920">10.5281/zenodo.24546920</a>.</li>
+  <li>P. I. Ford. <i>Causal Intervention Models for Regulator-Facing Plasma Control: Do-Calculus Prediction and Per-Decision Explainability in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546921">10.5281/zenodo.24546921</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost: A Dual-Channel Fluence-Driven Framework Scheduling Cartridge Replacement in a Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546927">10.5281/zenodo.24546927</a>.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle and P. Tabuada. Control barrier function based quadratic programs for safety critical systems. <i>IEEE Trans. Autom. Control</i> <b>62</b>(8) 3861 (2017). DOI <a href="https://doi.org/10.1109/TAC.2016.2638961">10.1109/TAC.2016.2638961</a>.</li>
+  <li>A. D. Ames et al. Control barrier functions: theory and applications. <i>18th European Control Conference (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>F. Blanchini. Set invariance in control. <i>Automatica</i> <b>35</b>(11) 1747 (1999). DOI <a href="https://doi.org/10.1016/S0005-1098(99)00113-2">10.1016/S0005-1098(99)00113-2</a>.</li>
+  <li>D. Q. Mayne, J. B. Rawlings, C. V. Rao and P. O. M. Scokaert. Constrained model predictive control: stability and optimality. <i>Automatica</i> <b>36</b>(6) 789 (2000). DOI <a href="https://doi.org/10.1016/S0005-1098(99)00214-9">10.1016/S0005-1098(99)00214-9</a>.</li>
+  <li>B. Stellato, G. Banjac, P. Goulart, A. Bemporad and S. Boyd. OSQP: an operator splitting solver for quadratic programs. <i>Math. Program. Comput.</i> <b>12</b>(4) 637 (2020). DOI <a href="https://doi.org/10.1007/s12532-020-00179-2">10.1007/s12532-020-00179-2</a>.</li>
+  <li>L. Sha. Using simplicity to control complexity. <i>IEEE Software</i> <b>18</b>(4) 20 (2001). DOI <a href="https://doi.org/10.1109/52.936213">10.1109/52.936213</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Seo et al. Avoiding fusion plasma tearing instability with deep reinforcement learning. <i>Nature</i> <b>626</b> 746 (2024). DOI <a href="https://doi.org/10.1038/s41586-024-07024-9">10.1038/s41586-024-07024-9</a>.</li>
+  <li>J. Kates-Harbeck, A. Svyatkovskiy and W. Tang. Predicting disruptive instabilities in controlled fusion plasmas through deep learning. <i>Nature</i> <b>568</b> 526 (2019). DOI <a href="https://doi.org/10.1038/s41586-019-1116-4">10.1038/s41586-019-1116-4</a>.</li>
+  <li>P. C. de Vries et al. Survey of disruption causes at JET. <i>Nucl. Fusion</i> <b>51</b> 053018 (2011). DOI <a href="https://doi.org/10.1088/0029-5515/51/5/053018">10.1088/0029-5515/51/5/053018</a>.</li>
+  <li>A. Vaswani et al. Attention is all you need. <i>NeurIPS</i> <b>30</b> (2017). arXiv:1706.03762.</li>
+  <li>T. B. Brown et al. Language models are few-shot learners. <i>NeurIPS</i> <b>33</b> 1877 (2020). arXiv:2005.14165.</li>
+  <li>P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. <i>NeurIPS</i> <b>33</b> 9459 (2020). arXiv:2005.11401.</li>
+  <li>L. Ouyang et al. Training language models to follow instructions with human feedback. <i>NeurIPS</i> <b>35</b> 27730 (2022). arXiv:2203.02155.</li>
+  <li>Z. Ji et al. Survey of hallucination in natural language generation. <i>ACM Comput. Surv.</i> <b>55</b>(12) 1 (2023). DOI <a href="https://doi.org/10.1145/3571730">10.1145/3571730</a>.</li>
+  <li>A. N. Angelopoulos and S. Bates. Conformal prediction: a gentle introduction. <i>Found. Trends Mach. Learn.</i> <b>16</b>(4) 494 (2023). DOI <a href="https://doi.org/10.1561/2200000101">10.1561/2200000101</a>.</li>
+  <li>J. Pearl. Causal diagrams for empirical research. <i>Biometrika</i> <b>82</b>(4) 669 (1995). DOI <a href="https://doi.org/10.1093/biomet/82.4.669">10.1093/biomet/82.4.669</a>.</li>
+  <li>S. M. Lundberg and S.-I. Lee. A unified approach to interpreting model predictions. <i>NeurIPS</i> <b>30</b> (2017). arXiv:1705.07874.</li>
+  <li>S. Haber and W. S. Stornetta. How to time-stamp a digital document. <i>J. Cryptol.</i> <b>3</b> 99 (1991). DOI <a href="https://doi.org/10.1007/BF00196791">10.1007/BF00196791</a>.</li>
+  <li>R. C. Merkle. A digital signature based on a conventional encryption function. <i>Advances in Cryptology, CRYPTO '87, LNCS</i> <b>293</b> 369 (1988). DOI <a href="https://doi.org/10.1007/3-540-48184-2_32">10.1007/3-540-48184-2_32</a>.</li>
+  <li>T. Kelly and R. Weaver. The goal structuring notation, a safety argument notation. <i>Proc. DSN Workshop on Assurance Cases</i> (2004).</li>
+  <li>L. Bainbridge. Ironies of automation. <i>Automatica</i> <b>19</b>(6) 775 (1983). DOI <a href="https://doi.org/10.1016/0005-1098(83)90046-8">10.1016/0005-1098(83)90046-8</a>.</li>
+  <li>R. Parasuraman, T. B. Sheridan and C. D. Wickens. A model for types and levels of human interaction with automation. <i>IEEE Trans. Syst. Man Cybern. A</i> <b>30</b>(3) 286 (2000). DOI <a href="https://doi.org/10.1109/3468.844354">10.1109/3468.844354</a>.</li>
+  <li>M. G. Kapteyn, J. V. R. Pretorius and K. E. Willcox. A probabilistic graphical model foundation for enabling predictive digital twins at scale. <i>Nat. Comput. Sci.</i> <b>1</b> 337 (2021). DOI <a href="https://doi.org/10.1038/s43588-021-00069-0">10.1038/s43588-021-00069-0</a>.</li>
+  <li>D. Humphreys et al. Novel aspects of plasma control in ITER. <i>Phys. Plasmas</i> <b>22</b> 021806 (2015). DOI <a href="https://doi.org/10.1063/1.4907901">10.1063/1.4907901</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546928">10.5281/zenodo.24546928</a></li>
+    <li><b>PDF:</b> <a href="the-human-machine-layer-for-autonomous-fusion-operation-natural.pdf">the-human-machine-layer-for-autonomous-fusion-operation-natural.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-093_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-093_package/KFE-093_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-093_package/scripts/KFE-093_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: The demonstrated certified clamp (KX-L1-A13): the unclamped greedy loop </td><td><code>KFE-093_clamp.csv</code></td><td><code>KFE-093_make_figures.py</code></td></tr>
+<tr><td>fig2: The normalised-beta headroom defended by the certified clamp: the design</td><td><code>KFE-093_ladder.csv</code></td><td><code>KFE-093_make_figures.py</code></td></tr>
+<tr><td>Figure 8: The minimally-invasive CBF-QP filter. (KX-L1-A13, derived.) As the barrier value</td><td><code>KFE-093_cbfqp.csv</code></td><td><code>KFE-093_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><div class="t">A Certified Control-Barrier Safety Filter for Fusion Control</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html"><div class="t">Runtime Assurance with Signed-Ledger Provenance</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-089-causal-intervention-models-for-regulator-facing-plasma-/causal-intervention-models-for-regulator-facing-plasma-control.html"><div class="t">Causal-Intervention Models for Regulator-Facing Plasma Control</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546928</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.86</dd>
+    <dt>Title</dt><dd>The Human-Machine Layer for Autonomous Fusion Operation</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546928</b> · supersedes 10.5281/zenodo.22645909</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-093_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). The Human-Machine Layer for Autonomous Fusion Operation. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546928</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable acceptance roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

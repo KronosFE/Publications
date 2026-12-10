@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="a8b8ec290324bb09">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and Quantum Computing for Fusion, Kronos Fusion Energy</title>
+<meta name="description" content="The umbrella account of the Kronos computational and control program: physics-informed machine learning deployable now inside a certified safety clamp, quantum sensing as a near-term diagnostic, and a resource-honest quantum-computation frontier. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI and Quantum Computing for Fusion, Kronos Fusion Energy">
+<meta property="og:description" content="Physics-informed machine learning deployable now inside a certified safety clamp (0 safe-set escapes over 100 trajectories), quantum sensing as a near-term diagnostic, and a resource-honest quantum frontier with its negatives kept in the record.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-007-ai-quantum-control/KFE-007_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-007-ai-quantum-control/KFE-007_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546750">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Physics-informed machine learning; Control barrier functions; Real-time plasma control; Digital twin; Quantum sensing; Quantum computing resource estimation; Fault-tolerant quantum computation">
+<meta name="dc.subject" content="Quantum physics">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546750",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+/* figure labels are scoped under .svgfig so the shared .lbl/.val utility
+   classes (uppercase panel labels) cannot bleed into SVG text. */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .track{fill:var(--line);opacity:.5}
+.svgfig .bar-clamp{fill:#1e3a6a}
+.svgfig .bar-escape{fill:var(--plasma)}
+.svgfig .bar-met{fill:#1e3a6a}
+.svgfig .bar-near{fill:var(--plasma)}
+.svgfig .bar-frontier{fill:#1e3a6a}
+.svgfig .tier1{fill:none;stroke:#2f7a44;stroke-width:3}
+.svgfig .tier2{fill:none;stroke:var(--kfe-gold);stroke-width:3}
+.svgfig .tier3{fill:none;stroke:var(--plasma);stroke-width:3}
+.svgfig .diode{stroke:var(--plasma);stroke-width:2;fill:none}
+.svgfig .flow{stroke:var(--kfe-gold);stroke-width:2;fill:none}
+.svgfig .loop{fill:none;stroke:#1e3a6a;stroke-width:2.4}
+.svgfig .card{fill:var(--panel)}
+.svgfig .target{stroke:var(--kfe-gold);stroke-width:1.5;stroke-dasharray:4 3}
+.barg{cursor:help}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h3m5 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h4m4 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m9 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m3 0h1m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h4m2 0h1m3 0h1m-21 1h1m2 0h6m2 0h2m2 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-27 1h1m6 0h1m2 0h1m2 0h3m1 0h2m2 0h2m1 0h2m-28 1h2m4 0h2m1 0h1m4 0h3m1 0h1m3 0h2m2 0h1m-26 1h3m7 0h2m4 0h2m1 0h2m3 0h1m2 0h1m-27 1h1m3 0h1m1 0h1m4 0h3m3 0h1m2 0h2m4 0h1m-29 1h1m1 0h1m1 0h1m2 0h2m3 0h4m2 0h1m1 0h3m1 0h5m-29 1h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m-28 1h2m2 0h1m8 0h1m4 0h1m6 0h1m1 0h1m-29 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h2m2 0h1m1 0h1m-26 1h1m1 0h3m8 0h1m1 0h2m1 0h2m4 0h1m1 0h2m-28 1h2m1 0h2m1 0h1m1 0h3m4 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h2m1 0h2m4 0h2m3 0h2m2 0h6m1 0h2m-27 1h4m2 0h1m1 0h2m1 0h5m1 0h1m1 0h9m-20 1h3m3 0h7m3 0h2m-26 1h7m1 0h2m1 0h1m2 0h2m3 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h1m2 0h1m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h1m1 0h1m7 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m1 0h2m3 0h1m1 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m3 0h2m3 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h3m2 0h2m5 0h1m1 0h1m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · Computation &amp; control</div>
+  <h1 class="cover-title">AI and Quantum Computing for Fusion</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 1.5</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546750</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · Computation &amp; control</div>
+  <h1 class="title">AI and Quantum Computing for Fusion</h1>
+  <p class="claim">The umbrella account of the Kronos computational and control program, with its three
+    technology-readiness tiers held strictly apart. <em>Physics-informed machine learning is deployable now,
+    inside the control loop, because a certified safety projection clamps its output; quantum sensing is a
+    near-term diagnostic that sharpens the state estimate; and quantum computation is, for fusion, an offline
+    calibration tier with no resource crossover this decade.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · Computation &amp; control</span>
+    <span class="badge cross">Certified control</span>
+    <span class="badge cross">Resource-honest quantum</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 1.5</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546750</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645702</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="The three readiness tiers held apart: Tier 1 physics-informed AI runs inside the control loop clamped by a certified safety projection, Tier 2 quantum sensing sharpens the state estimate the loop consumes, and Tier 3 quantum computation sits offline across a data diode and never reaches an actuator.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">ONE PROGRAM, THREE TIERS, HELD APART</text>
+
+        <!-- Tier 1 lane: in the control loop -->
+        <g transform="translate(20,46)">
+          <rect x="0" y="0" width="470" height="92" rx="12" class="card" stroke="#c9d2e0"/>
+          <rect x="0" y="0" width="5" height="92" rx="2.5" fill="#2f7a44"/>
+          <text x="18" y="26" class="val" font-size="13">Tier 1 · Physics-informed AI</text>
+          <text x="18" y="45" class="lbl" font-size="11">In the control loop. Deployable now, because clamped.</text>
+          <!-- mini loop: sense -> model -> MPC -> clamp -> actuate -->
+          <g transform="translate(16,54)" font-size="9.5">
+            <rect x="0" y="0" width="70" height="26" rx="6" fill="var(--bg)" stroke="#c9d2e0"/><text x="35" y="16" text-anchor="middle" class="lbl">sense</text>
+            <rect x="92" y="0" width="70" height="26" rx="6" fill="var(--bg)" stroke="#c9d2e0"/><text x="127" y="16" text-anchor="middle" class="lbl">surrogate</text>
+            <rect x="184" y="0" width="70" height="26" rx="6" fill="var(--bg)" stroke="#c9d2e0"/><text x="219" y="16" text-anchor="middle" class="lbl">MPC</text>
+            <rect x="276" y="0" width="86" height="26" rx="6" fill="#eef5ef" stroke="#2f7a44"/><text x="319" y="16" text-anchor="middle" class="val" font-size="9.5" fill="#2f7a44">CBF clamp</text>
+            <rect x="384" y="0" width="70" height="26" rx="6" fill="var(--bg)" stroke="#c9d2e0"/><text x="419" y="16" text-anchor="middle" class="lbl">actuate</text>
+            <path class="loop" d="M70 13 H92 M162 13 H184 M254 13 H276 M362 13 H384"/>
+          </g>
+        </g>
+
+        <!-- Tier 2 lane: sharpens the estimate -->
+        <g transform="translate(20,150)">
+          <rect x="0" y="0" width="470" height="54" rx="12" class="card" stroke="#c9d2e0"/>
+          <rect x="0" y="0" width="5" height="54" rx="2.5" fill="var(--kfe-gold)"/>
+          <text x="18" y="24" class="val" font-size="13">Tier 2 · Quantum sensing</text>
+          <text x="18" y="42" class="lbl" font-size="11">Near-term. Sharpens the state estimate the loop consumes.</text>
+        </g>
+        <path class="flow" d="M250 150 V138" marker-end=""/>
+        <text x="258" y="146" class="lbl" font-size="9.5" fill="var(--kfe-gold)">feeds the estimate ↑</text>
+
+        <!-- Tier 3 lane: offline, across the data diode -->
+        <g transform="translate(20,216)">
+          <rect x="0" y="0" width="470" height="60" rx="12" class="card" stroke="#c9d2e0"/>
+          <rect x="0" y="0" width="5" height="60" rx="2.5" fill="var(--plasma)"/>
+          <text x="18" y="24" class="val" font-size="13">Tier 3 · Quantum computation</text>
+          <text x="18" y="42" class="lbl" font-size="11">Offline calibration. No resource crossover this decade.</text>
+          <text x="18" y="55" class="lbl" font-size="10" fill="var(--plasma)">negatives kept in the record, not reframed</text>
+        </g>
+
+        <!-- data diode barrier -->
+        <line x1="512" y1="40" x2="512" y2="284" class="diode" stroke-dasharray="5 4"/>
+        <text x="520" y="150" class="lbl" font-size="10" fill="var(--plasma)" transform="rotate(90 520 150)" text-anchor="middle">DATA DIODE · one-way</text>
+
+        <!-- right: the certified actuator + the headline guarantee -->
+        <g transform="translate(560,70)">
+          <rect x="0" y="0" width="282" height="160" rx="12" fill="#1e3a6a"/>
+          <text x="141" y="34" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">The certified clamp</text>
+          <text x="141" y="58" text-anchor="middle" fill="var(--kfe-lightgold)" font-size="12">forward invariance, proven</text>
+          <line x1="28" y1="74" x2="254" y2="74" stroke="#2b4066"/>
+          <text x="141" y="100" text-anchor="middle" fill="#fff" font-weight="700" font-size="22">0 safe-set escapes</text>
+          <text x="141" y="120" text-anchor="middle" fill="#cfe0f7" font-size="11">over 100 clamped trajectories (50 unclamped)</text>
+          <text x="141" y="142" text-anchor="middle" fill="#cfe0f7" font-size="11">3000 / 3000 injected faults caught</text>
+        </g>
+        <text x="701" y="250" class="lbl" font-size="10.5" text-anchor="middle">Only certified Tier-1 output reaches an actuator.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The Kronos computational program is held in three
+    technology-readiness tiers that are kept physically and logically apart. Tier 1, physics-informed machine
+    learning, runs inside the real-time control loop and is admitted to authority only because a certified
+    control-barrier safety projection deterministically clamps its output. Tier 2, quantum sensing, sharpens
+    the state estimate the loop consumes. Tier 3, quantum computation, sits offline across a one-way data
+    diode and never reaches an actuator. The separation is the architecture.
+    <span class="chart-note">Alt text: three stacked tier lanes on the left with a control loop in Tier 1, a data-diode line, and a certified-clamp panel on the right reading zero safe-set escapes.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion power plant has to be run by software across an enormous
+    span of timescales, from microsecond magnet protection to month-long fuel handling, and every automatic
+    action it takes must be bounded, auditable, and repeatable. This paper is the umbrella account of how
+    Kronos does that, and its first job is to separate what is ready now from what is a decade away.
+    <strong>Machine learning is ready now</strong>, as long as a certified safety layer sits between the
+    learned model and the machine and refuses any command that would cross a physical limit. <strong>Quantum
+    sensors</strong> are a near-term upgrade to the plant's diagnostics. <strong>Quantum computers</strong>
+    are, for fusion, an offline tool for the next decade, and where they do not yet help, the paper says so
+    plainly and keeps the measured negatives in the record. Every headline number here is a frozen anchor that
+    was independently re-run.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Breeder plasma gain, Q</td><td><b>3.076</b> <span style="color:var(--muted)">at P<sub>fus</sub> 85.04 MW</span></td><td>BR-L1-A1</td></tr>
+      <tr><td>Breeder plasma current, I<sub>p</sub></td><td><b>9.66 MA</b> <span style="color:var(--muted)">(no central solenoid)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>On-axis field / centrepost peak</td><td><b>8.0 T</b> / 16.84 T</td><td>BR-L1-A12</td></tr>
+      <tr><td>Triangularity / elongation, δ / κ</td><td><b>−0.30</b> / 2.0</td><td>BR-L1-A7</td></tr>
+      <tr><td>Breeder major radius / aspect ratio</td><td><b>1.20 m</b> / A 2.5</td><td>22021</td></tr>
+      <tr><td>Advanced-blanket breeding ratio, TBR</td><td><b>1.42</b></td><td>BR-L2-A7</td></tr>
+      <tr><td>Burner engineering gain, Q<sub>E</sub></td><td><b>1.318</b></td><td>BU-OUT-1</td></tr>
+      <tr><td>Burner plug peak field</td><td><b>26.49 T</b></td><td>BU-L1-A3</td></tr>
+      <tr><td>Burner neutron fraction, f<sub>n</sub></td><td><b>5.44 %</b></td><td>BU-L1-A5</td></tr>
+      <tr><td>Plug-density ratio / DEC efficiency</td><td><b>≈16</b> / η<sub>DEC</sub> 0.49</td><td>BU-L2-A4</td></tr>
+    </tbody>
+  </table>
+  <p class="note">These are the frozen design anchors both machines are held to; every surrogate, controller,
+    and quantum estimate in this record is verified against them. The two magnets, the breeder centrepost at
+    16.84 T and the burner plug at 26.49 T, are modelled as the distinct devices they are. Values are verified
+    against the public canon freeze before publication; v2 holds them exactly and is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Fusion is a control problem</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Three readiness tiers, held apart</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>The autonomous control architecture</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The certified safety clamp</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Learned surrogates and calibrated uncertainty</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Quantum sensing: the near-term tier</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The resource-honest quantum frontier</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Verification and the de-risking method</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Readiness, roadmap, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#ts-cap">Ten orders of magnitude of control</a></li>
+  <li><span class="fn">Figure 2</span><a href="#arch-cap">The eight-layer control stack and the four coupled twins</a></li>
+  <li><span class="fn">Figure 3</span><a href="#safeset-cap">The safe set and the minimum-norm safety projection</a></li>
+  <li><span class="fn">Figure 4</span><a href="#clamp-cap">The certified clamp eliminates safe-set escapes</a></li>
+  <li><span class="fn">Figure 5</span><a href="#lat-cap">The enforcement latency ladder</a></li>
+  <li><span class="fn">Figure 6</span><a href="#tier1-cap">The Tier-1 surrogates clear their bars</a></li>
+  <li><span class="fn">Figure 7</span><a href="#qf-cap">Fused quench-precursor detection</a></li>
+  <li><span class="fn">Figure 8</span><a href="#nv-cap">Quantum-sensing sensitivity</a></li>
+  <li><span class="fn">Figure 9</span><a href="#q-cap">The resource-honest quantum frontier</a></li>
+  <li><span class="fn">Figure 10</span><a href="#vv-cap">The verification-first assurance stack</a></li>
+  <li><span class="fn">Figure 11</span><a href="#rdy-cap">Current maturity by subsystem</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline capability with its frozen metric and status. <b>Met</b> = the
+  result clears a pre-registered acceptance bar on the reproduced physics. <b>Near-term</b> = a real but not
+  yet load-bearing capability with a dated horizon. <b>Honest finding</b> = a measured result, including a
+  measured negative, kept in the record rather than reframed.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Certified safety clamp (CBF projection)
+      <small>Model-predictive control inside a control-barrier safety projection with proven forward invariance; 0 safe-set escapes over 100 trajectories against 50 unclamped, companion 0 of 5000 over three barriers</small></div>
+    <div class="band"><span class="val">0 / 100 escapes</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Latency-split enforcement and fault injection
+      <small>Hardware look-up-table floor acts in 0.055 µs beneath a ~42 µs software tier; a fault-injection campaign catches 3000 of 3000 injected unsafe actions with 0 escapes across 150,000 steps</small></div>
+    <div class="band"><span class="val">0.055 µs · 3000/3000</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Physics-informed equilibrium surrogate (PINN)
+      <small>Negative-triangularity Grad–Shafranov reconstruction against a free-boundary solver, acceptance target 1% RMS; 0.87 ms inference at 2877× speed-up</small></div>
+    <div class="band"><span class="val">0.139 % RMS · 2877×</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Differentiable flux / transport surrogate
+      <small>Reproduces the integrated-transport gain, acceptance target R² ≥ 0.99; recovers the frozen anchor Q = 3.076 as 2.998</small></div>
+    <div class="band"><span class="val">R² 0.998</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Graph-network state reconstruction
+      <small>Fuses degraded and dropped diagnostics into a robust state estimate; area under the receiver-operating characteristic on the synthetic anomaly set</small></div>
+    <div class="band"><span class="val">AUC 0.980</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Fused magnet quench-precursor detector
+      <small>Strain-rate and magnetization fused; 47.2 ms warning against 2.6 ms for the raw signal, dominating each single channel (magnetization 0.976, strain 0.921)</small></div>
+    <div class="band"><span class="val">AUROC 0.992</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Quantum sensing (NV-diamond magnetometry)
+      <small>At or near the shot-noise floor, 0.189 pT·Hz<sup>−½</sup> at 125 kHz; a near-term diagnostic enhancement, not a loop replacement</small></div>
+    <div class="band"><span class="val">0.189 pT·Hz<sup>−½</sup></span><span class="pill req">Near-term</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Quantum computation, resource-honest
+      <small>Linear-kinetic operator at 11–19 logical qubits (early fault-tolerant, ~2029±2); exact-alloy ground state at ~238 logical qubits; measured QML negative (AUC 0.817→0.691) and a QAOA negative, kept in the record</small></div>
+    <div class="band"><span class="val">no crossover this decade</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Fusion is a control problem</h2>
+<p class="lead">A nuclear-regulated fusion generator must be controlled across roughly ten orders of magnitude
+  in time, from microsecond magnet protection to month-scale fuel handling, and every automated actuation it
+  makes must be bounded, auditable, and reproducible. The computational program described here is built to
+  that standard: not to be clever, but to be <strong>certifiable</strong>.</p>
+<figure aria-labelledby="ts-cap"><div class="figwrap"><svg class="svgfig" viewBox="0 0 760 232" role="img" aria-label="a logarithmic time axis from microseconds to months with coloured markers for magnet, plasma, thermal and fuel phenomena"><g font-family="Verdana,Arial,sans-serif">
+<text x="20" y="26" class="val" font-size="13">Ten orders of magnitude of control</text>
+<text x="20" y="44" class="lbl">Characteristic time (seconds) of each phenomenon the plant regulates · logarithmic, µs to months</text>
+<!-- logarithmic time axis 1e-8..1e8 s : x = 44 + 43.25·(exponent + 8) -->
+<line x1="44" y1="178" x2="736" y2="178" class="ax"/>
+<!-- minor decade ticks (odd exponents) -->
+<line x1="87.25" y1="178" x2="87.25" y2="182" class="ax"/><line x1="173.75" y1="178" x2="173.75" y2="182" class="ax"/><line x1="260.25" y1="178" x2="260.25" y2="182" class="ax"/><line x1="346.75" y1="178" x2="346.75" y2="182" class="ax"/><line x1="433.25" y1="178" x2="433.25" y2="182" class="ax"/><line x1="519.75" y1="178" x2="519.75" y2="182" class="ax"/><line x1="606.25" y1="178" x2="606.25" y2="182" class="ax"/><line x1="692.75" y1="178" x2="692.75" y2="182" class="ax"/>
+<!-- labelled decade ticks (even exponents) -->
+<line x1="44" y1="178" x2="44" y2="184" class="ax"/><line x1="130.5" y1="178" x2="130.5" y2="184" class="ax"/><line x1="217" y1="178" x2="217" y2="184" class="ax"/><line x1="303.5" y1="178" x2="303.5" y2="184" class="ax"/><line x1="390" y1="178" x2="390" y2="184" class="ax"/><line x1="476.5" y1="178" x2="476.5" y2="184" class="ax"/><line x1="563" y1="178" x2="563" y2="184" class="ax"/><line x1="649.5" y1="178" x2="649.5" y2="184" class="ax"/><line x1="736" y1="178" x2="736" y2="184" class="ax"/>
+<g class="lbl" text-anchor="middle"><text x="44" y="195">10⁻⁸</text><text x="130.5" y="195">10⁻⁶</text><text x="217" y="195">10⁻⁴</text><text x="303.5" y="195">10⁻²</text><text x="390" y="195">10⁰</text><text x="476.5" y="195">10²</text><text x="563" y="195">10⁴</text><text x="649.5" y="195">10⁶</text><text x="736" y="195">10⁸</text></g>
+<!-- magnet loop (navy) -->
+<g><line x1="65" y1="129.5" x2="65" y2="178" stroke="#1e3a6a" stroke-width="1.6"/><rect x="59.5" y="118.5" width="11" height="11" rx="2.5" class="bar-met" stroke="var(--line)" stroke-width="0.75"/><text x="75" y="128" class="lbl" font-size="11">magnet dump</text></g>
+<g><line x1="144" y1="155.5" x2="144" y2="178" stroke="#1e3a6a" stroke-width="1.6"/><rect x="138.5" y="144.5" width="11" height="11" rx="2.5" class="bar-met" stroke="var(--line)" stroke-width="0.75"/><text x="154" y="154" class="lbl" font-size="11">NV quench shot</text></g>
+<g><line x1="281" y1="77.5" x2="281" y2="178" stroke="#1e3a6a" stroke-width="1.6"/><rect x="275.5" y="66.5" width="11" height="11" rx="2.5" class="bar-met" stroke="var(--line)" stroke-width="0.75"/><text x="291" y="76" class="lbl" font-size="11">normal-zone propagation</text></g>
+<!-- plasma loop (pink) -->
+<g><line x1="304" y1="103.5" x2="304" y2="178" stroke="var(--plasma)" stroke-width="1.6"/><rect x="298.5" y="92.5" width="11" height="11" rx="2.5" class="bar-escape" stroke="var(--line)" stroke-width="0.75"/><text x="314" y="102" class="lbl" font-size="11">vertical displacement</text></g>
+<g><line x1="324" y1="129.5" x2="324" y2="178" stroke="var(--plasma)" stroke-width="1.6"/><rect x="318.5" y="118.5" width="11" height="11" rx="2.5" class="bar-escape" stroke="var(--line)" stroke-width="0.75"/><text x="334" y="128" class="lbl" font-size="11">turbulent transport</text></g>
+<!-- thermal loop (gold) -->
+<g><line x1="411" y1="155.5" x2="411" y2="178" stroke="var(--kfe-gold)" stroke-width="1.6"/><rect x="405.5" y="144.5" width="11" height="11" rx="2.5" fill="var(--kfe-gold)" stroke="var(--line)" stroke-width="0.75"/><text x="421" y="154" class="lbl" font-size="11">thermal transients</text></g>
+<!-- fuel / activation loop (green) -->
+<g><line x1="627" y1="103.5" x2="627" y2="178" stroke="#2f7a44" stroke-width="1.6"/><rect x="621.5" y="92.5" width="11" height="11" rx="2.5" fill="#2f7a44" stroke="var(--line)" stroke-width="0.75"/><text x="617" y="102" class="lbl" font-size="11" text-anchor="end">activation / tritium</text></g>
+<!-- legend: marker colour = owning loop -->
+<g><rect x="44" y="207" width="11" height="11" rx="2.5" class="bar-met" stroke="var(--line)" stroke-width="0.75"/><text x="60" y="216" class="lbl" font-size="11">magnet</text><rect x="121" y="207" width="11" height="11" rx="2.5" class="bar-escape" stroke="var(--line)" stroke-width="0.75"/><text x="137" y="216" class="lbl" font-size="11">plasma</text><rect x="196" y="207" width="11" height="11" rx="2.5" fill="var(--kfe-gold)" stroke="var(--line)" stroke-width="0.75"/><text x="212" y="216" class="lbl" font-size="11">thermal</text><rect x="277" y="207" width="11" height="11" rx="2.5" fill="#2f7a44" stroke="var(--line)" stroke-width="0.75"/><text x="293" y="216" class="lbl" font-size="11">fuel / activation</text></g>
+</g></svg></div>
+<figcaption id="ts-cap"><b>Figure 1. Ten orders of magnitude of control.</b> The phenomena a fusion plant must regulate span from microsecond magnet protection to month-scale activation and tritium handling, each marker coloured by the loop that owns it. The control problem is defined by this span. <span class="chart-note">Alt text: a logarithmic time axis from microseconds to months with coloured markers for magnet, plasma, thermal and fuel phenomena.</span></figcaption></figure>
+
+<p>The design philosophy is verification-first autonomy. A learned model is useful in a reactor only if the
+  consequence of its being wrong is bounded in advance, so the architecture never asks a machine-learning
+  model to be correct. It asks it to be fast and informative, and then it places a certified safety layer
+  between the model and every actuator so that a wrong model cannot produce an unsafe command. This inverts
+  the usual question. Instead of asking how accurate the controller is, the paper asks what the worst a
+  misbehaving controller can do is, and answers it with a proof and a measured stress test. The contribution
+  is a certifiable system and method, not new plasma physics: every headline physical quantity is a frozen
+  anchor carried from the Kronos de-risking register, and the computational results are held to the same
+  evidentiary standard as the physics they serve.</p>
+
+<p>Two machines share the architecture. The breeder is a compact negative-triangularity spherical tokamak
+  (gain Q = 3.076 at 85.04 MW, plasma current 9.66 MA with no central solenoid, centrepost field 16.84 T),
+  and the burner is a D–³He tandem mirror (engineering gain Q<sub>E</sub> = 1.318, plug field 26.49 T). They
+  are different plants with different actuators and different failure modes, and one control architecture
+  spans both by treating the plant model as a parameter rather than a rewrite. The same certified clamp, the
+  same surrogate pipeline, and the same verification method apply to each.</p>
+<div class="canon" aria-label="One architecture, two machines">
+  <div class="lbl">One architecture, two machines</div>
+  <table>
+    <thead><tr><th>&nbsp;</th><th>Breeder (Hyperion)</th><th>Burner (Aegis / MetroVolt)</th></tr></thead>
+    <tbody>
+      <tr><td>Configuration</td><td>Negative-triangularity spherical tokamak</td><td>D&ndash;&sup3;He tandem mirror</td></tr>
+      <tr><td>Gain</td><td>Q = 3.076 at 85.04 MW</td><td>Q<sub>E</sub> = 1.318</td></tr>
+      <tr><td>Signature field</td><td>Centrepost 16.84 T (8.0 T on-axis)</td><td>Plug 26.49 T</td></tr>
+      <tr><td>Shaping / current</td><td>&delta; = &minus;0.30, &kappa; = 2.0, I<sub>p</sub> = 9.66 MA</td><td>Plug-density ratio &asymp;16, &eta;<sub>DEC</sub> 0.49</td></tr>
+      <tr><td>Run by the same architecture</td><td colspan="2">The same certified clamp, surrogate pipeline, and verification method; the plant model is a parameter, not a rewrite.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Two different plants with different actuators and failure modes, run by one control architecture. Values are the frozen public-canon anchors.</p>
+</div>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Three readiness tiers, held apart</h2>
+<p>Machine learning and quantum technologies are routinely invoked for fusion without a clear statement of
+  what is deployable now and what is a decade away. This paper holds three tiers strictly apart and reports
+  each with its evidence and its misses, because the failure modes of the three are utterly different and must
+  not be conflated.</p>
+
+<ul>
+  <li><strong>Tier 1, physics-informed AI, deployable now because it is clamped.</strong> Learned surrogates
+    and an optimization-based controller run in the loop <em>because</em> their error is bounded and
+    deterministically clamped by a certified safety projection. This is the load-bearing contribution.</li>
+  <li><strong>Tier 2, quantum sensing, a near-term diagnostic.</strong> Magnetometry at or near the quantum
+    limit sharpens the state estimate that feeds the loop. It enhances the sensing layer rather than replacing
+    it.</li>
+  <li><strong>Tier 3, quantum computation, an offline calibration tier.</strong> For fusion there is no
+    resource crossover this decade. The record gives dated fault-tolerant resource estimates and reports
+    measured machine-learning and optimization negatives as negatives, rather than reframing them.</li>
+</ul>
+
+<p>The separation is structural, not rhetorical. A Tier-1 surrogate can be wrong, and the certified clamp
+  bounds the consequence; a Tier-2 sensor can degrade, and the model-fusion floor bounds the consequence; a
+  Tier-3 quantum result can be a measured negative, and reporting it as such <em>is</em> the consequence.
+  Collapsing the tiers, treating a quantum-computing promise as a deployable capability or a learned surrogate
+  as a certified controller, is exactly the error a regulated program cannot afford, and the architecture is
+  built to make that error structurally impossible. A Tier-3 result cannot reach an actuator because it sits
+  on the far side of a one-way data diode, and a Tier-1 surrogate cannot command outside its authority because
+  a maturity gate forbids it. The visual abstract above is this separation drawn as the architecture.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> The autonomous control architecture</h2>
+<p>The control stack is organised as eight layers, from the sensing front end through state estimation,
+  surrogate prediction, optimization-based control, and the certified safety projection, down to the hardware
+  enforcement floor that is the last line of defence. Authority flows upward only through the safety
+  projection: no layer above the clamp can command the plant except through it.</p>
+
+<p>Prediction is supplied by four coupled digital twins, one each for the plasma, the magnet, the fuel path,
+  and the balance of plant, run as a <strong>predictive shadow</strong> 50 to 100 ms ahead of the live
+  machine. The shadow is what makes the surrogates useful in real time: the controller acts on where the plant
+  is about to be, not on where it was. The model pipeline runs a graph network for state reconstruction into a
+  physics-informed network for equilibrium into an anomaly detector into the model-predictive controller, and
+  each stage carries calibrated uncertainty so that the controller knows how much to trust its own inputs.</p>
+
+<p>Control authority is maturity-gated. A model is admitted to act on the plant only after it has cleared a
+  pre-registered acceptance contract, and its authority is scoped to the regime in which it was validated. A
+  surrogate that is asked to extrapolate outside its validated envelope loses authority automatically and the
+  controller falls back to a reduced-order model it can always trust. This is what lets an aggressive learned
+  controller and a conservative safety guarantee coexist: the learned part supplies performance, and the gate
+  plus the clamp supply the guarantee.</p>
+
+<figure aria-labelledby="arch-cap"><div class="figwrap"><svg class="svgfig" viewBox="0 0 760 286" role="img" aria-label="An eight-layer vertical control stack with a deterministic safety boundary above the base layer, beside four linked twin cards fed by a predictive-twin node."><g font-family="Verdana,Arial,sans-serif">
+<text x="20" y="24" class="val" font-size="13">The eight-layer control stack and the four coupled twins</text>
+<text x="20" y="42" class="lbl" font-size="11">Eight layers of authority above one bare-metal failsafe, beside the four coupled twins.</text>
+<line x1="374" y1="70" x2="374" y2="278" stroke="var(--line)"/>
+<line x1="58" y1="262" x2="58" y2="86" stroke="var(--kfe-gold)" stroke-width="2"/>
+<polygon points="58,76 53,87 63,87" fill="var(--kfe-gold)"/>
+<text x="42" y="171" transform="rotate(-90 42 171)" text-anchor="middle" class="lbl" font-size="9">authority flows only through the clamp</text>
+<rect x="106" y="74" width="240" height="18" rx="4" class="card" stroke="var(--line)"/>
+<text x="100" y="87" text-anchor="end" class="lbl" font-size="10">L7</text>
+<text x="116" y="87" class="val" font-size="11">Ecosystem</text>
+<rect x="106" y="95" width="240" height="18" rx="4" class="card" stroke="var(--line)"/>
+<text x="100" y="108" text-anchor="end" class="lbl" font-size="10">L6</text>
+<text x="116" y="108" class="val" font-size="11">Operator surfaces</text>
+<rect x="106" y="116" width="240" height="18" rx="4" class="card" stroke="var(--line)"/>
+<text x="100" y="129" text-anchor="end" class="lbl" font-size="10">L5</text>
+<text x="116" y="129" class="val" font-size="11">Applications</text>
+<rect x="106" y="137" width="240" height="18" rx="4" class="card" stroke="var(--line)"/>
+<text x="100" y="150" text-anchor="end" class="lbl" font-size="10">L4</text>
+<text x="116" y="150" class="val" font-size="11">Workflows</text>
+<rect x="106" y="158" width="240" height="18" rx="4" class="card" stroke="var(--line)"/>
+<text x="100" y="171" text-anchor="end" class="lbl" font-size="10">L3</text>
+<text x="116" y="171" class="val" font-size="11">AI models</text>
+<rect x="106" y="179" width="240" height="18" rx="4" class="card" stroke="var(--line)"/>
+<text x="100" y="192" text-anchor="end" class="lbl" font-size="10">L2</text>
+<text x="116" y="192" class="val" font-size="11">Data</text>
+<rect x="106" y="200" width="240" height="18" rx="4" class="card" stroke="var(--line)"/>
+<text x="100" y="213" text-anchor="end" class="lbl" font-size="10">L1</text>
+<text x="116" y="213" class="val" font-size="11">Infrastructure</text>
+<text x="226" y="231" text-anchor="middle" class="val" font-size="9.5">deterministic safety boundary</text>
+<line x1="102" y1="236" x2="350" y2="236" stroke="#1e3a6a" stroke-width="5" stroke-linecap="round"/>
+<rect x="106" y="241" width="240" height="26" rx="6" fill="#1e3a6a"/>
+<text x="100" y="255" text-anchor="end" class="lbl" font-size="10">L0</text>
+<text x="116" y="254" fill="#fff" font-size="11">Foundation</text>
+<text x="116" y="264" fill="#fff" font-size="8.5">bare-metal / FPGA failsafe</text>
+<rect x="468" y="92" width="196" height="34" rx="9" class="card" stroke="var(--kfe-gold)" stroke-width="2"/>
+<text x="566" y="108" text-anchor="middle" class="val" font-size="12">predictive twin</text>
+<text x="566" y="121" text-anchor="middle" class="lbl" font-size="10.5">50-100 ms ahead</text>
+<line x1="566" y1="127" x2="566" y2="163" stroke="var(--kfe-gold)" stroke-width="2"/>
+<polygon points="566,172 561,162 571,162" fill="var(--kfe-gold)"/>
+<rect x="400" y="150" width="150" height="46" rx="9" class="card" stroke="var(--line)"/>
+<text x="475" y="177" text-anchor="middle" class="val" font-size="11">MHD-stability</text>
+<rect x="584" y="150" width="150" height="46" rx="9" class="card" stroke="var(--line)"/>
+<text x="659" y="177" text-anchor="middle" class="val" font-size="11">thermomechanics</text>
+<rect x="400" y="214" width="150" height="46" rx="9" class="card" stroke="var(--line)"/>
+<text x="475" y="241" text-anchor="middle" class="val" font-size="11">neutronics</text>
+<rect x="584" y="214" width="150" height="46" rx="9" class="card" stroke="var(--line)"/>
+<text x="659" y="241" text-anchor="middle" class="val" font-size="11">power-systems</text>
+<line x1="550" y1="173" x2="584" y2="173" stroke="#1e3a6a" stroke-width="2"/>
+<line x1="550" y1="237" x2="584" y2="237" stroke="#1e3a6a" stroke-width="2"/>
+<line x1="475" y1="196" x2="475" y2="214" stroke="#1e3a6a" stroke-width="2"/>
+<line x1="659" y1="196" x2="659" y2="214" stroke="#1e3a6a" stroke-width="2"/>
+</g></svg></div>
+<figcaption id="arch-cap"><b>Figure 2. The eight-layer control stack and the four coupled twins.</b> Authority rises from the L0 bare-metal failsafe through infrastructure, data, AI models, workflows, applications and operator surfaces to the ecosystem layer, and no layer commands the plant except through the deterministic safety boundary. The predictive twin couples the MHD-stability, thermomechanics, neutronics and power-systems models 50 to 100 ms ahead of the machine. <span class="chart-note">Alt text: an eight-layer vertical stack with a safety boundary above the base layer, beside four linked twin cards fed by a predictive-twin node.</span></figcaption></figure>
+<h2 class="sec" id="s4"><span class="n">4</span> The certified safety clamp</h2>
+<p>The load-bearing result is a controller that is provably safe by construction. A receding-horizon
+  model-predictive controller proposes an action each cycle, and that action is passed through a
+  control-barrier-function safety projection before it reaches the plant. The projection is the smallest
+  change to the proposed action that keeps the plant inside a certified safe set, and it is realised as a
+  small quadratic program with a solver-free closed form for the single-constraint case, so it is fast enough
+  to run every cycle. The safe set is the intersection of the operating-envelope barriers: the Greenwald
+  density limit, the Troyon normalized-pressure limit, and the kink safety-factor margin.</p>
+
+<p>Forward invariance is the guarantee, and it is proved analytically: once inside the safe set, the clamped
+  plant provably stays inside it. The guarantee is then demonstrated numerically. Over 100 Monte-Carlo
+  trajectories the clamp admits <strong>0 safe-set escapes against 50 for the unclamped controller</strong>,
+  while holding the peak normalized pressure on its Troyon limit (β<sub>N</sub> held at its limit of 3.5 with
+  slack h<sub>min</sub> = +0.000, actuation staying within its authorised band). A dedicated companion study
+  extends the verification to <strong>5000 trajectories over three simultaneous barriers with 0 escapes</strong>,
+  against 5000 of 5000 for the unclamped case. The clamp does nothing when the proposed action is already
+  safe (it is minimally invasive) and acts only at the boundary, so performance away from the limits is
+  unaffected.</p>
+
+<figure aria-labelledby="safeset-cap"><div class="figwrap">
+<svg class="svgfig" viewBox="0 0 760 290" role="img" id="figsafeset" aria-label="A 2-D schematic of a shaded safe-set region bounded by three limit lines, with a proposed unsafe action projected to the nearest point on the boundary.">
+<g font-family="Verdana,Arial,sans-serif">
+<text x="20" y="26" class="val" font-size="13">The minimum-norm projection returns the nearest action inside the safe set</text>
+<text x="20" y="44" class="lbl">Certified safe set C = intersection of the Greenwald, Troyon and kink limits (2-D schematic)</text>
+<!-- safe set C: the intersection of the three limits (light-navy fill) -->
+<polygon points="175,180 470,95 470,265" fill="#1e3a6a" fill-opacity="0.12"/>
+<!-- three straight constraint lines; their intersection is C -->
+<line x1="140" y1="190.1" x2="470" y2="95" stroke="#1e3a6a" stroke-width="1.6"/>
+<line x1="140" y1="169.9" x2="470" y2="265" stroke="#1e3a6a" stroke-width="1.6"/>
+<line x1="470" y1="80" x2="470" y2="272" stroke="#1e3a6a" stroke-width="1.6"/>
+<!-- limit-line labels (on the panel background -> adaptive ink) -->
+<text x="285" y="113" text-anchor="middle" class="lbl">Troyon pressure limit</text>
+<text x="285" y="127" text-anchor="middle" class="lbl">(beta_N &#8804; 3.5)</text>
+<text x="478" y="110" text-anchor="start" class="lbl">Greenwald density limit</text>
+<text x="300" y="246" text-anchor="middle" class="lbl">kink q-margin</text>
+<!-- region label (sits on the light fill -> navy ink) -->
+<text x="375" y="158" text-anchor="middle" class="val" font-size="12" fill="#1e3a6a">C = certified safe set</text>
+<!-- minimum-norm projection arrow (gold) -->
+<path d="M534 180 H485" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+<path d="M477 180 l8 -4 0 8 z" fill="var(--kfe-gold)"/>
+<text x="505" y="172" text-anchor="middle" class="lbl" font-size="10">projection</text>
+<!-- the two actions: proposed (pink, outside C) and clamped (navy, on the boundary) -->
+<circle cx="470" cy="180" r="5" fill="#1e3a6a" stroke="var(--line)" stroke-width="1.4"/>
+<circle cx="540" cy="180" r="5" fill="var(--plasma)"/>
+<text x="460" y="184" text-anchor="end" class="val" font-size="11" fill="#1e3a6a">u* (clamped)</text>
+<text x="550" y="184" text-anchor="start" class="val" font-size="11">u_nom (proposed)</text>
+</g></svg></div>
+<figcaption id="safeset-cap"><b>Figure 3. The safe set and the minimum-norm safety projection.</b> The certified safe set is the intersection of the operating-envelope barriers (Greenwald density, Troyon pressure, kink safety-factor margin). A proposed unsafe action is projected to the nearest admissible action, the smallest change that keeps the plant inside the set. <span class="chart-note">Alt text: a shaded safe-set region bounded by three limit lines, with an unsafe point projected to the nearest boundary point.</span></figcaption></figure>
+<figure aria-labelledby="clamp-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="clampfig"
+         aria-label="Safe-set escapes with and without the certified clamp: for 100 single-barrier trajectories the unclamped controller escapes 50 times and the clamped controller 0 times; for the 5000-trajectory three-barrier companion the unclamped case escapes every time and the clamped case 0 times.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The clamp eliminates safe-set escapes</text>
+        <text x="20" y="44" class="lbl">Share of trajectories that leave the certified safe set (lower is better)</text>
+        <!-- axis 0..100% maps 250..720 -->
+        <line x1="250" y1="62" x2="250" y2="196" class="ax"/>
+        <line x1="250" y1="196" x2="720" y2="196" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="250" y="212">0%</text><text x="367" y="212">25%</text>
+          <text x="485" y="212">50%</text><text x="602" y="212">75%</text><text x="720" y="212">100%</text>
+        </g>
+        <!-- 100-traj single barrier -->
+        <g class="barg" data-gate="KX-L1-A13" data-cond="100 Monte-Carlo trajectories, single Troyon barrier: unclamped 50/100 escapes, clamped 0/100; peak beta_N held at the 3.5 limit with slack h_min=+0.000">
+          <text x="240" y="84" text-anchor="end" class="lbl" font-size="11">100 traj · unclamped</text>
+          <rect x="250" y="72" width="470" height="18" class="track" rx="3"/>
+          <rect x="250" y="72" width="235" height="18" class="bar-escape" rx="3"/>
+          <text x="495" y="86" class="val" font-size="12">50 / 100</text>
+        </g>
+        <g class="barg" data-gate="KX-L1-A13" data-cond="100 Monte-Carlo trajectories, clamped by the CBF projection: 0/100 escapes">
+          <text x="240" y="112" text-anchor="end" class="lbl" font-size="11">100 traj · clamped</text>
+          <rect x="250" y="100" width="470" height="18" class="track" rx="3"/>
+          <rect x="250" y="100" width="4" height="18" class="bar-clamp" rx="2"/>
+          <text x="262" y="114" class="val" font-size="12">0 / 100</text>
+        </g>
+        <!-- 5000-traj three barrier -->
+        <g class="barg" data-gate="KX-L1-A13" data-cond="Companion study: 5000 trajectories over three simultaneous barriers, unclamped 5000/5000 escapes">
+          <text x="240" y="150" text-anchor="end" class="lbl" font-size="11">5000 traj · unclamped</text>
+          <rect x="250" y="138" width="470" height="18" class="track" rx="3"/>
+          <rect x="250" y="138" width="470" height="18" class="bar-escape" rx="3"/>
+          <text x="712" y="152" text-anchor="end" class="val" font-size="12" style="fill:#fff">5000 / 5000</text>
+        </g>
+        <g class="barg" data-gate="KX-L1-A13" data-cond="Companion study: 5000 trajectories over three simultaneous barriers, clamped: 0/5000 escapes across 150000 enforcement steps">
+          <text x="240" y="178" text-anchor="end" class="lbl" font-size="11">5000 traj · clamped</text>
+          <rect x="250" y="166" width="470" height="18" class="track" rx="3"/>
+          <rect x="250" y="166" width="4" height="18" class="bar-clamp" rx="2"/>
+          <text x="262" y="180" class="val" font-size="12">0 / 5000</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="clamp-cap"><b>Figure 4. The certified clamp eliminates safe-set escapes.</b> Without the
+    clamp, the model-predictive controller leaves the safe set in 50 of 100 single-barrier trajectories and in
+    every one of the 5000 three-barrier companion trajectories. With the clamp, it never leaves: 0 of 100 and
+    0 of 5000. The guarantee is an analytic forward-invariance proof; the figure is its numerical
+    demonstration. Hover a bar for its gate and conditions. Gate KX-L1-A13.
+    <span class="chart-note">Alt text: four bars, two pink escape bars at 50% and 100% for the unclamped cases and two near-zero navy bars for the clamped cases.</span></figcaption>
+</figure>
+
+<div class="panel"><div class="lbl">Worked example: one projection step</div>
+  <p class="rail small" style="margin-bottom:0">Take the single-barrier Troyon case. Each cycle the controller proposes an action, and the safety projection returns the nearest action that keeps the pressure barrier non-negative, so the peak normalized pressure is held exactly on its limit (&beta;<sub>N</sub> = 3.5) with barrier slack h<sub>min</sub> = +0.000 and actuation inside its authorised band u &isin; [1.06, 1.25]. Because the projection is minimum-norm, it does nothing when the proposed action is already admissible and acts only at the boundary. Over 100 trajectories the clamp admits 0 escapes against 50 unclamped; the three-barrier companion holds 0 escapes over 5000 trajectories and 150,000 enforcement steps. Gate KX-L1-A13.</p></div>
+<p>Enforcement is split across latency tiers so that the guarantee survives a software fault. A hardware
+  look-up-table floor acts in <strong>0.055 µs</strong>, beneath a software tier of order 42 µs, and if the
+  software tier misbehaves the hardware floor still holds the plant inside the safe set. A fault-injection
+  campaign makes this concrete: deliberately corrupted commands are injected and the enforcement stack
+  <strong>catches 3000 of 3000 injected unsafe actions with 0 escapes across 150,000 steps</strong>. The
+  safety argument is therefore not only proved on paper but stress-tested against an adversary that is trying
+  to break it, and the result is carried as a first-class design fact.</p>
+
+<figure aria-labelledby="lat-cap"><div class="figwrap">
+<svg class="svgfig" viewBox="0 0 760 210" role="img" aria-label="A logarithmic time axis marking a 0.055 microsecond hardware floor, a 42 microsecond software tier, and a 1 millisecond control cycle.">
+<g font-family="Verdana,Arial,sans-serif">
+<text x="20" y="24" class="val" font-size="13">Enforcement acts fastest in hardware</text>
+<text x="20" y="42" class="lbl" font-size="11">Latency of each guardrail on a logarithmic time axis (further left is faster)</text>
+
+<line x1="70" y1="168" x2="720" y2="168" class="ax"/>
+<g class="ax">
+<line x1="70" y1="168" x2="70" y2="173"/>
+<line x1="151" y1="168" x2="151" y2="173"/>
+<line x1="232" y1="168" x2="232" y2="173"/>
+<line x1="314" y1="168" x2="314" y2="173"/>
+<line x1="395" y1="168" x2="395" y2="173"/>
+<line x1="476" y1="168" x2="476" y2="173"/>
+<line x1="557" y1="168" x2="557" y2="173"/>
+<line x1="639" y1="168" x2="639" y2="173"/>
+<line x1="720" y1="168" x2="720" y2="173"/>
+</g>
+<g class="lbl" font-size="10" text-anchor="middle">
+<text x="70" y="184">10 ns</text>
+<text x="151" y="184">100 ns</text>
+<text x="232" y="184">1 &#181;s</text>
+<text x="314" y="184">10 &#181;s</text>
+<text x="395" y="184">100 &#181;s</text>
+<text x="476" y="184">1 ms</text>
+<text x="557" y="184">10 ms</text>
+<text x="639" y="184">100 ms</text>
+<text x="720" y="184">1 s</text>
+</g>
+
+<line x1="476" y1="72" x2="476" y2="168" class="target"/>
+<text x="476" y="66" text-anchor="middle" font-size="11" fill="var(--kfe-gold)">1 ms control cycle</text>
+
+<rect x="614" y="122" width="25" height="46" rx="3" fill="var(--kfe-gold)"/>
+<text x="626" y="102" text-anchor="middle" font-size="11" fill="var(--kfe-gold)">predictive shadow</text>
+<text x="626" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="var(--kfe-gold)">50&#8211;100 ms</text>
+
+<rect x="362" y="122" width="4" height="46" rx="2" class="bar-met"/>
+<circle cx="364" cy="122" r="3.5" fill="#1e3a6a"/>
+<text x="364" y="102" text-anchor="middle" class="lbl" font-size="11">software tier</text>
+<text x="364" y="116" text-anchor="middle" class="val" font-size="12">~42 &#181;s</text>
+
+<rect x="128" y="102" width="4" height="66" rx="2" class="bar-met"/>
+<circle cx="130" cy="102" r="3.5" fill="#1e3a6a"/>
+<text x="130" y="96" text-anchor="middle" class="val" font-size="12">0.055 &#181;s</text>
+<text x="130" y="82" text-anchor="middle" class="lbl" font-size="11">hardware LUT floor</text>
+<rect x="61" y="54" width="138" height="16" rx="8" fill="#1e3a6a"/>
+<text x="130" y="65" text-anchor="middle" font-size="10" fill="#fff">deterministic floor</text>
+
+<line x1="130" y1="140" x2="364" y2="140" stroke="#1e3a6a" stroke-width="1.5"/>
+<polygon points="130,140 139,135 139,145" fill="#1e3a6a"/>
+<polygon points="364,140 355,135 355,145" fill="#1e3a6a"/>
+<text x="247" y="156" text-anchor="middle" class="lbl" font-size="10">~3 orders of magnitude faster</text>
+</g>
+</svg></div>
+<figcaption id="lat-cap"><b>Figure 5. The enforcement latency ladder.</b> The hardware look-up-table floor acts in 0.055 microseconds, three orders of magnitude beneath the roughly 42-microsecond software tier and the 1 ms control cycle, with the predictive shadow running 50 to 100 ms ahead. The deterministic floor sits beneath the learned layers so the guarantee survives a software fault. <span class="chart-note">Alt text: a logarithmic time axis marking a 0.055 microsecond hardware floor, a 42 microsecond software tier, and a 1 millisecond cycle.</span></figcaption></figure>
+<h2 class="sec" id="s5"><span class="n">5</span> Learned surrogates and calibrated uncertainty</h2>
+<p>Inside the clamp, speed comes from learned surrogates, each admitted to the loop only after clearing a
+  pre-registered acceptance bar. Four are load-bearing, and each is reported against its target rather than in
+  isolation.</p>
+
+<p>A <strong>physics-informed neural network</strong> reconstructs the negative-triangularity Grad–Shafranov
+  equilibrium to <strong>0.139 % RMS</strong> in the poloidal flux against a free-boundary solver, roughly a
+  seventh of its 1 % acceptance target, at a 2877× speed-up (0.87 ms inference, Grad–Shafranov residual
+  0.32 %). A <strong>differentiable flux surrogate</strong> reproduces the integrated-transport gain to
+  <strong>R² = 0.998</strong> (RMSE 0.088 in Q across Q ∈ [1.19, 12.44]) and recovers the frozen anchor
+  Q = 3.076 as 2.998, inside tolerance. A <strong>graph network</strong> fuses degraded and dropped
+  diagnostics into a robust state estimate at <strong>AUC 0.980</strong>. And a fused strain-rate plus
+  magnetization <strong>quench-precursor detector</strong> reaches an area under the receiver-operating
+  characteristic of <strong>0.992</strong>, dominating each single channel (magnetization 0.976, strain
+  0.921) and giving a 47.2 ms warning against 2.6 ms for the raw signal.</p>
+
+<figure aria-labelledby="tier1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="tier1fig"
+         aria-label="Four Tier-1 surrogate results plotted against their acceptance bars: the PINN equilibrium at 0.139 percent RMS against a 1 percent target, the flux surrogate at R-squared 0.998 against 0.99, the graph network at AUC 0.980, and the fused quench precursor at AUROC 0.992, each clearing or dominating its bar.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Tier-1 surrogates clear their acceptance bars</text>
+        <text x="20" y="44" class="lbl">Each learned model meets a pre-registered target before it is admitted to the loop</text>
+        <!-- axis 0..1 (quality, higher better) maps 300..720 -->
+        <line x1="300" y1="60" x2="300" y2="206" class="ax"/>
+        <line x1="300" y1="206" x2="720" y2="206" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="300" y="222">0.90</text><text x="405" y="222">0.925</text>
+          <text x="510" y="222">0.95</text><text x="615" y="222">0.975</text><text x="720" y="222">1.00</text>
+        </g>
+        <!-- PINN: inverted metric, shown as margin to target; render as "meets 1% target at 0.139%" -->
+        <g class="barg" data-gate="KX-L1-A11" data-cond="PINN Grad-Shafranov reconstruction: 0.139% RMS psi vs free-boundary solver, acceptance target 1%; 2877x speed-up, 0.87 ms inference, GS residual 0.32%">
+          <text x="290" y="82" text-anchor="end" class="lbl" font-size="11">PINN equilibrium</text>
+          <rect x="300" y="70" width="420" height="18" class="track" rx="3"/>
+          <rect x="300" y="70" width="412" height="18" class="bar-met" rx="3"/>
+          <text x="470" y="84" class="val" font-size="11" fill="#fff">0.139% RMS vs 1% target · 2877×</text>
+        </g>
+        <!-- Flux surrogate R2 0.998, target 0.99 -->
+        <g class="barg" data-gate="BR-L2-A12" data-cond="Differentiable flux / transport surrogate: held-out R^2 0.998 (RMSE 0.088 in Q), acceptance target R^2>=0.99; recovers anchor Q=3.076 as 2.998">
+          <text x="290" y="114" text-anchor="end" class="lbl" font-size="11">Flux surrogate R²</text>
+          <rect x="300" y="102" width="420" height="18" class="track" rx="3"/>
+          <rect x="300" y="102" width="412" height="18" class="bar-met" rx="3"/>
+          <line x1="678" y1="98" x2="678" y2="124" class="target"/>
+          <text x="470" y="116" class="val" font-size="11" fill="#fff">0.998 · recovers Q 3.076 as 2.998</text>
+        </g>
+        <!-- GNN AUC 0.980 -->
+        <g class="barg" data-gate="KX-L1-A12" data-cond="Graph-network state reconstruction fusing degraded diagnostics: AUC 0.980 (NRMSE 0.396 on the synthetic set)">
+          <text x="290" y="146" text-anchor="end" class="lbl" font-size="11">GNN reconstruction</text>
+          <rect x="300" y="134" width="420" height="18" class="track" rx="3"/>
+          <rect x="300" y="134" width="336" height="18" class="bar-met" rx="3"/>
+          <text x="646" y="148" class="val" font-size="12">AUC 0.980</text>
+        </g>
+        <!-- Fused precursor AUROC 0.992 -->
+        <g class="barg" data-gate="KX-L1-A20" data-cond="Fused strain-rate + magnetization quench precursor: AUROC 0.992 (fused) vs 0.976 magnetization, 0.921 strain; 47.2 ms warning vs 2.6 ms raw">
+          <text x="290" y="178" text-anchor="end" class="lbl" font-size="11">Fused quench precursor</text>
+          <rect x="300" y="166" width="420" height="18" class="track" rx="3"/>
+          <rect x="300" y="166" width="386" height="18" class="bar-met" rx="3"/>
+          <text x="680" y="180" text-anchor="end" class="val" font-size="12" style="fill:#fff">AUROC 0.992</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="tier1-cap"><b>Figure 6. The Tier-1 surrogates clear their bars.</b> The physics-informed
+    equilibrium network meets its 1 % RMS target with margin to spare (0.139 %), the flux surrogate exceeds
+    its R² ≥ 0.99 target at 0.998 and recovers the frozen gain anchor, the graph network reaches AUC 0.980,
+    and the fused quench precursor dominates each single channel at AUROC 0.992. Every model is admitted to
+    control authority only through a pre-registered acceptance inequality. Hover a bar for its gate and
+    conditions. Gates KX-L1-A11, BR-L2-A12, KX-L1-A12, KX-L1-A20.
+    <span class="chart-note">Alt text: four horizontal bars, each clearing or passing its acceptance target, labelled with the metric value.</span></figcaption>
+</figure>
+
+<div class="canon" aria-label="Tier-1 acceptance contract">
+  <div class="lbl">Tier-1 acceptance contract</div>
+  <table>
+    <thead><tr><th>Capability</th><th>Metric</th><th>Acceptance bar</th><th>Achieved</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>PINN equilibrium</td><td>RMS &psi; vs free-boundary solver</td><td>&le; 1.0 %</td><td><b>0.139 %</b> (&asymp;7&times; margin; 2877&times; speed-up)</td><td>KX-L1-A11</td></tr>
+      <tr><td>Flux surrogate</td><td>Held-out R&sup2; in Q</td><td>&ge; 0.99</td><td><b>0.998</b> (recovers Q 3.076 as 2.998)</td><td>BR-L2-A12</td></tr>
+      <tr><td>Graph-network reconstruction</td><td>AUC (synthetic set)</td><td>dominate baseline</td><td><b>0.980</b></td><td>KX-L1-A12</td></tr>
+      <tr><td>Fused quench precursor</td><td>AUROC (fused)</td><td>dominate each channel</td><td><b>0.992</b> (mag 0.976, strain 0.921)</td><td>KX-L1-A20</td></tr>
+      <tr><td>NV magnetometer</td><td>Sensitivity</td><td>near shot-noise</td><td><b>0.189 pT&middot;Hz<sup>&minus;&frac12;</sup></b> (125 kHz)</td><td>KX-L1-A22</td></tr>
+    </tbody>
+  </table>
+  <p class="note">A model earns control authority only by clearing its pre-registered acceptance inequality. Two capabilities carry a numeric bar (PINN, flux); the other three are reported honestly against the baseline they must dominate, with no invented threshold.</p>
+</div>
+<p>The models are made trustworthy, not just accurate. Each carries <strong>calibrated uncertainty</strong>,
+  separating what is genuinely unknown from what is merely noisy, and each is governed by an acceptance
+  contract: it is admitted to control authority only through pre-registered acceptance inequalities, and it is
+  held to an out-of-distribution gate that strips its authority the moment it is asked to extrapolate beyond
+  its validated regime. Where a reinforcement-learning policy is used, it is confined to search inside the
+  certified safe set, so exploration can never propose an unsafe action. The surrogates supply speed; the
+  contract and the clamp supply the guarantee.</p>
+
+<figure aria-labelledby="qf-cap"><div class="figwrap"><svg class="svgfig" viewBox="0 0 760 250" role="img" aria-label="Detector quality in AUROC and warning time in milliseconds, comparing single channels with the fused detector."><g font-family="Verdana,Arial,sans-serif">
+<line x1="400" y1="32" x2="400" y2="214" class="ax"/>
+<text x="20" y="26" class="val" font-size="13">Detector quality (AUROC)</text>
+<text x="20" y="42" class="lbl" font-size="11">Area under ROC curve (higher is better)</text>
+<line x1="125" y1="58" x2="125" y2="162" class="ax"/><line x1="125" y1="162" x2="330" y2="162" class="ax"/>
+<g class="lbl" font-size="10" text-anchor="middle"><text x="125" y="178">0.90</text><text x="227" y="178">0.95</text><text x="330" y="178">1.00</text></g>
+<g class="barg" data-gate="KX-L1-A20" data-cond="strain-rate single channel AUROC 0.921">
+<text x="120" y="76" text-anchor="end" class="lbl" font-size="11">strain-rate</text>
+<rect x="125" y="64" width="205" height="16" rx="3" class="track"/><rect x="125" y="64" width="43" height="16" rx="3" class="bar-near"/>
+<text x="174" y="76" class="val" font-size="12">0.921</text></g>
+<g class="barg" data-gate="KX-L1-A20" data-cond="magnetization single channel AUROC 0.976">
+<text x="120" y="110" text-anchor="end" class="lbl" font-size="11">magnetization</text>
+<rect x="125" y="98" width="205" height="16" rx="3" class="track"/><rect x="125" y="98" width="156" height="16" rx="3" class="bar-near" fill-opacity="0.6"/>
+<text x="287" y="110" class="val" font-size="12">0.976</text></g>
+<g class="barg" data-gate="KX-L1-A20" data-cond="fused detector AUROC 0.992">
+<text x="120" y="144" text-anchor="end" class="lbl" font-size="11">fused</text>
+<rect x="125" y="132" width="205" height="16" rx="3" class="track"/><rect x="125" y="132" width="189" height="16" rx="3" class="bar-met"/>
+<text x="320" y="144" class="val" font-size="12">0.992</text></g>
+<text x="430" y="26" class="val" font-size="13">Warning time (ms)</text>
+<text x="430" y="42" class="lbl" font-size="11">Lead time before quench (longer is better)</text>
+<line x1="490" y1="68" x2="490" y2="196" class="ax"/><line x1="490" y1="196" x2="720" y2="196" class="ax"/>
+<g class="lbl" font-size="10" text-anchor="end"><text x="482" y="200">0</text><text x="482" y="139">25</text><text x="482" y="78">50</text></g>
+<rect x="515" y="74" width="55" height="122" rx="3" class="track"/><rect x="630" y="74" width="55" height="122" rx="3" class="track"/>
+<g class="barg" data-gate="KX-L1-A20" data-cond="raw signal warning 2.6 ms">
+<rect x="515" y="190" width="55" height="6" rx="2" class="bar-near"/>
+<text x="542" y="184" text-anchor="middle" class="val" font-size="12">2.6 ms</text>
+<text x="542" y="212" text-anchor="middle" class="lbl" font-size="11">raw signal</text></g>
+<g class="barg" data-gate="KX-L1-A20" data-cond="fused precursor warning 47.2 ms">
+<rect x="630" y="81" width="55" height="115" rx="3" class="bar-met"/>
+<text x="657" y="76" text-anchor="middle" class="val" font-size="12">47.2 ms</text>
+<text x="657" y="212" text-anchor="middle" class="lbl" font-size="11">fused precursor</text></g>
+<text x="560" y="120" text-anchor="middle" fill="var(--kfe-gold)" font-weight="700" font-size="12">about 18x earlier</text>
+</g></svg></div>
+<figcaption id="qf-cap"><b>Figure 7. Fused quench-precursor detection.</b> Strain-rate and magnetization channels are fused in quadrature; the fused detector dominates each single channel on the area under the receiver-operating characteristic (0.992 against 0.976 and 0.921) and warns 47.2 ms ahead against 2.6 ms for the raw signal, roughly eighteen times earlier. Gate KX-L1-A20. <span class="chart-note">Alt text: three AUROC bars with the fused channel highest at 0.992, beside two warning-time bars showing 47.2 ms against 2.6 ms.</span></figcaption></figure>
+<h2 class="sec" id="s6"><span class="n">6</span> Quantum sensing: the near-term tier</h2>
+<p>Tier 2 is a genuine near-term contribution with a bounded role. Nitrogen-vacancy diamond magnetometry
+  operates at or near the shot-noise floor and sharpens the magnet state estimate that the control loop
+  consumes. The frozen sensitivity anchor is <strong>0.189 pT·Hz<sup>−½</sup></strong> at a 125 kHz
+  bandwidth, with radiation hardness and multiplexing margin that let the sensor survive the reactor
+  environment.</p>
+
+<p>The honest statement of its value is that it sharpens rather than replaces. An in-loop quantum-sensing
+  state estimator improves the magnet quench precursor, and the fused detector retains a precursor AUC at or
+  above 0.95 even when the sensor is degraded by a factor of 39, because the model fusion floor does not
+  depend on any single channel. Entanglement-enhanced sensing is reported with the same candor as the rest of
+  the program: below a noise knee near σ ≈ 0.14 it adds only +0.00077 to the detector AUC, a near-null that is
+  recorded as such. Quantum sensing earns its place in the near term as a diagnostic enhancement, and the
+  record does not inflate it into more than that. The connection to the magnet subsystem, the REBCO
+  high-field conductor whose quench precursor this sharpens, is developed in the companion magnets paper.</p>
+
+<figure aria-labelledby="nv-cap"><div class="figwrap"><svg class="svgfig" viewBox="0 0 760 320" role="img" id="nvsens" aria-label="Log-log plot of nitrogen-vacancy magnetometer sensitivity versus ensemble size, a straight navy line descending with slope minus one-half, with the frozen operating point marked at 0.189 picotesla per root-hertz near an ensemble of ten to the twelfth centres.">
+<g font-family="Verdana,Arial,sans-serif">
+<text x="20" y="26" class="val" font-size="13">Quantum-sensing sensitivity</text>
+<text x="20" y="44" class="lbl">KX-L1-A22 &#183; NV-diamond magnetometer, shot-noise limited &#183; lower is better</text>
+<line x1="92" y1="62" x2="92" y2="266" class="ax"/>
+<line x1="92" y1="266" x2="712" y2="266" class="ax"/>
+<text x="402" y="298" text-anchor="middle" class="lbl">ensemble size N</text>
+<text x="40" y="164" text-anchor="middle" class="lbl" transform="rotate(-90 40 164)">sensitivity (pT per root-Hz)</text>
+<line x1="92" y1="266" x2="92" y2="270" class="ax"/>
+<line x1="195" y1="266" x2="195" y2="270" class="ax"/>
+<line x1="299" y1="266" x2="299" y2="270" class="ax"/>
+<line x1="402" y1="266" x2="402" y2="270" class="ax"/>
+<line x1="505" y1="266" x2="505" y2="270" class="ax"/>
+<line x1="609" y1="266" x2="609" y2="270" class="ax"/>
+<line x1="712" y1="266" x2="712" y2="270" class="ax"/>
+<text x="92"  y="282" text-anchor="middle" class="lbl" font-size="8.5">10<tspan dy="-3" font-size="6">8</tspan></text>
+<text x="195" y="282" text-anchor="middle" class="lbl" font-size="8.5">10<tspan dy="-3" font-size="6">9</tspan></text>
+<text x="299" y="282" text-anchor="middle" class="lbl" font-size="8.5">10<tspan dy="-3" font-size="6">10</tspan></text>
+<text x="402" y="282" text-anchor="middle" class="lbl" font-size="8.5">10<tspan dy="-3" font-size="6">11</tspan></text>
+<text x="505" y="282" text-anchor="middle" class="lbl" font-size="8.5">10<tspan dy="-3" font-size="6">12</tspan></text>
+<text x="609" y="282" text-anchor="middle" class="lbl" font-size="8.5">10<tspan dy="-3" font-size="6">13</tspan></text>
+<text x="712" y="282" text-anchor="middle" class="lbl" font-size="8.5">10<tspan dy="-3" font-size="6">14</tspan></text>
+<line x1="88" y1="62"  x2="92" y2="62"  class="ax"/>
+<line x1="88" y1="151" x2="92" y2="151" class="ax"/>
+<line x1="88" y1="239" x2="92" y2="239" class="ax"/>
+<line x1="88" y1="266" x2="92" y2="266" class="ax"/>
+<text x="86" y="65"  text-anchor="end" class="lbl" font-size="8">10</text>
+<text x="86" y="154" text-anchor="end" class="lbl" font-size="8">1</text>
+<text x="86" y="242" text-anchor="end" class="lbl" font-size="8">0.1</text>
+<text x="86" y="269" text-anchor="end" class="lbl" font-size="8">0.05</text>
+<line x1="149" y1="62" x2="625" y2="266" stroke="#1e3a6a" stroke-width="2.3" stroke-linecap="round"/>
+<text x="300" y="119" text-anchor="middle" class="val" font-size="11" transform="rotate(23.2 300 119)">&#948;B &#8733; N<tspan dy="-4" font-size="7.5">&#8722;1/2</tspan></text>
+<line x1="505" y1="215" x2="505" y2="266" stroke="var(--kfe-gold)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="505" cy="215" r="8.5" fill="none" stroke="var(--kfe-gold)" stroke-width="2"/>
+<circle cx="505" cy="215" r="5" fill="#1e3a6a"/>
+<line x1="511" y1="209" x2="522" y2="178" stroke="#1e3a6a" stroke-width="1"/>
+<text x="524" y="158" class="lbl" font-size="9">frozen operating point</text>
+<text x="524" y="174" class="val" font-size="12">0.189 pT&#183;Hz<tspan dy="-4" font-size="8">&#8722;1/2</tspan></text>
+<text x="524" y="190" class="lbl" font-size="10">at N &#8776; 10<tspan dy="-3" font-size="7">12</tspan></text>
+</g></svg></div>
+<figcaption id="nv-cap"><b>Figure 8. Quantum-sensing sensitivity.</b> Nitrogen-vacancy magnetometer sensitivity improves as the inverse square root of the ensemble size; the frozen operating point is 0.189 pT per root-hertz at an ensemble of order 10<sup>12</sup> centres. Quantum sensing sharpens the magnet state estimate the loop consumes. Gate KX-L1-A22. <span class="chart-note">Alt text: a log-log line falling as N to the minus one-half with the operating point marked at 0.189 pT per root-Hz.</span></figcaption></figure>
+<h2 class="sec" id="s7"><span class="n">7</span> The resource-honest quantum frontier</h2>
+<p>Tier 3 is where honesty does the most work, because the gap between quantum-computing promise and
+  quantum-computing delivery is widest here. The record gives dated, fault-tolerant resource estimates for the
+  fusion problems a quantum computer might one day help with, and it reports the cases where today's quantum
+  methods lose to classical ones as measured negatives rather than reframing them. Nothing in this tier is on
+  the critical path.</p>
+
+<figure aria-labelledby="q-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 270" role="img" id="qfig"
+         aria-label="Logical-qubit resource estimates for four fusion problems: the linear-kinetic Vlasov operator at 11 to 19 logical qubits with an early fault-tolerant horizon around 2029, the 6-D kinetic Hamiltonian at about 44, the exact alloy ground state at about 238, and nonlinear 5-D gyrokinetics at 80 to 160, none showing advantage today; plus two measured negatives.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The quantum resource ladder, dated and honest</text>
+        <text x="20" y="44" class="lbl">Logical qubits required; no fusion problem shows a resource crossover this decade</text>
+        <!-- axis: 0..260 logical qubits maps 250..720 (log-free linear) -->
+        <line x1="250" y1="60" x2="250" y2="176" class="ax"/>
+        <line x1="250" y1="176" x2="720" y2="176" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="250" y="192">0</text><text x="370" y="192">66</text>
+          <text x="490" y="192">132</text><text x="610" y="192">198</text><text x="720" y="192">260 qubits</text>
+        </g>
+        <!-- Vlasov 11-19 (near-term niche, plasma-pink) -->
+        <g class="barg" data-gate="KX-L3-A6" data-cond="Linear kinetic (Vlasov) operator: 11-19 logical qubits, early fault-tolerant ~2029+/-2; the one dated near-term niche, no advantage today">
+          <text x="240" y="78" text-anchor="end" class="lbl" font-size="11">Vlasov (linear kinetic)</text>
+          <rect x="250" y="66" width="470" height="16" class="track" rx="3"/>
+          <rect x="250" y="66" width="34" height="16" class="bar-near" rx="3"/>
+          <text x="296" y="79" class="val" font-size="11">11–19 · early-FT ~2029</text>
+        </g>
+        <!-- 6-D kinetic ~44 -->
+        <g class="barg" data-gate="KX-L3-A1" data-cond="Full 6-D kinetic Hamiltonian simulation: ~44 logical qubits, ~19 days runtime, frontier horizon, no advantage today">
+          <text x="240" y="104" text-anchor="end" class="lbl" font-size="11">6-D kinetic sim</text>
+          <rect x="250" y="92" width="470" height="16" class="track" rx="3"/>
+          <rect x="250" y="92" width="80" height="16" class="bar-frontier" rx="3"/>
+          <text x="342" y="105" class="val" font-size="11">~44 · frontier</text>
+        </g>
+        <!-- alloy QPE ~238 -->
+        <g class="barg" data-gate="KX-L3-A2" data-cond="Exact alloy ground state (quantum phase estimation beyond DFT): ~238 logical qubits, ~38 days runtime, frontier horizon, no advantage today">
+          <text x="240" y="130" text-anchor="end" class="lbl" font-size="11">Alloy exact state (QPE)</text>
+          <rect x="250" y="118" width="470" height="16" class="track" rx="3"/>
+          <rect x="250" y="118" width="430" height="16" class="bar-frontier" rx="3"/>
+          <text x="470" y="131" class="val" font-size="11" fill="#fff">~238 · frontier</text>
+        </g>
+        <!-- nonlinear 5-D 80-160 -->
+        <g class="barg" data-gate="KX-L3-A7" data-cond="Nonlinear 5-D gyrokinetics: 80-160 logical qubits, post-2035 horizon, no advantage">
+          <text x="240" y="156" text-anchor="end" class="lbl" font-size="11">Nonlinear 5-D gyrokinetics</text>
+          <rect x="250" y="144" width="470" height="16" class="track" rx="3"/>
+          <rect x="250" y="144" width="217" height="16" class="bar-frontier" rx="3" opacity=".6"/>
+          <rect x="398" y="144" width="71" height="16" class="bar-frontier" rx="3"/>
+          <text x="478" y="157" class="val" font-size="11">80–160 · post-2035</text>
+        </g>
+        <!-- measured negatives strip -->
+        <line x1="20" y1="212" x2="740" y2="212" class="ax"/>
+        <text x="20" y="232" class="lbl" font-weight="700" fill="var(--plasma)">MEASURED NEGATIVES, KEPT IN THE RECORD</text>
+        <text x="20" y="251" class="lbl" font-size="11">QML surrogate: classifier AUC falls 0.817 → 0.691 as the feature map widens 4 → 8 qubits.</text>
+        <text x="20" y="266" class="lbl" font-size="11">QAOA actuator scheduling: simulated annealing dominates to n = 120. Fleet Grover search: 1.8×10¹⁸ iterations, never.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="q-cap"><b>Figure 9. The resource-honest quantum frontier.</b> Dated fault-tolerant
+    resource estimates for four fusion problems, from the linear-kinetic operator at 11 to 19 logical qubits
+    (the one near-term niche, early fault-tolerant around 2029±2) through the 6-D kinetic simulation at about
+    44 and the exact-alloy ground state at about 238 logical qubits, to nonlinear 5-D gyrokinetics at 80 to
+    160 and post-2035. Below the line are the measured negatives, a quantum-machine-learning classifier that
+    gets worse as it widens and a quantum-optimization result beaten by classical annealing, kept in the
+    record rather than reframed. Hover a bar for its gate and conditions. Gates KX-L3-A1, A2, A6, A7.
+    <span class="chart-note">Alt text: four horizontal qubit-count bars with horizon labels, one pink near-term and three navy frontier, above a strip listing two measured negatives.</span></figcaption>
+</figure>
+
+<div class="canon" aria-label="Quantum resource ladder">
+  <div class="lbl">The quantum resource ladder, in full</div>
+  <table>
+    <thead><tr><th>Problem</th><th>Logical qubits</th><th>Horizon</th><th>Advantage today</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Linear kinetic (Vlasov) operator</td><td>11&ndash;19</td><td>early fault-tolerant, ~2029 &plusmn; 2</td><td>none</td><td>KX-L3-A6</td></tr>
+      <tr><td>6-D kinetic Hamiltonian simulation</td><td>~44</td><td>frontier (~19 d)</td><td>none</td><td>KX-L3-A1</td></tr>
+      <tr><td>Exact alloy ground state (QPE)</td><td>~238</td><td>frontier (~38 d)</td><td>none</td><td>KX-L3-A2</td></tr>
+      <tr><td>Nonlinear 5-D gyrokinetics</td><td>80&ndash;160</td><td>post-2035</td><td>none</td><td>KX-L3-A7</td></tr>
+      <tr><td>QAOA actuator scheduling <span style="color:var(--plasma)">(measured negative)</span></td><td>n/a</td><td>n/a</td><td>classical annealing dominates to n = 120</td><td>KX-L3-A6</td></tr>
+      <tr><td>QML surrogate <span style="color:var(--plasma)">(measured negative)</span></td><td>n/a</td><td>n/a</td><td>AUC 0.817 &rarr; 0.691 as 4 &rarr; 8 qubits</td><td>KX-L3-A6</td></tr>
+      <tr><td>Fleet Grover search <span style="color:var(--plasma)">(measured negative)</span></td><td>n/a</td><td>never</td><td>1.8 &times; 10<sup>18</sup> iterations</td><td>KX-L3-A6</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Four dated fault-tolerant resource estimates and three measured negatives, kept in the record rather than reframed. No fusion problem shows a resource crossover this decade.</p>
+</div>
+<p>Read as a whole, the quantum column is two frontier estimates, one near-term niche with a date, and a set
+  of measured negatives and near-nulls. The linear-kinetic operator needs 11 to 19 logical qubits and lands in
+  an early fault-tolerant window around 2029±2, which is the single near-term entry; the 6-D kinetic
+  Hamiltonian simulation needs about 44 logical qubits and the exact-alloy ground state about 238, both
+  firmly on the frontier; nonlinear 5-D gyrokinetics needs 80 to 160 and sits post-2035. Against that, the
+  measured quantum-machine-learning surrogate gets <em>worse</em> as it scales, its classifier AUC falling
+  from 0.817 to 0.691 as the feature map widens from 4 to 8 qubits, and quantum optimization for actuator
+  scheduling is beaten by classical simulated annealing out to problem size 120. Reporting the two tables, the
+  demonstrated Tier-1 results and the honest Tier-3 estimates, as distinct tiers held to the same evidentiary
+  standard is what keeps the account honest: a program that reported them together, undifferentiated, would
+  either overclaim the quantum column or underclaim the deployable one.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Verification and the de-risking method</h2>
+<p>Every result above descends to a gate in the Kronos de-risking register, and provenance is treated as a
+  safety property: a result that cannot be traced to its frozen inputs and its code cannot be trusted to act
+  on the plant. Fourteen validator gates underwrite this paper, each with a live-recompute card, and they are
+  reported with their verdicts rather than summarised as a pass. Ten reproduced cleanly, two were revised on
+  re-run, and two are reduced-order estimates labelled as such. The honest verdict ladder is the point: a
+  revised gate and an estimated gate are kept visible, not averaged away.</p>
+
+<div class="panel"><div class="lbl">The verdict ladder</div>
+  <p class="rail small" style="margin-bottom:0"><b>Reproduced:</b> re-run from frozen inputs and matched (10 gates). <b>Revised:</b> re-run and corrected, the revision carried in the record rather than averaged away (2 gates: KX-L1-A15, KX-L1-A18). <b>Estimated:</b> a reduced-order or bounding calculation, labelled as such (2 gates: KX-L3-A1, KX-L3-A2). Fourteen gates underwrite this paper; the split is 10 / 2 / 2, and a revised or estimated gate stays visible.</p></div>
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search gates…" aria-label="Search gates">
+  <select id="fMachine" aria-label="Filter by machine"><option value="">All machines</option><option>breeder</option><option>shared</option></select>
+  <select id="fVerdict" aria-label="Filter by verdict"><option value="">All verdicts</option><option>reproduced</option><option>revised</option><option>estimated</option></select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="serial">Serial <span class="ar">▲▼</span></th>
+  <th data-sort="machine">Machine <span class="ar">▲▼</span></th>
+  <th data-sort="domain">Domain <span class="ar">▲▼</span></th>
+  <th data-sort="title">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-serial="BR-L1-A11" data-machine="breeder" data-domain="transport" data-verdict="reproduced"><td class="serial">BR-L1-A11</td><td>breeder</td><td class="code">transport</td><td class="ttl">Flux-driven integrated transport / profile prediction (TGYRO)</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="BR-L2-A12" data-machine="breeder" data-domain="ml" data-verdict="reproduced"><td class="serial">BR-L2-A12</td><td>breeder</td><td class="code">ml</td><td class="ttl">ML transport surrogate (differentiable flux operator)</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="BR-L2-A18" data-machine="breeder" data-domain="turbulence" data-verdict="reproduced"><td class="serial">BR-L2-A18</td><td>breeder</td><td class="code">turbulence</td><td class="ttl">Linear gyrokinetic stability spectrum (local)</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="KX-L1-A11" data-machine="shared" data-domain="ml" data-verdict="reproduced"><td class="serial">KX-L1-A11</td><td>shared</td><td class="code">ml</td><td class="ttl">Physics-informed equilibrium surrogate (PINN)</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="KX-L1-A12" data-machine="shared" data-domain="ml" data-verdict="reproduced"><td class="serial">KX-L1-A12</td><td>shared</td><td class="code">ml</td><td class="ttl">Graph-NN state reconstruction &amp; disruption / quench precursor</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="KX-L1-A13" data-machine="shared" data-domain="control" data-verdict="reproduced"><td class="serial">KX-L1-A13</td><td>shared</td><td class="code">control</td><td class="ttl">Certifiable closed-loop control (CBF-certified safety clamp)</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="KX-L1-A15" data-machine="shared" data-domain="twin" data-verdict="revised"><td class="serial">KX-L1-A15</td><td>shared</td><td class="code">twin</td><td class="ttl">Magnet digital-twin + quench-precursor detection</td><td><span class="vpill" data-v="revised">revised</span></td></tr>
+  <tr data-serial="KX-L1-A18" data-machine="shared" data-domain="sensing" data-verdict="revised"><td class="serial">KX-L1-A18</td><td>shared</td><td class="code">sensing</td><td class="ttl">Quantum-sensing diagnostics spec (NV / atomic / SQUID)</td><td><span class="vpill" data-v="revised">revised</span></td></tr>
+  <tr data-serial="KX-L1-A20" data-machine="shared" data-domain="twin" data-verdict="reproduced"><td class="serial">KX-L1-A20</td><td>shared</td><td class="code">twin</td><td class="ttl">Fused strain + magnetization quench-precursor detector</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="KX-L1-A22" data-machine="breeder" data-domain="sensing" data-verdict="reproduced"><td class="serial">KX-L1-A22</td><td>breeder</td><td class="code">sensing</td><td class="ttl">In-loop NV-diamond quantum-sensing state estimator (in-winding REBCO quench precursor)</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="KX-L3-A1" data-machine="shared" data-domain="quantum" data-verdict="estimated"><td class="serial">KX-L3-A1</td><td>shared</td><td class="code">quantum</td><td class="ttl">Full 6-D kinetic plasma dynamics (quantum Hamiltonian simulation)</td><td><span class="vpill" data-v="estimated">estimated</span></td></tr>
+  <tr data-serial="KX-L3-A2" data-machine="shared" data-domain="quantum" data-verdict="estimated"><td class="serial">KX-L3-A2</td><td>shared</td><td class="code">quantum</td><td class="ttl">Exact materials electronic structure (quantum chemistry beyond DFT)</td><td><span class="vpill" data-v="estimated">estimated</span></td></tr>
+  <tr data-serial="KX-L3-A6" data-machine="shared" data-domain="quantum" data-verdict="reproduced"><td class="serial">KX-L3-A6</td><td>shared</td><td class="code">quantum</td><td class="ttl">Fault-tolerant quantum-computation resource estimates</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+  <tr data-serial="KX-L3-A7" data-machine="shared" data-domain="quantum" data-verdict="reproduced"><td class="serial">KX-L3-A7</td><td>shared</td><td class="code">quantum</td><td class="ttl">Dated quantum-technology roadmap (thresholds vs time)</td><td><span class="vpill" data-v="reproduced">reproduced</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:10px">What "frozen" means for this paper: the physics anchors are
+  carried verbatim from the public canon freeze, and the computational results are the frozen re-run values
+  under the named reference codes. The record does not re-derive physics; it holds each anchor exactly and
+  records the code that produced it, the gate it resolves to, and the conditions that make it hold.</p>
+
+<figure aria-labelledby="vv-cap"><div class="figwrap">
+<svg class="svgfig" viewBox="0 0 760 210" role="img" aria-label="A five-stage left-to-right assurance pipeline from frozen reference codes through gates to a runtime signed ledger.">
+<g font-family="Verdana,Arial,sans-serif">
+<rect x="210" y="14" width="340" height="26" rx="13" class="target" fill="none"/>
+<text x="380" y="31" text-anchor="middle" class="val" font-size="13">Nothing acts before it clears its gate</text>
+
+<rect x="6" y="52" width="136" height="136" rx="10" class="card" stroke="var(--line)"/>
+<text x="74" y="100" text-anchor="middle" class="val" font-size="11">Frozen reference</text>
+<text x="74" y="115" text-anchor="middle" class="val" font-size="11">codes</text>
+<text x="74" y="138" text-anchor="middle" class="lbl" font-size="10">CGYRO · OpenMC</text>
+<text x="74" y="150" text-anchor="middle" class="lbl" font-size="10">FreeGS · DFT+MLIP</text>
+
+<path class="flow" d="M143 120 L149 120"/>
+<path d="M157 120 L149 116 L149 124 Z" fill="var(--kfe-gold)"/>
+
+<rect x="159" y="52" width="136" height="136" rx="10" class="card" stroke="var(--line)"/>
+<text x="227" y="100" text-anchor="middle" class="val" font-size="11">De-risking</text>
+<text x="227" y="115" text-anchor="middle" class="val" font-size="11">gates</text>
+<text x="227" y="138" text-anchor="middle" class="lbl" font-size="10">independently</text>
+<text x="227" y="150" text-anchor="middle" class="lbl" font-size="10">re-run, stamped</text>
+<text x="227" y="162" text-anchor="middle" class="lbl" font-size="10">in the register</text>
+
+<path class="flow" d="M296 120 L302 120"/>
+<path d="M310 120 L302 116 L302 124 Z" fill="var(--kfe-gold)"/>
+
+<rect x="312" y="52" width="136" height="136" rx="10" class="card" stroke="var(--line)"/>
+<text x="380" y="105" text-anchor="middle" class="val" font-size="11">Acceptance-gated</text>
+<text x="380" y="120" text-anchor="middle" class="val" font-size="11">surrogate</text>
+<text x="380" y="135" text-anchor="middle" class="val" font-size="11">training</text>
+
+<path class="flow" d="M449 120 L455 120"/>
+<path d="M463 120 L455 116 L455 124 Z" fill="var(--kfe-gold)"/>
+
+<rect x="465" y="52" width="136" height="136" rx="10" class="card" stroke="var(--line)"/>
+<text x="533" y="100" text-anchor="middle" class="val" font-size="11">Gated</text>
+<text x="533" y="115" text-anchor="middle" class="val" font-size="11">promotion</text>
+<text x="533" y="138" text-anchor="middle" class="lbl" font-size="10">byte-exact /</text>
+<text x="533" y="150" text-anchor="middle" class="lbl" font-size="10">tolerance</text>
+
+<path class="flow" d="M602 120 L608 120"/>
+<path d="M616 120 L608 116 L608 124 Z" fill="var(--kfe-gold)"/>
+
+<rect x="618" y="52" width="136" height="136" rx="10" fill="#1e3a6a"/>
+<text x="686" y="100" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Runtime</text>
+<text x="686" y="124" text-anchor="middle" fill="#fff" font-size="10">signed hash-chained</text>
+<text x="686" y="136" text-anchor="middle" fill="#fff" font-size="10">ledger + maturity</text>
+<text x="686" y="148" text-anchor="middle" fill="#fff" font-size="10">gate</text>
+</g></svg></div>
+<figcaption id="vv-cap"><b>Figure 10. The verification-first assurance stack.</b> Nothing acts before it clears its gate: frozen reference codes anchor the de-risking gates, which are independently re-run and stamped in the register; surrogates are trained against the codes under acceptance inequalities, promoted only by byte-exact or tolerance checks, and governed at runtime by a signed, hash-chained ledger and the maturity gate. <span class="chart-note">Alt text: a five-stage left-to-right pipeline from frozen reference codes through gates and gated training to a runtime signed ledger.</span></figcaption></figure>
+<h2 class="sec" id="s9"><span class="n">9</span> Readiness, roadmap, and conclusion</h2>
+<p>The readiness picture is deliberately uneven, because the honest one is. Tier 1 is deployable now: the
+  certified clamp, the surrogate pipeline, and the maturity gate are a system that can run a regulated machine
+  today, because the worst case of a learned model being wrong is bounded by a proof and a stress test rather
+  than by hope. Tier 2 is a near-term diagnostic upgrade with a bounded, honestly stated role. Tier 3 is an
+  offline tool for the next decade, with one dated near-term niche and its negatives kept in the record.</p>
+
+<figure aria-labelledby="rdy-cap"><div class="figwrap">
+<svg class="svgfig" viewBox="0 0 760 210" role="img" aria-label="Five-rung authority ladder placing each subsystem under its current rung, with none at full authority.">
+<g font-family="Verdana,Arial,sans-serif">
+<text x="20" y="24" class="val" font-size="13">Current maturity by subsystem</text>
+<text x="20" y="42" class="lbl" font-size="11">Each subsystem placed under its current authority rung; authority increases left to right</text>
+<line x1="20" y1="76" x2="740" y2="76" class="ax"/>
+<line x1="87" y1="72" x2="87" y2="80" class="ax"/>
+<line x1="234" y1="72" x2="234" y2="80" class="ax"/>
+<line x1="380" y1="72" x2="380" y2="80" class="ax"/>
+<line x1="526" y1="72" x2="526" y2="80" class="ax"/>
+<line x1="670" y1="72" x2="670" y2="80" class="ax"/>
+<g text-anchor="middle" class="val" font-size="11">
+<text x="87" y="66">shadow-only</text>
+<text x="234" y="66">advisory</text>
+<text x="380" y="66">supervised</text>
+<text x="526" y="66">bounded</text>
+<text x="670" y="66">full authority</text>
+</g>
+<rect x="168" y="86" width="132" height="30" rx="8" class="ax" fill="#b8882e"/>
+<text x="234" y="105" text-anchor="middle" fill="#1e3a6a" font-weight="700" font-size="11">NV magnetometry</text>
+<rect x="168" y="124" width="132" height="30" rx="8" class="ax" fill="#b8882e"/>
+<text x="234" y="143" text-anchor="middle" fill="#1e3a6a" font-weight="700" font-size="11">ensemble coverage</text>
+<rect x="314" y="86" width="132" height="30" rx="8" class="ax" fill="#1e3a6a"/>
+<text x="380" y="105" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">PINN equilibrium</text>
+<rect x="314" y="124" width="132" height="30" rx="8" class="ax" fill="#1e3a6a"/>
+<text x="380" y="143" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">flux surrogate</text>
+<rect x="314" y="162" width="132" height="30" rx="8" class="ax" fill="#1e3a6a"/>
+<text x="380" y="181" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">graph network</text>
+<rect x="460" y="86" width="132" height="30" rx="8" class="ax" fill="#1e3a6a"/>
+<text x="526" y="105" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">CBF clamp</text>
+<rect x="460" y="124" width="132" height="30" rx="8" class="ax" fill="#1e3a6a"/>
+<text x="526" y="136" text-anchor="middle" fill="#fff" font-weight="700" font-size="10">fused quench</text>
+<text x="526" y="148" text-anchor="middle" fill="#fff" font-weight="700" font-size="10">precursor</text>
+<rect x="600" y="110" width="140" height="58" rx="8" class="diode" stroke-dasharray="6 4"/>
+<text x="670" y="126" text-anchor="middle" class="lbl">HJ reachability +</text>
+<text x="670" y="141" text-anchor="middle" class="lbl">hardware-in-the-loop</text>
+<text x="670" y="156" text-anchor="middle" class="lbl">(target)</text>
+<text x="670" y="184" text-anchor="middle" class="lbl">no subsystem yet</text>
+</g></svg></div>
+<figcaption id="rdy-cap"><b>Figure 11. Current maturity by subsystem.</b> The readiness picture is deliberately uneven: NV magnetometry and ensemble coverage sit at advisory, the PINN, flux and graph-network surrogates at supervised, the CBF clamp and quench precursor at bounded authority, with full authority reserved for reachability-verified, hardware-in-the-loop operation. <span class="chart-note">Alt text: a five-rung maturity ladder placing sensing at advisory, surrogates at supervised, and the clamp and precursor at bounded, with full authority not yet reached.</span></figcaption></figure>
+<p>The contribution is a certifiable system and method, not new plasma physics. Physics-informed machine
+  learning runs in the control loop because a certified control-barrier projection clamps it to a proven safe
+  set, demonstrated at 0 safe-set escapes over 100 trajectories and 0 over a 5000-trajectory three-barrier
+  companion, enforced by a latency-split stack that catches 3000 of 3000 injected faults. The learned
+  surrogates clear their pre-registered bars, the physics-informed equilibrium network at a seventh of its
+  error target, the flux surrogate above R² 0.99 and recovering the frozen gain, the graph network and the
+  fused quench precursor each dominating their baselines. Quantum sensing sharpens the estimate as a near-term
+  diagnostic, and the quantum-computation frontier is reported as it is, with dated resource estimates and
+  measured negatives. The distance from closed-on-model to closed-demonstrated is a named integration on the
+  machine, not open computer science, and every headline quantity in this record is a frozen anchor that
+  crosses the Kronos 2026 series. No economic analysis appears here; economics is reported separately.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-057-tritium-permeation-barrier-coatings-for-a-compact-spher/tritium-permeation-barrier-coatings-for-a-compact-spherical.html">Tritium Permeation-Barrier Coatings for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546868" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-058-ml-potential-materials-discovery-pipeline/a-machine-learning-interatomic-potential-to-activation-transport.html">A Machine-Learning Interatomic-Potential to Activation-Transport Pipeline for …</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546869" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-063-ech-thermal-barrier-decoupling/ech-sustained-thermal-barrier-decoupling-in-the-d-3he-tandem.html">ECH-Sustained Thermal-Barrier Decoupling in the D–³He Tandem-Mirror Plug</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546874" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html">Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critic…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546914" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the computation and control paper at the centre, linking to the register, the breeder, the two burners, and the magnets.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="115" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="70"  y2="90"  stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="300" y2="90"  stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="90"  y2="185" stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="270" y2="185" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="17" fill="var(--kfe-navy)"/><text x="180" y="16" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="64" cy="88" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="40" y="74" class="lbl">breeder</text></g>
+          <g class="hubnode"><circle cx="300" cy="88" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="74" class="lbl">Aegis</text></g>
+          <g class="hubnode"><circle cx="86" cy="186" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="86" y="214" class="lbl">MetroVolt</text></g>
+          <g class="hubnode"><circle cx="272" cy="186" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="272" y="214" class="lbl">magnets</text></g>
+          <g class="hubnode"><circle cx="180" cy="120" r="24" fill="#f1ecf6" stroke="#5a4a6e" stroke-width="2"/><text x="180" y="131" font-size="9" fill="var(--kfe-gold)">control</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the de-risking closure gates:</b> the computation and control program is the
+  shared autonomy layer the whole line depends on; its gate serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A13 · certified closed-loop control</span>
+  <span class="gatechip">KX-L1-A11 · physics-informed equilibrium surrogate</span>
+  <span class="gatechip">KX-L1-A20 · fused quench-precursor detector</span>
+  <span class="gatechip">KX-L3-A6 · fault-tolerant resource estimates</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos
+    code family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard
+    community codes. The certified controller, the safety projection, the surrogate pipeline, and the digital
+    twins are the Kronos computational toolkit; the equilibrium ground truth comes from FreeGS and FreeGSNKE;
+    the transport anchors from CGYRO, TGYRO, and NEO; fast-ion and neutronics checks from ASCOT5 and OpenMC; a
+    disruption basis verified against NIMROD; and the quantum-computation resource estimates and negatives
+    from the QAOA, VQE, and ADAPT-VQE methods against frozen reference problems. The computationally dominant
+    workloads ran on a GPU-accelerated high-performance-computing campaign; the reduced-order, control, and
+    enforcement solves run on commodity CPU, where the certified clamp is deliberately cheap enough to run
+    every cycle.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">MPC + CBF clamp</span>
+    <span class="codechip">PINN · GNN</span>
+    <span class="codechip">FreeGS · FreeGSNKE</span>
+    <span class="codechip">CGYRO · TGYRO</span>
+    <span class="codechip">NEO</span>
+    <span class="codechip">ASCOT5</span>
+    <span class="codechip">OpenMC</span>
+    <span class="codechip">NIMROD</span>
+    <span class="codechip">QAOA · VQE · ADAPT-VQE</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546750">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-007_package/</code>: the frozen public anchors, the Tier-1 results and the quantum
+    resource ladder as data, the 14-gate validator roster, the figure scripts, a reproduce notebook, and full
+    provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors and frozen re-run
+    results, each carrying its gate serial, verified against the public canon freeze before publication.
+    Codes: KRONOS_TOOLKIT (KODEX) for the controller, the CBF safety projection, the surrogate pipeline, and
+    the four coupled digital twins; FreeGS / FreeGSNKE, CGYRO, TGYRO, NEO, ASCOT5, OpenMC, a NIMROD-verified
+    disruption basis, and the QAOA, VQE, and ADAPT-VQE methods for the quantum resource estimates. The
+    computationally dominant workloads ran on a GPU-accelerated high-performance-computing campaign; the
+    control and enforcement solves run on commodity CPU. Full provenance, the v1 to v2 changelog, and the
+    reproduction steps are in <code>KFE-007_package/KFE-007_PROVENANCE.md</code> and
+    <code>KFE-007_package/KFE-007_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_1_5_2026,
+  author    = {Ford, P. I.},
+  title     = {{AI and Quantum Computing for Fusion: ML Surrogates,
+               Real-Time Control, and a Resource-Honest Quantum Frontier}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546750},
+  url       = {https://doi.org/10.5281/zenodo.24546750},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - AI and Quantum Computing for Fusion: ML Surrogates, Real-Time
+      Control, and a Resource-Honest Quantum Frontier
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546750
+UR  - https://doi.org/10.5281/zenodo.24546750
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "AI and Quantum Computing for Fusion: ML Surrogates, Real-Time
+  Control, and a Resource-Honest Quantum Frontier"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546750"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<div class="canon" aria-label="Nomenclature"><div class="lbl">Nomenclature</div>
+  <table>
+    <thead><tr><th>Symbol</th><th>Meaning</th><th>Symbol</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Q</td><td>Plasma gain</td><td>&beta;<sub>N</sub></td><td>Normalized pressure (Troyon); limit 3.5</td></tr>
+      <tr><td>Q<sub>E</sub></td><td>Engineering gain</td><td>h<sub>min</sub></td><td>Barrier-function slack (+0.000 at the limit)</td></tr>
+      <tr><td>I<sub>p</sub></td><td>Plasma current</td><td>u</td><td>Actuator command (band [1.06, 1.25])</td></tr>
+      <tr><td>B<sub>0</sub> / B<sub>cp</sub></td><td>On-axis / centrepost field</td><td>AUC / AUROC</td><td>Area under the ROC curve</td></tr>
+      <tr><td>B<sub>plug</sub></td><td>Burner plug field</td><td>RMS</td><td>Root-mean-square error</td></tr>
+      <tr><td>&delta; / &kappa;</td><td>Triangularity / elongation</td><td>R&sup2;</td><td>Coefficient of determination</td></tr>
+      <tr><td>TBR</td><td>Tritium breeding ratio</td><td>&eta;<sub>DEC</sub></td><td>Direct-energy-conversion efficiency</td></tr>
+      <tr><td>f<sub>n</sub></td><td>Neutron fraction</td><td>logical qubit</td><td>Error-corrected (fault-tolerant) qubit</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Full definitions are in the <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>The REBCO High-Field Superconductor Basis: Conductor, Winding, and the Field Envelope for the Breeder Centrepost and Burner Plug.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546746">10.5281/zenodo.24546746</a>.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle, P. Tabuada. Control barrier function based quadratic programs for safety critical systems. <i>IEEE Trans. Autom. Control</i> <b>62</b> 3861 (2017). DOI <a href="https://doi.org/10.1109/TAC.2016.2638961">10.1109/TAC.2016.2638961</a>.</li>
+  <li>D. Q. Mayne, J. B. Rawlings, C. V. Rao, P. O. M. Scokaert. Constrained model predictive control: stability and optimality. <i>Automatica</i> <b>36</b> 789 (2000). DOI <a href="https://doi.org/10.1016/S0005-1098(99)00214-9">10.1016/S0005-1098(99)00214-9</a>.</li>
+  <li>M. Raissi, P. Perdikaris, G. E. Karniadakis. Physics-informed neural networks. <i>J. Comput. Phys.</i> <b>378</b> 686 (2019). DOI <a href="https://doi.org/10.1016/j.jcp.2018.10.045">10.1016/j.jcp.2018.10.045</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Candy, E. A. Belli, R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas (CGYRO). <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>E. A. Belli and J. Candy. Kinetic calculation of neoclassical transport (NEO). <i>Plasma Phys. Control. Fusion</i> <b>50</b> 095010 (2008). DOI <a href="https://doi.org/10.1088/0741-3335/50/9/095010">10.1088/0741-3335/50/9/095010</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>C. L. Degen, F. Reinhard, P. Cappellaro. Quantum sensing. <i>Rev. Mod. Phys.</i> <b>89</b> 035002 (2017). DOI <a href="https://doi.org/10.1103/RevModPhys.89.035002">10.1103/RevModPhys.89.035002</a>.</li>
+  <li>M. Reiher, N. Wiebe, K. M. Svore, D. Wecker, M. Troyer. Elucidating reaction mechanisms on quantum computers. <i>Proc. Natl. Acad. Sci.</i> <b>114</b> 7555 (2017). DOI <a href="https://doi.org/10.1073/pnas.1619152114">10.1073/pnas.1619152114</a>.</li>
+  <li>C. Gidney and M. Ekerå. How to factor 2048-bit RSA integers in 8 hours using 20 million noisy qubits. <i>Quantum</i> <b>5</b> 433 (2021). DOI <a href="https://doi.org/10.22331/q-2021-04-15-433">10.22331/q-2021-04-15-433</a>.</li>
+  <li>F. Troyon et al. MHD-limits to plasma confinement. <i>Plasma Phys. Control. Fusion</i> <b>26</b> 209 (1984). DOI <a href="https://doi.org/10.1088/0741-3335/26/1A/319">10.1088/0741-3335/26/1A/319</a>.</li>
+  <li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath, P. Tabuada. Control barrier functions: theory and applications. <i>2019 European Control Conf. (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>K. P. Wabersich, M. N. Zeilinger. A predictive safety filter for learning-based control of constrained nonlinear dynamical systems. <i>Automatica</i> <b>129</b> 109597 (2021). DOI <a href="https://doi.org/10.1016/j.automatica.2021.109597">10.1016/j.automatica.2021.109597</a>.</li>
+  <li>K. P. Wabersich, A. J. Taylor, J. J. Choi, K. Sreenath, C. J. Tomlin, A. D. Ames, M. N. Zeilinger. Data-driven safety filters. <i>IEEE Control Syst. Mag.</i> <b>43</b> 137 (2023). DOI <a href="https://doi.org/10.1109/MCS.2023.3291885">10.1109/MCS.2023.3291885</a>.</li>
+  <li>B. D. Tracey et al. Towards practical reinforcement learning for tokamak magnetic control. <i>Fusion Eng. Des.</i> <b>200</b> 114161 (2024). DOI <a href="https://doi.org/10.1016/j.fusengdes.2024.114161">10.1016/j.fusengdes.2024.114161</a>.</li>
+  <li>J. Seo et al. Avoiding fusion plasma tearing instability with deep reinforcement learning. <i>Nature</i> <b>626</b> 746 (2024). DOI <a href="https://doi.org/10.1038/s41586-024-07024-9">10.1038/s41586-024-07024-9</a>.</li>
+  <li>J. Seo, Y.-S. Na, B. Kim, et al. Development of an operation-trajectory design algorithm for control of multiple 0D parameters using deep reinforcement learning in KSTAR. <i>Nucl. Fusion</i> <b>62</b> 086049 (2022). DOI <a href="https://doi.org/10.1088/1741-4326/ac79be">10.1088/1741-4326/ac79be</a>.</li>
+  <li>C. Shen et al. Cross-tokamak disruption prediction based on domain adaptation. <i>Nucl. Fusion</i> <b>64</b> 066036 (2024). DOI <a href="https://doi.org/10.1088/1741-4326/ad3e12">10.1088/1741-4326/ad3e12</a>.</li>
+  <li>W. Zheng et al. Disruption prediction for future tokamaks using parameter-based transfer learning. <i>Commun. Phys.</i> <b>6</b> 181 (2023). DOI <a href="https://doi.org/10.1038/s42005-023-01296-9">10.1038/s42005-023-01296-9</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point, and reports design targets and model outputs, not measurements from a built machine. Four limits are worth stating plainly. First, the demonstrations are <b>closed on the model</b>, not yet closed-loop on hardware: the certified clamp is proved and stress-tested in simulation, and hardware-in-the-loop operation is the next rung, not a present claim. Second, the graph-network AUC (0.980) and the fused quench AUROC (0.992) are measured on <b>synthetic</b> anomaly and precursor sets, so generalisation to real fault statistics is not yet quantified. Third, the forward-invariance guarantee is <b>conditional</b>: it holds for correct barrier definitions and a state estimate inside its validated envelope, so the clamp bounds the consequence of a wrong surrogate, not of a wrong safe-set model. Fourth, the Tier-3 qubit counts are <b>reduced-order, bounding estimates</b> under assumed fault-tolerance overheads, carried as estimated gates. Internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a></li>
+    <li><b>PDF:</b> <a href="ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.pdf">ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-007_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-007_package/KFE-007_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-007_package/scripts/KFE-007_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Headline result</th><th>Gate</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Certified clamp: 0/100 and 0/5000 safe-set escapes</td><td>KX-L1-A13</td><td><code>KFE-007_cbf_clamp.csv</code></td><td><code>kronos-ml</code></td></tr>
+<tr><td>Latency split 0.055 &micro;s, 3000/3000 faults caught</td><td>KX-L1-A13</td><td><code>KFE-007_public_anchors.json</code></td><td><code>kronos-ml</code></td></tr>
+<tr><td>PINN equilibrium 0.139 % RMS</td><td>KX-L1-A11</td><td><code>KFE-007_tier1_results.csv</code></td><td><code>kronos-ml</code></td></tr>
+<tr><td>Flux surrogate R&sup2; 0.998</td><td>BR-L2-A12</td><td><code>KFE-007_tier1_results.csv</code></td><td><code>kronos-ml</code></td></tr>
+<tr><td>Fused quench precursor AUROC 0.992</td><td>KX-L1-A20</td><td><code>KFE-007_tier1_results.csv</code></td><td><code>kronos-ml</code></td></tr>
+<tr><td>NV magnetometry 0.189 pT&middot;Hz<sup>&minus;&frac12;</sup></td><td>KX-L1-A22</td><td><code>KFE-007_tier1_results.csv</code></td><td><code>kronos-quantum</code></td></tr>
+<tr><td>Quantum ladder, 11&ndash;19 to 238 qubits + negatives</td><td>KX-L3-A6</td><td><code>KFE-007_quantum_resources.csv</code></td><td><code>kronos-quantum</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><div class="t">The Physics De-Risking Register</div><div class="ln">Evidence register</div></a>
+  <a class="rn-card" href="../KFE-005-magnets/the-rebco-high-field-superconductor-basis-conductor-winding-field-envelope.html"><div class="t">The REBCO high-field superconductor basis</div><div class="ln">Cross-cutting · magnets</div></a>
+  <a class="rn-card" href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><div class="t">Hyperion, a strategic-materials platform</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546750</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 1.5</dd>
+    <dt>Title</dt><dd>AI and Quantum Computing for Fusion</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546750</b> · supersedes 10.5281/zenodo.22645702</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-007_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). AI and Quantum Computing for Fusion. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546750</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · gate table sort/filter/search · figure tooltips · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- gate table: search + filter + sort ---- */
+  var body=document.getElementById("gateBody");
+  if(body){
+    var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fM=document.getElementById("fMachine"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){
+      var q=(s&&s.value||"").toLowerCase(),m=fM&&fM.value,v=fV&&fV.value,n=0;
+      rows.forEach(function(r){
+        var ok=(!m||r.dataset.machine===m)&&(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none"; if(ok)n++;
+      });
+      if(c)c.textContent=n+" gate"+(n===1?"":"s")+" shown";
+    }
+    [s,fM,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};
+    document.querySelectorAll("#gateTable thead th").forEach(function(th){
+      th.addEventListener("click",function(){
+        var k=th.getAttribute("data-sort"); if(!k)return; dir[k]=!dir[k]; var sg=dir[k]?1:-1;
+        rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();return x<y?-sg:x>y?sg:0;});
+        rows.forEach(function(r){body.appendChild(r);});
+      });
+    });
+    apply();
+  }
+
+  /* ---- figure hover tooltips (clamp · tier-1 · quantum) ---- */
+  try{
+    ["clampfig","tier1fig","qfig"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

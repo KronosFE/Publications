@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="39912cf62e293696">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder: An NBI/ECH/ICRF/LHCD Mix Optimized for Solenoid-Free Sustainment, Kronos Fusion Energy</title>
+<meta name="description" content="The heating and current-drive system is what holds a compact breeder's operating point in place, and in a solenoid-poor spherical tokamak it must sustain almost the entire plasma current non-inductively. For the Hyperion breeder (I_p 9.66 MA, Q 3.076, P_fus 85.04 MW, negative triangularity -0.30) a first-principles neoclassical calculation fixes the self-driven bootstrap fraction at 0.155, so 8.16 MA must be driven externally; at a normalized drive efficiency of 0.331 this needs 118.5 MW of injected drive power, more than four times the 27.6 MW gain-basis heating. The breeder is a current-drive-dominated, deliberately subcritical neutron source, so drive efficiency, not raw power, is the quantity to optimise. Four technologies (NBI, ECH/ECCD at 224 GHz, ICRF, LHCD) cover the duty; the allocation of power is a constrained optimisation whose shadow prices make drive efficiency binding; six real-time controllers operate the complement behind maturity gates. Breeder (Hyperion). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy">
+<meta property="og:description" content="A solenoid-poor breeder must drive 8.16 MA of a 9.66 MA current non-inductively on a 0.155 bootstrap seed; at a drive efficiency of 0.331 that costs 118.5 MW, over four times the 27.6 MW gain-basis heating, so drive efficiency is the binding shadow price across an NBI/ECH/ICRF/LHCD complement run by six maturity-gated controllers.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-110-heating-and-current-drive-actuator-systems-for-a-compac/KFE-110_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-110-heating-and-current-drive-actuator-systems-for-a-compac/heating-and-current-drive-actuator-systems-for-a-compac.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-110-heating-and-current-drive-actuator-systems-for-a-compac/KFE-110_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-110-heating-and-current-drive-actuator-systems-for-a-compac/heating-and-current-drive-actuator-systems-for-a-compac.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder: An NBI/ECH/ICRF/LHCD Mix Optimized for Solenoid-Free Sustainment">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546957">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-110-heating-and-current-drive-actuator-systems-for-a-compac/heating-and-current-drive-actuator-systems-for-a-compac.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Neutral-beam injection; Electron-cyclotron current drive; Lower-hybrid current drive; Ion-cyclotron fast wave; Bootstrap current; Solenoid-free sustainment; Current-drive efficiency; Actuator control; Real-time control; Impurity radiation; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder: An NBI/ECH/ICRF/LHCD Mix Optimized for Solenoid-Free Sustainment",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546957",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+.eqn{display:block;margin:14px auto;padding:11px 15px;background:var(--panel);border:1px solid var(--panel-brd);
+  border-left:3px solid var(--kfe-gold);border-radius:8px;font:15px/1.6 var(--font-mono);color:var(--ink);overflow-x:auto}
+.eqn .n{color:var(--muted);float:right;font-size:12px}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h1m1 0h2m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m2 0h1m6 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m3 0h1m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m3 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h3m1 0h2m1 0h3m2 0h3m2 0h3m-28 1h1m1 0h1m1 0h1m2 0h3m5 0h3m1 0h2m2 0h2m1 0h2m-27 1h1m4 0h3m1 0h2m1 0h6m1 0h1m1 0h1m-23 1h2m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-26 1h1m1 0h1m2 0h2m1 0h1m3 0h4m3 0h1m2 0h2m4 0h1m-26 1h1m1 0h1m2 0h3m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-28 1h4m1 0h2m1 0h1m5 0h1m5 0h1m1 0h4m-27 1h3m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m6 0h1m1 0h1m-26 1h1m2 0h2m1 0h1m1 0h2m2 0h3m1 0h1m5 0h2m-27 1h3m1 0h1m3 0h3m1 0h2m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h2m2 0h1m1 0h4m5 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m3 0h2m4 0h4m1 0h1m2 0h1m2 0h3m-24 1h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h4m2 0h5m1 0h3m-21 1h1m1 0h1m1 0h1m1 0h7m3 0h2m-26 1h7m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h3m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h3m4 0h7m-28 1h1m5 0h1m4 0h1m1 0h3m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h2m2 0h2m3 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder (Hyperion) · Heating, current drive &amp; solenoid-free sustainment</div>
+  <h1 class="cover-title">Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.103</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546957</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder (Hyperion) · Heating, current drive &amp; solenoid-free sustainment</div>
+  <h1 class="title">Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder</h1>
+  <p class="claim">A compact spherical tokamak confines a large plasma current in a small volume, which is what makes it a
+    strong neutron source and tritium breeder and, at the same time, what makes its heating and current-drive system the
+    pacing subsystem. In a solenoid-poor machine almost the entire current must be sustained without induction, so
+    current drive, not heating, is the central duty.
+    <em>This record derives the actuator system for the Hyperion breeder from that duty. The design point fixes it
+    completely: sustain <strong>9.66&nbsp;MA</strong> non-inductively on a first-principles bootstrap seed of only
+    <strong>f<sub>bs</sub>&nbsp;0.155</strong>, which forces <strong>8.16&nbsp;MA</strong> of externally driven current
+    and, at a normalized drive efficiency <strong>&#947;<sub>CD</sub>&nbsp;0.331</strong>, an injected drive power of
+    <strong>118.5&nbsp;MW</strong>, more than four times the <strong>27.6&nbsp;MW</strong> gain-basis heating. The
+    breeder is therefore a current-drive-dominated, deliberately subcritical neutron source, and drive efficiency, not
+    raw power, is the quantity to optimise. Four technologies, negative-ion NBI, electron-cyclotron heating and current
+    drive at <strong>224&nbsp;GHz</strong>, ion-cyclotron fast waves, and lower-hybrid current drive, cover the duty; the
+    allocation of power across them is a constrained optimisation whose Karush&#8211;Kuhn&#8211;Tucker multipliers make
+    drive efficiency the binding shadow price; and six real-time controllers operate the complement, each admitted to
+    authority only through an explicit acceptance test and a maturity gate.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Non-inductive current drive</span>
+    <span class="badge cross">Actuator architecture &amp; control</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.103</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546957</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645872</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the duty fixes the actuator load, a solenoid-free breeder must drive 8.16 of its 9.66 megaampere current non-inductively on a 0.155 bootstrap seed; the complement of four technologies carries that load, and because the injected drive power 118.5 megawatts far exceeds the 27.6 megawatt gain-basis heating, drive efficiency 0.331 is the binding shadow price; and six real-time controllers operate the complement, each admitted to authority only through an explicit acceptance test on a maturity ladder, with hardware-in-the-loop the final gate.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the duty -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE DUTY · DRIVE 8.16 OF 9.66 MA</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">solenoid-free: every ampere non-inductive</text>
+          <!-- stacked current bar -->
+          <rect x="92" y="150" width="52" height="40" fill="#2f7a44"/>
+          <rect x="92" y="54" width="52" height="96" fill="#1e3a6a"/>
+          <text x="118" y="176" text-anchor="middle" class="val" font-size="9" fill="#fff">1.50</text>
+          <text x="118" y="104" text-anchor="middle" class="val" font-size="10" fill="#fff">8.16 MA</text>
+          <text x="118" y="46" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">I_p 9.66 MA</text>
+          <text x="156" y="118" class="lbl" font-size="7.5" fill="#1e3a6a">driven</text>
+          <text x="156" y="176" class="lbl" font-size="7.5" fill="#2f6b43">bootstrap</text>
+          <text x="118" y="206" text-anchor="middle" class="lbl" font-size="8">f_bs 0.155, so 85% is driven</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the complement & shadow price -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE COMPLEMENT · EFFICIENCY IS THE LEVER</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">four actuators, allocated by optimisation</text>
+          <g font-size="8">
+            <rect x="16" y="36" width="92" height="22" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/><text x="62" y="51" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">NBI</text>
+            <rect x="124" y="36" width="92" height="22" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/><text x="170" y="51" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">ECH/ECCD</text>
+            <rect x="16" y="64" width="92" height="22" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/><text x="62" y="79" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">ICRF</text>
+            <rect x="124" y="64" width="92" height="22" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/><text x="170" y="79" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">LHCD</text>
+          </g>
+          <rect x="18" y="104" width="196" height="46" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+          <text x="116" y="122" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">P_CD 118.5 MW vs P_aux 27.6 MW</text>
+          <text x="116" y="140" text-anchor="middle" class="lbl" font-size="8">drive dominates: subcritical neutron source</text>
+          <rect x="18" y="158" width="196" height="46" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="176" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">shadow price &#8733; 1 / &#947;_CD</text>
+          <text x="116" y="193" text-anchor="middle" class="lbl" font-size="8">efficiency 0.331 is the binding quantity</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the control -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CONTROL · MATURITY-GATED AUTHORITY</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">six controllers, each earns authority</text>
+          <!-- authority ladder -->
+          <g>
+            <rect x="26" y="150" width="188" height="20" rx="4" fill="#eef2f8" stroke="#c9d2e0"/><text x="120" y="164" text-anchor="middle" class="lbl" font-size="8">shadow-only</text>
+            <rect x="40" y="122" width="160" height="20" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/><text x="120" y="136" text-anchor="middle" class="lbl" font-size="8">advisory / supervised</text>
+            <rect x="54" y="94" width="132" height="20" rx="4" fill="#fdeef7" stroke="var(--plasma)"/><text x="120" y="108" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">full authority</text>
+          </g>
+          <path d="M120 150 V72" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <path d="M120 72 l-4 8 8 0 z" fill="var(--kfe-gold)"/>
+          <text x="120" y="64" text-anchor="middle" class="lbl" font-size="7.5">each rung unlocked by an acceptance test</text>
+          <rect x="26" y="182" width="188" height="24" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="120" y="197" text-anchor="middle" class="val" font-size="8" fill="#1e3a6a">hardware-in-the-loop is the final gate</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The actuator system in three steps. The <b>duty</b>: a solenoid-free
+    breeder must sustain <b>9.66&nbsp;MA</b> non-inductively, and with a first-principles bootstrap seed of only
+    <b>f<sub>bs</sub>&nbsp;0.155</b> the actuators must drive <b>8.16&nbsp;MA</b>, about 85 percent of the current. The
+    <b>complement</b>: four technologies (NBI, ECH/ECCD, ICRF, LHCD) carry that load, and because the injected drive
+    power (<b>118.5&nbsp;MW</b>) far exceeds the gain-basis heating (<b>27.6&nbsp;MW</b>), the shadow price of current
+    scales as 1/&#947;<sub>CD</sub>, making drive efficiency (<b>0.331</b>) the binding quantity. The <b>control</b>:
+    six real-time controllers operate the complement, each admitted to authority only through an explicit acceptance
+    test on a maturity ladder, with hardware-in-the-loop confirmation the final gate.
+    <span class="chart-note">Alt text: a three-panel diagram; a stacked current bar showing a 1.50 megaampere bootstrap
+    seed and an 8.16 megaampere driven remainder summing to 9.66 megaampere; four actuator chips feeding an optimiser
+    with the injected drive power 118.5 megawatts above the gain-basis heating 27.6 megawatts and the shadow price
+    proportional to one over the drive efficiency; and a three-rung authority ladder from shadow-only to full authority
+    with hardware-in-the-loop the final gate.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A tokamak runs on a large electric current flowing around the plasma, and that
+    current has to be kept flowing for as long as the machine runs. A conventional tokamak tops the current up with a
+    central transformer, a solenoid, that slowly runs out of push. A compact breeder has almost no room for that
+    solenoid, so it must keep the current going by other means, which is what heating and current-drive actuators do:
+    beams and radio and microwave systems that push the electrons around the ring. The plasma helps a little by driving
+    some of its own current, the bootstrap effect, but a careful first-principles calculation says that self-help is
+    modest here, about <b>16 percent</b>, so the actuators must supply the other <b>84 percent</b>, roughly eight of the
+    nine and a half megaamperes, continuously. The surprising consequence is that the power needed to keep the current
+    flowing is far larger than the power needed to keep the plasma hot, more than four times larger, which is the
+    opposite of an ordinary power-plant tokamak. That single fact reorganises the whole design: what matters most is not
+    how much power you can pour in, but how many amperes each watt buys, the drive efficiency. This record works out, from
+    the physics, how much current must be driven and how efficiently, and then specifies the mix of four technologies
+    that does it: high-energy neutral beams as the workhorse, steerable microwaves for fine profile control, radio-wave
+    heating of the ions, and an efficient outer-edge current driver. It writes each one as an explicit equation, shows
+    with a transparent optimisation why drive efficiency is the quantity to chase, lists the exact computer codes that
+    produced every number, and describes six automatic controllers that run the system in real time. The honest limit is
+    stated plainly: the physics and the design numbers are frozen, independently reproduced results, but the six
+    controllers have so far been proven only in high-fidelity simulation against a digital model of the plant, not yet on
+    the hardware benches, and the highest-frequency microwave tube, at <b>224&nbsp;GHz</b>, is at the frontier of what has
+    been built and is flagged as such rather than assumed.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>BR-L1-A1</td></tr>
+      <tr><td>Major / minor radius · aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> · A = <b>2.5</b></td><td>BR-L1-A7</td></tr>
+      <tr><td>Elongation / triangularity · on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> · B<sub>0</sub> = <b>8 T</b></td><td>BR-L1-A7 · BR-CX-08</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>BR-L1-A7</td></tr>
+      <tr><td>Bootstrap fraction / trapped-particle fraction</td><td>f<sub>bs</sub> = <b>0.155</b> (NEO 0.15501) / f<sub>t</sub> &#8776; <b>0.63</b></td><td>BR-L2-A6 · A16</td></tr>
+      <tr><td>Externally driven current / drive efficiency</td><td>I<sub>CD</sub> = <b>8.16 MA</b> / &#947;<sub>CD</sub> = <b>0.331</b> (band 0.20 to 0.40)</td><td>BOM-07</td></tr>
+      <tr><td>Injected drive power / gain-basis heating</td><td>P<sub>CD</sub> = <b>118.5 MW</b> / P<sub>aux</sub> = <b>27.6 MW</b></td><td>BOM-07 · BR-L1-A1</td></tr>
+      <tr><td>Line-averaged density / Greenwald fraction</td><td>n<sub>e20</sub> = <b>4.00</b> / f<sub>G</sub> = <b>0.30</b></td><td>KX-L1-A2</td></tr>
+      <tr><td>ECH fundamental / O-mode cutoff · ratio</td><td>f<sub>ce</sub> = <b>224 GHz</b> / f<sub>pe</sub> = <b>180 GHz</b> · &#969;<sub>pe</sub>/&#969;<sub>ce</sub> = <b>0.80</b></td><td>BOM-08</td></tr>
+      <tr><td>Tungsten radiation tolerance</td><td><b>0.19 MW</b> per ppm · factor <b>39</b> above argon</td><td>BR-L2-A29</td></tr>
+      <tr><td>Equatorial-port-area demand / envelope · NBI share</td><td><b>0.720</b> / <b>0.719 m<sup>2</sup></b> · <b>67%</b></td><td>BOM-06</td></tr>
+      <tr><td>Admissible current window · damage ceiling</td><td>I<sub>p</sub> = <b>8.779 to 9.656 MA</b> · <b>18.85 dpa&#160;fpy<sup>&#8722;1</sup></b></td><td>KX-L1-A21</td></tr>
+      <tr><td>Burner plug coil (separate device)</td><td><b>26.49 T</b></td><td>BU-L2-A8</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The gain Q = 3.076 and
+    fusion power P<sub>fus</sub> = 85.04 MW are the fusion performance the control stack holds; Hyperion is a breeder with
+    a fuel mission. The breeder centrepost at 16.84 T and the burner plug coil at
+    26.49 T are wholly separate magnets of distinct products, and the breeder's heating complement is never conflated
+    with the burner's.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Current sustainment is the central problem</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The actuator duty as a formal problem</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations of the four sources</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Actuator-mix allocation as a constrained optimisation</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Numerical formulation and the GPU-HPC campaign</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The actuator complement and the burner contrast</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The six real-time controllers</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Results, budgets, and the operating window</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Against the literature, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#fig1-cap">The non-inductive current budget</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fig2-cap">The power ledger</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig4-cap">Electron-cyclotron frequency landscape</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig5-cap">Impurity-radiation budget</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fig3-cap">Current-drive power against efficiency</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig6-cap">The admissible current window</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = a reproduced,
+  independently re-run register anchor. <b>Honest finding</b> = a real, named limitation or staged controller bar carried
+  openly, not a completed hardware demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The duty is fixed by the design point
+      <small>The heating and current-drive duty is not a free choice: it follows from the frozen anchors. Sustain I_p 9.66 MA non-inductively at R_0 1.20 m, B_0 8 T, elongation 2.0 in a negative-triangularity (-0.30) regime at Q 3.076 and P_fus 85.04 MW; the gain-basis heating is P_aux = P_fus/Q = 27.6 MW (BR-L1-A1)</small></div>
+    <div class="band"><span class="val">9.66 MA · Q 3.076 · 85.04 MW</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The bootstrap seed is modest, from first principles
+      <small>A first-principles neoclassical drift-kinetic solution (NEO) gives the self-driven bootstrap fraction f_bs = 0.155 (0.15501), cross-checked against the Sauter parallel bootstrap in identical normalisation. The large inverse aspect ratio gives a high trapped fraction (about 0.63 at epsilon 0.40), but flat profiles and a low q_95 = 3.0 keep the value modest (BR-L2-A6, BR-L2-A16)</small></div>
+    <div class="band"><span class="val">f_bs 0.155 · f_t &#8776; 0.63</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Almost the whole current must be driven externally
+      <small>In the solenoid-free steady state every ampere is non-inductive, so with the modest bootstrap seed the actuators must drive I_CD = (1 - f_bs) I_p = 8.16 MA, about 85 percent of the plasma current, for the life of the pulse. The bootstrap supplies a 1.50 MA seed; the actuators supply the rest (BOM-07)</small></div>
+    <div class="band"><span class="val">I_CD 8.16 MA · 85% of I_p</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Drive efficiency sits inside the physical band
+      <small>The normalized current-drive efficiency gamma_CD = n_e20 R_0 I_CD / P_CD = 0.331 sits squarely inside the 0.20 to 0.40 band reported for negative-ion NBCD in a device of this size and density, so the drive solution does not rest on an optimistic efficiency (BOM-07)</small></div>
+    <div class="band"><span class="val">&#947;_CD 0.331 (0.20 to 0.40)</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Current drive dominates the power balance
+      <small>The injected drive power P_CD = 118.5 MW is more than four times the gain-basis heating power P_aux = 27.6 MW. When the current constraint binds, its shadow price scales as one over the drive efficiency, so every fractional gain in gamma_CD relaxes the whole program; drive efficiency, not raw power, is the binding quantity (BOM-07, section 4)</small></div>
+    <div class="band"><span class="val">P_CD 118.5 vs P_aux 27.6 MW</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A subcritical neutron source by design
+      <small>Current drive dominates the power balance: the breeder is a deliberately subcritical, current-drive-dominated neutron source with a fuel mission, and drive efficiency is the quantity to optimise (BOM-09)</small></div>
+    <div class="band"><span class="val">84.5 % driven</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The electron-cyclotron landscape is mapped
+      <small>The fundamental electron-cyclotron frequency is f_ce = 224 GHz at 8 T, with an O-mode cutoff f_pe = 180 GHz for n_e20 = 4.00. The controlling ratio omega_pe/omega_ce = 0.80 gives an underdense core, where O- and X-mode ECH are accessible for profile control, and an overdense edge, where power couples through electron-Bernstein-wave conversion (BOM-08)</small></div>
+    <div class="band"><span class="val">f_ce 224 GHz · &#969;_pe/&#969;_ce 0.80</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The impurity-radiation budget is set
+      <small>Heating the plasma cleanly requires keeping high-Z impurities scarce: tungsten radiates 0.19 MW of core line radiation per ppm of concentration, a factor 39 above argon at core temperature. The heating cluster schedules against this impurity budget as well as a power target (BR-L2-A29)</small></div>
+    <div class="band"><span class="val">0.19 MW/ppm W · &#215;39 vs Ar</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Port area and current window are bounded
+      <small>The equatorial-port-area demand 0.720 m^2 saturates the 0.719 m^2 envelope, dominated 67 percent by NBI, with the beam dog-leg costing -0.4 percent on the local tritium-breeding ratio. The admissible current window is I_p in [8.779, 9.656] MA over q_95 in [2.7, 3.3], bounded above by the centrepost damage ceiling 18.85 dpa per full-power year (BOM-06, KX-L1-A21)</small></div>
+    <div class="band"><span class="val">port 0.720/0.719 m<sup>2</sup> · I_p 8.779 to 9.656</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The complement is functionally redundant
+      <small>Four technologies, NBI, ECH/ECCD, ICRF and LHCD, cover heating and current drive, each served by more than one source. The redundancy is what makes the mix optimisation meaningful: the optimiser can trade among technologies to meet a target at least power or to place deposition where profile control demands (section 6)</small></div>
+    <div class="band"><span class="val">NBI · ECH/ECCD · ICRF · LHCD</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Six controllers are staged behind maturity gates
+      <small>Six real-time controllers operate the complement, each specified against the duty and validated against high-fidelity plant-twin simulation, and admitted to authority only after clearing an explicit acceptance test. Hardware-in-the-loop validation on the actuator benches is the confirming step and the one staged item, not a completed hardware demonstration (section 7)</small></div>
+    <div class="band"><span class="val">hardware-in-the-loop is the open item</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The 224 GHz gyrotron is a technology-readiness item
+      <small>The fundamental electron-cyclotron frequency at 8 T places the ECH tube at the frontier of gyrotron development. It is flagged as a technology-readiness item (BOM-08) rather than assumed, and the architecture is staged so that the ECH profile-control role can be met by the available tube complement while the frontier tube matures</small></div>
+    <div class="band"><span class="val">224 GHz tube · development frontier</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Current sustainment is the central problem of a compact ST breeder</h2>
+<p class="lead">A spherical tokamak confines a large plasma current in a small volume, which is what makes it an
+  attractive neutron source and tritium-breeder platform and, at the same time, what makes its heating and current-drive
+  (H&amp;CD) system the pacing subsystem. Everything the plant does downstream, breeding, materials testing, isotope
+  production, rests on holding a steady, well-shaped plasma, and holding it is the actuators' job.</p>
+
+<p>The Hyperion breeder holds I<sub>p</sub> = <strong>9.66 MA</strong> at a major radius of only
+  R<sub>0</sub> = <strong>1.20 m</strong> behind a centrepost magnet at a peak field of <strong>16.84 T</strong>, in a
+  negative-triangularity (&#948; = <strong>&#8722;0.30</strong>) regime chosen because it accesses good confinement
+  without the edge pressure pedestal and the edge-localised-mode cycle of conventional H-mode. Two features of that
+  design point make current drive, not heating, the dominant duty. First, the compact machine's central-solenoid
+  volt-second budget is too small to sustain an inductive flat-top, so the current must be non-inductive. Second, the
+  self-driven bootstrap fraction is modest: a first-principles neoclassical calculation gives
+  f<sub>bs</sub> = <strong>0.155</strong>, so roughly 85 percent of a nine-megaampere current must be driven by external
+  actuators for the life of the pulse. The H&amp;CD system is therefore not an auxiliary but the mechanism by which the
+  breeder exists as a steady device. Hyperion is a breeder with a fuel mission; its gain Q = <strong>3.076</strong> and
+  fusion power P<sub>fus</sub> = <strong>85.04 MW</strong> are the fusion performance the control stack must hold, and it
+  makes no net-electricity claim.</p>
+
+<p>The theory of non-inductive current drive is mature. Fisch established the general framework for driving current by
+  selectively altering the collisionality of resonant electrons; Ohkawa, and Start, Cordey and Jones developed the
+  theory of beam-driven current with the trapped-electron shielding correction; Prater and co-workers reduced
+  electron-cyclotron current drive to a quantitatively benchmarked tool; Bonoli reviewed the modern status of
+  lower-hybrid current drive at reactor-relevant parameters; and the fast-wave and minority ion-cyclotron schemes trace
+  to Stix and are now computed with self-consistent full-wave and Fokker&#8211;Planck codes. The self-driven bootstrap
+  current, which sets how much the actuators must supply, is given by the neoclassical formulas of Sauter, Angioni and
+  Lin-Liu and by the drift-kinetic solver NEO. What the literature treats as separate objects, a bootstrap calculation,
+  a beam-deposition code, an ECCD benchmark, an LHCD accessibility analysis, a learned controller, must, for a compact
+  nuclear ST, be assembled into a single actuator architecture that derives its duty from the frozen design point, writes
+  each source as an explicit governing equation, allocates power by a transparent optimisation whose shadow prices
+  identify the binding quantity, is produced by a reproducible code stack, and is operated by real-time controllers each
+  carrying a pre-registered acceptance test and a graded authority gate. This record contributes that architecture. Every
+  quantitative claim traces to a frozen result in the Kronos Physics De-Risking Register, cited inline by its serial
+  identifier (for example BR-L2-A6, BOM-07) so each number is auditable.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The actuator duty as a formal problem</h2>
+<p>The H&amp;CD duty is dictated by the design point (Table 1). Let the plasma current I<sub>p</sub>, fusion power
+  P<sub>fus</sub> and gain Q be the frozen anchors, reproduced independently by the zero-dimensional balance (BR-L1-A1)
+  and the negative-triangularity re-anchor audit (BR-L1-A7). Three quantities follow.</p>
+
+<p><strong>Auxiliary heating power, gain basis.</strong> By the definition of gain, the auxiliary heating power that
+  sustains the temperature at the operating point is
+  <span class="eqn">P<sub>aux</sub> = P<sub>fus</sub> / Q = 85.04 MW / 3.076 = <strong>27.6 MW</strong>.<span class="n">(1)</span></span></p>
+<p><strong>On the gain definition.</strong> Throughout this record, Q = 3.076 is the fusion power over the
+  27.6 MW of heating power that holds the operating temperature; the 118.5 MW of current-drive power that
+  sustains the solenoid-free plasma is booked separately. Counting all absorbed power, the plasma gain is about
+  0.6. The breeder's mission is neutrons and fuel, so this is reported as the cost of current drive, not as a
+  figure of merit.</p>
+
+
+<p><strong>Externally driven current.</strong> With a self-driven bootstrap fraction f<sub>bs</sub>, the non-inductive
+  current balance in the solenoid-free steady state requires the actuators to supply
+  <span class="eqn">I<sub>CD</sub> = (1 &#8722; f<sub>bs</sub>) I<sub>p</sub> = (1 &#8722; 0.155) &#215; 9.66 MA = <strong>8.16 MA</strong>,<span class="n">(2)</span></span>
+  using the neoclassical value f<sub>bs</sub> = 0.155 (BR-L2-A6, BR-L2-A16).</p>
+
+<p><strong>Injected drive power.</strong> At the normalized current-drive efficiency of the beam-driven design solution
+  (BOM-07), &#947;<sub>CD</sub> = n<sub>e20</sub> R<sub>0</sub> I<sub>CD</sub> / P<sub>CD</sub> = 0.331 (inside the 0.20
+  to 0.40 physical band), the injected power required to drive I<sub>CD</sub> is
+  <span class="eqn">P<sub>CD</sub> = n<sub>e20</sub> R<sub>0</sub> I<sub>CD</sub> / &#947;<sub>CD</sub> = (4.00 &#215; 1.20 &#215; 8.16) / 0.331 = <strong>118.5 MW</strong>,<span class="n">(3)</span></span>
+  with the line-averaged density n<sub>e20</sub> = f<sub>G</sub> n<sub>GW</sub> = 0.30 &#215; 13.34 = <strong>4.00</strong>
+  (in units of 10<sup>20</sup> m<sup>&#8722;3</sup>) fixed by the Greenwald fraction f<sub>G</sub> = 0.30 (KX-L1-A2).
+  Equations (1) to (3) expose the defining tension of a breeder: the power needed to <em>sustain the current</em>,
+  P<sub>CD</sub> = 118.5 MW, is more than four times the power needed to <em>sustain the gain</em>,
+  P<sub>aux</sub> &#8776; 27.6 MW (Figures 1 and 2). The machine is a deliberately subcritical neutron source. Because
+  current drive dominates the power balance, current-drive <em>efficiency</em>, amperes per watt delivered on the right
+  flux surface, is the single highest-value quantity for the system to optimise. Section 4 makes this precise as a
+  shadow price.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig1budget"
+         aria-label="The non-inductive current budget as a stacked bar. A 1.50 megaampere bootstrap seed at the base and an 8.16 megaampere externally driven remainder above it sum to the plasma current of 9.66 megaampere, so about 85 percent of the current is driven by the actuators.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The non-inductive current budget</text>
+        <text x="20" y="44" class="lbl">BR-L2-A6 / BOM-07; the plasma current as a bootstrap seed plus an externally driven remainder</text>
+        <!-- y axis 0..10 MA, 20px/MA, y=270 - MA*20 -->
+        <line x1="120" y1="70" x2="120" y2="270" class="ax"/>
+        <line x1="120" y1="270" x2="520" y2="270" class="ax"/>
+        <text x="46" y="174" text-anchor="middle" class="lbl" transform="rotate(-90 46 174)">plasma current, MA</text>
+        <text x="112" y="274" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="112" y="234" text-anchor="end" class="lbl" font-size="8.5">2</text>
+        <text x="112" y="194" text-anchor="end" class="lbl" font-size="8.5">4</text>
+        <text x="112" y="154" text-anchor="end" class="lbl" font-size="8.5">6</text>
+        <text x="112" y="114" text-anchor="end" class="lbl" font-size="8.5">8</text>
+        <text x="112" y="74"  text-anchor="end" class="lbl" font-size="8.5">10</text>
+        <!-- bootstrap 1.50 MA: y=270-30=240 -->
+        <rect x="300" y="240" width="120" height="30" fill="#2f7a44"/>
+        <text x="360" y="259" text-anchor="middle" class="val" font-size="10" fill="#fff">1.50 MA</text>
+        <!-- driven 8.16 MA: from 240 up to 270-193.2=76.8 -->
+        <rect x="300" y="77" width="120" height="163" fill="#1e3a6a"/>
+        <text x="360" y="162" text-anchor="middle" class="val" font-size="12" fill="#fff">8.16 MA</text>
+        <!-- total marker -->
+        <line x1="300" y1="77" x2="300" y2="77" class="ax"/>
+        <text x="360" y="68" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">I_p = 9.66 MA</text>
+        <!-- legend / annotation -->
+        <rect x="470" y="150" width="14" height="14" fill="#1e3a6a"/><text x="490" y="161" class="lbl" font-size="9">externally driven (85%)</text>
+        <rect x="470" y="172" width="14" height="14" fill="#2f7a44"/><text x="490" y="183" class="lbl" font-size="9">bootstrap seed (f_bs 0.155)</text>
+        <text x="490" y="210" class="lbl" font-size="9" fill="#8a6a1e">the actuators supply 8.16 MA</text>
+        <text x="490" y="224" class="lbl" font-size="9" fill="#8a6a1e">for the life of the pulse</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 1. The non-inductive current budget.</b> (BR-L2-A6, BOM-07.) In the solenoid-free
+    steady state every ampere is non-inductive: a <b>1.50 MA</b> bootstrap seed (f<sub>bs</sub> = 0.155) plus an
+    <b>8.16 MA</b> externally driven remainder sum to I<sub>p</sub> = <b>9.66 MA</b>. About 85 percent of the current is
+    driven by the actuators.
+    <span class="chart-note">Alt text: a stacked bar of plasma current with a 1.50 megaampere bootstrap seed at the base
+    and an 8.16 megaampere driven remainder above it, summing to 9.66 megaampere.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig2ledger"
+         aria-label="The power ledger as three bars: fusion power 85.04 megawatts, gain-basis heating 27.6 megawatts, and injected drive power 118.5 megawatts. The injected drive power is more than four times the gain-basis heating. No economic quantity is shown.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The power ledger: drive dominates, the breeder is subcritical by design</text>
+        <text x="20" y="44" class="lbl">BOM-07 / BOM-09; powers in MW. No economic quantity is shown.</text>
+        <!-- y axis 0..150 MW, y=290-(P/150)*220 -->
+        <line x1="96" y1="70" x2="96" y2="290" class="ax"/>
+        <line x1="96" y1="290" x2="712" y2="290" class="ax"/>
+        <text x="40" y="184" text-anchor="middle" class="lbl" transform="rotate(-90 40 184)">power, MW</text>
+        <text x="88" y="294" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="88" y="221" text-anchor="end" class="lbl" font-size="8.5">50</text>
+        <text x="88" y="147" text-anchor="end" class="lbl" font-size="8.5">100</text>
+        <text x="88" y="74" text-anchor="end" class="lbl" font-size="8.5">150</text>
+        <!-- bars: centres 180,340,500 w=92 ; P_fus 85.04 -> h=124.7 top 165.3 -->
+        <rect x="134" y="165" width="92" height="125" fill="#b8882e"/>
+        <text x="180" y="157" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">85.04</text>
+        <text x="180" y="306" text-anchor="middle" class="lbl" font-size="8.5">fusion P_fus</text>
+        <!-- P_aux 27.6 -> h=40.5 top 249.5 -->
+        <rect x="294" y="250" width="92" height="40" fill="#2f7a44"/>
+        <text x="340" y="242" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">27.6</text>
+        <text x="340" y="306" text-anchor="middle" class="lbl" font-size="8.5">gain heating P_aux</text>
+        <!-- P_CD 118.5 -> h=173.8 top 116.2 -->
+        <rect x="454" y="116" width="92" height="174" fill="#1e3a6a"/>
+        <text x="500" y="108" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">118.5</text>
+        <text x="500" y="306" text-anchor="middle" class="lbl" font-size="8.5">drive P_CD</text>
+        
+        <!-- ratio annotation -->
+        <path d="M386 225 H454" stroke="var(--kfe-gold)" stroke-width="1.4"/>
+        <path d="M386 225 l8 -4 0 8 z" fill="var(--kfe-gold)"/><path d="M454 225 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <text x="420" y="219" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">&#215; 4.3</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 2. The power ledger.</b> (BOM-07, BOM-09.) The injected drive power
+    (<b>118.5 MW</b>) is more than four times the gain-basis heating (<b>27.6 MW</b>). The breeder is current-drive-dominated and
+    deliberately subcritical. No economic quantity appears anywhere in the ledger.
+    <span class="chart-note">Alt text: three bars, fusion power 85.04 megawatts, gain-basis heating 27.6 megawatts, and injected drive power 118.5 megawatts, with the drive bar more than four
+    times the heating bar.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The heating and current-drive duty implied by the frozen design point. Every entry follows from a
+  design anchor or a first-principles result in the register.</caption>
+<thead><tr><th>Duty quantity</th><th>Value</th><th>Basis (serial)</th></tr></thead>
+<tbody>
+  <tr><td>Plasma current I<sub>p</sub></td><td><b>9.66 MA</b></td><td>design anchor (BR-L1-A1/A7)</td></tr>
+  <tr><td>Fusion power P<sub>fus</sub></td><td>85.04 MW</td><td>design anchor (BR-L1-A1)</td></tr>
+  <tr><td>Gain Q</td><td>3.076</td><td>design anchor (BR-L1-A1)</td></tr>
+  <tr><td>Gain-basis heating P<sub>aux</sub> = P<sub>fus</sub>/Q</td><td>27.6 MW</td><td>eq. (1)</td></tr>
+  <tr><td>Bootstrap fraction f<sub>bs</sub></td><td>0.155</td><td>NEO drift-kinetic (BR-L2-A6/A16)</td></tr>
+  <tr><td>Externally driven current I<sub>CD</sub></td><td><b>8.16 MA</b></td><td>eq. (2); BOM-07</td></tr>
+  <tr><td>Normalized CD efficiency &#947;<sub>CD</sub></td><td>0.331 (band 0.20 to 0.40)</td><td>BOM-07</td></tr>
+  <tr><td>Injected drive power P<sub>CD</sub></td><td><b>118.5 MW</b></td><td>eq. (3); BOM-07</td></tr>
+  <tr><td>Deposition regime</td><td>off-axis, &#948; = &#8722;0.30</td><td>NT profile control (BR-L2-A19)</td></tr>
+</tbody></table></div>
+
+<p>The negative-triangularity regime adds a <em>deposition</em> requirement. Holding a quiet, subcritical, ELM-free edge
+  at &#948; = &#8722;0.30 (BR-CX-08) depends on where power and current are deposited across the profile, which places a
+  premium on steerable, off-axis actuators rather than fixed central deposition. The duty is thus threefold: deliver the
+  heating implied by the gain, drive 8.16 MA as efficiently as possible, and place both on target across the profile.
+  This is the physics context of the negative-triangularity confinement result and of the current-drive and bootstrap
+  companion study, which fixes the non-inductive balance this architecture serves.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations of the four sources</h2>
+<p><strong>Non-inductive current balance.</strong> The toroidal plasma current evolves under the circuit equation
+  coupling it to the poloidal flux. Integrating over a flux surface, the surface-averaged Ohm's law relates the parallel
+  electric field to the neoclassical resistivity and the difference between the total, bootstrap and driven currents. In
+  a solenoid-free steady state the volt-second source is exhausted, the loop voltage and the parallel field tend to zero,
+  and dI<sub>p</sub>/dt = 0 forces every ampere to be non-inductive:
+  <span class="eqn">I<sub>p</sub> = I<sub>bs</sub> + I<sub>CD</sub>, &#160;&#160; I<sub>bs</sub> = f<sub>bs</sub> I<sub>p</sub>, &#160;&#160; I<sub>CD</sub> = (1 &#8722; f<sub>bs</sub>) I<sub>p</sub>.<span class="n">(4)</span></span>
+  Equation (4) is the current budget of Figure 1: a 1.50 MA bootstrap seed and an 8.16 MA externally driven remainder.
+  The solenoid-free flat-top it defines is the operating point of the startup and ramp companion study, whose
+  reduced volt-second model puts the current-drive-limited ramp at about 43 s with a flux consumption of about 20 Wb
+  (BR-CX-07).</p>
+
+<p><strong>Neoclassical bootstrap current.</strong> The self-driven current follows from the neoclassical parallel force
+  balance. In the Sauter form the flux-surface-averaged bootstrap current density is a sum of terms proportional to the
+  logarithmic gradients of pressure, electron temperature and ion temperature, with transport coefficients that are
+  rational functions of the effective trapped-particle fraction
+  <span class="eqn">f<sub>t</sub> = 1 &#8722; (1 &#8722; &#949;)<sup>2</sup> / [ &#8730;(1 &#8722; &#949;<sup>2</sup>) (1 + 1.46 &#8730;&#949;) ], &#160;&#160; &#949; = a / R<sub>0</sub> = 0.40,<span class="n">(5)</span></span>
+  and of the collisionality. The large inverse aspect ratio of an ST gives a high trapped fraction
+  (f<sub>t</sub> &#8776; <strong>0.63</strong> at &#949; = 0.40), which enhances the bootstrap coefficients; the modest
+  <em>value</em> f<sub>bs</sub> = 0.155 results nonetheless because the pressure and density profiles at the
+  negative-triangularity operating point are relatively flat and q<sub>95</sub> = 3.0 is low. Rather than rely on the
+  analytic coefficients, the frozen value is taken from a first-principles solution of the drift-kinetic equation by NEO
+  (BR-L2-A6): f<sub>bs</sub> = 0.15501, cross-checked against the Sauter parallel bootstrap in identical normalisation
+  (BR-L2-A16). This is the number that enters equations (2) and (4).</p>
+
+<p><strong>Current-drive efficiency.</strong> For any wave- or beam-driven scheme, the driven current density relates to
+  the absorbed power density through the Fisch efficiency, which integrates over the plasma to the engineering figure of
+  merit used throughout this record,
+  <span class="eqn">&#947;<sub>CD</sub> &#8801; n<sub>e20</sub> R<sub>0</sub> I<sub>CD</sub> / P<sub>CD</sub> &#160; [ 10<sup>20</sup> A W<sup>&#8722;1</sup> m<sup>&#8722;2</sup> ],<span class="n">(6)</span></span>
+  whose numerical value 0.331 at the design point (BOM-07) sits inside the 0.20 to 0.40 band typical of negative-ion
+  NBCD in a device of this size and density. Equation (6) is the axis of Figure 3: the injected power scales inversely
+  with &#947;<sub>CD</sub>, so a fractional gain in drive efficiency lowers the whole P<sub>CD</sub> budget
+  proportionally, the payoff that motivates the current-drive-efficiency controller of section 7.</p>
+
+<p><strong>Neutral-beam deposition, driven current and shine-through.</strong> The workhorse actuator is negative-ion
+  neutral-beam injection. A neutral of energy E<sub>b</sub> deposits by charge-exchange and impact ionisation; the
+  surviving (shine-through) fraction is the exponential attenuation of the beam along its chord, which must be held below
+  the far-wall power-load limit by the shine-through monitor. The choice of E<sub>b</sub> = 1 MeV deuterium negative-ion
+  beams is forced by two facts: positive-ion neutralisation efficiency collapses above about 100 keV per nucleon,
+  mandating negative ions at this energy; and at n<sub>e20</sub> = 4.00 over a chord of order 2a &#8776; 0.96 m a lower
+  energy would deposit too shallowly and raise the shine-through. The beam-driven current carries the trapped-electron
+  shielding correction of Ohkawa and Start&#8211;Cordey, with a back-current factor G(Z<sub>eff</sub>, &#949;) that grows
+  with &#949;; in the ST the large inverse aspect ratio makes G sizeable, partially recovering the electron shielding and
+  improving NBCD efficiency relative to a conventional tokamak. The deposition profile is computed by the Monte-Carlo
+  fast-ion module NUBEAM. Reconciling the shielded NBCD with the design current gives the 118.5 MW, eight-beamline
+  (N+1 redundant), 1 MeV deuterium solution of BOM-07.</p>
+
+<p><strong>Electron-cyclotron waves: dispersion, cutoffs and Bernstein conversion.</strong> Electron-cyclotron heating
+  and current drive deposit power at the cyclotron resonance, giving a fundamental
+  f<sub>ce</sub> = 28 GHz&#160;T<sup>&#8722;1</sup> &#215; B<sub>0</sub> = <strong>224 GHz</strong> at
+  B<sub>0</sub> = 8 T (BOM-08; Figure 4). Wave access is governed by the cold-plasma cutoffs. The ordinary (O-) mode is
+  cut off at the plasma frequency f<sub>pe</sub> = <strong>180 GHz</strong> for n<sub>e20</sub> = 4.00, and the
+  extraordinary (X-) mode right-hand cutoff sits higher still. The controlling ratio is
+  &#969;<sub>pe</sub>/&#969;<sub>ce</sub> = 180/224 = <strong>0.80</strong>: the core is <em>underdense</em>, so
+  conventional O- and X-mode ECH is accessible for central deposition and profile control, but the edge is
+  <em>overdense</em> (&#969;<sub>pe</sub> &gt; &#969;<sub>ce</sub>), where power must be coupled through
+  electron-Bernstein-wave mode conversion. The ECCD efficiency follows the Fisch&#8211;Boozer mechanism supplemented by
+  the Ohkawa trapped-particle current, and its narrow, steerable deposition is set by the resonance location, which the
+  launch mirror moves in real time. A complement of about 15+2 gyrotrons at 1 MW delivers about <strong>15 MW</strong>;
+  the 224 GHz tube is at the frontier of gyrotron development and is flagged as such (BOM-08).</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="fig4ech"
+         aria-label="The electron-cyclotron frequency landscape on a linear frequency axis from 100 to 500 gigahertz. The O-mode cutoff at the plasma frequency 180 gigahertz sits below the fundamental cyclotron resonance at 224 gigahertz; the extraordinary-mode right-hand cutoff is at 324 gigahertz and the second harmonic at 448 gigahertz. The ratio of plasma to cyclotron frequency is 0.80, so the core is underdense and the edge overdense.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Electron-cyclotron frequency landscape at B_0 = 8 T</text>
+        <text x="20" y="44" class="lbl">BOM-08; cutoffs and resonances on a linear frequency axis (GHz)</text>
+        <!-- axis 100..500 GHz, x=100+(f-100)/400*600 -->
+        <line x1="100" y1="210" x2="700" y2="210" class="ax"/>
+        <text x="100" y="230" text-anchor="middle" class="lbl" font-size="9">100</text>
+        <text x="250" y="230" text-anchor="middle" class="lbl" font-size="9">200</text>
+        <text x="400" y="230" text-anchor="middle" class="lbl" font-size="9">300</text>
+        <text x="550" y="230" text-anchor="middle" class="lbl" font-size="9">400</text>
+        <text x="700" y="230" text-anchor="middle" class="lbl" font-size="9">500</text>
+        <text x="400" y="250" text-anchor="middle" class="lbl">frequency, GHz</text>
+        <!-- O-mode cutoff f_pe 180 -> x=220 -->
+        <line x1="220" y1="86" x2="220" y2="210" stroke="var(--plasma)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <circle cx="220" cy="210" r="3.5" fill="var(--plasma)"/>
+        <text x="220" y="78" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">f_pe 180</text>
+        <text x="220" y="66" text-anchor="middle" class="lbl" font-size="7.5">O-mode cutoff</text>
+        <!-- fundamental f_ce 224 -> x=286 -->
+        <line x1="286" y1="120" x2="286" y2="210" stroke="#1e3a6a" stroke-width="2"/>
+        <circle cx="286" cy="210" r="4" fill="#1e3a6a"/>
+        <text x="286" y="112" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">f_ce 224</text>
+        <text x="286" y="100" text-anchor="middle" class="lbl" font-size="7.5">fundamental</text>
+        <!-- X R-cutoff 324 -> x=436 -->
+        <line x1="436" y1="140" x2="436" y2="210" stroke="#9aa6b6" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="436" y="132" text-anchor="middle" class="lbl" font-size="8.5" fill="#5a6472">f_R 324</text>
+        <text x="436" y="121" text-anchor="middle" class="lbl" font-size="7.5">X R-cutoff</text>
+        <!-- 2 f_ce 448 -> x=622 -->
+        <line x1="622" y1="150" x2="622" y2="210" stroke="#1e3a6a" stroke-width="1.6"/>
+        <text x="622" y="142" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a">2 f_ce 448</text>
+        <!-- underdense / overdense band -->
+        <rect x="100" y="166" width="186" height="26" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="193" y="183" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a">core underdense: O/X accessible</text>
+        <rect x="300" y="166" width="300" height="26" rx="5" fill="#fdeef7" stroke="#f3c9df"/>
+        <text x="450" y="183" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">edge overdense: electron-Bernstein coupling</text>
+        <text x="193" y="60" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">&#969;_pe / &#969;_ce = 180 / 224 = 0.80</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 4. Electron-cyclotron frequency landscape.</b> (BOM-08.) The fundamental
+    f<sub>ce</sub> = <b>224 GHz</b> at 8 T sits above the O-mode cutoff f<sub>pe</sub> = <b>180 GHz</b>; the controlling
+    ratio &#969;<sub>pe</sub>/&#969;<sub>ce</sub> = <b>0.80</b> gives an underdense core, where O- and X-mode ECH are
+    accessible, and an overdense edge, where power couples through electron-Bernstein-wave conversion.
+    <span class="chart-note">Alt text: a linear frequency axis from 100 to 500 gigahertz with the O-mode cutoff at 180,
+    the fundamental cyclotron resonance at 224, the extraordinary-mode cutoff at 324 and the second harmonic at 448, and
+    a core-underdense, edge-overdense boundary at a frequency ratio of 0.80.</span></figcaption>
+</figure>
+
+<p><strong>Ion-cyclotron fast waves and impedance matching.</strong> Ion-cyclotron heating couples bulk and minority
+  ions through the fast magnetosonic wave, whose cold-plasma dispersion is set by the Stix parameters; minority heating
+  deposits at the minority cyclotron resonance and is computed self-consistently by full-wave plus Fokker&#8211;Planck
+  solvers. The antenna presents a plasma-dependent loading resistance that varies with edge density and the
+  plasma&#8211;antenna gap, so the coupled power is throttled by the reflection coefficient
+  <span class="eqn">|&#915;|<sup>2</sup> = | (Z<sub>L</sub> &#8722; Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>) |<sup>2</sup>,<span class="n">(7)</span></span>
+  where Z<sub>L</sub> is the time-varying antenna load impedance and Z<sub>0</sub> the transmission-line impedance.
+  Minimising |&#915;|<sup>2</sup> in real time is the task of the impedance matcher (section 7), which must run on a fast
+  loop because the load changes faster than the profile-rate controllers above it.</p>
+
+<p><strong>Lower-hybrid accessibility.</strong> Lower-hybrid current drive is the most efficient off-axis actuator per
+  watt but is constrained by wave accessibility: a launched parallel index below the accessibility limit is reflected
+  before it reaches the core, and the LHCD efficiency scales as the inverse square of the parallel index. At
+  &#969;<sub>pe</sub>/&#969;<sub>ce</sub> = 0.80 the accessibility floor is modest, so LHCD is retained as an efficient
+  outer-radius actuator in the complement, supporting the non-inductive flat-top where the bootstrap seed and NBCD leave
+  a gap.</p>
+
+<p><strong>Impurity-radiation constraint.</strong> Sustaining 27.6 MW of heating <em>cleanly</em> requires keeping
+  wall-sputtered high-Z impurities scarce, because core line radiation scales with the cooling function L<sub>Z</sub>(T<sub>e</sub>),
+  and tungsten radiates strongly even at core temperature: a collisional-radiative calculation gives a tungsten cooling
+  function at 15 keV a factor <strong>39</strong> above argon (BR-L2-A29). The resulting sensitivity is a tungsten
+  tolerance of <strong>0.19 MW</strong> of radiated power per part-per-million of core concentration (Figure 5). The
+  heating-mix and power controllers therefore schedule against an impurity budget as well as a power target, and the
+  impurity-transport controller holds the core tungsten concentration below the limit.</p>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 280" role="img" id="fig5rad"
+         aria-label="The impurity-radiation budget. On a logarithmic cooling-function axis the tungsten cooling function at 15 kiloelectronvolts stands a factor 39 above argon, setting a core tolerance of 0.19 megawatts of radiated power per part per million of tungsten.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Impurity-radiation budget: tungsten tolerance 0.19 MW per ppm</text>
+        <text x="20" y="44" class="lbl">BR-L2-A29; cooling function L_Z at 15 keV (log scale, W m^3)</text>
+        <!-- log y from 1e-34 (y=250) to 1e-31 (y=70), 60px/decade -->
+        <line x1="150" y1="60" x2="150" y2="250" class="ax"/>
+        <line x1="150" y1="250" x2="620" y2="250" class="ax"/>
+        <text x="142" y="253" text-anchor="end" class="lbl" font-size="8">1e-34</text>
+        <text x="142" y="193" text-anchor="end" class="lbl" font-size="8">1e-33</text>
+        <text x="142" y="133" text-anchor="end" class="lbl" font-size="8">1e-32</text>
+        <text x="142" y="73"  text-anchor="end" class="lbl" font-size="8">1e-31</text>
+        <!-- argon 1.45e-33 -> y=180.4 -->
+        <rect x="235" y="180" width="110" height="70" fill="#b8882e"/>
+        <text x="290" y="172" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">1.45e-33</text>
+        <text x="290" y="266" text-anchor="middle" class="lbl" font-size="9">argon (reference seed)</text>
+        <!-- tungsten 5.7e-32 -> y=84.4 -->
+        <rect x="455" y="84" width="110" height="166" fill="#9b2f6e"/>
+        <text x="510" y="76" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">5.7e-32</text>
+        <text x="510" y="266" text-anchor="middle" class="lbl" font-size="9">tungsten (wall sputter)</text>
+        <!-- x39 arrow -->
+        <path d="M400 84 V180" stroke="#2f7a44" stroke-width="1.6"/>
+        <path d="M400 84 l-4 8 8 0 z" fill="#2f7a44"/><path d="M400 180 l-4 -8 8 0 z" fill="#2f7a44"/>
+        <text x="408" y="130" class="val" font-size="12" fill="#2f6b43">&#215; 39</text>
+        <text x="632" y="120" class="lbl" font-size="8.5" fill="#9b2f6e">0.19 MW radiated</text>
+        <text x="632" y="132" class="lbl" font-size="8.5" fill="#9b2f6e">per ppm tungsten</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 5. Impurity-radiation budget.</b> (BR-L2-A29.) At 15 keV the tungsten cooling
+    function stands a factor <b>39</b> above argon, setting a core tolerance of <b>0.19 MW</b> of radiated power per ppm
+    of tungsten. The impurity-transport controller holds the core concentration below this limit.
+    <span class="chart-note">Alt text: a logarithmic bar comparison of the argon and tungsten cooling functions at 15
+    kiloelectronvolts, tungsten a factor 39 higher, annotated with the 0.19 megawatt per ppm tungsten tolerance.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Actuator-mix allocation as a constrained optimisation</h2>
+<p>The complement is functionally redundant, heating and current drive are each served by more than one technology, so
+  the assignment of power across the actuators is an optimisation, not a fixed recipe. We pose it as a constrained
+  nonlinear program: minimise the total injected power subject to the non-inductive current constraint (the driven
+  currents plus the bootstrap seed equal the plasma current), a heating constraint (the absorbed heating plus the alpha
+  power meets the gain-basis demand), a deposition or profile constraint (the total current profile tracks a target
+  within tolerance), shine-through and wall-load limits, an impurity-radiation limit, and the actuator power bounds. The
+  Lagrangian carries a multiplier on each constraint, and the stationarity (Karush&#8211;Kuhn&#8211;Tucker) condition
+  with respect to each actuator power balances the unit cost of power against the marginal current it buys, the marginal
+  heating it delivers, and the marginal constraint it loads. When the current constraint is the binding one, the
+  situation of a current-drive-dominated breeder, its multiplier reduces to the marginal power per marginal ampere,
+  <span class="eqn">&#955;<sub>I</sub> = ( &#8706;I<sub>CD,k</sub> / &#8706;P<sub>k</sub> )<sup>&#8722;1</sup> &#8733; 1 / &#947;<sub>CD</sub>,<span class="n">(8)</span></span>
+  that is, <em>the shadow price of current is the inverse of drive efficiency</em>. Equation (8) is the formal statement
+  of this record's central claim: because I<sub>CD</sub> is the binding constraint and &#955;<sub>I</sub> scales as
+  1/&#947;<sub>CD</sub>, every marginal improvement in current-drive efficiency relaxes the whole program, which is why
+  the mix optimiser assigns the current burden to the highest-efficiency actuator subject to the deposition and wall
+  constraints, and why the efficiency optimiser is the highest-value controller in the stack. The optimum is computed
+  offline by sequential quadratic programming and tracked online by a linearised quadratic program (section 7).</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig3cd"
+         aria-label="Injected current-drive power against normalized drive efficiency at the fixed 8.16 megaampere duty. The power falls inversely with efficiency; the design point sits at an efficiency of 0.331 and a power of 118.5 megawatts, inside the shaded physical band from 0.20 to 0.40, and well above the 27.6 megawatt gain-basis heating line.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Drive efficiency is the lever: P_CD scales inversely with &#947;_CD</text>
+        <text x="20" y="44" class="lbl">BOM-07; injected drive power vs normalized efficiency at the fixed 8.16 MA duty</text>
+        <!-- band 0.20..0.40 -> x 150..650 -->
+        <rect x="150" y="60" width="500" height="210" class="band"/>
+        <text x="158" y="74" class="lbl" font-size="8.5" fill="#2f6b43">physical band 0.20 to 0.40</text>
+        <!-- axes: x gamma 0.18..0.42 -> x=100+(g-0.18)/0.24*600 ; y P 0..210 -> y=290-(P/210)*220 -->
+        <line x1="100" y1="60" x2="100" y2="290" class="ax"/>
+        <line x1="100" y1="290" x2="710" y2="290" class="ax"/>
+        <text x="46" y="175" text-anchor="middle" class="lbl" transform="rotate(-90 46 175)">P_CD, MW</text>
+        <text x="405" y="316" text-anchor="middle" class="lbl">normalized current-drive efficiency &#947;_CD</text>
+        <text x="94" y="293" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="94" y="238" text-anchor="end" class="lbl" font-size="8.5">50</text>
+        <text x="94" y="185" text-anchor="end" class="lbl" font-size="8.5">100</text>
+        <text x="94" y="133" text-anchor="end" class="lbl" font-size="8.5">150</text>
+        <text x="94" y="80"  text-anchor="end" class="lbl" font-size="8.5">200</text>
+        <text x="150" y="304" text-anchor="middle" class="lbl" font-size="8.5">0.20</text>
+        <text x="275" y="304" text-anchor="middle" class="lbl" font-size="8.5">0.25</text>
+        <text x="400" y="304" text-anchor="middle" class="lbl" font-size="8.5">0.30</text>
+        <text x="525" y="304" text-anchor="middle" class="lbl" font-size="8.5">0.35</text>
+        <text x="650" y="304" text-anchor="middle" class="lbl" font-size="8.5">0.40</text>
+        <!-- inverse curve P=39.168/g : pts (0.20,195.8)->(150,84.9) (0.25,156.7)->(275,125.8) (0.30,130.6)->(400,153.2) (0.331,118.3)->(477,166) (0.35,111.9)->(525,172.8) (0.40,97.9)->(650,187.4) -->
+        <path d="M150 85 Q210 104 275 126 Q340 148 400 153 Q450 165 525 173 Q590 181 650 187" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <!-- gain-basis heating line P=27.6 -> y=290-28.9=261.1 -->
+        <line x1="100" y1="261" x2="710" y2="261" stroke="#b8882e" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="706" y="256" text-anchor="end" class="lbl" font-size="8.5" fill="#8a6a1e">gain-basis heating 27.6 MW</text>
+        <!-- design point (0.331,118.5) -> x=477, y=290-(118.5/210)*220=165.9 -->
+        <circle cx="477" cy="166" r="6" fill="var(--plasma)"/>
+        <text x="500" y="150" class="val" font-size="9" fill="#9b2f6e">design duty</text>
+        <text x="500" y="163" class="lbl" font-size="8.5" fill="#9b2f6e">&#947;_CD 0.331</text>
+        <text x="500" y="176" class="lbl" font-size="8.5" fill="#9b2f6e">P_CD 118.5 MW</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 3. Current-drive power against efficiency.</b> (BOM-07.) At the fixed
+    <b>8.16 MA</b> duty the injected power P<sub>CD</sub> = n<sub>e20</sub> R<sub>0</sub> I<sub>CD</sub> /
+    &#947;<sub>CD</sub> falls inversely with the drive efficiency. The design point sits at
+    &#947;<sub>CD</sub> = <b>0.331</b>, P<sub>CD</sub> = <b>118.5 MW</b>, inside the <b>0.20 to 0.40</b> physical band and
+    well above the 27.6 MW heating line. The inverse scaling is why drive efficiency is the binding shadow price of
+    equation (8).
+    <span class="chart-note">Alt text: a curve of injected drive power falling as the normalized current-drive
+    efficiency rises, with the design point marked at efficiency 0.331 and power 118.5 megawatts inside a shaded 0.20 to
+    0.40 band.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Numerical formulation and the GPU-HPC campaign</h2>
+<p>The source terms of section 3 are not independent: the bootstrap depends on the pressure profile, which depends on
+  where heating is deposited; the driven current depends on the equilibrium, which depends on the total current profile.
+  The self-consistent operating point is therefore the fixed point of a coupled map that chains the free-boundary
+  equilibrium solver (FreeGS/FreeGSNKE; BR-L1-A12, BR-L2-A19), the flux-driven transport solver (TGYRO with TGLF/CGYRO
+  fluxes; BR-L1-A11, BR-L2-A17), the neoclassical bootstrap solver (NEO; BR-L2-A6), and the ray-tracing plus
+  bounce-averaged Fokker&#8211;Planck current-drive solver (GENRAY and CQL3D, with NUBEAM for the beams). The iteration is
+  advanced by a Picard update with under-relaxation and declared converged when the maximum relative change across all
+  fields falls below 10<sup>&#8722;3</sup>. Under-relaxation (relaxation factor about 0.5) is required near the
+  negative-triangularity marginal state, where the transport solver shows stiff limit-cycle behaviour (a TGYRO residual
+  of 0.61 noted at BR-L1-A11).</p>
+
+<p>Two of the solvers carry the physics that sets the frozen numbers. NEO expands the drift-kinetic distribution in a
+  spectral basis, Legendre polynomials in pitch angle and energy polynomials in speed, and solves the resulting linear
+  system for the neoclassical flows; f<sub>bs</sub> converges in the spectral resolution to 0.15501. CQL3D solves the
+  bounce-averaged Fokker&#8211;Planck equation on a two-dimensional velocity grid, with a Coulomb collision operator, the
+  quasilinear diffusion supplied by the GENRAY ray spectrum and the beam source; the collision operator is differenced by
+  the Chang&#8211;Cooper scheme to preserve positivity and the Maxwellian null space, and the driven current is the
+  parallel velocity moment of the distribution.</p>
+
+<p>Every quantitative result in this record was produced or reproduced on a GPU high-performance-computing campaign that
+  carries the de-risking analyses across the breeder; no hardware model or vendor is named, and no economic quantity is
+  computed anywhere in the pipeline. The GPU-resident workloads are the gyrokinetic and quasilinear transport solves, the
+  NEO drift-kinetic linear solve, and the Monte-Carlo transport used for beam-port streaming and shine-through wall
+  loading: the neutronics balance that fixes the port-streaming penalty was run with OpenMC and ENDF/B-VIII.0 at
+  1.2&#215;10<sup>8</sup> histories (BR-L1-A5), and the port-area and streaming study (BOM-06) resolves the
+  <strong>&#8722;0.4 percent</strong> tritium-breeding-ratio penalty of the beam dog-leg (0.742 to 0.739). The
+  &#947;<sub>CD</sub> sensitivity band of Figure 3 and the global uncertainty ranking were swept with a
+  4&#215;10<sup>4</sup>-sample Monte-Carlo (KX-L1-A5). Reproducibility is enforced at the level of frozen anchors: the
+  campaign independently reproduces Q = 3.076, P<sub>fus</sub> = 85.04 MW, I<sub>p</sub> = 9.66 MA (BR-L1-A1),
+  f<sub>bs</sub> = 0.155 (BR-L2-A6) and the current-drive solution I<sub>CD</sub> = 8.16 MA, P<sub>CD</sub> = 118.5 MW
+  (BOM-07), each tagged by its serial. No cost, budget or compute-spend quantity is part of this methodology or of any
+  result.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The actuator complement and the burner contrast</h2>
+<p>Four heating and current-drive technologies cover the duty, each with a distinct role (Table 2). NBI is the workhorse
+  for off-axis heating and current drive: 118.5 MW across eight 1 MeV deuterium beamlines (N+1 redundant), 67 percent of
+  the port-area budget. ECH/ECCD provides steerable, localised deposition for profile control, set by a movable launch
+  mirror: about 15 MW from about 15+2 gyrotrons at 224 GHz, with electron-Bernstein-wave conversion for the overdense
+  edge. ICRF provides bulk and minority ion heating through the fast wave, impedance-matched in real time. LHCD provides
+  efficient outer-radius current drive within the accessibility limit, supporting the non-inductive flat-top. The
+  complement is deliberately redundant in function, which is what makes the mix optimisation of section 4 meaningful: the
+  optimiser can trade among technologies to meet a target at least power or to place deposition where profile control
+  demands.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> The four-technology actuator complement: role, governing physics, design figure and register serial.</caption>
+<thead><tr><th>Actuator</th><th>Role</th><th>Governing physics</th><th>Design figure (serial)</th></tr></thead>
+<tbody>
+  <tr><td>NBI (deuterium, 1 MeV)</td><td>off-axis heating and current drive</td><td>trapped-electron-shielded NBCD; shine-through</td><td>118.5 MW, 8 beamlines (BOM-07)</td></tr>
+  <tr><td>ECH/ECCD (224 GHz)</td><td>localised, steerable profile control</td><td>EC dispersion and O/X cutoffs; edge EBW</td><td>&#8776; 15 MW, 15+2 tubes (BOM-08)</td></tr>
+  <tr><td>ICRF (fast wave)</td><td>bulk and minority ion heating</td><td>fast magnetosonic wave; antenna impedance match</td><td>antenna-loading matched (BU-L2-A8)</td></tr>
+  <tr><td>LHCD</td><td>efficient outer-radius current drive</td><td>lower-hybrid accessibility limit</td><td>within the accessibility band</td></tr>
+</tbody></table></div>
+
+<p><strong>Contrast with the burner: two distinct magnets, two distinct RF duties.</strong> The breeder H&amp;CD system
+  described here is specific to the compact ST at a centrepost peak field of <strong>16.84 T</strong>. The separate
+  Kronos mirror burner is a distinct product with a distinct magnet, a high-field plug coil at <strong>26.49 T</strong>,
+  and a distinct RF duty: there, ICRF alpha-channelling and an ECH thermal barrier hold the central electron temperature
+  that sets the direct-energy-conversion spectrum of the burner (BU-L2-A8). The two magnets and their heating systems are
+  never conflated, breeder centrepost at 16.84 T and burner plug at 26.49 T, separate devices with separate complements,
+  and this record specifies only the breeder's.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The six real-time controllers</h2>
+<p>Six real-time controllers operate the complement (Table 3). Each is specified against the duty of section 2 and the
+  governing equations of section 3, and each is admitted to authority only after it passes an explicit acceptance test in
+  high-fidelity simulation, the maturity-gated pattern the Kronos control architecture applies uniformly. The
+  heating-mix and current-drive-efficiency optimisers decide what to run and how much, solving the program of section 4;
+  beneath them the power controller, ECH mirror-steering and impedance matcher execute on the hardware; and the
+  shine-through monitor caps beam power before the far wall is overloaded. A bootstrap-current estimator supplies
+  f<sub>bs</sub> to the optimisers, and an impurity-transport controller enforces the radiation budget of section 3.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 3.</b> The six heating and current-drive controllers (with two supporting estimators): function, real-time
+  class, acceptance test and control-function serial. "twin" loops run on the digital-twin node; "GPU" loops on the
+  accelerator tier; "RT" loops on the FPGA-class fast tier.</caption>
+<thead><tr><th>Controller</th><th>Function</th><th>Class</th><th>Acceptance test (serial)</th></tr></thead>
+<tbody>
+  <tr><td>power controller</td><td>NBI/RF/ECH power to set-point</td><td>twin</td><td>power tracks set-point (KFE-CF-SH-045)</td></tr>
+  <tr><td>heating-mix optimiser</td><td>allocate among actuators</td><td>twin</td><td>target met at least power (KFE-CF-BR-074)</td></tr>
+  <tr><td>CD-efficiency optimiser</td><td>maximise driven A per W</td><td>GPU</td><td>drive efficiency improved (KFE-CF-BR-073)</td></tr>
+  <tr><td>ECH mirror-steering</td><td>place ECCD on target</td><td>twin</td><td>deposition on target (KFE-CF-BR-072)</td></tr>
+  <tr><td>NBI shine-through monitor</td><td>protect the far wall</td><td>twin</td><td>shine-through within limit (KFE-CF-SH-113)</td></tr>
+  <tr><td>RF impedance matcher</td><td>minimise reflected power</td><td>RT</td><td>reflected power minimised (KFE-CF-SH-114)</td></tr>
+  <tr><td>bootstrap-current estimator</td><td>supply f<sub>bs</sub> to the optimisers</td><td>twin</td><td>bootstrap estimate tracks (KFE-CF-BR-117)</td></tr>
+  <tr><td>impurity-transport controller</td><td>hold core tungsten below budget</td><td>twin</td><td>core concentration within budget (KFE-CF-BR-075)</td></tr>
+</tbody></table></div>
+
+<p>The controllers form a hierarchy and a real-time tiering. The impedance matcher runs on a fast FPGA-class loop because
+  antenna loading changes faster than the twin-rate controllers above it, while the efficiency optimiser runs on the GPU
+  tier because the actuator-space search is compute-intensive. The fast protective loop, the shine-through monitor and
+  the impedance matcher, is never gated behind the slower optimiser tier. The six controllers are not built from scratch;
+  they instantiate a control pattern already demonstrated elsewhere in the Kronos architecture, a fast learned
+  surrogate of the plant, a fused multi-sensor estimate, and a controller gated into authority only after clearing an
+  explicit acceptance criterion. The binding of verification credibility to runtime authority is formalised in the
+  maturity-gate companion: a controller that has passed only its surrogate-error monitor may advise but not command,
+  while full authority requires the closed-loop hold plus a hardware-in-the-loop confirmation. Each H&amp;CD controller
+  therefore earns authority by holding its target in closed-loop simulation before it acts on hardware, and its
+  development is an instantiation of a proven method on a staged schedule rather than an open research question. This
+  suite composes with the wider real-time control set, profile, shape, vertical-stability, q-profile and
+  solenoid-free-ramp controllers, and inherits the plant-shadowing pattern of the four-twin architecture.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Results, budgets, and the operating window</h2>
+<p>The current budget of equation (4) closes to the frozen anchor: a 1.50 MA bootstrap seed and an 8.16 MA externally
+  driven remainder sum to 9.66 MA (Figure 1). The power ledger (Figure 2) shows the 85.04 MW fusion power, the 27.6 MW
+  gain-basis heating, and the 118.5 MW injected drive power that makes the breeder current-drive-dominated by design. The drive-power to efficiency relation (Figure 3) places the design duty
+  at (8.16 MA, 118.5 MW) on the &#947;<sub>CD</sub> = 0.331 contour, inside the 0.20 to 0.40 band. The electron-cyclotron
+  landscape (Figure 4) and the impurity-radiation budget (Figure 5) fix the wave-access and core-purity constraints. The
+  equatorial-port-area demand <strong>0.720 m<sup>2</sup></strong> saturates the <strong>0.719 m<sup>2</sup></strong>
+  envelope, NBI-dominated at 67 percent, with the beam dog-leg costing &#8722;0.4 percent on the local tritium-breeding
+  ratio (BOM-06).</p>
+
+<p>The H&amp;CD duty is defined within an admissible current window (Figure 6): I<sub>p</sub> in
+  <strong>[8.779, 9.656] MA</strong> over q<sub>95</sub> in [2.7, 3.3], bounded above by the centrepost damage ceiling
+  <strong>18.85 dpa per full-power year</strong> (KX-L1-A21), the operating envelope of the lifetime-constrained window
+  synthesis. The design point sits at the top of the window, where the centrepost lifetime constraint is tightest.</p>
+
+<figure aria-labelledby="fig6-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig6window"
+         aria-label="The admissible current window in the plane of edge safety factor against plasma current. A shaded band covers plasma currents from 8.779 to 9.656 megaampere over edge safety factors from 2.7 to 3.3; the design point sits at the top of the band at a safety factor of 3.0 and a current of 9.66 megaampere, where the centrepost damage ceiling of 18.85 displacements per atom per full-power year is the tightest constraint.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The admissible current window</text>
+        <text x="20" y="44" class="lbl">KX-L1-A21; the (q_95, I_p) plane within which the H&amp;CD duty is defined</text>
+        <!-- axes: x q95 2.4..3.6 -> x=100+(q-2.4)/1.2*600 ; y I_p 8.0..10.0 -> y=280-(I-8.0)/2.0*210 -->
+        <line x1="100" y1="60" x2="100" y2="280" class="ax"/>
+        <line x1="100" y1="280" x2="710" y2="280" class="ax"/>
+        <text x="46" y="170" text-anchor="middle" class="lbl" transform="rotate(-90 46 170)">plasma current I_p, MA</text>
+        <text x="405" y="312" text-anchor="middle" class="lbl">edge safety factor q_95</text>
+        <!-- y ticks 8.0..10.0 -->
+        <text x="94" y="284" text-anchor="end" class="lbl" font-size="8.5">8.0</text>
+        <text x="94" y="231" text-anchor="end" class="lbl" font-size="8.5">8.5</text>
+        <text x="94" y="179" text-anchor="end" class="lbl" font-size="8.5">9.0</text>
+        <text x="94" y="126" text-anchor="end" class="lbl" font-size="8.5">9.5</text>
+        <text x="94" y="74"  text-anchor="end" class="lbl" font-size="8.5">10.0</text>
+        <!-- x ticks -->
+        <text x="100" y="296" text-anchor="middle" class="lbl" font-size="8.5">2.4</text>
+        <text x="250" y="296" text-anchor="middle" class="lbl" font-size="8.5">2.7</text>
+        <text x="400" y="296" text-anchor="middle" class="lbl" font-size="8.5">3.0</text>
+        <text x="550" y="296" text-anchor="middle" class="lbl" font-size="8.5">3.3</text>
+        <text x="700" y="296" text-anchor="middle" class="lbl" font-size="8.5">3.6</text>
+        <!-- admissible band: q 2.7..3.3 -> x 250..550 ; I 8.779..9.656 -> y 198..106 -->
+        <rect x="250" y="106" width="300" height="92" class="band"/>
+        <text x="400" y="152" text-anchor="middle" class="lbl" font-size="9" fill="#2f6b43">admissible window</text>
+        <!-- upper bound line I=9.656 -> y=106 -->
+        <line x1="100" y1="106" x2="710" y2="106" stroke="var(--plasma)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="706" y="101" text-anchor="end" class="lbl" font-size="8.5" fill="#9b2f6e">I_p &#8804; 9.656 MA · ceiling 18.85 dpa fpy&#8722;1</text>
+        <!-- lower bound I=8.779 -> y=198 -->
+        <line x1="250" y1="198" x2="550" y2="198" stroke="#9aa6b6" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="256" y="210" class="lbl" font-size="8.5" fill="#5a6472">I_p &#8805; 8.779 MA</text>
+        <!-- design star at (3.0, 9.66) -> x=400, y=280-(9.66-8.0)/2*210=280-174.3=105.7 -->
+        <path d="M400 97 l3.2 9.8 10.3 0 -8.3 6.1 3.2 9.8 -8.4 -6 -8.4 6 3.2 -9.8 -8.3 -6.1 10.3 0 z" fill="var(--kfe-gold)" stroke="#8a6a1e" stroke-width="0.6"/>
+        <text x="400" y="90" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">design point: q_95 3.0, I_p 9.66 MA</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig6-cap"><b>Figure 6. The admissible current window.</b> (KX-L1-A21.) The H&amp;CD duty is defined for
+    I<sub>p</sub> in <b>[8.779, 9.656] MA</b> over q<sub>95</sub> in [2.7, 3.3], bounded above by the centrepost damage
+    ceiling <b>18.85 dpa&#160;fpy<sup>&#8722;1</sup></b>. The design point sits at the top of the window (q<sub>95</sub>
+    3.0, I<sub>p</sub> 9.66 MA), where the centrepost lifetime constraint is tightest.
+    <span class="chart-note">Alt text: a shaded band in the plane of edge safety factor against plasma current, covering
+    currents from 8.779 to 9.656 megaampere over safety factors from 2.7 to 3.3, with the design point starred at the
+    top of the band at a safety factor of 3.0 and a current of 9.66 megaampere.</span></figcaption>
+</figure>
+
+<p>Table 4 collects the acceptance criteria with targets and status. The governing physics (bootstrap fraction,
+  current-drive efficiency, the frequency landscape, the port and radiation budgets, the operating window) is
+  demonstrated at frozen-anchor fidelity; the six controllers are pre-registered against the demonstrated maturity-gate
+  pattern and are staged, not claimed as measured hardware. The pulsed-load grid interface is a power-systems quantity,
+  not an economic one: the NBI-dominated import of order 520 MW and a pulsed swing of order 250 MW require a point of
+  common coupling of at least about 9.3 GVA, or a STATCOM-plus-flywheel buffer, to hold the voltage dip below 3 percent
+  (BOM-09), which bounds the actuator ramp rates the power controller may command.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, anchors…" aria-label="Search the acceptance-criteria roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="frozen">frozen anchor</option>
+    <option value="staged">staged controller bar</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="criterion">Criterion / result <span class="ar">▲▼</span></th>
+  <th data-sort="value">Target / value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Serial <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="frozen" data-criterion="bootstrap fraction" data-value="0.155" data-basis="neo drift-kinetic" data-serial="BR-L2-A6"><td>Bootstrap fraction f<sub>bs</sub></td><td>0.155 (NEO 0.15501)</td><td>drift-kinetic, cross-checked vs Sauter; reproduced</td><td>BR-L2-A6</td><td><span class="vpill" data-v="reproduced">frozen</span></td></tr>
+  <tr data-verdict="frozen" data-criterion="driven current" data-value="8.16" data-basis="non-inductive balance" data-serial="BOM-07"><td>Externally driven current I<sub>CD</sub></td><td>8.16 MA</td><td>(1 - f<sub>bs</sub>) I<sub>p</sub>; reproduced</td><td>BOM-07</td><td><span class="vpill" data-v="reproduced">frozen</span></td></tr>
+  <tr data-verdict="frozen" data-criterion="cd efficiency" data-value="0.331" data-basis="negative-ion nbcd band" data-serial="BOM-07"><td>Normalized CD efficiency &#947;<sub>CD</sub></td><td>0.331 (band 0.20 to 0.40)</td><td>inside the physical NBCD band; reproduced</td><td>BOM-07</td><td><span class="vpill" data-v="reproduced">frozen</span></td></tr>
+  <tr data-verdict="frozen" data-criterion="drive power" data-value="118.5" data-basis="injected power" data-serial="BOM-07"><td>Injected drive power P<sub>CD</sub></td><td>118.5 MW vs 27.6 MW heating</td><td>current-drive-dominated; reproduced</td><td>BOM-07</td><td><span class="vpill" data-v="reproduced">frozen</span></td></tr>
+  <tr data-verdict="frozen" data-criterion="ech landscape" data-value="0.80" data-basis="ec cutoffs" data-serial="BOM-08"><td>ECH landscape &#969;<sub>pe</sub>/&#969;<sub>ce</sub></td><td>0.80 at f<sub>ce</sub> 224 GHz</td><td>underdense core, overdense edge (EBW); reproduced</td><td>BOM-08</td><td><span class="vpill" data-v="reproduced">frozen</span></td></tr>
+  <tr data-verdict="frozen" data-criterion="port-area budget" data-value="0.720" data-basis="equatorial ports" data-serial="BOM-06"><td>Port-area budget</td><td>0.720 vs 0.719 m<sup>2</sup>, NBI 67%</td><td>beam dog-leg -0.4% TBR; reproduced</td><td>BOM-06</td><td><span class="vpill" data-v="reproduced">frozen</span></td></tr>
+  <tr data-verdict="frozen" data-criterion="tungsten radiation" data-value="0.19" data-basis="cooling function" data-serial="BR-L2-A29"><td>Tungsten radiation tolerance</td><td>0.19 MW/ppm, &#215;39 vs argon</td><td>collisional-radiative at 15 keV; reproduced</td><td>BR-L2-A29</td><td><span class="vpill" data-v="reproduced">frozen</span></td></tr>
+  <tr data-verdict="frozen" data-criterion="operating window" data-value="18.85" data-basis="lifetime ceiling" data-serial="KX-L1-A21"><td>Admissible current window</td><td>I<sub>p</sub> 8.779 to 9.656 MA · 18.85 dpa fpy&#8722;1</td><td>centrepost damage ceiling; reproduced</td><td>KX-L1-A21</td><td><span class="vpill" data-v="reproduced">frozen</span></td></tr>
+  <tr data-verdict="staged" data-criterion="power to set-point" data-value="0" data-basis="power controller" data-serial="KFE-CF-SH-045"><td>Power tracks set-point</td><td>within tolerance</td><td>staged against the maturity-gate pattern</td><td>KFE-CF-SH-045</td><td><span class="vpill" data-v="estimated">staged</span></td></tr>
+  <tr data-verdict="staged" data-criterion="mix at least power" data-value="0" data-basis="mix optimiser" data-serial="KFE-CF-BR-074"><td>Mix meets target at least power</td><td>optimum of the program</td><td>staged controller bar</td><td>KFE-CF-BR-074</td><td><span class="vpill" data-v="estimated">staged</span></td></tr>
+  <tr data-verdict="staged" data-criterion="drive efficiency improved" data-value="0" data-basis="efficiency optimiser" data-serial="KFE-CF-BR-073"><td>Drive efficiency improved</td><td>&#8593; &#947;<sub>CD</sub> (shadow price 1/&#947;<sub>CD</sub>)</td><td>staged controller bar</td><td>KFE-CF-BR-073</td><td><span class="vpill" data-v="estimated">staged</span></td></tr>
+  <tr data-verdict="staged" data-criterion="deposition on target" data-value="0" data-basis="ech mirror-steering" data-serial="KFE-CF-BR-072"><td>Deposition on target</td><td>profile within tolerance</td><td>staged controller bar</td><td>KFE-CF-BR-072</td><td><span class="vpill" data-v="estimated">staged</span></td></tr>
+  <tr data-verdict="staged" data-criterion="shine-through within limit" data-value="0" data-basis="shine-through monitor" data-serial="KFE-CF-SH-113"><td>Shine-through within wall limit</td><td>below the far-wall load</td><td>staged controller bar</td><td>KFE-CF-SH-113</td><td><span class="vpill" data-v="estimated">staged</span></td></tr>
+  <tr data-verdict="staged" data-criterion="reflected power minimised" data-value="0" data-basis="impedance matcher" data-serial="KFE-CF-SH-114"><td>Reflected power minimised</td><td>|&#915;|<sup>2</sup> to minimum</td><td>fast FPGA-class loop; staged controller bar</td><td>KFE-CF-SH-114</td><td><span class="vpill" data-v="estimated">staged</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen anchor or a staged controller bar; the serials resolve in the register (<a href="https://doi.org/10.5281/zenodo.24546453"><i>The Physics De-Risking Register</i></a>). The governing physics is
+  reproduced at frozen-anchor fidelity; the controllers are pre-registered against the demonstrated pattern, with
+  hardware-in-the-loop the retirement step.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature, the honest gate, and conclusion</h2>
+<p>The design point should be read against the established H&amp;CD literature. The normalized efficiency
+  &#947;<sub>CD</sub> = <strong>0.331</strong> (BOM-07) falls squarely inside the 0.2 to 0.4 range reported for
+  negative-ion NBCD and for the ITER steady-state scenarios of the ITER Physics Basis, so the drive solution does not
+  rest on an optimistic efficiency, and the 1 MeV negative-ion beams are exactly the regime for which positive-ion
+  neutralisation fails. On the wave side, the underdense core (&#969;<sub>pe</sub>/&#969;<sub>ce</sub> = 0.80) keeps O-
+  and X-mode ECCD accessible via the Fisch&#8211;Boozer and Ohkawa mechanisms benchmarked by Prater and co-workers, while
+  the overdense edge places the device in the electron-Bernstein-wave regime, a known, if demanding, coupling route, not
+  a novel physics claim; LHCD is retained for the outer radius within the modest accessibility floor.</p>
+
+<p>The distinctive quantitative feature of a breeder is the gap between the gain-basis heating power (27.6 MW) and the
+  current-drive power (118.5 MW). In a conventional net-power tokamak the two are comparable and heating dominates the
+  discussion; here the current-drive burden is more than four times larger, and the shadow-price analysis of section 4
+  shows why this reorients the whole architecture. When the current constraint binds, its shadow price scales as
+  1/&#947;<sub>CD</sub> (equation 8), so the marginal value of a fractional gain in drive efficiency is set by the entire
+  118.5 MW drive budget, not by the smaller heating budget. This is the formal justification for placing the
+  current-drive-efficiency optimiser at the top of the controller stack and for the functional redundancy of the
+  complement, which exists precisely so the optimiser has degrees of freedom to exploit. It is also why the
+  negative-triangularity, ELM-free edge is an operational asset for this system: it removes the transient edge loads that
+  would otherwise force conservative, low-efficiency operation (BR-CX-08). The architecture is complementary to learned
+  control: a deep reinforcement-learning policy commanding coil voltages, including negative-triangularity shapes, acts
+  on the present measurement, whereas the H&amp;CD controllers specified here are model-based and physics-grounded, each
+  carrying an explicit acceptance test and admitted to authority through a maturity gate; the two compose, with a learned
+  policy acting within the envelope the acceptance roster defines.</p>
+
+<p>One honest gate bounds the claims. The governing physics and the design-point figures, f<sub>bs</sub> = 0.155,
+  I<sub>CD</sub> = 8.16 MA, &#947;<sub>CD</sub> = 0.331, the frequency landscape, and the port and radiation budgets, are
+  reproduced, frozen register anchors; the six controllers are specified and validated against high-fidelity plant-twin
+  simulation but not yet on hardware. Hardware-in-the-loop validation on the actuator benches, the negative-ion beam
+  source at full energy, the 224 GHz gyrotron, and the ICRF antenna under time-varying loading, is the confirming step
+  and the one staged item, entered on the same maturity gate that governs every controller in the architecture. The
+  224 GHz gyrotron in particular is at the frontier of tube development and is flagged as a technology-readiness item
+  (BOM-08). None of these bears on the demonstrated core; each is a defined, testable extension of it. The magnet channel
+  treats the breeder centrepost and the burner plug coil as the distinct devices they are: the centrepost governs at a
+  peak field of <strong>16.84 T</strong>, while the burner plug coil of the separate burner product is a distinct,
+  higher-field magnet at <strong>26.49 T</strong>; the two are never conflated.</p>
+
+<p>The heating and current-drive system for the Hyperion breeder is derived from its duty rather than assembled from a
+  hardware catalogue. The design point fixes that duty completely: sustain <strong>9.66 MA</strong> non-inductively with
+  a bootstrap seed of only f<sub>bs</sub> = <strong>0.155</strong>, which forces <strong>8.16 MA</strong> of externally
+  driven current and, at &#947;<sub>CD</sub> = <strong>0.331</strong>, an injected drive power of
+  <strong>118.5 MW</strong>, more than four times the <strong>27.6 MW</strong> gain-basis heating power, marking the
+  breeder as a current-drive-dominated, subcritical neutron source. We wrote the four sources as explicit governing
+  equations, posed the allocation of power as a constrained nonlinear program whose multipliers make drive efficiency the
+  binding shadow price, gave the coupled fixed-point numerical formulation and the GPU-accelerated code stack that
+  produced every number, and specified a four-technology complement, NBI, ECH/ECCD, ICRF, LHCD, operated by six
+  real-time controllers, each with an explicit acceptance test and a maturity-gated path to authority. Benchmarked
+  against the published NBCD, ECCD and LHCD literature the design point is unremarkable in its physics and defensible in
+  its efficiency, which is the intended result: an H&amp;CD architecture defined by the physics it must serve and staged
+  cleanly toward hardware. Hyperion is a breeder with a fuel mission; its economics,
+  siting and service-level content are reported separately and are not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html">The Aegis Forward-Base Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24899190" title="DOI">DOI</a><span class="d">Pillar · Burner (Aegis) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-004-metrovolt-burner/the-metrovolt-data-center-burner-direct-dc-campus-power.html">The MetroVolt Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546743" title="DOI">DOI</a><span class="d">Pillar · Burner (MetroVolt) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-113-supply-chain-and-fleet-buildability/critical-materials-buildability-for-a-spherical-tokamak-breeder.html">Critical-Materials Buildability for a Spherical-Tokamak Breeder Fleet</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546965" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-103-tensor-network-kinetic-solver/a-tensor-network-kinetic-solver-for-fusion-transport-matrix.html">A Tensor-Network Kinetic Solver for Fusion Transport</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546945" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-011-negative-triangularity-confinement/negative-triangularity-turbulence-suppression-in-a-compact.html">Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak B…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546759" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-090-mlops-for-a-safety-critical-fusion-control-stack-versio/mlops-for-a-safety-critical-fusion-control-stack-versioned.html">MLOps for a Safety-Critical Fusion Control Stack</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546923" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the heating and current-drive actuator system at the centre, linking to the de-risking register, the current-drive and bootstrap companion, the solenoid-free startup study, the negative-triangularity confinement result, the real-time control suite, and the maturity-gated authority principle.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#c9d2e0"/><text x="180" y="14" class="lbl">current drive</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="40" y="76" class="lbl">solenoid-free</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="322" y="76" class="lbl">NT edge</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">control suite</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">H&amp;CD actuators</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the current-drive and real-time-control gates:</b> this record establishes the
+  heating and current-drive actuator architecture, the non-inductive current and power budgets, the drive-efficiency
+  shadow price, the electron-cyclotron frequency landscape, the impurity-radiation budget, and the six real-time
+  controllers. Its anchor serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the non-inductive balance it serves is the
+  current-drive and bootstrap study (<a href="../KFE-018-current-drive-and-bootstrap/bootstrap-aligned-steady-state-current-sustainment-without-a.html"><i>Bootstrap-Aligned Steady-State Current Sustainment</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546774" title="DOI">DOI</a>); the flat-top it sustains is the solenoid-free startup study (<a href="../KFE-019-solenoid-free-startup/from-breakdown-to-flat-top-solenoid-free-startup-and-disruption.html"><i>From Breakdown to Flat-Top</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546783" title="DOI">DOI</a>); the
+  edge it serves is the negative-triangularity confinement result; the wider controller set is the control
+  suite (<a href="../KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/a-real-time-control-suite-for-a-compact-negative-triangularity.html"><i>A Real-Time Control Suite for the Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546910" title="DOI">DOI</a>); the shadowing twin is the four-twin architecture (<a href="../KFE-080-four-coupled-digital-twins-for-a-compact-spherical-toka/four-coupled-digital-twins-for-a-compact-spherical-tokamak.html"><i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546907" title="DOI">DOI</a>); the authority policy is the maturity-gate
+  principle; and the current window is the operating-window synthesis.</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L2-A6 · neoclassical bootstrap fraction</span>
+  <span class="gatechip">BOM-07 · current-drive solution and efficiency</span>
+  <span class="gatechip">BOM-08 · electron-cyclotron landscape</span>
+  <span class="gatechip">BOM-06 · port-area and streaming budget</span>
+  <span class="gatechip">BR-L2-A29 · impurity-radiation tolerance</span>
+  <span class="gatechip">KX-L1-A21 · admissible current window</span>
+  <span class="gatechip">KFE-CF · the six staged controllers</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The self-consistent operating point is the fixed point of a coupled map: a FreeGS/FreeGSNKE free-boundary equilibrium
+    solver, the TGYRO transport solver with TGLF and CGYRO fluxes, the NEO drift-kinetic bootstrap solver (f<sub>bs</sub>
+    = 0.15501), and the GENRAY ray-tracing plus CQL3D bounce-averaged Fokker&#8211;Planck current-drive solver, with the
+    NUBEAM Monte-Carlo fast-ion module for the beams. The neutronics balance and the port-streaming penalty were run with
+    OpenMC and ENDF/B-VIII.0. The heavy transport and current-drive solves ran on a GPU high-performance-computing
+    campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">FreeGS / FreeGSNKE equilibrium</span>
+    <span class="codechip">TGYRO + TGLF / CGYRO transport</span>
+    <span class="codechip">NEO drift-kinetic bootstrap</span>
+    <span class="codechip">GENRAY + CQL3D current drive</span>
+    <span class="codechip">NUBEAM fast-ion beams</span>
+    <span class="codechip">OpenMC / ENDF-B-VIII.0 neutronics</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546957">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546957">10.5281/zenodo.24546957</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-110_package/</code>: the frozen public anchors, the current and power budgets, the current-drive-efficiency
+    relation, the electron-cyclotron landscape, the impurity-radiation budget and the admissible-window map as data, the
+    figure scripts, a reproduce notebook, and full provenance, manifest and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design anchors, each carrying its serial, verified
+    against the public canon freeze before publication. The duty follows from the design point: gain-basis heating
+    P<sub>aux</sub> = P<sub>fus</sub>/Q = 27.6 MW (BR-L1-A1), a neoclassical bootstrap fraction f<sub>bs</sub> = 0.155
+    (NEO 0.15501; BR-L2-A6, BR-L2-A16), an externally driven current I<sub>CD</sub> = 8.16 MA at a normalized efficiency
+    &#947;<sub>CD</sub> = 0.331 and an injected drive power P<sub>CD</sub> = 118.5 MW (BOM-07), an electron-cyclotron
+    landscape with f<sub>ce</sub> 224 GHz and &#969;<sub>pe</sub>/&#969;<sub>ce</sub> 0.80 (BOM-08), an impurity-radiation
+    tolerance of 0.19 MW per ppm of tungsten (BR-L2-A29), a port-area budget of 0.720 against 0.719 m<sup>2</sup>
+    (BOM-06), and an admissible current window I<sub>p</sub> 8.779 to 9.656 MA with an 18.85 dpa&#160;fpy<sup>&#8722;1</sup>
+    ceiling (KX-L1-A21). The self-consistent operating point is a coupled equilibrium, transport, bootstrap and
+    ray/Fokker&#8211;Planck fixed point advanced by Picard iteration under-relaxation; the heavy solves ran on a GPU
+    high-performance-computing campaign, with no hardware model or vendor named and no economic quantity anywhere. Full
+    provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-110_package/KFE-110_PROVENANCE.md</code> and <code>KFE-110_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546957">10.5281/zenodo.24546957</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_103_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Heating and Current-Drive Actuator Systems for a Compact
+               Spherical-Tokamak Breeder: An NBI/ECH/ICRF/LHCD Mix Optimized
+               for Solenoid-Free Sustainment}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546957},
+  url       = {https://doi.org/10.5281/zenodo.24546957},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Heating and Current-Drive Actuator Systems for a Compact
+      Spherical-Tokamak Breeder: An NBI/ECH/ICRF/LHCD Mix Optimized for
+      Solenoid-Free Sustainment
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546957
+UR  - https://doi.org/10.5281/zenodo.24546957
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Heating and Current-Drive Actuator Systems for a Compact
+  Spherical-Tokamak Breeder: An NBI/ECH/ICRF/LHCD Mix Optimized for
+  Solenoid-Free Sustainment"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546957"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid: NBCD, ECCD and LHCD for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546774">10.5281/zenodo.24546774</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>From Breakdown to Flat-Top: Solenoid-Free Startup and Disruption-Free Ramp Access for a Negative-Triangularity Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546783">10.5281/zenodo.24546783</a>.</li>
+  <li>P. I. Ford. <i>Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Nonlinear Gyrokinetics of Ion- and Electron-Scale Quiescence at the Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546759">10.5281/zenodo.24546759</a>.</li>
+  <li>P. I. Ford. <i>A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokamak Breeder: Profile, Shape, Vertical-Stability, q-Profile, and Solenoid-Free Ramp Controllers.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546910">10.5281/zenodo.24546910</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder: Multi-Rate Co-Simulation, Propagated Uncertainty, and a Real-Time Self-Consistency Monitor.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546907">10.5281/zenodo.24546907</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Lifetime-Constrained Operating-Window Synthesis for a Compact Spherical-Tokamak Breeder: The Source-Strength / Centrepost-Life Trade and the Admissible Current Window.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546951">10.5281/zenodo.24546951</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+  <li>N. J. Fisch. Theory of current drive in plasmas. <i>Rev. Mod. Phys.</i> <b>59</b> 175 (1987). DOI <a href="https://doi.org/10.1103/RevModPhys.59.175">10.1103/RevModPhys.59.175</a>.</li>
+  <li>N. J. Fisch and A. H. Boozer. Creating an asymmetric plasma resistivity with waves. <i>Phys. Rev. Lett.</i> <b>45</b> 720 (1980). DOI <a href="https://doi.org/10.1103/PhysRevLett.45.720">10.1103/PhysRevLett.45.720</a>.</li>
+  <li>T. Ohkawa. New methods of driving plasma current in fusion devices. <i>Nucl. Fusion</i> <b>10</b> 185 (1970).</li>
+  <li>D. F. H. Start, J. G. Cordey and E. M. Jones. The effect of trapped electrons on beam driven currents in toroidal plasmas. <i>Plasma Phys.</i> <b>22</b> 303 (1980).</li>
+  <li>O. Sauter, C. Angioni and Y. R. Lin-Liu. Neoclassical conductivity and bootstrap current formulas for general axisymmetric equilibria and arbitrary collisionality regime. <i>Phys. Plasmas</i> <b>6</b> 2834 (1999). DOI <a href="https://doi.org/10.1063/1.873240">10.1063/1.873240</a>.</li>
+  <li>E. A. Belli and J. Candy. Kinetic calculation of neoclassical transport including self-consistent electron and impurity dynamics. <i>Plasma Phys. Control. Fusion</i> <b>50</b> 095010 (2008). DOI <a href="https://doi.org/10.1088/0741-3335/50/9/095010">10.1088/0741-3335/50/9/095010</a>.</li>
+  <li>R. Prater. Heating and current drive by electron cyclotron waves. <i>Phys. Plasmas</i> <b>11</b> 2349 (2004). DOI <a href="https://doi.org/10.1063/1.1690762">10.1063/1.1690762</a>.</li>
+  <li>R. Prater et al. Benchmarking of codes for electron cyclotron heating and electron cyclotron current drive under ITER conditions. <i>Nucl. Fusion</i> <b>48</b> 035006 (2008).</li>
+  <li>P. T. Bonoli. Review of recent experimental and modeling progress in the lower hybrid range of frequencies at ITER-relevant parameters. <i>Phys. Plasmas</i> <b>21</b> 061508 (2014). DOI <a href="https://doi.org/10.1063/1.4884360">10.1063/1.4884360</a>.</li>
+  <li>T. H. Stix. Fast-wave heating of a two-component plasma. <i>Nucl. Fusion</i> <b>15</b> 737 (1975).</li>
+  <li>E. F. Jaeger et al. Self-consistent full-wave and Fokker&#8211;Planck calculations for ion cyclotron heating in non-Maxwellian plasmas. <i>Phys. Plasmas</i> <b>13</b> 056101 (2006).</li>
+  <li>H. P. Laqua. Electron Bernstein wave heating and diagnostic. <i>Plasma Phys. Control. Fusion</i> <b>49</b> R1 (2007).</li>
+  <li>ITER Physics Expert Group on Energetic Particles, Heating and Current Drive. Chapter 6: Plasma auxiliary heating and current drive. <i>Nucl. Fusion</i> <b>39</b> 2495 (1999).</li>
+  <li>C. Gormezano et al. Chapter 6: Steady state operation, Progress in the ITER Physics Basis. <i>Nucl. Fusion</i> <b>47</b> S285 (2007).</li>
+  <li>A. Pankin, D. McCune, R. Andre, G. Bateman and A. Kritz. The tokamak Monte Carlo fast ion module NUBEAM in the National Transport Code Collaboration library. <i>Comput. Phys. Commun.</i> <b>159</b> 157 (2004).</li>
+  <li>R. W. Harvey and M. G. McCoy. The CQL3D Fokker&#8211;Planck code. <i>Proc. IAEA Tech. Comm. Meeting on Advances in Simulation and Modeling of Thermonuclear Plasmas</i> (Montreal) p 489 (1992).</li>
+  <li>A. P. Smirnov and R. W. Harvey. The GENRAY ray tracing code. CompX Report CompX-2000-01 (2001).</li>
+  <li>G. M. Staebler, J. E. Kinsey and R. E. Waltz. A theory-based transport model with comprehensive physics. <i>Phys. Plasmas</i> <b>14</b> 055909 (2007). DOI <a href="https://doi.org/10.1063/1.2436852">10.1063/1.2436852</a>.</li>
+  <li>J. Candy, E. A. Belli and R. V. Bravenec. A high-accuracy Eulerian gyrokinetic solver for collisional plasmas. <i>J. Comput. Phys.</i> <b>324</b> 73 (2016). DOI <a href="https://doi.org/10.1016/j.jcp.2016.07.039">10.1016/j.jcp.2016.07.039</a>.</li>
+  <li>N. C. Amorisco et al. FreeGSNKE: a Python-based dynamic free-boundary toroidal plasma equilibrium solver. <i>Phys. Plasmas</i> <b>31</b> 042517 (2024). DOI <a href="https://doi.org/10.1063/5.0188467">10.1063/5.0188467</a>.</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>M. E. Austin et al. Achievement of reactor-relevant performance in negative triangularity shape in the DIII-D tokamak. <i>Phys. Rev. Lett.</i> <b>122</b> 115001 (2019). DOI <a href="https://doi.org/10.1103/PhysRevLett.122.115001">10.1103/PhysRevLett.122.115001</a>.</li>
+  <li>A. Marinoni, O. Sauter and S. Coda. A brief history of negative triangularity tokamak plasmas. <i>Rev. Mod. Plasma Phys.</i> <b>5</b> 6 (2021). DOI <a href="https://doi.org/10.1007/s41614-021-00054-0">10.1007/s41614-021-00054-0</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546957">10.5281/zenodo.24546957</a></li>
+    <li><b>PDF:</b> <a href="heating-and-current-drive-actuator-systems-for-a-compac.pdf">heating-and-current-drive-actuator-systems-for-a-compac.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-110_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-110_package/KFE-110_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-110_package/scripts/KFE-110_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 2: The power ledger. (BOM-07, BOM-09.) The injected drive power (118.5 MW) is more </td><td><code>KFE-110_current_budget.csv and KFE-110_power_ledger.csv</code></td><td><code>KFE-110_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Current-drive power against efficiency. (BOM-07.) At the fixed 8.16 MA duty the </td><td><code>KFE-110_cd_efficiency.csv</code></td><td><code>KFE-110_make_figures.py</code></td></tr>
+<tr><td>Figure 5: Impurity-radiation budget. (BR-L2-A29.) At 15 keV the tungsten cooling function </td><td><code>KFE-110_radiation.csv</code></td><td><code>KFE-110_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-018-current-drive-and-bootstrap/bootstrap-aligned-steady-state-current-sustainment-without-a.html"><div class="t">Bootstrap-Aligned Steady-State Current Sustainment</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-019-solenoid-free-startup/from-breakdown-to-flat-top-solenoid-free-startup-and-disruption.html"><div class="t">Solenoid-Free Startup and Ramp Access</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/a-real-time-control-suite-for-a-compact-negative-triangularity.html"><div class="t">A Real-Time Control Suite for the Breeder</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546957</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.103</dd>
+    <dt>Title</dt><dd>Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546957</b> · supersedes 10.5281/zenodo.22645872</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-110_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Heating and Current-Drive Actuator Systems for a Compact Spherical-Tokamak Breeder. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546957</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable anchor roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

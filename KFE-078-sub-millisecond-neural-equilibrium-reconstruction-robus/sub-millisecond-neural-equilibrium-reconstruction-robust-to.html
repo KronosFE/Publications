@@ -1,0 +1,1744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="1acb15098290a83b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy</title>
+<meta name="description" content="Every control decision in a compact spherical tokamak begins with the equilibrium, and in a nuclear breeder that equilibrium must be reconstructed faster than the plant, verified against the governing physics, and kept trustworthy when a diagnostic degrades under a neutron field. A physics-informed neural surrogate reconstructs the poloidal flux of the Hyperion breeder (I_p 9.66 MA, Q 3.076, P_fus 85.04 MW, negative triangularity -0.30) to an RMS error of 0.139 percent of range against a free-boundary Grad-Shafranov reference, inside the 1 percent target and improving a prior 1.79 percent, at a 2877x speedup (0.87 ms versus about 2.5 s), with a 0.32 percent operator residual that certifies physical consistency. A graph virtual-sensor mesh discriminates disruption and quench precursors at an area under the ROC of 0.980; a quadrature fusion of an uncorrelated strain-rate and magnetization pair reaches 0.992 and buys 47.2 ms of quench warning against 2.6 ms for terminal-voltage detection. An in-winding NV-diamond magnetometer at 0.189 pT Hz^-1/2 supplies a local channel, and a model-fusion backup holds precursor AUC at or above 0.95 with the NV channel degraded by up to 39x. Breeder (Hyperion). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout, Kronos Fusion Energy">
+<meta property="og:description" content="A physics-informed surrogate reconstructs the Hyperion breeder equilibrium at 0.139 percent RMS flux error and 2877x solver speed (0.87 ms) with a 0.32 percent Grad-Shafranov residual, paired with a graph virtual-sensor mesh that discriminates quench precursors at AUC 0.992, buys 47.2 ms of warning, and survives radiation-driven sensor loss to 39x on a model-fusion backup.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/KFE-078_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/KFE-078_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a Compact Spherical-Tokamak Breeder">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546903">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Equilibrium reconstruction; Physics-informed neural network; Graph neural network; Virtual-sensor mesh; Sensor dropout; Radiation-degraded diagnostics; Conformal prediction; Out-of-distribution detection; NV-diamond magnetometry; Quench detection; Real-time control; Spherical tokamak; Breeder">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a Compact Spherical-Tokamak Breeder",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546903",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m4 0h4m4 0h1m2 0h7m-29 1h1m5 0h1m3 0h1m4 0h1m2 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m3 0h1m2 0h1m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m3 0h2m2 0h1m-20 1h1m1 0h5m4 0h3m1 0h3m2 0h1m1 0h5m-27 1h1m1 0h4m1 0h2m5 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-29 1h1m3 0h3m2 0h3m1 0h1m1 0h4m1 0h1m1 0h1m-23 1h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-27 1h4m1 0h4m1 0h1m3 0h3m2 0h1m4 0h2m-24 1h1m1 0h1m1 0h2m1 0h1m1 0h1m5 0h2m2 0h1m1 0h1m3 0h1m-28 1h1m2 0h1m1 0h1m3 0h1m1 0h1m2 0h1m5 0h1m1 0h4m-27 1h3m1 0h2m6 0h1m2 0h2m2 0h4m4 0h1m-27 1h1m1 0h1m1 0h5m5 0h3m1 0h1m5 0h2m-27 1h3m2 0h1m1 0h1m3 0h1m1 0h1m3 0h3m1 0h4m1 0h1m1 0h1m-29 1h1m2 0h2m1 0h2m1 0h3m1 0h3m1 0h1m5 0h1m2 0h1m-27 1h1m1 0h2m1 0h1m3 0h1m2 0h2m4 0h1m3 0h2m3 0h1m-28 1h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h4m2 0h5m1 0h3m-21 1h2m1 0h1m5 0h4m3 0h5m-29 1h7m2 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h4m2 0h1m1 0h1m3 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m5 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h3m1 0h3m3 0h2m1 0h1m3 0h4m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m4 0h7m-28 1h1m5 0h1m2 0h3m1 0h2m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h1m1 0h4m3 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder (Hyperion) · Real-time equilibrium reconstruction &amp; radiation-degraded diagnostics</div>
+  <h1 class="cover-title">Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.71</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546903</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder (Hyperion) · Real-time equilibrium reconstruction &amp; radiation-degraded diagnostics</div>
+  <h1 class="title">Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout</h1>
+  <p class="claim">Every control decision in a compact spherical tokamak begins with the equilibrium, and in a nuclear
+    breeder that equilibrium must be reconstructed faster than the plant, verified against the governing physics, and kept
+    trustworthy when a diagnostic degrades or drops out under a neutron field.
+    <em>This record formalises a real-time reconstruction stack for the Hyperion breeder. A physics-informed neural
+    surrogate reconstructs the poloidal flux &#968;(R,Z) to a root-mean-square error of <strong>0.139%</strong> of range
+    against a free-boundary Grad&#8211;Shafranov reference, inside the <strong>1%</strong> acceptance target and improving
+    a prior <strong>1.79%</strong> attempt, at a <strong>2877&#215;</strong> speedup (<strong>0.87 ms</strong> inference
+    versus a <strong>&#8776; 2.5 s</strong> solve), with a <strong>0.32%</strong> operator residual that certifies the
+    reconstruction is a solution of the governing equation, not a free-form fit. A graph virtual-sensor mesh assimilates
+    the diagnostics and, in the same forward pass, discriminates disruption and quench precursors at an area under the
+    ROC of <strong>0.980</strong>; a quadrature fusion of an uncorrelated strain-rate and magnetization pair reaches
+    <strong>0.992</strong> and buys <strong>47.2 ms</strong> of quench warning against <strong>2.6 ms</strong> for
+    terminal-voltage detection, enough time to prevent the quench rather than record it. An in-winding nitrogen-vacancy
+    diamond magnetometer at <strong>0.189 pT&#160;Hz<sup>&#8722;1/2</sup></strong> supplies a radiation-survivable local
+    channel, and a model-fusion backup holds precursor AUC <strong>&#8805; 0.95</strong> with that channel degraded by up
+    to <strong>39&#215;</strong>, so the protective function survives radiation-induced sensor loss. Every estimator is
+    admitted to control authority only after clearing an explicit acceptance inequality.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Physics-informed reconstruction</span>
+    <span class="badge cross">Dropout-tolerant diagnostics</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.71</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546903</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645801</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: a physics-informed surrogate reconstructs the poloidal flux of the Hyperion breeder at an RMS error of 0.139 percent of range in 0.87 milliseconds, a 2877 times speedup over a 2.5 second solve, with a 0.32 percent Grad-Shafranov operator residual that certifies physical consistency; a graph virtual-sensor mesh routes around a dropped diagnostic channel and discriminates quench precursors at a fused area under the ROC of 0.992, buying 47.2 milliseconds of warning; and a model-fusion backup holds precursor AUC at or above the 0.95 floor with the nitrogen-vacancy channel degraded by up to 39 times, deferring to a deterministic baseline when out of distribution.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the surrogate -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE SURROGATE · SOLVER-GRADE &#968;</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="22" text-anchor="middle" class="lbl" font-size="8.5">diagnostics &#8594; physics-informed network</text>
+          <!-- flux surfaces (negative triangularity, outboard-shifted) -->
+          <g transform="translate(118,118)">
+            <ellipse cx="0" cy="0" rx="58" ry="78" fill="none" stroke="#1e3a6a" stroke-width="1.6"/>
+            <ellipse cx="6" cy="0" rx="42" ry="58" fill="none" stroke="#1e3a6a" stroke-width="1.2"/>
+            <ellipse cx="11" cy="0" rx="26" ry="36" fill="none" stroke="#1e3a6a" stroke-width="1"/>
+            <path d="M16 -1 l-6 1 6 1 z" fill="#1e3a6a"/><text x="16" y="4" class="val" font-size="8" fill="#1e3a6a">+</text>
+            <circle cx="-44" cy="0" r="3.4" fill="var(--plasma)"/>
+            <text y="-8" text-anchor="middle" class="lbl" font-size="7" x="28.0">X-point</text>
+          </g>
+          <text x="118" y="150" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">RMS &#968; 0.139% of range</text>
+          <rect x="24" y="166" width="188" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="183" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">0.87 ms &#183; 2877&#215; faster</text>
+          <text x="118" y="198" text-anchor="middle" class="lbl" font-size="8">GS residual 0.32% certifies consistency</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the mesh routes around a dropout -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE MESH · ROUTES AROUND A DROPOUT</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">graph virtual-sensor mesh &amp; precursor</text>
+          <!-- graph nodes -->
+          <g>
+            <line x1="52" y1="70" x2="116" y2="54" stroke="#9aa6b6" stroke-width="1"/>
+            <line x1="52" y1="70" x2="96" y2="110" stroke="#9aa6b6" stroke-width="1"/>
+            <line x1="116" y1="54" x2="180" y2="74" stroke="#9aa6b6" stroke-width="1"/>
+            <line x1="96" y1="110" x2="180" y2="74" stroke="#9aa6b6" stroke-width="1"/>
+            <line x1="96" y1="110" x2="150" y2="120" stroke="#9aa6b6" stroke-width="1"/>
+            <circle cx="52" cy="70" r="9" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <circle cx="116" cy="54" r="9" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <circle cx="180" cy="74" r="9" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <circle cx="150" cy="120" r="9" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <!-- dropped node -->
+            <circle cx="96" cy="110" r="9" fill="#fff" stroke="var(--plasma)" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <text x="96" y="132" text-anchor="middle" class="lbl" font-size="7" fill="#9b2f6e">dropped</text>
+            <text x="96" y="140" text-anchor="middle" class="lbl" font-size="7" fill="#9b2f6e">reconstructed</text>
+          </g>
+          <rect x="18" y="156" width="196" height="48" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+          <text x="116" y="174" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">fused precursor AUC 0.992</text>
+          <text x="116" y="193" text-anchor="middle" class="lbl" font-size="8.5" textLength="216.0" lengthAdjust="spacingAndGlyphs">47.2 ms warning vs 2.6 ms terminal-voltage</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) survives sensor loss, defers when out of distribution -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE GUARANTEE · SURVIVES SENSOR LOSS</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">graceful degradation &amp; deterministic fallback</text>
+          <!-- retention mini -->
+          <line x1="24" y1="104" x2="216" y2="104" stroke="#9aa6b6" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="214" y="100" text-anchor="end" class="lbl" font-size="7.5" fill="#2f6b43">0.95 floor</text>
+          <path d="M24 60 Q120 70 196 100" fill="none" stroke="#1e3a6a" stroke-width="1.8"/>
+          <circle cx="196" cy="100" r="4" fill="var(--plasma)"/>
+          <text x="150" y="58" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">fused holds to 39&#215;</text>
+          <path d="M24 64 Q80 110 140 160" fill="none" stroke="#b8882e" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <text x="92" y="150" text-anchor="middle" class="lbl" font-size="7.5" fill="#8a6a1e">NV alone collapses</text>
+          <rect x="22" y="172" width="196" height="34" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="120" y="186" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">out of distribution &#8594; defer to baseline</text>
+          <text x="120" y="199" text-anchor="middle" class="lbl" font-size="8">Simplex fallback &#183; auditable ledger</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The reconstruction stack in three steps. The <b>surrogate</b>: a
+    physics-informed network reconstructs the poloidal flux of the negative-triangularity Hyperion equilibrium to RMS
+    <b>0.139%</b> of range in <b>0.87 ms</b>, a <b>2877&#215;</b> speedup, with a <b>0.32%</b> Grad&#8211;Shafranov
+    operator residual that certifies it solves the governing equation. The <b>mesh</b>: a graph virtual-sensor estimator
+    reconstructs a dropped channel from its neighbours and discriminates quench precursors at a fused AUC of <b>0.992</b>,
+    buying <b>47.2 ms</b> of warning against <b>2.6 ms</b> for terminal-voltage detection. The <b>guarantee</b>: a
+    model-fusion backup holds precursor AUC <b>&#8805; 0.95</b> with the in-winding NV channel degraded by up to
+    <b>39&#215;</b>, and off the validated envelope the stack defers to a deterministic free-boundary baseline rather than
+    acting on a confident extrapolation.
+    <span class="chart-note">Alt text: a three-panel diagram; a flux-surface reconstruction annotated 0.139 percent RMS
+    error, 0.87 milliseconds and 2877 times, with a 0.32 percent operator residual; a sensor graph with one dropped node
+    reconstructed from its neighbours and a fused precursor AUC of 0.992 with 47.2 milliseconds of warning; and a
+    retention panel where the fused curve holds above a 0.95 floor to 39 times degradation while the nitrogen-vacancy
+    channel alone collapses, with a deferral to a deterministic baseline out of distribution.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A tokamak controller cannot do anything until it knows the shape of the plasma:
+    where it sits, how it is squeezed, and how close it runs to a limit. That shape is the magnetic equilibrium, and
+    working it out from the sensors, fast enough and often enough to steer a kilohertz control loop, is a forty-year-old
+    problem. Two things make it harder for a compact breeder. First, the machine is small and fast, so the controller has
+    less than a thousandth of a second to produce an answer a careful physics solver would take seconds to compute.
+    Second, the machine is nuclear: its sensors live in a neutron field that darkens optical windows and makes magnetic
+    probes drift, so any sensor can degrade or fail, and a controller that trusts a single sensor is a single
+    point of failure. This record builds a reconstruction stack that answers both. A small neural network, trained to
+    respect the governing equation rather than merely to fit, produces a solver-grade flux map in under a millisecond,
+    nearly three thousand times faster than the reference solve, and reports how far it still satisfies the physics so the
+    controller can trust its gradients. On top of that sits a graph of all the sensors that lets each one be rebuilt from
+    its neighbours when it drops out, and that, in the same pass, watches for the early signs of a disruption or a magnet
+    quench. Reading two independent physics signals together, it raises the alarm about forty-seven thousandths of a
+    second before a quench, against under three for the usual voltage detector, which is the difference between
+    preventing the fault and recording it. A tiny diamond quantum magnetometer buried in the magnet winding gives one more
+    independent reading that does not fail the way the plasma-facing optics do, and the system is built so that even if
+    that sensor is badly degraded by radiation, the protective warning still works. Finally, every answer carries an
+    honest error bar with a mathematical coverage guarantee, and when the machine wanders into a state the system was
+    never trained on, it hands control back to a slow but always-valid classical solver rather than guessing confidently.
+    The honest limits are stated plainly: the fast reconstruction is demonstrated at one frozen operating point rather
+    than along a whole trajectory, the graph reconstructor is shown to match, not beat, simple baselines on the idealised
+    test where those baselines are already optimal, and the radiation-tolerance figure is a pre-registered target with a
+    named confirming test, not yet a measured irradiation result.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / fusion gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>KX-L1-A11 · KX-L1-A5</td></tr>
+      <tr><td>Major / minor radius · aspect ratio</td><td>R<sub>0</sub> = <b>1.20 m</b> / a = <b>0.48 m</b> · A = <b>2.5</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Elongation / triangularity · on-axis field</td><td>&#954; = <b>2.0</b> / &#948; = <b>&#8722;0.30</b> · B<sub>0</sub> = <b>8 T</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Centrepost peak field (breeder)</td><td><b>16.84 T</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>RMS flux error vs FreeGS (prior attempt)</td><td><b>0.139%</b> of range (<b>1.79%</b>)</td><td>KX-L1-A11</td></tr>
+      <tr><td>Grad&#8211;Shafranov operator residual (interior)</td><td><b>0.32%</b> · max <b>4.39%</b> at the X-point</td><td>KX-L1-A11</td></tr>
+      <tr><td>Inference latency / reference solve / speedup</td><td><b>0.87 ms</b> / <b>&#8776; 2.5 s</b> / <b>2877&#215;</b></td><td>KX-L1-A11</td></tr>
+      <tr><td>Learned / fused precursor AUC</td><td><b>0.980</b> / <b>0.992</b> (TPR <b>0.852</b> at 1% FPR)</td><td>KX-L1-A12 · KX-L1-A20</td></tr>
+      <tr><td>Cross-implementation fused reproduction</td><td><b>0.99166</b> vs <b>0.99165</b></td><td>KX-L1-A20</td></tr>
+      <tr><td>Precursor lead time (fused / terminal-voltage)</td><td><b>47.2 ms</b> / <b>2.6 ms</b> · SNR <b>3.38</b></td><td>KX-L1-A20</td></tr>
+      <tr><td>In-winding NV sensitivity / bandwidth</td><td><b>0.189 pT&#160;Hz<sup>&#8722;1/2</sup></b> / <b>125 kHz</b></td><td>KX-L1-A22</td></tr>
+      <tr><td>Radiation retention floor / reach</td><td>AUC <b>&#8805; 0.95</b> to <b>39&#215;</b></td><td>SH-037</td></tr>
+      <tr><td>Uncertainty envelope: mean gain / band / mean P<sub>fus</sub></td><td>Q <b>3.847</b>, <b>1.34 to 8.51</b> / <b>85.5 MW</b></td><td>KX-L1-A5</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The design-point geometry
+    is the frozen negative-triangularity configuration of the companion free-boundary equilibrium and ideal-MHD stability
+    case; the surrogate reconstructs against that configuration. The gain Q = 3.076 and fusion power P<sub>fus</sub> =
+    85.04 MW sit inside the 40,000-sample joint uncertainty envelope (mean Q 3.847, band 1.34 to 8.51). The centrepost at
+    16.84 T is the breeder magnet; the burner plug coil at 26.49 T is a wholly separate magnet of the distinct burner
+    product. Hyperion is a breeder with a fuel mission and makes no net-electricity claim.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The equilibrium is the root of the control problem</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Radiation-degraded diagnostics, previous work, and the gap</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations and the formal reconstruction problem</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Numerical formulation and the GPU-HPC campaign</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Equilibrium reconstruction: accuracy, consistency, speed</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The virtual-sensor mesh and precursor discrimination</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Lead time and in-winding NV-diamond magnetometry</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Radiation retention, calibrated uncertainty, and gating</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Against the literature, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#equilibrium-cap">The frozen negative-triangularity breeder equilibrium</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fig1-cap">Equilibrium reconstruction accuracy</a></li>
+  <li><span class="fn">Figure 3</span><a href="#fig2-cap">Inference speedup</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig3-cap">Precursor ROC</a></li>
+  <li><span class="fn">Figure 5</span><a href="#nrmse-cap">State estimation: the mesh matches, it does not beat, the optimal floor</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig4-cap">Precursor lead time</a></li>
+  <li><span class="fn">Figure 7</span><a href="#fig5-cap">In-winding NV-diamond magnetometry</a></li>
+  <li><span class="fn">Figure 8</span><a href="#snr-cap">The fusion gain is a quadrature combination</a></li>
+  <li><span class="fn">Figure 9</span><a href="#fig6-cap">Radiation-degraded retention</a></li>
+  <li><span class="fn">Figure 10</span><a href="#envelope-cap">The frozen anchor sits inside the uncertainty envelope</a></li>
+  <li><span class="fn">Figure 11</span><a href="#drivers-cap">One dominant driver of the gain spread</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, independently reproduced solves, or constructed on a demonstrated envelope. <b>Honest finding</b> = a real,
+  named assumption, limitation or acceptance-gated target carried openly, not a completed hardware demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">A solver-grade equilibrium at control latency
+      <small>A physics-informed neural surrogate reconstructs the poloidal flux psi(R,Z) of the frozen negative-triangularity Hyperion equilibrium to an RMS error of 0.139 percent of range against a free-boundary Grad-Shafranov reference, inside the 1 percent acceptance target C1 and improving a prior 1.79 percent attempt, in 0.87 ms against a reference solve of about 2.5 s, a 2877x speedup that places a solver-grade equilibrium comfortably inside a kilohertz loop (KX-L1-A11)</small></div>
+    <div class="band"><span class="val">RMS &#968; 0.139% · 0.87 ms · 2877&#215;</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The reconstruction is physically consistent, not just accurate
+      <small>The discretised Grad-Shafranov operator, evaluated on the surrogate's autodifferentiated field, reproduces the reference source to a relative residual of 0.32 percent on the interior, so the reconstruction is a solution of the governing equation and not a free-form fit; the largest local error, 4.39 percent, sits at the X-point where the flux gradient is steepest. The physical-consistency metric is reported independently, not used to declare success on its own (KX-L1-A11)</small></div>
+    <div class="band"><span class="val">GS residual 0.32% · max 4.39% at X-point</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Precursor discrimination dominates every single channel
+      <small>A graph virtual-sensor mesh emits an off-normal score in the same forward pass. The learned GNN estimator reaches a disruption and quench-precursor AUC of 0.980, above a magnetization channel (0.977) and a strain-rate channel (0.917); the quadrature fusion of the two uncorrelated channels reaches 0.992, with a true-positive rate of 0.852 at a 1 percent false-positive rate, and is independently reproduced to five significant figures (0.99166 vs 0.99165) (KX-L1-A12, KX-L1-A20)</small></div>
+    <div class="band"><span class="val">fused AUC 0.992 · TPR 0.852 at 1% FPR</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The warning arrives in time to act, not just to record
+      <small>Discrimination is only half of what a protection layer needs; the other half is time. Reading the uncorrelated strain-rate and magnetization channels together, the fused detector raises the quench alarm 47.2 ms before the event against 2.6 ms for a terminal-voltage detector watching the same fault, an about 18x lead-time margin. At 47.2 ms the actuation loop can ramp the current out and prevent the quench; 2.6 ms is barely enough to record it (KX-L1-A20)</small></div>
+    <div class="band"><span class="val">47.2 ms vs 2.6 ms · &#8776; 18&#215; margin</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">An independent, radiation-survivable local channel
+      <small>An in-winding ensemble nitrogen-vacancy diamond magnetometer supplies a local vector channel that does not share a failure mode with the plasma-facing optics. For the conservative chip the shot-noise-limited sensitivity is 0.189 pT per root hertz at a 125 kHz bandwidth; a 100 mT quench field step stands about 1.5e9 above the per-shot noise floor, a margin that is single-shot detectable and, crucially, tolerant of radiation-induced degradation (KX-L1-A22)</small></div>
+    <div class="band"><span class="val">NV 0.189 pT&#160;Hz<sup>&#8722;1/2</sup> · SNR &#8776; 1.5&#215;10<sup>9</sup></span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Every output carries calibrated, distribution-free uncertainty
+      <small>A split-conformal wrapper turns the deep-ensemble spread into a predictive interval with a finite-sample, distribution-free marginal-coverage guarantee at the 90 percent operating point, calibrated on a 40,000-sample joint uncertainty envelope within which the frozen anchor Q 3.076 and P_fus 85.04 MW sit (mean Q 3.847, band 1.34 to 8.51, mean P_fus 85.5 MW). The band is adaptive: tight in the interior, flaring at the separatrix and X-point where reconstruction is hardest (KX-L1-A5, KX-L1-A14)</small></div>
+    <div class="band"><span class="val">coverage &#8805; 1&#8722;&#945; on 40k-sample envelope</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Off the validated envelope it defers, it does not guess
+      <small>A Mahalanobis out-of-distribution score and a deep-ensemble variance gate decide, per tick, whether the plant state lies inside the validated envelope. When any monitor trips, authority is handed back in a Simplex-style arrangement to the deterministic free-boundary reconstruction, and the event is written to a machine-readable extrapolation ledger. The central discipline is explicit: degrade toward caution, never toward a confident guess (KX-L1-A5)</small></div>
+    <div class="band"><span class="val">OOD &#8594; deterministic Simplex fallback</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The protective function survives radiation-driven sensor loss
+      <small>Applying the degradation factor to the NV sensitivity and letting the mesh route around the degraded channel, the fused precursor AUC is held at or above the 0.95 acceptance floor with the NV channel degraded by up to 39x, whereas the NV channel used alone collapses below the floor at a fraction of that degradation. This is an acceptance-gated target: the 39x retention and the associated NV neutron-tolerance study (SH-037) are the pre-registered bar, not a measured irradiation result</small></div>
+    <div class="band"><span class="val">fused AUC &#8805; 0.95 to 39&#215; NV degradation</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest gate: a single-configuration reconstruction
+      <small>One assumption bounds the equilibrium claim. The surrogate is demonstrated as a single-configuration reconstruction of the frozen breeder operating point; the parametric generalisation across poloidal beta, plasma current and shape, so that one trained network reconstructs the equilibrium along a trajectory rather than at a point, is the open modelling item. It follows the same Fourier-feature, physics-informed recipe and the same C1 to C3 acceptance gates, and does not bear on the demonstrated core</small></div>
+    <div class="band"><span class="val">demonstrated at one frozen operating point</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The mesh reconstruction result, stated plainly
+      <small>On a jointly-Gaussian synthetic field with eight sensors the mesh reconstructs the plasma-state field at NRMSE 0.396, beside 0.384 for linear interpolation and 0.354 for a ridge / linear-MMSE baseline. This is the correct outcome, not a shortfall: for a jointly-Gaussian field the MMSE estimator is provably linear, and with eight sensors Nyquist aliasing sets an irreducible floor the linear estimator already reaches. The mesh's headroom is the non-Gaussian, drifting-signature regime this synthetic set excludes (KX-L1-A12)</small></div>
+    <div class="band"><span class="val">NRMSE 0.396 matches linear 0.354 to 0.384</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two registered extensions, carried openly
+      <small>The dropout-robustness criterion (bounded state error under seeded loss of N channels, SH-043) and the NV neutron-tolerance retention (SH-037) are pre-registered acceptance targets built to the demonstrated seeded-dropout and model-fusion pattern and admitted through the same gates. Each is a defined, testable extension of the demonstrated core, not a claim made above the evidence</small></div>
+    <div class="band"><span class="val">dropout robustness · NV neutron tolerance</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The equilibrium is the root of the control problem</h2>
+<p class="lead">Everything a plasma controller does, shape, position, vertical stabilisation, profile and burn regulation,
+  is defined relative to the magnetohydrodynamic equilibrium: where the plasma sits, how it is shaped, and how close it
+  runs to a limit. The controller therefore needs, at every tick, an estimate of the poloidal flux function &#968;(R,Z)
+  whose level sets are the flux surfaces. Producing that estimate is the classical problem of real-time equilibrium
+  reconstruction, solved for four decades by parametrised fits to the Grad&#8211;Shafranov equation constrained by
+  magnetic measurements, of which the EFIT family is the archetype. Reconstruction feeds shape and position control and,
+  increasingly, physics-model-based profile controllers that run inside the cycle.</p>
+
+<p>Two forces now stress this classical pipeline. First, machines are getting smaller and faster. A compact spherical
+  tokamak confines a large plasma current in a small volume, which makes it an attractive neutron source and breeder
+  platform and compresses the timescales the controller must beat. The Hyperion breeder holds
+  I<sub>p</sub> = <strong>9.66 MA</strong> at a major radius of only R<sub>0</sub> = <strong>1.20 m</strong>, behind a
+  centrepost magnet at a peak field of <strong>16.84 T</strong>, in a strongly shaped (&#954; = <strong>2.0</strong>),
+  negative-triangularity (&#948; = <strong>&#8722;0.30</strong>) configuration chosen to access good core confinement
+  without the H-mode edge pedestal and its edge-localised-mode cycle. That quiet edge is an operational asset only if the
+  controller holds the plasma inside the window that keeps it quiet, which requires an equilibrium it can trust in well
+  under a millisecond; a free-boundary Grad&#8211;Shafranov solve is accurate but far too slow for a kilohertz loop, so
+  the reconstruction must be a fast surrogate that remains faithful to the governing equation. Hyperion is a breeder with
+  a fuel mission, not a net-electricity machine; its gain Q = <strong>3.076</strong> and fusion power P<sub>fus</sub> =
+  <strong>85.04 MW</strong> are the fusion performance the control stack must hold, and its high-field centrepost is a
+  wholly separate magnet from the burner plug coil of the distinct Kronos burner product.</p>
+
+<figure class="full" aria-labelledby="equilibrium-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A to-scale poloidal cross-section of the frozen Hyperion breeder plasma, computed from a major radius of 1.20 metres, a minor radius of 0.48 metres, an elongation of 2.0 and a triangularity of minus 0.30. The last-closed flux surface is a tall, strongly shaped boundary whose top and bottom bulge outboard by 0.14 metres relative to the geometric centre, the signature of negative triangularity, at an aspect ratio of 2.5. A parameter panel lists plasma current 9.66 megaamperes, on-axis field 8 tesla, centrepost peak field 16.84 tesla, aspect ratio 2.5, elongation 2.0, triangularity minus 0.30, major radius 1.20 metres and minor radius 0.48 metres.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The frozen negative-triangularity breeder equilibrium</text>
+        <text x="20" y="44" class="lbl">KX-L1-A11; poloidal cross-section the surrogate reconstructs, drawn to scale from R&#8320;, a, &#954;, &#948;</text>
+
+        <!-- machine axis R = 0 (dash-dot) -->
+        <line x1="140" y1="52" x2="140" y2="300" stroke="#9aa6b6" stroke-width="1.2" stroke-dasharray="6 3 2 3"/>
+        <text x="136" y="312" text-anchor="middle" class="lbl" font-size="8">R = 0</text>
+        <text x="140" y="324" text-anchor="middle" class="lbl" font-size="8">machine axis</text>
+
+        <!-- Z (height) axis ticks on the machine column -->
+        <text x="132" y="58" text-anchor="end" class="lbl" font-size="8">+0.96</text>
+        <text x="132" y="178" text-anchor="end" class="lbl" font-size="8">0</text>
+        <text x="132" y="298" text-anchor="end" class="lbl" font-size="8">&#8722;0.96</text>
+        <text x="116" y="175" class="lbl" font-size="9" transform="rotate(-90 116 175)" text-anchor="middle">height Z (m)</text>
+
+        <!-- midplane Z = 0 -->
+        <line x1="140" y1="175" x2="356" y2="175" class="zero"/>
+
+        <!-- R0 reference vertical and geometric-centre marker -->
+        <line x1="290" y1="55" x2="290" y2="295" stroke="#c9d2e0" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- illustrative inner flux surface (schematic, no value) -->
+        <polygon points="323.0,175.0 322.4,157.9 320.7,142.0 317.8,128.3 313.4,117.9 307.4,111.3 299.9,109.0 291.1,111.3 281.5,117.9 272.2,128.3 264.3,142.0 258.9,157.9 257.0,175.0 258.9,192.1 264.3,208.0 272.2,221.7 281.5,232.1 291.1,238.7 299.9,241.0 307.4,238.7 313.4,232.1 317.8,221.7 320.7,208.0 322.4,192.1" fill="none" stroke="#9aa6b6" stroke-width="1" stroke-dasharray="4 3"/>
+
+        <!-- last-closed flux surface (data: Miller boundary) -->
+        <polygon points="350.0,175.0 349.0,143.9 345.9,115.0 340.5,90.1 332.5,71.1 321.7,59.1 308.0,55.0 292.0,59.1 274.6,71.1 257.6,90.1 243.2,115.0 233.4,143.9 230.0,175.0 233.4,206.1 243.2,235.0 257.6,259.9 274.6,278.9 292.0,290.9 308.0,295.0 321.7,290.9 332.5,278.9 340.5,259.9 345.9,235.0 349.0,206.1" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2.4"/>
+
+        <!-- geometric centre R0 -->
+        <line x1="285" y1="175" x2="295" y2="175" stroke="#1e3a6a" stroke-width="1.4"/>
+        <line x1="290" y1="170" x2="290" y2="180" stroke="#1e3a6a" stroke-width="1.4"/>
+        <text x="290" y="200" text-anchor="middle" class="val" font-size="8.5" fill="#1e3a6a">R&#8320; = 1.20 m</text>
+
+        <!-- minor radius a (gold double arrow along midplane) -->
+        <path d="M290 175 H350" stroke="#b8882e" stroke-width="1.6"/>
+        <path d="M290 175 l8 -4 0 8 z" fill="#b8882e"/><path d="M350 175 l-8 -4 0 8 z" fill="#b8882e"/>
+        <text x="322" y="167" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">a = 0.48 m</text>
+
+        <!-- elongation: full height double arrow in the inboard gap -->
+        <path d="M205 55 V295" stroke="#2f6b43" stroke-width="1.4"/>
+        <path d="M205 55 l-4 8 8 0 z" fill="#2f6b43"/><path d="M205 295 l-4 -8 8 0 z" fill="#2f6b43"/>
+        <text x="213" y="172" class="val" font-size="8.5" fill="#2f6b43" transform="rotate(-90 213 172)" text-anchor="middle">2&#954;a = 1.92 m &#183; &#954; = 2.0</text>
+
+        <!-- triangularity: outboard shift of the top vertex -->
+        <path d="M290 55 H308" stroke="#9b2f6e" stroke-width="1.6"/>
+        <path d="M308 55 l-8 -4 0 8 z" fill="#9b2f6e"/>
+        <circle cx="308" cy="55" r="3" fill="#9b2f6e"/>
+        <text x="300" y="46" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">&#948; = &#8722;0.30: top shifts outboard |&#948;|a = 0.14 m</text>
+
+        <!-- R axis ticks -->
+        <g class="lbl" font-size="8" text-anchor="middle">
+          <line x1="202.5" y1="296" x2="202.5" y2="301" class="ax"/><text x="202.5" y="312">0.5</text>
+          <line x1="265" y1="296" x2="265" y2="301" class="ax"/><text x="265" y="312">1.0</text>
+          <line x1="327.5" y1="296" x2="327.5" y2="301" class="ax"/><text x="327.5" y="312">1.5</text>
+          <text x="250" y="326" font-weight="700">major radius R (m)</text>
+        </g>
+
+        <!-- parameter panel -->
+        <rect x="410" y="64" width="322" height="236" rx="8" fill="var(--bg)" stroke="#c9d2e0"/>
+        <text x="422" y="84" class="val" font-size="10.5">Frozen operating point &#183; KX-L1-A11</text>
+        <line x1="422" y1="92" x2="720" y2="92" class="gridline"/>
+        <g>
+          <rect x="410" y="98" width="322" height="25" fill="#eef2f8"/>
+          <rect x="410" y="148" width="322" height="25" fill="#eef2f8"/>
+          <rect x="410" y="198" width="322" height="25" fill="#eef2f8"/>
+          <rect x="410" y="248" width="322" height="25" fill="#eef2f8"/>
+        </g>
+        <g font-size="10">
+          <text x="422" y="115" class="lbl">Plasma current I<tspan baseline-shift="sub" font-size="7">p</tspan></text><text x="720" y="115" text-anchor="end" class="val" fill="#1e3a6a">9.66 MA</text>
+          <text x="422" y="140" class="lbl">On-axis field B<tspan baseline-shift="sub" font-size="7">0</tspan></text><text x="720" y="140" text-anchor="end" class="val">8 T</text>
+          <text x="422" y="165" class="lbl">Centrepost peak field</text><text x="720" y="165" text-anchor="end" class="val" fill="#1e3a6a">16.84 T</text>
+          <text x="422" y="190" class="lbl">Aspect ratio A = R&#8320;/a</text><text x="720" y="190" text-anchor="end" class="val">2.5</text>
+          <text x="422" y="215" class="lbl">Elongation &#954;</text><text x="720" y="215" text-anchor="end" class="val" fill="#2f6b43">2.0</text>
+          <text x="422" y="240" class="lbl">Triangularity &#948;</text><text x="720" y="240" text-anchor="end" class="val" fill="#9b2f6e">&#8722;0.30</text>
+          <text x="422" y="265" class="lbl">Major radius R&#8320;</text><text x="720" y="265" text-anchor="end" class="val">1.20 m</text>
+          <text x="422" y="290" class="lbl">Minor radius a</text><text x="720" y="290" text-anchor="end" class="val">0.48 m</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="equilibrium-cap"><b>Figure 1. The frozen negative-triangularity breeder equilibrium.</b> The
+    last-closed flux surface the surrogate reconstructs, drawn to scale from the frozen anchors major radius
+    R<sub>0</sub> = <b>1.20 m</b>, minor radius a = <b>0.48 m</b>, elongation &#954; = <b>2.0</b> and triangularity
+    &#948; = <b>&#8722;0.30</b>, at an aspect ratio A = R<sub>0</sub>/a = <b>2.5</b>. Negative triangularity shifts the
+    plasma top and bottom <em>outboard</em> by |&#948;|a = <b>0.14 m</b> relative to the geometric centre, the reversed-D
+    boundary that accesses good core confinement without an H-mode edge pedestal. This is the single configuration held at
+    I<sub>p</sub> = <b>9.66 MA</b>, B<sub>0</sub> = <b>8 T</b> behind a <b>16.84 T</b> centrepost that the physics-informed
+    reconstruction must emulate. The faint inner contour is illustrative, not a computed surface.
+    <span class="chart-note">Alt text: a tall, strongly shaped plasma cross-section drawn to scale on major-radius and
+    height axes in metres, its top and bottom bulging outboard to mark negative triangularity, beside a panel of the frozen
+    operating-point values. Grounded in KFE-078_canonical_anchors.csv (symbol, value): R_0 1.20 m, a 0.48 m, kappa 2.0,
+    delta -0.30, A 2.5, I_p 9.66 MA, B_0 8 T, B_cp 16.84 T.</span></figcaption>
+</figure>
+<h2 class="sec" id="s2"><span class="n">2</span> Radiation-degraded diagnostics, previous work, and the gap</h2>
+<p>The second force is specific to a nuclear device and is the organising concern of this record. Reconstruction and
+  state estimation are only as trustworthy as their worst diagnostic day. In a breeder the plasma-facing sensors sit in a
+  <strong>14 MeV</strong> neutron field; optical windows darken, magnetic probes drift and integrate error over a pulse,
+  and in-vessel components degrade over their service life. A reconstruction that trusts any single sensor is a single
+  point of failure in a system where every actuation carries a safety consequence, and channel loss, partial degradation
+  or outright dropout, is not an anomaly to be handled after the fact but a design condition to be engineered for from the
+  start. The requirement is therefore not merely a fast equilibrium but a fast equilibrium plus a state estimate that
+  degrades gracefully as channels are lost, with the loss of any one channel left to be constrained by the others.</p>
+
+<p>Machine learning has entered each piece of this problem. Deep networks emulate the Grad&#8211;Shafranov map at control
+  latency: neural solvers constrained by measured magnetic signals reconstruct equilibria orders of magnitude faster than
+  an iterative solve, and learning has been used to extend and accelerate EFIT-class reconstruction. Learned controllers
+  now act in the loop, including a deep reinforcement-learning agent trained to command tokamak coil voltages, producing a
+  variety of shapes including negative triangularity directly from magnetics, and deep networks forecast disruptive
+  instabilities across machines. The enabling primitives are mature: physics-informed neural networks embed a partial
+  differential equation residual in the training loss; neural operators learn maps between function spaces; and graph
+  neural networks propagate information over irregular sensor topologies through message passing. In fusion,
+  neural-network surrogates of quasilinear gyrokinetic transport already run three to five orders of magnitude faster than
+  the code they replace, and probabilistic digital-twin formalisms carry calibrated uncertainty end to end.</p>
+
+<p>What is missing for a compact nuclear spherical tokamak is a single reconstruction stack that delivers a solver-grade
+  equilibrium at control latency and certifies its own physical consistency against the governing equation; fuses the
+  diagnostic set into a state estimate over the sensor graph so that a dropped channel is reconstructed from its
+  neighbours; survives the radiation-driven degradation of individual sensors with a quantified retention floor; carries
+  calibrated, distribution-free uncertainty on every output and knows when it is extrapolating, so that off the validated
+  envelope it defers to a deterministic baseline rather than acting on a confident guess; and admits each estimator to
+  control authority only after it clears an explicit, pre-registered acceptance test. This record contributes that stack,
+  and sits inside the broader Kronos control programme: the AI and real-time-control foundations, the free-boundary
+  equilibrium and ideal-MHD stability case it reconstructs against, the certified control-barrier safety filter that
+  consumes its output, the diagnostic-suite state estimator it generalises, the calibrated-uncertainty and
+  conformal-prediction layer whose coverage machinery it inherits, and the out-of-distribution-detection and
+  epistemic-gating ledger that throttles its authority beyond the validated envelope. Every quantitative claim traces to a
+  frozen anchor in the Kronos Physics De-Risking Register, cited inline by its serial identifier (for example KX-L1-A11)
+  so each number is auditable.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations and the formal reconstruction problem</h2>
+<p>The axisymmetric equilibrium of the breeder is governed by the Grad&#8211;Shafranov equation for the poloidal flux per
+  radian &#968;(R,Z),
+  <span class="boxeq">&#916;*&#968; = R &#8706;<sub>R</sub>(R<sup>&#8722;1</sup>&#8706;<sub>R</sub>&#968;) +
+  &#8706;<sub>ZZ</sub>&#968; = &#8722;&#956;<sub>0</sub>R<sup>2</sup> p&#8242;(&#968;) &#8722; F(&#968;)F&#8242;(&#968;)</span>
+  with p(&#968;) the plasma pressure, F(&#968;) = RB<sub>&#966;</sub> the poloidal-current function, and &#916;* the
+  Shafranov elliptic operator. In the free-boundary problem the plasma boundary is the outermost closed flux surface,
+  limited or defined by an X-point where &#8711;&#968; = 0, and &#968; on the computational boundary is set by the
+  external poloidal-field coil currents through the Green's-function response of the coil set, so the equation is
+  nonlinear and coupled to the coil circuit. This is the map the surrogate must emulate at the frozen operating point
+  (R<sub>0</sub> = <strong>1.20 m</strong>, a = <strong>0.48 m</strong>, &#954; = <strong>2.0</strong>,
+  &#948; = <strong>&#8722;0.30</strong>, I<sub>p</sub> = <strong>9.66 MA</strong>, B<sub>0</sub> = <strong>8 T</strong>).</p>
+
+<p><strong>The inverse problem.</strong> Real-time reconstruction is the inverse: given a vector of diagnostic
+  measurements (flux loops, saddle loops, Mirnov and B-probes, coil currents, and where available kinetic constraints),
+  recover the flux field and the profile parameters consistent with it. Writing the observation as
+  <b>y</b> = &#8459;(&#968;) + <b>&#951;</b>, the reconstruction is the regularised least-squares problem that minimises
+  the measurement misfit, a Grad&#8211;Shafranov residual term that ties the fit to the physics, and a smoothness prior
+  that makes the otherwise ill-posed inversion well-posed. This is the variational form solved iteratively by EFIT-class
+  codes; it is too slow inside the loop, and it is the target that both our surrogate and the classical reference
+  approximate.</p>
+
+<p><strong>The physics-informed surrogate.</strong> The surrogate replaces the inner solve with a learned map. Rather
+  than feed the coordinate (R,Z) directly to a network, which spectrally biases a multilayer perceptron toward low
+  frequencies and blurs the steep-gradient region near the separatrix, we lift the coordinate through a Fourier-feature
+  embedding and map it to the flux with a compact network &#968;<sub>&#952;</sub>. The parameters are fit against a
+  free-boundary Grad&#8211;Shafranov reference by a composite physics-informed objective, a data term plus a term that
+  penalises the Grad&#8211;Shafranov residual of the network output over the interior nodes plus a Green's-function
+  boundary term. The physics term is what distinguishes the surrogate from a curve fit: a network that merely
+  interpolates the reference can still carry a large operator residual, so we report the relative operator residual on the
+  interior as an independent physical-consistency metric, not used to declare success on its own. The differentiated
+  quantities the objective needs are obtained by reverse-mode automatic differentiation, so the surrogate exposes an
+  analytic field and its derivatives to the controller.</p>
+
+<p><strong>The virtual-sensor mesh as a graph estimator.</strong> State estimation and dropout robustness are handled by
+  a graph neural network over the diagnostic topology. Nodes are the diagnostic channels and latent state variables;
+  edges encode physical adjacency and shared information; each node carries its reading, a health flag, its geometry, and
+  a mask bit marking whether the channel is live. The estimator runs K rounds of message passing, and the mask zeroes
+  contributions from dead channels so information routes around a dropout; a readout head maps the final node states to
+  the reconstructed field and the missing-channel estimates. The mesh is trained to reconstruct every channel from the
+  others under a randomly seeded dropout, minimising the expected masked-reconstruction error over the distribution of
+  channel losses it will actually see. Minimising that expectation is what buys graceful degradation: the estimator is
+  optimised not for the full-sensor case but for the loss distribution. The same mesh emits an off-normal score in the
+  forward pass, and a matched-filter layer supplies an interpretable, provably optimal baseline for a known template: two
+  non-voltage channels observe the quench current-sharing window, a fibre-Bragg strain-rate channel reading the mechanical
+  signature of local current redistribution and a magnetization channel reading the collapse of the screening current.
+  Because the two modalities fail in uncorrelated ways, their quadrature fusion carries a window statistic whose
+  signal-to-noise ratio adds the single-channel ratios in quadrature.</p>
+
+<p><strong>The in-winding quantum channel.</strong> The independent local channel is an ensemble nitrogen-vacancy diamond
+  magnetometer embedded in the REBCO winding, whose shot-noise-limited Ramsey sensitivity scales inversely with the
+  square root of the ensemble size, the dephasing time and the integration time, with the NV electron-spin gyromagnetic
+  ratio &#947;<sub>NV</sub> = <strong>28.03 GHz/T</strong>. Radiation, cryogenic operation and the background field degrade
+  the NV charge state; we lump this into a single degradation factor on the sensitivity, so a radiation-degraded NV
+  channel is automatically down-weighted rather than trusted blindly. Because the channel reports a local vector field at
+  a fixed, known location inside the winding pack, it is also an equilibrium constraint that does not share the
+  plasma-facing optics' failure mode, and it folds into the physics-informed objective as an additional differentiable
+  data term, stiffening the inverse problem exactly where the plasma-facing magnetics are most vulnerable to neutron
+  drift.</p>
+
+<p><strong>Calibrated uncertainty, conformal coverage, and epistemic gating.</strong> A point estimate is not admissible
+  in a safety-critical loop; the reconstruction must say how far it can be trusted and recognise when it is extrapolating.
+  The stack wraps every estimator in three uncertainty layers that share one contract, degrade toward caution, never
+  toward a confident guess. A deep ensemble of surrogates reports a mean and an epistemic variance that measures model
+  disagreement, large where the training set is thin. A split-conformal wrapper turns that spread into a predictive
+  interval with a finite-sample, distribution-free marginal-coverage guarantee at least 1&#8722;&#945;, with no
+  distributional assumption, provided the calibration set is drawn from the deployed distribution; we therefore
+  provenance-gate the calibration set to the frozen operating envelope, since ungated calibration silently breaks both
+  coverage and the forward-invariance it feeds. A dedicated detector scores the diagnostic feature vector by its
+  Mahalanobis distance to the training distribution and flags the state out-of-distribution beyond a calibrated quantile;
+  when any gate trips, authority is handed back in a Simplex-style arrangement to the certified deterministic baseline,
+  and every gate event is written to a machine-readable extrapolation ledger.</p>
+
+<p><strong>Acceptance criteria as inequalities.</strong> No estimator is granted control authority by assertion. Each
+  clears a pre-registered inequality before it acts: (C1) equilibrium accuracy, RMS &#968; below 1% of range against
+  FreeGS; (C2) physical consistency, the Grad&#8211;Shafranov residual reported on the interior; (C3) latency, inference
+  far inside the 1 ms control tick; (C4) precursor dominance, the fused AUC above every single channel; (C5) radiation
+  retention, fused AUC at least 0.95 to a degradation of 39&#215;; (C6) dropout robustness, bounded state error under
+  seeded loss of N channels; (C7) conformal coverage, at least 1&#8722;&#945; on the provenance-gated calibration set; and
+  (C8) epistemic gating, defer to the deterministic baseline when out of distribution. Authority is capped by
+  verification maturity until each bar is met, the same maturity-gated principle that governs the certified safety clamp
+  elsewhere in the Kronos control architecture.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Numerical formulation and the GPU-HPC campaign</h2>
+<p>The consistency metric requires a discrete Shafranov operator: on the uniform <strong>129&#215;129</strong> grid it is
+  discretised by the standard five-point stencil that keeps the 1/R weighting inside the radial derivative, second-order
+  accurate in the mesh spacing, and the interior residual we report is the relative two-norm over interior nodes,
+  <strong>0.32%</strong> for the trained surrogate. The reference &#968;<sub>ref</sub> is produced by a FreeGS-family
+  free-boundary Grad&#8211;Shafranov solver, which alternates a Picard iteration on the nonlinear equation with a boundary
+  update from the coil Green's functions until the flux field and the plasma boundary are mutually consistent; the
+  converged solve at the frozen operating point takes <strong>&#8776; 2.5 s</strong> of wall time and defines the ground
+  truth against which the surrogate's RMS error is measured. The coil set, boundary conditions and profile
+  parameterisation are the frozen breeder configuration of the companion equilibrium and ideal-MHD stability case.</p>
+
+<p>Every number in this record was produced or reproduced on a GPU high-performance-computing campaign that carries the
+  de-risking analyses across the breeder and both burner housings; no hardware model or vendor is named, and no economic
+  quantity is computed anywhere in the pipeline. Four code layers carry the numbers. The free-boundary reference computes
+  the ground-truth equilibria on the 129&#215;129 grid. The physics-informed surrogate is implemented and trained in
+  PyTorch, with the Grad&#8211;Shafranov residual and the field derivatives obtained by reverse-mode automatic
+  differentiation; training converges in <strong>20.6 s</strong> on one accelerator of the GPU fleet, and a single forward
+  reconstruction then costs <strong>0.87 ms</strong>, a <strong>2877&#215;</strong> speedup over the reference. The
+  safety-critical real-time reconstruction is deployed on a bare-metal, field-programmable-gate-array real-time edge with
+  deterministic microsecond execution, no hypervisor and no garbage collection, so the loop timing is bounded by
+  construction, while the graph mesh runs on the millisecond GPU tier that feeds the same feature vector to the profile
+  and shape controllers above it, and both estimators sit beneath the certified safety clamp and a zero-latency hardware
+  failsafe, so no learned component is ever the last line of protection. The graph estimator and the matched-filter
+  detector are a PyTorch message-passing network and a NumPy/SciPy analysis; the precursor ensemble is a frozen synthetic
+  set of <strong>2&#215;10<sup>4</sup></strong> trials per class, deliberately placed in a weak-fault regime so that no
+  detector saturates and the fusion gain is visible where it matters. The NV-diamond sensor is modelled by an analytic
+  shot-noise expression. All runs use a fixed seed (20260726) and deterministic splits so that a result regenerates;
+  reproducibility is enforced by cross-implementation reproduction, the fused matched filter re-derived independently for
+  KX-L1-A12 reproducing the KX-L1-A20 fused AUC to five significant figures (<strong>0.99166</strong> versus
+  <strong>0.99165</strong>). No cost, budget or compute-spend quantity is part of this methodology or of any result.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Equilibrium reconstruction: accuracy, consistency, speed</h2>
+<p>The physics-informed surrogate reconstructs the poloidal flux of the frozen negative-triangularity equilibrium to a
+  root-mean-square error of <strong>0.139%</strong> of the flux range against the free-boundary reference, inside the
+  <strong>1%</strong> acceptance target of criterion C1 and improving a prior <strong>1.79%</strong> attempt
+  (Figure 2; KX-L1-A11). The largest local error, <strong>4.39%</strong> of range, sits at the X-point where the flux
+  gradient is steepest and the Fourier-feature embedding is most stressed, the expected and well-understood hot spot for a
+  coordinate network, and the reason the RMS is reported over the field while the maximum is reported separately.
+  Accuracy against a reference is necessary but not sufficient: a network can interpolate the reference closely and still
+  violate the governing equation between training points. The discretised Grad&#8211;Shafranov operator, evaluated on the
+  surrogate's autodifferentiated field, reproduces the reference source to a relative residual of <strong>0.32%</strong>
+  on the interior (criterion C2), so the surrogate is a solution that respects the equation, the property that lets the
+  controller trust its gradients for field and current-density evaluation.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig1recon"
+         aria-label="Reconstruction error as a percentage of flux range for five quantities. The achieved RMS flux error 0.139 percent and the 0.32 percent Grad-Shafranov operator residual sit far below the 1 percent acceptance line; the prior 1.79 percent attempt sits above it, and the 4.39 percent maximum error at the X-point is the tallest bar.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Equilibrium reconstruction accuracy against FreeGS</text>
+        <text x="20" y="44" class="lbl">KX-L1-A11; reconstruction error as a percentage of flux range, with the 1% acceptance target</text>
+        <!-- axes -->
+        <line x1="86" y1="66" x2="86" y2="276" class="ax"/>
+        <line x1="86" y1="276" x2="712" y2="276" class="ax"/>
+        <text x="34" y="171" text-anchor="middle" class="lbl" transform="rotate(-90 34 171)">error, % of flux range</text>
+        <!-- y ticks 0..5 mapped y=276-v*42 -->
+        <text x="80" y="280" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="80" y="234" text-anchor="end" class="lbl" font-size="8.5">1</text>
+        <text x="80" y="192" text-anchor="end" class="lbl" font-size="8.5">2</text>
+        <text x="80" y="108" text-anchor="end" class="lbl" font-size="8.5">4</text>
+        <!-- 1% acceptance line at y=234 -->
+        <line x1="86" y1="234" x2="712" y2="234" class="limline"/>
+        <text x="706" y="230" text-anchor="end" class="lbl" font-size="8.5" fill="#9aa6b6">1% acceptance target (C1)</text>
+        <!-- bars: x centres 150,270,390,510,630 ; width 72 ; y=276-v*42 -->
+        <!-- RMS 0.139 -> h=5.8 -->
+        <rect x="114" y="270" width="72" height="6" fill="#2f7a44"/>
+        <text x="150" y="262" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">0.139%</text>
+        <text x="150" y="292" text-anchor="middle" class="lbl" font-size="8">RMS &#968; error</text>
+        <!-- GS residual 0.32 -> h=13.4 -->
+        <rect x="234" y="262" width="72" height="14" fill="#1e3a6a"/>
+        <text x="270" y="254" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">0.32%</text>
+        <text x="270" y="292" text-anchor="middle" class="lbl" font-size="8">GS residual</text>
+        <!-- target 1.0 -> h=42 -->
+        <rect x="354" y="234" width="72" height="42" fill="#9aa6b6"/>
+        <text x="390" y="226" text-anchor="middle" class="val" font-size="9" fill="#5a6472">1.0%</text>
+        <text x="390" y="292" text-anchor="middle" class="lbl" font-size="8">target</text>
+        <!-- prior 1.79 -> h=75 -->
+        <rect x="474" y="201" width="72" height="75" fill="#b8882e"/>
+        <text x="510" y="193" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">1.79%</text>
+        <text x="510" y="292" text-anchor="middle" class="lbl" font-size="8">prior attempt</text>
+        <!-- max 4.39 -> h=184 -->
+        <rect x="594" y="92" width="72" height="184" fill="#9b2f6e"/>
+        <text x="630" y="84" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">4.39%</text>
+        <text x="630" y="292" text-anchor="middle" class="lbl" font-size="8">max (X-point)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 2. Equilibrium reconstruction accuracy.</b> (KX-L1-A11.) The surrogate reaches RMS
+    &#968; error <b>0.139%</b> of range against the free-boundary FreeGS reference, inside the <b>1%</b> acceptance target
+    and improving a prior <b>1.79%</b> attempt; the discretised Grad&#8211;Shafranov operator residual is <b>0.32%</b> on
+    the interior; the maximum error (<b>4.39%</b>) is localised at the X-point.
+    <span class="chart-note">Alt text: a bar chart of error as a percentage of flux range, with the RMS 0.139 percent and
+    operator residual 0.32 percent far below a dashed 1 percent target line, the prior 1.79 percent attempt above it, and
+    the 4.39 percent X-point maximum as the tallest bar.</span></figcaption>
+</figure>
+
+<p>Inference at <strong>0.87 ms</strong> against a <strong>&#8776; 2.5 s</strong> Picard solve is a <strong>2877&#215;</strong>
+  speedup (Figure 3), placing a solver-grade equilibrium comfortably inside a kilohertz control loop and satisfying
+  criterion C3. The stack allocates latency across loops: the microsecond NV precursor and analytic monitors carry the
+  fastest protective decision, the reduced-order mesh inference and equilibrium surrogate serve the
+  sub-millisecond-to-millisecond control path, and the neutronics and activation shadow tracks on a seconds cadence, so
+  the fast protective loop is never gated behind the slow ledger.</p>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="fig2speed"
+         aria-label="Inference latency against the reference solve on a logarithmic time axis. The neural reconstruction at 0.87 milliseconds is 2877 times faster than the free-boundary Picard solve at about 2.5 seconds.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">A solver-grade equilibrium inside the control tick</text>
+        <text x="20" y="44" class="lbl">KX-L1-A11; single-reconstruction latency vs the free-boundary reference (log scale)</text>
+        <!-- log axis 0.1 ms to 10 s : x=90 + decade*118 ; decades 0.1ms,1ms,10ms,100ms,1s,10s -->
+        <line x1="90" y1="150" x2="710" y2="150" class="ax"/>
+        <text x="90"  y="170" text-anchor="middle" class="lbl" font-size="9">0.1 ms</text>
+        <text x="208" y="170" text-anchor="middle" class="lbl" font-size="9">1 ms</text>
+        <text x="326" y="170" text-anchor="middle" class="lbl" font-size="9">10 ms</text>
+        <text x="444" y="170" text-anchor="middle" class="lbl" font-size="9">100 ms</text>
+        <text x="562" y="170" text-anchor="middle" class="lbl" font-size="9">1 s</text>
+        <text x="680" y="170" text-anchor="middle" class="lbl" font-size="9">10 s</text>
+        <line x1="208" y1="146" x2="208" y2="154" class="ax"/><line x1="326" y1="146" x2="326" y2="154" class="ax"/><line x1="444" y1="146" x2="444" y2="154" class="ax"/><line x1="562" y1="146" x2="562" y2="154" class="ax"/>
+        <!-- control tick 1 ms marker -->
+        <line x1="208" y1="70" x2="208" y2="150" stroke="var(--plasma)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="214" y="80" class="lbl" font-size="8.5" fill="#9b2f6e">1 ms control tick</text>
+        <!-- surrogate 0.87 ms -> log10(0.87/0.1)=0.939 -> x=90+0.939*118=201 -->
+        <rect x="150" y="96" width="36" height="34" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="168" y="90" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">surrogate</text>
+        <text x="168" y="118" text-anchor="middle" class="lbl" font-size="8" fill="#1e3a6a">0.87 ms</text>
+        <!-- reference ~2.5 s -> log10(2500/0.1)=4.398 -> x=90+4.398*118=609 -->
+        <rect x="585" y="100" width="48" height="26" rx="6" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="609" y="117" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">&#8776; 2.5 s</text>
+        <text x="609" y="90" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">FreeGS solve</text>
+        <!-- speedup arrow -->
+        <path d="M201 200 H609" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+        <path d="M201 200 l8 -4 0 8 z" fill="var(--kfe-gold)"/><path d="M609 200 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <text x="405" y="194" text-anchor="middle" class="val" font-size="11" fill="#8a6a1e">2877&#215; speedup</text>
+        <text x="405" y="218" text-anchor="middle" class="lbl" font-size="8.5">the surrogate runs the control loop; the solver is the training-time reference</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 3. Inference speedup.</b> (KX-L1-A11.) The neural reconstruction at
+    <b>0.87 ms</b> is a <b>2877&#215;</b> acceleration over the free-boundary Picard solve at <b>&#8776; 2.5 s</b>,
+    placing a solver-grade equilibrium well inside the 1 ms control tick. The reference solver remains the training-time
+    ground truth and the deterministic fallback.
+    <span class="chart-note">Alt text: a logarithmic time axis from 0.1 millisecond to 10 seconds, with the surrogate at
+    0.87 milliseconds just inside a dashed 1 millisecond control tick and the FreeGS solve at about 2.5 seconds, a 2877
+    times speedup.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Demonstrated equilibrium metrics (KX-L1-A11), measured against a FreeGS free-boundary reference on the
+  129&#215;129 grid at the frozen operating point.</caption>
+<thead><tr><th>Quantity</th><th>Reference / basis</th><th>Value</th></tr></thead>
+<tbody>
+  <tr><td>RMS &#968; error</td><td>vs FreeGS free-boundary, % of range</td><td><b>0.139%</b></td></tr>
+  <tr><td>Prior PINN/GNN attempt</td><td>vs FreeGS, % of range</td><td>1.79%</td></tr>
+  <tr><td>Acceptance target</td><td>criterion C1</td><td>&lt; 1%</td></tr>
+  <tr><td>Maximum &#968; error</td><td>X-point / separatrix, % of range</td><td>4.39%</td></tr>
+  <tr><td>Grad&#8211;Shafranov operator residual</td><td>interior, five-point stencil</td><td>0.32%</td></tr>
+  <tr><td>Inference latency</td><td>single reconstruction</td><td><b>0.87 ms</b></td></tr>
+  <tr><td>Reference solve time</td><td>FreeGS Picard</td><td>&#8776; 2.5 s</td></tr>
+  <tr><td>Speedup</td><td>inference vs reference</td><td><b>2877&#215;</b></td></tr>
+  <tr><td>Training time</td><td>one accelerator of the GPU fleet</td><td>20.6 s</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The virtual-sensor mesh and precursor discrimination</h2>
+<p>The graph estimator reconstructs the plasma-state field from a reduced, noisy sensor set. On the frozen synthetic study
+  its reconstruction NRMSE is <strong>0.396</strong>, against <strong>0.384</strong> for linear interpolation and
+  <strong>0.354</strong> for a ridge / linear-MMSE baseline on a field of RMS 0.99 (KX-L1-A12). We report this result
+  plainly and without inflation: on this synthetic task the mesh matches but does not beat the linear baselines. The
+  reason is structural and worth stating precisely. For a jointly-Gaussian field the minimum-mean-square-error estimator
+  is linear, so ridge / linear-MMSE is already optimal; and with eight sensors the higher field modes alias past the
+  Nyquist limit, setting a large irreducible reconstruction floor that the linear estimator already reaches. The mesh's
+  headroom is precisely the regime this synthetic set excludes: non-Gaussian, non-stationary fields with drifting
+  signatures and correlated dropout, where the message-passing nonlinearity has something to exploit. The value
+  demonstrated here is not a reconstruction record but the dropout-routing machinery and its honest baseline.</p>
+
+<p>In detection the picture is different and the fusion pays. The learned GNN state estimator reaches a disruption and
+  quench-precursor AUC of <strong>0.980</strong>, above a magnetization channel (<strong>0.977</strong>) and a strain-rate
+  channel (<strong>0.917</strong>) on their own; the quadrature fusion of the two uncorrelated channels reaches
+  <strong>0.992</strong> (Figure 4, Table 2; KX-L1-A12, KX-L1-A20), satisfying criterion C4. The gain is largest exactly
+  in the low-false-positive corner where a trip decision lives: at a 1% false-positive rate the fused detector reaches a
+  true-positive rate of <strong>0.852</strong>, against <strong>0.683</strong> for magnetization and
+  <strong>0.350</strong> for strain, and the learned estimator recovers most of that fusion gain at <strong>0.729</strong>.
+  The independently re-derived fused matched filter reproduces the result to five significant figures (AUC
+  <strong>0.99166</strong> versus <strong>0.99165</strong>), a cross-implementation agreement that is the strongest
+  available statement of reproducibility for the detector.</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig3roc"
+         aria-label="Receiver-operating characteristic of the precursor detectors on a logarithmic false-positive axis. The fused channel at area 0.992 and the learned GNN estimator at 0.980 dominate the magnetization channel at 0.977 and the strain-rate channel at 0.917 across the curve, with the gain largest in the low-false-positive corner.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Precursor discrimination: the fusion pays in the trip corner</text>
+        <text x="20" y="44" class="lbl">KX-L1-A12 / A20; ROC on a log false-positive axis; markers at the 1% FPR trip point</text>
+        <!-- axes -->
+        <line x1="86" y1="70" x2="86" y2="286" class="ax"/>
+        <line x1="86" y1="286" x2="712" y2="286" class="ax"/>
+        <text x="399" y="316" text-anchor="middle" class="lbl">false-positive rate (log)</text>
+        <text x="34" y="178" text-anchor="middle" class="lbl" transform="rotate(-90 34 178)">true-positive rate</text>
+        <!-- x log ticks 0.001,0.01,0.1,1 -> x=86+decade*209 -->
+        <text x="86"  y="302" text-anchor="middle" class="lbl" font-size="9">0.1%</text>
+        <text x="295" y="302" text-anchor="middle" class="lbl" font-size="9">1%</text>
+        <text x="504" y="302" text-anchor="middle" class="lbl" font-size="9">10%</text>
+        <text x="712" y="302" text-anchor="middle" class="lbl" font-size="9">100%</text>
+        <!-- y ticks 0..1 -> y=286-tpr*216 -->
+        <text x="80" y="290" text-anchor="end" class="lbl" font-size="8.5">0</text>
+        <text x="80" y="178" text-anchor="end" class="lbl" font-size="8.5">0.5</text>
+        <text x="80" y="74"  text-anchor="end" class="lbl" font-size="8.5">1.0</text>
+        <!-- 1% FPR trip line -->
+        <line x1="295" y1="70" x2="295" y2="286" stroke="var(--plasma)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="300" y="80" class="lbl" font-size="8.5" fill="#9b2f6e">1% FPR trip point</text>
+        <!-- fused curve (AUC 0.992): passes (0.1%,0.640)->(295... actually 0.1% x=86; 1% x=295; 10% x=504) y for tpr -->
+        <!-- fused: 0.1%->0.640 (y=148), 1%->0.852 (y=102), 10%->0.966 (y=77), 100%->1 (y=70) -->
+        <path d="M86 148 Q200 120 295 102 Q400 86 504 77 Q610 72 712 70" fill="none" stroke="#2f7a44" stroke-width="2.4"/>
+        <circle cx="295" cy="102" r="5" fill="#2f7a44"/>
+        <text x="520" y="86" class="val" font-size="9" fill="#2f6b43">fused AUC 0.992</text>
+        <!-- GNN (0.980): 0.1%->0.435 (y=192), 1%->0.729 (y=129), 10%->0.93 (y=85), 100%->1 -->
+        <path d="M86 192 Q200 160 295 129 Q400 100 504 85 Q610 75 712 70" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <circle cx="295" cy="129" r="4.4" fill="#1e3a6a"/>
+        <text x="520" y="104" class="val" font-size="9" fill="#1e3a6a">learned GNN 0.980</text>
+        <!-- magnetization (0.977): 0.1%->0.394 (y=201), 1%->0.683 (y=138), 10%->0.92 (y=87), 100%->1 -->
+        <path d="M86 201 Q200 172 295 138 Q400 106 504 88 Q610 76 712 70" fill="none" stroke="#b8882e" stroke-width="2"/>
+        <circle cx="295" cy="138" r="4" fill="#b8882e"/>
+        <text x="520" y="124" class="lbl" font-size="9" fill="#8a6a1e">magnetization 0.977</text>
+        <!-- strain (0.917): 0.1%->0.126 (y=259), 1%->0.350 (y=210), 10%->0.78 (y=118), 100%->1 -->
+        <path d="M86 259 Q200 240 295 210 Q400 150 504 118 Q610 86 712 70" fill="none" stroke="#9aa6b6" stroke-width="1.8"/>
+        <circle cx="295" cy="210" r="4" fill="#9aa6b6"/>
+        <text x="330" y="226" class="lbl" font-size="9" fill="#7a828e">strain-rate 0.917</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 4. Precursor ROC.</b> (KX-L1-A12 / A20.) The fused channel (AUC <b>0.992</b>) and
+    the learned GNN estimator (AUC <b>0.980</b>) dominate the magnetization (<b>0.977</b>) and strain-rate
+    (<b>0.917</b>) channels across the curve; markers are the frozen true-positive rates at the <b>1%</b> false-positive
+    trip point (fused <b>0.852</b>). The false-positive axis is logarithmic to resolve the trip-relevant corner where the
+    fusion gain is largest.
+    <span class="chart-note">Alt text: four receiver-operating curves on a logarithmic false-positive axis, the fused and
+    learned GNN curves highest, with markers at the 1 percent false-positive point showing true-positive rates of 0.852
+    fused, 0.729 learned, 0.683 magnetization and 0.350 strain-rate.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Precursor detection (KX-L1-A12 / A20; synthetic, 2&#215;10<sup>4</sup> trials per class). The fused
+  matched filter dominates the full ROC; the learned GNN estimator beats each single channel.</caption>
+<thead><tr><th>Detector</th><th>AUC</th><th>TPR at 1% FPR</th><th>TPR at 0.1% FPR</th></tr></thead>
+<tbody>
+  <tr><td>Fibre-Bragg strain-rate (MF)</td><td>0.917</td><td>0.350</td><td>0.126</td></tr>
+  <tr><td>Magnetization (MF)</td><td>0.977</td><td>0.683</td><td>0.394</td></tr>
+  <tr><td>GNN state estimator (learned)</td><td><b>0.980</b></td><td>0.729</td><td>0.435</td></tr>
+  <tr><td><b>Fused (strain-rate + magnetization)</b></td><td><b>0.992</b></td><td><b>0.852</b></td><td><b>0.640</b></td></tr>
+</tbody></table></div>
+
+<figure class="full" aria-labelledby="nrmse-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A bar chart of reconstruction NRMSE, lower is better, for three estimators on a jointly-Gaussian synthetic field with eight sensors. The graph virtual-sensor mesh reaches 0.396, linear interpolation 0.384, and the ridge or linear-MMSE estimator 0.354. All three bars sit at nearly the same height just below 0.40, and a dashed line marks the 0.354 linear-MMSE and Nyquist floor that is the optimal lower bound, which the mesh matches but cannot beat.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">State-estimation accuracy: the mesh matches the optimal linear floor</text>
+        <text x="20" y="44" class="lbl">KX-L1-A12; reconstruction NRMSE on a jointly-Gaussian field (RMS 0.99), 8 sensors; lower is better</text>
+        <!-- axes -->
+        <line x1="86" y1="66" x2="86" y2="290" class="ax"/>
+        <line x1="86" y1="290" x2="712" y2="290" class="ax"/>
+        <text x="34" y="178" text-anchor="middle" class="lbl" transform="rotate(-90 34 178)">reconstruction NRMSE</text>
+        <!-- y gridlines 0..0.5 : y=290-v*440 -->
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <text x="80" y="293">0</text>
+          <line x1="86" y1="246" x2="712" y2="246" class="gridline"/><text x="80" y="249">0.1</text>
+          <line x1="86" y1="202" x2="712" y2="202" class="gridline"/><text x="80" y="205">0.2</text>
+          <line x1="86" y1="158" x2="712" y2="158" class="gridline"/><text x="80" y="161">0.3</text>
+          <line x1="86" y1="114" x2="712" y2="114" class="gridline"/><text x="80" y="117">0.4</text>
+          <line x1="86" y1="70"  x2="712" y2="70"  class="gridline"/><text x="80" y="73">0.5</text>
+        </g>
+        <!-- MMSE / Nyquist floor at 0.354 -->
+        <line x1="86" y1="134.2" x2="712" y2="134.2" class="limline" stroke="#2f6b43"/>
+        <text x="706" y="130" text-anchor="end" class="lbl" font-size="8.5" fill="#2f6b43">linear-MMSE / Nyquist floor (optimal lower bound)</text>
+        <!-- bars -->
+        <rect x="155" y="115.8" width="90" height="174.2" fill="#1e3a6a"/>
+        <text x="200" y="108" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">0.396</text>
+        <rect x="335" y="121.0" width="90" height="169.0" fill="#b8882e"/>
+        <text x="380" y="113" text-anchor="middle" class="val" font-size="9.5" fill="#8a6a1e">0.384</text>
+        <rect x="515" y="134.2" width="90" height="155.8" fill="#2f6b43"/>
+        <text x="560" y="127" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">0.354</text>
+        <!-- category labels -->
+        <g class="lbl" font-size="9.5" text-anchor="middle">
+          <text x="200" y="305">graph virtual-sensor mesh</text>
+          <text x="380" y="305">linear interpolation</text>
+          <text x="560" y="305">ridge / linear-MMSE</text>
+          <text x="399" y="326" font-weight="700">three estimators on the field where the linear estimator is provably optimal</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="nrmse-cap"><b>Figure 5. State estimation: the mesh matches, it does not beat, the optimal floor.</b>
+    (KX-L1-A12.) On a jointly-Gaussian synthetic field of RMS 0.99 read by eight sensors, the graph virtual-sensor mesh
+    reconstructs at NRMSE <b>0.396</b>, beside <b>0.384</b> for linear interpolation and <b>0.354</b> for a ridge /
+    linear-MMSE baseline. This is the correct outcome, not a shortfall: for a jointly-Gaussian field the
+    minimum-mean-square-error estimator is provably linear, and with eight sensors Nyquist aliasing sets the irreducible
+    floor the linear estimator already reaches. The mesh's headroom is the non-Gaussian, drifting-signature regime this
+    synthetic set excludes; the value demonstrated here is the dropout-routing machinery and its honest baseline.
+    <span class="chart-note">Alt text: three near-equal bars just below 0.40, the mesh at 0.396 slightly above linear
+    interpolation 0.384 and a ridge / linear-MMSE floor 0.354 drawn as a dashed optimal lower bound. Grounded in
+    KFE-078_canonical_anchors.csv (symbol, value): NRMSE 0.396, NRMSE_lin 0.384, NRMSE_mmse 0.354.</span></figcaption>
+</figure>
+<h2 class="sec" id="s7"><span class="n">7</span> Lead time and in-winding NV-diamond magnetometry</h2>
+<p>Discrimination is only half of what a protection layer needs; the other half is time. A detector that scores a high
+  AUC but fires two milliseconds before the fault is useless against a normal zone that takes milliseconds to propagate.
+  Reading the same uncorrelated strain-rate and magnetization channels, the fused detector raises the quench alarm
+  <strong>47.2 ms</strong> before the event, against <strong>2.6 ms</strong> for a terminal-voltage detector watching the
+  same fault, an <strong>&#8776; 18&#215;</strong> lead-time margin (Figure 6; KX-L1-A20). That margin is the
+  operationally decisive number: at 47.2 ms the actuation loop can ramp the current out and prevent the quench, whereas
+  2.6 ms is barely enough to record it. The gain traces to the same quadrature structure as the fusion: the fused
+  window-statistic signal-to-noise ratio is <strong>3.38</strong>, the quadrature sum of the single-channel ratios
+  (<strong>2.00</strong> strain, <strong>2.78</strong> magnetization), so the two independent physics observables add
+  their evidence coherently.</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig4lead"
+         aria-label="Quench warning time on a logarithmic scale. The fused strain-rate and magnetization precursor raises the alarm 47.2 milliseconds before the event, against 2.6 milliseconds for terminal-voltage detection, an 18 times margin; the fused signal-to-noise ratio 3.38 is the quadrature sum of 2.00 and 2.78.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Lead time: enough warning to prevent, not just record</text>
+        <text x="20" y="44" class="lbl">KX-L1-A20; quench warning time before the event (log scale)</text>
+        <!-- log axis 1 ms to 100 ms : x=120+decade*260 -->
+        <line x1="120" y1="140" x2="700" y2="140" class="ax"/>
+        <text x="120" y="160" text-anchor="middle" class="lbl" font-size="9">1 ms</text>
+        <text x="380" y="160" text-anchor="middle" class="lbl" font-size="9">10 ms</text>
+        <text x="640" y="160" text-anchor="middle" class="lbl" font-size="9">100 ms</text>
+        <!-- terminal-voltage 2.6 ms -> log10(2.6)=0.415 -> x=120+0.415*260=228 -->
+        <rect x="210" y="96" width="36" height="30" rx="5" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="228" y="90" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">terminal V</text>
+        <text x="228" y="115" text-anchor="middle" class="lbl" font-size="8" fill="#8a6a1e">2.6 ms</text>
+        <!-- fused 47.2 ms -> log10(47.2)=1.674 -> x=120+1.674*260=555 -->
+        <rect x="533" y="92" width="44" height="34" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+        <text x="555" y="86" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">fused</text>
+        <text x="555" y="113" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">47.2 ms</text>
+        <!-- margin arrow -->
+        <path d="M228 196 H555" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+        <path d="M228 196 l8 -4 0 8 z" fill="var(--kfe-gold)"/><path d="M555 196 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <text x="391" y="190" text-anchor="middle" class="val" font-size="10" fill="#8a6a1e">&#8776; 18&#215; lead-time margin</text>
+        <text x="391" y="214" text-anchor="middle" class="lbl" font-size="8.5">fused SNR 3.38, the quadrature combination of 2.00 (strain) and 2.78 (magnetization)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 6. Precursor lead time.</b> (KX-L1-A20.) The fused strain-rate and magnetization
+    precursor raises the alarm <b>47.2 ms</b> ahead of the quench against <b>2.6 ms</b> for terminal-voltage detection, an
+    <b>&#8776; 18&#215;</b> margin. The fused window-statistic SNR <b>3.38</b> is the quadrature sum of the strain-rate
+    (<b>2.00</b>) and magnetization (<b>2.78</b>) channels.
+    <span class="chart-note">Alt text: a logarithmic time axis from 1 to 100 milliseconds with terminal-voltage detection
+    at 2.6 milliseconds and the fused precursor at 47.2 milliseconds, an 18 times lead-time margin.</span></figcaption>
+</figure>
+
+<p>For the local, radiation-independent channel the mesh embeds an ensemble NV-diamond magnetometer in the winding pack
+  (KX-L1-A22). For the conservative in-winding chip the shot-noise expression gives a sensitivity
+  &#948;B = <strong>0.189 pT&#160;Hz<sup>&#8722;1/2</sup></strong>; a Ramsey shot of 4 &#956;s sets a bandwidth of
+  <strong>125 kHz</strong> (Figure 7, Table 3). A quench that sheds the screening current of a no-insulation turn produces
+  a local field step of order <strong>100 mT</strong> at a 2 mm standoff, of order 10<sup>9</sup> times the per-shot noise
+  floor, for a per-shot signal-to-noise ratio <strong>&#8776; 1.5&#215;10<sup>9</sup></strong> and single-shot detection.
+  The picotesla sensitivity is not needed to see a millitesla quench step; its value is the enormous margin it buys for
+  multiplexing across the winding and, crucially, for tolerating radiation-induced degradation.</p>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig5nv"
+         aria-label="In-winding NV-diamond magnetometer. The shot-noise sensitivity 0.189 picotesla per root hertz sits about 1.5 billion below a 100 millitesla quench field step, so the quench stands far above the per-shot noise floor at a 125 kilohertz bandwidth.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">In-winding NV-diamond magnetometer: an independent local channel</text>
+        <text x="20" y="44" class="lbl">KX-L1-A22; signal-vs-noise level diagram (log field scale)</text>
+        <!-- vertical log scale from 0.1 pT to 1 T : y=210 - decade*14 ; decades: 0.1pT,1pT,...,1T = 13 decades -->
+        <line x1="150" y1="70" x2="150" y2="214" class="ax"/>
+        <text x="140" y="214" text-anchor="end" class="lbl" font-size="8">0.1 pT</text>
+        <text x="140" y="144" text-anchor="end" class="lbl" font-size="8">1 &#956;T</text>
+        <text x="140" y="74" text-anchor="end" class="lbl" font-size="8">1 T</text>
+        <!-- noise floor 0.189 pT -> near bottom y~206 -->
+        <rect x="150" y="202" width="420" height="10" fill="#e7ecf4" stroke="#1e3a6a"/>
+        <text x="580" y="210" class="val" font-size="9" fill="#1e3a6a">&#948;B = 0.189 pT&#160;Hz<tspan dy="-4" font-size="7">&#8722;1/2</tspan><tspan dy="4"> (125 kHz)</tspan></text>
+        <!-- quench step 100 mT -> near top y~92 -->
+        <rect x="150" y="88" width="420" height="12" fill="#fdeef7" stroke="var(--plasma)"/>
+        <text x="580" y="98" class="val" font-size="9" fill="#9b2f6e">quench step &#916;B &#8776; 100 mT</text>
+        <!-- SNR arrow between -->
+        <path d="M360 100 V202" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+        <path d="M360 100 l-4 8 8 0 z" fill="var(--kfe-gold)"/><path d="M360 202 l-4 -8 8 0 z" fill="var(--kfe-gold)"/>
+        <text x="372" y="156" class="val" font-size="10" fill="#8a6a1e">per-shot SNR &#8776; 1.5&#215;10<tspan dy="-4" font-size="7">9</tspan></text>
+        <text x="372" y="172" class="lbl" font-size="8.5">single-shot detectable; survives up to 39&#215; radiation degradation</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 7. In-winding NV-diamond magnetometry.</b> (KX-L1-A22.) The shot-noise sensitivity
+    <b>0.189 pT&#160;Hz<sup>&#8722;1/2</sup></b> at a <b>125 kHz</b> bandwidth sits about <b>1.5&#215;10<sup>9</sup></b>
+    below the <b>100 mT</b> quench field step, so the quench stands far above the per-shot floor and is single-shot
+    detectable. The margin is what the radiation-retention curve of Figure 9 spends.
+    <span class="chart-note">Alt text: a vertical logarithmic field scale with the 0.189 picotesla noise floor near the
+    bottom and the 100 millitesla quench step near the top, an arrow between them marking a per-shot signal-to-noise ratio
+    of about 1.5 billion.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 3.</b> In-winding NV-diamond quench-precursor sensor (KX-L1-A22). Sensitivity and bandwidth from the shot-noise
+  model; the quench step and SNR from an analytic field-step calculation.</caption>
+<thead><tr><th>Quantity</th><th>Value</th><th>Basis</th></tr></thead>
+<tbody>
+  <tr><td>Gyromagnetic ratio &#947;<sub>NV</sub></td><td>28.03 GHz/T</td><td>NV electron spin</td></tr>
+  <tr><td>Sensitivity &#948;B</td><td><b>0.189 pT&#160;Hz<sup>&#8722;1/2</sup></b></td><td>shot-noise limit</td></tr>
+  <tr><td>Bandwidth</td><td>125 kHz</td><td>4 &#956;s Ramsey shot</td></tr>
+  <tr><td>Quench field step &#916;B (2 mm)</td><td>&#8776; 100 mT</td><td>NI turn sheds screening current</td></tr>
+  <tr><td>Per-shot signal-to-noise ratio</td><td>&#8776; 1.5&#215;10<sup>9</sup></td><td>&#916;B / (&#948;B &#8730;BW)</td></tr>
+  <tr><td>Detection</td><td>single 4 &#956;s shot</td><td>lead time set by normal-zone propagation</td></tr>
+</tbody></table></div>
+
+<figure class="full" aria-labelledby="snr-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A bar chart of the precursor window-statistic signal-to-noise ratio by channel. The strain-rate channel reaches 2.00 and the magnetization channel 2.78; the fused channel reaches 3.38, higher than either single channel because the two uncorrelated observables combine in quadrature. A bracket over the two single-channel bars points to the fused bar, marked as a quadrature combination.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Why the fusion pays: evidence from two independent channels adds in quadrature</text>
+        <text x="20" y="44" class="lbl">KX-L1-A20; precursor window-statistic signal-to-noise ratio by channel</text>
+        <!-- axes -->
+        <line x1="86" y1="66" x2="86" y2="270" class="ax"/>
+        <line x1="86" y1="270" x2="700" y2="270" class="ax"/>
+        <text x="34" y="168" text-anchor="middle" class="lbl" transform="rotate(-90 34 168)">window-statistic SNR</text>
+        <!-- y ticks 0..4 : y=270-v*50 -->
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <text x="80" y="273">0</text>
+          <line x1="86" y1="220" x2="700" y2="220" class="gridline"/><text x="80" y="223">1</text>
+          <line x1="86" y1="170" x2="700" y2="170" class="gridline"/><text x="80" y="173">2</text>
+          <line x1="86" y1="120" x2="700" y2="120" class="gridline"/><text x="80" y="123">3</text>
+          <line x1="86" y1="70"  x2="700" y2="70"  class="gridline"/><text x="80" y="73">4</text>
+        </g>
+        <!-- bracket over the two single-channel bars -->
+        <path d="M145 60 V54 H405 V60" fill="none" stroke="#b8882e" stroke-width="1.3"/>
+        <text x="275" y="48" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">two uncorrelated channels</text>
+        <!-- quadrature arrow to the fused bar -->
+        <path d="M405 57 Q460 60 497 98" fill="none" stroke="#b8882e" stroke-width="1.5"/>
+        <path d="M497 98 l-6 -6 7 -1 z" fill="#b8882e"/>
+        <text x="455" y="78" text-anchor="middle" class="val" font-size="9.5" fill="#8a6a1e">&#8853; quadrature</text>
+        <!-- bars -->
+        <rect x="145" y="170" width="90" height="100" fill="#1e3a6a"/>
+        <text x="190" y="162" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">2.00</text>
+        <rect x="315" y="131" width="90" height="139" fill="#2f6b43"/>
+        <text x="360" y="123" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">2.78</text>
+        <rect x="485" y="101" width="90" height="169" fill="#9b2f6e"/>
+        <text x="530" y="93" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">3.38</text>
+        <!-- category labels -->
+        <g class="lbl" font-size="9.5" text-anchor="middle">
+          <text x="190" y="285">strain-rate</text>
+          <text x="190" y="297" font-size="8">fibre-Bragg, mechanical</text>
+          <text x="360" y="285">magnetization</text>
+          <text x="360" y="297" font-size="8">screening-current decay</text>
+          <text x="530" y="285" class="val" fill="#9b2f6e">fused</text>
+          <text x="530" y="297" font-size="8">strain-rate + magnetization</text>
+        </g>
+        <text x="393" y="320" text-anchor="middle" class="lbl" font-size="8.5">the fused SNR exceeds either single channel; it is the quadrature combination of 2.00 and 2.78, not their sum</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="snr-cap"><b>Figure 8. The fusion gain is a quadrature combination.</b> (KX-L1-A20.) The fused
+    precursor's window-statistic signal-to-noise ratio is <b>3.38</b>, above the strain-rate channel at <b>2.00</b> and the
+    magnetization channel at <b>2.78</b> on their own. Because the two observables, a fibre-Bragg strain-rate reading the
+    mechanical signature of current redistribution and a magnetization channel reading the collapse of the screening
+    current, fail in uncorrelated ways, their evidence adds in quadrature rather than linearly, so the fused statistic sits
+    above either channel. This is the same quadrature structure that buys the <b>47.2 ms</b> of quench warning reported
+    separately.
+    <span class="chart-note">Alt text: three bars of window-statistic signal-to-noise ratio, strain-rate 2.00 and
+    magnetization 2.78, with a bracket pointing to the fused bar at 3.38, marked as a quadrature combination of the two.
+    Grounded in KFE-078_leadtime.csv (channel, snr): strain-rate channel 2.00, magnetization channel 2.78, fused
+    3.38.</span></figcaption>
+</figure>
+<h2 class="sec" id="s8"><span class="n">8</span> Radiation retention, calibrated uncertainty, and gating</h2>
+<p>The organising claim of the record is that the protective function survives the loss of the local channel. Applying the
+  degradation factor to the NV sensitivity and letting the mesh route around the degraded channel, the fused precursor AUC
+  is held at or above the <strong>0.95</strong> acceptance floor with the NV channel degraded by up to <strong>39&#215;</strong>
+  (Figure 9; criterion C5, SH-037), whereas the NV channel used alone, with no fusion, collapses below the floor at a
+  fraction of that degradation. This is the quantitative content of graceful degradation: the model-fusion backup converts
+  a single degraded sensor into a bounded loss of discrimination rather than a loss of protection, which is exactly what a
+  nuclear device requires of a diagnostic that will darken and drift over its service life. The <strong>39&#215;</strong>
+  retention target and the associated NV neutron-tolerance study are acceptance-gated items, reported here as the
+  pre-registered bar and not as a measured irradiation result.</p>
+
+<figure aria-labelledby="fig6-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig6radhard"
+         aria-label="Precursor AUC as the nitrogen-vacancy channel degrades, on a logarithmic degradation axis. The fused mesh with the model-fusion backup holds above the 0.95 acceptance floor to 39 times degradation, while the nitrogen-vacancy channel alone collapses below the floor at a fraction of that degradation.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Radiation-degraded retention: the protective function survives sensor loss</text>
+        <text x="20" y="44" class="lbl">SH-037; precursor AUC as the NV channel degrades (log degradation axis)</text>
+        <!-- axes -->
+        <line x1="86" y1="66" x2="86" y2="266" class="ax"/>
+        <line x1="86" y1="266" x2="712" y2="266" class="ax"/>
+        <text x="399" y="298" text-anchor="middle" class="lbl">NV-channel degradation factor (log)</text>
+        <text x="34" y="166" text-anchor="middle" class="lbl" transform="rotate(-90 34 166)">precursor AUC (fused)</text>
+        <!-- x log ticks 1,10,40 -> x=86+log10(k)*360 -->
+        <text x="86"  y="282" text-anchor="middle" class="lbl" font-size="9">1&#215;</text>
+        <text x="446" y="282" text-anchor="middle" class="lbl" font-size="9">10&#215;</text>
+        <text x="663" y="282" text-anchor="middle" class="lbl" font-size="9">39&#215;</text>
+        <!-- y 0.6..1.0 -> y=266-(auc-0.6)*500 -->
+        <text x="80" y="270" text-anchor="end" class="lbl" font-size="8.5">0.60</text>
+        <text x="80" y="191" text-anchor="end" class="lbl" font-size="8.5">0.75</text>
+        <text x="80" y="116" text-anchor="end" class="lbl" font-size="8.5">0.90</text>
+        <text x="80" y="66"  text-anchor="end" class="lbl" font-size="8.5">1.00</text>
+        <!-- 0.95 floor y=266-(0.95-0.6)*500=91 -->
+        <rect x="86" y="66" width="626" height="25" fill="#eef3ec" opacity="0.6"/>
+        <line x1="86" y1="91" x2="712" y2="91" stroke="#2f7a44" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="94" y="86" class="lbl" font-size="8.5" fill="#2f6b43">0.95 acceptance floor (C5)</text>
+        <!-- fused curve: (1,0.992)->(86,70); (10,0.982)->(446,75); (39,0.950)->(663,91) -->
+        <path d="M86 70 Q280 72 446 75 Q560 82 663 91" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="663" cy="91" r="5" fill="var(--plasma)"/>
+        <text x="548" y="112" class="val" font-size="9" fill="#1e3a6a">fused holds the floor to 39&#215;</text>
+        <!-- NV alone curve: (1,0.980)->(86,76); (5,0.940)->(338,96); (10,0.890)->(446,121); (20,0.800)->(555,166); (39,0.640)->(663,246) -->
+        <path d="M86 76 Q250 88 338 96 Q400 108 446 121 Q500 142 555 166 Q610 205 663 246" fill="none" stroke="#b8882e" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="300" y="150" class="lbl" font-size="9" fill="#8a6a1e">NV channel alone collapses below the floor</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig6-cap"><b>Figure 9. Radiation-degraded retention.</b> (SH-037.) Precursor AUC as the NV channel
+    degrades: the fused mesh with the model-fusion backup holds above the <b>0.95</b> acceptance floor to
+    <b>39&#215;</b> degradation, while the NV channel alone collapses. The full-sensor anchors (fused <b>0.992</b>, GNN
+    <b>0.980</b>) are the demonstrated KX-L1-A12 metrics; the retention trajectory to <b>39&#215;</b> is the
+    acceptance-gated projection against the SH-037 floor.
+    <span class="chart-note">Alt text: two curves of precursor AUC against a logarithmic degradation factor, the fused
+    mesh staying just above a dashed 0.95 floor out to 39 times, and the nitrogen-vacancy-alone curve falling steeply
+    below it.</span></figcaption>
+</figure>
+
+<p>The reconstruction does not merely produce a flux map; it reports how far that map can be trusted and refuses to act
+  when it is extrapolating. The uncertainty envelope is anchored to a <strong>40,000</strong>-sample joint global
+  sensitivity and uncertainty-quantification study (KX-L1-A5): a joint Monte-Carlo over the dominant physics inputs places
+  the gain at a mean Q = <strong>3.847</strong> with a 5th to 95th percentile band of <strong>1.34 to 8.51</strong>,
+  inside which the frozen anchor Q = <strong>3.076</strong> sits, and a mean P<sub>fus</sub> = <strong>85.5 MW</strong>
+  consistent with the <strong>85.04 MW</strong> design point; confinement quality is the single dominant driver (absolute
+  correlation <strong>0.60</strong>, against 0.11 for the ion temperature and effectively zero for the remainder). That a
+  single parameter dominates the spread is what makes the epistemic gate cheap to evaluate online. On that envelope the
+  split-conformal wrapper turns the deep-ensemble spread into a predictive band with a finite-sample coverage guarantee at
+  the 1&#8722;&#945; = <strong>90%</strong> operating point; the band is adaptive, tight in the interior where the
+  surrogate holds RMS &#968; 0.139% and flaring at the separatrix and X-point where the residual reaches 4.39%. The
+  epistemic gate then closes the loop: the Mahalanobis score and the ensemble variance decide, per tick, whether the plant
+  state lies inside the validated envelope, and if any monitor trips, authority is handed back through the Simplex switch
+  to the deterministic free-boundary reconstruction, with the event logged to the extrapolation ledger. This is the
+  concrete mechanism behind the central discipline, degrade toward caution, never toward a confident guess, and it is what
+  converts the single-configuration limitation into a bounded, gated fallback rather than a silent extrapolation.</p>
+
+<p>Table 4 collects the acceptance criteria with targets and status. The equilibrium accuracy, physical consistency,
+  latency and precursor-dominance criteria are demonstrated; the conformal coverage and epistemic gate are constructed on
+  the demonstrated 40,000-sample envelope; and the radiation-retention and dropout-robustness criteria are pre-registered
+  targets built to the demonstrated pattern and admitted through the same gates. Control authority is graded,
+  shadow-only, advisory, supervised, bounded, full, and each estimator rises only as it clears successive inequalities;
+  below every rung sits the Simplex fallback, so the learned estimator never has the last word when it is uncertain.
+  Because the mapping from criteria to authority is explicit, the path from the demonstrated core to full diagnostic
+  coverage is a defined, testable sequence rather than an open question.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search criteria, anchors…" aria-label="Search the acceptance-criteria roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">demonstrated / constructed</option>
+    <option value="deferred">acceptance-gated target</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Criterion / result <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Anchor <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="equilibrium accuracy" data-value="0.139" data-basis="pinn vs freegs" data-code="surrogate" data-serial="KX-L1-A11"><td>C1 equilibrium accuracy</td><td>RMS &#968; 0.139% of range vs FreeGS (target &lt; 1%, prior 1.79%)</td><td>physics-informed surrogate; demonstrated</td><td>PINN surrogate</td><td>KX-L1-A11</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="physical consistency" data-value="0.32" data-basis="gs operator residual" data-code="surrogate" data-serial="KX-L1-A11"><td>C2 physical consistency</td><td>Grad&#8211;Shafranov operator residual 0.32% on the interior; max 4.39% at the X-point</td><td>discretised operator on the autodifferentiated field; demonstrated</td><td>PINN surrogate</td><td>KX-L1-A11</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="latency" data-value="0.87" data-basis="inference vs reference" data-code="surrogate" data-serial="KX-L1-A11"><td>C3 latency</td><td>0.87 ms inference vs &#8776; 2.5 s reference; 2877&#215; speedup; training 20.6 s</td><td>sub-millisecond, far inside the 1 ms control tick; demonstrated</td><td>PINN surrogate</td><td>KX-L1-A11</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="precursor dominance" data-value="0.992" data-basis="fused roc" data-code="mesh" data-serial="KX-L1-A20"><td>C4 precursor dominance</td><td>fused AUC 0.992 (TPR 0.852 at 1% FPR); learned GNN 0.980; reproduced 0.99166 vs 0.99165</td><td>quadrature fusion above every single channel; demonstrated</td><td>GNN mesh / MF</td><td>KX-L1-A12/A20</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="conformal coverage" data-value="90" data-basis="split conformal" data-code="uq" data-serial="KX-L1-A14"><td>C7 conformal coverage</td><td>distribution-free marginal coverage &#8805; 1&#8722;&#945; at the 90% operating point</td><td>constructed on the demonstrated 40k-sample envelope</td><td>conformal wrapper</td><td>KX-L1-A5/A14</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="reproduced" data-result="epistemic gating" data-value="0" data-basis="mahalanobis simplex" data-code="uq" data-serial="KX-L1-A5"><td>C8 epistemic gating</td><td>defer to the deterministic baseline when the Mahalanobis OOD score or ensemble variance trips</td><td>Simplex fallback; constructed, auditable extrapolation ledger</td><td>OOD detector</td><td>KX-L1-A5</td><td><span class="vtag ok">constructed</span></td></tr>
+  <tr data-verdict="reproduced" data-result="quantum sensing" data-value="0.189" data-basis="nv shot noise" data-code="nv" data-serial="KX-L1-A22"><td>Independent NV channel</td><td>in-winding NV 0.189 pT&#160;Hz<sup>&#8722;1/2</sup> (125 kHz); quench step 100 mT at SNR &#8776; 1.5&#215;10<sup>9</sup></td><td>analytic shot-noise model; representative-tier estimator</td><td>NV model</td><td>KX-L1-A22</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-result="uncertainty envelope" data-value="3.847" data-basis="40k monte carlo" data-code="uq" data-serial="KX-L1-A5"><td>Uncertainty envelope</td><td>40k-sample joint study: mean Q 3.847, band 1.34 to 8.51 (contains 3.076), mean P<sub>fus</sub> 85.5 MW; H98 dominant 0.60</td><td>converged Monte-Carlo; the validated envelope the gates key on</td><td>UQ ensemble</td><td>KX-L1-A5</td><td><span class="vtag ok">demonstrated</span></td></tr>
+  <tr data-verdict="deferred" data-result="radiation retention" data-value="39" data-basis="model fusion backup" data-code="experiment" data-serial="SH-037"><td>C5 radiation retention</td><td>fused AUC &#8805; 0.95 with the NV channel degraded by up to 39&#215;</td><td>acceptance-gated target; the NV irradiation-plus-charge-state study retires it</td><td>NV irradiation test</td><td>SH-037</td><td><span class="vtag def">target</span></td></tr>
+  <tr data-verdict="deferred" data-result="dropout robustness" data-value="0" data-basis="seeded dropout" data-code="experiment" data-serial="SH-043"><td>C6 dropout robustness</td><td>bounded state error under seeded loss of N channels</td><td>acceptance-gated target built to the demonstrated seeded-dropout pattern</td><td>dropout filter</td><td>SH-043</td><td><span class="vtag def">target</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen anchor; the serials resolve in the Physics De-Risking Register. The acceptance-gated targets are the
+  radiation-retention floor and the dropout-robustness bar, each with a named retirement test.</p>
+
+<figure class="full" aria-labelledby="envelope-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="Two number-line strips over the 40,000-sample joint uncertainty envelope. On the gain axis a shaded band spans the 5th to 95th percentile of the fusion gain, from 1.34 to 8.51, with the envelope mean at 3.847 and the frozen design anchor at 3.076 sitting inside the band. On the fusion-power axis the envelope mean at 85.5 megawatts sits almost on top of the 85.04 megawatt design point, differing by 0.46 megawatts.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The frozen design point sits inside the 40,000-sample uncertainty envelope</text>
+        <text x="20" y="44" class="lbl">KX-L1-A5; joint Monte-Carlo over the dominant physics inputs; split-conformal coverage at the 90% operating point</text>
+
+        <!-- ===== gain strip ===== -->
+        <text x="20" y="78" class="lbl" font-size="10" font-weight="700" fill="var(--muted)">FUSION GAIN Q</text>
+        <!-- 5th-95th band 1.34..8.51 -->
+        <rect x="173.1" y="115" width="444.5" height="45" class="band"/>
+        <!-- caps -->
+        <line x1="173.1" y1="107" x2="173.1" y2="168" stroke="#2f6b43" stroke-width="1.3"/>
+        <line x1="617.6" y1="107" x2="617.6" y2="168" stroke="#2f6b43" stroke-width="1.3"/>
+        <text x="173.1" y="182" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">5th pct 1.34</text>
+        <text x="617.6" y="182" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">95th pct 8.51</text>
+        <text x="395" y="141" text-anchor="middle" class="lbl" font-size="9" fill="#2f6b43">5th to 95th percentile band</text>
+        <!-- envelope mean 3.847 (navy) -->
+        <line x1="328.5" y1="103" x2="328.5" y2="170" stroke="#1e3a6a" stroke-width="2"/>
+        <text x="332" y="99" class="val" font-size="9" fill="#1e3a6a">envelope mean Q = 3.847</text>
+        <!-- frozen anchor 3.076 (plasma) -->
+        <line x1="280.7" y1="105" x2="280.7" y2="170" stroke="#9b2f6e" stroke-width="2"/>
+        <circle cx="280.7" cy="160" r="3.4" fill="#9b2f6e"/>
+        <text x="276" y="99" text-anchor="end" class="val" font-size="9" fill="#9b2f6e">frozen anchor Q = 3.076</text>
+        <!-- gain axis 0..10 : x=90+q*62 -->
+        <line x1="90" y1="192" x2="710" y2="192" class="ax"/>
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <line x1="90" y1="192" x2="90" y2="197" class="ax"/><text x="90" y="207">0</text>
+          <line x1="214" y1="192" x2="214" y2="197" class="ax"/><text x="214" y="207">2</text>
+          <line x1="338" y1="192" x2="338" y2="197" class="ax"/><text x="338" y="207">4</text>
+          <line x1="462" y1="192" x2="462" y2="197" class="ax"/><text x="462" y="207">6</text>
+          <line x1="586" y1="192" x2="586" y2="197" class="ax"/><text x="586" y="207">8</text>
+          <line x1="710" y1="192" x2="710" y2="197" class="ax"/><text x="710" y="207">10</text>
+        </g>
+
+        <!-- ===== fusion-power strip ===== -->
+        <text x="20" y="250" class="lbl" font-size="10" font-weight="700" fill="var(--muted)">FUSION POWER P<tspan baseline-shift="sub" font-size="7">fus</tspan> (MW)</text>
+        <!-- design 85.04 (navy) -->
+        <line x1="402.5" y1="262" x2="402.5" y2="300" stroke="#1e3a6a" stroke-width="2"/>
+        <text x="330" y="256" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">design point 85.04 MW</text>
+        <path d="M330 259 H402.5" stroke="#1e3a6a" stroke-width="0.8"/>
+        <!-- envelope mean 85.5 (green) -->
+        <line x1="431" y1="262" x2="431" y2="300" stroke="#2f6b43" stroke-width="2"/>
+        <text x="505" y="256" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">envelope mean 85.5 MW</text>
+        <path d="M505 259 H431" stroke="#2f6b43" stroke-width="0.8"/>
+        <!-- power axis 80..90 : x=90+(p-80)*62 -->
+        <line x1="90" y1="300" x2="710" y2="300" class="ax"/>
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <line x1="90" y1="300" x2="90" y2="305" class="ax"/><text x="90" y="315">80</text>
+          <line x1="214" y1="300" x2="214" y2="305" class="ax"/><text x="214" y="315">82</text>
+          <line x1="338" y1="300" x2="338" y2="305" class="ax"/><text x="338" y="315">84</text>
+          <line x1="462" y1="300" x2="462" y2="305" class="ax"/><text x="462" y="315">86</text>
+          <line x1="586" y1="300" x2="586" y2="305" class="ax"/><text x="586" y="315">88</text>
+          <line x1="710" y1="300" x2="710" y2="305" class="ax"/><text x="710" y="315">90</text>
+        </g>
+        <text x="399" y="332" text-anchor="middle" class="lbl" font-size="8.5">the envelope mean and the design point differ by 0.46 MW, about half a percent</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="envelope-cap"><b>Figure 10. The frozen anchor sits inside the uncertainty envelope.</b> (KX-L1-A5.) A
+    <b>40,000</b>-sample joint Monte-Carlo over the dominant physics inputs places the fusion gain at an envelope mean of
+    Q = <b>3.847</b> with a 5th to 95th percentile band of <b>1.34 to 8.51</b>, inside which the frozen design anchor
+    Q = <b>3.076</b> sits, and a mean fusion power of <b>85.5 MW</b> within half a percent of the <b>85.04 MW</b> design
+    point. The frozen operating point is therefore a central, well-supported draw of the joint distribution, not an
+    optimistic edge; this is the validated envelope the split-conformal coverage and the epistemic gate key on.
+    <span class="chart-note">Alt text: a gain number-line with a shaded 5th to 95th band from 1.34 to 8.51, the envelope
+    mean 3.847 and frozen anchor 3.076 both inside it, above a fusion-power line where the envelope mean 85.5 megawatts
+    nearly coincides with the 85.04 megawatt design point. Grounded in KFE-078_uq.csv (parameter, value): mean gain 3.847,
+    gain 5th percentile 1.34, gain 95th percentile 8.51, frozen anchor gain 3.076, mean fusion power 85.5,
+    design-point fusion power 85.04, envelope samples 40000.</span></figcaption>
+</figure>
+<figure class="full" aria-labelledby="drivers-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" aria-label="A horizontal bar chart of the absolute correlation of each physics input with the fusion gain across the 40,000-sample joint study. Confinement quality H98 dominates at 0.60; the ion temperature Ti0 is a distant second at 0.11; all other inputs are effectively zero. One parameter carries the spread.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">A single parameter carries the gain spread</text>
+        <text x="20" y="44" class="lbl">KX-L1-A5; absolute correlation of each input with the fusion gain Q in the 40,000-sample joint study</text>
+        <!-- zero axis and scale -->
+        <line x1="200" y1="88" x2="200" y2="248" class="ax"/>
+        <line x1="200" y1="248" x2="700" y2="248" class="ax"/>
+        <!-- vertical gridlines at 0.25,0.5,0.75,1.0 -->
+        <g class="gridline">
+          <line x1="325" y1="88" x2="325" y2="248"/><line x1="450" y1="88" x2="450" y2="248"/>
+          <line x1="575" y1="88" x2="575" y2="248"/><line x1="700" y1="88" x2="700" y2="248"/>
+        </g>
+        <!-- x ticks -->
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="200" y="263">0</text><text x="325" y="263">0.25</text><text x="450" y="263">0.50</text>
+          <text x="575" y="263">0.75</text><text x="700" y="263">1.00</text>
+          <text x="450" y="283" font-weight="700">|correlation| with fusion gain Q</text>
+        </g>
+        <!-- bars -->
+        <rect x="200" y="100" width="300" height="28" fill="#1e3a6a"/>
+        <text x="508" y="119" class="val" font-size="10" fill="#1e3a6a">0.60</text>
+        <rect x="200" y="150" width="55" height="28" fill="#2f6b43"/>
+        <text x="263" y="169" class="val" font-size="10" fill="#2f6b43">0.11</text>
+        <rect x="200" y="200" width="8" height="28" fill="#b8882e"/>
+        <text x="216" y="219" class="val" font-size="10" fill="#8a6a1e">&#8776; 0</text>
+        <!-- row labels -->
+        <g class="lbl" font-size="9.5" text-anchor="end">
+          <text x="192" y="118">H98 confinement quality</text>
+          <text x="192" y="168">Ti0 ion temperature</text>
+          <text x="192" y="218">all other inputs</text>
+        </g>
+        <!-- interpretation note -->
+        <text x="360" y="306" text-anchor="middle" class="lbl" font-size="8.5">one dominant driver is what makes the epistemic out-of-distribution gate cheap to evaluate online</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="drivers-cap"><b>Figure 11. One dominant driver of the gain spread.</b> (KX-L1-A5.) Across the
+    40,000-sample joint envelope, confinement quality H98 is the single dominant driver of the fusion-gain spread at an
+    absolute correlation of <b>0.60</b>, against <b>0.11</b> for the ion temperature and effectively zero for the
+    remainder. That the spread is carried by one parameter is what makes the epistemic gate cheap to evaluate: a
+    low-dimensional Mahalanobis monitor on the dominant input captures most of the distance that decides whether the plant
+    state is inside the validated envelope.
+    <span class="chart-note">Alt text: a horizontal bar chart with H98 confinement quality at 0.60 far longer than the
+    ion-temperature bar at 0.11 and a negligible bar for all other inputs. Grounded in KFE-078_uq.csv (parameter, value):
+    H98 correlation 0.60, Ti0 correlation 0.11.</span></figcaption>
+</figure>
+<h2 class="sec" id="s9"><span class="n">9</span> Against the literature, the honest gate, and conclusion</h2>
+<p>An RMS flux error of <strong>0.139%</strong> of range at <strong>0.87 ms</strong> places the surrogate in the accurate,
+  control-latency corner of the learned-equilibrium literature. Neural Grad&#8211;Shafranov solvers constrained by
+  measured magnetic signals reconstruct equilibria orders of magnitude faster than an iterative solve while retaining
+  sub-percent flux accuracy, and machine learning has been folded into EFIT-class reconstruction to the same end; our
+  contribution is not a novel network but the pairing of that accuracy with an explicit Grad&#8211;Shafranov operator
+  residual (<strong>0.32%</strong>), so physical consistency is certified rather than assumed. Against the classical EFIT
+  variational reconstruction the surrogate trades the solver's guaranteed consistency for a <strong>2877&#215;</strong>
+  speedup and buys it back as a reported, gated metric. The X-point error hot spot (<strong>4.39%</strong>) reflects the
+  known spectral bias of coordinate networks at steep gradients, which the Fourier-feature embedding mitigates but does
+  not eliminate.</p>
+
+<p>It would be easy to overclaim the graph estimator; we do not. On a jointly-Gaussian synthetic field with eight sensors
+  the linear-MMSE estimator is optimal and Nyquist aliasing sets an irreducible floor, so the mesh's NRMSE of
+  <strong>0.396</strong> sitting beside <strong>0.354 to 0.384</strong> is the correct outcome, not a shortfall: a learned
+  nonlinearity cannot beat a provably optimal linear estimator on the problem where it is optimal. The evidence for the
+  mesh is not this baseline but two things it demonstrably delivers: the dropout-routing that reconstructs a dropped
+  channel from its neighbours, and the detection result, where the learned estimator's AUC of <strong>0.980</strong> does
+  beat every single channel because detection is a nonlinear decision the linear reconstruction floor does not bound. The
+  mesh's reconstruction advantage is reserved for the non-Gaussian, drifting-signature regimes a real machine presents,
+  and establishing it there is the natural follow-on, developed against the full diagnostic suite in the companion state
+  estimator.</p>
+
+<p>The fused detector should be read against the slow-normal-zone-propagation problem that motivates it. In no-insulation
+  REBCO the large temperature margin and millimetre-per-second propagation mean a hot spot can reach damaging temperature
+  before a measurable resistive voltage appears, so voltage detection alone is inadequate; the field has turned to
+  non-voltage observables such as fibre-optic thermometry and distributed current-distribution monitoring. Our result is
+  complementary and, by construction, evaluated in a harder regime: the ROC is computed with per-sample signal-to-noise
+  ratios set well below the design-basis fault, precisely to avoid the saturated regime where every detector scores unity.
+  In that weak-fault corner the fusion of an uncorrelated strain-rate and magnetization pair lifts the true-positive rate
+  at 1% false alarm from 0.350 and 0.683 to <strong>0.852</strong>, a large gain exactly where a protection trip is
+  decided, and the cross-implementation reproduction to five significant figures is a stronger reproducibility statement
+  than a single headline AUC. The point of the fusion is not the AUC but the clock it buys: reading the mechanical
+  strain-rate transient and the screening-current decay together gives <strong>47.2 ms</strong> of warning against
+  <strong>2.6 ms</strong> for terminal-voltage detection, an <strong>&#8776; 18&#215;</strong> lead time that directly
+  answers the slow-propagation gap, enough time to command the current out rather than to characterise the damage
+  afterwards. The in-winding NV sensitivity of <strong>0.189 pT&#160;Hz<sup>&#8722;1/2</sup></strong> sits comfortably
+  inside the envelope established for ensemble NV magnetometry, so the sensitivity claim does not rest on an aggressive
+  device, and the &#8776; 10<sup>9</sup> margin over a millitesla quench step is exactly the headroom the retention curve
+  spends: a channel that starts 10<sup>9</sup> above threshold can degrade by <strong>39&#215;</strong> and still
+  contribute to the fused decision.</p>
+
+<p>The honest gate is carried plainly. One assumption bounds the equilibrium claim: the surrogate is demonstrated as a
+  single-configuration reconstruction of the frozen breeder operating point, and the parametric generalisation across
+  poloidal beta, plasma current and shape, so that one trained network reconstructs the equilibrium along a trajectory
+  rather than at a point, is the open modelling item; it follows the same Fourier-feature, physics-informed recipe and the
+  same C1 to C3 acceptance gates. Two related items are themselves registered work: the graph estimator's reconstruction
+  advantage is unproven on real non-Gaussian signals, and the in-winding NV sensor's neutron tolerance, the
+  <strong>39&#215;</strong> degradation retention of criterion C5, is an acceptance target whose confirming
+  irradiation-plus-charge-state study (SH-037) is the follow-on that closes it. None of these bears on the demonstrated
+  core; each is a defined, testable extension of it. The magnet channel treats the breeder centrepost and the burner plug
+  coil as the distinct devices they are: the centrepost governs at a peak field of <strong>16.84 T</strong>, while the
+  burner plug coil of the separate burner product is a distinct, higher-field magnet at <strong>26.49 T</strong>; the two
+  are never conflated, and the quench sensor is modelled on each magnet's own load line.</p>
+
+<p>Real-time equilibrium reconstruction for the Hyperion breeder is demonstrated at <strong>0.139%</strong> RMS &#968;
+  error and <strong>2877&#215;</strong> solver speed (<strong>0.87 ms</strong>) with a <strong>0.32%</strong>
+  Grad&#8211;Shafranov operator residual that certifies physical consistency, paired with a graph virtual-sensor mesh that
+  discriminates disruption and quench precursors at AUC <strong>0.980</strong> (fused <strong>0.992</strong>, TPR
+  <strong>0.852</strong> at 1% false alarm, reproduced across implementations to five significant figures) and an
+  in-winding NV-diamond sensor at <strong>0.189 pT&#160;Hz<sup>&#8722;1/2</sup></strong> with per-shot SNR &#8776;
+  10<sup>9</sup>. Around this proven core, the mesh's seeded-dropout training and a model-fusion backup hold the fused
+  precursor above a <strong>0.95</strong> acceptance floor with the NV channel degraded by up to <strong>39&#215;</strong>,
+  so the protective function survives the radiation-driven degradation of a diagnostic, the condition a nuclear breeder
+  actually imposes. Every estimator is admitted to control authority only through an explicit acceptance inequality,
+  making the route from the demonstrated core to full, dropout-tolerant diagnostic coverage a defined and testable
+  sequence rather than an open question. Hyperion is a breeder with a fuel mission and makes no net-electricity claim; its
+  control stack, and the economics of the programme, are reported separately and are not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html">The Aegis Forward-Base Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24899190" title="DOI">DOI</a><span class="d">Pillar · Burner (Aegis) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-004-metrovolt-burner/the-metrovolt-data-center-burner-direct-dc-campus-power.html">The MetroVolt Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546743" title="DOI">DOI</a><span class="d">Pillar · Burner (MetroVolt) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html">Maturity-Gated Actuation Authority</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-079-neural-operator-flux-surrogates-for-control-latency-tra/neural-operator-flux-surrogates-for-control-latency-transport.html">Neural-Operator Flux Surrogates for Control-Latency Transport</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546906" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html">A Certified Control-Barrier Safety Filter for Fusion Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-080-four-coupled-digital-twins-for-a-compact-spherical-toka/four-coupled-digital-twins-for-a-compact-spherical-tokamak.html">Four Coupled Digital Twins for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546907" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, sub-millisecond neural equilibrium reconstruction at the centre, linking to the de-risking register, the AI and quantum-control foundation, the free-boundary equilibrium and ideal-MHD stability case, the quench-detection and NV-sensing study, the calibrated-uncertainty layer, and the diagnostic-suite state estimator.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#c9d2e0"/><text x="180" y="14" class="lbl">equilibrium</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">AI/control</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#eef2f8" stroke="#c9d2e0"/><text x="322" y="76" class="lbl">quench/NV</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">uncertainty</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">reconstruction</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the real-time-control and diagnostics gates:</b> this record establishes the fast,
+  physics-consistent equilibrium reconstruction, the dropout-tolerant virtual-sensor mesh, the fused quench precursor and
+  its lead time, the radiation-survivable NV channel, and the calibrated-uncertainty and epistemic-gating layer. Its
+  anchor serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the AI and real-time-control foundation is <a href="../KFE-007-ai-quantum-control/ai-and-quantum-computing-for-fusion-ml-surrogates-real-time.html"><i>AI and Quantum Computing for Fusion</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546750" title="DOI">DOI</a>; the frozen
+  equilibrium it reconstructs against is the equilibrium and stability case (<a href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><i>Free-Boundary Equilibrium and Ideal-MHD Stability</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546764" title="DOI">DOI</a>); the fused quench channel is the
+  NV-sensing study; the certified safety filter that consumes its output is <a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><i>A Certified Control-Barrier Safety Filter</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a>; the coverage machinery is
+  the calibrated-uncertainty layer (<a href="../KFE-084-calibrated-uncertainty-conformal-prediction-and-abstent/calibrated-uncertainty-conformal-prediction-and-abstention-for.html"><i>Calibrated Uncertainty, Conformal Prediction and Abstention</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546914" title="DOI">DOI</a>); the out-of-distribution ledger is <a href="../KFE-086-out-of-distribution-detection-and-epistemic-gating-for-/out-of-distribution-detection-and-epistemic-gating-for.html"><i>Out-of-Distribution Detection and Epistemic Gating</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546916" title="DOI">DOI</a>; and the diagnostic-suite state
+  estimator it generalises is <a href="../KFE-091-the-plasma-diagnostic-suite-and-real-time-state-estimat/the-plasma-diagnostic-suite-and-real-time-state-estimat.html"><i>The Plasma Diagnostic Suite and Real-Time State Estimation</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546926" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A11 · equilibrium surrogate (accuracy, consistency, latency)</span>
+  <span class="gatechip">KX-L1-A12 · virtual-sensor mesh and learned precursor</span>
+  <span class="gatechip">KX-L1-A20 · fused matched filter and lead time</span>
+  <span class="gatechip">KX-L1-A22 · in-winding NV-diamond channel</span>
+  <span class="gatechip">KX-L1-A5 / A14 · uncertainty envelope, conformal, gating</span>
+  <span class="gatechip">SH-037 / SH-043 · radiation retention and dropout robustness</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The
+    ground-truth equilibria come from a FreeGS-family free-boundary Grad&#8211;Shafranov solver on the
+    129&#215;129 grid. The equilibrium surrogate is a PyTorch physics-informed network on a Fourier-feature embedding,
+    with the Grad&#8211;Shafranov residual and the field derivatives obtained by reverse-mode automatic differentiation.
+    The virtual-sensor mesh is a PyTorch message-passing graph estimator trained under a seeded-dropout objective; the
+    matched-filter detector and the ROC/AUC analysis are NumPy/SciPy, and the in-winding NV-diamond channel is an analytic
+    shot-noise model. The broader reference ecosystem (CGYRO and GENE for gyrokinetic transport, NIMROD for extended MHD,
+    OpenMC with DAGMC for CAD-faithful neutronics) supplies the high-fidelity training data and the independent
+    cross-checks. The heavy training and sweep solves ran on a GPU high-performance-computing campaign; no hardware model
+    or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">FreeGS free-boundary reference</span>
+    <span class="codechip">PyTorch PINN equilibrium surrogate</span>
+    <span class="codechip">message-passing graph mesh</span>
+    <span class="codechip">matched-filter detector (NumPy/SciPy)</span>
+    <span class="codechip">analytic NV shot-noise model</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546903">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546903">10.5281/zenodo.24546903</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-078_package/</code>: the frozen public anchors, the reconstruction accuracy, the precursor ROC, the
+    radiation-retention curve, the lead-time, NV-sensor and uncertainty decks as data, the figure scripts, a reproduce
+    notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen reconstruction anchors, each carrying its serial,
+    verified against the public canon freeze before publication. Codes: a FreeGS-family free-boundary Grad&#8211;Shafranov
+    solver for the ground-truth equilibria on the 129&#215;129 grid (the &#8776; 2.5 s reference); a PyTorch
+    physics-informed surrogate for the flux reconstruction (RMS &#968; 0.139%, operator residual 0.32%, inference 0.87 ms,
+    2877&#215;; KX-L1-A11); a PyTorch message-passing graph mesh and a NumPy/SciPy matched filter for the state estimate
+    and the fused precursor (AUC 0.992, TPR 0.852 at 1% FPR, lead time 47.2 ms; KX-L1-A12, KX-L1-A20); an analytic NV
+    shot-noise model (0.189 pT&#160;Hz<sup>&#8722;1/2</sup>, 125 kHz; KX-L1-A22); and a 40,000-sample joint
+    uncertainty-quantification ensemble with a split-conformal wrapper and a Mahalanobis out-of-distribution gate
+    (KX-L1-A5, KX-L1-A14). Reproducibility is enforced by a fixed seed (20260726), deterministic splits, and
+    cross-implementation reproduction of the fused matched filter to five significant figures (0.99166 vs 0.99165). The
+    heavy solves ran on a GPU high-performance-computing campaign, with no hardware model or vendor named and no economic
+    quantity anywhere in the campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-078_package/KFE-078_PROVENANCE.md</code> and <code>KFE-078_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546903">10.5281/zenodo.24546903</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_71_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Sub-Millisecond Neural Equilibrium Reconstruction Robust to
+               Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded
+               Diagnostics in a Compact Spherical-Tokamak Breeder}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546903},
+  url       = {https://doi.org/10.5281/zenodo.24546903},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor
+      Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a
+      Compact Spherical-Tokamak Breeder
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546903
+UR  - https://doi.org/10.5281/zenodo.24546903
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor
+  Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a
+  Compact Spherical-Tokamak Breeder"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546903"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>P. I. Ford. <i>Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokamak Breeder: Troyon, Mercier, Ballooning and External-Kink Margins with a Vertical-Stability Flag.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546764">10.5281/zenodo.24546764</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamond Sensing for No-Insulation REBCO Breeder Magnets.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546816">10.5281/zenodo.24546816</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Neural-Operator Flux Surrogates for Control-Latency Transport: Differentiable DeepONet-FNO Emulation of Nonlinear Gyrokinetics with Manifold-Abstention Monitoring.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546906">10.5281/zenodo.24546906</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a>.</li>
+  <li>P. I. Ford. <i>The Plasma Diagnostic Suite and Real-Time State Estimation for a Compact Spherical-Tokamak Breeder: Magnetics, Thomson, Interferometry, and Bolometry Fused by a Graph-Neural-Network Reconstructor.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546926">10.5281/zenodo.24546926</a>.</li>
+  <li>L. L. Lao, H. St. John, R. D. Stambaugh, A. G. Kellman and W. Pfeiffer. Reconstruction of current profile parameters and plasma shapes in tokamaks. <i>Nucl. Fusion</i> <b>25</b> 1611 (1985). DOI <a href="https://doi.org/10.1088/0029-5515/25/11/007">10.1088/0029-5515/25/11/007</a>.</li>
+  <li>S. Joung et al. Deep neural network Grad&#8211;Shafranov solver constrained with measured magnetic signals. <i>Nucl. Fusion</i> <b>60</b> 016034 (2020).</li>
+  <li>L. L. Lao et al. Application of machine learning and artificial intelligence to extend EFIT equilibrium reconstruction. <i>Plasma Phys. Control. Fusion</i> <b>64</b> 074001 (2022).</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Kates-Harbeck, A. Svyatkovskiy and W. Tang. Predicting disruptive instabilities in controlled fusion plasmas through deep learning. <i>Nature</i> <b>568</b> 526 (2019). DOI <a href="https://doi.org/10.1038/s41586-019-1116-4">10.1038/s41586-019-1116-4</a>.</li>
+  <li>M. Raissi, P. Perdikaris and G. E. Karniadakis. Physics-informed neural networks. <i>J. Comput. Phys.</i> <b>378</b> 686 (2019). DOI <a href="https://doi.org/10.1016/j.jcp.2018.10.045">10.1016/j.jcp.2018.10.045</a>.</li>
+  <li>M. Tancik et al. Fourier features let networks learn high frequency functions in low dimensional domains. <i>NeurIPS</i> <b>33</b> 7537 (2020).</li>
+  <li>J. Gilmer, S. S. Schoenholz, P. F. Riley, O. Vinyals and G. E. Dahl. Neural message passing for quantum chemistry. <i>ICML</i> <b>70</b> 1263 (2017).</li>
+  <li>P. W. Battaglia et al. Relational inductive biases, deep learning, and graph networks. (2018). arXiv:1806.01261.</li>
+  <li>N. C. Amorisco et al. FreeGSNKE: a Python-based dynamic free-boundary toroidal plasma equilibrium solver. <i>Phys. Plasmas</i> <b>31</b> 042517 (2024). DOI <a href="https://doi.org/10.1063/5.0188467">10.1063/5.0188467</a>.</li>
+  <li>V. Vovk, A. Gammerman and G. Shafer. <i>Algorithmic Learning in a Random World.</i> Springer, New York (2005). DOI <a href="https://doi.org/10.1007/b106715">10.1007/b106715</a>.</li>
+  <li>J. Lei, M. G'Sell, A. Rinaldo, R. J. Tibshirani and L. Wasserman. Distribution-free predictive inference for regression. <i>J. Am. Stat. Assoc.</i> <b>113</b> 1094 (2018). DOI <a href="https://doi.org/10.1080/01621459.2017.1307116">10.1080/01621459.2017.1307116</a>.</li>
+  <li>A. N. Angelopoulos and S. Bates. Conformal prediction: a gentle introduction. <i>Found. Trends Mach. Learn.</i> <b>16</b> 494 (2023). DOI <a href="https://doi.org/10.1561/2200000101">10.1561/2200000101</a>.</li>
+  <li>K. Lee, K. Lee, H. Lee and J. Shin. A simple unified framework for detecting out-of-distribution samples and adversarial attacks. <i>NeurIPS</i> <b>31</b> 7167 (2018). arXiv:1807.03888.</li>
+  <li>L. Sha. Using simplicity to control complexity. <i>IEEE Software</i> <b>18</b>(4) 20 (2001). DOI <a href="https://doi.org/10.1109/52.936213">10.1109/52.936213</a>.</li>
+  <li>B. Dudson et al. FreeGS: free-boundary Grad&#8211;Shafranov equilibrium solver (2020). DOI <a href="https://doi.org/10.5281/zenodo.3745669">10.5281/zenodo.3745669</a>.</li>
+  <li>J. F. Barry, J. M. Schloss, E. Bauch, M. J. Turner, C. A. Hart, L. M. Pham and R. L. Walsworth. Sensitivity optimization for NV-diamond magnetometry. <i>Rev. Mod. Phys.</i> <b>92</b> 015004 (2020). DOI <a href="https://doi.org/10.1103/RevModPhys.92.015004">10.1103/RevModPhys.92.015004</a>.</li>
+  <li>C. L. Degen, F. Reinhard and P. Cappellaro. Quantum sensing. <i>Rev. Mod. Phys.</i> <b>89</b> 035002 (2017). DOI <a href="https://doi.org/10.1103/RevModPhys.89.035002">10.1103/RevModPhys.89.035002</a>.</li>
+  <li>M. Marchevsky. Quench detection and protection for high-temperature superconductor accelerator magnets. <i>Instruments</i> <b>5</b> 27 (2021). DOI <a href="https://doi.org/10.3390/instruments5030027">10.3390/instruments5030027</a>.</li>
+  <li>R. Teyber, J. Weiss, M. Marchevsky, S. Prestemon and D. van der Laan. Current distribution monitoring enables quench and damage detection in superconducting fusion magnets. <i>Sci. Rep.</i> <b>12</b> 22503 (2022). DOI <a href="https://doi.org/10.1038/s41598-022-26592-2">10.1038/s41598-022-26592-2</a>.</li>
+  <li>K. L. van de Plassche, J. Citrin, C. Bourdelle et al. Fast modeling of turbulent transport in fusion plasmas using neural networks. <i>Phys. Plasmas</i> <b>27</b> 022310 (2020). DOI <a href="https://doi.org/10.1063/1.5134126">10.1063/1.5134126</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546903">10.5281/zenodo.24546903</a></li>
+    <li><b>PDF:</b> <a href="sub-millisecond-neural-equilibrium-reconstruction-robust-to.pdf">sub-millisecond-neural-equilibrium-reconstruction-robust-to.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-078_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-078_package/KFE-078_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-078_package/scripts/KFE-078_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: Equilibrium reconstruction accuracy: RMS flux error 0</td><td><code>KFE-078_recon.csv</code></td><td><code>KFE-078_make_figures.py</code></td></tr>
+<tr><td>Figure 4: Precursor ROC. (KX-L1-A12 / A20.) The fused channel (AUC 0.992) and the learned </td><td><code>KFE-078_roc.csv</code></td><td><code>KFE-078_make_figures.py</code></td></tr>
+<tr><td>Figure 9: Radiation-degraded retention. (SH-037.) Precursor AUC as the NV channel degrades</td><td><code>KFE-078_radhard.csv</code></td><td><code>KFE-078_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><div class="t">Free-Boundary Equilibrium and Ideal-MHD Stability</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-026-quench-detection-and-nv-sensing/fused-strain-rate-and-magnetization-quench-detection-with-in.html"><div class="t">Quench Detection and NV-Diamond Sensing</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-091-the-plasma-diagnostic-suite-and-real-time-state-estimat/the-plasma-diagnostic-suite-and-real-time-state-estimat.html"><div class="t">The Plasma Diagnostic Suite and Real-Time State Estimation</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546903</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.71</dd>
+    <dt>Title</dt><dd>Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546903</b> · supersedes 10.5281/zenodo.22645801</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-078_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546903</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable anchor roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

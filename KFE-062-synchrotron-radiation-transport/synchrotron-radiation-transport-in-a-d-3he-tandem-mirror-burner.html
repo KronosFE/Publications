@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="b375e54897d2b00b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner: Pinning the Electron Temperature at the Maximum-Q_E Operating Point, Kronos Fusion Energy</title>
+<meta name="description" content="A hot deuterium–helium-3 tandem-mirror burner is radiation-dominated: at the electron temperatures advanced-fuel reactivity needs, electron-cyclotron (synchrotron) emission is the largest charged-power loss, and it is what fixes the optimal electron temperature. The coupled emission–absorption problem for the burner central cell is solved self-consistently. At the frozen design point (P_fus 4298.5 MW, neutron fraction 5.44 percent) the total radiated power is 2546.14 MW (f_rad 0.592); the reabsorbed synchrotron loss is 1803.04 MW by a relativistic Maxwell-Juttner reflective-cavity transport calculation, against 918.59 MW by the Trubnikov formula and 66,677 MW optically thin, a model-form spread of 37 times in the dominant loss channel. The plasma is optically thick to an effective harmonic cutoff near 10.4; a universal reabsorption coefficient 24.74579 is reproduced to machine precision. Substituting the transport loss into the engineering-gain balance gives an interior maximum: Q_E peaks at a self-consistent electron temperature 89.72 keV (Q_E 1.318), falling to 1.158 and 0.887 under plus or minus 10 percent excursions. The one hard requirement is a first-wall reflectivity above about 0.83. Burner (Aegis). Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner, Kronos Fusion Energy">
+<meta property="og:description" content="A radiation-transport calculation pins the burner electron temperature: the reabsorbed synchrotron loss is 1803.04 MW, collapsing a 37-times model-form band, and the engineering gain peaks at a self-consistent 89.72 keV with Q_E 1.318. One hard requirement: a first-wall reflectivity above about 0.83.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-062-synchrotron-radiation-transport/KFE-062_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-062-synchrotron-radiation-transport/synchrotron-radiation-transport-in-a-d-3he-tandem-mirror-burner.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-062-synchrotron-radiation-transport/KFE-062_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-062-synchrotron-radiation-transport/synchrotron-radiation-transport-in-a-d-3he-tandem-mirror-burner.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner: Pinning the Electron Temperature at the Maximum-Q_E Operating Point">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546873">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-062-synchrotron-radiation-transport/synchrotron-radiation-transport-in-a-d-3he-tandem-mirror-burner.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Synchrotron radiation; Electron cyclotron emission; Radiation transport; Optical depth; Reflective cavity; Tandem mirror; Magnetic mirror; D-3He fuel cycle; Advanced fuel; Direct energy conversion; Engineering gain; Maxwell-Juttner distribution; Electron temperature; Low-neutron fusion">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner: Pinning the Electron Temperature at the Maximum-Q_E Operating Point",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546873",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m1 0h1m1 0h1m1 0h3m4 0h1m2 0h7m-29 1h1m5 0h1m1 0h2m4 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h2m1 0h1m1 0h4m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m2 0h1m3 0h5m-21 1h1m1 0h2m1 0h3m1 0h1m2 0h1m4 0h4m1 0h1m2 0h1m1 0h2m-29 1h1m2 0h2m2 0h2m5 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-24 1h2m4 0h1m1 0h2m1 0h1m4 0h4m1 0h2m-27 1h3m1 0h1m2 0h3m2 0h2m4 0h3m1 0h2m3 0h1m-27 1h1m2 0h4m1 0h1m1 0h1m2 0h3m2 0h1m4 0h2m-27 1h3m2 0h1m1 0h4m3 0h2m1 0h1m1 0h5m2 0h3m-28 1h3m2 0h1m1 0h1m3 0h2m2 0h1m1 0h2m2 0h2m2 0h3m-28 1h4m2 0h1m4 0h1m2 0h2m2 0h4m4 0h1m-28 1h3m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h4m1 0h3m1 0h1m-27 1h1m1 0h2m5 0h3m2 0h3m5 0h1m1 0h3m-28 1h1m2 0h1m2 0h1m3 0h1m1 0h4m1 0h1m5 0h1m2 0h1m-25 1h1m1 0h1m2 0h1m1 0h1m1 0h5m1 0h1m2 0h3m1 0h1m1 0h1m-26 1h1m1 0h1m1 0h4m1 0h2m1 0h2m2 0h10m-19 1h1m1 0h1m6 0h4m3 0h5m-29 1h7m1 0h1m2 0h1m2 0h1m3 0h3m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h3m2 0h3m2 0h3m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m4 0h2m4 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m4 0h2m3 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h1m3 0h2m1 0h1m2 0h1m1 0h3m4 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror radiation transport</div>
+  <h1 class="cover-title">Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.55</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546873</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Burner (Aegis) · D–³He tandem-mirror radiation transport</div>
+  <h1 class="title">Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner</h1>
+  <p class="claim">Unlike a deuterium–tritium tokamak, a hot D–³He tandem-mirror burner is radiation-dominated: at the
+    electron temperatures advanced-fuel reactivity needs, the plasma loses more charged power to electron-cyclotron
+    (synchrotron) emission than to any other channel, and that loss is what fixes the optimal electron temperature.
+    <em>The coupled emission and absorption problem for the burner central cell is solved self-consistently. At the
+    frozen design point (P<sub>fus</sub> = 4298.5 MW, neutron fraction 5.44 percent) the total radiated power is
+    2546.14 MW (f<sub>rad</sub> = 0.592); the reabsorbed synchrotron loss is 1803.04 MW by a relativistic
+    Maxwell-Juttner reflective-cavity transport calculation, against 918.59 MW by the Trubnikov universal formula and
+    66,677 MW optically thin, a model-form spread of 37 times in the dominant loss channel that no design can leave
+    unresolved. The plasma is optically thick to an effective harmonic cutoff near 10.4, and a universal reabsorption
+    coefficient 24.74579 is reproduced to machine precision. Substituting the transport loss into the engineering-gain
+    balance produces an interior maximum: Q<sub>E</sub> peaks at a self-consistent electron temperature 89.72 keV
+    (Q<sub>E</sub> = 1.318), falling to 1.158 and 0.887 under plus or minus 10 percent excursions. The one hard
+    requirement the analysis exposes is a first-wall synchrotron-mirror reflectivity above about 0.83.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge burner">Burner · Aegis</span>
+    <span class="badge burner">D–³He tandem mirror · low-neutron</span>
+    <span class="badge cross">Engineering gain · Q<sub>E</sub> 1.318</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.55</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546873</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645772</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the problem is that a hot deuterium–helium-3 tandem-mirror burner is radiation-dominated because electron-cyclotron emission scales as field squared times electron temperature, so at about 90 kilo-electron-volts the synchrotron loss is 42 percent of fusion power in the burner against under 2 percent in the breeder; the transport is reabsorption, with the plasma optically thick to a harmonic cutoff near 10.4 and a reflecting wall recycling the trapped photons, which collapses a 37-times model-form band from 66,677 megawatts optically thin to 1803 megawatts reabsorbed; and the result is that substituting the transport loss into the engineering-gain balance pins an interior maximum, engineering gain Q_E 1.318 at a self-consistent electron temperature of 89.72 kilo-electron-volts, with one hard requirement, a first-wall reflectivity above about 0.83.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the problem -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PROBLEM · RADIATION-DOMINATED</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="118" y="24" text-anchor="middle" class="lbl" font-size="8.5">cyclotron emission scales as B&#178; T&#8337;</text>
+          <!-- hot electron gyrating -->
+          <circle cx="118" cy="72" r="30" fill="none" stroke="#1e3a6a" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <circle cx="118" cy="42" r="4.5" fill="#1e3a6a"/>
+          <path d="M140 60 q14 10 10 26 M150 92 l-2 -9 -8 5" fill="none" stroke="var(--plasma)" stroke-width="1.5"/>
+          <path d="M96 60 q-14 10 -10 26 M86 92 l8 -4 -2 9" fill="none" stroke="var(--plasma)" stroke-width="1.5"/>
+          <text x="118" y="76" text-anchor="middle" class="lbl" font-size="7.5">T&#8337; &#8776; 90 keV</text>
+          <text x="118" y="118" text-anchor="middle" class="lbl" font-size="8.5">synchrotron loss, share of P_fus</text>
+          <!-- bars breeder vs burner -->
+          <text x="40" y="150" text-anchor="middle" class="lbl" font-size="8">breeder</text>
+          <rect x="22" y="154" width="36" height="7" rx="2" fill="#8ba6c8"/>
+          <text x="66" y="161" class="lbl" font-size="8">1.8%</text>
+          <text x="40" y="178" text-anchor="middle" class="lbl" font-size="8">burner</text>
+          <rect x="22" y="182" width="150" height="14" rx="2" fill="var(--plasma)"/>
+          <text x="178" y="193" class="val" font-size="9" fill="#9b2f6e">42%</text>
+          <text x="118" y="210" text-anchor="middle" class="lbl" font-size="7.5">the mirror radiates, the tokamak does not</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the transport -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE TRANSPORT · REABSORPTION</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">optically thick to a cutoff n* &#8776; 10.4;</text>
+          <text x="116" y="33" text-anchor="middle" class="lbl" font-size="8.5">a reflecting wall recycles the photons</text>
+          <!-- log band from thin to AFJ -->
+          <line x1="28" y1="60" x2="28" y2="178" stroke="#9aa6b6" stroke-width="1"/>
+          <text y="64" text-anchor="end" class="lbl" font-size="8" x="47.0">66,677</text>
+          <rect x="30" y="56" width="176" height="15" rx="2" fill="#e7ecf4" stroke="#c9d2e0"/>
+          <text x="210" y="67" class="lbl" font-size="7.5" text-anchor="end" fill="#8a6a1e">optically thin (inadmissible)</text>
+          <text y="112" text-anchor="end" class="lbl" font-size="8" x="36.0">1803</text>
+          <rect x="30" y="104" width="96" height="15" rx="2" fill="var(--plasma)"/>
+          <text x="132" y="115" class="val" font-size="8" fill="#9b2f6e">AFJ, used</text>
+          <text x="22" y="140" text-anchor="end" class="lbl" font-size="8">919</text>
+          <rect x="30" y="132" width="70" height="13" rx="2" fill="#8ba6c8"/>
+          <text x="106" y="142" class="lbl" font-size="7.5">Trubnikov</text>
+          <path d="M30 166 h176" stroke="var(--kfe-gold)" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="116" y="184" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">37&#215; band collapses</text>
+          <text x="116" y="200" text-anchor="middle" class="lbl" font-size="7.5">only a transport calculation places it</text>
+          <text x="116" y="210" text-anchor="middle" class="lbl" font-size="7.5">loss (MW), logarithmic</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · A PINNED POINT</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="208" height="34" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="35" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">engineering gain</text>
+          <text x="120" y="48" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">Q&#8337; = 1.318</text>
+          <!-- little concave curve -->
+          <path d="M26 118 Q120 72 214 118" fill="none" stroke="#1e3a6a" stroke-width="1.8"/>
+          <circle cx="120" cy="86" r="4" fill="#2f7a44"/>
+          <line x1="120" y1="86" x2="120" y2="120" stroke="#9aa6b6" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="120" y="134" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">T&#8337;* = 89.72 keV</text>
+          <text x="120" y="146" text-anchor="middle" class="lbl" font-size="7.5">self-consistent, interior maximum</text>
+          <line x1="16" y1="156" x2="224" y2="156" class="limline"/>
+          <text x="16" y="172" class="lbl" font-size="8.5" fill="#9b2f6e">one hard requirement</text>
+          <rect x="16" y="178" width="208" height="28" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="120" y="196" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">first-wall reflectivity &#8805; 0.83</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The burner radiation case in three steps. The <b>problem</b>: because
+    electron-cyclotron emission scales as B<sup>2</sup>T<sub>e</sub>, a high-field, high-temperature D–³He plasma is
+    radiation-dominated, with synchrotron loss at <b>42 percent</b> of fusion power in the burner against under
+    <b>2 percent</b> in the companion breeder. The <b>transport</b>: the plasma is optically thick to a harmonic cutoff
+    near <b>10.4</b> and a reflecting wall recycles the trapped photons, which collapses a <b>37 times</b> model-form
+    band from 66,677 MW optically thin to the reabsorbed <b>1803.04 MW</b> adopted. The <b>result</b>: substituting the
+    transport loss into the engineering-gain balance pins an interior maximum, Q<sub>E</sub> = <b>1.318</b> at a
+    self-consistent electron temperature <b>89.72 keV</b>, with one hard requirement, a first-wall reflectivity
+    <b>above about 0.83</b>.
+    <span class="chart-note">Alt text: a three-panel diagram. Panel one, a gyrating hot electron and two bars showing
+    the synchrotron share of fusion power, 1.8 percent for the breeder and 42 percent for the burner. Panel two, a
+    logarithmic bar stack collapsing from 66,677 MW optically thin to 1803 MW reabsorbed and 919 MW Trubnikov. Panel
+    three, a concave gain curve peaking at 89.72 keV with Q_E 1.318 and a pink requirement box, first-wall reflectivity
+    at least 0.83.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A clean fusion fuel, deuterium and helium-3, pays for its low neutron output
+    with heat: to react, it has to run about ten times hotter than the deuterium–tritium fuel most machines use. At
+    those temperatures the electrons in the plasma act like tiny radio transmitters. Spun around the magnetic field,
+    they broadcast their energy away as microwaves, a process called synchrotron or electron-cyclotron radiation. For a
+    tokamak this is a footnote. For this hot, strongly magnetised mirror it is the single largest way the plasma loses
+    the charged-particle power it is supposed to turn into electricity, so getting its size right is the whole ballgame.
+    The hard part is that the plasma reabsorbs most of what it emits. The microwaves are emitted, swallowed again,
+    re-emitted, and the metal wall bounces much of the rest back inside, so the amount that actually escapes is a
+    transport problem, not a simple sum. Ignore the reabsorption and you overestimate the loss by a factor of nearly
+    forty, which would wrongly condemn the machine; treat it with a careful radiation-transport calculation and the loss
+    settles to a defensible number. Doing that properly turns out to pin the one knob a designer most wants to pin: the
+    electron temperature. Push the plasma hotter and more of its power leaks out as radiation into the lower-efficiency
+    part of the plant; run it cooler and the fuel stops reacting hard enough. The balance has a peak, and it sits at a
+    self-consistent electron temperature of about 90 keV, where the engineering gain is at its best. The honest catch is
+    the wall: because a shiny wall recycles the radiation, the machine only closes if that wall reflects at least about
+    83 percent of the microwaves that hit it, and keeps doing so through years of service. That single, well-posed
+    requirement on the first wall is the load-bearing engineering demand this physics makes.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Engineering gain at the maximum-Q<sub>E</sub> point</td><td>Q<sub>E</sub> = <b>1.318</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Fusion power / neutron fraction</td><td><b>4298.5 MW</b> / f<sub>n</sub> = <b>5.44%</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Neutron power / charged-particle power</td><td><b>233.95 MW</b> / <b>4064.55 MW</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Self-consistent electron temperature / ion temperature</td><td>T<sub>e</sub>* = <b>89.72 keV</b> / T<sub>i</sub> = <b>90 keV</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Total radiated power / radiated fraction</td><td><b>2546.14 MW</b> / f<sub>rad</sub> = <b>0.592</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Bremsstrahlung (Xie cross-check)</td><td><b>743.10 MW</b> (760.21, +2.3%)</td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Synchrotron loss: AFJ reflective-cavity (adopted)</td><td><b>1803.04 MW</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Synchrotron loss: Trubnikov / optically thin</td><td>918.59 MW / <b>66,677 MW</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Model-form spread: thin/AFJ and AFJ/Trubnikov</td><td><b>37×</b> and <b>2×</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Harmonic reabsorption cutoff / universal coefficient</td><td>n* &#8776; <b>10.4</b> / &#923;* = <b>24.74579</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>Plug ambipolar potential / direct-converter efficiency</td><td>&#966;<sub>i</sub> = <b>248.75 keV</b> / &#951;<sub>DEC</sub> = <b>0.70</b> (design basis; 0.49 floor)</td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>T<sub>e</sub> sensitivity (&#8722;10% / design / +10%): Q<sub>E</sub></td><td><b>1.158</b> / <b>1.318</b> / <b>0.887</b></td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>T<sub>e</sub> sensitivity: f<sub>rad</sub> across the same window</td><td>0.447 / 0.592 / 0.778</td><td>KX-L1-A3-BU</td></tr>
+      <tr><td>First-wall reflectivity floor for net-breakeven closure</td><td>R<sub>wall</sub> &#8805; <b>0.83</b></td><td>AG-DR-01</td></tr>
+      <tr><td>Breeder vs burner synchrotron share of P<sub>fus</sub></td><td><b>1.8%</b> (breeder) vs <b>42%</b> (burner)</td><td>KX-L1-A3 · KX-L1-A3-BU</td></tr>
+      <tr><td>Breeder centrepost field / burner plug-coil field</td><td><b>16.84 T</b> / <b>26.49 T</b></td><td>KX-L1-A3 · KX-L1-A3-BU</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. Two distinct magnets
+    appear throughout: the breeder centrepost at 16.84 T and the separate burner plug coil at 26.49 T.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>The radiation objection, and why the mirror is radiation-dominated</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The question this paper answers, and the formal problem</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: power balance, emission, optical depth, the three closures</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the solve_mirror evaluator and the GPU-HPC campaign</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The radiated-power budget</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>The model-form spread: why the transport calculation is not optional</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The maximum-Q<sub>E</sub> temperature and its sensitivity</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Optical depth, the harmonic cutoff, and the size scaling</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>The wall-reflectivity gate, breeder versus burner, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#rb-cap">The radiated-power budget</a></li>
+  <li><span class="fn">Figure 2</span><a href="#sm-cap">The model-form spread</a></li>
+  <li><span class="fn">Figure 4</span><a href="#od-cap">Optical depth and the harmonic cutoff</a></li>
+  <li><span class="fn">Figure 5</span><a href="#rw-cap">The wall-reflectivity gate</a></li>
+  <li><span class="fn">Figure 6</span><a href="#bb-cap">Breeder versus burner</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced radiation-transport and power-balance calculation and its verification. <b>Honest finding</b> = a real,
+  named requirement or model limit carried openly, not a completed hardware measurement.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">The synchrotron loss is computed by transport, not assumed
+      <small>The reabsorbed electron-cyclotron loss is 1803.04 MW by a relativistic Maxwell-Juttner reflective-cavity (AFJ) calculation with wall reflection, the physically admissible value adopted by the power balance; it sits between the Trubnikov universal formula (918.59 MW) and the optically-thin upper bound (66,677 MW), which is inadmissible for this optically-thick plasma (KX-L1-A3-BU)</small></div>
+    <div class="band"><span class="val">P<sub>sync</sub> 1803.04 MW (AFJ)</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A 37-times model-form band collapses to one defensible number
+      <small>The three closures span two orders of magnitude on identical inputs: the optically-thin estimate exceeds the fusion power and is physically inadmissible, the Trubnikov and adopted AFJ transport values differ by a factor of two, and only carrying the reabsorption explicitly collapses the band. A design that adopted any single estimate without the transport calculation would be wrong by up to 37 times in its dominant charged-power loss (KX-L1-A3-BU)</small></div>
+    <div class="band"><span class="val">37× → resolved</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The radiation balance pins the electron temperature
+      <small>Substituting the transport loss into the engineering-gain balance produces a genuine interior maximum: Q_E peaks at a self-consistent electron temperature T_e* = 89.72 keV with Q_E = 1.318, and falls on both sides, to 1.158 at minus 10 percent and 0.887 at plus 10 percent, as the radiated fraction climbs 0.447 to 0.592 to 0.778 across the window. The operating temperature is not a free knob; it is pinned by the radiation balance (KX-L1-A3-BU)</small></div>
+    <div class="band"><span class="val">T<sub>e</sub>* 89.72 keV · Q<sub>E</sub> 1.318</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">More than half the fusion power is radiated, and synchrotron dominates it
+      <small>Of 4298.5 MW fusion power, 4064.55 MW (94.6 percent) emerges as charged particles, but 2546.14 MW (f_rad 0.592), more than half of the fusion power, is radiated; the electron-cyclotron term (1803.04 MW) is more than twice the bremsstrahlung (743.10 MW, cross-checked to plus 2.3 percent by the Xie fit). Radiation, and specifically synchrotron radiation, is the dominant charged-power loss channel (KX-L1-A3-BU)</small></div>
+    <div class="band"><span class="val">f<sub>rad</sub> 0.592 · sync &gt; 2× brems</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Verified to machine precision against a closed form
+      <small>The plasma is optically thick to an effective harmonic cutoff n* near 10.4; the cutoff grows as the one-third power of central-cell size, so the synchrotron loss fraction falls as size to the minus one-third. A universal dimensionless reabsorption coefficient Lambda* = 24.74579 is reproduced against its closed-form derivation to a relative error of 2.6e-15, a byte-level verification anchor for the quadrature and harmonic truncation (KX-L1-A3-BU)</small></div>
+    <div class="band"><span class="val">&#923;* 24.74579 · to 2.6e&#8722;15</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Neutron-lean by construction
+      <small>Only f_n = 5.44 percent of the 4298.5 MW fusion power is carried by neutrons (233.95 MW), an order of magnitude below a deuterium-tritium system, because the dominant D–³He channel delivers 18.35 MeV entirely as charged particles (a 14.68 MeV proton and a 3.67 MeV alpha); the non-radiated charged flow is what the direct-energy converter recovers at efficiency 0.49 (KX-L1-A3-BU)</small></div>
+    <div class="band"><span class="val">f<sub>n</sub> 5.44% · 18.35 MeV charged</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The mirror is radiation-dominated where the tokamak is not
+      <small>In the compact spherical-tokamak breeder, at deuterium-tritium-like electron temperatures, synchrotron loss is 1.8 percent of fusion power and bremsstrahlung 3.7 percent, a small correction; in the D–³He burner at about 90 keV the synchrotron fraction jumps by more than twenty times, to 42 percent of fusion power. The B-squared-T_e scaling of cyclotron emission, acting on a high-field, high-temperature advanced-fuel plasma, is what makes the difference (KX-L1-A3 and KX-L1-A3-BU)</small></div>
+    <div class="band"><span class="val">1.8% breeder → 42% burner</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The one hard requirement: a reflective first wall
+      <small>Because the reabsorbed synchrotron power scales as the square root of (1 minus the wall reflectivity), net-breakeven closure requires a first-wall power-reflectivity R_wall above about 0.83 (a reflectivity of 0.90 returns 1904 MW against the 1803 MW design value). Below the floor the synchrotron loss overwhelms the direct-conversion stream and Q_E drops below unity. The reflective first wall does double duty as plasma-facing surface and synchrotron mirror, and must stay reflective under erosion, redeposition and neutron damage (AG-DR-01)</small></div>
+    <div class="band"><span class="val">R<sub>wall</sub> &#8805; 0.83 required</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Two model limits, carried openly
+      <small>The transport calculation sets the operating temperature on a reduced-order 0-D power balance with a representative central-cell profile; it does not by itself establish the plug-gated confinement closure, which is treated in the companion mirror-physics papers. The finite-mirror factor (1 plus size over length) to the minus one-third is an analytic bracket on the open-end geometry, not a full three-dimensional reflective-cavity solve, which is the natural follow-on (KX-L1-A3-BU)</small></div>
+    <div class="band"><span class="val">0-D balance · analytic end-bracket</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> The radiation objection, and why the mirror is radiation-dominated</h2>
+<p class="lead">The case against advanced, neutron-lean fusion fuels has always been an argument about radiation. A
+  deuterium–helium-3 plasma reacts through D + ³He giving a 14.68 MeV proton and a 3.67 MeV alpha, releasing 18.35 MeV
+  entirely in charged particles, so in principle the products can be recovered at high efficiency by direct energy
+  conversion rather than through a thermal cycle. The price of that neutron-lean payoff is temperature: the D–³He
+  reactivity peaks near ion temperatures of a few hundred keV, an order of magnitude hotter than a deuterium–tritium
+  tokamak, and at those temperatures the electrons radiate. The much-cited analysis of Rider made the objection
+  quantitative: for a near-thermal advanced-fuel plasma the bremsstrahlung and cyclotron losses can approach or exceed
+  the fusion power, leaving little or no margin for net gain. Whether a D–³He machine closes therefore hinges on getting
+  the radiation loss right, and specifically on getting the electron-cyclotron (synchrotron) loss right, because at
+  reactor density and field it is the term that is hardest to estimate and easiest to get wrong by an order of
+  magnitude.</p>
+<p>The reason it is hard is reabsorption. Bremsstrahlung escapes a fusion plasma essentially unimpeded and is a
+  well-behaved volumetric loss that scales as density squared times the square root of electron temperature. Synchrotron
+  radiation does not escape freely: the plasma is optically thick at the low cyclotron harmonics that carry most of the
+  emitted power, so the radiation is emitted, reabsorbed, re-emitted, and only partially transmitted, with the
+  surrounding wall reflecting a large fraction of what reaches it back into the plasma. The escaping power is
+  consequently a transport quantity, set by an optical-depth balance and a wall-reflection coefficient, not by the local
+  emissivity. An optically-thin sum over harmonics overestimates the loss by nearly two orders of magnitude; a crude
+  fixed fraction of fusion power underestimates its steep temperature dependence. The design point sits between these
+  errors, and only a transport calculation places it.</p>
+<p>The contrast with the companion breeder is the cleanest statement of the problem. The Kronos programme fields two
+  distinct products with two distinct magnets. The breeder (Hyperion) is a compact spherical tokamak governed by a
+  centrepost at a peak field of 16.84 T, running a deuterium–tritium-like plasma at fusion power 85.04 MW; its mission is
+  fuel, tritium and helium-3 and a 14 MeV neutron source, not net electricity. The burner (Aegis) is a D–³He tandem
+  mirror whose plug coil is a separate, higher-field magnet at 26.49 T, and it is the machine that carries the
+  engineering-gain story. In the breeder, at the 10 to 20 keV electron temperatures of a deuterium–tritium plasma, the
+  whole electron-cyclotron loss is only about 1.55 MW and bremsstrahlung about 3.12 MW, so radiation is roughly a
+  2 percent correction to the power balance (register serial KX-L1-A3). In the burner, at an electron temperature near
+  90 keV, the synchrotron loss alone is 1803 MW, which is 42 percent of the fusion power (KX-L1-A3-BU). The same physics
+  that is a footnote for the tokamak is the dominant charged-power loss channel for the mirror. This is not an artefact
+  of machine choice; it is the field-squared-times-temperature scaling of cyclotron emission acting on a high-field,
+  high-temperature advanced-fuel plasma, and it is why the burner operating point cannot be set without solving the
+  transport problem.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The question this paper answers, and the formal problem</h2>
+<p>The burner figure of merit is the engineering gain Q<sub>E</sub>, the ratio of net electric output to recirculated
+  electric power. Because the D–³He products are charged, the non-radiated charged flow is recovered by a direct-energy
+  converter at efficiency &#951;<sub>DEC</sub> = 0.49, while the radiated and neutron power reach the balance-of-plant
+  thermal loop at the lower thermal efficiency. That asymmetry is the mechanism that makes an interior optimum in the
+  electron temperature. Every watt that the radiated power moves out of the direct-conversion stream and into the
+  thermal loop is converted at the lower efficiency, a penalty that grows with electron temperature; on the other side,
+  the electron pressure supports the plasma pressure and the self-consistent confinement that the fusion reaction
+  requires. The formal problem is therefore to find the electron temperature that maximises Q<sub>E</sub>, the
+  temperature at which the first derivative of gain with respect to temperature vanishes and the second derivative is
+  negative, a genuine interior peak rather than a boundary.</p>
+<p>This paper computes the burner synchrotron loss from first principles and shows what it implies for that operating
+  point. It writes the coupled power balance of the D–³He central cell with its bremsstrahlung and electron-cyclotron
+  loss terms as explicit equations; it formulates the electron-cyclotron emission from a relativistic Maxwell-Juttner
+  electron population, the harmonic optical depth, the reflective-cavity reabsorption, and the three model closures
+  whose spread is the object of study; it derives the harmonic cutoff, its size scaling, and a universal reabsorption
+  coefficient reproduced to machine precision; it solves the self-consistent electron-temperature problem and reports
+  the maximum-Q<sub>E</sub> temperature and its sensitivity; and it states the one honest requirement the analysis
+  exposes, the wall-reflectivity floor. Every quantitative claim traces to a frozen result in the Kronos Physics
+  De-Risking Register, and the gate identifier KX-L1-A3-BU is given inline so each number is auditable.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: power balance, emission, optical depth, the three closures</h2>
+<p>The burner central cell is modelled as a uniform, quasi-neutral D–³He plasma with deuterium and helium-3 ion
+  densities, an electron density set by quasi-neutrality, an ion temperature and an electron temperature. The volumetric
+  fusion power sums the D–³He channel, with its 18.35 MeV released entirely in charged particles, and the parasitic
+  deuterium–deuterium branches, which together with the small deuterium–tritium yield from the tritium they breed
+  produce the only neutrons the machine makes. Their share defines the neutron fraction f<sub>n</sub>. At the frozen
+  design point the fusion power is <strong>4298.5 MW</strong>, the neutron fraction is <strong>5.44 percent</strong> and
+  the neutron power is <strong>233.95 MW</strong>, so the charged-particle power delivered to the plasma and the
+  converters is (1 minus f<sub>n</sub>) times the fusion power, <strong>4064.55 MW</strong>. Of this charged power, a
+  part is radiated away as photons and a part flows as particle energy to the mirror ends and the direct-energy
+  converter. The steady electron energy balance equates the electron heating to the radiated losses
+  (bremsstrahlung plus synchrotron plus line) plus the collisional and transport exchange. The total radiated power is
+  the quantity this paper computes; at the design point it is <strong>2546.14 MW</strong> for a radiated fraction
+  f<sub>rad</sub> = <strong>0.592</strong>.</p>
+<p>For a Maxwellian electron population the relativistic thermal bremsstrahlung, including electron-electron
+  bremsstrahlung and the leading relativistic corrections, scales as density squared times effective charge times the
+  square root of electron temperature, with a relativistic enhancement bracket in the ratio of temperature to electron
+  rest energy. Integrated over the central cell this gives bremsstrahlung <strong>743.10 MW</strong>; an independent
+  evaluation with the Xie relativistic fit returns <strong>760.21 MW</strong>, a plus 2.3 percent cross-check that
+  bounds the model-form error of the well-behaved bremsstrahlung term. Bremsstrahlung is optically thin and escapes
+  freely; it is the synchrotron term that requires transport.</p>
+<p>An electron of Lorentz factor &#947; gyrating in field B radiates at harmonics of its relativistic cyclotron
+  frequency. At an electron temperature of 89.72 keV the electrons are mildly relativistic, with a temperature-to-rest-
+  energy ratio &#952; = <strong>0.176</strong>, so the emission is described by the relativistic Maxwell-Juttner
+  distribution. Relativistic mass increase spreads and down-shifts each harmonic and merges the high harmonics into a
+  continuum, which is exactly what makes the naive non-relativistic harmonic sum unreliable and the Maxwell-Juttner
+  treatment necessary. The local, optically-thin cyclotron emissivity summed over harmonics scales as density times
+  field squared times electron temperature. That optically-thin estimate is what yields the unphysical
+  <strong>66,677 MW</strong> when applied to the burner: it counts every emitted photon as lost, ignoring that at low
+  harmonics the plasma reabsorbs essentially all of them.</p>
+<p>Synchrotron transport in the central cell is a reabsorption problem. The optical depth of each harmonic rises with
+  the plasma density and size and falls steeply with harmonic number, so the low harmonics are optically thick and only
+  the high-harmonic tail escapes. Radiation transport through the cell, closed by a wall of power-reflectivity
+  R<sub>wall</sub>, is governed by the one-dimensional transfer equation for the spectral intensity along a ray, with a
+  boundary condition that returns a fraction R<sub>wall</sub> of the incident intensity. In the optically-thick core the
+  source function approaches the Rayleigh-Jeans surface; the net escaping power is the integral of the emission only
+  above the cutoff harmonic n*, where the optical depth falls to order unity, multiplied by the square root of
+  (1 minus R<sub>wall</sub>). That square-root dependence is the diffuse-cavity result: a highly reflecting wall
+  recycles the sub-cutoff photons so that only a small fraction of the would-be loss survives. For the burner central
+  cell the transport calculation returns an effective cutoff n* near <strong>10.4</strong>: the plasma is optically
+  thick to the first ten or so cyclotron harmonics and transmits only what lies above.</p>
+<p>The escaping-power integral admits several closures that differ in how they truncate the harmonic sum and treat the
+  wall, and it is precisely this model choice, not the underlying physics, that produces the design-critical spread.
+  The <strong>optically-thin</strong> estimate (66,677 MW) is physically inadmissible here, because the plasma is thick
+  to a cutoff near 10.4; it is retained only as an unshielded upper bound. The <strong>Trubnikov universal</strong>
+  closure, a closed-form fit to the reabsorbed slab-plus-wall loss, gives <strong>918.59 MW</strong>. The
+  <strong>AFJ reflective-cavity transport</strong> closure, the relativistic Maxwell-Juttner harmonic-resolved
+  calculation adopted here (after Albajar, Johner and Granata), gives <strong>1803.04 MW</strong> and is taken by the
+  power balance while its validity range is satisfied. The extremes span a factor of 37 between the optically-thin and
+  reabsorbed estimates and a factor of 2 between the two admissible transport models. The balance conservatively takes
+  the larger AFJ value while it remains in range. Because the cutoff grows as the one-third power of central-cell size,
+  the escaping synchrotron fraction decreases as size to the minus one-third, modified by a finite-mirror factor
+  appropriate to an open central cell; this is the analytic origin of the burner favourable size scaling. The
+  semi-analytic reabsorbed-loss scaling contains a universal dimensionless coefficient &#923;* = <strong>24.74579</strong>,
+  which the transport solver reproduces against its closed-form derivation to a relative error of 2.6e-15, machine
+  precision, a byte-level verification anchor for the calculation.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the solve_mirror evaluator and the GPU-HPC campaign</h2>
+<p>Every number in this paper is produced by the Kronos toolkit mirror power-balance routine solve_mirror and its
+  companion kinetic codes, run on a GPU high-performance-computing campaign; no hardware model or vendor is named, and
+  no economic quantity enters the computation. The workhorse couples the Bosch-Hale reactivity table, the relativistic
+  bremsstrahlung term with the Xie cross-check, and a three-model electron-cyclotron radiation-transport module
+  (optically thin, Trubnikov, AFJ). The electron-cyclotron transport is carried by a CYTRAN-class harmonic-resolved
+  algorithm evaluating the reflective-cavity integral over the Maxwell-Juttner distribution, with the harmonic sum
+  truncated where the residual emission falls below a relative tolerance of 1e-6, the absorption coefficient and
+  emissivity integrated over propagation angle on a 64-node Gauss-Legendre quadrature and over the momentum distribution
+  on 128 nodes, and the modified Bessel normalisation evaluated to double precision.</p>
+<p>The operating point is defined by the maximum-Q<sub>E</sub> condition. The code performs a one-dimensional
+  optimisation of Q<sub>E</sub> against electron temperature: at each trial temperature it evaluates the fusion power and
+  neutron fraction from the reactivity at the ambipolar-consistent density set, the bremsstrahlung with its Xie
+  cross-check, the synchrotron loss from the transport integral in the AFJ closure with the Trubnikov and optically-thin
+  closures evaluated in parallel for the model-form spread, the ion-confining ambipolar potential
+  &#966;<sub>i</sub> = <strong>248.75 keV</strong> that closes the particle balance, and finally the engineering gain.
+  The outer optimisation is a bounded Brent search for a stationary point; it converges to a self-consistent
+  T<sub>e</sub>* = <strong>89.72 keV</strong>. The concavity of the peak is verified by the two flanking evaluations at
+  plus and minus 10 percent, which return Q<sub>E</sub> 1.158 and 0.887, both below the peak 1.318. Grid convergence is
+  established by doubling the angular, momentum and harmonic resolutions in turn; the escaping synchrotron power is
+  stable to better than 0.1 percent under each refinement, so the reported 1803.04 MW is converged at the quoted
+  precision. The four-dimensional design-plane sweep over electron temperature, wall reflectivity, density and
+  normalised size is embarrassingly parallel, each node an independent self-consistent solve, and the universal
+  coefficient 24.74579 is reproduced to 2.6e-15 against its analytic form, confirming that the discretization introduces
+  no bias beyond floating point. Companion velocity-space microstability that bounds the same operating point
+  (the drift-cyclotron-loss-cone and Alfven-ion-cyclotron branches) was computed with particle-in-cell simulation on the
+  same campaign and enters here only as the warm-fill constraint on the density set; the heavier gyrokinetic transport
+  cross-checks run as separate campaigns. No result depends on unpublished or proprietary data.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The radiated-power budget</h2>
+<p>Table 1 collects the frozen burner design-point anchors reproduced by the local solve_mirror evaluator, and Figure 1
+  shows the power budget they define. Of the <strong>4298.5 MW</strong> fusion power, 94.6 percent
+  (<strong>4064.55 MW</strong>) emerges as charged particles, but <strong>2546.14 MW</strong>, more than half of the
+  fusion power, is radiated, of which the electron-cyclotron term (<strong>1803.04 MW</strong>) is more than twice the
+  bremsstrahlung (<strong>743.10 MW</strong>). Radiation, and specifically synchrotron radiation, is the dominant
+  charged-power loss channel: it is what the direct-energy converter does not see, and therefore what sets the
+  achievable gain.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Frozen burner design-point anchors reproduced by the local solve_mirror evaluator in maximum-Q<sub>E</sub>
+  mode (KX-L1-A3-BU). The burner plug magnet (26.49 T) is a distinct device from the breeder centrepost (16.84 T).</caption>
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th></tr></thead>
+<tbody>
+  <tr><td>engineering gain</td><td>Q<sub>E</sub></td><td><b>1.318</b></td></tr>
+  <tr><td>fusion power</td><td>P<sub>fus</sub></td><td>4298.5 MW</td></tr>
+  <tr><td>neutron power</td><td>P<sub>n</sub></td><td>233.95 MW</td></tr>
+  <tr><td>neutron fraction</td><td>f<sub>n</sub></td><td><b>5.44%</b></td></tr>
+  <tr><td>charged-particle power</td><td>(1&#8722;f<sub>n</sub>)P<sub>fus</sub></td><td>4064.55 MW</td></tr>
+  <tr><td>self-consistent electron temperature</td><td>T<sub>e</sub>*</td><td><b>89.72 keV</b></td></tr>
+  <tr><td>ion temperature</td><td>T<sub>i</sub></td><td>90 keV</td></tr>
+  <tr><td>ion-confining potential</td><td>&#966;<sub>i</sub></td><td>248.75 keV</td></tr>
+  <tr><td>critical beta</td><td>&#946;<sub>c</sub></td><td>0.55</td></tr>
+  <tr><td>plasma pressure</td><td>p</td><td>6.621 MPa</td></tr>
+  <tr><td>central-cell volume</td><td>V</td><td>1022.35 m&#179;</td></tr>
+  <tr><td>stored plasma energy</td><td>W<sub>p</sub></td><td>10.15 GJ</td></tr>
+  <tr><td>total radiated power</td><td>P<sub>rad</sub></td><td>2546.14 MW</td></tr>
+  <tr><td>radiated fraction</td><td>f<sub>rad</sub></td><td><b>0.592</b></td></tr>
+  <tr><td>direct-converter efficiency</td><td>&#951;<sub>DEC</sub></td><td>0.49</td></tr>
+</tbody></table></div>
+
+<figure aria-labelledby="rb-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="figradbudget"
+         aria-label="A horizontal bar budget of the burner central cell at the frozen design point. Fusion power is 4298.5 megawatts; of this 4064.55 megawatts is charged-particle power and 233.95 megawatts is neutrons. Of the charged power, the radiated fraction is 0.592: synchrotron 1803.04 megawatts and bremsstrahlung 743.10 megawatts, totalling 2546.14 megawatts radiated, which leaves the balance as the non-radiated charged flow the direct converter recovers. The reabsorbed synchrotron term is more than twice the bremsstrahlung and dominates the radiated budget.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The radiated-power budget: synchrotron dominates</text>
+        <text x="20" y="44" class="lbl">burner central cell at the frozen design point (KX-L1-A3-BU); bars in megawatts, more than half of P_fus is radiated</text>
+        <!-- scale: 1 MW = 0.1448 px over 4298.5 -> ~622px; origin x=150 -->
+        <!-- fusion -->
+        <text x="142" y="78" text-anchor="end" class="lbl" font-size="10">fusion P_fus</text>
+        <rect x="150" y="66" width="622" height="20" rx="3" fill="#12233f"/>
+        <text x="150" y="80" class="val" font-size="10" fill="#fff" dx="6">4298.5 MW</text>
+        <!-- charged + neutron -->
+        <text x="142" y="112" text-anchor="end" class="lbl" font-size="10">charged / neutron</text>
+        <rect x="150" y="100" width="588" height="20" rx="3" fill="#2f6b43"/>
+        <text x="156" y="114" class="val" font-size="9.5" fill="#fff">charged 4064.55 MW</text>
+        <rect x="738" y="100" width="34" height="20" rx="3" fill="#8a6a1e"/>
+        <text y="134" text-anchor="middle" class="lbl" font-size="8" x="727.0">n 233.95</text>
+        <!-- radiated breakdown -->
+        <text x="142" y="160" text-anchor="end" class="lbl" font-size="10">radiated P_rad</text>
+        <rect x="150" y="148" width="261" height="20" rx="3" fill="var(--plasma)"/>
+        <text x="156" y="162" class="val" font-size="9.5" fill="#2a0a1b">synchrotron 1803.04</text>
+        <rect x="411" y="148" width="108" height="20" rx="3" fill="#b87fae"/>
+        <text x="515" y="162" text-anchor="end" class="lbl" font-size="8.5" fill="#2a0a1b">brems 743.10</text>
+        <text x="527" y="162" class="val" font-size="9" fill="#9b2f6e">= 2546.14 MW (f_rad 0.592)</text>
+        <!-- recovered -->
+        <text x="142" y="208" text-anchor="end" class="lbl" font-size="10">to direct converter</text>
+        <rect x="150" y="196" width="220" height="20" rx="3" fill="#4f6f93"/>
+        <text x="156" y="210" class="val" font-size="9.5" fill="#fff">non-radiated charged flow</text>
+        <text x="378" y="210" class="lbl" font-size="8.5">recovered at &#951;_DEC 0.49</text>
+        <!-- scale ticks -->
+        <line x1="150" y1="238" x2="772" y2="238" stroke="#9aa6b6" stroke-width="1"/>
+        <g class="lbl" font-size="8.5" text-anchor="middle" fill="var(--muted)">
+          <text x="150" y="252">0</text><text x="295" y="252">1000</text><text x="440" y="252">2000</text>
+          <text x="585" y="252">3000</text><text x="730" y="252">4000</text>
+        </g>
+        <text x="461" y="272" text-anchor="middle" class="lbl">power (MW)</text>
+        <rect x="150" y="288" width="14" height="10" fill="var(--plasma)"/><text x="170" y="297" class="lbl" font-size="9">synchrotron (reabsorbed, AFJ)</text>
+        <rect x="360" y="288" width="14" height="10" fill="#b87fae"/><text x="380" y="297" class="lbl" font-size="9">bremsstrahlung</text>
+        <rect x="520" y="288" width="14" height="10" fill="#8a6a1e"/><text x="540" y="297" class="lbl" font-size="9">neutrons (5.44%)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="rb-cap"><b>Figure 1. The radiated-power budget.</b> At the frozen design point (KX-L1-A3-BU) more than
+    half the fusion power is radiated (f<sub>rad</sub> <b>0.592</b>), and the reabsorbed electron-cyclotron term
+    (<b>1803.04 MW</b>) dominates the radiated budget, exceeding the bremsstrahlung (<b>743.10 MW</b>) by more than two
+    to one. Only <b>5.44 percent</b> of the fusion power is carried by neutrons. Every bar is a frozen register value.
+    <span class="chart-note">Alt text: stacked horizontal bars in megawatts. Fusion 4298.5 splits into charged 4064.55
+    and neutron 233.95; radiated 2546.14 splits into synchrotron 1803.04 and bremsstrahlung 743.10; the remaining
+    non-radiated charged flow goes to the direct converter at efficiency 0.49.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> The model-form spread: why the transport calculation is not optional</h2>
+<p>Figure 2 and Table 2 show why the transport calculation cannot be skipped. The three closures of the escaping-power
+  integral span two orders of magnitude on identical inputs. The optically-thin estimate, <strong>66,677 MW</strong>,
+  exceeds the fusion power itself and is physically inadmissible for this optically-thick plasma; it survives only as an
+  unshielded upper bound. The Trubnikov universal formula returns <strong>918.59 MW</strong> and the adopted AFJ
+  reflective-cavity transport returns <strong>1803.04 MW</strong>, a factor of two apart. The extremes span a factor of
+  <strong>37</strong>. A design that adopted any single estimate without the transport calculation would be wrong by up
+  to 37 times in its dominant charged-power loss; the balance takes the conservative, larger admissible value. The band
+  collapses to a single, defensible number only once the reabsorption is carried explicitly, harmonic by harmonic, with
+  the wall boundary condition in place.</p>
+
+<figure aria-labelledby="sm-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="figsyncmodels"
+         aria-label="A logarithmic bar chart of the three synchrotron closures on identical inputs, in megawatts. Optically thin is 66,677 megawatts and physically inadmissible, exceeding the fusion power. The Trubnikov universal formula is 918.59 megawatts and the adopted AFJ reflective-cavity transport is 1803.04 megawatts, a factor of two apart. The optically-thin to AFJ ratio is 37. For reference the bremsstrahlung is 743.10 megawatts and the fusion power is 4298.5 megawatts.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The model-form spread in the dominant loss channel</text>
+        <text x="20" y="44" class="lbl">three closures on identical inputs (KX-L1-A3-BU); logarithmic scale, power in MW</text>
+        <!-- log axis: x from 100 to 100000 mapped 150..720 ; log10 100=2 .. 1e5=5 -> span 3 decades over 570px =190/decade -->
+        <!-- gridlines at 100,1000,10000,100000 -->
+        <g class="lbl" font-size="9" text-anchor="middle" fill="var(--muted)">
+          <line x1="150" y1="70" x2="150" y2="240" class="gridline"/><text x="150" y="256">100</text>
+          <line x1="340" y1="70" x2="340" y2="240" class="gridline"/><text x="340" y="256">1,000</text>
+          <line x1="530" y1="70" x2="530" y2="240" class="gridline"/><text x="530" y="256">10,000</text>
+          <line x1="720" y1="70" x2="720" y2="240" class="gridline"/><text x="720" y="256">100,000</text>
+        </g>
+        <!-- bars: x width = 190*(log10(val)-2) -->
+        <!-- Trubnikov 918.59 -> log10=2.963 -> 183px -->
+        <text x="142" y="92" text-anchor="end" class="lbl" font-size="10">Trubnikov</text>
+        <rect x="150" y="80" width="183" height="22" rx="3" fill="#8ba6c8"/>
+        <text x="339" y="96" class="val" font-size="10" fill="#12233f">918.59 MW</text>
+        <!-- AFJ 1803.04 -> log10=3.256 -> 239px -->
+        <text x="142" y="126" text-anchor="end" class="lbl" font-size="10">AFJ (used)</text>
+        <rect x="150" y="114" width="239" height="22" rx="3" fill="var(--plasma)"/>
+        <text x="395" y="130" class="val" font-size="10" fill="#9b2f6e">1803.04 MW</text>
+        <!-- optically thin 66,677 -> log10=4.824 -> 537px -->
+        <text x="142" y="160" text-anchor="end" class="lbl" font-size="10">optically thin</text>
+        <rect x="150" y="148" width="537" height="22" rx="3" fill="#e7ecf4" stroke="#d8b26a"/>
+        <text x="681" y="164" text-anchor="end" class="val" font-size="10" fill="#8a6a1e">66,677 MW</text>
+        <!-- reference: fusion power 4298.5 -> log10=3.633 -> 310px -->
+        <line x1="460" y1="74" x2="460" y2="210" class="limline"/>
+        <text x="460" y="224" text-anchor="middle" class="lbl" font-size="8.5" fill="#8a6a1e">P_fus 4298.5 MW</text>
+        <!-- brems ref 743.10 -> log10=2.871 -> 165px -->
+        <line x1="315" y1="180" x2="315" y2="210" stroke="#b87fae" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <text x="315" y="200" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">brems 743.10</text>
+        <!-- annotation 37x -->
+        <path d="M389 125 H687" stroke="#2f6b43" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="540" y="188" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">optically thin / AFJ &#8776; 37&#215;</text>
+        <text x="20" y="284" class="lbl" font-size="9">The optically-thin bar overshoots even the fusion power; only the reabsorbed transport value is admissible.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="sm-cap"><b>Figure 2. The model-form spread.</b> The three synchrotron closures on identical inputs
+    (KX-L1-A3-BU), on a logarithmic scale. The optically-thin estimate (<b>66,677 MW</b>) overstates the loss by
+    <b>37 times</b> relative to the reabsorbed AFJ transport value (<b>1803.04 MW</b>) and exceeds the fusion power
+    itself; the two admissible transport closures, Trubnikov (<b>918.59 MW</b>) and AFJ, differ by a factor of two. The
+    design adopts the conservative, larger admissible value.
+    <span class="chart-note">Alt text: three horizontal bars on a logarithmic power axis, Trubnikov 918.59, AFJ 1803.04,
+    optically thin 66,677 megawatts, with the fusion power 4298.5 marked as a dashed reference the thin bar
+    overshoots.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> Radiated-power budget and the three synchrotron closures (KX-L1-A3-BU). The AFJ reflective-cavity value
+  is adopted by the power balance; the optically-thin value is an unshielded upper bound, not physical for this wall.</caption>
+<thead><tr><th>Term / model</th><th>Basis</th><th>Power</th></tr></thead>
+<tbody>
+  <tr><td>bremsstrahlung</td><td>relativistic, with Xie cross-check</td><td>743.10 MW</td></tr>
+  <tr><td>&nbsp;&nbsp;Xie cross-check</td><td>independent fit (+2.3%)</td><td>760.21 MW</td></tr>
+  <tr><td>synchrotron, optically thin</td><td>no reabsorption (inadmissible)</td><td><b>66,677 MW</b></td></tr>
+  <tr><td>synchrotron, Trubnikov</td><td>universal reabsorbed formula</td><td>918.59 MW</td></tr>
+  <tr><td>synchrotron, AFJ (used)</td><td>reflective-cavity transport</td><td><b>1803.04 MW</b></td></tr>
+  <tr><td>total radiated P<sub>rad</sub></td><td>bremsstrahlung + synchrotron (AFJ)</td><td><b>2546.14 MW</b></td></tr>
+  <tr><td>radiated fraction f<sub>rad</sub></td><td>P<sub>rad</sub> / P<sub>fus</sub></td><td><b>0.592</b></td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The maximum-Q<sub>E</sub> temperature and its sensitivity</h2>
+<p>Figure 3 is the central result. Substituting the transport loss into the engineering-gain balance and solving the
+  optimisation yields an interior maximum in the electron temperature: Q<sub>E</sub> peaks at
+  T<sub>e</sub>* = <strong>89.72 keV</strong> with Q<sub>E</sub> = <strong>1.318</strong>, and falls on both sides, to
+  <strong>1.158</strong> at minus 10 percent and <strong>0.887</strong> at plus 10 percent (Table 3). The optimum is
+  genuine and interior, not a boundary. Raising the electron temperature diverts charged power into the
+  low-efficiency thermal loop through the steeply rising radiated fraction, which climbs
+  <strong>0.447</strong> to <strong>0.592</strong> to <strong>0.778</strong> across the same window, while the fusion
+  power saturates; lowering the temperature erodes the pressure and confinement the fusion reaction requires. The
+  operating temperature is therefore not a free knob; it is pinned by the radiation balance computed here.</p>
+
+<figure aria-labelledby="mq-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="figmaxqe"
+         aria-label="A curve of engineering gain Q_E against electron temperature, concave with an interior maximum. Three frozen markers: at 80.75 kilo-electron-volts Q_E is 1.158, at the self-consistent 89.72 kilo-electron-volts Q_E peaks at 1.318, and at 98.69 kilo-electron-volts Q_E falls to 0.887, below engineering breakeven of one. The peak lies above the Q_E equals one line; the plus 10 percent flank dips below it. The radiated fraction climbs from 0.447 through 0.592 to 0.778 across the same window.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The maximum-Q_E temperature is pinned by the radiation balance</text>
+        <text x="20" y="44" class="lbl">engineering gain Q_E against electron temperature (KX-L1-A3-BU); markers are frozen anchors, curve is the 0-D guide</text>
+        <!-- axes: x Te 76..102 keV mapped 110..710 ; y Q_E 0.80..1.40 mapped 300..70 -->
+        <!-- y gridlines -->
+        <g class="lbl" font-size="9" text-anchor="end" fill="var(--muted)">
+          <line x1="110" y1="300" x2="710" y2="300" class="gridline"/><text x="104" y="304">0.80</text>
+          <line x1="110" y1="261" x2="710" y2="261" class="gridline"/><text x="104" y="265">0.90</text>
+          <line x1="110" y1="222" x2="710" y2="222" class="gridline"/><text x="104" y="226">1.00</text>
+          <line x1="110" y1="183" x2="710" y2="183" class="gridline"/><text x="104" y="187">1.10</text>
+          <line x1="110" y1="144" x2="710" y2="144" class="gridline"/><text x="104" y="148">1.20</text>
+          <line x1="110" y1="105" x2="710" y2="105" class="gridline"/><text x="104" y="109">1.30</text>
+          <line x1="110" y1="70" x2="710" y2="70" class="gridline"/><text x="104" y="74">1.40</text>
+        </g>
+        <!-- breakeven line Q_E=1 at y=222 -->
+        <line x1="110" y1="222" x2="710" y2="222" stroke="var(--plasma)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="700" y="216" text-anchor="end" class="lbl" font-size="8.5" fill="#9b2f6e">Q_E = 1 engineering breakeven</text>
+        <!-- x ticks: Te 80.75 -> x=219.6 ; 89.72 -> x=426.6 ; 98.69 -> x=633.7  (scale: (Te-76)/26*600+110) -->
+        <g class="lbl" font-size="9" text-anchor="middle" fill="var(--muted)">
+          <text x="110" y="318">76</text><text x="225" y="318">81</text><text x="340" y="318">86</text>
+          <text x="441" y="318">90</text><text x="548" y="318">95</text><text x="663" y="318">100</text>
+        </g>
+        <text x="410" y="334" text-anchor="middle" class="lbl">central-cell electron temperature T_e (keV)</text>
+        <text x="30" y="185" text-anchor="middle" class="lbl" transform="rotate(-90 30 185)">engineering gain Q_E</text>
+        <!-- concave guide curve through the 3 anchors (approx parabola) -->
+        <path d="M150 196 Q290 70 426 105 Q560 140 690 300" fill="none" stroke="#1e3a6a" stroke-width="2"/>
+        <!-- markers -->
+        <!-- 80.75 -> x=219.6 , Q_E 1.158 -> y=160.6 -->
+        <circle cx="220" cy="161" r="6" fill="#8ba6c8" stroke="#12233f" stroke-width="1.2"/>
+        <text x="220" y="150" text-anchor="middle" class="val" font-size="9.5" fill="#12233f">1.158</text>
+        <text x="220" y="139" text-anchor="middle" class="lbl" font-size="8">80.75 keV</text>
+        <!-- 89.72 -> x=426.6 , Q_E 1.318 -> y=97.8 -->
+        <circle cx="427" cy="98" r="7.5" fill="#2f7a44" stroke="#1c4a2b" stroke-width="1.3"/>
+        <text x="427" y="88" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">Q_E 1.318</text>
+        <text x="427" y="77" text-anchor="middle" class="lbl" font-size="8.5" fill="#2f6b43">T_e* 89.72 keV (design)</text>
+        <!-- 98.69 -> x=633.7 , Q_E 0.887 -> y=266 -->
+        <circle cx="634" cy="266" r="6" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1.2"/>
+        <text x="634" y="256" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">0.887</text>
+        <text x="634" y="283" text-anchor="middle" class="lbl" font-size="8">98.69 keV (+10%)</text>
+        <!-- frad annotations -->
+        <text x="220" y="196" text-anchor="middle" class="lbl" font-size="7.5">f_rad 0.447</text>
+        <text x="427" y="120" text-anchor="middle" class="lbl" font-size="7.5" fill="#2f6b43">f_rad 0.592</text>
+        <text x="634" y="248" text-anchor="middle" class="lbl" font-size="7.5" fill="#9b2f6e">f_rad 0.778</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="mq-cap"><b>Figure 3. The maximum-Q<sub>E</sub> temperature.</b> Engineering gain against electron
+    temperature (KX-L1-A3-BU); the markers are the three frozen anchors and the curve is the 0-D balance guide through
+    them. Q<sub>E</sub> is concave with an interior maximum at T<sub>e</sub>* = <b>89.72 keV</b> (Q<sub>E</sub>
+    <b>1.318</b>), above engineering breakeven; the plus 10 percent flank (<b>0.887</b>) falls below unity as the
+    radiated fraction climbs to <b>0.778</b>. The operating temperature is pinned, not chosen.
+    <span class="chart-note">Alt text: a concave Q_E versus electron-temperature curve peaking at 89.72 keV with Q_E
+    1.318, flanked by 1.158 at 80.75 keV and 0.887 at 98.69 keV, with a dashed Q_E equals one breakeven line the hot
+    flank dips below.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 3.</b> Electron-temperature sensitivity about the maximum-Q<sub>E</sub> point (KX-L1-A3-BU). Both flanks lie
+  below the peak, verifying the interior maximum.</caption>
+<thead><tr><th>&nbsp;</th><th>T<sub>e</sub>* &#8722;10%</th><th>T<sub>e</sub>* (design)</th><th>T<sub>e</sub>* +10%</th></tr></thead>
+<tbody>
+  <tr><td>electron temperature (keV)</td><td>80.75</td><td><b>89.72</b></td><td>98.69</td></tr>
+  <tr><td>engineering gain Q<sub>E</sub></td><td>1.158</td><td><b>1.318</b></td><td>0.887</td></tr>
+  <tr><td>radiated fraction f<sub>rad</sub></td><td>0.447</td><td><b>0.592</b></td><td>0.778</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Optical depth, the harmonic cutoff, and the size scaling</h2>
+<p>Figure 4 shows the harmonic optical depth that underlies the whole calculation. The plasma is optically thick, with
+  optical depth above unity, to the first ten or so cyclotron harmonics, and transmits only those above the effective
+  cutoff <strong>n* near 10.4</strong>, where the optical depth falls to order unity. This is the quantitative statement
+  that the optically-thin emissivity is almost entirely reabsorbed: the escaping power is the integral over the thin,
+  high-harmonic tail only, which is why the transport value is 37 times below the optically-thin one. Because the cutoff
+  grows as the one-third power of central-cell transverse size, the synchrotron loss fraction falls approximately as
+  size to the minus one-third, modified by a finite-mirror factor appropriate to an open central cell of finite length.
+  The one-third power is weak but favourable: a longer central cell amortises the radiation burden, so the burner net
+  electric output improves with device length, which is the analytic origin of the length optimisation carried in the
+  companion recirculation-resolved closure.</p>
+
+<figure aria-labelledby="od-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="figoptdepth"
+         aria-label="A curve of harmonic optical depth against cyclotron harmonic number on a logarithmic vertical axis. The optical depth starts far above one at the low harmonics, falling steeply with harmonic number and crossing the optical-depth-equals-one line at the effective cutoff near harmonic 10.4. Harmonics below the cutoff are optically thick and reabsorbed, shaded; only harmonics above the cutoff escape as the net loss.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Optical depth and the reabsorption cutoff n* &#8776; 10.4</text>
+        <text x="20" y="44" class="lbl">harmonic optical depth against cyclotron harmonic number (KX-L1-A3-BU); vertical axis logarithmic</text>
+        <!-- axes: x harmonic 0..20 mapped 110..710 (30px per harmonic) ; y log tau 1e-2..1e4 mapped 280..70 -->
+        <g class="lbl" font-size="9" text-anchor="end" fill="var(--muted)">
+          <line x1="110" y1="280" x2="710" y2="280" class="gridline"/><text x="104" y="284">0.01</text>
+          <line x1="110" y1="245" x2="710" y2="245" class="gridline"/><text x="104" y="249">0.1</text>
+          <line x1="110" y1="210" x2="710" y2="210" stroke="#9aa6b6" stroke-width="1.3"/><text x="104" y="214">1</text>
+          <line x1="110" y1="175" x2="710" y2="175" class="gridline"/><text x="104" y="179">10</text>
+          <line x1="110" y1="140" x2="710" y2="140" class="gridline"/><text x="104" y="144">100</text>
+          <line x1="110" y1="105" x2="710" y2="105" class="gridline"/><text x="104" y="109">1e3</text>
+          <line x1="110" y1="70" x2="710" y2="70" class="gridline"/><text x="104" y="74">1e4</text>
+        </g>
+        <!-- shaded thick region below cutoff: harmonics 1..10.4 -> x 140..422 -->
+        <rect x="110" y="70" width="312" height="210" fill="#eef3ec" opacity="0.6"/>
+        <text x="250" y="92" text-anchor="middle" class="lbl" font-size="9" fill="#2f6b43" font-weight="700">optically thick &#8594; reabsorbed</text>
+        <!-- tau curve: steep decay crossing tau=1 at harmonic 10.4 (x=422,y=210) -->
+        <path d="M140 84 C 230 150, 330 192, 422 210 C 520 229, 620 251, 700 268" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <!-- cutoff marker -->
+        <line x1="422" y1="70" x2="422" y2="300" class="limline"/>
+        <circle cx="422" cy="210" r="5.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1.2"/>
+        <text x="430" y="200" class="val" font-size="10" fill="#9b2f6e">n* &#8776; 10.4</text>
+        <text x="560" y="150" text-anchor="middle" class="lbl" font-size="9" fill="#8a6a1e">n &gt; n*: thin tail escapes</text>
+        <!-- x axis -->
+        <g class="lbl" font-size="9" text-anchor="middle" fill="var(--muted)">
+          <text x="110" y="298">0</text><text x="260" y="298">5</text><text x="410" y="298">10</text>
+          <text x="560" y="298">15</text><text x="710" y="298">20</text>
+        </g>
+        <text x="410" y="314" text-anchor="middle" class="lbl">cyclotron harmonic number n</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="od-cap"><b>Figure 4. Optical depth and the harmonic cutoff.</b> The harmonic optical depth (KX-L1-A3-BU)
+    starts far above unity at the low harmonics and falls steeply with harmonic number, crossing optical depth one at the
+    effective cutoff <b>n* near 10.4</b>. Harmonics below the cutoff are optically thick and reabsorbed (shaded); only
+    the thin tail above n* escapes, which is why the reabsorbed loss is 37 times below the optically-thin estimate.
+    <span class="chart-note">Alt text: a steeply falling optical-depth curve on a logarithmic axis crossing the
+    optical-depth-one line at harmonic 10.4, with the sub-cutoff region shaded as optically thick and reabsorbed.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s9"><span class="n">9</span> The wall-reflectivity gate, breeder versus burner, and conclusion</h2>
+<p>Figure 5 makes the one hard requirement explicit. Because the escaping synchrotron power scales as the square root of
+  (1 minus the wall reflectivity), the loss, and therefore whether the machine closes, depends sensitively on the
+  first-wall reflectivity. The design wall gives the adopted AFJ value of 1803 MW, and a reflectivity of
+  <strong>0.90</strong> returns <strong>1904 MW</strong>; but as the reflectivity falls, the reabsorbed loss rises
+  steeply, and net-breakeven closure requires <strong>R<sub>wall</sub> above about 0.83</strong> (register serial
+  AG-DR-01). Below this floor the synchrotron loss overwhelms the direct-conversion stream and Q<sub>E</sub> drops below
+  unity. The reflective first wall therefore does double duty, as the plasma-facing surface and as the synchrotron
+  mirror, and this reflectivity floor is the load-bearing engineering constraint the physics imposes on the wall: it
+  must be engineered as a high-reflectivity synchrotron mirror and must stay reflective under the erosion, redeposition
+  and neutron damage of service, or the dominant loss channel grows and the closure is lost.</p>
+
+<figure aria-labelledby="rw-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="figreflectivity"
+         aria-label="A rising curve of reabsorbed synchrotron loss in megawatts against first-wall reflectivity, scaling as the square root of one minus the reflectivity. At reflectivity 0.90 the loss is 1904 megawatts and at the design value it is 1803 megawatts; as reflectivity falls the loss climbs steeply. A pink net-breakeven floor marks reflectivity about 0.83, below which the synchrotron loss overwhelms the direct-conversion stream and engineering gain drops below one.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The wall-reflectivity gate: R_wall &#8805; 0.83 for closure</text>
+        <text x="20" y="44" class="lbl">reabsorbed synchrotron loss against first-wall reflectivity (AG-DR-01); loss scales as &#8730;(1 &#8722; R_wall)</text>
+        <!-- axes: x R_wall 0.70..0.95 mapped 120..700 ; y loss 1500..3200 MW mapped 280..70 -->
+        <g class="lbl" font-size="9" text-anchor="end" fill="var(--muted)">
+          <line x1="120" y1="280" x2="700" y2="280" class="gridline"/><text x="114" y="284">1500</text>
+          <line x1="120" y1="227" x2="700" y2="227" class="gridline"/><text x="114" y="231">2000</text>
+          <line x1="120" y1="174" x2="700" y2="174" class="gridline"/><text x="114" y="178">2500</text>
+          <line x1="120" y1="121" x2="700" y2="121" class="gridline"/><text x="114" y="125">3000</text>
+        </g>
+        <!-- x ticks R 0.70..0.95 -->
+        <g class="lbl" font-size="9" text-anchor="middle" fill="var(--muted)">
+          <text x="120" y="298">0.70</text><text x="236" y="298">0.75</text><text x="352" y="298">0.80</text>
+          <text x="468" y="298">0.85</text><text x="584" y="298">0.90</text><text x="700" y="298">0.95</text>
+        </g>
+        <text x="410" y="314" text-anchor="middle" class="lbl">first-wall power reflectivity R_wall</text>
+        <text x="30" y="180" text-anchor="middle" class="lbl" transform="rotate(-90 30 180)">reabsorbed synchrotron loss (MW)</text>
+        <!-- breakeven floor at R=0.83 -> x=306.4 -->
+        <rect x="120" y="70" width="186" height="210" class="bandpink" opacity="0.5"/>
+        <line x1="306" y1="70" x2="306" y2="300" stroke="var(--plasma)" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <text x="300" y="86" text-anchor="end" class="val" font-size="9.5" fill="#9b2f6e">floor R_wall &#8776; 0.83</text>
+        <text x="213" y="104" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">Q_E &lt; 1 below the floor</text>
+        <!-- loss curve: rises steeply as R falls. points: R0.95 ~1740(y=255), 0.90 1904(y=238), 0.85 2090(y=218), 0.83 2200(y=207 floor), 0.80 2420(y=184), 0.75 2820(y=142), 0.70 3250(y=116) -->
+        <path d="M700 255 C 620 246, 584 238, 468 218 C 400 206, 352 196, 306 189 C 236 176, 180 150, 120 112" fill="none" stroke="#1e3a6a" stroke-width="2.3"/>
+        <!-- design & 0.90 markers -->
+        <circle cx="584" cy="238" r="5.5" fill="#2f7a44" stroke="#1c4a2b" stroke-width="1.2"/>
+        <text x="584" y="228" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">1904 MW</text>
+        <text x="584" y="256" text-anchor="middle" class="lbl" font-size="8">R_wall 0.90</text>
+        <text x="660" y="248" text-anchor="middle" class="lbl" font-size="8" fill="var(--muted)">design wall &#8776; 1803 MW</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="rw-cap"><b>Figure 5. The wall-reflectivity gate.</b> Reabsorbed synchrotron loss against first-wall
+    reflectivity (AG-DR-01); the loss scales as the square root of (1 minus R<sub>wall</sub>). The design wall gives
+    about <b>1803 MW</b> and a reflectivity of <b>0.90</b> returns <b>1904 MW</b>, but net-breakeven closure requires
+    <b>R<sub>wall</sub> above about 0.83</b> (pink floor); below it the synchrotron loss overwhelms the
+    direct-conversion stream and Q<sub>E</sub> drops below unity.
+    <span class="chart-note">Alt text: a loss-versus-reflectivity curve rising steeply as reflectivity falls, with the
+    design point near 1803 megawatts, the 0.90 point at 1904 megawatts, and a shaded floor at reflectivity 0.83 below
+    which gain drops under one.</span></figcaption>
+</figure>
+
+<p>Figure 6 closes the loop with the contrast that opened the paper. In the compact spherical-tokamak breeder, at
+  deuterium-tritium-like electron temperatures, synchrotron loss is <strong>1.8 percent</strong> of fusion power and
+  bremsstrahlung <strong>3.7 percent</strong>, a small correction (KX-L1-A3). In the D–³He burner the synchrotron
+  fraction jumps by more than twenty times, to <strong>42 percent</strong> of fusion power (KX-L1-A3-BU). The
+  field-squared-times-temperature scaling of cyclotron emission, acting on a high-field, high-temperature advanced-fuel
+  plasma, is what makes the mirror radiation-dominated and the tokamak not, and is why the operating point of the
+  burner, but not of the breeder, must be set by a synchrotron transport calculation. The breeder centrepost at 16.84 T
+  and the burner plug coil at 26.49 T are kept throughout as the distinct magnets they are.</p>
+
+<figure aria-labelledby="bb-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 290" role="img" id="figbreederburner"
+         aria-label="A grouped bar chart comparing the breeder and the burner by their synchrotron and bremsstrahlung fractions of fusion power, on a logarithmic vertical axis. The breeder synchrotron fraction is 1.8 percent and bremsstrahlung 3.7 percent. The burner synchrotron fraction is 42 percent and its bremsstrahlung about 17 percent. The burner synchrotron fraction jumps by more than twenty times above the breeder, the signature of radiation domination.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Why the mirror is radiation-dominated and the tokamak is not</text>
+        <text x="20" y="44" class="lbl">synchrotron and bremsstrahlung as a fraction of fusion power (KX-L1-A3 and KX-L1-A3-BU); logarithmic axis</text>
+        <!-- y log 0.1%..100% mapped 240..70 ; decades: 0.1,1,10,100 -->
+        <g class="lbl" font-size="9" text-anchor="end" fill="var(--muted)">
+          <line x1="150" y1="240" x2="710" y2="240" class="gridline"/><text x="144" y="244">0.1%</text>
+          <line x1="150" y1="183" x2="710" y2="183" class="gridline"/><text x="144" y="187">1%</text>
+          <line x1="150" y1="126" x2="710" y2="126" class="gridline"/><text x="144" y="130">10%</text>
+          <line x1="150" y1="70" x2="710" y2="70" class="gridline"/><text x="144" y="74">100%</text>
+        </g>
+        <!-- breeder group centred x~290 ; burner group centred x~560 -->
+        <!-- log map: y = 240 - 57*(log10(pct)-(-1)) ; pct in percent -->
+        <!-- breeder sync 1.8% -> y=240-57*(0.2553+1)=240-71.6=168.4 -->
+        <rect x="250" y="168" width="36" height="72" rx="3" fill="var(--plasma)"/>
+        <text x="268" y="162" text-anchor="middle" class="val" font-size="9" fill="#9b2f6e">1.8%</text>
+        <!-- breeder brems 3.7% -> y=240-57*(0.568+1)=240-89.4=150.6 -->
+        <rect x="292" y="151" width="36" height="89" rx="3" fill="#b87fae"/>
+        <text x="310" y="145" text-anchor="middle" class="lbl" font-size="9">3.7%</text>
+        <text x="289" y="258" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">BREEDER (Hyperion)</text>
+        <text x="289" y="272" text-anchor="middle" class="lbl" font-size="8">D–T-like, T_e 10 to 20 keV · radiation a 2% correction</text>
+        <!-- burner sync 42% -> y=240-57*(1.623+1)=240-149.5=90.5 -->
+        <rect x="520" y="90" width="36" height="150" rx="3" fill="var(--plasma)"/>
+        <text x="538" y="84" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">42%</text>
+        <!-- burner brems ~17% -> y=240-57*(1.230+1)=240-127.1=112.9 -->
+        <rect x="562" y="113" width="36" height="127" rx="3" fill="#b87fae"/>
+        <text x="580" y="107" text-anchor="middle" class="lbl" font-size="9">~17%</text>
+        <text x="559" y="258" text-anchor="middle" class="val" font-size="10" fill="#9b2f6e">BURNER (Aegis)</text>
+        <text x="559" y="272" text-anchor="middle" class="lbl" font-size="8">D–³He, T_e &#8776; 90 keV · synchrotron dominant</text>
+        <!-- jump annotation -->
+        <path d="M286 168 Q400 120 520 95" fill="none" stroke="#2f6b43" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="405" y="120" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">&gt; 20&#215; jump</text>
+        <!-- legend -->
+        <rect x="150" y="70" width="12" height="9" fill="var(--plasma)"/><text x="167" y="78" class="lbl" font-size="9">synchrotron</text>
+        <rect x="260" y="70" width="12" height="9" fill="#b87fae"/><text x="277" y="78" class="lbl" font-size="9">bremsstrahlung</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="bb-cap"><b>Figure 6. Breeder versus burner.</b> Synchrotron and bremsstrahlung fractions of fusion
+    power for the breeder (KX-L1-A3) and the burner (KX-L1-A3-BU), on a logarithmic scale. The synchrotron fraction
+    jumps by more than twenty times, from <b>1.8 percent</b> in the breeder to <b>42 percent</b> in the burner: the
+    signature of radiation domination, set by the field-squared-times-temperature scaling of cyclotron emission on a
+    high-field, high-temperature plasma.
+    <span class="chart-note">Alt text: grouped bars on a logarithmic axis, breeder synchrotron 1.8 percent and
+    bremsstrahlung 3.7 percent against burner synchrotron 42 percent and bremsstrahlung about 17 percent, with a dashed
+    arc marking the more-than-twentyfold jump.</span></figcaption>
+</figure>
+
+<p>The conclusion is the operating point itself. The D–³He tandem-mirror burner is radiation-dominated, and its
+  operating point cannot be placed without a first-principles electron-cyclotron radiation-transport calculation.
+  Solving the coupled emission and absorption problem for the central cell, the reabsorbed synchrotron loss is
+  <strong>1803.04 MW</strong> by relativistic Maxwell-Juttner reflective-cavity transport, against a total radiated
+  scale of <strong>2546.14 MW</strong> (f<sub>rad</sub> 0.592), collapsing a 37-times model-form band between the
+  optically-thin and reabsorbed extremes. The plasma is optically thick to an effective cutoff <strong>n* near
+  10.4</strong>, the cutoff grows as size to the one-third power so the loss fraction falls as size to the minus
+  one-third, and the universal reabsorption coefficient <strong>24.74579</strong> is reproduced to 2.6e-15. Substituting
+  the transport loss into the engineering-gain balance produces an interior maximum: Q<sub>E</sub> peaks at a
+  self-consistent <strong>89.72 keV</strong> with Q<sub>E</sub> <strong>1.318</strong>, falling to 1.158 and 0.887 under
+  plus and minus 10 percent excursions. The one hard requirement the analysis exposes is a first-wall synchrotron-mirror
+  reflectivity <strong>above about 0.83</strong>. This transport calculation pins the maximum-Q<sub>E</sub> temperature,
+  underlies the burner favourable size scaling, and fixes the radiation term in the burner power balance, with the
+  breeder centrepost and the burner plug kept as the distinct magnets they are.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-060-rf-alpha-channeling/rf-alpha-channeling-in-a-d-3he-tandem-mirror-burner-raising-the.html">RF Alpha-Channeling in a D–³He Tandem-Mirror Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546871" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-056-qualifying-reduced-activation-ferritic-martensitic-stee/qualifying-reduced-activation-ferritic-martensitic-steel-for-a.html">Qualifying Reduced-Activation Ferritic-Martensitic Steel for a Compact Spheric…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546867" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-055-a-tantalum-and-rhenium-free-low-activation-alloy-family/a-tantalum-and-rhenium-free-low-activation-alloy-family.html">A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First Wall, Diver…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546866" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-054-a-radiation-tolerant-refractory-high-entropy-alloy-for-/a-radiation-tolerant-refractory-high-entropy-alloy-for-fusion.html">A Radiation-Tolerant Refractory High-Entropy Alloy for Fusion Plasma-Facing Co…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546865" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the synchrotron radiation transport calculation at the centre, linking to the de-risking register, the Aegis forward-base burner, the direct energy conversion study, the advanced-fuel scorecard, the tandem-mirror design-space mapping, and the recirculation-resolved Q_E closure.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f7efdb" stroke="#e6d4a6"/><text x="180" y="14" class="lbl">Aegis</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="40" y="76" class="lbl">design space</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="76" class="lbl">DEC</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="268" y="216" class="lbl">recirc Q_E</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">synchrotron</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the burner operating point:</b> this paper computes the synchrotron loss that pins the
+  burner electron temperature and fixes the radiation term in the power balance. Its gate serials resolve in the
+  register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the housing whose operating point it fixes is the Aegis burner; the converter that
+  recovers the non-radiated charged flow it defines is the direct-energy-conversion study; the fuel trade it
+  sits inside is the advanced-fuel scorecard; the 0-D design-space balance it feeds is <a href="../KFE-059-tandem-mirror-design-space-mapping-for-a-d-he-burner-0-/tandem-mirror-design-space-mapping-for-a-d-3he-burner-0-d-power.html"><i>Tandem-Mirror Design-Space Mapping</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546870" title="DOI">DOI</a>; the warm-fill
+  microstability constraint on the density set is <a href="../KFE-061-dclc-loss-cone-microstability/velocity-space-microstability-at-the-dclc-knee-warm-fill.html"><i>Velocity-Space Microstability at the DCLC Knee</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546872" title="DOI">DOI</a>; the recirculation-resolved closure that identifies the same
+  operating point as synchrotron-limited and carries the length optimisation is <a href="../KFE-068-recirculation-resolved-q-e-closure-in-a-d-he-tandem-mir/recirculation-resolved-q-e-closure-in-a-d-3he-tandem-mirror.html"><i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546884" title="DOI">DOI</a>; and the cross-machine
+  uncertainty analysis this radiation term enters is <a href="../KFE-095-global-sensitivity-and-uncertainty-quantification-acros/global-sensitivity-and-uncertainty-quantification-across-the.html"><i>Global Sensitivity and Uncertainty Quantification</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546932" title="DOI">DOI</a>.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A3-BU · burner radiation transport</span>
+  <span class="gatechip">KX-L1-A3 · breeder radiation correction</span>
+  <span class="gatechip">AG-DR-01 · wall-reflectivity floor</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The reference power balance and the maximum-Q<sub>E</sub> solve come from the Kronos toolkit mirror evaluator
+    (solve_mirror), which couples Maxwellian reactivities from the Bosch-Hale parametrisation by adaptive
+    Gauss-Legendre quadrature, a relativistic bremsstrahlung term with an independent Xie cross-check, and a three-model
+    electron-cyclotron radiation-transport module (optically thin, Trubnikov, and the adopted AFJ reflective-cavity
+    transport). The electron-cyclotron transport is carried by a CYTRAN-class harmonic-resolved algorithm evaluating the
+    reflective-cavity integral over the relativistic Maxwell-Juttner distribution on a 64-node angular and 128-node
+    momentum quadrature, with the universal reabsorption coefficient reproduced to machine precision as the internal
+    verification anchor. Companion particle-in-cell microstability (the drift-cyclotron-loss-cone and
+    Alfven-ion-cyclotron branches) sets the warm-fill constraint on the density set without entering the radiation
+    integral. The heavy sweeps and kinetic solves ran on a GPU high-performance-computing campaign; no hardware model or
+    vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">mirror evaluator (solve_mirror)</span>
+    <span class="codechip">CYTRAN-class EC transport (AFJ)</span>
+    <span class="codechip">Maxwell-Juttner harmonic quadrature</span>
+    <span class="codechip">Bosch-Hale reactivities</span>
+    <span class="codechip">WarpX-class PIC (DCLC / AIC)</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546873">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546873">10.5281/zenodo.24546873</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-062_package/</code>: the frozen public anchors, the radiated-power budget, the three synchrotron
+    closures, the maximum-Q<sub>E</sub> sensitivity, the optical-depth and size-scaling curves, the wall-reflectivity
+    gate and the breeder-burner contrast as data, the figure scripts, a reproduce notebook, and full provenance,
+    manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen reference anchors, each carrying its gate serial,
+    verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX) mirror evaluator
+    solve_mirror in maximum-Q<sub>E</sub> mode (reference Q<sub>E</sub> 1.318, P<sub>fus</sub> 4298.5 MW, self-consistent
+    T<sub>e</sub>* 89.72 keV, &#966;<sub>i</sub> 248.75 keV), Bosch-Hale reactivities by adaptive Gauss-Legendre
+    quadrature, a relativistic bremsstrahlung term with the Xie cross-check (743.10 MW, +2.3% to 760.21 MW), a
+    CYTRAN-class harmonic-resolved electron-cyclotron transport module evaluating the reflective-cavity integral over a
+    relativistic Maxwell-Juttner distribution in three closures (optically thin 66,677 MW, Trubnikov 918.59 MW, adopted
+    AFJ 1803.04 MW), and a particle-in-cell code for the DCLC and AIC warm-fill constraint. The universal reabsorption
+    coefficient 24.74579 is reproduced to 2.6e-15 against its closed form, and the escaping synchrotron power is
+    converged to better than 0.1 percent under resolution doubling. The heavy sweeps and kinetic solves ran on a GPU
+    high-performance-computing campaign, with no hardware model or vendor named and no economic quantity anywhere in the
+    campaign. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-062_package/KFE-062_PROVENANCE.md</code> and <code>KFE-062_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546873">10.5281/zenodo.24546873</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_55_2026,
+  author    = {Ford, P. I.},
+  title     = {{Synchrotron Radiation Transport in a D--3He Tandem-Mirror
+               Burner: Pinning the Electron Temperature at the
+               Maximum-QE Operating Point}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546873},
+  url       = {https://doi.org/10.5281/zenodo.24546873},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Synchrotron Radiation Transport in a D-3He Tandem-Mirror Burner:
+      Pinning the Electron Temperature at the Maximum-QE Operating Point
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546873
+UR  - https://doi.org/10.5281/zenodo.24546873
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Synchrotron Radiation Transport in a D-3He Tandem-Mirror Burner:
+  Pinning the Electron Temperature at the Maximum-QE Operating Point"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546873"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>The Aegis Forward-Base Burner: Q_E Closure, Plug Requirement, and Mirror Confinement in an Islanded Low-Neutron D–3He Tandem Mirror.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24899190">10.5281/zenodo.24899190</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct Energy Conversion for a D–3He Tandem-Mirror Burner: Recovering Charged-Particle Power Directly Without a Thermal Cycle.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546749">10.5281/zenodo.24546749</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>An Advanced-Fuel Scorecard for D-T, D-D, D-3He and p-11B: Reactivity, Neutron Fraction and Direct-Conversion Trades Behind the Breeder and Burner Fuel Choices.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546753">10.5281/zenodo.24546753</a>.</li>
+  <li>P. I. Ford. <i>Tandem-Mirror Design-Space Mapping for a D–³He Burner: 0-D Power Balance Benchmarked against WHAM and the Pastukhov-Plug Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546870">10.5281/zenodo.24546870</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Velocity-Space Microstability at the DCLC Knee: Warm-Fill Requirements and Residual AIC Activity in a D–³He Tandem-Mirror Burner.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546872">10.5281/zenodo.24546872</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Recirculation-Resolved Q_E Closure in a D–³He Tandem-Mirror Burner: The Synchrotron-Limited Operating Point and the Carried-Open Plug Gate.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546884">10.5281/zenodo.24546884</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Global Sensitivity and Uncertainty Quantification across the Breeder and Burner Design Planes: A 40,000-Sample Monte-Carlo Ranking of the Frozen Anchors.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546932">10.5281/zenodo.24546932</a>.</li>
+  <li>T. H. Rider. Fundamental limitations on plasma fusion systems not in thermodynamic equilibrium. <i>Phys. Plasmas</i> <b>4</b> 1039 (1997). DOI <a href="https://doi.org/10.1063/1.872556">10.1063/1.872556</a>.</li>
+  <li>B. A. Trubnikov. Universal coefficients for synchrotron emission from plasma configurations. In <i>Reviews of Plasma Physics</i>, Vol. 7 (ed. M. A. Leontovich), Consultants Bureau, New York (1979) p. 345.</li>
+  <li>S. Tamor. Synchrotron radiation loss from hot plasma. <i>Nucl. Instrum. Methods Phys. Res. A</i> <b>271</b> 37 (1988). DOI <a href="https://doi.org/10.1016/0168-9002(88)91125-4">10.1016/0168-9002(88)91125-4</a>.</li>
+  <li>M. Bornatici, R. Cano, O. De Barbieri and F. Engelmann. Electron cyclotron emission and absorption in fusion plasmas. <i>Nucl. Fusion</i> <b>23</b> 1153 (1983). DOI <a href="https://doi.org/10.1088/0029-5515/23/9/005">10.1088/0029-5515/23/9/005</a>.</li>
+  <li>F. Albajar, J. Johner and G. Granata. Improved calculation of synchrotron radiation losses in realistic tokamak plasmas. <i>Nucl. Fusion</i> <b>41</b> 665 (2001). DOI <a href="https://doi.org/10.1088/0029-5515/41/6/301">10.1088/0029-5515/41/6/301</a>.</li>
+  <li>F. Albajar, M. Bornatici and F. Engelmann. Electron cyclotron radiative transfer in fusion plasmas. <i>Nucl. Fusion</i> <b>42</b> 670 (2002). DOI <a href="https://doi.org/10.1088/0029-5515/42/6/305">10.1088/0029-5515/42/6/305</a>.</li>
+  <li>S. Maxon. Bremsstrahlung rate and spectra from a hot gas (Z=1). <i>Phys. Rev. A</i> <b>5</b> 1630 (1972). DOI <a href="https://doi.org/10.1103/PhysRevA.5.1630">10.1103/PhysRevA.5.1630</a>.</li>
+  <li>H-S. Bosch and G. M. Hale. Improved formulas for fusion cross-sections and thermal reactivities. <i>Nucl. Fusion</i> <b>32</b> 611 (1992). DOI <a href="https://doi.org/10.1088/0029-5515/32/4/I07">10.1088/0029-5515/32/4/I07</a>.</li>
+  <li>W. M. Nevins. A review of confinement requirements for advanced fuels. <i>J. Fusion Energy</i> <b>17</b> 25 (1998). DOI <a href="https://doi.org/10.1023/A:1022513215080">10.1023/A:1022513215080</a>.</li>
+  <li>G. L. Kulcinski and J. F. Santarius. Advanced fuels under debate. <i>Nature</i> <b>396</b> 724 (1998). DOI <a href="https://doi.org/10.1038/25456">10.1038/25456</a>.</li>
+  <li>G. H. Miley. <i>Fusion Energy Conversion.</i> American Nuclear Society, La Grange Park, Illinois (1976).</li>
+  <li>R. F. Post. The magnetic mirror approach to fusion. <i>Nucl. Fusion</i> <b>27</b> 1579 (1987). DOI <a href="https://doi.org/10.1088/0029-5515/27/10/001">10.1088/0029-5515/27/10/001</a>.</li>
+  <li>D. E. Baldwin and B. G. Logan. Improved tandem mirror fusion reactor. <i>Phys. Rev. Lett.</i> <b>43</b> 1318 (1979). DOI <a href="https://doi.org/10.1103/PhysRevLett.43.1318">10.1103/PhysRevLett.43.1318</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023). DOI <a href="https://doi.org/10.1017/S0022377823000806">10.1017/S0022377823000806</a>.</li>
+  <li>R. W. Moir and W. L. Barr. Venetian-blind direct energy converter for fusion reactors. <i>Nucl. Fusion</i> <b>13</b> 35 (1973). DOI <a href="https://doi.org/10.1088/0029-5515/13/1/005">10.1088/0029-5515/13/1/005</a>.</li>
+  <li>G. Bekefi. <i>Radiation Processes in Plasmas.</i> Wiley, New York (1966).</li>
+  <li>I. H. Hutchinson. <i>Principles of Plasma Diagnostics</i>, 2nd ed. Cambridge University Press (2002).</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546873">10.5281/zenodo.24546873</a></li>
+    <li><b>PDF:</b> <a href="synchrotron-radiation-transport-in-a-d-3he-tandem-mirror-burner.pdf">synchrotron-radiation-transport-in-a-d-3he-tandem-mirror-burner.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-062_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-062_package/KFE-062_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-062_package/scripts/KFE-062_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig2_syncmodels: The model-form spread: the three synchrotron closures on identical input</td><td><code>KFE-062_sync_models.csv</code></td><td><code>KFE-062_make_figures.py</code></td></tr>
+<tr><td>Figure 3: The maximum-QE temperature. Engineering gain against electron temperature (KX-L1</td><td><code>KFE-062_maxqe.csv</code></td><td><code>KFE-062_make_figures.py</code></td></tr>
+<tr><td>Figure 5: The wall-reflectivity gate. Reabsorbed synchrotron loss against first-wall refle</td><td><code>KFE-062_reflectivity.csv</code></td><td><code>KFE-062_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-059-tandem-mirror-design-space-mapping-for-a-d-he-burner-0-/tandem-mirror-design-space-mapping-for-a-d-3he-burner-0-d-power.html"><div class="t">Tandem-Mirror Design-Space Mapping</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-068-recirculation-resolved-q-e-closure-in-a-d-he-tandem-mir/recirculation-resolved-q-e-closure-in-a-d-3he-tandem-mirror.html"><div class="t">Recirculation-Resolved Q<sub>E</sub> Closure</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-006-direct-energy-conversion/direct-energy-conversion-for-a-d-3he-tandem-mirror-burner.html"><div class="t">Direct Energy Conversion</div><div class="ln">Burner</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546873</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.55</dd>
+    <dt>Title</dt><dd>Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546873</b> · supersedes 10.5281/zenodo.22645772</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-062_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Synchrotron Radiation Transport in a D–³He Tandem-Mirror Burner. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546873</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable gate roster (no-op if absent) ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

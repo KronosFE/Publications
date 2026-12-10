@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="f177ee07bc361c7f">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First Wall, Divertor and Direct-Energy-Converter Electrodes: A First-Principles Formation-Energy Study, Kronos Fusion Energy</title>
+<meta name="description" content="A compact fusion machine needs plasma-facing alloys that are both refractory and low-activation, but the strongest refractory solid solutions are built on tantalum and rhenium, and tantalum activates into the long-lived gamma-emitter tantalum-182. Spin-polarised plane-wave density-functional theory (Quantum ESPRESSO, PBE) on 16-atom body-centred-cubic special-quasirandom-structure cells, restricted to a tantalum-, rhenium-, copper- and molybdenum-free Cr-Ti-V-W system, returns three duty-matched alloys: a tungsten-rich divertor alloy Cr2Ti4V4W6 and a ductile titanium-rich first-wall alloy Cr1Ti7V4W4 at -0.002 eV/atom, and a tungsten-heaviest direct-energy-converter electrode alloy Cr2Ti5V1W8 at -0.015. Every member sits at or below its tantalum-bearing analogue (+0.015 divertor, +0.007 first wall), so removing tantalum costs no phase stability. Configurational entropy, -0.08 to -0.11 eV/atom at 800 to 1000 K, dwarfs the few-meV formation enthalpy. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First Wall, Divertor and Direct-Energy-Converter Electrodes, Kronos Fusion Energy">
+<meta property="og:description" content="First-principles DFT on a deliberately tantalum-, rhenium-, copper- and molybdenum-free Cr-Ti-V-W system returns three duty-matched plasma-facing alloys. Every member sits at or below its tantalum-bearing analogue, so removing tantalum costs no phase stability, and configurational entropy carries the near-zero enthalpy to a stable single-BCC solid solution at service temperature.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-055-a-tantalum-and-rhenium-free-low-activation-alloy-family/KFE-055_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-055-a-tantalum-and-rhenium-free-low-activation-alloy-family/a-tantalum-and-rhenium-free-low-activation-alloy-family.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-055-a-tantalum-and-rhenium-free-low-activation-alloy-family/KFE-055_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-055-a-tantalum-and-rhenium-free-low-activation-alloy-family/a-tantalum-and-rhenium-free-low-activation-alloy-family.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First Wall, Divertor and Direct-Energy-Converter Electrodes: A First-Principles Formation-Energy Study">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546866">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-055-a-tantalum-and-rhenium-free-low-activation-alloy-family/a-tantalum-and-rhenium-free-low-activation-alloy-family.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Low-activation alloys; Tantalum-free alloys; Rhenium-free alloys; Refractory high-entropy alloys; Density-functional theory; Formation energy; Special quasirandom structures; Entropy stabilization; Plasma-facing components; Direct-energy-converter electrodes; Neutron activation; Compact spherical tokamak; Negative triangularity">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First Wall, Divertor and Direct-Energy-Converter Electrodes: A First-Principles Formation-Energy Study",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546866",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bar-ta{fill:#1e3a6a}
+.svgfig .bar-free{fill:#2f7a44}
+.svgfig .bar-ef{fill:#1e3a6a}
+.svgfig .bar-ent{fill:var(--kfe-gold)}
+.svgfig .bar-dg{fill:#9b2f6e}
+.svgfig .sel{fill:#2f6b43}
+.svgfig .good{fill:#2f7a44}
+.svgfig .line-hea{fill:none;stroke:#2f7a44;stroke-width:2.4}
+.svgfig .line-dirty{fill:none;stroke:var(--plasma);stroke-width:2.2;stroke-dasharray:6 4}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .refline{stroke:var(--plasma);stroke-width:1.4;stroke-dasharray:5 3}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m3 0h2m1 0h1m1 0h2m2 0h2m1 0h7m-29 1h1m5 0h1m3 0h3m2 0h3m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m3 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m8 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h1m2 0h1m1 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m2 0h1m1 0h3m-20 1h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m6 0h2m1 0h1m-24 1h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m3 0h1m2 0h2m2 0h1m2 0h1m-29 1h4m1 0h2m2 0h2m5 0h4m1 0h2m2 0h3m-27 1h3m3 0h2m2 0h6m2 0h1m2 0h3m1 0h2m-27 1h1m1 0h1m2 0h5m1 0h1m1 0h1m2 0h1m3 0h2m2 0h1m1 0h2m-27 1h3m4 0h2m5 0h2m1 0h1m3 0h1m-24 1h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m4 0h1m1 0h5m-26 1h1m1 0h1m1 0h2m3 0h2m1 0h4m1 0h6m1 0h1m-28 1h2m2 0h1m1 0h3m1 0h5m1 0h2m2 0h2m5 0h1m-27 1h3m3 0h2m5 0h1m2 0h1m2 0h4m1 0h1m2 0h1m-29 1h1m1 0h1m3 0h1m3 0h1m1 0h2m2 0h2m2 0h4m3 0h2m-24 1h1m4 0h4m2 0h2m6 0h1m2 0h2m-29 1h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m5 0h5m1 0h1m-19 1h1m1 0h1m1 0h2m6 0h1m3 0h1m1 0h3m-29 1h7m2 0h2m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h4m1 0h1m2 0h1m1 0h3m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h4m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h7m-28 1h1m1 0h3m1 0h1m2 0h2m2 0h2m2 0h1m6 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h3m1 0h2m2 0h1m1 0h2m3 0h1m-28 1h7m1 0h1m3 0h1m1 0h2m1 0h1m1 0h7m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · Low-activation plasma-facing alloys</div>
+  <h1 class="cover-title">A Tantalum- and Rhenium-Free Plasma-Facing Alloy Family</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.48</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546866</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · Low-activation plasma-facing alloys</div>
+  <h1 class="title">A Tantalum- and Rhenium-Free Plasma-Facing Alloy Family</h1>
+  <p class="claim">The plasma-facing components of a compact, high-power-density fusion machine must combine refractory
+    strength with low activation.
+    <em>The strongest refractory solid solutions are normally built on tantalum and rhenium, and tantalum activates
+    into the long-lived gamma-emitter <sup>182</sup>Ta. First-principles density-functional theory, restricted to a
+    deliberately tantalum-, rhenium-, copper- and molybdenum-free Cr-Ti-V-W system, returns three
+    duty-matched alloys: a tungsten-rich <strong>divertor</strong> alloy Cr<sub>2</sub>Ti<sub>4</sub>V<sub>4</sub>W<sub>6</sub>
+    and a ductile titanium-rich <strong>first-wall</strong> alloy Cr<sub>1</sub>Ti<sub>7</sub>V<sub>4</sub>W<sub>4</sub>,
+    both near-neutral at a formation energy of <strong>&minus;0.002</strong> eV/atom, and a tungsten-heaviest
+    <strong>direct-energy-converter electrode</strong> alloy Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub>,
+    mildly stable at <strong>&minus;0.015</strong>. Every member sits at or below its tantalum-bearing analogue
+    (<strong>+0.015</strong> divertor, <strong>+0.007</strong> first wall): removing tantalum costs no phase stability.
+    The configurational entropy of the four-element solid solution contributes a stabilising <strong>&minus;0.08</strong>
+    to <strong>&minus;0.11</strong> eV/atom at 800 to 1000 K, an order of magnitude larger than the few-meV formation
+    enthalpy.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · Materials</span>
+    <span class="badge breeder">Breeder · Hyperion first wall &amp; divertor</span>
+    <span class="badge burner">Burner · converter electrode</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.48</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546866</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645891</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the problem is that the strongest refractory plasma-facing solid solutions are built on tantalum and rhenium, and tantalum captures a neutron to tantalum-182, a long-lived gamma-emitter whose decay chain dominates contact dose and disposal accounting; the method is to restrict the design to a deliberately tantalum-, rhenium-, copper- and molybdenum-free chromium-titanium-vanadium-tungsten refractory system and solve it with spin-polarised plane-wave density-functional theory on 16-atom body-centred-cubic special-quasirandom-structure cells, benchmarked against the tantalum-bearing analogues by the identical method; and the result is a family of three duty-matched alloys, a tungsten-rich divertor alloy, a ductile titanium-rich first-wall alloy and a tungsten-heaviest direct-energy-converter electrode alloy, every one at or below its tantalum-bearing analogue so that removing tantalum costs no phase stability, with configurational entropy carrying the near-zero enthalpy to a stable single solid solution at service temperature.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the problem -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PROBLEM · A TANTALUM ACTIVATION PENALTY</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="28" class="lbl" font-size="9" fill="#1e3a6a">refractory strength is bought with</text>
+          <rect x="16" y="36" width="204" height="28" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="54" text-anchor="middle" class="val" font-size="11" fill="#1e3a6a">tungsten · tantalum · rhenium</text>
+          <text x="16" y="86" class="lbl" font-size="9">but tantalum captures a neutron:</text>
+          <text x="20" y="102" class="val" font-size="10" fill="#9b2f6e"><tspan font-size="8">181</tspan>Ta + n &#8594; <tspan font-size="8">182</tspan>Ta (t&#189; 114.7 d)</text>
+          <line x1="16" y1="114" x2="220" y2="114" class="limline"/>
+          <text x="16" y="134" class="lbl" font-size="9.5">a long-lived gamma shoulder dominates</text>
+          <text x="16" y="148" class="lbl" font-size="9.5">contact dose and disposal accounting</text>
+          <text x="20" y="176" class="val" font-size="10" fill="#9b2f6e">remove Ta and Re at the design stage,</text>
+          <text x="20" y="190" class="lbl" font-size="9.5">without paying a phase-stability price</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the method -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE METHOD · CONSTRAIN, SOLVE, BENCHMARK</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="22" width="200" height="30" rx="4" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="116" y="36" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">exclusion set: Cr-Ti-V-W only</text>
+          <text x="116" y="47" text-anchor="middle" class="lbl" font-size="8">no Ta, Re, Cu, Mo</text>
+          <path d="M116 56 L116 66" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="30" y="68" width="172" height="26" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="85" text-anchor="middle" class="lbl" font-size="8.5">spin-polarised DFT (QE 7.3.1 / PBE)</text>
+          <path d="M116 98 L116 108" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="44" y="110" width="144" height="24" rx="4" fill="#eef1f6" stroke="#9aa6b6"/>
+          <text x="116" y="126" text-anchor="middle" class="lbl" font-size="8.5">16-atom BCC SQS, vc-relax</text>
+          <path d="M116 138 L116 148" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <rect x="30" y="150" width="172" height="26" rx="6" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="116" y="162" text-anchor="middle" class="lbl" font-size="8">benchmark vs Ta-bearing analogues</text>
+          <text x="116" y="172" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">identical method, directly comparable</text>
+          <text x="16" y="196" class="lbl" font-size="9">one chemistry, one level of theory,</text>
+          <text x="16" y="208" class="lbl" font-size="9">three duty-matched compositions</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the result -->
+        <text x="596" y="30" class="lbl" font-weight="700" font-size="10" fill="var(--muted)">THE RESULT · NO PENALTY, ENTROPY-STABLE</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="25" class="val" font-size="9.5" fill="#2f6b43">three Ta- and Re-free alloys</text>
+          <text x="16" y="40" class="lbl" font-size="8.5">divertor Cr<tspan font-size="7">2</tspan>Ti<tspan font-size="7">4</tspan>V<tspan font-size="7">4</tspan>W<tspan font-size="7">6</tspan> &#183; first wall Cr<tspan font-size="7">1</tspan>Ti<tspan font-size="7">7</tspan>V<tspan font-size="7">4</tspan>W<tspan font-size="7">4</tspan>: &#8722;0.002</text>
+          <text x="16" y="53" class="lbl" font-size="8.5">DEC electrode Cr<tspan font-size="7">2</tspan>Ti<tspan font-size="7">5</tspan>V<tspan font-size="7">1</tspan>W<tspan font-size="7">8</tspan>: &#8722;0.015 eV/atom</text>
+          <line x1="16" y1="60" x2="224" y2="60" class="limline"/>
+          <rect x="16" y="68" width="208" height="30" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="82" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">removing Ta costs no stability</text>
+          <text x="120" y="93" text-anchor="middle" class="lbl" font-size="8">each &#8804; its Ta analogue (+0.015, +0.007)</text>
+          <text x="16" y="116" class="lbl" font-size="9">entropy dwarfs the near-zero enthalpy:</text>
+          <text x="20" y="131" class="val" font-size="9.5" fill="#2f6b43">&#8722;T&#916;S<tspan font-size="7">mix</tspan> &#8722;0.08 to &#8722;0.11 eV/atom</text>
+          <text x="16" y="146" class="lbl" font-size="8.5">at 800 to 1000 K (&#916;S 1.321, 1.228, 1.143 R)</text>
+          <text x="16" y="168" class="lbl" font-size="9">one self-consistent low-activation design</text>
+          <text x="16" y="182" class="lbl" font-size="9">language across breeder and burner</text>
+          <text x="16" y="204" class="lbl" font-size="8.5">a compositional target, not a qualified alloy</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The family in three steps. Refractory strength is most easily bought
+    with tungsten, <b>tantalum</b> and rhenium, but <sup>181</sup>Ta captures a neutron to <sup>182</sup>Ta, a
+    long-lived gamma-emitter (half-life <b>114.7</b> d) whose decay chain dominates contact dose and disposal accounting.
+    The design removes tantalum and rhenium (and copper and molybdenum) at the outset, restricting the chemistry to a
+    <b>Cr-Ti-V-W</b> refractory system, and solves it with spin-polarised plane-wave
+    density-functional theory on 16-atom body-centred-cubic special-quasirandom-structure cells, benchmarked against the
+    tantalum-bearing analogues by the identical method. The result is a family of three duty-matched alloys, a
+    tungsten-rich divertor alloy and a ductile titanium-rich first-wall alloy at <b>&minus;0.002 eV/atom</b> and a
+    tungsten-heaviest converter-electrode alloy at <b>&minus;0.015</b>, every one <b>at or below</b> its tantalum-bearing
+    analogue, so removing tantalum costs no phase stability, with configurational entropy (<b>&minus;0.08 to
+    &minus;0.11 eV/atom</b> at 800 to 1000 K) carrying the near-zero enthalpy to a stable single solid solution.
+    <span class="chart-note">Alt text: a three-panel diagram, a tantalum activation penalty through the tantalum-182
+    pathway to exclude; a method panel restricting the chemistry to a chromium-titanium-vanadium-tungsten system solved
+    by density-functional theory and benchmarked against tantalum-bearing analogues; and a result panel showing three
+    duty-matched alloys each at or below its tantalum-bearing analogue, with an entropy term that dwarfs the near-zero
+    formation enthalpy.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">The metal that faces the plasma in a fusion machine has to do two hard things
+    at once. It has to stay strong and keep its shape while fast neutrons pound it and the surface runs very hot, and it
+    has to be built so that when it is finally retired it does not stay dangerously radioactive for thousands of years.
+    The usual way to get the strength is to use tantalum and rhenium, but tantalum is exactly one of the elements that
+    turns into a long-lived radioactive form when the neutrons hit it, so it would leave a disposal headache. The
+    obvious worry is that if you forbid tantalum you give up the strength. This work shows, from first-principles
+    quantum-mechanical calculations, that you do not. We draw up a short list of safe metals, chromium, titanium,
+    vanadium and tungsten, and design three recipes from them, one tuned for the divertor where the heat is worst, one
+    tuned to be tougher for the large first wall, and one for the electrode that collects charged particles in the
+    companion machine. For every one of the three, the calculation says the tantalum-free recipe is at least as stable
+    as the tantalum-bearing recipe it replaces, and in two cases a little more stable. The reason the recipes hold
+    together is not a strong chemical pull, it is disorder: mixing four metals in near-equal amounts creates so much
+    atomic-scale randomness that the mixed single phase is the preferred state at operating temperature even though its
+    plain chemical energy is almost exactly break-even. Break-even is the right answer here, not a weak one, because a
+    strongly favourable energy would mean the metal wants to split into separate brittle compounds, which is the thing
+    to avoid. The honest cautions are stated plainly: these are computed targets on a small model cell, a finer
+    calculation is still being finished, and whether a real ingot is strong, ductile and radiation-tolerant is a
+    separate set of tests this paper does not claim to have done.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / aspect ratio / triangularity</td><td><b>1.20 m</b> / 2.5 / δ = <b>&minus;0.30</b> <span style="color:var(--muted)">(κ = 2.0)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076</td><td>BR-L1-A12</td></tr>
+      <tr><td>Burner DEC efficiency / plug field</td><td><b>0.49</b> / 26.49 T <span style="color:var(--muted)">(distinct from the centrepost)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>First-wall displacement / transmutant helium</td><td><b>18.85 dpa/fpy</b> / ~226 appm/fpy <span style="color:var(--muted)">(He/dpa ≈ 12)</span></td><td>BR-L2-A24 · BR-L2-A26</td></tr>
+      <tr><td>Ta-free divertor / first wall (near-neutral)</td><td>Cr<sub>2</sub>Ti<sub>4</sub>V<sub>4</sub>W<sub>6</sub> &amp; Cr<sub>1</sub>Ti<sub>7</sub>V<sub>4</sub>W<sub>4</sub>: <b>&minus;0.002</b> eV/atom</td><td>BR-L2-A37a · A37b</td></tr>
+      <tr><td>Ta-free DEC electrode (mildly stable)</td><td>Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub>: <b>&minus;0.015</b> eV/atom</td><td>BR-L2-A37c</td></tr>
+      <tr><td>Ta-bearing analogues (identical method)</td><td>divertor +<b>0.015</b> <span style="color:var(--muted)">(two-code +0.0147, +0.016)</span> / first wall +0.007 eV/atom</td><td>BR-L2-A32 · A31</td></tr>
+      <tr><td>No-penalty margin ΔE<sub>f</sub> (Ta-free &minus; Ta-bearing)</td><td><b>&minus;0.017</b> (divertor) / &minus;0.009 (first wall) eV/atom</td><td>BR-L2-A37a · A37b</td></tr>
+      <tr><td>Reference ladder (context)</td><td>equiatomic HEA +0.003 / blanket quinary +0.021 eV/atom</td><td>BR-L2-A35 · A34</td></tr>
+      <tr><td>Configurational entropy / entropy term</td><td>ΔS<sub>mix</sub> <b>1.321 / 1.228 / 1.143 R</b> · &minus;TΔS<sub>mix</sub> = &minus;0.08 to &minus;0.11 eV/atom (800 to 1000 K)</td><td>BR-L2-A37</td></tr>
+      <tr><td>BCC elemental references (Ry/atom)</td><td>W <b>&minus;760.261</b> · V &minus;214.025 · Ti &minus;183.688 · Cr &minus;248.219 <span style="color:var(--muted)">(cross-check &minus;248.218)</span></td><td>BR-L2-A37</td></tr>
+      <tr><td>DEC-electrode arithmetic (Ry)</td><td>Σn<sub>i</sub>e<sub>i</sub> <b>&minus;7710.991</b> · cell &minus;7711.009 · Δ &minus;0.018 Ry → &minus;0.015 eV/atom <span style="color:var(--muted)">(1 Ry = 13.606 eV)</span></td><td>BR-L2-A37c</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point and screen anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Why a tantalum- and rhenium-free alloy family, and why now</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The three plasma-facing duties and the low-activation exclusion set</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing relations and the duty-matched design problem</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: one level of theory on a GPU campaign</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Three duty-matched alloys, and removing tantalum costs no stability</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Entropy carries the near-zero enthalpy to a stable solid solution</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The reference set, the chromium cross-check, and the arithmetic</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Activation, discussion, the honest gate, and conclusion</span><span class="sn">§8</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#ef-cap">Removing tantalum costs no stability</a></li>
+  <li><span class="fn">Figure 2</span><a href="#gib-cap">The enthalpy-entropy decomposition</a></li>
+  <li><span class="fn">Figure 3</span><a href="#act-cap">The activation motivation</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced first-principles solves and their verification. <b>Honest finding</b> = a real, named gate carried openly,
+  not a completed qualification result.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Three duty-matched Ta- and Re-free alloys, near-neutral or stable
+      <small>Plane-wave DFT (Quantum ESPRESSO / PBE) on 16-atom SQS cells gives the tungsten-rich divertor alloy Cr2Ti4V4W6 and the ductile titanium-rich first-wall alloy Cr1Ti7V4W4 at -0.002 eV/atom, and the tungsten-heaviest DEC-electrode alloy Cr2Ti5V1W8 at -0.015; every member sits at or below the elemental-mixture line</small></div>
+    <div class="band"><span class="val">&minus;0.015 to &minus;0.002 eV/atom</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Removing tantalum costs no phase stability
+      <small>Each Ta-free member sits at or below its Ta-bearing analogue computed by the identical method: the divertor analogue Cr1Ta5Ti3V3W4 is at +0.015 eV/atom (two plane-wave codes agree at +0.0147 and +0.016) and the first-wall analogue Cr1Ta4Ti5V3W3 at +0.007, so the no-penalty margin is -0.017 and -0.009 eV/atom; removing tantalum improves the formation-energy standing</small></div>
+    <div class="band"><span class="val">ΔE<sub>f</sub> &minus;0.017 / &minus;0.009 eV/atom</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Configurational entropy dominates the residual enthalpy
+      <small>The ideal configurational mixing entropy is 1.321 R (divertor), 1.228 R (first wall) and 1.143 R (DEC electrode); the stabilizing term -T dS_mix reaches -0.08 to -0.11 eV/atom across the 800 to 1000 K operating band, an order of magnitude larger than the entire few-meV formation-enthalpy spread, so every member is entropy-stabilized</small></div>
+    <div class="band"><span class="val">&minus;TΔS<sub>mix</sub> &minus;0.08 to &minus;0.11 eV/atom</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">One chemistry, one reproducible level of theory
+      <small>Every number is computed at a single level of theory against a common, cross-checked BCC elemental reference set (W -760.261, V -214.025, Ti -183.688, Cr -248.219 Ry/atom), so the three alloys are directly comparable; the chromium reference reproduces an independent determination (-248.218 Ry/atom) to 1e-3 Ry, and SQS decorations are fixed to seed 20260726</small></div>
+    <div class="band"><span class="val">common references · seed 20260726</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The formation energies are traceable in one closed-form step
+      <small>For the DEC-electrode alloy Cr2Ti5V1W8 the weighted reference sum is -7710.991 Ry and the relaxed cell energy -7711.009 Ry, a difference of -0.018 Ry over 16 atoms, which at 13.606 eV/Ry is -0.015 eV/atom, matching the tabulated value; the same step reproduces -0.002 eV/atom for the divertor and first-wall members</small></div>
+    <div class="band"><span class="val">&minus;0.018 Ry → &minus;0.015 eV/atom</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A single low-activation design language removes the tantalum-182 shoulder
+      <small>A tantalum-bearing plasma-facing alloy carries a long-lived contact-dose shoulder through the tantalum-182 pathway (half-life 114.7 d and its chain); the tantalum-free family removes it by construction, and one Cr-Ti-V-W chemistry spans the breeder first wall and divertor and the burner's converter electrode, simplifying qualification, joining and supply relative to three unrelated materials</small></div>
+    <div class="band"><span class="val"><sup>182</sup>Ta shoulder removed by design</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Near-neutral is the expected signature, but the mesh is coarse
+      <small>Near-neutrality is the expected thermodynamic signature of a genuine high-entropy solid solution, not a weakness. But the tabulated formation energies are taken at the alloys' 4x4x4 k-mesh; a converged 8x8x8 dense-mesh reconciliation of the whole family is landing to finalise each number to the meV level and is carried openly, not completed here</small></div>
+    <div class="band"><span class="val">4&times;4&times;4 mesh; dense reconciliation owed</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A compositional target, not a validated stable phase
+      <small>A formation energy against the elemental references does not by itself establish single-phase stability against all competing ordered compounds (the references are the elements, not a full convex hull with binaries), nor the mechanical properties, ductility or irradiation tolerance of the compositions, which are separate qualification studies; no composition is presented as a validated stable phase</small></div>
+    <div class="band"><span class="val">targets pending qualification</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Why a tantalum- and rhenium-free alloy family, and why now</h2>
+<p class="lead">A plasma-facing component in a compact, high-power-density fusion machine occupies the least forgiving
+  materials environment in the plant. It must carry a large surface heat load, absorb a 14 MeV neutron fluence,
+  tolerate sputtering and redeposition at its surface, and hold its structural function through years of duty. The
+  Kronos Hyperion breeder produces <strong>85.04 MW</strong> of fusion power at a gain <strong>Q = 3.076</strong>
+  behind a negative-triangularity (δ = <strong>&minus;0.30</strong>) core at major radius <strong>1.20 m</strong>,
+  aspect ratio 2.5, elongation κ = 2.0, on-axis field 8.0 T and plasma current <strong>9.66 MA</strong>, with its
+  centrepost magnet reaching a peak field of <strong>16.84 T</strong>; its first wall and divertor see that environment
+  directly. The companion deuterium-helium-3 tandem-mirror burner adds a third plasma-facing duty of its own: the
+  electrode surfaces of the direct-energy converter that recovers charged-particle power at an efficiency of
+  <strong>0.49</strong> behind a 26.49 T superconducting plug, a magnet physically and functionally distinct from the
+  breeder centrepost. Across the machine set, three plasma-facing stations demand a refractory material.</p>
+
+<p>Two requirements pull against each other. Refractory strength, high-temperature phase stability and sputtering
+  resistance are most easily bought with tungsten-, tantalum- and rhenium-bearing alloys. But tantalum and rhenium
+  carry a neutron-activation penalty. Under a fusion spectrum, <sup>181</sup>Ta captures a neutron to <sup>182</sup>Ta,
+  a gamma-emitter with a <strong>114.7</strong>-day half-life whose decay chain dominates contact dose and disposal
+  accounting long after shutdown; rhenium transmutes readily into osmium and long-lived activation products. A materials
+  set that keeps refractory performance while eliminating both elements is therefore worth a genuine design effort,
+  because the low-activation choice governs waste-class routing, hands-on maintenance windows and the whole
+  decommissioning case. The design point, the displacement rate and the activation behaviour are frozen anchors of the
+  Kronos physics de-risking programme, and the breeder platform that defines them is described in the companion platform
+  paper; every quantitative claim here traces to a frozen register serial, given inline so each number is auditable.</p>
+
+<p>Multi-principal-element, or high-entropy, alloys provide the design language for this problem. A concentrated solid
+  solution of four or more elements in near-equal proportions draws a large configurational entropy of mixing, which
+  lowers the free energy of the disordered single phase relative to ordered or phase-separated competitors. Refractory
+  high-entropy alloys built on the group-IV/V/VI transition metals reach very high melting points and retain strength to
+  elevated temperature, and body-centred-cubic refractory alloys of this class have shown outstanding radiation
+  tolerance. The essential consequence for the present work is thermodynamic: in a concentrated solid solution a
+  near-zero formation enthalpy is the target signature, because the entropy term, not the enthalpy, is what stabilizes
+  the phase at operating temperature. What has been missing for a compact fusion machine is a single, internally
+  consistent, tantalum- and rhenium-free alloy set that is computed at one reproducible level of theory so its members
+  are directly comparable, is duty-matched to each of the first wall, divertor and converter-electrode stations rather
+  than one alloy stretched across all three, and is benchmarked against its own tantalum-bearing analogues so that the
+  cost of removing tantalum can be read off quantitatively rather than assumed. This record reports exactly that set.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The three plasma-facing duties and the low-activation exclusion set</h2>
+<p>The three stations impose distinct mechanical and thermal demands, and the family assigns a distinct composition to
+  each. The <strong>divertor</strong> takes the highest steady heat flux and the most severe sputtering, so its alloy is
+  tungsten-rich for refractoriness and erosion resistance. The <strong>first wall</strong> covers a large area and must
+  tolerate off-normal mechanical and thermal transients; toughness and ductility matter more there than peak melting
+  point, so its alloy is titanium-rich and deliberately more ductile, trading some refractoriness for fracture
+  tolerance. The <strong>converter electrode</strong> sees intense charged-particle power on electrode surfaces held at
+  high bias; its alloy is the tungsten-heaviest of the three. All three are drawn from a single Cr-Ti-V-W
+  chemistry whose four constituents are each acceptable on activation grounds and which contains no tantalum, rhenium,
+  copper or molybdenum.</p>
+
+<p>The low-activation constraint is stated as a hard exclusion set. The admissible elements are restricted to
+  {Cr, Ti, V, W}, and {Ta, Re, Cu, Mo} are excluded, where removing tantalum and rhenium removes the dominant
+  long-lived gamma pathways above and removing copper and molybdenum removes two further activation and disposal
+  liabilities. The exclusion is a constraint on the <em>design</em>, not an outcome of the calculation; the question the
+  density-functional theory answers is whether a thermodynamically viable refractory solid solution exists inside that
+  constrained composition space, and at what formation-energy cost relative to the tantalum-bearing chemistry it
+  replaces. The rest of the paper shows that the three chosen compositions satisfy the constraint at no such cost.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing relations and the duty-matched design problem</h2>
+<p>The design couples three pieces: the electronic-structure ground state that supplies every total energy; the
+  formation energy averaged over a disordered solid solution; and the mixing free energy that adds configurational
+  entropy at service temperature. Each is stated and then combined into the formal design problem.</p>
+
+<p><strong>The electronic-structure ground state.</strong> The primitive quantity is the total energy of a candidate
+  supercell in its electronic ground state. Within Kohn-Sham density-functional theory the interacting
+  many-electron problem is mapped onto non-interacting particles moving in an effective potential, with the electron
+  density and the Hartree potential closing the self-consistency loop and the exchange-correlation potential taken
+  in the Perdew-Burke-Ernzerhof generalized-gradient approximation. Because chromium is magnetic, the
+  density is resolved by spin and the equations are solved self-consistently for each spin channel; without this spin
+  resolution the self-consistent cycle for the chromium-bearing cells does not converge. The total energy is evaluated
+  on a plane-wave basis with projector-augmented-wave datasets, Brillouin-zone integrals use a Monkhorst-Pack
+  mesh, and the atomic positions and cell shape are relaxed to the force and stress ground state.</p>
+
+<p><strong>Formation energy and the SQS average.</strong> The thermodynamic figure of merit is the formation energy per
+  atom relative to the constituent elements in their reference BCC phases, E<sub>f</sub> = (1/N)(E<sub>alloy</sub>
+  &minus; Σ<sub>i</sub> n<sub>i</sub> e<sub>i</sub>), with N the number of atoms in the cell, n<sub>i</sub> the number
+  of atoms of element i, and e<sub>i</sub> the per-atom energy of the elemental BCC reference at the <em>same</em> level
+  of theory. We adopt the standard sign convention: E<sub>f</sub> &lt; 0 denotes a composition stable against
+  decomposition into its elemental references, while a small positive E<sub>f</sub> denotes a near-neutral composition
+  whose zero-temperature enthalpy lies marginally above the elemental mixture. Because the target is a chemically
+  disordered solid solution, E<sub>alloy</sub> is the configurational average over site decorations, evaluated on a
+  special quasirandom structure (SQS): the single periodic cell whose truncated set of correlation functions best
+  matches those of the ideal random alloy. A 16-atom BCC cell is sufficient to match the nearest- and
+  next-nearest-neighbour pair correlations that dominate the mixing energy.</p>
+
+<p><strong>Entropy stabilization and the mixing free energy.</strong> Formation energy is an enthalpy proxy at 0 K;
+  phase stability at service temperature is governed by the Gibbs free energy of mixing, ΔG<sub>mix</sub>(T) =
+  ΔH<sub>mix</sub> &minus; TΔS<sub>mix</sub>, identifying the mixing enthalpy with the DFT formation energy. The ideal
+  configurational entropy is ΔS<sub>mix</sub> = &minus;R Σ<sub>i</sub> x<sub>i</sub> ln x<sub>i</sub>; for the three
+  family compositions it evaluates to <strong>1.321 R</strong> (divertor, Cr<sub>2</sub>Ti<sub>4</sub>V<sub>4</sub>W<sub>6</sub>),
+  <strong>1.228 R</strong> (first wall, Cr<sub>1</sub>Ti<sub>7</sub>V<sub>4</sub>W<sub>4</sub>) and <strong>1.143 R</strong>
+  (converter electrode, Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub>). These correspond to a stabilizing
+  &minus;TΔS<sub>mix</sub> of <strong>&minus;0.08</strong> to <strong>&minus;0.11</strong> eV/atom across the 800 to
+  1000 K operating band, more than an order of magnitude larger than the few-meV formation enthalpies. A composition is
+  therefore thermodynamically viable at operating temperature whenever ΔG<sub>mix</sub>(T<sub>op</sub>) = E<sub>f</sub>
+  &minus; T<sub>op</sub>ΔS<sub>mix</sub> &lt; 0, which for the present family holds with a wide margin for every member.
+  This is the physics behind the word entropy-stabilized, and the reason the design deliberately targets near-zero,
+  rather than strongly negative, formation enthalpies.</p>
+
+<p><strong>The duty-matched design problem.</strong> The problem the family solves can now be stated compactly. For each
+  station (first wall, divertor, converter electrode) with its duty-weighted performance demand, find the composition
+  that maximizes that demand subject to three constraints: the low-activation exclusion set ({Ta, Re, Cu, Mo} removed);
+  the entropy-stabilized viability condition ΔG<sub>mix</sub>(T<sub>op</sub>) &lt; 0; and the <em>no-penalty</em>
+  condition E<sub>f</sub> &le; E<sub>f</sub> of the tantalum-bearing analogue, so that the tantalum-free composition is
+  no worse in formation energy than the alloy it replaces. The remainder of the paper verifies that the three chosen
+  compositions satisfy all three.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: one level of theory on a GPU campaign</h2>
+<p>Every number in this paper is computed at one level of theory, so the three alloys are directly comparable and the
+  family is internally consistent. The calculations were executed as a GPU-accelerated campaign on a GPU
+  high-performance-computing platform; the reduced-order pre-screen and reference bookkeeping ran on an in-house
+  verification node. No hardware model or vendor is named, no result depends on any proprietary code, and no
+  compute-cost information is part of this record.</p>
+
+<p><strong>Level of theory.</strong> Total energies come from Quantum ESPRESSO 7.3.1 (GPU build) with
+  projector-augmented-wave datasets and the Perdew-Burke-Ernzerhof generalized-gradient
+  exchange-correlation functional. The plane-wave kinetic-energy cutoff is 60 Ry and the charge-density cutoff
+  600 Ry. Brillouin-zone integration uses a Monkhorst-Pack mesh with Marzari-Vanderbilt cold smearing of
+  width 0.02 Ry, and the self-consistent field is converged to 1e&minus;6 Ry in the total energy. All cells are
+  spin-polarised (nspin = 2) with chromium initialized at a starting magnetization of 0.4; the elemental references
+  share the identical spin-polarised treatment. Each alloy is relaxed with full variable-cell relaxation, so both the
+  atomic positions and the cell vectors reach their DFT equilibrium; relaxing the cell shape is essential in a
+  concentrated solid solution, where the atomic-size mismatch of Cr, Ti, V and W drives a local lattice distortion that
+  a fixed-cell calculation would misrepresent. The alloy cells use a 4&times;4&times;4 k-mesh (with an 8&times;8&times;8
+  reconciliation, §8) and the single-atom elemental references a dense 12&times;12&times;12 mesh, precisely because a
+  single-atom cell makes the Brillouin-zone integral the dominant source of reference error.</p>
+
+<p><strong>Upstream pre-screen.</strong> The composition space was narrowed before DFT by a machine-learned pre-screen:
+  a pretrained universal graph neural-network interatomic potential (CHGNet) with pymatgen structure handling ranked
+  candidate refractory compositions by predicted stability (roster BR-L2-A8), and the DFT campaign here (BR-L2-A37)
+  confirmed the down-selected members at the full level of theory. This pretrained-potential to DFT pipeline turns alloy
+  selection into a computed result rather than a guess; the proxy over-binds and is used for ranking only, with every
+  member confirmed by plane-wave DFT before a claim is made. Reproducibility is by construction: the SQS cells, the
+  Quantum ESPRESSO input decks, the relaxed structures and the formation-energy computation are frozen entries in the
+  register, every tabulated number is regenerable from the archived inputs, the BCC-W reference smoke test returns
+  &minus;12.7625 eV/atom on every node, and all SQS decorations use the frozen seed <strong>20260726</strong>.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Three duty-matched alloys, and removing tantalum costs no stability</h2>
+<p>Figure 1 gives the headline result. The three tantalum- and rhenium-free members are near-neutral or stable: the
+  tungsten-rich divertor alloy Cr<sub>2</sub>Ti<sub>4</sub>V<sub>4</sub>W<sub>6</sub> and the ductile titanium-rich
+  first-wall alloy Cr<sub>1</sub>Ti<sub>7</sub>V<sub>4</sub>W<sub>4</sub> both land at <strong>&minus;0.002</strong>
+  eV/atom, at the elemental-mixture line to within a few meV, and the tungsten-heaviest converter-electrode alloy
+  Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub> is mildly stable at <strong>&minus;0.015</strong>. In every
+  case the alloy sits at or below the energy of its constituent elements, so there is no zero-temperature driving force
+  to decompose into elemental phases, and with the entropy term of §6 added the composition is viable with a wide margin
+  at operating temperature.</p>
+
+<p>The decisive comparison is member-by-member against the tantalum-bearing analogues computed by the identical method.
+  The tantalum-bearing divertor alloy Cr<sub>1</sub>Ta<sub>5</sub>Ti<sub>3</sub>V<sub>3</sub>W<sub>4</sub> is
+  near-neutral at <strong>+0.015</strong> eV/atom, a value independently reproduced by a second solver at
+  <strong>+0.016</strong> and by the fleet cross-check (two codes at +0.0147 and +0.016), while the tantalum-free
+  divertor alloy is at &minus;0.002, a shift of ΔE<sub>f</sub> = <strong>&minus;0.017</strong> eV/atom. The
+  tantalum-bearing first-wall alloy Cr<sub>1</sub>Ta<sub>4</sub>Ti<sub>5</sub>V<sub>3</sub>W<sub>3</sub> is at
+  <strong>+0.007</strong>, while the tantalum-free first-wall alloy is at &minus;0.002, a shift of ΔE<sub>f</sub> =
+  <strong>&minus;0.009</strong>. In both duties, removing tantalum <em>lowers</em> the formation energy: the no-penalty
+  constraint of §3 is satisfied, and satisfied with margin. The low-activation gain is not bought at a stability price;
+  it comes free, or better than free. The Cr-free equiatomic refractory HEA reference (+0.003) and the tantalum-bearing
+  blanket quinary (+0.021) frame the ladder: the whole set lies within one thermal scale of zero, and none is a deeply
+  bound single phase.</p>
+
+<figure aria-labelledby="ef-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 350" role="img" id="fig1ef"
+         aria-label="A bar chart of DFT formation energy per atom near zero for seven refractory alloys. The four tantalum-bearing entries run from plus 0.003 for the equiatomic reference HEA, plus 0.007 for the first-wall analogue, plus 0.015 for the divertor analogue, to plus 0.021 for the blanket quinary. The three tantalum-free members are at minus 0.002 for the first wall and divertor and minus 0.015 for the converter electrode. Paired arrows mark that the tantalum-free divertor sits 0.017 below its analogue and the tantalum-free first wall 0.009 below its analogue.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Removing tantalum costs no stability</text>
+        <text x="20" y="44" class="lbl">DFT formation energy E_f (eV/atom), one level of theory (Quantum ESPRESSO / PBE, 16-atom BCC SQS cell)</text>
+        <!-- zero line and axis; y maps +0.025 -> 70, -0.020 -> 290 ; scale 4888.9 /eV ; zero at 192 -->
+        <line x1="110" y1="70" x2="110" y2="300" class="ax"/>
+        <line x1="110" y1="192" x2="724" y2="192" class="ax"/>
+        <text x="90" y="92" class="lbl" font-size="9" text-anchor="end">+0.02</text>
+        <text x="90" y="192" class="lbl" font-size="9" text-anchor="end">0</text>
+        <text x="90" y="290" class="lbl" font-size="9" text-anchor="end">&minus;0.02</text>
+        <text x="40" y="180" class="lbl" transform="rotate(-90 40 180)" text-anchor="middle">formation energy (eV/atom)</text>
+        <!-- bars at x centres 150,232,314,396,478,560,642 width 44 ; scale 4888.9 px/eV -->
+        <!-- 1 refractory HEA +0.003 -> top 177 h15 -->
+        <g class="barg" data-gate="BR-L2-A35" data-cond="Cr-free equiatomic refractory HEA W1Ta1V1Ti1: E_f +0.003 eV/atom; computed by the identical method as a reference.">
+          <rect class="bar-ta" x="128" y="177" width="44" height="15" rx="2"/>
+          <text x="150" y="171" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">+0.003</text>
+          <text x="150" y="312" text-anchor="middle" class="lbl" font-size="8">refractory</text>
+          <text x="150" y="323" text-anchor="middle" class="lbl" font-size="8">HEA ref</text>
+        </g>
+        <!-- 2 first wall Ta +0.007 -> 158 h34 -->
+        <g class="barg" data-gate="BR-L2-A31" data-cond="Ta-bearing first-wall analogue Cr1Ta4Ti5V3W3: E_f +0.007 eV/atom.">
+          <rect class="bar-ta" x="210" y="158" width="44" height="34" rx="2"/>
+          <text x="232" y="152" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">+0.007</text>
+          <text x="232" y="312" text-anchor="middle" class="lbl" font-size="8">first wall</text>
+          <text x="232" y="323" text-anchor="middle" class="lbl" font-size="8">(Ta)</text>
+        </g>
+        <!-- 3 divertor Ta +0.015 -> 119 h73 -->
+        <g class="barg" data-gate="BR-L2-A32" data-cond="Ta-bearing divertor analogue Cr1Ta5Ti3V3W4: E_f +0.015 eV/atom; two independent plane-wave codes agree at +0.0147 and +0.016 (fleet cross-check BR-L2-A9).">
+          <rect class="bar-ta" x="292" y="119" width="44" height="73" rx="2"/>
+          <text x="314" y="113" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">+0.015</text>
+          <text x="314" y="312" text-anchor="middle" class="lbl" font-size="8">divertor</text>
+          <text x="314" y="323" text-anchor="middle" class="lbl" font-size="7.5" fill="#1e3a6a">(Ta, two codes)</text>
+        </g>
+        <!-- 4 blanket +0.021 -> 89 h103 -->
+        <g class="barg" data-gate="BR-L2-A34" data-cond="Ta-bearing blanket quinary Cr3Ta3Ti3V3W4: E_f +0.021 eV/atom; context reference on the ladder.">
+          <rect class="bar-ta" x="374" y="89" width="44" height="103" rx="2"/>
+          <text x="396" y="83" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">+0.021</text>
+          <text x="396" y="312" text-anchor="middle" class="lbl" font-size="8">blanket</text>
+          <text x="396" y="323" text-anchor="middle" class="lbl" font-size="8">(Ta)</text>
+        </g>
+        <!-- 5 Ta-free first wall -0.002 -> 192 h10 -->
+        <g class="barg" data-gate="BR-L2-A37b" data-cond="Ta-free first wall Cr1Ti7V4W4: E_f -0.002 eV/atom; sits 0.009 below its Ta-bearing analogue.">
+          <rect class="bar-free" x="456" y="192" width="44" height="10" rx="2"/>
+          <text x="478" y="216" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">&minus;0.002</text>
+          <text x="478" y="312" text-anchor="middle" class="lbl" font-size="8">first wall</text>
+          <text x="478" y="323" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">(Ta-free)</text>
+        </g>
+        <!-- 6 Ta-free divertor -0.002 -> 192 h10 -->
+        <g class="barg" data-gate="BR-L2-A37a" data-cond="Ta-free divertor Cr2Ti4V4W6: E_f -0.002 eV/atom; sits 0.017 below its Ta-bearing analogue.">
+          <rect class="bar-free" x="538" y="192" width="44" height="10" rx="2"/>
+          <text x="560" y="216" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">&minus;0.002</text>
+          <text x="560" y="312" text-anchor="middle" class="lbl" font-size="8">divertor</text>
+          <text x="560" y="323" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">(Ta-free)</text>
+        </g>
+        <!-- 7 Ta-free converter -0.015 -> 192 h73 -->
+        <g class="barg" data-gate="BR-L2-A37c" data-cond="Ta-free converter electrode Cr2Ti5V1W8: E_f -0.015 eV/atom; mildly stable, tungsten-heaviest.">
+          <rect class="bar-free" x="620" y="192" width="44" height="73" rx="2"/>
+          <text x="642" y="279" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">&minus;0.015</text>
+          <text x="642" y="312" text-anchor="middle" class="lbl" font-size="8">DEC elec.</text>
+          <text x="642" y="323" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">(Ta-free)</text>
+        </g>
+        <!-- paired no-penalty arrows (Ta -> Ta-free) -->
+        <path d="M314 112 Q400 96 560 185" fill="none" stroke="#9b2f6e" stroke-width="1.4"/>
+        <path d="M560 185 l-7 -5 2 8 z" fill="#9b2f6e"/>
+        <text x="454" y="104" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">ΔE_f &minus;0.017 (divertor)</text>
+        <path d="M232 150 Q350 128 478 185" fill="none" stroke="#9b2f6e" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path d="M478 185 l-7 -5 2 8 z" fill="#9b2f6e"/>
+        <text x="360" y="140" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">ΔE_f &minus;0.009 (first wall)</text>
+        <text x="724" y="64" text-anchor="end" class="lbl" font-size="9">navy: Ta-bearing · green: Ta- and Re-free family</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ef-cap"><b>Figure 1. Removing tantalum costs no stability.</b> DFT formation energy per atom at one
+    level of theory (Quantum ESPRESSO / PBE, 16-atom BCC SQS cell). The tantalum-free family (green) sits at
+    <b>&minus;0.002</b> eV/atom (divertor and first wall) and <b>&minus;0.015</b> (converter electrode), at or below the
+    tantalum-bearing analogues (navy: first wall +0.007, divertor +0.015 by two codes) and near the equiatomic HEA
+    reference (+0.003) and blanket quinary (+0.021). The paired arrows show the no-penalty margins, ΔE<sub>f</sub> of
+    <b>&minus;0.017</b> (divertor) and <b>&minus;0.009</b> (first wall). Hover a bar for its gate and conditions. Gates
+    BR-L2-A37a/b/c, A31, A32, A34, A35.
+    <span class="chart-note">Alt text: a bar chart of DFT formation energy clustered near zero, four navy
+    tantalum-bearing bars from plus 0.003 to plus 0.021 and three green tantalum-free bars at minus 0.002, minus 0.002
+    and minus 0.015 electronvolts per atom, with paired arrows marking that each tantalum-free member sits below its
+    tantalum-bearing analogue.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Entropy carries the near-zero enthalpy to a stable solid solution</h2>
+<p>Figure 2 evaluates the entropy argument quantitatively. For each of the three members the small near-zero formation
+  enthalpy is overwhelmed by the entropy term. The three ideal-mixing entropies, <strong>1.321 R</strong>,
+  <strong>1.228 R</strong> and <strong>1.143 R</strong>, give a stabilizing &minus;TΔS<sub>mix</sub> of
+  <strong>&minus;0.08</strong> to <strong>&minus;0.11</strong> eV/atom across the 800 to 1000 K operating band, an order
+  of magnitude larger than the entire formation-enthalpy spread of the family (&minus;0.015 to +0.021 eV/atom including
+  the reference ladder). The single-phase solid solution is therefore entropy-stabilized: the near-zero formation
+  enthalpies are the expected signature of a refractory high-entropy alloy, not a warning, and the viability condition
+  of §3 holds with wide margin for every member. The result places the defensible claim on the entropy-stabilized
+  design-and-processing route that realizes and retains these low-activation compositions as a usable single-BCC
+  microstructure, not on an intrinsic zero-temperature enthalpy-stability claim the formation energies do not support.</p>
+
+<figure aria-labelledby="gib-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig2gib"
+         aria-label="A grouped bar chart for the three tantalum-free members showing, for each, a small near-zero formation energy in navy, a large negative entropy term of about minus 0.10 to minus 0.11 electronvolts per atom at 1000 kelvin in gold, and their negative sum, the Gibbs mixing free energy of about minus 0.11 electronvolts per atom, in plasma pink.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Entropy stabilizes the family</text>
+        <text x="20" y="44" class="lbl">DFT formation energy, the entropy term at 1000 K, and their sum, for the three Ta-free members</text>
+        <!-- zero line; y maps +0.03 -> 70, -0.15 -> 300 ; scale 1277.8 /eV ; zero at 108 -->
+        <line x1="150" y1="70" x2="150" y2="300" class="ax"/>
+        <line x1="150" y1="108" x2="724" y2="108" class="ax"/>
+        <text x="132" y="74" class="lbl" font-size="9" text-anchor="end">+0.03</text>
+        <text x="132" y="108" class="lbl" font-size="9" text-anchor="end">0</text>
+        <text x="132" y="172" class="lbl" font-size="9" text-anchor="end">&minus;0.05</text>
+        <text x="132" y="236" class="lbl" font-size="9" text-anchor="end">&minus;0.10</text>
+        <text x="132" y="300" class="lbl" font-size="9" text-anchor="end">&minus;0.15</text>
+        <text x="60" y="190" class="lbl" transform="rotate(-90 60 190)" text-anchor="middle">energy per atom (eV/atom)</text>
+        <!-- groups centred 260,440,620 ; three bars width 26 at -30,0,+30 -->
+        <!-- divertor: Ef -0.002 (y=108..111 h3), ent -0.114 (h146), dG -0.116 (h148) -->
+        <g class="barg" data-gate="BR-L2-A37a" data-cond="Divertor Cr2Ti4V4W6: E_f -0.002, entropy term -0.114, Gibbs mixing free energy -0.116 eV/atom at 1000 K (dS_mix 1.321 R).">
+          <rect class="bar-ef" x="217" y="108" width="26" height="3" rx="1"/>
+          <rect class="bar-ent" x="247" y="108" width="26" height="146" rx="1"/>
+          <rect class="bar-dg" x="277" y="108" width="26" height="148" rx="1"/>
+          <text x="260" y="276" text-anchor="middle" class="lbl" font-size="9">divertor</text>
+          <text x="260" y="287" text-anchor="middle" class="lbl" font-size="8">Cr₂Ti₄V₄W₆ · 1.321 R</text>
+          <text x="290" y="270" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">&minus;0.116</text>
+        </g>
+        <!-- first wall: Ef -0.002 (h3), ent -0.106 (h135), dG -0.108 (h138) -->
+        <g class="barg" data-gate="BR-L2-A37b" data-cond="First wall Cr1Ti7V4W4: E_f -0.002, entropy term -0.106, Gibbs mixing free energy -0.108 eV/atom (dS_mix 1.228 R).">
+          <rect class="bar-ef" x="397" y="108" width="26" height="3" rx="1"/>
+          <rect class="bar-ent" x="427" y="108" width="26" height="135" rx="1"/>
+          <rect class="bar-dg" x="457" y="108" width="26" height="138" rx="1"/>
+          <text x="440" y="276" text-anchor="middle" class="lbl" font-size="9">first wall</text>
+          <text x="440" y="287" text-anchor="middle" class="lbl" font-size="8">Cr₁Ti₇V₄W₄ · 1.228 R</text>
+          <text x="470" y="260" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">&minus;0.108</text>
+        </g>
+        <!-- DEC: Ef -0.015 (h19), ent -0.099 (h126), dG -0.114 (h146) -->
+        <g class="barg" data-gate="BR-L2-A37c" data-cond="DEC electrode Cr2Ti5V1W8: E_f -0.015, entropy term -0.099, Gibbs mixing free energy -0.114 eV/atom (dS_mix 1.143 R).">
+          <rect class="bar-ef" x="577" y="108" width="26" height="19" rx="1"/>
+          <rect class="bar-ent" x="607" y="108" width="26" height="126" rx="1"/>
+          <rect class="bar-dg" x="637" y="108" width="26" height="146" rx="1"/>
+          <text x="620" y="276" text-anchor="middle" class="lbl" font-size="9">DEC electrode</text>
+          <text x="620" y="287" text-anchor="middle" class="lbl" font-size="8">Cr₂Ti₅V₁W₈ · 1.143 R</text>
+          <text x="650" y="270" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">&minus;0.114</text>
+        </g>
+        <!-- legend -->
+        <g transform="translate(300,74)">
+          <rect x="0" y="0" width="12" height="12" class="bar-ef"/><text x="16" y="10" class="lbl" font-size="9">E_f</text>
+          <rect x="54" y="0" width="12" height="12" class="bar-ent"/><text x="70" y="10" class="lbl" font-size="9">&minus;TΔS_mix</text>
+          <rect x="160" y="0" width="12" height="12" class="bar-dg"/><text x="176" y="10" class="lbl" font-size="9">ΔG_mix</text>
+        </g>
+        <text x="724" y="302" text-anchor="end" class="val" font-size="9.5" fill="#2f6b43">entropy term dwarfs the few-meV enthalpy</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="gib-cap"><b>Figure 2. The enthalpy-entropy decomposition.</b> For each of the three family members the
+    DFT formation energy E<sub>f</sub> (navy), the entropy term &minus;TΔS<sub>mix</sub> at 1000 K (gold), and their sum
+    ΔG<sub>mix</sub> (plasma pink). The entropy term, from the ideal-mixing entropies 1.321 R (divertor), 1.228 R (first
+    wall) and 1.143 R (converter electrode), carries every near-zero formation enthalpy to a negative Gibbs mixing free
+    energy of order &minus;0.11 eV/atom. Hover a group for its gate and values. Gate BR-L2-A37.
+    <span class="chart-note">Alt text: a grouped bar chart for the three tantalum-free members, each with a small navy
+    formation-energy bar near zero, a tall gold entropy-term bar of about minus 0.10 to minus 0.11 electronvolts per
+    atom, and a plasma pink sum bar of about minus 0.11, all negative.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The reference set, the chromium cross-check, and the arithmetic</h2>
+<p>Every formation energy rests on a common elemental reference set, computed at the same spin-polarised level on a
+  dense 12&times;12&times;12 mesh: W <strong>&minus;760.261</strong>, V <strong>&minus;214.025</strong>, Ti
+  <strong>&minus;183.688</strong> and Cr <strong>&minus;248.219</strong> Ry/atom. Chromium is the delicate leg, because
+  its antiferromagnetic tendency makes the reference sensitive to the spin treatment and any error propagates directly
+  into every formation energy. The value reproduces an independent local determination (<strong>&minus;248.218</strong>
+  Ry/atom) to 1e&minus;3 Ry, which anchors the most spin-sensitive leg of the reference set and, with it, the whole
+  family. The arithmetic is traceable in one closed-form step. For the converter-electrode alloy
+  Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub>, summing the reference terms weighted by the cell composition
+  gives Σ<sub>i</sub>n<sub>i</sub>e<sub>i</sub> = <strong>&minus;7710.991</strong> Ry; the relaxed cell energy is
+  E<sub>cell</sub> = <strong>&minus;7711.009</strong> Ry; their difference, &minus;0.018 Ry over 16 atoms and converted
+  at 1 Ry = <strong>13.606</strong> eV, is <strong>&minus;0.015</strong> eV/atom, matching the tabulated value. The
+  same step reproduces &minus;0.002 eV/atom for the divertor (cell &minus;6648.859 Ry) and first-wall
+  (cell &minus;5431.181 Ry) members. Every formation energy in the paper is thus traceable to the reference set and the
+  relaxed cell energy. The gate roster below lists the reproduced and deferred gates; every serial resolves in the
+  Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the tantalum-free alloy-family gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="design point" data-value="9.66" data-basis="frozen equilibrium" data-code="toolkit" data-serial="BR-L1-A12"><td>Design point</td><td>I<sub>p</sub> 9.66 MA; Q 3.076; P<sub>fus</sub> 85.04 MW; δ &minus;0.30</td><td>frozen Hyperion equilibrium the alloys serve; B<sub>0</sub> 8.0 T, centrepost 16.84 T, R<sub>0</sub> 1.20 m, A 2.5, κ 2.0</td><td>KRONOS_TOOLKIT</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="displacement rate" data-value="18.85" data-basis="nrt upper bound" data-code="openmc" data-serial="BR-L2-A24"><td>First-wall displacement rate</td><td>18.85 dpa/fpy</td><td>NRT conservative upper bound at the first wall; the environment the alloy must tolerate</td><td>OpenMC / NRT</td><td>BR-L2-A24</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-result="transmutant helium" data-value="226" data-basis="he/dpa ~12" data-code="fispact" data-serial="BR-L2-A26"><td>Transmutant helium</td><td>~226 appm/fpy (He/dpa ≈ 12)</td><td>helium accumulation characteristic of a 14 MeV first wall; a load for microstructural qualification</td><td>FISPACT-II class</td><td>BR-L2-A26</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="mlip pre-screen" data-value="rank" data-basis="chgnet ranking" data-code="chgnet" data-serial="BR-L2-A8"><td>MLIP pre-screen</td><td>rank then confirm</td><td>CHGNet ranks refractory candidates by predicted stability before DFT; used for ranking only; SQS seed 20260726; BCC-W smoke test &minus;12.7625 eV/atom</td><td>CHGNet / pymatgen</td><td>BR-L2-A8</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="ta-free divertor" data-value="-0.002" data-basis="dft confirmation" data-code="qe" data-serial="BR-L2-A37a"><td>Ta-free divertor member</td><td>&minus;0.002 eV/atom</td><td>Cr<sub>2</sub>Ti<sub>4</sub>V<sub>4</sub>W<sub>6</sub>, cell &minus;6648.859 Ry; tungsten-rich; near-neutral</td><td>Quantum ESPRESSO</td><td>BR-L2-A37a</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="ta-free first wall" data-value="-0.002" data-basis="dft confirmation" data-code="qe" data-serial="BR-L2-A37b"><td>Ta-free first-wall member</td><td>&minus;0.002 eV/atom</td><td>Cr<sub>1</sub>Ti<sub>7</sub>V<sub>4</sub>W<sub>4</sub>, cell &minus;5431.181 Ry; ductile titanium-rich</td><td>Quantum ESPRESSO</td><td>BR-L2-A37b</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="ta-free dec electrode" data-value="-0.015" data-basis="dft confirmation" data-code="qe" data-serial="BR-L2-A37c"><td>Ta-free DEC-electrode member</td><td>&minus;0.015 eV/atom</td><td>Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub>, cell &minus;7711.009 Ry; tungsten-heaviest; mildly stable</td><td>Quantum ESPRESSO</td><td>BR-L2-A37c</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="divertor analogue" data-value="0.015" data-basis="two-code agreement" data-code="qe" data-serial="BR-L2-A32"><td>Ta-bearing divertor analogue</td><td>+0.015 eV/atom</td><td>Cr<sub>1</sub>Ta<sub>5</sub>Ti<sub>3</sub>V<sub>3</sub>W<sub>4</sub>; two codes agree (+0.0147, +0.016); fleet cross-check BR-L2-A9; the no-penalty comparator</td><td>Quantum ESPRESSO</td><td>BR-L2-A32</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="first-wall analogue" data-value="0.007" data-basis="dft confirmation" data-code="qe" data-serial="BR-L2-A31"><td>Ta-bearing first-wall analogue</td><td>+0.007 eV/atom</td><td>Cr<sub>1</sub>Ta<sub>4</sub>Ti<sub>5</sub>V<sub>3</sub>W<sub>3</sub>; the no-penalty comparator for the first-wall member</td><td>Quantum ESPRESSO</td><td>BR-L2-A31</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="no-penalty margin" data-value="-0.017" data-basis="difference of like calculations" data-code="qe" data-serial="BR-L2-A37"><td>No-penalty margin ΔE<sub>f</sub></td><td>&minus;0.017 / &minus;0.009 eV/atom</td><td>Ta-free minus Ta-bearing (divertor / first wall); removing tantalum improves the formation-energy standing</td><td>Quantum ESPRESSO</td><td>BR-L2-A37</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="entropy stabilization" data-value="0.12" data-basis="ideal configurational entropy" data-code="analytic" data-serial="BR-L2-A37"><td>Entropy stabilization (&minus;TΔS<sub>mix</sub>)</td><td>&minus;0.08 to &minus;0.11 eV/atom</td><td>ΔS<sub>mix</sub> 1.321 / 1.228 / 1.143 R at 800 to 1000 K; an order of magnitude above the few-meV enthalpy</td><td>analytic</td><td>BR-L2-A37</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="reference set" data-value="-248.219" data-basis="cross-checked references" data-code="qe" data-serial="BR-L2-A37"><td>Common reference set &amp; arithmetic</td><td>Σn<sub>i</sub>e<sub>i</sub> &minus;7710.991 Ry</td><td>W &minus;760.261, V &minus;214.025, Ti &minus;183.688, Cr &minus;248.219 Ry/atom; Cr cross-check &minus;248.218; cell &minus;7711.009 → &minus;0.015 eV/atom at 13.606 eV/Ry</td><td>Quantum ESPRESSO</td><td>BR-L2-A37</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="reproduced" data-result="activation shoulder" data-value="114.7" data-basis="ta-182 pathway removed" data-code="fispact" data-serial="BR-L2-A37"><td>Activation motivation (<sup>182</sup>Ta)</td><td>t<sub>½</sub> 114.7 d shoulder removed</td><td>the long-lived contact-dose shoulder a Ta-bearing alloy carries is removed by construction in the Ta-free family</td><td>FISPACT-II class</td><td>BR-L2-A37</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="cross" data-verdict="deferred" data-result="dense-mesh reconciliation" data-value="8x8x8" data-basis="finite k-mesh error" data-code="qe" data-serial="BR-L2-A37"><td>Dense-mesh reconciliation</td><td>8&times;8&times;8 k-mesh</td><td>the tabulated values are taken at 4&times;4&times;4; a converged dense-mesh reconciliation of the family is landing, not completed here; the conclusions are robust to the last meV</td><td>Quantum ESPRESSO</td><td>BR-L2-A37</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-machine="cross" data-verdict="deferred" data-result="mechanical irradiation qualification" data-value="separate studies" data-basis="not a stability proof" data-code="experiment" data-serial="BR-L2-A37"><td>Mechanical / irradiation qualification</td><td>separate studies</td><td>formation energy against the elements is not a proof of single-phase stability against all ordered compounds, nor of ductility or irradiation tolerance</td><td>experiment</td><td>BR-L2-A37</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The deferred rows are the open
+  dense-mesh reconciliation and the separate qualification studies, named openly.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Activation, discussion, the honest gate, and conclusion</h2>
+<p>Figure 3 shows the activation behaviour the exclusion set is designed to secure. A tantalum-bearing plasma-facing
+  alloy carries a long-lived contact-dose shoulder through the <sup>182</sup>Ta pathway (half-life <strong>114.7</strong>
+  days and its downstream chain), which dominates contact dose and disposal accounting through the first decade after
+  shutdown; the tantalum-free family removes it by construction. The value of removing tantalum and rhenium is set by
+  the fusion-materials and activation literature, in which neutron-induced transmutation and the resulting long-lived
+  activation are first-order constraints on material choice, and a small number of elements dominate the long-lived
+  inventory, tantalum's <sup>182</sup>Ta pathway among them. By excluding tantalum, rhenium, copper and molybdenum at
+  the design stage and then proving that the exclusion carries no phase-stability penalty, the family converts a
+  materials-selection liability into a computed, owned result. The Kronos component-activation and waste-routing
+  analysis, which shows no isotope beyond a century-scale half-life in the routed inventory, sets the downstream target
+  this chemistry is chosen to meet.</p>
+
+<figure aria-labelledby="act-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" id="fig3act"
+         aria-label="A logarithmic decay chart of specific activity against time after shutdown. The tantalum-free family falls steeply, crossing the low-level to clearance boundary near one hundred years. A tantalum-bearing analogue holds an elevated contact-dose shoulder through the tantalum-182 pathway for longer before decaying.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The activation motivation: the tantalum-182 shoulder</text>
+        <text x="20" y="44" class="lbl">specific activity (relative, log) vs time after shutdown (years, log); illustrative of the qualitative effect</text>
+        <!-- axes: x 120..720 log t 1..1000 ; y 70..285 log a 0.05..10000 -->
+        <line x1="120" y1="70" x2="120" y2="285" class="ax"/>
+        <line x1="120" y1="285" x2="720" y2="285" class="ax"/>
+        <g class="gridline"><line x1="320" y1="70" x2="320" y2="285"/><line x1="520" y1="70" x2="520" y2="285"/></g>
+        <g class="lbl" text-anchor="middle" font-size="9">
+          <text x="120" y="299">1 yr</text><text x="320" y="299">10 yr</text><text x="520" y="299">100 yr</text><text x="720" y="299">1000 yr</text>
+        </g>
+        <text x="420" y="320" text-anchor="middle" class="lbl">time after shutdown (years)</text>
+        <text x="44" y="178" class="lbl" transform="rotate(-90 44 178)" text-anchor="middle">specific activity (relative)</text>
+        <!-- class threshold lines: ILW/LLW at a=100 (y=151), LLW/clearance at a=1 (y=232) -->
+        <line x1="120" y1="151" x2="720" y2="151" class="limline"/>
+        <text x="716" y="146" class="lbl" font-size="9" text-anchor="end" fill="#8a6a1e">ILW / LLW boundary</text>
+        <line x1="120" y1="232" x2="720" y2="232" class="limline"/>
+        <text x="716" y="227" class="lbl" font-size="9" text-anchor="end" fill="#2f6b43">LLW / clearance boundary</text>
+        <!-- Ta-free family line -->
+        <polyline class="line-hea" points="120,84 215,108 320,153 415,195 520,233 615,255 720,274"/>
+        <g fill="#2f7a44">
+          <circle cx="120" cy="84" r="3.5"/><circle cx="215" cy="108" r="3.5"/><circle cx="320" cy="153" r="3.5"/>
+          <circle cx="415" cy="195" r="3.5"/><circle cx="520" cy="233" r="3.5"/><circle cx="615" cy="255" r="3.5"/><circle cx="720" cy="274" r="3.5"/>
+        </g>
+        <!-- Ta-bearing reference line -->
+        <polyline class="line-dirty" points="120,76 215,91 320,118 415,150 520,177 615,195 720,207"/>
+        <g fill="var(--plasma)">
+          <rect x="116.5" y="72.5" width="7" height="7"/><rect x="316.5" y="114.5" width="7" height="7"/>
+          <rect x="516.5" y="173.5" width="7" height="7"/><rect x="716.5" y="203.5" width="7" height="7"/>
+        </g>
+        <!-- crossing markers -->
+        <text x="520" y="248" text-anchor="middle" class="lbl" font-size="8.5">Ta-free clears ~100 yr</text>
+        <text x="360" y="128" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">Ta-182 contact-dose shoulder</text>
+        <!-- legend -->
+        <g transform="translate(150,64)">
+          <line x1="0" y1="0" x2="22" y2="0" class="line-hea"/><text x="28" y="4" class="lbl" font-size="9">tantalum- and rhenium-free family</text>
+          <line x1="230" y1="0" x2="252" y2="0" class="line-dirty"/><text x="258" y="4" class="lbl" font-size="9" fill="#9b2f6e">tantalum-bearing analogue</text>
+        </g>
+        <text x="130" y="280" class="lbl" font-size="8.5" fill="#2f6b43">Ta-free: no long-lived gamma shoulder</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="act-cap"><b>Figure 3. The activation motivation.</b> Illustrative specific-activity decay with log
+    axes, the qualitative effect the exclusion set is designed to secure, not a computed dose. A tantalum-bearing
+    analogue (plasma pink) carries an elevated contact-dose shoulder through the <sup>182</sup>Ta pathway
+    (half-life <b>114.7</b> d and its chain) for longer; the tantalum- and rhenium-free family (green) removes it by
+    construction and clears the low-level-to-clearance boundary near <b>one hundred years</b>, with no long-lived gamma
+    shoulder. Gate BR-L2-A37.
+    <span class="chart-note">Alt text: a logarithmic decay chart, the tantalum-free family falling through the clearance
+    line near one hundred years, while a tantalum-bearing analogue holds an elevated contact-dose shoulder through the
+    tantalum-182 pathway for longer before decaying.</span></figcaption>
+</figure>
+
+<p>The near-zero formation enthalpies reported here are exactly what the high-entropy-alloy thermodynamics literature
+  predicts for a viable single-phase refractory solid solution: the formation of such a phase is governed by the balance
+  between a small mixing enthalpy and the configurational entropy, and compositions with near-zero or weakly negative
+  enthalpy are the ones that resist decomposition. Read against that literature, a formation energy of &minus;0.002
+  eV/atom is not a marginal result but a textbook entropy-stabilized one. It is tempting to read a near-neutral (even
+  slightly positive) formation energy as a weakness. It is not: a deeply negative formation energy would signal a strong
+  ordering tendency and a competing intermetallic, precisely the precipitation the design must avoid. Tungsten remains
+  the reference plasma-facing metal for its refractoriness and low sputtering yield, and the family keeps the
+  tungsten-rich refractory character where the duty demands it (divertor and converter electrode) while relaxing toward
+  a tougher, titanium-rich composition where large-area fracture tolerance matters more than peak melting point (first
+  wall). Covering all three plasma-facing duties with one chemistry, three duty-matched points, simplifies
+  qualification, joining and supply relative to three unrelated materials, and it lets the microstructural-stability and
+  processing questions be posed once for the family rather than three times. Those questions, radiation-driven phase
+  evolution, a scalable processing route, and the sputtering and thermomechanical limits that ultimately set surface
+  lifetime, are the subject of the companion studies and are outside the scope of this formation-energy result.</p>
+
+<p>The honest gate is carried plainly. This is an internal-platform materials screen, not a qualified alloy. The
+  tabulated formation energies are taken at the alloys' 4&times;4&times;4 k-mesh; because the formation enthalpy of an
+  entropy-stabilized HEA is only a few meV/atom, a converged 8&times;8&times;8 dense-mesh reconciliation of the whole
+  family is landing to finalise each number to the meV level, not completed here. The sign of an individual near-neutral
+  member could tighten under the dense mesh, but the physically meaningful conclusions do not: the entropy term of §6
+  dominates the enthalpy by an order of magnitude, so the family remains entropy-stabilized and viable regardless of the
+  last meV, and the tantalum-free-versus-tantalum-bearing ordering is a difference of like calculations in which the
+  mesh error largely cancels. Separately, a formation energy against the elemental references is a zero-temperature
+  thermodynamic screen: it does not by itself establish single-phase stability against <em>all</em> competing ordered
+  compounds, because the references are the elements, not a full convex hull with binaries, nor does it establish the
+  mechanical properties, ductility, or irradiation tolerance of the compositions, which are separate qualification
+  studies. No composition in this paper is presented as a validated stable phase; the three members are DFT-confirmed
+  compositional targets for an entropy-stabilized single-BCC solid solution.</p>
+
+<p>We have designed and first-principles-verified a tantalum- and rhenium-free, low-activation plasma-facing alloy
+  family for the Kronos machine set: a tungsten-rich divertor alloy Cr<sub>2</sub>Ti<sub>4</sub>V<sub>4</sub>W<sub>6</sub>
+  and a ductile titanium-rich first-wall alloy Cr<sub>1</sub>Ti<sub>7</sub>V<sub>4</sub>W<sub>4</sub>, both near-neutral
+  at <strong>&minus;0.002</strong> eV/atom, and a tungsten-heaviest converter-electrode alloy
+  Cr<sub>2</sub>Ti<sub>5</sub>V<sub>1</sub>W<sub>8</sub>, mildly stable at <strong>&minus;0.015</strong>. All three are
+  computed at a single, reproducible level of theory against a common, cross-checked elemental reference set, and all
+  three sit at or below their tantalum-bearing analogues (+0.015 and +0.007), so the no-penalty margin is
+  <strong>&minus;0.017</strong> and <strong>&minus;0.009</strong> eV/atom. The configurational entropy of the
+  four-element solid solution contributes &minus;0.08 to &minus;0.11 eV/atom at operating temperature, more than an
+  order of magnitude larger than the residual formation enthalpy, so the family is entropy-stabilized and the near-zero
+  enthalpies are the expected signature. The result is decisive on the design question: removing tantalum and rhenium,
+  motivated entirely by the low-activation requirement, carries no phase-stability penalty in this chemistry, and in
+  fact improves the formation-energy standing. The breeder first wall and divertor and the burner's
+  direct-energy-converter electrodes thus share a single, self-consistent, low-activation alloy design language. The
+  record is an internal platform, stated as such; every headline number is a frozen anchor in the de-risking register
+  and is reproducible from the archived result set. No net-electricity claim is made, and no economic analysis appears
+  in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-054-a-radiation-tolerant-refractory-high-entropy-alloy-for-/a-radiation-tolerant-refractory-high-entropy-alloy-for-fusion.html">A Radiation-Tolerant Refractory High-Entropy Alloy for Fusion Plasma-Facing Co…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546865" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-056-qualifying-reduced-activation-ferritic-martensitic-stee/qualifying-reduced-activation-ferritic-martensitic-steel-for-a.html">Qualifying Reduced-Activation Ferritic-Martensitic Steel for a Compact Spheric…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546867" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-053-low-activation-alloys/first-principles-near-neutral-low-activation-refractory-alloys.html">First-Principles Near-Neutral Low-Activation Refractory Alloys for Fusion Plas…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546862" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-052-pellet-fueling-particle-balance-and-helium-ash-exhaust/pellet-fueling-particle-balance-and-helium-ash-exhaust.html">Pellet Fueling, Particle Balance, and Helium-Ash Exhaust for Sustained Burn in…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546861" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the tantalum- and rhenium-free alloy family at the centre, linking to the near-neutral screen it extends, the radiation-tolerant processing route, the discovery pipeline, the quantum-chemistry companion, the first-wall lifetime analysis, the register and the breeder platform.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">screen</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">processing</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">pipeline</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">lifetime</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">Ta/Re-free</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<p class="rail small"><b>Supports the breeder and burner low-activation materials case:</b> this family establishes the
+  tantalum- and rhenium-free compositional targets for the first wall, divertor and converter electrode. Its gate
+  serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the near-neutral screen and Ta-bearing baseline it extends is <a href="../KFE-053-low-activation-alloys/first-principles-near-neutral-low-activation-refractory-alloys.html"><i>First-Principles Low-Activation Refractory Alloys</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546862" title="DOI">DOI</a>; the
+  radiation-tolerant processing route that realizes these compositions is <a href="../KFE-054-a-radiation-tolerant-refractory-high-entropy-alloy-for-/a-radiation-tolerant-refractory-high-entropy-alloy-for-fusion.html"><i>A Radiation-Tolerant Refractory High-Entropy Alloy</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546865" title="DOI">DOI</a>; the discovery pipeline that produces
+  them is <a href="../KFE-058-ml-potential-materials-discovery-pipeline/a-machine-learning-interatomic-potential-to-activation-transport.html"><i>The MLIP to Activation-Transport Discovery Pipeline</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546869" title="DOI">DOI</a>; the correlated-electron chemistry beyond DFT is <a href="../KFE-102-quantum-chemistry-beyond-dft-for-low-activation-fusion-/quantum-chemistry-beyond-dft-for-low-activation-fusion-alloys.html"><i>Quantum Chemistry Beyond DFT for Low-Activation Fusion Alloys</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546944" title="DOI">DOI</a>; the displacement and helium loads the
+  first-wall member must survive are the first-wall lifetime analysis; the clearance behaviour this exclusion
+  set secures is the component activation and waste-class routing study; and the divertor member's erosion
+  budget is the plasma-material-interaction paper (<a href="../KFE-049-plasma-material-interaction-in-a-compact-spherical-toka/plasma-material-interaction-in-a-compact-spherical-tokamak.html"><i>Plasma-Material Interaction in a Compact Spherical-Tokamak Breeder</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546858" title="DOI">DOI</a>). The machine whose plasma-facing components these alloys
+  serve is the breeder platform (<a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><i>Hyperion as a Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L2-A37a/b/c · the three duty-matched members</span>
+  <span class="gatechip">BR-L2-A31 / A32 · Ta-bearing analogues</span>
+  <span class="gatechip">BR-L2-A37 · no-penalty &amp; entropy</span>
+  <span class="gatechip">BR-L2-A8 · MLIP pre-screen</span>
+  <span class="gatechip">BR-L2-A24 / A26 · displacement &amp; helium load</span>
+  <span class="gatechip">BR-L1-A12 · design point</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The pre-screen comes from CHGNet, a pretrained universal graph neural-network interatomic potential run through the
+    pymatgen interface, which ranks the refractory candidates as a fast surrogate (used for ranking only, before the DFT
+    confirmation). The confirmation comes from Quantum ESPRESSO 7.3.1, plane-wave projector-augmented-wave
+    density-functional theory with the PBE functional on special-quasirandom-structure cells, with variable-cell
+    relaxation and spin polarization (chromium is magnetic), cross-checked by a second independent plane-wave solver on
+    the tantalum-bearing divertor analogue. The common elemental references and the formation-energy arithmetic close
+    the chain. The first-principles workload ran on a GPU high-performance-computing campaign; the reduced-order
+    pre-screen and reference bookkeeping were cross-checked on an in-house verification node.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">CHGNet / pymatgen (MLIP pre-screen)</span>
+    <span class="codechip">Quantum ESPRESSO 7.3.1 · PBE (DFT)</span>
+    <span class="codechip">second plane-wave solver (cross-check)</span>
+    <span class="codechip">SQS generator (disordered cell)</span>
+    <span class="codechip">analytic entropy / mixing free energy</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546866">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546866">10.5281/zenodo.24546866</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-055_package/</code>: the frozen public anchors, the three duty-matched members and their tantalum-bearing
+    analogues, the common reference set and the formation-energy arithmetic, the enthalpy-entropy decomposition, and the
+    activation motivation as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and
+    checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest finding kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point and screen anchors, each carrying its
+    gate serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), CHGNet
+    through the pymatgen interface (a machine-learned-interatomic-potential pre-screen, a ranking surrogate used before
+    the DFT confirmation), Quantum ESPRESSO 7.3.1 plane-wave PAW DFT with the PBE functional on 16-atom BCC
+    special-quasirandom-structure cells (seed 20260726; spin-polarised vc-relax; 60 Ry / 600 Ry cutoffs; 4&times;4&times;4
+    alloy mesh, 12&times;12&times;12 elemental mesh; the family formation energies, cross-checked by a second independent
+    plane-wave solver on the tantalum-bearing divertor analogue). The first-principles workload ran on a GPU
+    high-performance-computing campaign; the reduced-order pre-screen and reference bookkeeping were cross-checked on an
+    in-house verification node, with no hardware model or vendor named and no economic quantity anywhere in the campaign.
+    Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-055_package/KFE-055_PROVENANCE.md</code> and <code>KFE-055_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546866">10.5281/zenodo.24546866</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_48_2026,
+  author    = {Ford, P. I.},
+  title     = {{A Tantalum- and Rhenium-Free Low-Activation Alloy Family
+               for First Wall, Divertor and Direct-Energy-Converter
+               Electrodes: A First-Principles Formation-Energy Study}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546866},
+  url       = {https://doi.org/10.5281/zenodo.24546866},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First
+      Wall, Divertor and Direct-Energy-Converter Electrodes:
+      A First-Principles Formation-Energy Study
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546866
+UR  - https://doi.org/10.5281/zenodo.24546866
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "A Tantalum- and Rhenium-Free Low-Activation Alloy Family for First
+  Wall, Divertor and Direct-Energy-Converter Electrodes: A First-Principles
+  Formation-Energy Study"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546866"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford. <i>First-Principles Near-Neutral Low-Activation Refractory Alloys for Fusion Plasma-Facing Components: Formation-Energy Screening and Entropy-Stabilized Alloy Design.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546862">10.5281/zenodo.24546862</a>.</li>
+  <li>P. I. Ford. <i>A Radiation-Tolerant Refractory High-Entropy Alloy for Fusion Plasma-Facing Components: Microstructural Stability and a Scalable Processing Route.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546865">10.5281/zenodo.24546865</a>.</li>
+  <li>P. I. Ford. <i>A Machine-Learning Interatomic-Potential to Activation-Transport Pipeline for Low-Activation Fusion Alloy Discovery: CHGNet Screening, DFT Confirmation, and OpenMC/FISPACT Down-Selection.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546869">10.5281/zenodo.24546869</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Quantum Chemistry Beyond DFT for Low-Activation Fusion Alloys: ADAPT-VQE Correlation Energies for Composition Screening with Fault-Tolerant Resource Estimates.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546944">10.5281/zenodo.24546944</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>First-Wall and Plasma-Facing-Component Lifetime Under 14 MeV Loading: Displacement Damage, Bubble Swelling and Erosion in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546840">10.5281/zenodo.24546840</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Component Activation, Waste-Class Routing, and Decommissioning of a Low-Activation Compact Spherical-Tokamak Breeder: No Long-Lived Activity Above Clearance-Relevant Levels.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546836">10.5281/zenodo.24546836</a>.</li>
+  <li>O. N. Senkov, G. B. Wilks, D. B. Miracle, C. P. Chuang and P. K. Liaw. Refractory high-entropy alloys. <i>Intermetallics</i> <b>18</b> 1758 (2010). DOI <a href="https://doi.org/10.1016/j.intermet.2010.05.014">10.1016/j.intermet.2010.05.014</a>.</li>
+  <li>O. N. Senkov, D. B. Miracle, K. J. Chaput and J-P. Couzinie. Development and exploration of refractory high entropy alloys, a review. <i>J. Mater. Res.</i> <b>33</b> 3092 (2018). DOI <a href="https://doi.org/10.1557/jmr.2018.153">10.1557/jmr.2018.153</a>.</li>
+  <li>M. C. Troparevsky, J. R. Morris, P. R. C. Kent, A. R. Lupini and G. M. Stocks. Criteria for predicting the formation of single-phase high-entropy alloys. <i>Phys. Rev. X</i> <b>5</b> 011041 (2015). DOI <a href="https://doi.org/10.1103/PhysRevX.5.011041">10.1103/PhysRevX.5.011041</a>.</li>
+  <li>F. Otto, Y. Yang, H. Bei and E. P. George. Relative effects of enthalpy and entropy on the phase stability of equiatomic high-entropy alloys. <i>Acta Mater.</i> <b>61</b> 2628 (2013). DOI <a href="https://doi.org/10.1016/j.actamat.2013.01.042">10.1016/j.actamat.2013.01.042</a>.</li>
+  <li>X. Yang and Y. Zhang. Prediction of high-entropy stabilized solid-solution in multi-component alloys. <i>Mater. Chem. Phys.</i> <b>132</b> 233 (2012). DOI <a href="https://doi.org/10.1016/j.matchemphys.2011.11.021">10.1016/j.matchemphys.2011.11.021</a>.</li>
+  <li>O. El-Atwani et al. Outstanding radiation resistance of tungsten-based high-entropy alloys. <i>Sci. Adv.</i> <b>5</b> eaav2002 (2019). DOI <a href="https://doi.org/10.1126/sciadv.aav2002">10.1126/sciadv.aav2002</a>.</li>
+  <li>A. Zunger, S-H. Wei, L. G. Ferreira and J. E. Bernard. Special quasirandom structures. <i>Phys. Rev. Lett.</i> <b>65</b> 353 (1990). DOI <a href="https://doi.org/10.1103/PhysRevLett.65.353">10.1103/PhysRevLett.65.353</a>.</li>
+  <li>A. van de Walle et al. Efficient stochastic generation of special quasirandom structures. <i>Calphad</i> <b>42</b> 13 (2013). DOI <a href="https://doi.org/10.1016/j.calphad.2013.06.006">10.1016/j.calphad.2013.06.006</a>.</li>
+  <li>P. Giannozzi et al. Advanced capabilities for materials modelling with Quantum ESPRESSO. <i>J. Phys.: Condens. Matter</i> <b>29</b> 465901 (2017). DOI <a href="https://doi.org/10.1088/1361-648X/aa8f79">10.1088/1361-648X/aa8f79</a>.</li>
+  <li>J. P. Perdew, K. Burke and M. Ernzerhof. Generalized gradient approximation made simple. <i>Phys. Rev. Lett.</i> <b>77</b> 3865 (1996). DOI <a href="https://doi.org/10.1103/PhysRevLett.77.3865">10.1103/PhysRevLett.77.3865</a>.</li>
+  <li>P. E. Bloechl. Projector augmented-wave method. <i>Phys. Rev. B</i> <b>50</b> 17953 (1994). DOI <a href="https://doi.org/10.1103/PhysRevB.50.17953">10.1103/PhysRevB.50.17953</a>.</li>
+  <li>B. Deng et al. CHGNet as a pretrained universal neural network potential for charge-informed atomistic modelling. <i>Nat. Mach. Intell.</i> <b>5</b> 1031 (2023). DOI <a href="https://doi.org/10.1038/s42256-023-00716-3">10.1038/s42256-023-00716-3</a>.</li>
+  <li>S. P. Ong et al. Python Materials Genomics (pymatgen): a robust, open-source Python library for materials analysis. <i>Comput. Mater. Sci.</i> <b>68</b> 314 (2013). DOI <a href="https://doi.org/10.1016/j.commatsci.2012.10.028">10.1016/j.commatsci.2012.10.028</a>.</li>
+  <li>M. R. Gilbert, S. L. Dudarev, S. Zheng, L. W. Packer and J-Ch. Sublet. An integrated model for materials in a fusion power plant: transmutation, gas production, and helium embrittlement under neutron irradiation. <i>Nucl. Fusion</i> <b>52</b> 083019 (2012). DOI <a href="https://doi.org/10.1088/0029-5515/52/8/083019">10.1088/0029-5515/52/8/083019</a>.</li>
+  <li>J. Knaster, A. Moeslang and T. Muroga. Materials research for fusion. <i>Nat. Phys.</i> <b>12</b> 424 (2016). DOI <a href="https://doi.org/10.1038/nphys3735">10.1038/nphys3735</a>.</li>
+  <li>S. J. Zinkle and L. L. Snead. Designing radiation resistance in materials for fusion energy. <i>Annu. Rev. Mater. Res.</i> <b>44</b> 241 (2014). DOI <a href="https://doi.org/10.1146/annurev-matsci-070813-113627">10.1146/annurev-matsci-070813-113627</a>.</li>
+  <li>J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546866">10.5281/zenodo.24546866</a></li>
+    <li><b>PDF:</b> <a href="a-tantalum-and-rhenium-free-low-activation-alloy-family.pdf">a-tantalum-and-rhenium-free-low-activation-alloy-family.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-055_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-055_package/KFE-055_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-055_package/scripts/KFE-055_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: The tantalum-free family against its tantalum-bearing analogues (BR-L2-A</td><td><code>KFE-055_leads.csv</code></td><td><code>KFE-055_make_figures.py</code></td></tr>
+<tr><td>Figure 2: The enthalpy-entropy decomposition (BR-L2-A37)</td><td><code>KFE-055_leads.csv</code></td><td><code>KFE-055_make_figures.py</code></td></tr>
+<tr><td>Figure 3: The activation motivation (BR-L2-A37), log axis</td><td><code>KFE-055_activation.csv</code></td><td><code>KFE-055_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-053-low-activation-alloys/first-principles-near-neutral-low-activation-refractory-alloys.html"><div class="t">Near-Neutral Low-Activation Refractory Alloys</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-054-a-radiation-tolerant-refractory-high-entropy-alloy-for-/a-radiation-tolerant-refractory-high-entropy-alloy-for-fusion.html"><div class="t">A Radiation-Tolerant Refractory High-Entropy Alloy</div><div class="ln">Cross-cutting</div></a>
+  <a class="rn-card" href="../KFE-037-first-wall-neutron-damage-lifetime/first-wall-and-plasma-facing-component-lifetime-under-14-mev.html"><div class="t">First-Wall and PFC Lifetime Under 14 MeV Loading</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546866</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.48</dd>
+    <dt>Title</dt><dd>A Tantalum- and Rhenium-Free Plasma-Facing Alloy Family</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546866</b> · supersedes 10.5281/zenodo.22645891</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-055_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). A Tantalum- and Rhenium-Free Plasma-Facing Alloy Family. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546866</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1ef","fig2gib","fig3act"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

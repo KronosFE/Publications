@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="d15f833418f70cb2">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast-Ion and Alpha-Particle Confinement in the Breeder, Kronos Fusion Energy</title>
+<meta name="description" content="Guiding-centre orbit-following of fusion-born alphas in the compact negative-triangularity spherical-tokamak breeder: 99.977% confined, sub-percent ripple losses and first-wall loads two-to-four orders of magnitude below the engineering scale. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fast-Ion and Alpha-Particle Confinement in the Breeder, Kronos Fusion Energy">
+<meta property="og:description" content="Full orbit-following confines the breeder's fusion-born alphas essentially completely (99.977%), refuting a 4.5% large-orbit shell estimate; ripple keeps the loss sub-percent and the first-wall load far below the engineering scale.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-017-alpha-fast-product-confinement/KFE-017_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-017-alpha-fast-product-confinement/fast-ion-and-alpha-particle-confinement-in-a-compact-spherical.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-017-alpha-fast-product-confinement/KFE-017_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-017-alpha-fast-product-confinement/fast-ion-and-alpha-particle-confinement-in-a-compact-spherical.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Fast-Ion and Alpha-Particle Confinement in a Compact Spherical-Tokamak Breeder: Sub-Percent Ripple Losses and First-Wall Loading from Orbit-Following Simulation">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546769">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-017-alpha-fast-product-confinement/fast-ion-and-alpha-particle-confinement-in-a-compact-spherical.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Fast ions; Alpha particles; Guiding-centre orbit-following; Canonical toroidal momentum; Toroidal-field ripple; First-wall loading; Monte-Carlo marker ensemble; Negative triangularity; Compact spherical tokamak; Alpha-particle heating">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Fast-Ion and Alpha-Particle Confinement in a Compact Spherical-Tokamak Breeder: Sub-Percent Ripple Losses and First-Wall Loading from Orbit-Following Simulation",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546769",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .track{fill:var(--line);opacity:.5}
+.svgfig .bar-plasma{fill:var(--plasma)}
+.svgfig .bar-steel{fill:#1e3a6a}
+.svgfig .bar-gold{fill:var(--kfe-gold)}
+.svgfig .bar-navy{fill:#12233f}
+.svgfig .bar-ref{fill:#9aa6b6}
+.svgfig .limline{stroke:#1e3a6a;stroke-width:2}
+.svgfig .boundline{stroke:#12233f;stroke-width:1.6;stroke-dasharray:5 3}
+.svgfig .engline{stroke:#2f7a44;stroke-width:2;stroke-dasharray:5 3}
+.svgfig .curve-loss{fill:none;stroke:var(--plasma);stroke-width:2.6}
+.svgfig .curve-peak{fill:none;stroke:#1e3a6a;stroke-width:2;stroke-dasharray:5 3}
+.svgfig .lcfs{fill:none;stroke:var(--kfe-gold);stroke-width:2.6}
+.svgfig .orbit{fill:none;stroke:var(--plasma);stroke-width:2}
+.svgfig .orbit-pass{fill:none;stroke:#1e3a6a;stroke-width:1.6}
+.svgfig .cpost{fill:#dfe7f2;stroke:#b7c3d6}
+.svgfig .axis-pt{fill:var(--plasma)}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m6 0h1m2 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h7m3 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h6m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h2m4 0h1m2 0h1m-20 1h1m5 0h1m1 0h3m2 0h1m1 0h3m2 0h3m2 0h3m-26 1h4m3 0h1m3 0h1m1 0h3m1 0h2m2 0h2m1 0h2m-28 1h1m1 0h1m2 0h3m1 0h2m4 0h4m1 0h1m1 0h1m-23 1h1m3 0h2m2 0h3m3 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-23 1h1m2 0h2m2 0h6m3 0h1m2 0h2m4 0h1m-27 1h2m1 0h1m2 0h1m1 0h1m4 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-28 1h1m1 0h2m1 0h3m3 0h1m2 0h1m5 0h1m1 0h4m-27 1h1m1 0h4m1 0h3m2 0h1m1 0h1m4 0h1m6 0h1m1 0h1m-27 1h2m2 0h7m2 0h3m1 0h1m5 0h2m-27 1h1m1 0h1m4 0h3m2 0h2m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h3m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h3m3 0h2m3 0h1m1 0h1m2 0h1m2 0h3m-24 1h1m1 0h1m1 0h3m1 0h2m1 0h2m1 0h4m2 0h5m1 0h3m-21 1h3m3 0h7m3 0h2m-26 1h7m2 0h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h3m2 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m5 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m1 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h7m4 0h7m-28 1h1m5 0h1m2 0h1m5 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m2 0h2m1 0h1m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Fast-ion &amp; alpha-particle confinement</div>
+  <h1 class="cover-title">Fast-Ion and Alpha-Particle Confinement in a Compact Spherical-Tokamak Breeder</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.10</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546769</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Fast-ion &amp; alpha-particle confinement</div>
+  <h1 class="title">Fast-Ion and Alpha-Particle Confinement in a Compact Spherical-Tokamak Breeder</h1>
+  <p class="claim">Sub-percent ripple losses and first-wall loading from orbit-following simulation.
+    <em>Fusion-born alphas carry a fifth of the reaction energy; they must stay confined to heat the plasma,
+    and whatever is lost must not scar the wall. In a machine this compact the orbits are large, so confinement
+    has to be computed rather than assumed. Full guiding-centre orbit-following confines them essentially
+    completely and leaves the wall load far below the engineering scale, with the one out-of-scope question
+    named in the open.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Fast-ion &amp; alpha confinement</span>
+    <span class="badge cross">Orbit-following</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.10</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546769</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645729</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="Large fast-alpha orbits are nonetheless confined: full orbit-following returns 99.977% confinement, two orders of magnitude better than a naive shell estimate, and the first-wall load sits far below the engineering scale.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the orbits -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE ORBITS · LARGE</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="210" height="210" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- centrepost band (inboard) -->
+          <rect class="cpost" x="28" y="24" width="18" height="162" rx="3"/>
+          <!-- negative-triangularity conformal wall -->
+          <path class="lcfs" d="M150 26 Q96 60 96 105 Q96 150 150 184 Q116 150 116 105 Q116 60 150 26 Z"/>
+          <!-- wide banana orbit (plasma-pink) -->
+          <path class="orbit" d="M138 60 Q104 88 108 120 Q112 150 150 162 Q120 140 120 112 Q120 80 138 60 Z"/>
+          <!-- near-axis potato orbit -->
+          <path class="orbit" d="M128 96 Q108 108 112 124 Q118 140 140 140 Q120 128 120 116 Q122 104 128 96 Z" opacity=".55"/>
+          <!-- thin passing orbit -->
+          <ellipse class="orbit-pass" cx="124" cy="105" rx="6" ry="40"/>
+          <circle class="axis-pt" cx="124" cy="105" r="3.4"/>
+          <text x="20" y="202" class="val" font-size="11">Δ_b/a = 0.33 · w_p/a = 0.48</text>
+          <text x="20" y="219" class="lbl" font-size="10.5">banana &amp; potato widths ≈ ⅓–½ of a</text>
+        </g>
+        <!-- arrow -->
+        <path d="M242 150 H286" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (2) the arbitration -->
+        <text x="300" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE ARBITRATION</text>
+        <g transform="translate(300,52)">
+          <rect x="0" y="0" width="236" height="202" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="30" class="lbl" font-size="11">Alpha loss fraction (log scale)</text>
+          <!-- log axis 0.01..10 across x 16..220 -->
+          <line x1="16" y1="150" x2="220" y2="150" class="ax"/>
+          <!-- shell 4.5% refuted (far right, grey) -->
+          <rect x="16" y="62" width="196" height="15" class="bar-ref" rx="2"/>
+          <text x="20" y="58" class="lbl" font-size="10">analytic shell 4.5% (refuted)</text>
+          <!-- orbit-following 0.023% (short, plasma) -->
+          <rect x="16" y="104" width="58" height="15" class="bar-plasma" rx="2"/>
+          <text x="20" y="100" class="lbl" font-size="10">full orbits 0.023%</text>
+          <text x="80" y="115" class="val" font-size="10.5" fill="var(--plasma)">99.977% confined</text>
+          <g class="lbl" text-anchor="middle" font-size="9">
+            <text x="16" y="166">0.01</text><text x="118" y="166">0.3</text><text x="220" y="166">10%</text>
+          </g>
+          <text x="16" y="190" class="val" font-size="11">two orders of magnitude lower</text>
+        </g>
+        <!-- arrow -->
+        <path d="M544 150 H588" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (3) the wall -->
+        <text x="604" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE WALL · BENIGN</text>
+        <g transform="translate(602,52)">
+          <rect x="0" y="0" width="234" height="202" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="16" y="30" class="lbl" font-size="11">First-wall alpha load vs the limit</text>
+          <line x1="18" y1="150" x2="214" y2="150" class="ax"/>
+          <!-- engineering scale line (green dashed, far up) -->
+          <line x1="18" y1="56" x2="214" y2="56" class="engline"/>
+          <text x="210" y="52" class="lbl" font-size="9.5" text-anchor="end" fill="#2f7a44">~0.5 MW/m² scale</text>
+          <!-- mean/peak loads (tiny bars near the floor) -->
+          <rect x="40" y="138" width="22" height="12" class="bar-plasma"/>
+          <text x="51" y="134" class="lbl" font-size="9" text-anchor="middle">mean 0.083</text>
+          <rect x="110" y="128" width="22" height="22" class="bar-steel"/>
+          <text x="121" y="124" class="lbl" font-size="9" text-anchor="middle">peak 1.94</text>
+          <text x="18" y="178" class="val" font-size="10.5">kW/m², not MW/m²</text>
+          <text x="18" y="194" class="lbl" font-size="10">ripple sub-percent · peaking ≈ 1.4</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The confinement case in three steps. The fast-alpha orbits are
+    large relative to this compact machine, with banana and potato widths one-third to one-half of the minor
+    radius, so confinement cannot be assumed. Full guiding-centre orbit-following nonetheless returns a confined
+    fraction of 99.977 percent, two orders of magnitude better than a naive large-orbit shell estimate of 4.5
+    percent, because conservation of the canonical toroidal momentum holds the wide orbits inside the plasma. The
+    residual first-wall alpha load is 0.083 kW/m² mean and 1.94 kW/m² peak, far below the roughly 0.5 MW/m²
+    engineering scale, and finite toroidal-field ripple keeps the loss sub-percent with only a modest toroidal
+    peaking near 1.4. <span class="chart-note">Alt text: a poloidal cross-section of wide alpha orbits feeds a
+    log-scale loss panel where full orbits sit far below the refuted shell estimate, which feeds a wall-load panel
+    showing loads far below the engineering limit.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">When deuterium and tritium fuse they throw off a fast helium nucleus, an
+    alpha particle, that carries a fifth of the energy released. Two things have to be true about those alphas.
+    They have to stay trapped in the magnetic bottle long enough to dump their energy back into the fuel, because
+    that self-heating is what keeps the reaction going. And the few that do escape must not land in one hot spot on
+    the wall. Neither can be taken on faith in a machine this small, because the looping paths the alphas trace are
+    a large fraction of the plasma's own size, so a back-of-the-envelope estimate warned they might lose almost
+    five percent. This paper settles it by tracking a hundred thousand of them, one simulated particle at a time,
+    through the real magnetic field. Essentially all of them, 99.977 percent, stay confined; the handful that leave
+    spread a load on the wall that is thousands of times gentler than what the wall is built to take. The reason
+    the simple estimate was wrong is a conservation law that keeps the wide loops from actually reaching the edge.
+    Adding the small ripple left by a finite number of magnets barely moves the number. The one question left open,
+    stated plainly, is a different kind of loss driven by plasma waves, which belongs to a companion stability
+    study, not to this one.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / aspect ratio / minor radius</td><td><b>1.20 m</b> / 2.5 / 0.48 m <span style="color:var(--muted)">(ε = 0.40)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Triangularity δ · elongation κ · poloidal beta β<sub>p</sub></td><td><b>−0.30</b> · 2.0 · 0.371</td><td>BR-L1-A12</td></tr>
+      <tr><td>Fusion gain Q · fusion power · alpha power P<sub>α</sub></td><td><b>3.076</b> · 85.04 MW · 17.01 MW</td><td>BR-L1-A12</td></tr>
+      <tr><td>Fast-alpha Larmor / banana / potato width</td><td>3.37 / <b>16.0</b> / 23.1 cm <span style="color:var(--muted)">(ρ<sub>L</sub>/a 0.070)</span></td><td>BR-L1-A14</td></tr>
+      <tr><td>Banana / potato width ÷ minor radius · trapped fraction</td><td>0.33 / 0.48 · <b>0.76</b></td><td>BR-L1-A14</td></tr>
+      <tr><td>Analytic large-orbit shell estimate (refuted)</td><td><b>4.5 %</b> <span style="color:var(--muted)">first-orbit loss</span></td><td>BR-L1-A14</td></tr>
+      <tr><td>Prompt confined fraction (ASCOT5, 10<sup>5</sup> markers)</td><td><b>99.977 %</b> <span style="color:var(--muted)">loss 0.023 %</span></td><td>BR-L2-A20</td></tr>
+      <tr><td>First-wall alpha load, mean / peak</td><td><b>0.083</b> / 1.94 kW/m² <span style="color:var(--muted)">on 46.4 m²</span></td><td>BR-L2-A20</td></tr>
+      <tr><td>Collisional slowing-down loss · mean load · impact E</td><td>0.033 % · 0.121 kW/m² · 3.47 MeV</td><td>BR-L2-A20</td></tr>
+      <tr><td>Cross-code GPU follower (10<sup>6</sup> markers, ripple)</td><td><b>99.99 %</b> <span style="color:var(--muted)">confined</span></td><td>BR-L2-A20</td></tr>
+      <tr><td>Toroidal-field ripple loss (1.0 % / 1.5 %) · peaking</td><td>0.019 % / 0.031 % · ≈ 1.4</td><td>BR-L2-A20</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Why alpha confinement is a design question, not an assumption</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The compact-ST design point and the orbit-width hierarchy</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: guiding-centre motion and the confinement invariant</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The analytic shell estimate and why it overcounts</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>Methods: the GPU orbit-following campaign and cross-code check</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Axisymmetric confinement and the arbitration</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Collisional slowing-down and the first-wall load</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Toroidal-field ripple</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Synthesis, the owed fast-ion-MHD question, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#orbit-cap">The large-orbit regime</a></li>
+  <li><span class="fn">Figure 2</span><a href="#arbit-cap">The arbitration</a></li>
+  <li><span class="fn">Figure 3</span><a href="#ripple-cap">Ripple keeps the loss sub-percent</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on
+  the reproduced orbit-following result and its first-wall load map. <b>Honest finding</b> = a real, named
+  out-of-scope item carried openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Prompt alpha confinement (ASCOT5)
+      <small>Collisionless 10<sup>5</sup>-marker ensemble on the frozen free-boundary equilibrium: 99.977% confined, prompt loss 0.023% (23 of 100,000 markers)</small></div>
+    <div class="band"><span class="val">99.977 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Cross-code verification
+      <small>An independent 10<sup>6</sup>-marker GPU guiding-centre follower, carrying toroidal-field ripple, reproduces the confined figure at 99.99%</small></div>
+    <div class="band"><span class="val">99.99 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">First-wall alpha load
+      <small>Prompt mean 0.083 kW/m² and peak 1.94 kW/m² on the 46.4 m² conformal wall, two-to-four orders of magnitude below the ≈ 0.5 MW/m² engineering scale</small></div>
+    <div class="band"><span class="val">0.083 kW/m²</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Collisional slowing-down
+      <small>A 6,000-marker Coulomb-collision ensemble raises the loss only to 0.033% and the mean load to 0.121 kW/m²; lost alphas arrive at near-birth energy (3.47 MeV)</small></div>
+    <div class="band"><span class="val">0.033 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Analytic shell estimate arbitrated
+      <small>Full orbits refute the 4.5% large-orbit shell bound, tracing the overcount to its neglect of canonical-toroidal-momentum conservation</small></div>
+    <div class="band"><span class="val">4.5 % → 0.023 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Toroidal-field ripple sub-percent
+      <small>Loss 0.019% at 1.0% ripple and 0.031% at 1.5% ripple, peak wall load of order 1 kW/m², toroidal peaking factor ≈ 1.4</small></div>
+    <div class="band"><span class="val">0.019–0.031 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Alpha-heating retention
+      <small>99.977% of the 17.01 MW alpha birth power is deposited inside the plasma, the confinement premise beneath the gain Q 3.076</small></div>
+    <div class="band"><span class="val">secure</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Fast-ion-MHD transport (scope)
+      <small>Resonant redistribution by Alfvén eigenmodes and energetic-particle modes is a separate question outside an orbit-confinement calculation: deferred to the companion stability work</small></div>
+    <div class="band"><span class="val">deferred</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Why alpha confinement is a design question, not an assumption</h2>
+<p class="lead">A fusion-born alpha particle is created at 3.5 MeV and carries one-fifth of the energy of each
+  deuterium–tritium reaction. Its fate is doubly constrained. First, it must stay confined for a slowing-down
+  time so that its energy thermalises in the bulk plasma; the self-heating on which the breeder's gain Q = 3.076
+  rests depends on the alphas depositing their 17.01 MW of birth power back into the core, not on the wall.
+  Second, whatever fraction is lost must not arrive as a concentrated stripe of energetic ions on a plasma-facing
+  component. Both requirements are quantitative, and in a compact spherical tokamak neither can be taken for
+  granted: the orbits are large relative to the machine, so confinement must be computed rather than asserted from
+  the conventional-tokamak intuition that alphas are essentially all confined.</p>
+
+<p>This paper discharges that obligation for the frozen Hyperion breeder. It states the confinement problem
+  formally, establishes the orbit-width hierarchy that makes the spherical torus the hard case, resolves a
+  specific internal disagreement by direct orbit integration, and closes the two channels a nominal axisymmetric
+  run omits: finite toroidal-field ripple and its toroidal peaking. Every headline quantity is a frozen anchor in
+  the Kronos Physics De-Risking Register, carried with its serial identifier (BR-L1-A14 for the orbit-width
+  hierarchy and the analytic estimate, BR-L2-A20 for the orbit-following arbitration, the collisional ensemble and
+  the first-wall load map), and each is cited inline so the number is auditable. The breeder's value is a steady
+  14 MeV neutron source and fuel co-production; no net-electricity claim is made here, and the alpha-confinement
+  question is about whether the self-heating budget and the first wall are secure.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The compact-ST design point and the orbit-width hierarchy</h2>
+<p>The Hyperion breeder holds a plasma current of <strong>9.66 MA</strong> at a major radius of only
+  <strong>1.20 m</strong> and a minor radius <strong>0.48 m</strong>, behind a demountable centrepost magnet at a
+  peak field of <strong>16.84 T</strong> and an on-axis field of <strong>8.0 T</strong>, in a
+  negative-triangularity (δ = −0.30) regime with elongation κ = 2.0 and aspect ratio <strong>2.5</strong>, chosen
+  for turbulence suppression without an edge pedestal. At an inverse aspect ratio ε = a/R<sub>0</sub> = 0.40 the
+  fast-alpha drift excursions are a substantial fraction of the minor radius, and it is this hierarchy, not the
+  machine's absolute size, that puts alpha confinement on the critical path.</p>
+
+<p>The relevant excursion scales follow from the drift ordering. A 3.5 MeV alpha at B<sub>0</sub> = 8.0 T has a
+  Larmor radius ρ<sub>L</sub> = <strong>3.37 cm</strong>, so ρ<sub>L</sub>/a = <strong>0.070</strong>. A trapped
+  fast ion executes a banana orbit of radial width Δ<sub>b</sub> ≈ (q/√ε)ρ<sub>L</sub>, which at safety factor
+  q ≈ 3 and ε = 0.40 reaches Δ<sub>b</sub> = <strong>16.0 cm</strong>, or Δ<sub>b</sub>/a = 0.33. Near the
+  magnetic axis the trapped orbit degenerates into a potato orbit whose width scales as
+  (q²ρ<sub>L</sub>²R<sub>0</sub>)<sup>1/3</sup>, giving w<sub>p</sub> = <strong>23.1 cm</strong> ≈ 0.48 a. The
+  trapped-particle fraction at this aspect ratio is f<sub>t</sub> ≈ √(2ε/(1+ε)) = <strong>0.76</strong>. Three
+  quarters of the birth alphas are trapped, and their banana and potato widths are one-third to one-half of the
+  minor radius (Figure 1). This locates the machine squarely in the large-orbit regime, where the
+  conventional-tokamak expectation Δ<sub>b</sub>/a ≪ 1 is simply false, and only a first-principles orbit
+  integration on the actual geometry can be trusted.</p>
+
+<figure aria-labelledby="orbit-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="orbitfig"
+         aria-label="Fast-alpha orbit-width hierarchy: Larmor, banana and potato widths against the minor radius, with the banana and potato widths reaching one-third and one-half of the minor radius.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Fast-alpha orbit-width hierarchy at 3.5 MeV, B_0 8.0 T</text>
+        <text x="20" y="44" class="lbl">radial excursion against the 48 cm minor radius; the banana and potato widths are a large fraction of a</text>
+        <!-- axis 0..50 cm maps 150..720 (11.4 px/cm) -->
+        <line x1="150" y1="210" x2="720" y2="210" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="150" y="228">0</text><text x="264" y="228">10</text><text x="378" y="228">20</text>
+          <text x="492" y="228">30</text><text x="606" y="228">40</text><text x="720" y="228">50 cm</text>
+        </g>
+        <!-- Larmor 3.37 -> 150+3.37*11.4=188 -->
+        <g class="barg" data-gate="BR-L1-A14" data-cond="Fast-alpha Larmor radius 3.37 cm at 3.5 MeV and B_0 8.0 T; rho_L/a = 0.070.">
+          <rect x="150" y="62" width="38" height="20" class="bar-steel" rx="2"/>
+          <text x="144" y="76" class="lbl" font-size="11" text-anchor="end">ρ_L</text>
+          <text x="194" y="77" class="val" font-size="11">3.37 cm (0.070a)</text>
+        </g>
+        <!-- banana 16.0 -> 150+16*11.4=332 -->
+        <g class="barg" data-gate="BR-L1-A14" data-cond="Trapped fast-ion banana width 16.0 cm at q~3, epsilon 0.40; Delta_b/a = 0.33.">
+          <rect x="150" y="98" width="182" height="20" class="bar-plasma" rx="2"/>
+          <text x="144" y="112" class="lbl" font-size="11" text-anchor="end">Δ_b</text>
+          <text x="338" y="113" class="val" font-size="11">16.0 cm (0.33a)</text>
+        </g>
+        <!-- potato 23.1 -> 150+23.1*11.4=413 -->
+        <g class="barg" data-gate="BR-L1-A14" data-cond="Near-axis potato width 23.1 cm; w_p/a = 0.48.">
+          <rect x="150" y="134" width="263" height="20" class="bar-gold" rx="2"/>
+          <text x="144" y="148" class="lbl" font-size="11" text-anchor="end">w_p</text>
+          <text x="419" y="149" class="val" font-size="11">23.1 cm (0.48a)</text>
+        </g>
+        <!-- minor radius 48 -> 150+48*11.4=697 -->
+        <g class="barg" data-gate="BR-L1-A12" data-cond="Minor radius a = 48 cm, the reference scale.">
+          <rect x="150" y="170" width="547" height="20" class="bar-navy" rx="2"/>
+          <text x="144" y="184" class="lbl" font-size="11" text-anchor="end">a</text>
+          <text x="690" y="184" class="val" font-size="11" fill="#fff" text-anchor="end">48 cm</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="orbit-cap"><b>Figure 1. The large-orbit regime.</b> The fast-alpha orbit-width ladder at 3.5 MeV
+    and B<sub>0</sub> = 8.0 T (serial BR-L1-A14): the Larmor radius (3.37 cm), the trapped-ion banana width
+    (16.0 cm, 0.33 a) and the near-axis potato width (23.1 cm, 0.48 a) against the 48 cm minor radius. The banana
+    and potato widths are one-third and one-half of the minor radius, which is why a shell heuristic overcounts and
+    a full orbit integration is required. Hover a bar for its gate and conditions.
+    <span class="chart-note">Alt text: a horizontal bar ladder with the Larmor bar short, the banana bar about a
+    third and the potato bar about half of the full minor-radius bar.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: guiding-centre motion and the confinement invariant</h2>
+<p>A fast alpha has a gyroradius small compared with the field-variation scale, so its motion reduces to that of a
+  guiding centre drifting across the field. In the Hamiltonian guiding-centre theory the guiding-centre position
+  and parallel velocity evolve under the parallel streaming, the combined grad-B and curvature drift, and the
+  E×B drift, with the magnetic moment μ = mv<sub>⊥</sub>²/2B conserved as the lowest-order adiabatic invariant and
+  the parallel mirror force trapping particles in the low-field region. The radial electric field is set to vanish
+  in the base assessment, which is conservative for confinement because a realistic inward-pointing field would
+  only deepen the confining potential.</p>
+
+<p>In an axisymmetric field the toroidal canonical momentum p<sub>φ</sub> = mv<sub>∥</sub>RB<sub>φ</sub>/B − qψ(R,Z)
+  is an exact constant of the guiding-centre motion, where ψ is the poloidal flux. Together with μ and the energy,
+  p<sub>φ</sub> constrains each collisionless orbit to a two-dimensional surface in the reduced phase space. A birth
+  alpha is promptly lost only if the surface labelled by its invariants intersects the wall; it is confined
+  otherwise. This is the decisive point: the invariant can hold an orbit whose instantaneous radial excursion is a
+  large fraction of the minor radius inside the plasma, because the excursion oscillates about a flux surface rather
+  than accumulating outward. It is exactly the effect a shell estimate misses. The prompt-loss fraction is the
+  birth-weighted measure of the set of lost invariants, with the birth source taken from the local fusion
+  reactivity n<sub>D</sub>n<sub>T</sub>⟨σv⟩(T<sub>i</sub>) in the Bosch–Hale parametrization.</p>
+
+<p>Beyond the prompt window a confined alpha thermalises by Coulomb collisions, governed by the Fokker–Planck
+  operator with a slowing-down drag and a velocity-space diffusion tensor. Above the critical energy electron drag
+  dominates and the energy decays with a characteristic Spitzer slowing-down time; at the design electron density
+  n<sub>e</sub> = 4×10²⁰ m<sup>−3</sup> the e-folding drag time is τ<sub>s</sub> ≈ <strong>44 ms</strong>. Over the
+  millisecond-scale integration window a confined alpha sheds only a few per cent of its energy, confirming that
+  the first-orbit loss is decided long before collisions matter; collisions can nonetheless deconfine a
+  slowing-down alpha whose orbit is pushed onto a lost surface, which the collisional ensemble captures by
+  integrating to a thermalisation floor of max(50 keV, 2T<sub>i</sub>). Finally, a finite number of toroidal-field
+  coils breaks axisymmetry and destroys the exact conservation of p<sub>φ</sub>, opening a local ripple-well
+  channel and a global stochastic-diffusion channel once the Goldston–White–Boozer threshold is exceeded; both
+  scale steeply with the ripple amplitude, which is why §8 sweeps the amplitude rather than assuming a single
+  value.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The analytic shell estimate and why it overcounts</h2>
+<p>The internal disagreement this paper settles began with a red-team flag. A shell argument deemed any trapped
+  alpha born within one banana width of the last closed flux surface to be lost, which for a flat-density,
+  parabolic-temperature birth profile returns a first-orbit loss of about <strong>4.5 %</strong>. Mapped through
+  the 17.01 MW of alpha power that is a lost power of order 0.76 MW and a wall-averaged load near 21 kW/m², values
+  that would have demanded first-wall armor and a re-examination of the alpha-heating budget. The estimate is an
+  upper bound that neglects p<sub>φ</sub> conservation: it counts every wide-banana birth in the outer shell as
+  lost, whereas the invariant in fact confines most such orbits because their excursion oscillates rather than
+  escaping. The full integration of §6 evaluates the loss directly and returns a value two orders of magnitude
+  smaller, quantifying the overcount. This is the paper's central methodological point: in a large-orbit spherical
+  tokamak, orbit-width shell heuristics fail, and only invariant-respecting integration is trustworthy.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> Methods: the GPU orbit-following campaign and cross-code check</h2>
+<p>Every number in the results is produced by a fixed chain of open, version-pinned tools, each a frozen anchor in
+  the de-risking register with a serial cited inline and each regenerable from the archived inputs and the
+  figure-generation script deposited with this paper. No result depends on proprietary data. The confinement result
+  is underwritten by cross-code agreement, not a single code. The reference follower is ASCOT5, the
+  guiding-centre/full-orbit Monte-Carlo code for fast-ion and alpha transport in realistic fields and triangulated
+  wall geometry; the independent cross-check is an in-house guiding-centre follower implemented on GPU that advances
+  10<sup>6</sup> markers with toroidal-field ripple. Both run on the identical magnetic equilibrium: a FreeGS
+  129×129 free-boundary Grad–Shafranov solution at the design point (R<sub>0</sub> 1.20 m, a 0.48 m, κ 2.0,
+  δ = −0.30, I<sub>p</sub> 9.66 MA, B<sub>0</sub> 8.0 T, β<sub>p</sub> 0.371), byte-for-byte the same equilibrium used
+  by the equilibrium-and-stability and turbulent-transport gates of the register, so the orbit calculation and the
+  confinement and stability calculations share one plasma. The birth source is sampled from the local fusion
+  reactivity, and the fusion-profile-weighted births extend to a confined-deposition boundary at normalized radius
+  ρ = <strong>0.864</strong>, with the maximum end-radius at ρ = 0.906.</p>
+
+<p>The loss fraction is a binomial functional whose statistical error scales as the inverse square root of the
+  marker count, so resolving a prompt loss at the 10<sup>−4</sup> level to roughly ten per cent relative accuracy
+  requires of order 10<sup>5</sup> markers, which sets the ensemble size; confidence intervals use the Wilson score
+  interval, appropriate where the normal approximation fails at small loss. A strict integrator configuration is
+  computationally intractable at that marker count, so a 300-marker calibration established that a relaxed
+  configuration returns an identical prompt-loss answer (0 of 300 markers lost in both settings) at roughly a 70×
+  speed-up, and the 0-of-300 calibration alone bounds the prompt loss below 1 % at 95 % confidence, already
+  refuting the 4.5 % estimate. The production run is a two-ensemble chain: Ensemble A, 10<sup>5</sup> collisionless
+  guiding-centre markers over 3 ms for the prompt loss to 10<sup>−4</sup>-class statistics; and Ensemble B, 6,000
+  markers over 0.2 s with Coulomb collisions to the thermalisation floor, for the slowing-down loss and the
+  first-wall load map. Each Ensemble A marker covers thousands of poloidal transits, far beyond the first-orbit
+  window, so a confined orbit is confirmed confined rather than merely un-lost within a short window.</p>
+
+<p>Orbit-following is embarrassingly parallel in the marker index, so the ensemble maps directly onto the thousands
+  of threads of a data-parallel processor. The campaign ran on a GPU high-performance-computing campaign, with the
+  prompt ensemble and the collisional ensemble completing in hours of wall time rather than the CPU-years of the
+  strict serial configuration; the reference equilibrium and the orbit integrators were cross-checked on an in-house
+  verification node, and no hardware model or vendor is named. The marker-parallel structure and a fixed seed
+  (20260726) make the campaign bitwise reproducible: the same seed, equilibrium and tolerances regenerate the loss
+  records and the wall-load map exactly. The calculation is verified at three levels: numerically, energy is
+  conserved across the collisionless ensemble and the integrator reproduces the analytic banana orbit in a circular
+  test field; cross-code, ASCOT5 (99.977 % confined) and the independent 10<sup>6</sup>-marker GPU follower
+  (99.99 % confined, with ripple) agree within their statistics and with the register's prior figure; and against
+  theory, the integration returns exactly the disagreement-resolving verdict that the analytic shell estimate is
+  not reproduced.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Axisymmetric confinement and the arbitration</h2>
+<p>Over the 10<sup>5</sup>-marker collisionless Ensemble A, 23 markers are lost, for a prompt-loss fraction of
+  <strong>0.023 %</strong> and a confined fraction of <strong>99.977 %</strong>. This directly evaluates the loss
+  on the true field and refutes the analytic shell estimate: the 4.5 % figure is not reproduced by full
+  guiding-centre orbits, because the potato-width shell argument overcounts orbits that p<sub>φ</sub> conservation
+  in fact holds inside the plasma. Figure 2 places the orbit-following estimates against the refuted analytic value
+  on a logarithmic loss axis; the full-orbit results cluster two orders of magnitude below the shell bound and
+  below the 1 % upper limit set by the 0-of-300 calibration. The independent 10<sup>6</sup>-marker GPU follower
+  returns <strong>99.99 %</strong> confined, closing the cross-code loop.</p>
+
+<figure aria-labelledby="arbit-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="arbitfig"
+         aria-label="Alpha loss fraction across methods on a logarithmic axis: the refuted analytic shell estimate at 4.5% stands two orders of magnitude above the clustered full-orbit results near 0.02 to 0.03%.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Alpha loss fraction across methods (log scale)</text>
+        <text x="20" y="44" class="lbl">the refuted analytic shell estimate stands two orders of magnitude above the full orbit-following results; lower is better</text>
+        <!-- log axis: 0.01 .. 10 % across x 150..720. decade width = 570/3 = 190; x(v)=150+190*(log10(v)-log10(0.01)) -->
+        <line x1="150" y1="205" x2="720" y2="205" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="150" y="223">0.01</text><text x="340" y="223">0.1</text><text x="530" y="223">1</text><text x="720" y="223">10 %</text>
+        </g>
+        <!-- 1% calibration bound at x=530 -->
+        <line x1="530" y1="58" x2="530" y2="205" class="boundline"/>
+        <text x="534" y="70" class="lbl" font-size="10" fill="#12233f">1% bound (0 of 300)</text>
+        <!-- GPU follower 0.013 -> x=150+190*(log10(0.013)+2)=150+190*0.1139=172 -->
+        <g class="barg" data-gate="BR-L2-A20" data-cond="Independent GPU guiding-centre follower, 1,000,000 markers with ripple: loss 0.013%, 99.99% confined.">
+          <rect x="150" y="62" width="22" height="18" class="bar-gold" rx="2"/>
+          <text x="180" y="76" class="val" font-size="11">GPU follower 0.013% (99.99% confined)</text>
+        </g>
+        <!-- ASCOT5 prompt 0.023 -> x=150+190*(log10(0.023)+2)=150+190*0.3617=219 -->
+        <g class="barg" data-gate="BR-L2-A20" data-cond="ASCOT5 collisionless Ensemble A, 100,000 markers: prompt loss 0.023%, 99.977% confined (23 markers lost).">
+          <rect x="150" y="98" width="69" height="18" class="bar-plasma" rx="2"/>
+          <text x="227" y="112" class="val" font-size="11">ASCOT5 prompt 0.023% (99.977% confined)</text>
+        </g>
+        <!-- ASCOT5 collisional 0.033 -> x=150+190*(log10(0.033)+2)=150+190*0.5185=249 -->
+        <g class="barg" data-gate="BR-L2-A20" data-cond="ASCOT5 collisional Ensemble B, 6,000 markers: loss 0.033%, mean lost-alpha energy 3.47 MeV.">
+          <rect x="150" y="134" width="99" height="18" class="bar-steel" rx="2"/>
+          <text x="257" y="148" class="val" font-size="11">ASCOT5 collisional 0.033%</text>
+        </g>
+        <!-- analytic shell 4.5 -> x=150+190*(log10(4.5)+2)=150+190*2.653=654 -->
+        <g class="barg" data-gate="BR-L1-A14" data-cond="Analytic large-orbit shell estimate 4.5% first-orbit loss; refuted, overcounts by neglecting p_phi conservation.">
+          <rect x="150" y="170" width="504" height="18" class="bar-ref" rx="2"/>
+          <text x="648" y="184" class="val" font-size="11" text-anchor="end" fill="#fff">shell 4.5% (refuted)</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="arbit-cap"><b>Figure 2. The arbitration.</b> Alpha loss fraction across methods on a logarithmic
+    axis (serials BR-L1-A14, BR-L2-A20). The analytic large-orbit shell estimate (4.5 %, refuted) stands two orders
+    of magnitude above the full guiding-centre orbit-following results: ASCOT5 prompt (0.023 %), ASCOT5 collisional
+    (0.033 %) and the independent 10<sup>6</sup>-marker GPU follower with ripple (0.013 %). The dashed line is the
+    1 % upper bound from the 0-of-300 calibration. Hover a bar for its gate and conditions.
+    <span class="chart-note">Alt text: horizontal bars on a log loss axis, with the refuted shell bar near 4.5%
+    far to the right of the three clustered orbit-following bars near 0.01 to 0.03%.</span></figcaption>
+</figure>
+
+<p>The stability gate ledger below collects the full auditable roster behind these numbers. It is sortable and
+  filterable; every row is a frozen gate, and the serials resolve in the Physics De-Risking Register.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search tests, codes, gates…" aria-label="Search the confinement ledger">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="test">Test / quantity <span class="ar">▲▼</span></th>
+  <th data-sort="metric">Metric <span class="ar">▲▼</span></th>
+  <th data-sort="result">Result / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="orbit-width hierarchy" data-metric="widths" data-result="2" data-code="toolkit" data-serial="BR-L1-A14"><td>Orbit-width hierarchy</td><td>ρ<sub>L</sub> 3.37, Δ<sub>b</sub> 16.0, w<sub>p</sub> 23.1 cm</td><td>large-orbit regime (0.33–0.48 a)</td><td>KRONOS_TOOLKIT</td><td>BR-L1-A14</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="analytic shell estimate" data-metric="4.5%" data-result="1" data-code="analytic" data-serial="BR-L1-A14"><td>Analytic shell estimate</td><td>4.5 % first-orbit loss</td><td>refuted by full orbits</td><td>analytic</td><td>BR-L1-A14</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="prompt confinement" data-metric="99.977%" data-result="99.977" data-code="ascot5" data-serial="BR-L2-A20"><td>Prompt confinement (Ensemble A)</td><td>99.977 % confined, loss 0.023 %</td><td>10<sup>5</sup> markers, collisionless</td><td>ASCOT5</td><td>BR-L2-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="collisional slowing-down" data-metric="0.033%" data-result="99.967" data-code="ascot5" data-serial="BR-L2-A20"><td>Collisional slowing-down (Ensemble B)</td><td>99.967 % confined, loss 0.033 %</td><td>6,000 markers, 3.47 MeV mean impact</td><td>ASCOT5</td><td>BR-L2-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="cross-code gpu follower" data-metric="99.99%" data-result="99.99" data-code="gpu" data-serial="BR-L2-A20"><td>Cross-code GPU follower</td><td>99.99 % confined</td><td>10<sup>6</sup> markers, with ripple</td><td>GPU follower</td><td>BR-L2-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="first-wall alpha load" data-metric="0.083 kw" data-result="2" data-code="ascot5" data-serial="BR-L2-A20"><td>First-wall alpha load</td><td>mean 0.083, peak 1.94 kW/m²</td><td>on 46.4 m²; far below 0.5 MW/m²</td><td>ASCOT5</td><td>BR-L2-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="toroidal-field ripple" data-metric="0.031%" data-result="2" data-code="gpu" data-serial="BR-L2-A20"><td>Toroidal-field ripple</td><td>0.019–0.031 % at 1.0–1.5 %</td><td>peak ≈ 1 kW/m², peaking ≈ 1.4</td><td>GPU follower</td><td>BR-L2-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="integrator calibration" data-metric="70x" data-result="1" data-code="ascot5" data-serial="BR-L2-A20"><td>Integrator calibration</td><td>0 of 300 lost; bound &lt; 1 %</td><td>70× speed-up at identical answer</td><td>ASCOT5</td><td>BR-L2-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-test="alpha-heating retention" data-metric="17.01 mw" data-result="3" data-code="toolkit" data-serial="BR-L2-A20"><td>Alpha-heating retention</td><td>99.977 % of 17.01 MW in-core</td><td>supports the gain Q 3.076</td><td>KRONOS_TOOLKIT</td><td>BR-L2-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-test="fast-ion-mhd transport" data-metric="alfven eigenmodes" data-result="0" data-code="deferred" data-serial="BR-L2-A20-AE"><td>Fast-ion-MHD transport</td><td>Alfvén-eigenmode redistribution</td><td>out of orbit-confinement scope</td><td>dedicated study</td><td>BR-L2-A20-AE</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The confinement ledger is sortable (click a column) and filterable.
+  Every row is a frozen gate; the serials resolve in the Physics De-Risking Register.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Collisional slowing-down and the first-wall load</h2>
+<p>The collisional Ensemble B raises the loss to <strong>0.033 %</strong> as slowing-down alphas are occasionally
+  pushed onto lost surfaces, with a mean lost-alpha impact energy of <strong>3.47 MeV</strong>: the losses are of
+  nearly-birth-energy fast ions, as expected for a prompt-dominated loss channel. The corresponding first-wall
+  alpha loads are modest. The prompt ensemble gives a mean of <strong>0.083 kW/m²</strong> and a peak of
+  <strong>1.94 kW/m²</strong>, and the collisional ensemble a mean of <strong>0.121 kW/m²</strong>, all on the
+  <strong>46.4 m²</strong> conformal wall taken as the separatrix plus 6 cm. Even the collisional peak is more than
+  an order of magnitude below the roughly 0.5 MW/m² engineering scale of a limiting steady wall load, and the mean
+  loads are two-to-four orders of magnitude below it. Because the core-weighted births deposit their energy inside
+  the plasma, out to a confined-deposition boundary at ρ = 0.864, the confined orbits return their energy to the
+  fuel: this is the physical basis of the alpha-heating retention that supports Q = 3.076. The compact wall is the
+  conservative denominator here; a reactor-scale device would spread the same loss fraction over a larger area, so
+  the absolute loads are higher per unit loss than in a large machine only because the wall is small, and they are
+  still far below the engineering scale.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Toroidal-field ripple</h2>
+<p>A nominal axisymmetric run omits the field-ripple of a finite coil set. Finite ripple opens the local
+  ripple-well and global stochastic-diffusion channels, and Figure 3 gives the loss fraction and peak wall load
+  against ripple amplitude. At 1.0 % ripple the loss is <strong>0.019 %</strong> and at 1.5 % it is
+  <strong>0.031 %</strong>, a factor of roughly two increase over the ripple-free value but still well below a
+  per cent, consistent with the ripple amplitude staying below the Goldston–White–Boozer stochasticity threshold
+  for most of the trapped population. The peak first-wall load remains of order 1 kW/m², and the toroidal peaking
+  factor is a modest <strong>≈ 1.4</strong>: the ripple losses spread over the coil period rather than
+  concentrating into a single hot stripe. The independent GPU follower, which carries ripple natively over
+  10<sup>6</sup> markers, returns a consistent 99.99 % confined figure, closing the cross-code loop. The one real
+  engineering input this frames is the actual coil-set ripple map, which the study brackets with representative
+  amplitudes rather than computing from a specific coil geometry.</p>
+
+<figure aria-labelledby="ripple-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 260" role="img" id="ripplefig"
+         aria-label="Alpha loss fraction and peak first-wall load versus toroidal-field ripple amplitude: the loss stays sub-percent across the swept range and the peak wall load of order 1 kW per square metre.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Alpha loss and peak wall load versus toroidal-field ripple</text>
+        <text x="20" y="44" class="lbl">the loss stays sub-percent across the swept ripple range; the peak wall load stays of order 1 kW/m²</text>
+        <!-- frame: x ripple 0..1.5 maps 120..680 ; y-left loss 0..0.04% maps 220..70 -->
+        <line x1="120" y1="220" x2="680" y2="220" class="ax"/>
+        <line x1="120" y1="60" x2="120" y2="220" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="120" y="238">0</text><text x="306" y="238">0.5</text><text x="493" y="238">1.0</text><text x="680" y="238">1.5 %</text>
+        </g>
+        <text x="400" y="255" text-anchor="middle" class="lbl">toroidal-field ripple amplitude δ_rip</text>
+        <g class="lbl" text-anchor="end" fill="var(--plasma)"><text x="112" y="220">0</text><text x="112" y="145">0.02</text><text x="112" y="72">0.04 %</text></g>
+        <!-- loss curve: (0, 0.023) -> x120 y220-0.023/0.04*150=220-86=134 ; (1.0,0.019)->x493 y220-71=149 ; (1.5,0.031)->x680 y220-116=104 -->
+        <polyline class="curve-loss" points="120,134 493,149 680,104"/>
+        <circle class="axis-pt" cx="120" cy="134" r="5"/>
+        <circle class="axis-pt" cx="493" cy="149" r="5"/>
+        <circle class="axis-pt" cx="680" cy="104" r="5"/>
+        <text x="128" y="128" class="val" font-size="10.5" fill="var(--plasma)">0.023%</text>
+        <text x="486" y="166" class="val" font-size="10.5" fill="var(--plasma)">0.019%</text>
+        <text x="672" y="98" class="val" font-size="10.5" fill="var(--plasma)" text-anchor="end">0.031%</text>
+        <!-- peak-load curve (steel dashed), right-axis of order 1-2 kW/m2: (0,1.94)->y108 ; (1.0,1.0)->y150 ; (1.5,1.1)->y145 -->
+        <polyline class="curve-peak" points="120,108 493,150 680,145"/>
+        <rect x="114" y="102" width="12" height="12" class="bar-steel"/>
+        <rect x="487" y="144" width="12" height="12" class="bar-steel"/>
+        <rect x="674" y="139" width="12" height="12" class="bar-steel"/>
+        <text x="300" y="118" class="lbl" font-size="10" fill="#1e3a6a">peak wall load ≈ 1–2 kW/m² · peaking ≈ 1.4</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ripple-cap"><b>Figure 3. Ripple keeps the loss sub-percent.</b> Alpha loss fraction (plasma-pink,
+    left) and peak first-wall load (navy dashed) versus toroidal-field ripple amplitude (serials BR-L1-A14,
+    BR-L2-A20). The loss rises only from 0.023 % axisymmetric to 0.019 % at 1.0 % ripple and 0.031 % at 1.5 %
+    ripple, staying sub-percent across the swept range, and the peak wall load stays of order 1 kW/m² with a modest
+    toroidal peaking factor near 1.4. <span class="chart-note">Alt text: a loss-versus-ripple line staying between
+    0.019 and 0.031 percent, with a second line showing the peak wall load near 1 to 2 kW per square metre.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Synthesis, the owed fast-ion-MHD question, and conclusion</h2>
+<p>The result should be read against the fast-ion record. In large tokamaks, dedicated orbit-following places
+  fusion and beam-ion confinement at the 99.9 % level with first-wall loads managed to the
+  sub-MW/m² scale; the ITER energetic-ion analyses and the ASCOT power-load maps are the reference points. The
+  breeder's confined fraction of 99.977 % is comfortably within that band, which is the non-trivial finding: the
+  spherical-torus orbit-width hierarchy (Δ<sub>b</sub>/a 0.33, w<sub>p</sub>/a 0.48) might have been expected to
+  degrade confinement toward the shell estimate's 4.5 %, and it does not. The reason is structural, the
+  conservation of p<sub>φ</sub> holding the wide orbits inside the plasma, and is exactly the physics the
+  spherical-torus energetic-particle literature identifies as the reason low-aspect-ratio fast-ion confinement is
+  better than orbit-width scaling alone suggests. The absolute wall loads are higher per unit loss than in a
+  reactor-scale device only because the wall area is small, and even so the mean loads are two-to-four orders of
+  magnitude below the engineering scale.</p>
+
+<p>Two design conclusions follow. First, alpha-heating retention is secure: 99.977 % of the 17.01 MW of alpha birth
+  power is deposited inside the plasma, which is the confinement premise beneath the gain Q = 3.076 and the
+  integrated power balance of the platform. Second, first-wall survivability against fast alphas is not a
+  constraint: the loads leave the plasma-facing-component lifetime to be set by the 14 MeV neutron budget and by the
+  surface thermomechanics, not by alpha loading. The equilibrium on which these orbits are followed is the same
+  free-boundary solution used by the ideal-MHD stability assessment, and the thermal-confinement basis is
+  established by the negative-triangularity turbulence-suppression result; the fast-ion populations from auxiliary
+  heating and current drive share the orbit topology analysed here and are confined by the same p<sub>φ</sub>
+  mechanism.</p>
+
+<p>The honest finding is carried once and plainly. This is a guiding-centre, orbit-confinement assessment: it
+  resolves the fast gyromotion into a drift and does not carry full-orbit finite-Larmor-radius effects at the
+  boundary, which could matter for the small population of orbits whose turning points graze the wall; the
+  first-wall load distribution depends on the conformal wall geometry taken from the design point; and the ripple
+  study uses representative amplitudes rather than a specific coil-set ripple map. Most importantly,
+  magnetohydrodynamically driven fast-ion transport, the resonant redistribution and loss of fast ions by Alfvén
+  eigenmodes and other energetic-particle modes, is outside the scope of an orbit-confinement calculation and is a
+  genuinely separate question. At an alpha pressure well below the drive threshold this channel is expected to be
+  quiescent, but it must be established by a dedicated fast-ion-MHD stability study rather than assumed, and it is
+  flagged here rather than buried. Within its stated scope the orbit-confinement result is robust and cross-code
+  verified.</p>
+
+<p>The frozen compact spherical-tokamak breeder confines its fusion-born alphas essentially completely. Full
+  guiding-centre orbit-following on the identical free-boundary equilibrium returns a confined fraction of
+  99.977 % (prompt) with a first-wall alpha load of 0.083 kW/m² mean and 1.94 kW/m² peak, rising only to 0.033 %
+  loss and 0.121 kW/m² mean under collisional slowing-down; an independent 10<sup>6</sup>-marker GPU follower
+  reproduces the figure at 99.99 %. This refutes the analytic large-orbit shell estimate of 4.5 %, and the
+  refutation is physical: the potato-width shell argument overcounts because it ignores conservation of the
+  canonical toroidal momentum, which holds the wide banana and potato orbits inside the plasma despite excursions
+  of one-third to one-half the minor radius. Finite toroidal-field ripple keeps the loss sub-percent (0.019 % to
+  0.031 % at 1.0 % to 1.5 % ripple) and the wall load of order 1 kW/m² with only modest toroidal peaking. Alpha
+  confinement is therefore a solved, non-limiting aspect of the Hyperion design, with alpha-heating retention
+  secure and first-wall survivability against fast alphas not a constraint, and the single open question, fast-ion-
+  MHD transport, is deferred to the companion stability work as a matter of scope, not of concern. No economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-016-disruptions-and-runaway-electrons/disruptions-runaway-electron-avalanche-and-electromagnetic-loads.html">Disruptions, Runaway-Electron Avalanche and Electromagnetic Loads in a Compact…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546766" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-018-current-drive-and-bootstrap/bootstrap-aligned-steady-state-current-sustainment-without-a.html">Bootstrap-Aligned Steady-State Current Sustainment Without a Central Solenoid</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546774" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-015-vertical-stability-at-high-elongation-displacement-grow/vertical-stability-at-high-elongation-displacement-growth-rates.html">Vertical Stability at High Elongation</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546765" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html">Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokam…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546764" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the fast-ion and alpha-confinement study at the centre, linking to the equilibrium, the confinement paper, the platform, the register, and the first-wall lifetime paper.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="180" y="14" class="lbl">platform</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="40" y="76" class="lbl">equilibrium</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">confinement</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="268" y="216" class="lbl">first wall</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">alpha confinement</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder confinement case:</b> the fast-ion and alpha-confinement layer of a
+  layered confinement argument; its gate serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>), it is followed on the same
+  free-boundary equilibrium certified in <a href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><i>Free-Boundary Equilibrium and Ideal-MHD Stability</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546764" title="DOI">DOI</a>, and the alpha-heating retention it establishes is the premise
+  beneath the integrated power balance of the platform (<a href="../KFE-008-integrated-platform-overview/the-kronos-strategic-materials-platform-an-integrated-spherical.html"><i>The Kronos Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546751" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L1-A14 · orbit-width hierarchy &amp; shell estimate</span>
+  <span class="gatechip">BR-L2-A20 · orbit-following arbitration</span>
+  <span class="gatechip">BR-L2-A20 · collisional ensemble &amp; wall-load map</span>
+  <span class="gatechip">BR-L2-A20 · toroidal-field ripple</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos
+    code family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard
+    community codes. The reference orbit-following comes from ASCOT5, the guiding-centre/full-orbit Monte-Carlo
+    follower for fast-ion and alpha transport in realistic fields and triangulated wall geometry; the independent
+    cross-check is an in-house guiding-centre follower implemented on GPU that carries toroidal-field ripple over
+    10<sup>6</sup> markers; the magnetic equilibrium is the FreeGS free-boundary Grad–Shafranov solution shared
+    with the equilibrium gate; the birth source uses the Bosch–Hale deuterium–tritium reactivity; and the
+    orbit-width hierarchy and the frozen anchor set come from the Kronos reduced-order toolkit. The computationally
+    dominant orbit ensembles ran on a GPU high-performance-computing campaign; the reference equilibrium and the
+    integrators were cross-checked on an in-house verification node, with no hardware model or vendor named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">ASCOT5</span>
+    <span class="codechip">GPU guiding-centre follower</span>
+    <span class="codechip">FreeGS</span>
+    <span class="codechip">Bosch–Hale reactivity</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546769">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546769">10.5281/zenodo.24546769</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-017_package/</code>: the frozen public anchors, the orbit-width hierarchy, the loss across
+    methods, and the ripple sweep as data, the figure scripts, a reproduce notebook, and full provenance, manifest,
+    and checksums. Any economic analysis is reported separately and is not part of this deposit.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate
+    serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), ASCOT5
+    (reference guiding-centre/full-orbit Monte-Carlo follower), an in-house GPU guiding-centre follower (the
+    independent 10<sup>6</sup>-marker cross-check with ripple), FreeGS (the shared free-boundary Grad–Shafranov
+    equilibrium) and the Bosch–Hale deuterium–tritium reactivity for the birth source. Statistics use the Wilson
+    score interval; the campaign is bitwise reproducible from a fixed seed (20260726). The computationally dominant
+    orbit ensembles ran on a GPU high-performance-computing campaign; the reference equilibrium and the integrators
+    were cross-checked on an in-house verification node. Full provenance, the v1 to v2 changelog, and the
+    reproduction steps are in <code>KFE-017_package/KFE-017_PROVENANCE.md</code> and
+    <code>KFE-017_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546769">10.5281/zenodo.24546769</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_10_2026,
+  author    = {Ford, P. I.},
+  title     = {{Fast-Ion and Alpha-Particle Confinement in a Compact
+               Spherical-Tokamak Breeder: Sub-Percent Ripple Losses and
+               First-Wall Loading from Orbit-Following Simulation}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546769},
+  url       = {https://doi.org/10.5281/zenodo.24546769},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - Fast-Ion and Alpha-Particle Confinement in a Compact
+      Spherical-Tokamak Breeder: Sub-Percent Ripple Losses and
+      First-Wall Loading from Orbit-Following Simulation
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546769
+UR  - https://doi.org/10.5281/zenodo.24546769
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Fast-Ion and Alpha-Particle Confinement in a Compact
+  Spherical-Tokamak Breeder: Sub-Percent Ripple Losses and First-Wall
+  Loading from Orbit-Following Simulation"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546769"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokamak Breeder: Troyon, Mercier, Ballooning and External-Kink Margins with a Vertical-Stability Flag.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546764">10.5281/zenodo.24546764</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>A. Fasoli et al. Chapter 5: Physics of energetic ions. <i>Nucl. Fusion</i> <b>47</b> S264 (2007). DOI <a href="https://doi.org/10.1088/0029-5515/47/6/S05">10.1088/0029-5515/47/6/S05</a>.</li>
+  <li>S. D. Pinches et al. Energetic ions in ITER plasmas. <i>Phys. Plasmas</i> <b>22</b> 021807 (2015). DOI <a href="https://doi.org/10.1063/1.4908551">10.1063/1.4908551</a>.</li>
+  <li>E. Hirvijoki et al. ASCOT: solving the kinetic equation of minority particle species in tokamak plasmas. <i>Comput. Phys. Commun.</i> <b>185</b> 1310 (2014). DOI <a href="https://doi.org/10.1016/j.cpc.2014.01.014">10.1016/j.cpc.2014.01.014</a>.</li>
+  <li>J. Varje et al. High-performance orbit-following code ASCOT5 for Monte Carlo simulations in fusion plasmas. arXiv:1908.02482 (2019). DOI <a href="https://doi.org/10.48550/arXiv.1908.02482">10.48550/arXiv.1908.02482</a>.</li>
+  <li>T. Kurki-Suonio et al. ASCOT simulations of fast ion power loads to the plasma-facing components in ITER. <i>Nucl. Fusion</i> <b>49</b> 095001 (2009). DOI <a href="https://doi.org/10.1088/0029-5515/49/9/095001">10.1088/0029-5515/49/9/095001</a>.</li>
+  <li>R. B. White and M. S. Chance. Hamiltonian guiding center drift orbit calculation for plasmas of arbitrary cross section. <i>Phys. Fluids</i> <b>27</b> 2455 (1984). DOI <a href="https://doi.org/10.1063/1.864527">10.1063/1.864527</a>.</li>
+  <li>J. R. Cary and A. J. Brizard. Hamiltonian theory of guiding-center motion. <i>Rev. Mod. Phys.</i> <b>81</b> 693 (2009). DOI <a href="https://doi.org/10.1103/RevModPhys.81.693">10.1103/RevModPhys.81.693</a>.</li>
+  <li>R. J. Goldston, R. B. White and A. H. Boozer. Confinement of high-energy trapped particles in tokamaks. <i>Phys. Rev. Lett.</i> <b>47</b> 647 (1981). DOI <a href="https://doi.org/10.1103/PhysRevLett.47.647">10.1103/PhysRevLett.47.647</a>.</li>
+  <li>H.-S. Bosch and G. M. Hale. Improved formulas for fusion cross-sections and thermal reactivities. <i>Nucl. Fusion</i> <b>32</b> 611 (1992). DOI <a href="https://doi.org/10.1088/0029-5515/32/4/I07">10.1088/0029-5515/32/4/I07</a>.</li>
+  <li>K. G. McClements and E. D. Fredrickson. Energetic particles in spherical tokamak plasmas. <i>Plasma Phys. Control. Fusion</i> <b>59</b> 053001 (2017). DOI <a href="https://doi.org/10.1088/1361-6587/aa626e">10.1088/1361-6587/aa626e</a>.</li>
+  <li>M. Ono et al. Exploration of spherical torus physics in the NSTX device. <i>Nucl. Fusion</i> <b>40</b> 557 (2000). DOI <a href="https://doi.org/10.1088/0029-5515/40/3Y/316">10.1088/0029-5515/40/3Y/316</a>.</li>
+  <li>W. W. Heidbrink. Basic physics of Alfvén instabilities driven by energetic particles in toroidally confined plasmas. <i>Phys. Plasmas</i> <b>15</b> 055501 (2008). DOI <a href="https://doi.org/10.1063/1.2838239">10.1063/1.2838239</a>.</li>
+  <li>D. J. Sigmar, C. T. Hsu, R. White and C. Z. Cheng. Alpha-particle losses from toroidicity-induced Alfvén eigenmodes. <i>Phys. Fluids B</i> <b>4</b> 1506 (1992). DOI <a href="https://doi.org/10.1063/1.860061">10.1063/1.860061</a>.</li>
+  <li>L. L. Lao, H. St John, R. D. Stambaugh, A. G. Kellman and W. Pfeiffer. Reconstruction of current profile parameters and plasma shapes in tokamaks. <i>Nucl. Fusion</i> <b>25</b> 1611 (1985). DOI <a href="https://doi.org/10.1088/0029-5515/25/11/007">10.1088/0029-5515/25/11/007</a>.</li>
+  <li>N. C. Amorisco et al. FreeGSNKE: a Python-based dynamic free-boundary toroidal plasma equilibrium solver. <i>Phys. Plasmas</i> <b>31</b> 042517 (2024). DOI <a href="https://doi.org/10.1063/5.0188467">10.1063/5.0188467</a>.</li>
+  <li>K. G. McClements et al. and J. E. Menard et al. Fusion nuclear science facilities and pilot plants based on the spherical tokamak. <i>Nucl. Fusion</i> <b>56</b> 106023 (2016). DOI <a href="https://doi.org/10.1088/0029-5515/56/10/106023">10.1088/0029-5515/56/10/106023</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546769">10.5281/zenodo.24546769</a></li>
+    <li><b>PDF:</b> <a href="fast-ion-and-alpha-particle-confinement-in-a-compact-spherical.pdf">fast-ion-and-alpha-particle-confinement-in-a-compact-spherical.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-017_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-017_package/KFE-017_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-017_package/scripts/KFE-017_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: Fast-alpha orbit-width hierarchy at 3</td><td><code>KFE-017_orbit_scales.csv</code></td><td><code>KFE-017_make_figures.py</code></td></tr>
+<tr><td>Figure 2: Alpha loss fraction across methods on a logarithmic axis: the analytic l</td><td><code>KFE-017_methods.csv</code></td><td><code>KFE-017_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Alpha loss fraction and peak first-wall load versus toroidal-field rippl</td><td><code>KFE-017_ripple.csv</code></td><td><code>KFE-017_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><div class="t">Free-Boundary Equilibrium and Ideal-MHD Stability</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-011-negative-triangularity-confinement/negative-triangularity-turbulence-suppression-in-a-compact.html"><div class="t">Negative-Triangularity Turbulence Suppression</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-008-integrated-platform-overview/the-kronos-strategic-materials-platform-an-integrated-spherical.html"><div class="t">The Integrated Spherical-Tokamak-Breeder Platform</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546769</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.10</dd>
+    <dt>Title</dt><dd>Fast-Ion and Alpha-Particle Confinement in a Compact Spherical-Tokamak Breeder</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546769</b> · supersedes 10.5281/zenodo.22645729</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-017_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). Fast-Ion and Alpha-Particle Confinement in a Compact Spherical-Tokamak Breeder. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546769</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["orbitfig","arbitfig","ripplefig"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable confinement ledger ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

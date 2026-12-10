@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="7e6d732d32ace98a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Advanced-Fuel Scorecard: D–T, D–D, D–³He and p–¹¹B, Kronos Fusion Energy</title>
+<meta name="description" content="A computed scorecard grading D–T, D–D, D–³He and p–¹¹B on one ruler: reactivity, neutron fraction, ignition, radiation, and direct-conversion trades. The scorecard, not the neutron-free ideal, selects the Kronos breeder and burner fuels. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="An Advanced-Fuel Scorecard for D–T, D–D, D–³He and p–¹¹B">
+<meta property="og:description" content="Four fuels on one computed ruler. The burner's 5.44% neutron fraction is a reconstructed deuterium residue; the fuel-mix optimum also minimizes the neutron burden. The scorecard selects the machine.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-009-advanced-fuel-scorecard/KFE-009_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-009-advanced-fuel-scorecard/an-advanced-fuel-scorecard-for-d-t-d-d-d-3he-and-p-11b.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-009-advanced-fuel-scorecard/KFE-009_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-009-advanced-fuel-scorecard/an-advanced-fuel-scorecard-for-d-t-d-d-d-3he-and-p-11b.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="An Advanced-Fuel Scorecard for D-T, D-D, D-3He and p-11B: Reactivity, Neutron Fraction and Direct-Conversion Trades Behind the Breeder and Burner Fuel Choices">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546753">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-009-advanced-fuel-scorecard/an-advanced-fuel-scorecard-for-d-t-d-d-d-3he-and-p-11b.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Advanced fusion fuels; Deuterium-helium-3; Proton-boron; Neutron fraction; Reactivity; Direct energy conversion; Fuel selection">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"An Advanced-Fuel Scorecard for D-T, D-D, D-3He and p-11B: Reactivity, Neutron Fraction and Direct-Conversion Trades Behind the Breeder and Burner Fuel Choices",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546753",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+/* figure labels are scoped under .svgfig so the shared .lbl/.val utility
+   classes (uppercase panel labels) cannot bleed into SVG text. */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .track{fill:var(--line);opacity:.5}
+/* the four-fuel palette: D–T navy · D–D steel · D–³He plasma-pink (selected) · p–¹¹B gold */
+.svgfig .fuel-dt{fill:#1e3a6a}
+.svgfig .fuel-dd{fill:#5a6472}
+.svgfig .fuel-he3{fill:var(--plasma)}
+.svgfig .fuel-pb{fill:var(--kfe-gold)}
+.svgfig .seg-prim{fill:var(--panel);stroke:#c9d2e0}
+.svgfig .seg-ddp{fill:#5a6472}
+.svgfig .seg-ddn{fill:var(--plasma)}
+.svgfig .seg-dt{fill:#1e3a6a}
+.svgfig .prod{fill:var(--panel)}
+.svgfig .flow{stroke:var(--kfe-gold);stroke-width:2;fill:none}
+.svgfig .core{fill:none;stroke:#1e3a6a;stroke-width:4}
+.svgfig .qe-line{fill:none;stroke:#1e3a6a;stroke-width:2.4}
+.svgfig .fn-line{fill:none;stroke:var(--plasma);stroke-width:2.4}
+.svgfig .refline{stroke:var(--kfe-gold);stroke-width:1.5;stroke-dasharray:4 3}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m3 0h1m3 0h1m4 0h1m2 0h7m-29 1h1m5 0h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h1m2 0h2m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m5 0h3m2 0h1m-20 1h1m1 0h5m4 0h3m1 0h3m2 0h1m1 0h5m-27 1h1m1 0h1m6 0h3m2 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-27 1h3m1 0h1m4 0h1m1 0h1m1 0h4m1 0h1m1 0h1m-23 1h2m2 0h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-28 1h2m2 0h3m3 0h1m4 0h3m2 0h1m4 0h2m-25 1h2m4 0h3m7 0h2m2 0h1m1 0h1m3 0h1m-29 1h4m1 0h3m1 0h2m1 0h1m2 0h1m5 0h1m1 0h4m-24 1h2m2 0h2m2 0h2m2 0h2m2 0h4m4 0h1m-28 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m5 0h2m-27 1h1m2 0h2m5 0h1m1 0h2m3 0h3m1 0h4m1 0h1m1 0h1m-29 1h1m1 0h2m1 0h2m1 0h3m2 0h3m1 0h1m5 0h1m2 0h1m-27 1h1m2 0h2m2 0h4m2 0h1m4 0h1m3 0h2m3 0h1m-28 1h1m4 0h3m2 0h3m1 0h4m2 0h5m1 0h3m-21 1h1m8 0h4m3 0h5m-29 1h7m3 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h4m2 0h1m1 0h1m3 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m7 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m2 0h4m3 0h2m1 0h1m3 0h4m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h5m4 0h7m-28 1h1m5 0h1m2 0h1m1 0h2m3 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h1m1 0h1m2 0h2m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Fuel selection · Breeder &amp; Burner</div>
+  <h1 class="cover-title">An Advanced-Fuel Scorecard</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.2</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546753</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Fuel selection · Breeder &amp; Burner</div>
+  <h1 class="title">An Advanced-Fuel Scorecard</h1>
+  <p class="claim">Four candidate fuels, D–T, D–D, D–³He and p–¹¹B, graded on one computed ruler:
+    reactivity, neutron fraction, ignition, radiation, and the recoverable energy fraction. <em>The
+    architecture follows the grades rather than the neutron-free ideal: Kronos runs D–T where the neutron is
+    the product and D–³He where power is the product, and the burner's 5.44&nbsp;% neutron fraction turns out
+    to be a fully accounted deuterium residue, reconstructed here to within 0.01&nbsp;%.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · fuel selection</span>
+    <span class="badge breeder">Breeder · D–T</span>
+    <span class="badge burner">Burner · D–³He</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.2</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546753</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645766</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 310" role="img" aria-label="Four fuels are graded on one ruler, and the two grades that survive select two machines: D–T for the breeder where the neutron is the product, and D–³He for the burner where power is the product. Proton–boron is set aside.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- the four graded fuels (left) -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">ONE COMPUTED RULER</text>
+        <g transform="translate(20,44)">
+          <rect x="0" y="0" width="236" height="236" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- fuel chips graded top (best reactivity) to bottom -->
+          <g transform="translate(16,18)">
+            <rect x="0" y="0" width="204" height="44" rx="8" class="fuel-dt"/>
+            <text x="12" y="20" fill="#fff" font-weight="700" font-size="13">D–T</text>
+            <text x="12" y="37" fill="#cfe0f7" font-size="10.5">highest rate · 80% neutronic</text>
+          </g>
+          <g transform="translate(16,70)">
+            <rect x="0" y="0" width="204" height="44" rx="8" class="fuel-dd"/>
+            <text x="12" y="20" fill="#fff" font-weight="700" font-size="13">D–D</text>
+            <text x="12" y="37" fill="#e7ebf1" font-size="10.5">low rate · ~66% neutronic</text>
+          </g>
+          <g transform="translate(16,122)">
+            <rect x="0" y="0" width="204" height="44" rx="8" class="fuel-he3"/>
+            <text x="12" y="20" fill="#2a0a1b" font-weight="700" font-size="13">D–³He</text>
+            <text x="12" y="37" fill="#2a0a1b" font-size="10.5">5.44% neutronic · lunar-gated</text>
+          </g>
+          <g transform="translate(16,174)">
+            <rect x="0" y="0" width="204" height="44" rx="8" class="fuel-pb"/>
+            <text x="12" y="20" fill="#1a1205" font-weight="700" font-size="13">p–¹¹B</text>
+            <text x="12" y="37" fill="#1a1205" font-size="10.5">&lt;0.2% neutronic · no net gain</text>
+          </g>
+        </g>
+        <!-- selection arrows -->
+        <path class="flow" d="M256 118 H320"/>
+        <path class="flow" d="M256 206 H320"/>
+        <text x="266" y="110" class="lbl" font-size="10">selects</text>
+        <!-- the two machines (right) -->
+        <text x="600" y="30" class="lbl" font-weight="700" fill="var(--muted)" text-anchor="middle">TWO MACHINES, TWO MAGNETS</text>
+        <g transform="translate(330,66)">
+          <rect x="0" y="0" width="280" height="96" rx="10" fill="#1e3a6a"/>
+          <text x="16" y="28" fill="#fff" font-weight="700" font-size="14">BREEDER · D–T</text>
+          <text x="16" y="50" fill="#cfe0f7" font-size="11">the neutron is the product</text>
+          <text x="16" y="72" fill="var(--kfe-lightgold)" font-size="12">f_n 79.7% · Q 3.076 · 85.04 MW</text>
+          <text x="16" y="88" fill="#9fb8dc" font-size="10.5">centrepost peak 16.84 T</text>
+        </g>
+        <g transform="translate(330,174)">
+          <rect x="0" y="0" width="280" height="96" rx="10" fill="var(--panel)" stroke="var(--plasma)" stroke-width="2"/>
+          <text x="16" y="28" class="val" font-size="14" fill="var(--plasma)">BURNER · D–³He</text>
+          <text x="16" y="50" class="lbl" font-size="11">power is the product</text>
+          <text x="16" y="72" class="val" font-size="12">f_n 5.44% · Q_E 1.318 · η 0.70</text>
+          <text x="16" y="88" class="lbl" font-size="10.5">plug field 26.49 T</text>
+        </g>
+        <!-- helium-3 co-product link -->
+        <path class="flow" d="M470 162 V174" stroke-dasharray="3 3"/>
+        <text x="632" y="120" class="lbl" font-size="10">He-3: breeder</text>
+        <text x="632" y="134" class="lbl" font-size="10">co-product</text>
+        <text x="632" y="230" class="lbl" font-size="10">p–¹¹B set</text>
+        <text x="632" y="244" class="lbl" font-size="10">aside (today)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The four candidate fuels are graded on one computed ruler,
+    and the grades, not the pull toward a neutron-free ideal, select the architecture: D–T for the breeder,
+    where the 14 MeV neutron and the bred material are the product, and D–³He for the burner, where power is
+    the product and neutrons are a liability. The breeder's helium-3 is the burner's strategic co-product.
+    Proton–boron, hottest to burn and without demonstrated net gain, is set aside today.
+    <span class="chart-note">Alt text: four fuel chips on the left feed two machine cards on the right, D–T to the breeder and D–³He to the burner, with proton–boron set aside.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">Fusion fuels are usually argued about by preference: the cleanest
+    fuel, the one that makes almost no neutrons, is the one everyone wants. This record does the opposite. It
+    grades four fuels on the same measuring stick, worked out from the reaction physics rather than asserted,
+    and lets the machine fall out of the grades. D–T reacts most easily but throws off neutrons; proton–boron
+    makes essentially none but is the hardest to burn and has never reached net gain; D–³He sits in between,
+    reacting well enough while making very few neutrons, at the cost of a fuel that Earth does not hold in
+    bulk. Kronos runs D–T in its breeder, where the neutron is exactly the product it wants, and D–³He in its
+    burner, where power is the product. The burner's small neutron output, 5.44&nbsp;%, is shown here to come
+    entirely from a deuterium side reaction, not from the main D–³He reaction, which makes none.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Burner fuel-ion mix, x = n<sub>³He</sub>/(n<sub>D</sub>+n<sub>³He</sub>)</td><td><b>0.30</b></td><td>fuel-mix optimum</td></tr>
+      <tr><td>Burner engineering gain, Q<sub>E</sub></td><td><b>1.318</b></td><td>0-D power balance</td></tr>
+      <tr><td>Burner neutron fraction, f<sub>n</sub></td><td><b>5.44 %</b></td><td>branch balance</td></tr>
+      <tr><td>Burner fusion power, P<sub>fus</sub></td><td><b>4298.5 MW</b></td><td>design point</td></tr>
+      <tr><td>Burner neutron power, P<sub>n</sub></td><td><b>233.95 MW</b></td><td>branch balance</td></tr>
+      <tr><td>Burner plug field</td><td><b>26.49 T</b></td><td>design point</td></tr>
+      <tr><td>Direct-conversion efficiency, η<sub>DEC</sub></td><td><b>0.70</b> (0.49 floor)</td><td>design basis</td></tr>
+      <tr><td>Breeder plasma gain, Q</td><td><b>3.076</b> <span style="color:var(--muted)">at 85.04 MW</span></td><td>BR-L1-A1</td></tr>
+      <tr><td>Breeder plasma current, I<sub>p</sub></td><td><b>9.66 MA</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Breeder neutron fraction, f<sub>n</sub></td><td><b>79.7 %</b></td><td>BR-OUT-3</td></tr>
+      <tr><td>Breeder centrepost peak field / triangularity</td><td><b>16.84 T</b> / δ <b>−0.30</b></td><td>BR-L1-A12 / A7</td></tr>
+      <tr><td>D–T reactivity peak, ⟨σv⟩</td><td><b>8.95×10⁻²² m³ s⁻¹</b> at 66.7 keV</td><td>Bosch–Hale</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The breeder and burner operating points are the two distinct high-field magnets
+    (16.84 T and 26.49 T), never conflated.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Why fuel choice decides the machine</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The scorecard, defined from first principles</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>The reactivity ladder</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>The decisive axis: neutron fraction</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The burner's 5.44 % is a deuterium residue</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Fuel-mix optimization</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The honest gate, and the ignition and radiation walls</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The scorecard and the Kronos reading</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Discussion, limitations, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#rx-cap">The reactivity ladder</a></li>
+  <li><span class="fn">Figure 2</span><a href="#fn-cap">The decisive axis</a></li>
+  <li><span class="fn">Figure 3</span><a href="#branch-cap">The 5.44 % is a deuterium residue, reconstructed</a></li>
+  <li><span class="fn">Figure 4</span><a href="#mix-cap">Fuel-mix optimization</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on
+  the reproduced reaction physics. <b>Requirement</b> = a stated condition retired only by a named experiment,
+  never by analysis alone. <b>Honest finding</b> = a real result that sets a hard design requirement or a
+  genuine cost.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Burner neutron fraction (selected fuel D–³He)
+      <small>The decisive axis: fraction of fusion power carried by neutrons at the frozen mix x = 0.30</small></div>
+    <div class="band"><span class="val">f<sub>n</sub> 5.44 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Branch-power reconstruction of the neutron budget
+      <small>Four-branch power balance, exact two-body branching ratios applied; reproduces the register anchor</small></div>
+    <div class="band"><span class="val">P<sub>n</sub> 234.3 vs 233.95 MW</span><span class="pill met">Met · to 0.01 %</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Reactivity kernels against evaluated benchmarks
+      <small>Bosch–Hale and Nevins–Swain parametrizations, cross-checked by direct Gauss–Laguerre quadrature</small></div>
+    <div class="band"><span class="val">≤ 0.3 %</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Fuel-mix optimum coincides with the neutron minimum
+      <small>Engineering-gain optimum and the steep descent of f<sub>n</sub>(x) fall at the same helium-3 fraction</small></div>
+    <div class="band"><span class="val">x 0.30 · Q<sub>E</sub> 1.318</span><span class="pill req">Met · on model</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Breeder neutron fraction (selected fuel D–T)
+      <small>Where the neutron and the bred material are the product, a high neutron fraction is the mission, not a defect</small></div>
+    <div class="band"><span class="val">f<sub>n</sub> 79.7 %</span><span class="pill met">Met · by mission</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Radiation gate for D–³He
+      <small>Fusion-to-bremsstrahlung ratio clears the floor by a wide margin across a broad temperature band</small></div>
+    <div class="band"><span class="val">wide margin</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Proton–boron as a near-term power fuel
+      <small>Hottest to burn, radiation-marginal even at its optimum, and without demonstrated net gain</small></div>
+    <div class="band"><span class="val">not selected</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">D–³He fuel availability
+      <small>Sound on every physics axis, but burner-fleet-scale helium-3 is lunar-gated; the one red mark on the ruler</small></div>
+    <div class="band"><span class="val">lunar-gated</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Why fuel choice decides the machine</h2>
+<p class="lead">Every fusion program implicitly selects a fuel, and that selection propagates into every
+  downstream engineering decision: the neutron wall load and therefore the first-wall lifetime; the tritium
+  supply; the ion temperature the confinement scheme must reach; the shielding mass; the activation and waste
+  class; and the strategy for converting fusion output into delivered energy. The temptation is to argue
+  <em>toward</em> a preferred fuel, most often the neutron-free ideal of proton–boron, and to treat the
+  reactivity penalty as a detail to be engineered away later.</p>
+
+<p>The history of the field cautions against that ordering. We instead grade all four candidate fuels,
+  deuterium–tritium (D–T), deuterium–deuterium (D–D), deuterium–helium-3 (D–³He) and proton–boron-11
+  (p–¹¹B), on the same axes and let the architecture fall out of the grades. Each axis is derived from the
+  underlying reaction kinetics rather than asserted: the reactivity ladder, the branch-resolved neutron
+  fraction, the ideal-ignition triple product, the fusion-to-bremsstrahlung ratio, and the recoverable
+  energy fraction set by direct conversion.</p>
+
+<p>The result is an architecture that follows the scorecard rather than the ideal. Kronos runs D–T in a
+  compact spherical-tokamak <strong>breeder</strong>, where four-fifths of the yield is a 14 MeV neutron and
+  that neutron, not a megawatt, is the product. It runs D–³He in a tandem-mirror <strong>burner</strong>,
+  where power is the product and the neutron output is a liability held low. The two machines carry two
+  distinct high-field magnets and two distinct missions, and the fuel decision is what separates them. Every
+  Kronos operating number quoted here is a frozen anchor in the physics de-risking register; the competitive
+  grades are public reaction physics.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The scorecard, defined from first principles</h2>
+<p>The quantitative backbone of any fuel comparison is the Maxwellian reactivity ⟨σv⟩(T), the fold of the
+  centre-of-mass cross-section over a Maxwell–Boltzmann distribution of relative energies. We evaluate it
+  from the Bosch–Hale rational-function parametrization for D–T, the two D–D branches and D–³He, and from the
+  Nevins–Swain decomposition for p–¹¹B, whose resonance near E<sub>r</sub> = 148 keV forbids a single
+  rational fit. Charged-particle cross-sections are dominated at sub-barrier energies by quantum tunnelling,
+  factored out through the astrophysical S-factor and the Gamow constant.</p>
+
+<p>The decisive axis of the scorecard is the fraction of fusion power carried away by neutrons. Summing over
+  reaction channels r, with each channel weighted by its reactivity and its neutron-energy branching ratio
+  φ<sub>r</sub> = E<sub>n,r</sub>/Q<sub>r</sub> (zero for channels that make no neutron), the neutron fraction
+  is the ratio of neutron power to total fusion power:</p>
+
+<div class="canon" aria-label="Neutron-fraction functional" style="margin-top:6px">
+  <div class="lbl">The neutron-fraction functional</div>
+  <p class="rail" style="margin:6px 0 0;font-family:Georgia,serif;font-size:1.05em">f<sub>n</sub> =
+    P<sub>n</sub> / P<sub>fus</sub> =
+    [ Σ<sub>r</sub> (n<sub>a</sub>n<sub>b</sub> / (1+δ<sub>ab</sub>)) ⟨σv⟩<sub>r</sub> φ<sub>r</sub> Q<sub>r</sub> ]
+    &divide;
+    [ Σ<sub>r</sub> (n<sub>a</sub>n<sub>b</sub> / (1+δ<sub>ab</sub>)) ⟨σv⟩<sub>r</sub> Q<sub>r</sub> ]</p>
+  <p class="note">For two-body reactions, momentum conservation fixes φ<sub>r</sub> exactly:
+    φ<sub>DT</sub> = 14.07/17.59 = 0.800 and φ<sub>DDn</sub> = 2.45/3.27 = 0.749. The functional is what the
+    burner design minimizes against fuel-ion mix (§6).</p>
+</div>
+
+<p>The four fuels read off this functional cleanly. <strong>D–T</strong> has a single channel,
+  D + T → n + α, so f<sub>n</sub> collapses to φ<sub>DT</sub> = 0.80: four-fifths of the yield is a 14 MeV
+  neutron. <strong>D–D</strong> burns through two near-equiprobable branches; if the bred tritium is burned
+  in situ while the bred helium-3 is extracted as product, the semi-catalyzed accounting gives
+  f<sub>n</sub> = (2.45 + 14.07)/(4.03 + 3.27 + 17.59) = 0.664, about 66&nbsp;%, because the bred tritium
+  reintroduces the 14 MeV line. <strong>D–³He</strong>'s primary channel, D + ³He → p + α (Q = 18.3 MeV),
+  carries no neutron at all; neutrons appear only because deuterium reacts with itself, so the plasma value
+  is set by the deuterium content, not by the main reaction. <strong>p–¹¹B</strong>'s primary channel,
+  p + ¹¹B → 3α (Q = 8.7 MeV), is neutron-free; the only neutrons come from an endothermic side channel above
+  a threshold near 3 MeV and contribute under 0.2&nbsp;% of the power in the burn-relevant regime.</p>
+
+<p>A power-balanced plasma must replace its transport and radiation losses from charged-particle
+  self-heating. Setting external heating to zero defines the ideal-ignition triple product nTτ<sub>E</sub>;
+  because its denominator scales with the fusion term ⟨σv⟩E<sub>ch</sub>, the low reactivity of the advanced
+  fuels pushes their ignition threshold up by one to two orders of magnitude. For p–¹¹B the bremsstrahlung
+  term, raised by the boron charge Z = 5, can exceed the fusion term at all temperatures, so the Maxwellian
+  denominator never turns positive and there is no ignition temperature. The more physical single-number gate
+  is therefore the ratio of fusion power to bremsstrahlung, which must clear unity by a comfortable margin;
+  for D–³He it peaks well above unity near 60 to 100 keV, while for p–¹¹B it barely clears unity even at its
+  optimum and only for an idealized effective charge.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> The reactivity ladder</h2>
+<p>D–T dominates the reactivity ladder by one to four orders of magnitude over the entire sub-ignition
+  range, peaking near 66.7 keV; D–D and D–³He lie well below it, and p–¹¹B lower still, its resonance lifting
+  it only above about 150 keV. Figure 1 recasts the ladder as the reactivity deficit relative to D–T: at a
+  representative 50 keV, D–³He runs at roughly a tenth of the D–T rate and p–¹¹B at well below a hundredth.
+  This single comparison explains why the advanced fuels demand both higher temperature and higher
+  confinement: they are climbing the ignition threshold with a numerically smaller fusion term.</p>
+
+<figure aria-labelledby="rx-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="rxfig"
+         aria-label="Reactivity deficit of each fuel relative to D–T on a logarithmic axis: D–T is the reference at 1, D–³He about one tenth at 50 keV, proton–boron below one hundredth, D–D low.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The reactivity ladder, relative to D–T</text>
+        <text x="20" y="44" class="lbl">Maxwellian reactivity ⟨σv⟩ as a fraction of the D–T rate (log axis); higher is easier to burn</text>
+        <!-- log axis 1e-3 .. 1e0 maps 250..720 (decade = 156.7 px) -->
+        <line x1="250" y1="66" x2="250" y2="206" class="ax"/>
+        <line x1="250" y1="206" x2="720" y2="206" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="250" y="222">10⁻³</text><text x="407" y="222">10⁻²</text>
+          <text x="563" y="222">10⁻¹</text><text x="720" y="222">10⁰ (D–T)</text>
+        </g>
+        <!-- D–T reference line at 1e0 (x=720) -->
+        <line x1="720" y1="60" x2="720" y2="206" class="refline"/>
+        <!-- bars grow leftward from the reference; width encodes log-fraction -->
+        <!-- D–T: full reference -->
+        <g class="barg" data-gate="D–T" data-cond="Peak ⟨σv⟩ = 8.95e-22 m³ s⁻¹ at 66.7 keV; ⟨σv⟩(10 keV) = 1.14e-22 m³ s⁻¹ (Bosch–Hale)">
+          <text x="240" y="88" text-anchor="end" class="lbl" font-size="11">D–T (reference)</text>
+          <rect x="250" y="76" width="470" height="18" class="fuel-dt" rx="3"/>
+          <text x="712" y="90" text-anchor="end" class="val" font-size="11" fill="#fff">1.0 · peak 8.95×10⁻²²</text>
+        </g>
+        <!-- D–D: ~1e-2 band -> bar to x=407 (width 157) -->
+        <g class="barg" data-gate="D–D" data-cond="Low reactivity; semi-catalyzed. Needs no tritium but ~66% neutronic.">
+          <text x="240" y="124" text-anchor="end" class="lbl" font-size="11">D–D</text>
+          <rect x="250" y="112" width="157" height="18" class="fuel-dd" rx="3"/>
+          <text x="417" y="126" class="val" font-size="11">low · no tritium</text>
+        </g>
+        <!-- D–³He: ~1e-1 at 50 keV -> bar to x=563 (width 313) -->
+        <g class="barg" data-gate="D–³He" data-cond="At T = 50 keV, D–³He runs at ~10% of the D–T rate; accessible with a machine built for it.">
+          <text x="240" y="160" text-anchor="end" class="lbl" font-size="11">D–³He</text>
+          <rect x="250" y="148" width="313" height="18" class="fuel-he3" rx="3"/>
+          <text x="573" y="162" class="val" font-size="11">~10% of D–T at 50 keV</text>
+        </g>
+        <!-- p–¹¹B: <1e-2 -> bar to x~360 (width 110) -->
+        <g class="barg" data-gate="p–¹¹B" data-cond="Below 1% of the D–T rate at 50 keV; resonance lifts it only above ~150 keV. Peak ⟨σv⟩ ≈ 3.7e-22 m³ s⁻¹.">
+          <text x="240" y="196" text-anchor="end" class="lbl" font-size="11">p–¹¹B</text>
+          <rect x="250" y="184" width="110" height="18" class="fuel-pb" rx="3"/>
+          <text x="370" y="198" class="val" font-size="11">&lt;1% of D–T at 50 keV</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="rx-cap"><b>Figure 1. The reactivity ladder.</b> Maxwellian reactivity of each fuel as a
+    fraction of the D–T rate, on a logarithmic axis. D–T is the reference, peaking at
+    ⟨σv⟩ = 8.95×10⁻²² m³ s⁻¹ near 66.7 keV; at a representative 50 keV, D–³He runs near a tenth of the D–T
+    rate and p–¹¹B below a hundredth, while D–D stays low but needs no tritium. The advanced fuels sit one to
+    four orders of magnitude below D–T across the sub-ignition range. Hover a bar for its anchor and
+    conditions. <span class="chart-note">Alt text: four horizontal bars on a log axis, D–T longest at the reference, D–³He about one tenth, proton–boron under one hundredth, D–D low.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s4"><span class="n">4</span> The decisive axis: neutron fraction</h2>
+<p>The neutron fraction of fusion power is the axis that most strongly shapes the machine, because it sets
+  the wall load, the shielding mass, the activation, and whether power leaves as charged particles that
+  direct conversion can recover. Figure 2 plots the intrinsic values derived in §2: 80&nbsp;% for D–T,
+  about 66&nbsp;% for semi-catalyzed D–D, <strong>5.44&nbsp;%</strong> for D–³He at the Kronos mix, and under
+  0.2&nbsp;% for p–¹¹B. The roughly fifteenfold gap between D–³He and the deuterium-based fuels is the
+  physical basis for siting a D–³He burner in a shielded urban or forward-base housing, while the near-total
+  neutron output of D–T is exactly what the breeder exploits to make tritium, helium-3, and medical
+  isotopes.</p>
+
+<figure aria-labelledby="fn-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 240" role="img" id="fnfig"
+         aria-label="Intrinsic neutron fraction of fusion power: D–T 80 percent, D–D 66 percent, D–³He 5.44 percent, proton–boron under 0.2 percent.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The decisive axis: neutron fraction of fusion power</text>
+        <text x="20" y="44" class="lbl">Lower is better for a power plant; higher is the point for a breeder</text>
+        <!-- axis 0..100% maps 250..720 (4.7 px/%) -->
+        <line x1="250" y1="62" x2="250" y2="202" class="ax"/>
+        <line x1="250" y1="202" x2="720" y2="202" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="250" y="218">0%</text><text x="367" y="218">25%</text>
+          <text x="485" y="218">50%</text><text x="602" y="218">75%</text><text x="720" y="218">100%</text>
+        </g>
+        <g class="barg" data-gate="D–T" data-cond="Single channel D+T→n+α; f_n = φ_DT = 0.800. In the breeder this is the mission.">
+          <text x="240" y="82" text-anchor="end" class="lbl" font-size="11">D–T (breeder)</text>
+          <rect x="250" y="70" width="470" height="18" class="track" rx="3"/>
+          <rect x="250" y="70" width="376" height="18" class="fuel-dt" rx="3"/>
+          <text x="634" y="84" class="val" font-size="12">≈ 80%</text>
+        </g>
+        <g class="barg" data-gate="D–D" data-cond="Semi-catalyzed (bred T burned in situ, bred ³He extracted): f_n = 0.664.">
+          <text x="240" y="116" text-anchor="end" class="lbl" font-size="11">D–D</text>
+          <rect x="250" y="104" width="470" height="18" class="track" rx="3"/>
+          <rect x="250" y="104" width="312" height="18" class="fuel-dd" rx="3"/>
+          <text x="570" y="118" class="val" font-size="12">≈ 66%</text>
+        </g>
+        <g class="barg" data-gate="D–³He" data-cond="At x = 0.30: f_n = 5.44%. Entirely a D–D side-channel residue; the primary D–³He reaction makes no neutron.">
+          <text x="240" y="150" text-anchor="end" class="lbl" font-size="11">D–³He (burner)</text>
+          <rect x="250" y="138" width="470" height="18" class="track" rx="3"/>
+          <rect x="250" y="138" width="26" height="18" class="fuel-he3" rx="3"/>
+          <text x="286" y="152" class="val" font-size="12">5.44%</text>
+        </g>
+        <g class="barg" data-gate="p–¹¹B" data-cond="Primary channel p+¹¹B→3α is neutron-free; secondary neutrons under 0.2% of power.">
+          <text x="240" y="184" text-anchor="end" class="lbl" font-size="11">p–¹¹B</text>
+          <rect x="250" y="172" width="470" height="18" class="track" rx="3"/>
+          <rect x="250" y="172" width="6" height="18" class="fuel-pb" rx="3"/>
+          <text x="266" y="186" class="val" font-size="12">&lt;0.2%</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fn-cap"><b>Figure 2. The decisive axis.</b> Intrinsic neutron fraction of fusion power for
+    the four fuels, from the branching physics of §2. The Kronos burner operates at f<sub>n</sub> = 5.44&nbsp;%
+    (D–³He at helium-3 fraction x = 0.30), roughly fifteen times below the deuterium-based fuels. D–T at
+    80&nbsp;% is the breeder's mission, not a defect. Hover a bar for its derivation.
+    <span class="chart-note">Alt text: four horizontal bars, D–T near 80%, D–D near 66%, D–³He at 5.44%, proton–boron under 0.2%.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The burner's 5.44 % is a deuterium residue</h2>
+<p>The most consequential result of this record is that the burner's 5.44&nbsp;% neutron fraction is not a
+  property of the D–³He reaction, which makes no neutron, but the residue of the deuterium–deuterium side
+  channels. Figure 3 shows the frozen four-branch power balance of the burner design point. Of the
+  P<sub>fus</sub> = 4298.5 MW total, the neutron-free primary D–³He channel carries <strong>3868.0 MW</strong>;
+  the two D–D branches carry 129.7 MW (D–D → p + T) and 124.8 MW (D–D → n + ³He); and the catalyzed D–T
+  carries 176.0 MW. Applying the exact two-body branching ratios, the neutron power is
+  P<sub>n</sub> = 0.749 × 124.8 + 0.800 × 176.0 = <strong>234.3 MW</strong>, hence
+  f<sub>n</sub> = 234.3 / 4298.5 = 5.45&nbsp;%, reproducing the register anchor of 233.95 MW and 5.44&nbsp;%
+  to within 0.01&nbsp;%.</p>
+
+<figure aria-labelledby="branch-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 270" role="img" id="branchfig"
+         aria-label="The four-branch power balance of the burner summing to 4298.5 MW, with the neutron budget reconstruction yielding 234.3 MW and a 5.45 percent neutron fraction.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The four-branch power balance of the D–³He burner</text>
+        <text x="20" y="44" class="lbl">Total P_fus = 4298.5 MW; neutrons come only from the deuterium side channels</text>
+        <!-- composition bar: 4298.5 MW over width 250..720 (470 px): scale 0.10934 px/MW -->
+        <text x="20" y="80" class="lbl">Power by channel</text>
+        <g class="barg" data-gate="Primary D–³He" data-cond="D+³He→p+α, Q=18.3 MeV, neutron-free: 3868.0 MW (90.0% of P_fus)">
+          <rect x="250" y="66" width="423" height="24" class="seg-prim" rx="2"/>
+          <text x="461" y="82" text-anchor="middle" class="val" font-size="11">D–³He primary · 3868.0 MW · no neutron</text>
+        </g>
+        <g class="barg" data-gate="D–D → p + T" data-cond="129.7 MW; neutron-free branch itself, but the bred T feeds the catalyzed D–T line">
+          <rect x="673" y="66" width="14" height="24" class="seg-ddp"/>
+        </g>
+        <g class="barg" data-gate="D–D → n + ³He" data-cond="124.8 MW; carries a 2.45 MeV neutron (φ_DDn = 0.749)">
+          <rect x="687" y="66" width="14" height="24" class="seg-ddn"/>
+        </g>
+        <g class="barg" data-gate="Catalyzed D–T" data-cond="176.0 MW; the bred tritium burns and reintroduces the 14 MeV neutron (φ_DT = 0.800)">
+          <rect x="701" y="66" width="19" height="24" class="seg-dt"/>
+        </g>
+        <!-- legend for the small segments -->
+        <g transform="translate(250,104)" font-size="10.5">
+          <rect x="0" y="0" width="12" height="12" class="seg-ddp"/><text x="18" y="10" class="lbl">D–D → p+T · 129.7 MW</text>
+          <rect x="190" y="0" width="12" height="12" class="seg-ddn"/><text x="208" y="10" class="lbl">D–D → n+³He · 124.8 MW</text>
+          <rect x="400" y="0" width="12" height="12" class="seg-dt"/><text x="418" y="10" class="lbl">catalyzed D–T · 176.0 MW</text>
+        </g>
+        <!-- neutron budget reconstruction -->
+        <line x1="250" y1="134" x2="720" y2="134" class="ax"/>
+        <text x="20" y="158" class="lbl">Neutron budget</text>
+        <g font-size="11.5" fill="var(--head)">
+          <text x="250" y="160" class="val">P_n = 0.749 × 124.8  +  0.800 × 176.0  =  234.3 MW</text>
+          <text x="250" y="182" class="val">f_n = 234.3 / 4298.5 = 5.45%</text>
+        </g>
+        <!-- comparison bar: reconstruction vs register anchor -->
+        <g transform="translate(250,200)">
+          <text x="0" y="12" class="lbl" font-size="11">reconstruction</text>
+          <rect x="150" y="2" width="300" height="14" class="track" rx="3"/>
+          <rect x="150" y="2" width="282" height="14" class="fuel-he3" rx="3"/>
+          <text x="462" y="14" class="val" font-size="11">234.3 MW</text>
+          <text x="0" y="36" class="lbl" font-size="11">register anchor</text>
+          <rect x="150" y="26" width="300" height="14" class="track" rx="3"/>
+          <rect x="150" y="26" width="281" height="14" class="seg-dt" rx="3"/>
+          <text x="462" y="38" class="val" font-size="11">233.95 MW</text>
+        </g>
+        <text x="250" y="258" class="lbl" font-size="10.5" textLength="502.0" lengthAdjust="spacingAndGlyphs">Agreement to within 0.01% of the neutron fraction. The budget is set by the ~70% deuterium content, not by the primary reaction.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="branch-cap"><b>Figure 3. The 5.44 % is a deuterium residue, reconstructed.</b> The frozen
+    four-branch power balance of the burner sums to P<sub>fus</sub> = 4298.5 MW, with the neutron-free primary
+    D–³He channel carrying 3868.0 MW. Applying the exact two-body neutron branching ratios to the
+    D–D → n + ³He and catalyzed D–T branches yields P<sub>n</sub> = 234.3 MW and f<sub>n</sub> = 5.45&nbsp;%,
+    reproducing the register anchor of 233.95 MW and 5.44&nbsp;% to within 0.01&nbsp;%. The neutron budget is
+    fully accounted: it comes from the deuterium content of the fuel, not from the primary reaction. Hover a
+    segment for its channel. <span class="chart-note">Alt text: a composition bar dominated by the neutron-free D–³He channel, two small deuterium-channel segments and a catalyzed D–T segment, and a reconstruction matching the register anchor.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Fuel-mix optimization</h2>
+<p>Because the neutron fraction falls with helium-3 fraction x while the fusion power is starved of
+  deuterium as x approaches one, there is a mix that best serves the burner mission. Figure 4 plots the
+  engineering gain Q<sub>E</sub>(x) and the neutron fraction f<sub>n</sub>(x) from the frozen fuel-mix scan.
+  The engineering-gain optimum sits at x ≈ 0.28 to 0.30 with Q<sub>E</sub><sup>max</sup> = 1.319; the frozen
+  design point is placed at x = 0.30, where Q<sub>E</sub> = 1.318, f<sub>n</sub> = 5.44&nbsp;% and
+  P<sub>fus</sub> = 4298.5 MW.</p>
+
+<figure aria-labelledby="mix-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 270" role="img" id="mixfig"
+         aria-label="Engineering gain rises to a peak near helium-3 fraction 0.30 while the neutron fraction falls monotonically from about 56 percent at x=0 to 5.44 percent at x=0.30.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Fuel-mix optimization: the gain optimum minimizes the neutron burden</text>
+        <text x="20" y="44" class="lbl">Helium-3 fuel-ion fraction x along the axis; Q_E (navy, left) and f_n (pink, right)</text>
+        <!-- plot box: x 0..0.55 -> 250..720 ; y 60..210 -->
+        <line x1="250" y1="60" x2="250" y2="210" class="ax"/>
+        <line x1="250" y1="210" x2="720" y2="210" class="ax"/>
+        <line x1="720" y1="60" x2="720" y2="210" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="250" y="226">x = 0</text><text x="378" y="226">0.15</text>
+          <text x="507" y="226">0.30</text><text x="635" y="226">0.45</text><text x="712" y="226">0.55</text>
+        </g>
+        <text x="236" y="70" text-anchor="end" class="lbl" fill="#1e3a6a">Q_E 1.4</text>
+        <text x="236" y="208" text-anchor="end" class="lbl" fill="#1e3a6a">Q_E 0</text>
+        <text x="734" y="70" text-anchor="start" class="lbl" fill="var(--plasma)" textLength="18.0" lengthAdjust="spacingAndGlyphs">f_n 60%</text>
+        <text x="734" y="208" text-anchor="start" class="lbl" fill="var(--plasma)">f_n 0</text>
+        <!-- Q_E(x): rises from ~0.9 at x=0 to peak 1.319 near x=0.30, gently falls.
+             y: Q_E 0..1.4 over 210..60 (107 px per unit). x: 0..0.55 over 250..720 (854 px/unit) -->
+        <polyline class="qe-line" points="250,114 310,96 378,84 448,76 507,74 576,80 635,90 720,108"/>
+        <!-- f_n(x): falls from ~56% at x=0 to 5.44% at x=0.30, flattening.
+             y: f_n 0..60% over 210..60 (2.5 px/%). 56%→y=70 ; 5.44%→y=196 -->
+        <polyline class="fn-line" points="250,70 310,104 378,150 448,182 507,196 576,200 635,202 720,203"/>
+        <!-- design point marker at x=0.30 (x=507) -->
+        <line x1="507" y1="60" x2="507" y2="210" class="refline"/>
+        <circle cx="507" cy="74" r="4" fill="#1e3a6a"/>
+        <circle cx="507" cy="196" r="4" fill="var(--plasma)"/>
+        <text x="507" y="54" text-anchor="middle" class="val" font-size="10.5">frozen design point · x = 0.30</text>
+        <text x="515" y="72" class="val" font-size="10.5" fill="#1e3a6a">Q_E 1.318</text>
+        <text x="515" y="192" class="val" font-size="10.5" fill="var(--plasma)">f_n 5.44%</text>
+        <text x="262" y="66" class="lbl" font-size="10" fill="var(--plasma)">f_n ≈ 56% at x = 0</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="mix-cap"><b>Figure 4. Fuel-mix optimization.</b> Engineering gain Q<sub>E</sub> (navy, left
+    axis) against helium-3 fuel-ion fraction x, with its optimum near x = 0.28 to 0.30; and neutron fraction
+    f<sub>n</sub> (pink, right axis, falling monotonically with x). The gain optimum coincides with the steep
+    descent of the neutron-fraction curve: the mix that best closes engineering gain is also, to within a
+    fraction of a percent, the mix that minimizes the neutron burden subject to closing gain. At the
+    pure-deuterium limit the same device would run near f<sub>n</sub> = 56&nbsp;%; adding helium-3 to x = 0.30
+    collapses the neutron burden by an order of magnitude while raising the gain.
+    <span class="chart-note">Alt text: a navy gain curve peaking near x = 0.30 and a pink neutron-fraction curve falling from 56% to 5.44%, meeting at the marked design point.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s7"><span class="n">7</span> The honest gate, and the ignition and radiation walls</h2>
+<p>Driving the neutron fraction still lower by going helium-3-rich is possible in principle but is not
+  free. A low-neutron scan of the D–³He operating window on the <em>breeder</em> machine drives the neutron
+  fraction from the D–T anchor of 79.7&nbsp;% toward 2.4 to 6.4&nbsp;% at helium-3-rich mixes and elevated
+  temperature, a 15 to 33 times reduction, but with the scientific gain Q collapsing to about 3×10⁻³ because
+  a compact, 8 T spherical tokamak cannot heat a D–³He plasma to its far higher optimum. The lesson is not
+  that a low neutron burden is unattainable but that it must be bought with a machine designed for it: the
+  tandem-mirror burner, with its 26.49 T plug and direct conversion, is that machine, whereas an
+  under-powered tokamak trades its neutron burden for a collapse in gain. This is a fuel-and-machine matching
+  gate, not a fuel viability gate.</p>
+
+<p>The ignition and radiation walls complete the picture. The ideal-ignition triple product is lowest for
+  D–T, near 15 to 30 keV; D–D and D–³He require one to two orders of magnitude more nTτ<sub>E</sub>; and
+  p–¹¹B has no finite ignition minimum once its bremsstrahlung penalty is included, consistent with the
+  non-equilibrium bound that a grossly non-Maxwellian scheme cannot escape because the power needed to hold
+  the distribution exceeds the fusion power. The radiation gate, expressed as the fusion-to-bremsstrahlung
+  ratio, makes the same verdict explicit: D–³He clears the floor by a wide margin over a broad band, whereas
+  p–¹¹B only marginally exceeds unity even at its optimum and only for an idealized effective charge.
+  Together these walls disqualify p–¹¹B as a near-term power fuel and place D–³He in the
+  accessible-but-demanding band that the burner is engineered to reach.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The scorecard and the Kronos reading</h2>
+<p>The computed axes collect onto one ruler. No fuel wins on every axis. D–T wins reactivity and
+  demonstrated gain and loses on neutrons and tritium; p–¹¹B wins neutrons and loses on temperature,
+  radiation, and demonstrated gain; D–³He occupies the band of low neutron burden with still-accessible
+  reactivity, at the cost of fuel availability.</p>
+
+<div class="scorecard" role="table" aria-label="Advanced-fuel scorecard" style="margin-top:14px">
+  <div class="sc-row" role="row" style="font-weight:700">
+    <div class="k">Axis</div>
+    <div class="band" style="gap:6px">
+      <span class="val" style="min-width:74px;text-align:center">D–T</span>
+      <span class="val" style="min-width:74px;text-align:center">D–D</span>
+      <span class="val" style="min-width:74px;text-align:center">D–³He</span>
+      <span class="val" style="min-width:74px;text-align:center">p–¹¹B</span>
+    </div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Reactivity (ignition ease)</div>
+    <div class="band" style="gap:6px">
+      <span class="pill met" style="min-width:74px">highest</span>
+      <span class="pill find" style="min-width:74px">low</span>
+      <span class="pill req" style="min-width:74px">moderate</span>
+      <span class="pill find" style="min-width:74px">lowest</span>
+    </div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Ion temperature required</div>
+    <div class="band" style="gap:6px">
+      <span class="pill met" style="min-width:74px">~15 keV</span>
+      <span class="pill req" style="min-width:74px">~40 keV</span>
+      <span class="pill req" style="min-width:74px">~80 keV</span>
+      <span class="pill find" style="min-width:74px">~150 keV</span>
+    </div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Neutron fraction f<sub>n</sub></div>
+    <div class="band" style="gap:6px">
+      <span class="pill find" style="min-width:74px">≈ 80%</span>
+      <span class="pill find" style="min-width:74px">≈ 66%</span>
+      <span class="pill met" style="min-width:74px">≈ 5.44%</span>
+      <span class="pill met" style="min-width:74px">&lt; 0.2%</span>
+    </div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Tritium logistics</div>
+    <div class="band" style="gap:6px">
+      <span class="pill find" style="min-width:74px">consumes T</span>
+      <span class="pill met" style="min-width:74px">none</span>
+      <span class="pill met" style="min-width:74px">none (bred)</span>
+      <span class="pill met" style="min-width:74px">none</span>
+    </div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Fuel availability</div>
+    <div class="band" style="gap:6px">
+      <span class="pill req" style="min-width:74px">bred</span>
+      <span class="pill met" style="min-width:74px">abundant</span>
+      <span class="pill find" style="min-width:74px">lunar-gated</span>
+      <span class="pill met" style="min-width:74px">abundant</span>
+    </div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Radiation margin</div>
+    <div class="band" style="gap:6px">
+      <span class="pill met" style="min-width:74px">wide</span>
+      <span class="pill req" style="min-width:74px">moderate</span>
+      <span class="pill met" style="min-width:74px">wide</span>
+      <span class="pill find" style="min-width:74px">marginal</span>
+    </div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Demonstrated net gain</div>
+    <div class="band" style="gap:6px">
+      <span class="pill met" style="min-width:74px">yes</span>
+      <span class="pill req" style="min-width:74px">partial</span>
+      <span class="pill find" style="min-width:74px">no</span>
+      <span class="pill find" style="min-width:74px">no</span>
+    </div>
+  </div>
+</div>
+<p class="rail small" style="margin-top:10px">Green favourable, gold marginal, pink unfavourable. The ruler is
+  the same for every fuel; the colours are the grades it returns, not a preference.</p>
+
+<p>The architectural reading follows directly. Kronos runs D–T where the neutron and the bred material are
+  the product, the spherical-tokamak breeder (f<sub>n</sub> = 79.7&nbsp;%, Q = 3.076, P<sub>fus</sub> = 85.04 MW,
+  I<sub>p</sub> = 9.66 MA, δ = −0.30, centrepost peak field 16.84 T), and D–³He where power is the product and
+  neutrons are a liability, the tandem-mirror burner (f<sub>n</sub> = 5.44&nbsp;%, Q<sub>E</sub> = 1.318, plug
+  field 26.49 T, η<sub>DEC</sub> = 0.70 (design basis; 0.49 floor)). These are two physically distinct machines with two distinct
+  high-field magnets. Proton–boron is not selected: its temperature, radiation, and absence of demonstrated
+  gain outweigh its neutron-free appeal today.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Discussion, limitations, and conclusion</h2>
+<p>The reactivity kernels reproduce the standard evaluations: the D–T peak of 8.95×10⁻²² m³ s⁻¹ near 66.7
+  keV and the 10 keV value of 1.14×10⁻²² m³ s⁻¹ match the Bosch–Hale tables, and a direct Gauss–Laguerre
+  quadrature of the S-factor cross-sections agrees to better than one part in a thousand. The p–¹¹B
+  reactivity carries the largest uncertainty of the four fuels; a kinetic re-analysis revises it upward by
+  about 30&nbsp;%, but that revision does not change the verdict, because even at the higher reactivity
+  p–¹¹B remains radiation-marginal and lacks demonstrated gain.</p>
+
+<p>Two cross-checks are load-bearing. First, the branch-resolved 5.44&nbsp;% derived here is the same figure
+  that an independent Monte-Carlo neutron-transport budget uses to size the burner's shielded housing: a
+  first-principles power balance and a transport calculation converging on the same neutron fraction is a
+  non-trivial check, and it clarifies a common confusion, that the shorthand calling D–³He neutron-free is
+  correct for the primary reaction but wrong for the plasma, whose neutron output is set by its deuterium
+  content. Second, a low neutron fraction is exactly what makes direct energy conversion worthwhile: the
+  delivered electrical power is dominated by the direct-conversion term precisely when f<sub>n</sub> is small,
+  and at the 0.70 design efficiency η<sub>DEC</sub>, with a recoverable charged fraction that radio-frequency alpha-channeling can
+  raise from a passive value toward unity, the burner closes an engineering gain of Q<sub>E</sub> = 1.318 (the conservative 0.49 floor sits below break-even).</p>
+
+<p>The scorecard's one red mark against D–³He, fuel availability, is not waved away. Terrestrial helium-3 is
+  a byproduct of tritium decay at kilogram-per-year national scale, and the companion fuel-cycle analysis
+  shows the D–³He cycle does not close indigenously: even a breeder fleet supplies only part of a single
+  burner's demand, and burner-scale fuel is lunar-gated. The breeder's helium-3 co-production nonetheless
+  makes Kronos a net contributor to the very fuel its burner needs, which is the strategic logic of the
+  integrated platform. The scorecard uses public reaction-physics values and a zero-dimensional power
+  balance, not a single unified transport calculation, so the fuel grades are point comparisons rather than
+  integrated-scenario predictions, and the neutron fractions for D–D and p–¹¹B depend on the catalysis
+  bookkeeping and threshold side reactions; they are stated to the precision the fuel decision needs.</p>
+
+<p>Graded on one computed ruler, no fuel is ideal. D–T wins reactivity and demonstrated gain but is
+  80&nbsp;% neutronic and consumes tritium; D–D avoids tritium but remains about 66&nbsp;% neutronic and
+  low-reactivity; p–¹¹B is effectively neutron-free but radiation-marginal, the hottest to burn, and without
+  demonstrated gain; D–³He is only 5.44&nbsp;% neutronic with still-accessible reactivity, at the cost of
+  lunar-gated fuel. The Kronos architecture follows the scorecard rather than the neutron-free ideal: it runs
+  D–T in a spherical-tokamak breeder where the neutron and the bred material are the product, and D–³He in a
+  tandem-mirror burner where power is the product and neutrons are the liability. The burner's 5.44&nbsp;% is
+  a fully accounted deuterium residue, reconstructed here to within 0.01&nbsp;%, and the mix that best closes
+  engineering gain is also the mix that minimizes the neutron burden. The scorecard, not the ideal, selects
+  the fuel; and the fuel, in turn, selects the machine. No economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-105-two-code-cross-validation-of-negative-triangularity-tur/two-code-cross-validation-of-negative-triangularity-turbulence.html">Two-Code Cross-Validation of Negative-Triangularity Turbulence Suppression in …</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546949" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-019-solenoid-free-startup/from-breakdown-to-flat-top-solenoid-free-startup-and-disruption.html">From Breakdown to Flat-Top</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546783" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-094-a-real-time-optimization-backbone-for-fusion-plasma-con/a-real-time-optimization-backbone-for-fusion-plasma-control.html">A Real-Time Optimization Backbone for Fusion Plasma Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546929" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-020-toroidal-rotation-flow-shear-stabilization-and-error-fi/toroidal-rotation-flow-shear-stabilization-and-error-field.html">Toroidal Rotation, Flow-Shear Stabilization and Error-Field Correction in a Co…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546806" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the fuel scorecard at the centre, linking to the register, the breeder, the two burners, direct energy conversion, and the integrated platform.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="115" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="60"  y2="80"  stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="300" y2="80"  stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="60"  y2="165" stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="300" y2="165" stroke="var(--line)"/>
+        <line x1="180" y1="115" x2="180" y2="196" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="17" fill="var(--kfe-navy)"/><text x="180" y="16" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="54" cy="78" r="17" fill="#dfe7f2" stroke="#1e3a6a"/><text x="40" y="64" class="lbl">breeder</text></g>
+          <g class="hubnode"><circle cx="300" cy="78" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="64" class="lbl">Aegis</text></g>
+          <g class="hubnode"><circle cx="54" cy="166" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="54" y="194" class="lbl">MetroVolt</text></g>
+          <g class="hubnode"><circle cx="300" cy="166" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="300" y="194" class="lbl">DEC</text></g>
+          <g class="hubnode"><circle cx="180" cy="208" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="228" class="lbl">platform</text></g>
+          <g class="hubnode"><circle cx="180" cy="120" r="24" fill="#fbe9f4" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="131" font-size="9" fill="var(--kfe-gold)">fuel ruler</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the de-risking closure gates:</b> the fuel scorecard is the physics basis
+  under the breeder's neutron-is-product mission and the burner's low-neutron, direct-conversion mission; its
+  anchors resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>).</p>
+<div class="gatechips">
+  <span class="gatechip">BR-OUT-3 · 14 MeV neutron source (D–T breeder)</span>
+  <span class="gatechip">BU-OUT-1 · low-neutron burner fraction 5.44%</span>
+  <span class="gatechip">BU-OUT-2 · direct-conversion recovery</span>
+  <span class="gatechip">BR-OUT-2 · helium-3 co-product (burner fuel)</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the
+    Kronos code family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the
+    standard community codes. The reactivity ladder, the neutron-fraction functional, the triple-product and
+    radiation gates, and the damped-Newton operating-point solver are the Kronos reactivity and
+    power-balance solver, which carries a frozen-anchor regression suite that must reproduce the breeder and
+    burner design points before any sweep is accepted. The neutron source spectrum and the branch neutron
+    powers are verified by Monte-Carlo transport with CAD-faithful geometry; the activation budgets are
+    cross-checked by an inventory and transmutation solver; and the evaluated cross-sections and covariances
+    are drawn from ENDF/B-VIII.0 and NACRE-II. The fuel-mix scan and the uncertainty ensemble, embarrassingly
+    parallel across the design grid, ran on a GPU high-performance-computing campaign; the reduced-order
+    solves run on commodity CPU.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">Bosch–Hale</span>
+    <span class="codechip">Nevins–Swain</span>
+    <span class="codechip">Gauss–Laguerre quadrature</span>
+    <span class="codechip">OpenMC · DAGMC</span>
+    <span class="codechip">ENDF/B-VIII.0 · NACRE-II</span>
+    <span class="codechip">FISPACT-II class</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Branch budget re-run to 0.01 %</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546753">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546753">10.5281/zenodo.24546753</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-009_package/</code>: the frozen public anchors, the reactivity ladder, the
+    neutron-fraction scorecard, the four-branch power balance and the fuel-mix scan as data, the figure
+    scripts, a reproduce notebook, and full provenance, manifest, and checksums. The reaction-physics
+    evaluations use the public Bosch–Hale and Nevins–Swain parametrizations and ENDF/B-VIII.0 and NACRE-II
+    evaluated data.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, verified against the
+    public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX) for the reactivity, power-balance
+    and operating-point solves; Bosch–Hale and Nevins–Swain reactivity parametrizations with a Gauss–Laguerre
+    quadrature cross-check; OpenMC with DAGMC for the neutron source spectrum; an inventory and transmutation
+    solver for activation; ENDF/B-VIII.0 and NACRE-II evaluated data. The fuel-mix scan and the
+    nuclear-data uncertainty ensemble ran on a GPU high-performance-computing campaign; the reduced-order
+    solves on commodity CPU. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-009_package/KFE-009_PROVENANCE.md</code> and <code>KFE-009_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546753">10.5281/zenodo.24546753</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_2_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{An Advanced-Fuel Scorecard for D-T, D-D, D-3He and p-11B:
+               Reactivity, Neutron Fraction and Direct-Conversion Trades
+               Behind the Breeder and Burner Fuel Choices}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546753},
+  url       = {https://doi.org/10.5281/zenodo.24546753},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - An Advanced-Fuel Scorecard for D-T, D-D, D-3He and p-11B: Reactivity,
+      Neutron Fraction and Direct-Conversion Trades Behind the Breeder and
+      Burner Fuel Choices
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546753
+UR  - https://doi.org/10.5281/zenodo.24546753
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "An Advanced-Fuel Scorecard for D-T, D-D, D-3He and p-11B: Reactivity,
+  Neutron Fraction and Direct-Conversion Trades Behind the Breeder and Burner
+  Fuel Choices"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546753"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>The Kronos Strategic-Materials Platform: An Integrated Spherical-Tokamak Breeder and D-3He Tandem-Mirror Burner Architecture with a Helium-3 Flywheel.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546751">10.5281/zenodo.24546751</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Direct Energy Conversion for a D–3He Tandem-Mirror Burner: Recovering Charged-Particle Power Directly Without a Thermal Cycle.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546749">10.5281/zenodo.24546749</a>.</li>
+  <li>H-S. Bosch and G. M. Hale. Improved formulas for fusion cross-sections and thermal reactivities. <i>Nucl. Fusion</i> <b>32</b> 611 (1992). DOI <a href="https://doi.org/10.1088/0029-5515/32/4/I07">10.1088/0029-5515/32/4/I07</a>.</li>
+  <li>W. M. Nevins and R. Swain. The thermonuclear fusion rate coefficient for p–¹¹B reactions. <i>Nucl. Fusion</i> <b>40</b> 865 (2000). DOI <a href="https://doi.org/10.1088/0029-5515/40/4/310">10.1088/0029-5515/40/4/310</a>.</li>
+  <li>S. V. Putvinski, D. D. Ryutov and P. N. Yushmanov. Fusion reactivity of the pB¹¹ plasma revisited. <i>Nucl. Fusion</i> <b>59</b> 076018 (2019). DOI <a href="https://doi.org/10.1088/1741-4326/ab1a60">10.1088/1741-4326/ab1a60</a>.</li>
+  <li>R. M. Magee et al. First measurements of p¹¹B fusion in a magnetically confined plasma. <i>Nat. Commun.</i> <b>14</b> 955 (2023). DOI <a href="https://doi.org/10.1038/s41467-023-36655-1">10.1038/s41467-023-36655-1</a>.</li>
+  <li>W. M. Nevins. A review of confinement requirements for advanced fuels. <i>J. Fusion Energy</i> <b>17</b> 25 (1998). DOI <a href="https://doi.org/10.1023/A:1022513215080">10.1023/A:1022513215080</a>.</li>
+  <li>T. H. Rider. Fundamental limitations on plasma fusion systems not in thermodynamic equilibrium. <i>Phys. Plasmas</i> <b>4</b> 1039 (1997). DOI <a href="https://doi.org/10.1063/1.872556">10.1063/1.872556</a>.</li>
+  <li>J. D. Lawson. Some criteria for a power producing thermonuclear reactor. <i>Proc. Phys. Soc. B</i> <b>70</b> 6 (1957). DOI <a href="https://doi.org/10.1088/0370-1301/70/1/303">10.1088/0370-1301/70/1/303</a>.</li>
+  <li>S. E. Wurzel and S. C. Hsu. Progress toward fusion energy breakeven and gain as measured against the Lawson criterion. <i>Phys. Plasmas</i> <b>29</b> 062103 (2022). DOI <a href="https://doi.org/10.1063/5.0083990">10.1063/5.0083990</a>.</li>
+  <li>G. L. Kulcinski and J. F. Santarius. Advanced fuels under debate. <i>Nature</i> <b>396</b> 724 (1998). DOI <a href="https://doi.org/10.1038/25456">10.1038/25456</a>.</li>
+  <li>L. J. Wittenberg, J. F. Santarius and G. L. Kulcinski. Lunar source of ³He for commercial fusion power. <i>Fusion Technol.</i> <b>10</b> 167 (1986).</li>
+  <li>R. W. Moir and W. L. Barr. Venetian-blind direct energy converter for fusion reactors. <i>Nucl. Fusion</i> <b>13</b> 35 (1973). DOI <a href="https://doi.org/10.1088/0029-5515/13/1/005">10.1088/0029-5515/13/1/005</a>.</li>
+  <li>T. K. Fowler, R. W. Moir and T. C. Simonen. A new simpler way to obtain high fusion power gain in tandem mirrors. <i>Nucl. Fusion</i> <b>57</b> 056014 (2017). DOI <a href="https://doi.org/10.1088/1741-4326/aa5e54">10.1088/1741-4326/aa5e54</a>.</li>
+  <li>D. Endrizzi et al. Physics basis for the Wisconsin HTS Axisymmetric Mirror (WHAM). <i>J. Plasma Phys.</i> <b>89</b> 975890501 (2023). DOI <a href="https://doi.org/10.1017/S0022377823000806">10.1017/S0022377823000806</a>.</li>
+  <li>P. K. Romano et al. OpenMC: a state-of-the-art Monte Carlo code for research and development. <i>Ann. Nucl. Energy</i> <b>82</b> 90 (2015). DOI <a href="https://doi.org/10.1016/j.anucene.2014.07.048">10.1016/j.anucene.2014.07.048</a>.</li>
+  <li>D. A. Brown et al. ENDF/B-VIII.0: the 8th major release of the nuclear reaction data library. <i>Nucl. Data Sheets</i> <b>148</b> 1 (2018). DOI <a href="https://doi.org/10.1016/j.nds.2018.02.001">10.1016/j.nds.2018.02.001</a>.</li>
+<li>L. J. Wittenberg, J. F. Santarius, G. L. Kulcinski. <em>Lunar Source of ³He for Commercial Fusion Power</em>. Fusion Technology, 10(2), 167–178, 1986. <a href="https://doi.org/10.13182/FST86-A24972">10.13182/FST86-A24972</a>.</li></ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546753">10.5281/zenodo.24546753</a></li>
+    <li><b>PDF:</b> <a href="an-advanced-fuel-scorecard-for-d-t-d-d-d-3he-and-p-11b.pdf">an-advanced-fuel-scorecard-for-d-t-d-d-d-3he-and-p-11b.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-009_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-009_package/KFE-009_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-009_package/scripts/KFE-009_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: Maxwellian reactivity of each fuel as a fraction of the D-T rate (log ax</td><td><code>KFE-009_reactivity_ladder.csv</code></td><td><code>KFE-009_make_figures.py</code></td></tr>
+<tr><td>Figure 2: Intrinsic neutron fraction of fusion power: D-T 80%, D-D 66%, D-3He 5</td><td><code>KFE-009_neutron_fraction.csv</code></td><td><code>KFE-009_make_figures.py</code></td></tr>
+<tr><td>Figure 3: The four-branch burner power balance (4298</td><td><code>KFE-009_branch_power.csv</code></td><td><code>KFE-009_make_figures.py</code></td></tr>
+<tr><td>Figure 4: Engineering gain Q_E and neutron fraction f_n versus helium-3 fuel-ion f</td><td><code>KFE-009_mix_optimization.csv</code></td><td><code>KFE-009_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><div class="t">Hyperion, the D–T breeder</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html"><div class="t">Aegis, the D–³He forward-base burner</div><div class="ln">Burner</div></a>
+  <a class="rn-card" href="../KFE-006-direct-energy-conversion/direct-energy-conversion-for-a-d-3he-tandem-mirror-burner.html"><div class="t">Direct energy conversion</div><div class="ln">Burner</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546753</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.2</dd>
+    <dt>Title</dt><dd>An Advanced-Fuel Scorecard</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546753</b> · supersedes 10.5281/zenodo.22645766</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-009_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). An Advanced-Fuel Scorecard. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546753</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips (reactivity · neutron fraction · branch power) ---- */
+  try{
+    ["rxfig","fnfig","branchfig"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

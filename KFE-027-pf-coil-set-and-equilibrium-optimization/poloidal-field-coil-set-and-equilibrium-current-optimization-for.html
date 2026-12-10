@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="f1e61227f7d6b4d0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy</title>
+<meta name="description" content="The eight-coil poloidal-field set of a compact negative-triangularity spherical-tokamak breeder, solved as a regularized inverse free-boundary problem. Sixteen isoflux constraints and a Tikhonov least-squares recover the coil currents that hold the delta = -0.30, kappa = 2.0 boundary as a converged free-boundary Grad-Shafranov equilibrium (I_p 9.660 MA, q_95 2.90, plasma volume 13.84 m3) a factor 1.64 below the no-wall Troyon limit, and the set delivers the 2.1 T Shafranov vertical field and the vertical-position authority the column demands. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder">
+<meta property="og:description" content="Sixteen isoflux constraints and a Tikhonov inverse recover the coil currents that hold the negative-triangularity, solenoid-free equilibrium a factor 1.64 below the no-wall Troyon limit, with the vertical-stability authority a kappa = 2.0 column demands.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-027-pf-coil-set-and-equilibrium-optimization/KFE-027_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-027-pf-coil-set-and-equilibrium-optimization/poloidal-field-coil-set-and-equilibrium-current-optimization-for.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-027-pf-coil-set-and-equilibrium-optimization/KFE-027_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-027-pf-coil-set-and-equilibrium-optimization/poloidal-field-coil-set-and-equilibrium-current-optimization-for.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder: Shaping the Negative-Triangularity, Solenoid-Free Equilibrium with Vertical-Stability Authority">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Weggel, R. J.">
+<meta name="citation_author" content="Weggel, C. F.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546819">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-027-pf-coil-set-and-equilibrium-optimization/poloidal-field-coil-set-and-equilibrium-current-optimization-for.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Poloidal-field coils; Free-boundary equilibrium; Inverse isoflux current optimization; Grad-Shafranov equation; Negative triangularity; Vertical stability; Ideal-MHD stability; External kink / Troyon limit; Tikhonov regularization; Compact spherical tokamak">
+<meta name="dc.subject" content="Superconductivity">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder: Shaping the Negative-Triangularity, Solenoid-Free Equilibrium with Vertical-Stability Authority",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "R. J. Weggel", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0009-0006-6896-3323"}, {"@type": "Person", "name": "C. F. Weggel", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0009-0009-1490-8785"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546819",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .bndry{fill:none;stroke:#1e3a6a;stroke-width:2.6}
+.svgfig .target{fill:none;stroke:var(--kfe-gold);stroke-width:2.4;stroke-dasharray:6 4}
+.svgfig .sep{fill:none;stroke:var(--plasma);stroke-width:2.6}
+.svgfig .ctrl{fill:var(--plasma)}
+.svgfig .coil{fill:#1e3a6a}
+.svgfig .cs{fill:var(--kfe-gold)}
+.svgfig .axisline{fill:none;stroke:#1e3a6a;stroke-width:1.4}
+.svgfig .bar-pf{fill:var(--plasma)}
+.svgfig .bar-tf{fill:#1e3a6a}
+.svgfig .bar-plug{fill:var(--kfe-gold)}
+.svgfig .bar-bn{fill:#1e3a6a}
+.svgfig .bar-bn-eq{fill:var(--plasma)}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .kinkline{stroke:#6b7686;stroke-width:1.4;stroke-dasharray:2 3}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h1m6 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m3 0h1m5 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h5m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m5 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h2m2 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h3m2 0h3m-26 1h1m1 0h1m3 0h2m1 0h3m1 0h3m1 0h2m2 0h2m1 0h2m-23 1h2m3 0h2m3 0h4m1 0h1m1 0h1m-22 1h1m3 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-25 1h1m1 0h4m2 0h1m2 0h4m3 0h1m2 0h2m4 0h1m-27 1h1m1 0h1m4 0h1m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-29 1h1m1 0h1m3 0h1m1 0h1m1 0h1m4 0h1m5 0h1m1 0h4m-26 1h3m3 0h1m2 0h1m3 0h1m4 0h1m6 0h1m1 0h1m-29 1h1m3 0h5m2 0h2m2 0h3m1 0h1m5 0h2m-27 1h2m1 0h3m1 0h1m3 0h3m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h2m2 0h1m1 0h2m1 0h2m4 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m2 0h3m1 0h2m3 0h2m1 0h1m2 0h1m2 0h3m-24 1h1m5 0h3m2 0h1m2 0h4m2 0h5m1 0h3m-21 1h1m1 0h1m3 0h7m3 0h2m-26 1h7m4 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h1m2 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m5 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m5 0h4m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m6 0h1m1 0h2m4 0h7m-28 1h1m5 0h1m2 0h2m1 0h1m1 0h2m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m1 0h3m1 0h1m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder · Poloidal-field coils &amp; free-boundary equilibrium</div>
+  <h1 class="cover-title">Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder</h1>
+  <p class="cover-authors">P. I. Ford · R. J. Weggel · C. F. Weggel</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.20</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546819</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder · Poloidal-field coils &amp; free-boundary equilibrium</div>
+  <h1 class="title">Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder</h1>
+  <p class="claim">Shaping the negative-triangularity, solenoid-free equilibrium with vertical-stability authority.
+    <em>The poloidal-field coils are what hold a strongly shaped, strongly elongated plasma in place. For the
+    Hyperion breeder they must pull the outboard boundary inward to negative triangularity, sustain a doubling
+    elongation against its own vertical instability, and set the divertor null, while the toroidal-field magnet does
+    its own, entirely separate job. We pose the coil-current problem as a regularized inverse free-boundary problem,
+    solve it to a converged equilibrium that holds the δ = −0.30, κ = 2.0 design point, and show it sits a factor
+    1.64 below the no-wall Troyon limit with the vertical authority the column demands.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Magnets · PF coils</span>
+    <span class="badge cross">Equilibrium · free-boundary</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">R. J. Weggel<a class="orcid" href="https://orcid.org/0009-0006-6896-3323">0009-0006-6896-3323</a></span>
+  <span class="author">C. F. Weggel<a class="orcid" href="https://orcid.org/0009-0009-1490-8785">0009-0009-1490-8785</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.20</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546819</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645945</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="The negative-triangularity boundary the coils must hold is posed as an inverse isoflux problem, solved for the coil currents, and verified as a converged free-boundary equilibrium that sits below the no-wall stability limits and is a distinct magnet system from the toroidal field and the burner plug coil.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the demand: the shaped boundary -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE DEMAND · SHAPED BOUNDARY</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <!-- vertical axis of symmetry -->
+          <line x1="40" y1="20" x2="40" y2="200" class="axisline" stroke-dasharray="3 3"/>
+          <!-- negative-triangularity boundary (reversed outboard curvature), tall (kappa 2) -->
+          <path class="sep" d="M150 30 Q150 30 150 30 C120 40 108 80 110 110 C112 150 128 180 150 190 C150 190 150 190 150 190 C196 178 206 150 204 110 C202 82 188 44 150 30 Z"/>
+          <text x="120" y="112" class="val" font-size="11" fill="#9b2f6e">δ = −0.30</text>
+          <text x="120" y="128" class="lbl" font-size="10">κ = 2.0</text>
+          <text x="40" y="214" class="lbl" font-size="10.5">A = 2.5 · reversed outboard curvature</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (2) the solve: inverse isoflux -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE SOLVE · INVERSE ISOFLUX</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="52" y1="20" x2="52" y2="200" class="axisline" stroke-dasharray="3 3"/>
+          <!-- target boundary (gold dashed) -->
+          <path class="target" d="M150 36 C124 46 114 82 116 110 C118 146 132 176 150 184 C196 174 204 146 202 110 C200 82 186 48 150 36 Z"/>
+          <!-- converged separatrix (pink) -->
+          <path class="sep" d="M150 30 C118 42 106 80 108 110 C110 150 128 182 150 190 C198 180 208 150 206 110 C204 80 188 42 150 30 Z"/>
+          <!-- 16 control points around -->
+          <g class="ctrl">
+            <circle cx="150" cy="36" r="3"/><circle cx="130" cy="48" r="3"/><circle cx="118" cy="72" r="3"/><circle cx="114" cy="98" r="3"/>
+            <circle cx="116" cy="124" r="3"/><circle cx="124" cy="150" r="3"/><circle cx="138" cy="172" r="3"/><circle cx="150" cy="184" r="3"/>
+            <circle cx="170" cy="172" r="3"/><circle cx="184" cy="150" r="3"/><circle cx="196" cy="124" r="3"/><circle cx="200" cy="98" r="3"/>
+            <circle cx="198" cy="72" r="3"/><circle cx="184" cy="48" r="3"/>
+          </g>
+          <!-- coils -->
+          <rect class="coil" x="44" y="40" width="7" height="12" rx="1.5"/><rect class="coil" x="44" y="168" width="7" height="12" rx="1.5"/>
+          <rect class="coil" x="214" y="104" width="7" height="12" rx="1.5"/>
+          <text x="10" y="214" class="lbl" font-size="10">16 isoflux points · Tikhonov currents</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <!-- (3) the result: stable & distinct -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE RESULT · STABLE &amp; DISTINCT</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <line x1="30" y1="182" x2="222" y2="182" class="ax"/>
+          <!-- beta_N below limit -->
+          <rect class="bar-bn-eq" x="52" y="118" width="34" height="64" rx="2"/>
+          <text x="69" y="112" text-anchor="middle" class="val" font-size="10.5" fill="#9b2f6e">β_N 2.13</text>
+          <line x1="40" y1="92" x2="150" y2="92" class="limline"/>
+          <text x="40" y="86" class="lbl" font-size="9">no-wall limit</text>
+          <text x="46" y="200" class="lbl" font-size="10">1.64× below</text>
+          <!-- distinct magnets ladder (schematic) -->
+          <rect class="bar-pf" x="148" y="166" width="16" height="16" rx="2"/>
+          <rect class="bar-tf" x="176" y="120" width="16" height="62" rx="2"/>
+          <rect class="bar-plug" x="204" y="92" width="16" height="90" rx="2"/>
+          <text x="156" y="200" text-anchor="middle" class="lbl" font-size="9">PF</text>
+          <text x="184" y="200" text-anchor="middle" class="lbl" font-size="9">TF</text>
+          <text x="212" y="200" text-anchor="middle" class="lbl" font-size="9">plug</text>
+          <text x="150" y="212" class="lbl" font-size="8.5">2.1 · 16.84 · 26.49 T</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The coil problem in three steps. The breeder must hold a
+    negative-triangularity (δ = −0.30), doubly elongated (κ = 2.0) boundary at small aspect ratio (A = 2.5), whose
+    reversed outboard curvature the poloidal-field coils must pull inward against the hoop force. The currents are
+    not prescribed: sixteen isoflux control points on the target boundary and a Tikhonov least-squares over the
+    coil set recover the currents, and a free-boundary Grad-Shafranov solve converges to a separatrix that holds the
+    shape (δ = −0.334). The result is stable, a normalized beta β<sub>N</sub> = 2.13 a factor 1.64 below the no-wall
+    Troyon limit, and the poloidal-field system is a distinct magnet from the 16.84 T toroidal-field centrepost and
+    the 26.49 T burner plug coil. <span class="chart-note">Alt text: a shaped boundary panel feeds an inverse-isoflux
+    panel showing control points and coils, which feeds a result panel with a normalized-beta bar below the limit
+    and a three-bar peak-field ladder for the distinct magnets.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A tokamak is held together by two completely different magnet systems. One
+    is the toroidal-field magnet, a single heavy column down the middle of the machine that makes the main confining
+    field. The other is a set of ring-shaped poloidal-field coils that surround the plasma and do the sculpting: they
+    decide the shape of the plasma cross-section, hold it in place, and keep it from drifting up or down. This paper
+    is about that second set for the Kronos breeder, and about a shape that is unusually demanding. The breeder runs
+    its plasma with an inverted, D-on-its-back cross-section (negative triangularity) that quiets turbulence, and it
+    runs it very tall, which is efficient but naturally unstable, so the coils have to actively hold the column
+    steady. The hard part is that the coil currents are not something you simply dial in: you specify the shape you
+    want and then solve, backwards, for the currents that produce it. We set that inverse problem up carefully, solve
+    it, and confirm the resulting plasma is a genuine, self-consistent equilibrium that holds the target shape and
+    sits comfortably inside every stability limit, with margin to spare before the plasma would kink. We also confirm
+    the coils carry the steady lift the plasma needs and the fast response that keeps a tall column from running away.
+    Throughout, we keep the three magnet systems, the shaping coils here, the central toroidal magnet, and the
+    separate burner plug coil, rigorously distinct, because conflating them would be a basic error. One sharpening
+    calculation, a direct stability eigenvalue solve, is named openly as still to come.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Plasma current / on-axis field</td><td><b>9.66 MA</b> / 8.0 T <span style="color:var(--muted)">(centrepost 16.84 T)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Major radius / minor radius / aspect ratio</td><td><b>1.20 m</b> / 0.48 m / 2.5</td><td>BR-L1-A12</td></tr>
+      <tr><td>Triangularity / elongation</td><td>δ = <b>−0.30</b> / κ = <b>2.0</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Fusion power / gain Q</td><td><b>85.04 MW</b> / 3.076</td><td>BR-L1-A12</td></tr>
+      <tr><td>Converged current / poloidal beta</td><td>I<sub>p</sub> = <b>9.660 MA</b> / β<sub>p</sub> = <b>0.3712</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Separatrix triangularity / edge safety factor</td><td>δ = <b>−0.334</b> / q<sub>95</sub> = <b>2.90</b> <span style="color:var(--muted)">(within 3.4% of 3.0)</span></td><td>BR-L1-A12</td></tr>
+      <tr><td>Internal inductance / plasma volume</td><td>ℓ<sub>i</sub>(3) = <b>1.40</b> / V = <b>13.84 m<sup>3</sup></b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Normalized beta (2-D equilibrium)</td><td>β<sub>N</sub> = <b>2.13</b> <span style="color:var(--muted)">(0-D 1.53 · native 2.44)</span></td><td>BR-L2-A19</td></tr>
+      <tr><td>Margin below no-wall Troyon limit</td><td><b>1.64×</b> <span style="color:var(--muted)">(to g<sub>T</sub> = 3.5; 0-D 2.28×)</span></td><td>BR-L2-A19</td></tr>
+      <tr><td>External-kink binding margin</td><td><b>1.15–1.31×</b> <span style="color:var(--muted)">(to the stricter no-wall kink g = 2.8)</span></td><td>BR-L2-A19</td></tr>
+      <tr><td>Shafranov vertical field (PF authority)</td><td>B<sub>v</sub> ≈ <b>2.1 T</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Distinct magnet peaks</td><td>PF ≈ 2.1 T · TF centrepost <b>16.84 T</b> · burner plug <b>26.49 T</b></td><td>BR-L1-A12</td></tr>
+      <tr><td>Learned equilibrium operator</td><td><b>0.139%</b> RMS flux at a <b>2877×</b> speedup</td><td>KX-L1-A11</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen design-point anchors, verified against the public canon freeze before
+    publication. This record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Two magnet systems and the shaping problem</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>The coil set and the negative-triangularity design point</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>Governing equations: free-boundary Grad-Shafranov and the inverse isoflux problem</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the free-boundary solve and the learned operator</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The converged equilibrium</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Ideal-MHD stability and the binding kink</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>Vertical-stability authority</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>Two distinct magnet systems</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Synthesis, the honest gate, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#bdy-cap">The currents hold the shape</a></li>
+  <li><span class="fn">Figure 2</span><a href="#beta-cap">Below the no-wall limits</a></li>
+  <li><span class="fn">Figure 3</span><a href="#mag-cap">Three distinct magnet systems</a></li>
+</ol></div>
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  converged free-boundary equilibrium and its ideal-MHD screens. <b>Honest finding</b> = a real, named strengthening
+  item carried openly, not a completed production number.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Converged NT free-boundary equilibrium
+      <small>The free-boundary Grad-Shafranov solve converges at the frozen operating point: I<sub>p</sub> 9.660 MA, β<sub>p</sub> 0.3712, plasma volume 13.84 m<sup>3</sup></small></div>
+    <div class="band"><span class="val">I<sub>p</sub> 9.660 MA</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Negative-triangularity shape held
+      <small>The inverse-isoflux solution reproduces the reversed outboard curvature; the separatrix triangularity is δ = −0.334 against the −0.30 target</small></div>
+    <div class="band"><span class="val">δ −0.334</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Inverse-isoflux current solution
+      <small>Sixteen isoflux constraints and a Tikhonov least-squares over the vacuum Green's functions recover the currents of the eight-coil PF set plus central solenoid</small></div>
+    <div class="band"><span class="val">8-coil set + CS</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Edge safety factor on target
+      <small>The converged edge safety factor is q<sub>95</sub> = 2.90, within 3.4% of the 3.0 target, well above the q<sub>95</sub> = 2 disruption boundary</small></div>
+    <div class="band"><span class="val">q<sub>95</sub> 2.90</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Below the no-wall Troyon limit
+      <small>The equilibrium sits at β<sub>N</sub> = 2.13, a factor 1.64 below the no-wall Troyon limit g<sub>T</sub> = 3.5 (a 2.28× margin on the zero-dimensional value)</small></div>
+    <div class="band"><span class="val">1.64× below</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Mercier and ballooning stable where it matters
+      <small>Every confinement surface is interchange- and ballooning-stable; the violations are confined to the q &lt; 1 sawtoothing core</small></div>
+    <div class="band"><span class="val">stable ∀ surface</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Vertical-stability authority delivered
+      <small>The PF set carries the Shafranov vertical field B<sub>v</sub> ≈ 2.1 T and the fast radial-field response a κ = 2.0 column needs for active vertical control</small></div>
+    <div class="band"><span class="val">B<sub>v</sub> ≈ 2.1 T</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Direct n = 1 ideal kink eigenvalue
+      <small>The definitive arbiter, a direct n = 1 ideal δW eigenvalue solve (DCON or MARS) on the converged equilibrium, is staged; the reduced-metric Troyon/kink screen is the current estimate</small></div>
+    <div class="band"><span class="val">staged</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Two magnet systems and the shaping problem</h2>
+<p class="lead">A negative-triangularity spherical tokamak asks a great deal of its poloidal-field coils. The coils
+  must pull the outboard last-closed flux surface inward to hold a triangularity δ = −0.30; they must impose and then
+  hold an elongation κ = 2.0 that is ideally unstable to vertical displacement and must be actively controlled; they
+  must position the magnetic axis and set the divertor null; and they must do all of this at small aspect ratio
+  (A = 2.5), where the plasma sits close to the coils and the shaping authority is both stronger and more delicate.
+  Meanwhile the toroidal-field magnet, a demountable, radiation-consumable centrepost running at a 16.84 T peak
+  field, does an entirely separate job, and the two magnet systems must be kept distinct in the analysis, not
+  conflated.</p>
+
+<p>This paper presents the breeder's poloidal-field (PF) coil set, the equilibrium-current optimization that produces
+  the target boundary, and the free-boundary Grad-Shafranov solution that verifies the currents hold the design point
+  with an ideal-MHD stability margin. The result underwrites the magnetic geometry of the Hyperion breeder: the
+  design point Q = 3.076, P<sub>fus</sub> = 85.04 MW, I<sub>p</sub> = 9.66 MA at B<sub>0</sub> = 8 T is only
+  meaningful if the negative-triangularity, high-elongation boundary that carries it is a physically realizable
+  free-boundary equilibrium at the frozen current, field, and pressure. We show that it is, and every headline number
+  here is a frozen anchor in the Kronos Physics De-Risking Register, carried with its serial identifier. The one
+  sharpening calculation that the reduced-metric stability screen does not perform, the direct kink eigenvalue, is
+  named plainly rather than buried.</p>
+
+<p>Negative triangularity is not a cosmetic choice. At the Hyperion operating point it suppresses ion- and
+  electron-scale turbulence and admits a quiescent, ELM-free edge, and the companion nonlinear-gyrokinetic result
+  establishes the transport quiescence that motivates the shape. But the same shape that quiets the turbulence
+  sharpens the coil problem: a negative-triangularity boundary requires the outer shaping coils to pull the boundary
+  against its natural tendency to bulge outward, and it does so at high elongation, where the vertical instability
+  grows on the ideal Alfvénic timescale unless a conducting structure and a fast radial-field actuator hold it. The
+  PF set is therefore simultaneously a shaping system and a stabilization system, and the two functions are coupled
+  through the same currents.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The coil set and the negative-triangularity design point</h2>
+<p>The breeder carries an eight-coil PF set plus a central solenoid. Three up-and-down shaping pairs (P1 to P3) set
+  the elongation and the negative triangularity, a single outboard coil (P4) pulls the boundary and anchors the null,
+  and a twenty-turn central solenoid (CS) supplies flux. The set rings a compact plasma at major radius
+  R<sub>0</sub> = 1.20 m and minor radius a = 0.48 m; the shaping pairs sit close to the plasma so that they retain
+  shaping authority at the small aspect ratio A = 2.5. The up-and-down pairs are wired in mirror circuits carrying
+  equal current for up-and-down symmetry, and the outboard coil P4 anchors the X-point null. The inner shaping pair
+  P1 sits at R = 0.55 m and Z = ±1.50 m, the mid pair P2 at R = 1.60 m and Z = ±1.40 m, the outer pair P3 at
+  R = 2.30 m and Z = ±0.80 m, the outboard coil P4 at R = 2.50 m on the midplane, and the solenoid at R = 0.25 m
+  spanning the column.</p>
+
+<p>The vacuum toroidal field is set by the flux function F(ψ) = R B<sub>φ</sub>, which for the design point takes the
+  edge value F<sub>vac</sub> = R B<sub>φ</sub> = 9.6 T·m, so that B<sub>φ</sub>(R<sub>0</sub>) = 9.6 / 1.20 = 8.0 T on
+  axis and rises to 9.6 / (R<sub>0</sub> − a) = 13.3 T at the inboard plasma edge; the centrepost conductor itself
+  peaks at 16.84 T. That toroidal system is a distinct magnet, analysed separately from the equilibrium; here it
+  enters only as the fixed F that the Grad-Shafranov operator requires. The Hyperion breeder holds a plasma current
+  of <strong>9.66 MA</strong> at a major radius of only <strong>1.20 m</strong> and aspect ratio <strong>2.5</strong>,
+  in a negative-triangularity (δ = <strong>−0.30</strong>) regime chosen for its turbulence-quiescent core, and it
+  carries a fusion power of <strong>85.04 MW</strong> at a gain Q = <strong>3.076</strong>. The coil set must hold that
+  boundary as a self-consistent equilibrium, and the rest of the paper shows that it does.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> Governing equations: free-boundary Grad-Shafranov and the inverse isoflux problem</h2>
+<p>Axisymmetric ideal-MHD force balance, ∇p = <b>j</b> × <b>B</b>, reduces to the Grad-Shafranov equation for the
+  poloidal flux ψ(R, z): the elliptic Grad-Shafranov operator acting on ψ equals
+  −μ<sub>0</sub>R<sup>2</sup>(dp/dψ) − F(dF/dψ), where p(ψ) is the plasma pressure, F(ψ) = R B<sub>φ</sub> the toroidal
+  flux function, and μ<sub>0</sub> the permeability of free space. The toroidal current density is
+  j<sub>φ</sub> = R(dp/dψ) + (1/μ<sub>0</sub>R)F(dF/dψ), and the plasma current is the integral of j<sub>φ</sub> over
+  the cross-section enclosed by the last-closed flux surface. The free-boundary problem couples this equation inside
+  the plasma to the vacuum field produced by the external coils: the plasma region is itself unknown, defined
+  implicitly as the set of points where ψ exceeds the boundary flux ψ<sub>b</sub>, which is the larger of the value
+  at the limiter contact and the value at the active X-point. This implicit dependence of the plasma region on ψ is
+  what makes the problem nonlinear and free-boundary.</p>
+
+<p>The flux from the coils is linear in the coil currents. For a filamentary loop the axisymmetric Green's function of
+  the Grad-Shafranov operator is the standard elliptic-integral kernel, and the externally applied flux at any field
+  point is the sum over coils of the current times a precomputable coil-to-point response. The total flux is the sum
+  of the plasma-induced flux and the external flux, where the plasma-induced part carries a free-space boundary
+  condition supplied by the von Hagenow method. This linearity in the currents is what turns the design problem into
+  a tractable inverse problem.</p>
+
+<p>The target last-closed flux surface is a Miller-parametrized negative-triangularity contour,
+  R(θ) = R<sub>0</sub> + a cos(θ + arcsin(δ) sinθ) and z(θ) = κ a sinθ, with (R<sub>0</sub>, a, κ, δ) =
+  (1.20 m, 0.48 m, 2.0, −0.30). The sign of δ is the whole point: with δ &lt; 0 the boundary curvature is reversed on
+  the outboard midplane, and the coil set must supply the field that holds that reversed curvature against the
+  outward hoop force. We sample the boundary at sixteen control points, uniformly in the poloidal angle, to define
+  the isoflux constraints.</p>
+
+<p>The coil currents are not prescribed, they are solved for. The requirement that all sixteen control points lie on
+  the same flux surface is the isoflux condition, ψ equal across all control points, together with an X-point
+  condition that the flux gradient vanish at the desired null. Writing the flux as the plasma part plus the sum of
+  currents times responses and taking differences against a reference point, the isoflux constraints become
+  <em>linear</em> in the currents, an overdetermined system AI = b for the coil-current vector I. Because the shaping
+  coils are geometrically close and the response matrix is ill-conditioned, we regularize with a Tikhonov penalty on
+  the current magnitude, so the solution is I* = (A<sup>T</sup>A + λ<sup>2</sup>Λ<sup>T</sup>Λ)<sup>−1</sup>A<sup>T</sup>b,
+  where Λ weights the coils (penalizing the far coils more) and the regularization strength λ is chosen on the L-curve
+  knee so that the boundary error and the current norm are simultaneously small. This is the design-time inverse of
+  the equilibrium-reconstruction least-squares of EFIT: reconstruction fits currents to <em>measured</em> flux,
+  whereas here we fit currents to a <em>desired</em> flux surface.</p>
+
+<p>The right-hand side depends on the free functions p(ψ) and F(ψ). We adopt the standard two-parameter current
+  family, with dp/dψ and F(dF/dψ) each proportional to (1 − ψ<sub>N</sub><sup>α<sub>m</sub></sup>)<sup>α<sub>n</sub></sup>
+  in the normalized flux ψ<sub>N</sub>, and the two scale factors determined by two integral constraints imposed at
+  every iterate: the plasma current pinned to I<sub>p</sub> = 9.66 MA, and the poloidal beta pinned to the canonical
+  zero-dimensional value β<sub>p</sub> = 0.3712. This constrained current family leaves the shaping to the isoflux
+  solve. The coupled system, the Grad-Shafranov equation for ψ, the Tikhonov least-squares for the currents, and the
+  two integral constraints for the profile scale, is the formal problem.</p>
+
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the free-boundary solve and the learned operator</h2>
+<p>Every number in this paper is produced by a fixed chain of open, version-pinned solvers, each a frozen anchor in
+  the de-risking register with a serial cited inline and each regenerable from the archived inputs and the
+  figure-generation script deposited with this record. The free-boundary equilibrium is solved with FreeGS and
+  cross-checked with its evolutive Newton-Krylov successor FreeGSNKE; the ideal-MHD screens use the Mercier and
+  ballooning reduced metrics validated against the classical s-α first-stability boundary, with the direct n = 1
+  criterion staged on DCON and GPEC. The equilibrium was rebuilt bit-identically across the two register serials that
+  anchor it, BR-L1-A12 (free-boundary equilibrium plus first-pass ideal-MHD screen) and BR-L2-A19 (free-boundary
+  equilibrium plus reduced-metric δW), reproducing I<sub>p</sub> = 9.660 MA, β<sub>p</sub> = 0.3712, and
+  V = 13.84 m<sup>3</sup> on both. No cost or budget figures attach to any of this; the campaign is described purely by
+  its codes, scale, and reproducibility.</p>
+
+<p>The Grad-Shafranov operator is discretized on a uniform 129 × 129 grid by the standard five-point stencil that
+  respects the 1/R weighting, second-order accurate in the grid spacing. The resulting sparse elliptic system is
+  solved at each iteration by a fast direct Poisson-type solver, and the plasma boundary is located by contouring ψ
+  against ψ<sub>b</sub> at each iterate and identifying the active limiter or X-point. The homogeneous free-space
+  boundary condition for the plasma-induced flux is imposed by the von Hagenow method: the boundary values are
+  obtained from a single surface integral of the interior current against the Green's function, avoiding an
+  artificial outer wall. The full nonlinear solve is a Picard fixed-point iteration alternating three steps: solve
+  the Grad-Shafranov equation for the new flux with the von Hagenow boundary condition; recompute the coil currents
+  from the Tikhonov least-squares against the isoflux targets; and rescale the profile family to re-pin I<sub>p</sub>
+  and β<sub>p</sub>. With under-relaxation on the flux update, convergence is declared when the relative flux change
+  falls below 10<sup>−6</sup>, reached in a few tens of Picard steps. The reference run used seed 20260726 for full
+  reproducibility.</p>
+
+<p>Because the control loop and the design sweeps both need many equilibria, we also train a physics-informed neural
+  surrogate of the free-boundary map (register serial KX-L1-A11): a network trained by supervised regression against
+  the solver, with a term that penalizes the Grad-Shafranov residual so the surrogate stays physics-consistent. The
+  trained operator reproduces the solver to an RMS flux error of <strong>0.139%</strong> of the flux range (maximum
+  4.39%, localized near the X-point and separatrix) with a Grad-Shafranov operator residual of 0.32%, and it infers
+  an equilibrium in 0.87 ms against the roughly 2.5 s of a free-boundary Picard solve, a <strong>2877×</strong>
+  speedup, after 20.6 s of training. The surrogate accelerates the design sweeps and the real-time reconstruction; it
+  does not replace the free-boundary solver for the frozen results, which remain the FreeGS ground truth. The
+  computationally dominant free-boundary sweeps and stability screens ran on a GPU high-performance-computing
+  campaign; the reference equilibrium and its reduced-metric screens were cross-checked on an in-house verification
+  node, so that no reduced result enters the design record without a reference-code check. No hardware model or
+  vendor is named, and no economic quantity enters any part of the campaign.</p>
+
+<h2 class="sec" id="s5"><span class="n">5</span> The converged equilibrium</h2>
+<p>The free-boundary solve converges to an equilibrium that holds the design point. The plasma current lands at
+  <strong>I<sub>p</sub> = 9.660 MA</strong> and the poloidal beta at the pinned <strong>β<sub>p</sub> = 0.3712</strong>.
+  The negative-triangularity shape holds: the separatrix triangularity is δ = <strong>−0.334</strong> against the
+  −0.30 target, and the achieved separatrix major and minor radii are 1.190 m and 0.501 m. The on-axis pressure is
+  1.21 × 10<sup>7</sup> Pa and the plasma volume is <strong>13.84 m<sup>3</sup></strong>. The zero-dimensional anchor
+  was reproduced first, Q = 3.076, P<sub>fus</sub> = 85.04 MW, I<sub>p</sub> = 9.657 MA, so that the two-dimensional
+  solve is tied to the frozen operating point.</p>
+
+<p>Figure 1 shows the inverse-isoflux boundary control. The sixteen isoflux control points are placed on the target
+  Miller negative-triangularity boundary (δ = −0.30), and the Tikhonov current solution converges to a separatrix
+  (δ = −0.334) that reproduces the reversed outboard curvature. The edge safety factor is
+  <strong>q<sub>95</sub> = 2.90</strong>, within 3.4% of the 3.0 target, with q = 2.07 at ψ<sub>N</sub> = 0.90. The
+  internal inductance ℓ<sub>i</sub>(3) = <strong>1.40</strong> describes a peaked, ohmic-like current profile,
+  consistent with a central safety factor below one and a q = 1 surface near mid-radius; the core inside the q = 1
+  surface is a sawtoothing region, expected for this inductance and not a defect of the equilibrium. This pairing of a
+  high internal inductance with a modest poloidal beta is internally consistent for the constrained current family.</p>
+
+<figure aria-labelledby="bdy-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig1bdy"
+         aria-label="The sixteen isoflux control points on the target negative-triangularity boundary and the converged separatrix that reproduces the reversed outboard curvature, with the eight poloidal-field coils and the central solenoid around it.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Inverse-isoflux boundary control</text>
+        <text x="20" y="44" class="lbl" textLength="732.0" lengthAdjust="spacingAndGlyphs">sixteen isoflux points on the target boundary (gold, δ = −0.30); the Tikhonov current solution converges to the separatrix (pink, δ = −0.334)</text>
+        <!-- R axis bottom, Z axis left; axis of symmetry at R=0 off-frame left -->
+        <line x1="110" y1="285" x2="150" y2="285" class="ax"/>
+        <text x="130" y="302" text-anchor="middle" class="lbl" font-size="10">R →</text>
+        <!-- vertical axis of symmetry -->
+        <line x1="120" y1="70" x2="120" y2="270" class="axisline" stroke-dasharray="4 4"/>
+        <text x="96" y="76" class="lbl" font-size="9">axis</text>
+        <!-- target Miller NT boundary (gold dashed), plasma centred near R=360, half-height ~ 95 -->
+        <g class="barg" data-gate="BR-L1-A12" data-cond="Target Miller negative-triangularity boundary: R0 1.20 m, a 0.48 m, kappa 2.0, delta -0.30. The sixteen isoflux control points are sampled on this contour.">
+          <path class="target" d="M360 80 C320 94 300 150 302 175 C304 215 332 250 360 262 C388 250 416 215 418 175 C420 150 400 94 360 80 Z"/>
+        </g>
+        <!-- converged separatrix (pink) slightly larger, reversed outboard curvature -->
+        <g class="barg" data-gate="BR-L1-A12" data-cond="Converged free-boundary separatrix: I_p 9.660 MA, beta_p 0.3712, separatrix delta -0.334, q_95 2.90, l_i(3) 1.40, plasma volume 13.84 m3. The reversed outboard curvature holds.">
+          <path class="sep" d="M360 72 C316 88 294 150 296 177 C298 220 332 258 360 270 C388 258 422 220 424 177 C426 150 404 88 360 72 Z"/>
+        </g>
+        <!-- 16 control points on target boundary -->
+        <g class="ctrl">
+          <circle cx="360" cy="80" r="3.4"/><circle cx="332" cy="90" r="3.4"/><circle cx="312" cy="115" r="3.4"/><circle cx="302" cy="150" r="3.4"/>
+          <circle cx="303" cy="185" r="3.4"/><circle cx="315" cy="220" r="3.4"/><circle cx="338" cy="248" r="3.4"/><circle cx="360" cy="262" r="3.4"/>
+          <circle cx="382" cy="248" r="3.4"/><circle cx="405" cy="220" r="3.4"/><circle cx="417" cy="185" r="3.4"/><circle cx="418" cy="150" r="3.4"/>
+          <circle cx="408" cy="115" r="3.4"/><circle cx="388" cy="90" r="3.4"/>
+        </g>
+        <!-- magnetic axis -->
+        <path d="M356 172 l4 0 M358 170 l0 4" stroke="#1e3a6a" stroke-width="2"/>
+        <text x="366" y="168" class="lbl" font-size="9">magnetic axis</text>
+        <!-- coils: P1 inner pair near axis, P2 mid, P3 outer, P4 outboard, CS at axis -->
+        <rect class="cs" x="116" y="120" width="8" height="100" rx="2"/>
+        <text x="100" y="116" class="lbl" font-size="9" fill="var(--kfe-gold)">CS</text>
+        <rect class="coil" x="188" y="86" width="12" height="12" rx="2"/><rect class="coil" x="188" y="248" width="12" height="12" rx="2"/>
+        <text x="176" y="80" class="lbl" font-size="9">P1</text>
+        <rect class="coil" x="300" y="56" width="12" height="12" rx="2"/><rect class="coil" x="300" y="280" width="12" height="12" rx="2"/>
+        <text x="288" y="50" class="lbl" font-size="9">P2</text>
+        <rect class="coil" x="430" y="96" width="12" height="12" rx="2"/><rect class="coil" x="430" y="236" width="12" height="12" rx="2"/>
+        <text x="446" y="100" class="lbl" font-size="9">P3</text>
+        <rect class="coil" x="470" y="169" width="12" height="12" rx="2"/>
+        <text x="486" y="173" class="lbl" font-size="9">P4</text>
+        <!-- centrepost TF leg (grey inboard) -->
+        <rect x="128" y="72" width="16" height="198" rx="3" fill="#cdd5e1" opacity="0.6"/>
+        <text x="136" y="64" text-anchor="middle" class="lbl" font-size="9" fill="#6b7686">TF centrepost (16.84 T) · distinct device</text>
+        <!-- legend -->
+        <g transform="translate(560,250)" font-size="10">
+          <circle cx="0" cy="-4" r="3.4" class="ctrl"/><text x="10" y="-1" class="lbl">isoflux control point</text>
+          <line x1="-6" y1="12" x2="8" y2="12" class="target"/><text x="14" y="15" class="lbl">target δ = −0.30</text>
+          <line x1="-6" y1="28" x2="8" y2="28" class="sep"/><text x="14" y="31" class="lbl">separatrix δ = −0.334</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="bdy-cap"><b>Figure 1. The currents hold the shape.</b> The sixteen isoflux control points (pink)
+    are placed on the target Miller negative-triangularity boundary (gold dashed, δ = −0.30); the Tikhonov current
+    solution over the eight-coil PF set and the central solenoid converges to a separatrix (pink, δ = −0.334) that
+    reproduces the reversed outboard curvature. The toroidal-field centrepost (grey, 16.84 T peak) is a distinct
+    device, not a PF coil. Hover a boundary for its gate and conditions. Gate BR-L1-A12.
+    <span class="chart-note">Alt text: an inverted-D plasma cross-section with control points on a dashed target
+    boundary and a converged solid separatrix around it, ringed by poloidal-field coils and a central solenoid, with
+    a grey toroidal-field centrepost leg inboard.</span></figcaption>
+</figure>
+
+<p>The converged scalars are tabulated below against their design targets, and each is traceable to the register
+  serial that anchors it. The two-dimensional solve reproduces the zero-dimensional design point and holds the
+  negative-triangularity shape, the plasma current, and the poloidal beta simultaneously.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search quantities, codes, gates…" aria-label="Search the equilibrium and stability ledger">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="mode">Quantity / test <span class="ar">▲▼</span></th>
+  <th data-sort="metric">Value <span class="ar">▲▼</span></th>
+  <th data-sort="margin">Target / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="plasma current" data-metric="9.660" data-margin="9.66" data-code="freegs" data-serial="BR-L1-A12"><td>Plasma current I<sub>p</sub></td><td>9.660 MA</td><td>9.66 MA target; held</td><td>FreeGS</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="poloidal beta" data-metric="0.3712" data-margin="0.371" data-code="freegs" data-serial="BR-L1-A12"><td>Poloidal beta β<sub>p</sub></td><td>0.3712</td><td>0.371 pinned (ConstrainBetapIp)</td><td>FreeGS</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="separatrix triangularity" data-metric="-0.334" data-margin="-0.30" data-code="freegs" data-serial="BR-L1-A12"><td>Separatrix triangularity δ</td><td>−0.334</td><td>−0.30 target; NT shape holds</td><td>FreeGS</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="edge safety factor" data-metric="2.90" data-margin="3.0" data-code="freegs" data-serial="BR-L1-A12"><td>Edge safety factor q<sub>95</sub></td><td>2.90</td><td>within 3.4% of 3.0</td><td>FreeGS</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="internal inductance" data-metric="1.40" data-margin="1.40" data-code="freegs" data-serial="BR-L1-A12"><td>Internal inductance ℓ<sub>i</sub>(3)</td><td>1.40</td><td>peaked, ohmic-like profile</td><td>FreeGS</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="plasma volume" data-metric="13.84" data-margin="13.84" data-code="freegs" data-serial="BR-L1-A12"><td>Plasma volume V</td><td>13.84 m<sup>3</sup></td><td>bit-identical across BR-L1-A12 / BR-L2-A19</td><td>FreeGS</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="normalized beta" data-metric="2.13" data-margin="1.64" data-code="dcon" data-serial="BR-L2-A19"><td>Normalized beta β<sub>N</sub> (2-D)</td><td>2.13</td><td>1.64× below no-wall Troyon g<sub>T</sub> 3.5</td><td>reduced-metric δW</td><td>BR-L2-A19</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="mercier and ballooning" data-metric="stable" data-margin="3" data-code="dcon" data-serial="BR-L2-A19"><td>Mercier &amp; ballooning screen</td><td>stable on confinement surfaces</td><td>violations inside the q &lt; 1 core only</td><td>reduced-metric δW</td><td>BR-L2-A19</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="external kink margin" data-metric="1.15" data-margin="1.15" data-code="dcon" data-serial="BR-L2-A19"><td>External kink (binding)</td><td>1.15–1.31×</td><td>to the stricter no-wall kink g 2.8</td><td>reduced-metric δW</td><td>BR-L2-A19</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="vertical field" data-metric="2.1" data-margin="2.1" data-code="shafranov" data-serial="BR-L1-A12"><td>Shafranov vertical field B<sub>v</sub></td><td>≈ 2.1 T</td><td>PF set supplies it; κ = 2.0 authority</td><td>Shafranov relation</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="reproduced" data-mode="learned equilibrium operator" data-metric="0.139" data-margin="2877" data-code="surrogate" data-serial="KX-L1-A11"><td>Learned equilibrium operator</td><td>0.139% RMS flux</td><td>2877× speedup; GS residual 0.32%</td><td>physics-informed surrogate</td><td>KX-L1-A11</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-machine="breeder" data-verdict="deferred" data-mode="direct kink eigenvalue" data-metric="dW n=1" data-margin="0" data-code="dcon" data-serial="BR-L2-A19-DW"><td>Direct n = 1 ideal δW eigenvalue</td><td>DCON / MARS (staged)</td><td>reduced-metric screen is the current arbiter</td><td>DCON / MARS</td><td>BR-L2-A19</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The equilibrium and stability ledger is sortable (click a column) and
+  filterable. Every row is a frozen gate; the serials resolve in the Physics De-Risking Register.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Ideal-MHD stability and the binding kink</h2>
+<p>The equilibrium is ideal-MHD stable across the entire confinement region. The converged flux surfaces are screened
+  by three reduced metrics: the Mercier criterion for local interchange stability, the s-α ballooning criterion for
+  high-toroidal-number pressure-driven modes, and the Troyon normalized-beta limit for the global external kink. Of
+  the nineteen sampled surfaces, the Mercier criterion is violated on seven and the ballooning criterion on three,
+  but every violation lies <em>inside</em> the q = 1 surface, in the peaked-current sawtoothing core; on the
+  confinement surfaces the Mercier coefficient rises monotonically from +0.23 to +47, so the stability margin grows
+  outward. The ballooning-unstable surfaces form a small, low-shear pocket that likewise sits within the core, and
+  the ballooning solver was validated against the classical first-stability boundary.</p>
+
+<p>The global kink is the binding metric. The two-dimensional equilibrium sits at <strong>β<sub>N</sub> = 2.13</strong>,
+  a factor <strong>1.64</strong> below the no-wall Troyon limit g<sub>T</sub> = 3.5; the zero-dimensional canonical
+  value is β<sub>N</sub> = 1.53, a 2.28× margin. Under the stricter reduced-metric no-wall kink limit g = 2.8, the
+  binding margin is 1.31× on the β<sub>N</sub> = 2.13 equilibrium and 1.15× on the native β<sub>N</sub> = 2.44 value
+  across the profile family. In all screens the equilibrium is comfortably below the no-wall limit, with the external
+  kink identified as the constraint that binds first. Figure 2 places the three normalized-beta values against the
+  two limits and shows the external kink as the near wall.</p>
+
+<figure aria-labelledby="beta-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 270" role="img" id="fig2beta"
+         aria-label="The zero-dimensional, two-dimensional equilibrium, and native profile-family values of normalized beta all sit below the no-wall Troyon limit and the stricter no-wall kink limit; the external kink binds first at a margin of 1.15 to 1.31.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Normalized-beta margins: the external kink binds first</text>
+        <text x="20" y="44" class="lbl">β_N of the equilibrium against the no-wall Troyon limit (g 3.5) and the stricter reduced-metric no-wall kink limit (g 2.8)</text>
+        <!-- x axis: beta_N 0..4 maps 120..700 (145 px per unit) -->
+        <line x1="120" y1="210" x2="700" y2="210" class="ax"/>
+        <line x1="120" y1="70" x2="120" y2="210" class="ax"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="120" y="228">0</text><text x="265" y="228">1</text><text x="410" y="228">2</text><text x="555" y="228">3</text><text x="700" y="228">4</text>
+        </g>
+        <text x="410" y="252" text-anchor="middle" class="lbl">normalized beta β_N</text>
+        <!-- bars: 0-D 1.53 -> x width to 120+1.53*145=342 ; eq 2.13 -> 429 ; native 2.44 -> 474 -->
+        <g class="barg" data-gate="BR-L2-A19" data-cond="Zero-dimensional canonical normalized beta beta_N 1.53, a 2.28x margin to the no-wall Troyon limit g_T 3.5.">
+          <rect class="bar-bn" x="120" y="80" width="222" height="26" rx="2"/>
+          <text x="350" y="98" class="val" font-size="11" fill="#1e3a6a">1.53 (0-D)</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A19" data-cond="Two-dimensional free-boundary equilibrium normalized beta beta_N 2.13, a factor 1.64 below the no-wall Troyon limit and 1.31x to the stricter no-wall kink limit g 2.8.">
+          <rect class="bar-bn-eq" x="120" y="116" width="309" height="26" rx="2"/>
+          <text x="437" y="134" class="val" font-size="11" fill="#9b2f6e">2.13 (2-D equilibrium)</text>
+        </g>
+        <g class="barg" data-gate="BR-L2-A19" data-cond="Native profile-family normalized beta beta_N 2.44, the binding value at 1.15x to the stricter no-wall kink limit g 2.8.">
+          <rect class="bar-bn" x="120" y="152" width="354" height="26" rx="2" opacity="0.55"/>
+          <text x="482" y="170" class="val" font-size="11" fill="#1e3a6a">2.44 (native)</text>
+        </g>
+        <!-- limit lines: kink g=2.8 -> x=120+2.8*145=526 ; Troyon g=3.5 -> x=120+3.5*145=627 -->
+        <line x1="526" y1="70" x2="526" y2="210" class="kinkline"/>
+        <text x="526" y="66" text-anchor="middle" class="lbl" font-size="10" fill="#6b7686">no-wall kink g 2.8</text>
+        <line x1="627" y1="70" x2="627" y2="210" class="limline"/>
+        <text x="627" y="66" text-anchor="middle" class="lbl" font-size="10" fill="#6b7686">no-wall Troyon g 3.5</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="beta-cap"><b>Figure 2. Below the no-wall limits.</b> The zero-dimensional (1.53), two-dimensional
+    equilibrium (2.13), and native profile-family (2.44) values of the normalized beta β<sub>N</sub>, shown against
+    the no-wall Troyon limit (g = 3.5) and the stricter reduced-metric no-wall kink limit (g = 2.8). The equilibrium
+    sits a factor 1.64 below the Troyon limit; the external kink binds first, at a margin of 1.15 to 1.31. Hover a bar
+    for its gate and conditions. Gate BR-L2-A19. <span class="chart-note">Alt text: three horizontal bars for the
+    normalized-beta values, all ending left of two vertical limit lines, with the equilibrium bar well short of the
+    nearer kink line.</span></figcaption>
+</figure>
+
+<p>The margin is understood, not incidental. The converged scalars sit squarely within the established
+  spherical-tokamak envelope: the edge safety factor q<sub>95</sub> = 2.90 is close to the standard operating value
+  and comfortably above the q<sub>95</sub> = 2 disruption boundary, and the internal inductance ℓ<sub>i</sub>(3) = 1.40
+  is on the peaked end but well within the range spanned by ohmic and early-heating spherical tokamaks. The
+  normalized beta β<sub>N</sub> = 2.13 is conservative: reactor-relevant negative-triangularity discharges on DIII-D
+  reach β<sub>N</sub> near 2.7, and the no-wall Troyon coefficient for conventional aspect ratio is in the range 2.8
+  to 3.5, so the 1.64× margin to g<sub>T</sub> = 3.5 (and 1.15 to 1.31× to the stricter g = 2.8) leaves headroom
+  before the external kink. Where the result differs from a conventional-aspect design is in the sharpness of the
+  shaping demand: the reversed outboard curvature and κ = 2.0 at A = 2.5 place the shaping coils close to the plasma,
+  which is what the compact geometry both permits and requires.</p>
+
+<h2 class="sec" id="s7"><span class="n">7</span> Vertical-stability authority</h2>
+<p>An up-and-down-symmetric elongated plasma is in radial force balance only if the PF set supplies a vertical field.
+  Averaging the radial force balance over the plasma gives the Shafranov vertical field, which depends on the plasma
+  current, the aspect ratio, the poloidal beta, and the internal inductance. Inserting the converged scalars
+  (R<sub>0</sub> = 1.20 m, a = 0.48 m, I<sub>p</sub> = 9.66 MA, β<sub>p</sub> = 0.371, ℓ<sub>i</sub> = 1.40) gives
+  ln(8 R<sub>0</sub> / a) = ln 20 = 3.00 and a bracket of 3.00 + 0.371 + 0.70 − 1.50 = 2.57, so the net vertical field
+  the PF set must produce is B<sub>v</sub> ≈ <strong>2.1 T</strong>. This is the expected magnitude for a
+  high-current, low-aspect-ratio column and is well within the shaping authority of the coil set.</p>
+
+<p>But the same elongation that requires the vertical field makes the equilibrium vertically <em>unstable</em>: a rigid
+  vertical displacement of the current channel in the applied field produces a destabilizing force whenever the field
+  decay index is negative, which it is for an elongated, up-and-down-shaped plasma. Retaining the passive stabilizing
+  currents induced in the surrounding conducting structure and the active radial field from the control coils, the
+  rigid-mode equation of motion has an open-loop destabilizing stiffness; in the resistive-wall limit the induced
+  currents decay on the wall time, and the open-loop growth rate reduces to a simple expression in a stability margin
+  set by the wall proximity and the decay index. The closed-loop system is stabilized by an active radial field whose
+  gain the PF and control set must deliver. The internal inductance ℓ<sub>i</sub>(3) = 1.40 enters both the vertical
+  field and the required control gain, tying the current-profile peaking to the vertical-control budget. At the
+  operating elongation the plasma sits in the regime where an adequately close passive conductor plus an active
+  radial-field actuator render the column controllable, with the detailed growth rates, coil authority, and
+  disruption-avoidance budget carried in the companion vertical-stability study. The PF set supplies both the steady
+  vertical field and the fast radial-field response, and the two functions are delivered by the same up-and-down
+  shaping pairs.</p>
+
+<h2 class="sec" id="s8"><span class="n">8</span> Two distinct magnet systems</h2>
+<p>The PF coils and central solenoid shape and position the plasma and supply the roughly 2.1 T equilibrium vertical
+  field. They are a separate device from the centrepost toroidal-field magnet, which carries the toroidal field at a
+  <strong>16.84 T</strong> peak, and from the burner plug coil at <strong>26.49 T</strong>. We keep the three systems
+  rigorously distinct: the toroidal system enters the Grad-Shafranov solve only as the fixed flux function
+  F = R B<sub>φ</sub> = 9.6 T·m, and the plug coil belongs to the tandem-mirror burner, not to the breeder equilibrium
+  at all. Conflating the PF vertical field with the toroidal-field peak, or either with the plug field, would be a
+  category error. Figure 3 shows the peak-field ladder and how far apart the three sit.</p>
+
+<figure aria-labelledby="mag-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 260" role="img" id="fig3mag"
+         aria-label="The peak-field ladder of the three distinct magnet systems: the poloidal-field vertical field near 2.1 tesla, the toroidal-field centrepost at 16.84 tesla, and the burner plug coil at 26.49 tesla.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Three distinct magnet systems, kept separate</text>
+        <text x="20" y="44" class="lbl">peak field (T); the poloidal-field system of this paper supplies the shaping and the ≈2.1 T equilibrium vertical field</text>
+        <!-- y baseline 210; x positions for 3 bars; scale 0..30 T maps height 150px from y=210 up to y=60 (5 px/T) -->
+        <line x1="120" y1="210" x2="700" y2="210" class="ax"/>
+        <line x1="120" y1="60" x2="120" y2="210" class="ax"/>
+        <g class="lbl" text-anchor="end"><text x="112" y="210">0</text><text x="112" y="160">10</text><text x="112" y="110">20</text><text x="112" y="63">30</text></g>
+        <!-- PF 2.1 -> height 10.5 -> y=199.5 -->
+        <g class="barg" data-gate="BR-L1-A12" data-cond="Poloidal-field system (this paper): supplies the shaping field and the ~2.1 T Shafranov equilibrium vertical field. A distinct magnet from the toroidal-field centrepost and the burner plug coil.">
+          <rect class="bar-pf" x="190" y="199" width="90" height="11" rx="2"/>
+          <text x="235" y="192" text-anchor="middle" class="val" font-size="12" fill="#9b2f6e">≈ 2.1</text>
+          <text x="235" y="228" text-anchor="middle" class="lbl" font-size="10.5">PF vertical field</text>
+        </g>
+        <!-- TF 16.84 -> height 84.2 -> y=125.8 -->
+        <g class="barg" data-gate="BR-L1-A12" data-cond="Toroidal-field centrepost: demountable, radiation-consumable, 16.84 T peak field. Enters the equilibrium solve only as the fixed flux function F = R B_phi = 9.6 T m.">
+          <rect class="bar-tf" x="350" y="126" width="90" height="84" rx="2"/>
+          <text x="395" y="119" text-anchor="middle" class="val" font-size="12" fill="#1e3a6a">16.84</text>
+          <text x="395" y="228" text-anchor="middle" class="lbl" font-size="10.5">TF centrepost</text>
+        </g>
+        <!-- plug 26.49 -> height 132.45 -> y=77.55 -->
+        <g class="barg" data-gate="BR-L1-A12" data-cond="Burner plug coil: 26.49 T, belongs to the tandem-mirror burner, not to the breeder equilibrium. Analysed in the companion plug-coil engineering paper.">
+          <rect class="bar-plug" x="510" y="78" width="90" height="132" rx="2"/>
+          <text x="555" y="71" text-anchor="middle" class="val" font-size="12" fill="var(--kfe-gold)">26.49</text>
+          <text x="555" y="228" text-anchor="middle" class="lbl" font-size="10.5">burner plug coil</text>
+        </g>
+        <text x="628" y="150" class="lbl" font-size="9.5" fill="#6b7686">separate devices,</text>
+        <text x="628" y="164" class="lbl" font-size="9.5" fill="#6b7686">analysed elsewhere</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="mag-cap"><b>Figure 3. Three distinct magnet systems.</b> The peak-field ladder. The poloidal-field
+    system of this paper supplies the shaping field and the roughly 2.1 T equilibrium vertical field; the centrepost
+    toroidal-field magnet peaks at 16.84 T, and the burner plug coil at 26.49 T is a separate device analysed
+    elsewhere. The three are kept rigorously distinct in the analysis. Hover a bar for its gate and conditions. Gate
+    BR-L1-A12. <span class="chart-note">Alt text: three bars of very different heights, a short poloidal-field bar
+    near 2, a tall toroidal-field bar near 17, and a taller burner-plug bar near 26.</span></figcaption>
+</figure>
+
+<p>Because the currents are obtained by the regularized inverse rather than prescribed, the same optimization
+  retargets the boundary as the operating point moves: a change in the poloidal beta, in the plasma current, or in the
+  desired triangularity changes the right-hand side and the profile scale, and the current solution follows without a
+  new coil geometry. This is the design-time analogue of real-time isoflux control, and it is the reason the
+  eight-coil set can serve the whole operating window rather than a single point. The equilibrium was reproduced
+  bit-identically by the two independent register serials that anchor it, returning the same I<sub>p</sub> = 9.660 MA,
+  β<sub>p</sub> = 0.3712, and V = 13.84 m<sup>3</sup> and the same stability picture. The two-dimensional toroidal beta
+  (5.14%) exceeds the zero-dimensional value (3.85%) because the equilibrium profile family and the enlarged
+  separatrix volume (13.84 m<sup>3</sup> against 10.91 m<sup>3</sup>) redistribute the pressure; this is a
+  profile-and-volume effect, flagged and understood, not a contradiction with the frozen operating point, whose Q,
+  P<sub>fus</sub>, and I<sub>p</sub> are unchanged.</p>
+
+<h2 class="sec" id="s9"><span class="n">9</span> Synthesis, the honest gate, and conclusion</h2>
+<p>The coil solution is the foundation on which several companion results stand. The negative-triangularity boundary
+  it holds is the one whose turbulence quiescence is established by nonlinear gyrokinetics; the solenoid-free current
+  sustainment and the disruption-free ramp are designed against this equilibrium; the vertical-stability growth rates
+  and control-coil authority are quantified against the same internal inductance and elongation; and the real-time
+  shape, vertical-stability, and safety-factor-profile controllers are synthesized on the learned operator that
+  reproduces this solve. The present record supplies the equilibrium those results assume.</p>
+
+<p>The honest finding is carried once and plainly. The result rests on the reduced-metric Troyon and kink screen,
+  which places the equilibrium comfortably below the no-wall limits with the external kink binding first. The one
+  sharpening gate is the definitive arbiter: a direct n = 1 ideal δW eigenvalue solve with DCON or MARS on the
+  converged equilibrium, which remains owed and which we flag as the single open gate on the stability claim. A second
+  item, cosmetic rather than physical, is that the converged separatrix over-elongates to κ<sub>sep</sub> = 2.47
+  between the sixteen control points, a coverage artifact of the isoflux set that pins the boundary where the points
+  sit but does not constrain the vertical extent between them; it does not change the character of the current
+  solution, and tightening the isoflux set with explicit vertical-extent constraints brings κ<sub>sep</sub> onto
+  target at the next pass. Neither item touches the central result.</p>
+
+<p>We have posed the breeder coil-current problem as a regularized inverse free-boundary problem and solved it to a
+  converged equilibrium. The eight-coil poloidal-field set with its central solenoid holds the negative-triangularity
+  design boundary through a Tikhonov least-squares over sixteen isoflux constraints and a two-parameter current family
+  pinned to the poloidal beta and the plasma current, verified by a free-boundary Grad-Shafranov solution at
+  I<sub>p</sub> = 9.660 MA, β<sub>p</sub> = 0.3712, separatrix δ = −0.334, q<sub>95</sub> = 2.90,
+  ℓ<sub>i</sub>(3) = 1.40, and plasma volume 13.84 m<sup>3</sup>. The equilibrium sits a factor 1.64 below the no-wall
+  Troyon limit, with Mercier and ballooning stability on every confinement surface and the external kink binding at a
+  1.15 to 1.31× margin; violations are confined to the q &lt; 1 sawtoothing core. The set supplies the roughly 2.1 T
+  Shafranov vertical field and the vertical-position authority a κ = 2.0 column requires, and it is a distinct magnet
+  system from the 16.84 T centrepost and the 26.49 T plug. Because the currents are obtained by inversion rather than
+  prescription, the solution follows the operating point by re-optimization, and it feeds directly into the
+  sustainment, startup, vertical-control, and real-time-control designs of the Kronos series. No net-electricity claim
+  is made, and no economic analysis appears in this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-026-quench-detection-and-nv-sensing/fused-strain-rate-and-magnetization-quench-detection-with-in.html">Fused Strain-Rate and Magnetization Quench Detection with In-Winding NV-Diamon…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546816" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-029-vacuum-vessel-structural-mechanics/vacuum-vessel-and-support-structural-mechanics-under.html">Vacuum-Vessel and Support Structural Mechanics Under Electromagnetic, Halo-Cur…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546821" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-025-centrepost-rebco-radiation-tolerance/first-principles-radiation-tolerance-of-centrepost-rebco-in-a.html">First-Principles Radiation Tolerance of Centrepost REBCO in a Compact Spherica…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546815" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-024-rebco-conductor-materials-under-irradiation/rebco-conductor-and-stabilizer-materials-under-neutron.html">REBCO Conductor and Stabilizer Materials Under Neutron Irradiation</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546814" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper the poloidal-field coil and equilibrium-current study at the centre, linking to the equilibrium and ideal-MHD paper, the vertical-stability paper, the solenoid-free startup paper, the register, and the breeder platform.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#eef2f8" stroke="#1e3a6a" stroke-width="2"/><text x="180" y="14" class="lbl">equilibrium</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">vertical</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="322" y="76" class="lbl">startup</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">breeder</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="9" fill="var(--kfe-gold)">PF coil set</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the breeder magnetic-geometry case:</b> the equilibrium-current layer that proves the
+  negative-triangularity, high-elongation design boundary is a realizable free-boundary equilibrium at the frozen
+  current, field, and pressure. Its gate serials resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the converged equilibrium is the
+  object the global ideal-MHD margins (<a href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><i>Free-Boundary Equilibrium and Ideal-MHD Stability</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546764" title="DOI">DOI</a>) screen, the vertical-stability study stabilizes, and the
+  solenoid-free startup (<a href="../KFE-019-solenoid-free-startup/from-breakdown-to-flat-top-solenoid-free-startup-and-disruption.html"><i>From Breakdown to Flat-Top</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546783" title="DOI">DOI</a>) and the breeder platform (<a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><i>Hyperion as a Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a>) assume.</p>
+<div class="gatechips">
+  <span class="gatechip">BR-L1-A12 · free-boundary equilibrium + design point</span>
+  <span class="gatechip">BR-L2-A19 · reduced-metric δW stability</span>
+  <span class="gatechip">KX-L1-A11 · learned equilibrium operator</span>
+  <span class="gatechip">BR-L2-A19 · direct kink δW (owed)</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community
+    codes. The δ = −0.30 free-boundary equilibrium comes from FreeGS, cross-checked with the Newton-Krylov successor
+    FreeGSNKE; the inverse-isoflux currents from a Tikhonov least-squares over the vacuum Green's functions; the
+    ideal-MHD screens from the Mercier and Connor-Hastie-Taylor ballooning reduced metrics together with a
+    DCON/GPEC-class energy-principle layer, with the direct n = 1 δW eigenvalue staged on DCON or MARS; and the
+    learned free-boundary operator from a physics-informed surrogate that reproduces the solver to 0.139% RMS flux at
+    a 2877× inference speedup. The named sharpening step is the direct kink eigenvalue. The computationally dominant
+    free-boundary sweeps and stability screens ran on a GPU high-performance-computing campaign; the reference
+    equilibrium and its screens were cross-checked on an in-house verification node.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">FreeGS · FreeGSNKE</span>
+    <span class="codechip">Tikhonov inverse · Green's functions</span>
+    <span class="codechip">CHT ballooning · DCON / GPEC</span>
+    <span class="codechip">learned equilibrium operator</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546819">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546819">10.5281/zenodo.24546819</a>) and Harvard Dataverse
+    (<a href="https://doi.org/10.7910/DVN/QCVFEQ">10.7910/DVN/QCVFEQ</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local
+    bundle is <code>KFE-027_package/</code>: the frozen public anchors, the inverse-isoflux boundary, the
+    normalized-beta margins, and the peak-field ladder as data, the figure scripts, a reproduce notebook, and full
+    provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen design-point anchors, each carrying its gate
+    serial, verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX), FreeGS and
+    FreeGSNKE (free-boundary Grad-Shafranov equilibrium), a Tikhonov least-squares over the vacuum Green's functions
+    (inverse isoflux), the Mercier and Connor-Hastie-Taylor ballooning reduced metrics and a DCON/GPEC-class
+    energy-principle layer (ideal-MHD stability), and a physics-informed learned operator (the free-boundary
+    surrogate). The equilibrium is reproduced bit-identically across register serials BR-L1-A12 and BR-L2-A19
+    (I<sub>p</sub> 9.660 MA, β<sub>p</sub> 0.3712, V 13.84 m<sup>3</sup>). The computationally dominant free-boundary
+    sweeps and stability screens ran on a GPU high-performance-computing campaign; the reference equilibrium and its
+    screens were cross-checked on an in-house verification node, with no hardware model or vendor named. Full
+    provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-027_package/KFE-027_PROVENANCE.md</code> and <code>KFE-027_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. R. J. Weggel and C. F. Weggel contributed high-field magnet design and engineering expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546819">10.5281/zenodo.24546819</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_20_2026,
+  author    = {Ford, P. I. and Weggel, R. J. and Weggel, C. F.},
+  title     = {{Poloidal-Field Coil Set and Equilibrium-Current Optimization for a
+               Compact Spherical-Tokamak Breeder: Shaping the Negative-Triangularity,
+               Solenoid-Free Equilibrium with Vertical-Stability Authority}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546819},
+  url       = {https://doi.org/10.5281/zenodo.24546819},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Weggel, R. J.
+AU  - Weggel, C. F.
+TI  - Poloidal-Field Coil Set and Equilibrium-Current Optimization for a
+      Compact Spherical-Tokamak Breeder: Shaping the Negative-Triangularity,
+      Solenoid-Free Equilibrium with Vertical-Stability Authority
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546819
+UR  - https://doi.org/10.5281/zenodo.24546819
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Poloidal-Field Coil Set and Equilibrium-Current Optimization for a
+  Compact Spherical-Tokamak Breeder: Shaping the Negative-Triangularity,
+  Solenoid-Free Equilibrium with Vertical-Stability Authority"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Weggel"
+    given-names: "R. J."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0009-0006-6896-3323"
+  - family-names: "Weggel"
+    given-names: "C. F."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0009-0009-1490-8785"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546819"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokamak Breeder: Troyon, Mercier, Ballooning and External-Kink Margins with a Vertical-Stability Flag.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546764">10.5281/zenodo.24546764</a>.</li>
+  <li>P. I. Ford. <i>Vertical Stability at High Elongation: Displacement Growth Rates, Control-Coil Authority, and VDE Avoidance for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546765">10.5281/zenodo.24546765</a>.</li>
+  <li>P. I. Ford. <i>Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Nonlinear Gyrokinetics of Ion- and Electron-Scale Quiescence at the Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546759">10.5281/zenodo.24546759</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>From Breakdown to Flat-Top: Solenoid-Free Startup and Disruption-Free Ramp Access for a Negative-Triangularity Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546783">10.5281/zenodo.24546783</a>.</li>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>H. Grad and H. Rubin. Hydromagnetic equilibria and force-free fields. <i>Proc. 2nd UN Int. Conf. on the Peaceful Uses of Atomic Energy</i> (Geneva), vol. 31, p. 190 (1958).</li>
+  <li>V. D. Shafranov. Plasma equilibrium in a magnetic field. <i>Reviews of Plasma Physics</i>, vol. 2, p. 103. Consultants Bureau (1966).</li>
+  <li>K. Lackner. Computation of ideal MHD equilibria. <i>Comput. Phys. Commun.</i> <b>12</b> 33 (1976). DOI <a href="https://doi.org/10.1016/0010-4655(76)90008-4">10.1016/0010-4655(76)90008-4</a>.</li>
+  <li>L. L. Lao, H. St. John, R. D. Stambaugh, A. G. Kellman, W. Pfeiffer. Reconstruction of current profile parameters and plasma shapes in tokamaks. <i>Nucl. Fusion</i> <b>25</b> 1611 (1985). DOI <a href="https://doi.org/10.1088/0029-5515/25/11/007">10.1088/0029-5515/25/11/007</a>.</li>
+  <li>R. L. Miller, M. S. Chu, J. M. Greene, Y. R. Lin-Liu, R. E. Waltz. Noncircular, finite aspect ratio, local equilibrium model. <i>Phys. Plasmas</i> <b>5</b> 973 (1998). DOI <a href="https://doi.org/10.1063/1.872666">10.1063/1.872666</a>.</li>
+  <li>B. Dudson et al. FreeGS: free-boundary Grad-Shafranov equilibrium solver. Zenodo (2020). DOI <a href="https://doi.org/10.5281/zenodo.3745669">10.5281/zenodo.3745669</a>.</li>
+  <li>N. C. Amorisco et al. FreeGSNKE: a Python-based dynamic free-boundary toroidal plasma equilibrium solver. <i>Phys. Plasmas</i> <b>31</b> 042517 (2024). DOI <a href="https://doi.org/10.1063/5.0188467">10.1063/5.0188467</a>.</li>
+  <li>C. Mercier. Un critere necessaire de stabilite hydromagnetique pour un plasma en symetrie de revolution. <i>Nucl. Fusion</i> <b>1</b> 47 (1960). DOI <a href="https://doi.org/10.1088/0029-5515/1/1/004">10.1088/0029-5515/1/1/004</a>.</li>
+  <li>J. W. Connor, R. J. Hastie, J. B. Taylor. High mode number stability of an axisymmetric toroidal plasma. <i>Proc. R. Soc. Lond. A</i> <b>365</b> 1 (1979). DOI <a href="https://doi.org/10.1098/rspa.1979.0001">10.1098/rspa.1979.0001</a>.</li>
+  <li>F. Troyon, R. Gruber, H. Saurenmann, S. Semenzato, S. Succi. MHD-limits to plasma confinement. <i>Plasma Phys. Control. Fusion</i> <b>26</b> 209 (1984). DOI <a href="https://doi.org/10.1088/0741-3335/26/1A/319">10.1088/0741-3335/26/1A/319</a>.</li>
+  <li>A. H. Glasser. The direct criterion of Newcomb for the ideal MHD stability of an axisymmetric toroidal plasma. <i>Phys. Plasmas</i> <b>23</b> 072505 (2016). DOI <a href="https://doi.org/10.1063/1.4958328">10.1063/1.4958328</a>.</li>
+  <li>J.-K. Park, A. H. Boozer, A. H. Glasser. Computation of three-dimensional tokamak and spherical torus equilibria. <i>Phys. Plasmas</i> <b>14</b> 052110 (2007). DOI <a href="https://doi.org/10.1063/1.2732170">10.1063/1.2732170</a>.</li>
+  <li>E. A. Lazarus, J. B. Lister, G. H. Neilson. Control of the vertical instability in tokamaks. <i>Nucl. Fusion</i> <b>30</b> 111 (1990). DOI <a href="https://doi.org/10.1088/0029-5515/30/1/010">10.1088/0029-5515/30/1/010</a>.</li>
+  <li>D. A. Humphreys et al. Experimental vertical stability studies for ITER performance and design guidance. <i>Nucl. Fusion</i> <b>49</b> 115003 (2009). DOI <a href="https://doi.org/10.1088/0029-5515/49/11/115003">10.1088/0029-5515/49/11/115003</a>.</li>
+  <li>M. E. Austin et al. Achievement of reactor-relevant performance in negative triangularity plasmas in DIII-D. <i>Phys. Rev. Lett.</i> <b>122</b> 115001 (2019). DOI <a href="https://doi.org/10.1103/PhysRevLett.122.115001">10.1103/PhysRevLett.122.115001</a>.</li>
+  <li>Y.-K. M. Peng and D. J. Strickler. Features of spherical torus plasmas. <i>Nucl. Fusion</i> <b>26</b> 769 (1986). DOI <a href="https://doi.org/10.1088/0029-5515/26/6/005">10.1088/0029-5515/26/6/005</a>.</li>
+  <li>J. Degrave, F. Felici, J. Buchli et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. P. Freidberg. <i>Ideal Magnetohydrodynamics.</i> Cambridge University Press (2014).</li>
+<li>R. J. Weggel. <em>Optimum Partition of Power to Maximize Field of Magnet Systems</em>. Journal de Physique Colloques, vol. 45, no. C1, pp. C1-881-C1-884 (8th Int. Conf. on Magnet Technology, MT-8), 1984. <a href="https://doi.org/10.1051/jphyscol:19841179">10.1051/jphyscol:19841179</a>.</li>
+<li>C. F. Weggel; D. P. Schwartz. <em>New analytical formulas for calculating magnetic field</em>. IEEE Transactions on Magnetics, vol. 24, no. 2, pp. 1544-1547, 1988. <a href="https://doi.org/10.1109/20.11540">10.1109/20.11540</a>.</li>
+<li>C. F. Weggel; S. L. Bogart; J. A. Dalessandro. <em>A high-performance OH coil for the Los Alamos CPRF</em>. IEEE Transactions on Magnetics, vol. 24, no. 2, pp. 1524-1527, 1988. <a href="https://doi.org/10.1109/20.11535">10.1109/20.11535</a>.</li></ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546819">10.5281/zenodo.24546819</a></li>
+    <li><b>PDF:</b> <a href="poloidal-field-coil-set-and-equilibrium-current-optimization-for.pdf">poloidal-field-coil-set-and-equilibrium-current-optimization-for.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-027_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-027_package/KFE-027_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-027_package/scripts/KFE-027_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 1: Inverse-isoflux boundary control: the sixteen isoflux control points on </td><td><code>KFE-027_boundary.csv</code></td><td><code>KFE-027_make_figures.py</code></td></tr>
+<tr><td>Figure 2: Normalized-beta margins: the zero-dimensional (1</td><td><code>KFE-027_beta_margins.csv</code></td><td><code>KFE-027_make_figures.py</code></td></tr>
+<tr><td>Figure 3: Three distinct magnet systems kept separate: the peak-field ladder of th</td><td><code>KFE-027_magnets.csv</code></td><td><code>KFE-027_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><div class="t">Free-Boundary Equilibrium and Ideal-MHD Stability</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-015-vertical-stability-at-high-elongation-displacement-grow/vertical-stability-at-high-elongation-displacement-growth-rates.html"><div class="t">Vertical Stability at High Elongation</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-019-solenoid-free-startup/from-breakdown-to-flat-top-solenoid-free-startup-and-disruption.html"><div class="t">Solenoid-Free Startup and Disruption-Free Ramp</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546819</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.20</dd>
+    <dt>Title</dt><dd>Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546819</b> · supersedes 10.5281/zenodo.22645945</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-027_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Weggel, R. J.; Weggel, C. F. (2026). Poloidal-Field Coil Set and Equilibrium-Current Optimization for a Compact Spherical-Tokamak Breeder. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546819</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- figure hover tooltips ---- */
+  try{
+    ["fig1bdy","fig2beta","fig3mag"].forEach(function(id){
+      var fig=document.getElementById(id); if(!fig)return;
+      fig.querySelectorAll(".barg").forEach(function(g){
+        var ti=document.createElementNS("http://www.w3.org/2000/svg","title");
+        ti.textContent=g.getAttribute("data-gate")+" · "+g.getAttribute("data-cond");
+        g.appendChild(ti); g.style.cursor="help";
+      });
+    });
+  }catch(e){}
+
+  /* ---- sortable / filterable equilibrium & stability ledger ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

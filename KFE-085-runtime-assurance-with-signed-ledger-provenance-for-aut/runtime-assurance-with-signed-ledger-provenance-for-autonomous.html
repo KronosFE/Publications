@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="580d16c912647c78">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI, Kronos Fusion Energy</title>
+<meta name="description" content="Autonomy in a nuclear plant is acceptable only if a certified, non-learned component always has the last word, and only if every action it allows is on an incorruptible record. Kronos demonstrates the last-line-of-defense architecture: a certified control-barrier-function safety projection at the base of an autonomous controller, backed by a hardware quench-dump failsafe with no AI in its path, wrapped in Simplex runtime assurance, a signed hash-chained decision ledger, a zero-trust boundary and a machine-readable extrapolation ledger. The certified clamp catches 3000 of 3000 injected unsafe actions with 0 escapes in 150,000 steps and holds 0 of 100 barrier violations on two distinct machines, the breeder normalised-pressure limit and the burner central-cell limit, against disturbances that drive an uncertified controller well past each limit. Forward invariance holds on 10 of 10 lineage-gated calibrations and only 1 of 10 without the gate, so provenance is load-bearing for safety. Cross-cutting. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford, G. L. Kulcinski">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control, Kronos Fusion Energy">
+<meta property="og:description" content="A certified control-barrier clamp beneath an autonomous fusion controller catches 3000/3000 injected unsafe actions with 0 escapes in 150,000 steps and holds 0/100 barrier violations on two distinct machines, backed by a no-AI hardware failsafe, a signed hash-chained decision ledger and a machine-readable extrapolation ledger. Safety is provenance-conditional: forward invariance holds 10/10 lineage-gated and 1/10 without.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/KFE-085_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/KFE-085_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_author" content="Kulcinski, G. L.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546915">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Runtime assurance; Simplex architecture; Control barrier function; Forward invariance; Safety-critical control; Signed ledger; Provenance; Hash chain; Zero-trust architecture; Hardware failsafe; Extrapolation ledger; Out-of-distribution detection; Conformal prediction; Reachability analysis; Compact spherical tokamak; D-3He tandem mirror">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}, {"@type": "Person", "name": "G. L. Kulcinski", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0001-5635-4906"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546915",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:var(--plasma);stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.boxeq{display:block;margin:14px 0;padding:12px 14px;background:var(--panel);border:1px solid var(--panel-brd);
+  border-left:3px solid var(--kfe-gold);border-radius:8px;font:15px/1.6 var(--font-mono);overflow-x:auto}
+.ledgerblk{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">&#9680; Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h1m3 0h2m4 0h1m2 0h7m-29 1h1m5 0h1m4 0h1m3 0h1m2 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h6m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h2m2 0h1m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m3 0h1m1 0h3m2 0h1m-20 1h1m1 0h5m2 0h1m1 0h3m1 0h3m2 0h1m1 0h5m-27 1h1m3 0h2m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m1 0h4m3 0h1m-28 1h2m2 0h2m1 0h2m1 0h2m1 0h5m1 0h1m1 0h1m-21 1h1m2 0h1m1 0h2m5 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-28 1h1m1 0h2m1 0h2m2 0h2m4 0h3m2 0h1m4 0h2m-24 1h2m4 0h2m7 0h2m2 0h1m1 0h1m3 0h1m-28 1h1m1 0h5m7 0h1m5 0h1m1 0h4m-19 1h3m1 0h1m2 0h2m2 0h4m4 0h1m-28 1h4m2 0h3m2 0h1m3 0h3m1 0h1m5 0h2m-27 1h2m2 0h1m6 0h1m1 0h1m3 0h3m1 0h4m1 0h1m1 0h1m-29 1h1m2 0h1m2 0h1m3 0h1m2 0h3m1 0h1m5 0h1m2 0h1m-27 1h1m2 0h1m3 0h2m3 0h2m4 0h1m3 0h2m3 0h1m-28 1h1m2 0h1m1 0h2m4 0h2m1 0h4m2 0h5m1 0h3m-21 1h2m7 0h4m3 0h5m-29 1h7m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h3m1 0h3m3 0h2m1 0h1m3 0h4m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h2m4 0h7m-28 1h1m5 0h1m3 0h4m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h4m1 0h1m3 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Cross-cutting · Computation &amp; control · Safety-critical autonomy</div>
+  <h1 class="cover-title">Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control</h1>
+  <p class="cover-authors">P. I. Ford · G. L. Kulcinski</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.78</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546915</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Cross-cutting · Computation &amp; control · Safety-critical autonomy</div>
+  <h1 class="title">Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control</h1>
+  <p class="claim">Autonomy in a nuclear plant is acceptable only if a certified, non-learned component always has the
+    last word, and only if every action that component allows is on an incorruptible record.
+    <em>This record formalises and demonstrates the Kronos last-line-of-defense architecture: a certified
+    control-barrier-function safety projection at the base of an autonomous controller, backed by a hardware quench-dump
+    failsafe with no AI in its path, wrapped in Simplex-style runtime assurance, a signed hash-chained decision ledger,
+    a zero-trust input boundary and a machine-readable extrapolation ledger. The certified core is a minimally-invasive
+    quadratic program with a closed-form scalar solution and a proven discrete-time invariance lemma; across the frozen
+    anchor the clamp catches <strong>3000 of 3000</strong> injected unsafe actions with <strong>0</strong> escapes in
+    <strong>150,000</strong> steps. It is demonstrated on two <em>distinct</em> magnets: on the compact
+    negative-triangularity breeder it holds the normalised-pressure limit with <strong>0 of 100</strong> violations
+    against a disturbance that drives an uncertified controller to a peak &#946;<sub>N</sub> of <strong>4.200</strong>
+    on <strong>50 of 100</strong> steps, and on the D&#8211;<sup>3</sup>He tandem-mirror burner it holds the central-cell
+    limit with <strong>0 of 100</strong> violations against a greedy excursion to &#946;<sub>c</sub> of
+    <strong>0.702</strong> on <strong>95 of 100</strong> steps, each with actuator authority to spare. Safety is
+    provenance-conditional: forward invariance holds on <strong>10 of 10</strong> lineage-gated calibrations and on only
+    <strong>1 of 10</strong> without the gate, so the signed ledger is load-bearing for safety, not paperwork. No learned
+    component can cause an unsafe action, and every action it takes is on the record.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge cross">Cross-cutting · Computation &amp; control</span>
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge burner">Burner · Aegis / MetroVolt</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+  <span class="author">G. L. Kulcinski<a class="orcid" href="https://orcid.org/0000-0001-5635-4906">0000-0001-5635-4906</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.78</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546915</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645817</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="The last line of defense in three steps. A learned controller proposes an actuator command; a certified control-barrier clamp, enforced on a dual-rate software and hardware stack with a no-AI quench-dump failsafe beneath it, returns the nearest safe command and holds zero of one hundred barrier violations on both machines; and a signed, hash-chained ledger records every decision, is replay-deterministic, and is the source of truth for disaster recovery.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the learned controller proposes -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE AI PROPOSES</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="226" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="113" y="24" text-anchor="middle" class="lbl" font-size="8.5">learned controller (any policy)</text>
+          <rect x="34" y="42" width="158" height="58" rx="8" fill="#eef2f8" stroke="#1e3a6a"/>
+          <text x="113" y="68" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">RL / MPC / surrogate</text>
+          <text x="113" y="86" text-anchor="middle" class="lbl" font-size="8.5">excellent on average</text>
+          <path d="M113 100 V140" stroke="#9aa6b6" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <path d="M113 140 l-4 -8 8 0 z" fill="#9aa6b6"/>
+          <rect x="24" y="150" width="178" height="50" rx="6" fill="#fdeef7" stroke="#f3c9df"/>
+          <text x="113" y="170" text-anchor="middle" class="val" font-size="9.5" fill="#9b2f6e">proposes command u&#771;</text>
+          <text x="113" y="188" text-anchor="middle" class="lbl" font-size="8.5">unverified in the tail</text>
+        </g>
+        <!-- arrow -->
+        <path d="M258 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the certified clamp disposes -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE CERTIFIED CLAMP DISPOSES</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="116" y="22" text-anchor="middle" class="lbl" font-size="8.5">CBF projection &#183; forward-invariant safe set</text>
+          <rect x="18" y="34" width="196" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="52" text-anchor="middle" class="val" font-size="9.5" fill="#1e3a6a">u* = med(u<tspan baseline-shift="sub" font-size="7">min</tspan>, min(u&#771;, u&#772;), u<tspan baseline-shift="sub" font-size="7">max</tspan>)</text>
+          <text x="116" y="67" text-anchor="middle" class="lbl" font-size="8">nearest safe command, closed form</text>
+          <!-- three-tier ladder -->
+          <rect x="30" y="86" width="172" height="20" rx="4" fill="#eef2f8" stroke="#9aa6b6"/>
+          <text x="116" y="100" text-anchor="middle" class="lbl" font-size="8">software tier &#183; 42 &#956;s</text>
+          <rect x="44" y="110" width="144" height="20" rx="4" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="116" y="124" text-anchor="middle" class="lbl" font-size="8">hardware LUT &#183; 0.055 &#956;s floor</text>
+          <rect x="58" y="134" width="116" height="20" rx="4" fill="#fdeef7" stroke="var(--plasma)"/>
+          <text x="116" y="148" text-anchor="middle" class="val" font-size="8" fill="#9b2f6e">quench-dump failsafe &#183; no AI</text>
+          <rect x="24" y="166" width="184" height="38" rx="6" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="116" y="184" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">0/100 violations, both magnets</text>
+          <text x="116" y="198" text-anchor="middle" class="lbl" font-size="8">3000/3000 caught &#183; 0 escapes / 150,000</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the signed ledger records -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE LEDGER RECORDS</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <text x="120" y="22" text-anchor="middle" class="lbl" font-size="8.5">signed, hash-chained decision ledger</text>
+          <!-- chained blocks -->
+          <g>
+            <rect x="24" y="44" width="54" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <text x="51" y="61" text-anchor="middle" class="lbl" font-size="7.5">r</text>
+            <text x="51" y="72" text-anchor="middle" class="val" font-size="8" fill="#1e3a6a">b<tspan baseline-shift="sub" font-size="6">k&#8722;1</tspan></text>
+            <rect x="93" y="44" width="54" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <text x="120" y="61" text-anchor="middle" class="lbl" font-size="7.5">r</text>
+            <text x="120" y="72" text-anchor="middle" class="val" font-size="8" fill="#1e3a6a">b<tspan baseline-shift="sub" font-size="6">k</tspan></text>
+            <rect x="162" y="44" width="54" height="40" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+            <text x="189" y="61" text-anchor="middle" class="lbl" font-size="7.5">r</text>
+            <text x="189" y="72" text-anchor="middle" class="val" font-size="8" fill="#1e3a6a">b<tspan baseline-shift="sub" font-size="6">k+1</tspan></text>
+            <path d="M78 64 H93" stroke="var(--kfe-gold)" stroke-width="1.6"/><path d="M93 64 l-6 -3 0 6 z" fill="var(--kfe-gold)"/>
+            <path d="M147 64 H162" stroke="var(--kfe-gold)" stroke-width="1.6"/><path d="M162 64 l-6 -3 0 6 z" fill="var(--kfe-gold)"/>
+            <text x="120" y="98" text-anchor="middle" class="lbl" font-size="7.5">b<tspan baseline-shift="sub" font-size="6">k</tspan> = H(b<tspan baseline-shift="sub" font-size="6">k&#8722;1</tspan> &#8214; r<tspan baseline-shift="sub" font-size="6">k</tspan>), signed</text>
+          </g>
+          <rect x="22" y="110" width="196" height="40" rx="6" fill="#eef3ec" stroke="#bcd8c2"/>
+          <text x="120" y="128" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">tamper-evident &#183; replay-deterministic</text>
+          <text x="120" y="143" text-anchor="middle" class="lbl" font-size="8">every decision reproducible from its record</text>
+          <rect x="22" y="158" width="196" height="46" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="120" y="176" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">provenance is load-bearing: 10/10 vs 1/10</text>
+          <text x="120" y="194" text-anchor="middle" class="lbl" font-size="8" textLength="224.0" lengthAdjust="spacingAndGlyphs">source of truth for disaster recovery (RPO/RTO)</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The last line of defense in three steps. The <b>AI proposes</b>: a
+    learned controller, excellent on average but unverified in the tail, offers a command u&#771;. The <b>certified
+    clamp disposes</b>: a control-barrier projection returns the nearest safe command in closed form, enforced on a
+    dual-rate stack, a software tier at <b>42&#160;&#956;s</b> and a hardware look-up-table floor at <b>0.055&#160;&#956;s</b>,
+    with a no-AI quench-dump failsafe beneath it, holding <b>0/100</b> barrier violations on both magnets and catching
+    <b>3000/3000</b> injected unsafe actions with <b>0</b> escapes in <b>150,000</b> steps. The <b>ledger records</b>:
+    every decision is written to a signed, hash-chained chain b<sub>k</sub>&#160;=&#160;H(b<sub>k&#8722;1</sub>&#8214;r<sub>k</sub>)
+    that is tamper-evident and replay-deterministic, is the source of truth for disaster recovery, and is load-bearing
+    for safety, invariance held on <b>10/10</b> lineage-gated calibrations and only <b>1/10</b> without.
+    <span class="chart-note">Alt text: a three-panel diagram. A learned controller proposes a command; a certified
+    control-barrier clamp on a software tier at 42 microseconds and a hardware look-up-table floor at 0.055 microseconds,
+    with a no-AI quench-dump failsafe beneath, returns the nearest safe command and holds zero of one hundred violations
+    on both machines, catching three thousand of three thousand injected unsafe actions with zero escapes in one hundred
+    fifty thousand steps; and a signed hash-chained ledger records every decision, is replay-deterministic and is the
+    source of truth for disaster recovery, with forward invariance holding ten of ten lineage-gated and one of ten
+    without.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A modern plasma controller can be driven by machine learning, and learned
+    controllers are now very good: they hold a tokamak in shape, forecast a disruption, and regulate the burn better than
+    many hand-tuned regulators. The difficulty is that a learned controller is good on average and hard to check in the
+    rare, extreme case, and in a nuclear plant the extreme case is the only one that matters for safety. A licensing
+    authority does not ask whether a controller is usually good; it asks what the controller <em>cannot</em> do, and what
+    record proves it. The Kronos answer is to put a small, certified, non-learned component underneath the clever one and
+    give it the last word. The learned controller may propose any command it likes; a certified clamp takes that proposal
+    and returns the nearest command that still keeps the machine inside its safe operating box, and it is simple enough to
+    be proved correct and fast enough to run beneath the software, with a hardware trip beneath even that which discharges
+    the magnet by physics if a threshold is crossed, with no software in its path. We prove the clamp keeps the machine
+    safe, then show it on the two machines Kronos is building: against a disturbance that drives an ordinary greedy
+    controller well over the pressure limit, the clamp holds the limit every time, on both the breeder and the burner,
+    with control authority to spare. Three more layers close the loop. Every decision the controller takes is written to
+    a tamper-evident, cryptographically chained logbook, so that after the fact anyone can replay the inputs and get back
+    exactly the command that was issued; this makes "the controller did the right thing" a checkable fact rather than a
+    claim, and it is the record the plant rebuilds itself from after any outage. The same chain turns out to be necessary
+    for safety and not merely for audit: when the clamp is calibrated on data whose origin is verified, it holds the limit
+    on every trial, and when the origin is not verified it fails most of the time, so provenance is load-bearing. And a
+    second ledger states honestly how far the underlying models may be trusted: across nine illustrative device classes the models
+    sit within about 20 percent of experiment, with a mean under-prediction of 19 percent, and where the Kronos design point genuinely reaches beyond that
+    evidence the reach is written down, so that the controller hands authority back to the certified floor rather than
+    acting confidently where it was never validated. The honest limit is that this is a reduced-order, design-point
+    demonstration against seeded disturbances; the one open engineering step is to re-establish the same acceptance tests
+    on a hardware-in-the-loop bench, which composes the demonstrated clamp and ledger unchanged.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Anchor</th></tr></thead>
+    <tbody>
+      <tr><td>Breeder design point: current / gain / fusion power</td><td>I<sub>p</sub> = <b>9.66 MA</b> / Q = <b>3.076</b> / P<sub>fus</sub> = <b>85.04 MW</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Breeder geometry: triangularity / elongation / field</td><td>&#948; = <b>&#8722;0.30</b> / &#954; = <b>2.0</b> / B<sub>0</sub> = <b>8 T</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Breeder radius · aspect ratio · centrepost field</td><td>R<sub>0</sub> = <b>1.20 m</b> · A = <b>2.5</b> · <b>16.84 T</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Breeder confinement anchor</td><td>&#946;<sub>N</sub> = <b>1.532</b>, W = <b>16.06 MJ</b>, &#964;<sub>E</sub> = <b>0.358 s</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Breeder clamp: ceiling · uncertified peak · violations</td><td>&#946;<sub>N</sub> &#8804; <b>3.5</b> · peak <b>4.200</b> · <b>0/100</b> vs <b>50/100</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Breeder clamp: authority used / floor (unused)</td><td>u &#8712; <b>[1.061, 1.250]</b> / u<sub>min</sub> = <b>0.5</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Large-N verification</td><td><b>3000/3000</b> caught · <b>0</b> escapes / <b>150,000</b> steps</td><td>KX-L1-A13</td></tr>
+      <tr><td>Burner design point: engineering gain · neutron fraction</td><td>Q<sub>E</sub> = <b>1.318</b> · f<sub>n</sub> = <b>5.44%</b></td><td>KX-L1-A13-BU</td></tr>
+      <tr><td>Burner clamp: ceiling · uncertified peak · violations</td><td>&#946;<sub>c</sub> &#8804; <b>0.60</b> · peak <b>0.702</b> · <b>0/100</b> vs <b>95/100</b></td><td>KX-L1-A13-BU</td></tr>
+      <tr><td>Burner end-plug field (distinct magnet)</td><td><b>26.49 T</b></td><td>KX-L1-A13-BU</td></tr>
+      <tr><td>Dual-rate clamp: software / hardware floor</td><td><b>42 &#956;s</b> / <b>0.055 &#956;s</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Extrapolation ledger: post-diction ratio (9 illustrative device classes)</td><td>R<sub>d</sub> = <b>1.19 &#177; 0.21</b> (0.93 to 1.46)</td><td>KX-L1-A7</td></tr>
+      <tr><td>Breeder reach beyond the ledger</td><td><b>1.48&#215;</b> B<sub>0</sub> · <b>3.9&#215;</b> I<sub>p</sub> · <b>2.0&#215;</b> density</td><td>KX-L1-A7</td></tr>
+      <tr><td>Provenance-conditional invariance</td><td><b>10/10</b> lineage-gated · <b>1/10</b> ungated</td><td>KX-L1-A13</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The breeder is the
+    compact negative-triangularity spherical tokamak Hyperion, a neutron source with a fuel-breeding mission; its gain
+    Q = 3.076 and fusion power P<sub>fus</sub> = 85.04 MW are fusion performance the control stack must hold, and it makes
+    no net-electricity claim. The breeder centrepost at 16.84 T and the burner end-plug coil at 26.49 T are wholly
+    separate magnets of two distinct machines. The architecture is machine-agnostic; the certificates are per-machine.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">&#9776;</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Autonomy needs a certified last word</span><span class="sn">&#167;1</span></a></li>
+  <li><a href="#s2"><span>The architecture and the five ideas it composes</span><span class="sn">&#167;2</span></a></li>
+  <li><a href="#s3"><span>The safe set, the barrier, and the closed-form clamp</span><span class="sn">&#167;3</span></a></li>
+  <li><a href="#s4"><span>The dual-rate clamp, reachability, and the composite guarantee</span><span class="sn">&#167;4</span></a></li>
+  <li><a href="#s5"><span>Signed-ledger provenance and the extrapolation ledger</span><span class="sn">&#167;5</span></a></li>
+  <li><a href="#s6"><span>Computational methodology and verification</span><span class="sn">&#167;6</span></a></li>
+  <li><a href="#s7"><span>The certified backbone on two distinct machines</span><span class="sn">&#167;7</span></a></li>
+  <li><a href="#s8"><span>The ledger, numerical verification, and load-bearing provenance</span><span class="sn">&#167;8</span></a></li>
+  <li><a href="#s9"><span>The assurance layers, the literature, and conclusion</span><span class="sn">&#167;9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#clamp-cap">The closed-form clamp: unchanged when slack, throttled when binding</a></li>
+  <li><span class="fn">Figure 2</span><a href="#latency-cap">Safety enforcement never waits on the software</a></li>
+  <li><span class="fn">Figure 3</span><a href="#mms-cap">First-order convergence of the barrier integrator</a></li>
+  <li><span class="fn">Figure 4</span><a href="#fig1-cap">Certified backbone on the breeder</a></li>
+  <li><span class="fn">Figure 5</span><a href="#fig2-cap">Clamp authority and barrier margin</a></li>
+  <li><span class="fn">Figure 6</span><a href="#fig3-cap">Certified backbone on the burner</a></li>
+  <li><span class="fn">Figure 7</span><a href="#fig4-cap">The extrapolation ledger</a></li>
+  <li><span class="fn">Figure 8</span><a href="#fig5-cap">Provenance-conditional safety</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">&#9670;</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = demonstrated on the
+  frozen, independently reproduced anchors, or proven as a stated lemma or theorem. <b>Honest finding</b> = a real, named
+  assumption, limitation or stated reach carried openly, not a completed hardware demonstration.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">A certified clamp keeps the machine inside the safe set
+      <small>A minimally-invasive quadratic program returns the actuator command nearest the learned proposal while keeping a control barrier h(x) &#8805; 0 forward-invariant, with a closed-form scalar solution and a proven discrete-time invariance lemma. Safety is a property of the barrier the clamp enforces, not of the quality of any model above it (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">closed-form clamp · invariance lemma proven</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Zero escapes across a 150,000-step verification
+      <small>Over the full verification the projection catches 3000 of 3000 injected unsafe actions with 0 escapes across 150,000 steps, holding the normalised-pressure limit throughout. Forward invariance is a property of the projection, not of the length or the particular realisation of the disturbance (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">3000/3000 caught · 0 escapes / 150,000</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The safe set is held on the breeder against a real excursion
+      <small>A disturbance drives an uncertified greedy controller across the &#946;<sub>N</sub> &#8804; 3.5 limit on 50 of 100 steps to a peak &#946;<sub>N</sub> = 4.200; the certified clamp holds the same disturbance to 0 of 100 violations, the barrier margin never negative, with minimum h = +0.000 reached exactly at the plateau (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">0/100 vs 50/100 · peak 4.200</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The same projection holds a second, distinct machine
+      <small>On the D&#8211;<sup>3</sup>He tandem-mirror burner, a physically distinct machine with its own 26.49 T end-plug magnet, greedy heating drives the central-cell &#946;<sub>c</sub> to 0.702 and violates on 95 of 100 steps, while the clamp holds &#946;<sub>c</sub> &#8804; 0.60 with 0 of 100 violations, keeping the machine on the high side of the engineering-gain ridge (KX-L1-A13-BU)</small></div>
+    <div class="band"><span class="val">burner 0/100 vs 95/100 · peak 0.702</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Authority to spare: the certificate is not authority-limited
+      <small>On the breeder the clamp holds the limit using command authority u &#8712; [1.061, 1.250] and never reaches the floor u<sub>min</sub> = 0.5; on the burner it uses u &#8712; [82.2, 107.4] keV and never reaches the 70 keV floor. By the invariance lemma the feasibility margin stays open, so the one way the certificate can fail, authority exhaustion, does not occur on either sequence (KX-L1-A13, KX-L1-A13-BU)</small></div>
+    <div class="band"><span class="val">u &#8712; [1.061, 1.250] · floor 0.5 unused</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Safety enforcement never waits on the software
+      <small>The projection is enforced on a dual-rate envelope: a software tier evaluating the full state-dependent bound at about 42 &#956;s and a hardware look-up-table tier enforcing a pre-compiled inner bound at about 0.055 &#956;s that is the safety floor, with a sub-10 &#956;s edge between. The fastest protective loop is a fixed-latency, non-learned lookup (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">software 42 &#956;s · hardware floor 0.055 &#956;s</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A hardware failsafe with no AI in its path
+      <small>Beneath both software and hardware-LUT tiers sits a sensor-tripped quench dump that discharges the magnet directly when a protective threshold is crossed, so the last barrier is enforced by physics, not by any model. It is armed by a fused strain-and-magnetisation quench precursor that gives early warning ahead of the raw signal. No learned component is ever the last line of protection (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">sensor-tripped quench dump · no AI in path</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Every decision is on an incorruptible, replayable record
+      <small>Each decision is written to a signed, append-only, hash-chained ledger b<sub>k</sub> = H(b<sub>k&#8722;1</sub> &#8214; r<sub>k</sub>). Under collision resistance of H, altering any past record invalidates the signature; and because the quadratic program has a unique minimiser, the logged inputs deterministically reproduce the logged decision. The ledger is also the source of truth for disaster recovery (RPO = last committed entry, RTO of minutes) (SH-063)</small></div>
+    <div class="band"><span class="val">tamper-evident · replay-deterministic</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Provenance is load-bearing for safety, not paperwork
+      <small>The clamp certificate is sound only if the barrier model and sensitivity were calibrated on lineage-verified data. Forward invariance holds on 10 of 10 lineage-gated calibrations and on only 1 of 10 without the gate: a calibration silently drawn from an ungated source can move the enforced bound and break invariance. The signed ledger is a precondition for the guarantee (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">invariance 10/10 gated vs 1/10 ungated</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The models' trust is bounded by a machine-readable ledger
+      <small>A nine-device post-diction places the confinement surrogate against existing machines: the experiment-to-prediction ratio over nine illustrative device classes is 1.19 &#177; 0.21 (range 0.93 to 1.46): the toolkit scaling under-predicts confinement by about 19 percent on average, which is conservative for the design point; the L-mode and spherical-tokamak-pilot classes sit outside the H-mode scaling's intended scope. Off the validated envelope the epistemic gate throttles model authority to the certified floor (KX-L1-A7)</small></div>
+    <div class="band"><span class="val">R<sub>d</sub> = 1.19 &#177; 0.21 within &#177;15%</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The reach is stated, not hidden
+      <small>The ledger states where the design point genuinely extrapolates: at &#964;<sub>E</sub> = 0.358 s and H<sub>98</sub> = 1.0 the breeder reaches 1.48&#215; in B<sub>0</sub>, 3.9&#215; in I<sub>p</sub> and 2.0&#215; in density beyond the validated ledger. These reach factors are exactly the coordinates the epistemic gate watches; stating them as a machine-readable ledger is what lets the gate act on them in real time (KX-L1-A7)</small></div>
+    <div class="band"><span class="val">reach 1.48&#215; / 3.9&#215; / 2.0&#215; stated</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The honest limit: a reduced-order, seeded-disturbance demonstration
+      <small>The certified backbone is demonstrated on a design-point-anchored one-dimensional reduced model of each safety channel, and the disturbance is a seeded perturbation rather than a validated plant excursion. The one open engineering item is to integrate the full runtime-assurance monitor and signed ledger on a hardware-in-the-loop bench and re-establish the same acceptance criteria there; that integration composes the demonstrated clamp and ledger unchanged</small></div>
+    <div class="band"><span class="val">1-D per-channel surrogate · HIL bench open</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Autonomy needs a certified last word</h2>
+<p class="lead">A learned controller can be excellent on average and catastrophic in the tail, and in a nuclear plant the
+  tail is the only part that matters for safety. Deep reinforcement learning now drives tokamak plasmas to a commanded
+  shape on a real device, deep networks predict disruptions, the dominant off-normal event in tokamaks, with useful lead
+  time, and data-driven profile and pressure controllers have been demonstrated on operating machines. These systems are
+  powerful precisely because they are hard to verify: their competence lives in a high-dimensional function whose
+  worst-case behaviour cannot be enumerated. A licensing authority does not ask whether a controller is good on average;
+  it asks what the controller cannot do, and what record proves it.</p>
+
+<p>The Kronos position is that autonomy is acceptable exactly when a certified, non-learned component holds the last
+  word, the learned controller may propose but a verified authority disposes, and when every decision is written to a
+  tamper-evident record so it can be audited after the fact. This is the last-line-of-defense architecture: runtime
+  assurance around a certified core, with provenance on every action. In the revised Kronos control architecture the
+  loop is organised as an eight-layer stack, a foundation and infrastructure tier (L0 to L1), a governed data tier (L2),
+  the learned-model tier (L3), the workflow and copilot tiers (L4 to L6) and an ecosystem and governance tier (L7), and
+  the last-line-of-defense components map cleanly onto it: the certified clamp is enforced beneath the infrastructure and
+  workflow tiers, the signed decision ledger is the tamper-evident record of the data tier, and the assurance case, the
+  independent red-team and the disaster-recovery contract live in the governance tier. What has been missing is a single
+  reduction-to-practice that binds these layers to a specific, frozen fusion design point and reports the certified
+  backbone with measured invariance on the actual machines to be built. This record provides it.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> The architecture and the five ideas it composes</h2>
+<p>The architecture composes five ideas that each have a mature literature, and its contribution is their demonstration on a frozen fusion design point. <strong>Control barrier functions</strong> render a safe set
+  forward-invariant through a minimally-invasive projection of the nominal command, extending the classical theory of
+  set invariance. <strong>Simplex runtime assurance</strong> pairs a high-performance but unverified controller with a
+  certified baseline and a decision module that switches authority near the safety boundary. <strong>Model-predictive
+  control</strong> supplies the performance layer subject to constraints, governed by a reference governor.
+  <strong>Reachability analysis</strong> certifies that the switching logic keeps the state inside the safe set. And
+  <strong>cryptographic provenance</strong>, hash chains and digital timestamps inside a zero-trust boundary, makes the
+  operational record incorruptible.</p>
+
+<p>Our contributions are five. First, a formal statement of the last-line-of-defense problem as a safety projection with
+  a proven discrete-time forward-invariance lemma and a closed-form scalar clamp, strengthened from a per-step
+  certificate to a whole-horizon reachability guarantee and an input-to-state-stability certificate for the closed loop
+  (&#167;3, &#167;4). Second, a demonstration of that backbone on two distinct machines, the breeder &#946;<sub>N</sub>
+  limit and the burner central-cell &#946;<sub>c</sub> limit, each reaching zero barrier violations against a disturbance
+  that pushes an uncertified controller well past the limit, and extended to a 150,000-step verification and a dual-rate
+  software and hardware clamp whose hardware tier is a 0.055 &#956;s failsafe with no AI in its path (&#167;7). Third, an
+  extrapolation ledger that bounds how far the underlying models may be trusted, demonstrated as a nine-device
+  post-diction, together with a conformal-prediction coverage guarantee and an out-of-distribution score that route
+  authority to the certified floor (&#167;5, &#167;8). Fourth, the demonstration that the safety guarantee is
+  provenance-conditional, forward invariance holds 10 of 10 under lineage-gated calibration and 1 of 10 without, so that
+  the signed ledger is not only an audit record but a precondition for safety and the source of truth for disaster
+  recovery (&#167;8). And fifth, the surrounding runtime-assurance monitor, certified adversarial-robustness bound,
+  Goal-Structuring-Notation assurance case, hazard bow-tie, supply-chain-integrity provenance and a standing
+  independent-replication and red-team program, each specified against explicit, testable acceptance criteria (&#167;9).</p>
+
+<p>This record is one of the Kronos control-and-assurance series and is designed to be read with its companions. The
+  certified clamp reported here is the demonstrated core of the certified control-barrier safety filter; the
+  runtime-assurance arbiter is the reference-governor model-predictive controller bounded by the same clamp (<a href="https://doi.org/10.5281/zenodo.24546908"><i>Model-Predictive Burn Control Inside a Certified Safe Envelope</i></a>);
+  the authority state is bound to verification maturity in maturity-gated actuation authority; the abstention
+  policy that hands authority back to the deterministic floor comes from the calibrated-uncertainty layer (<a href="https://doi.org/10.5281/zenodo.24546914"><i>Calibrated Uncertainty, Conformal Prediction and Abstention</i></a>); and
+  the extrapolation ledger is the machine-readable envelope of the out-of-distribution gate (<a href="https://doi.org/10.5281/zenodo.24546916"><i>Out-of-Distribution Detection and Epistemic Gating</i></a>). Every
+  quantitative claim traces to a frozen anchor in the Kronos Physics De-Risking Register, cited inline by its
+  serial identifier (for example KX-L1-A13) so each number is auditable.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> The safe set, the barrier, and the closed-form clamp</h2>
+<p>We state the last-line-of-defense architecture as a control problem. Near a frozen design point the reduced plant is
+  control-affine with a bounded exogenous disturbance,
+  <span class="boxeq">&#7819; = f(x) + g(x)&#8201;u + d(t), &#160;&#160; y = Cx, &#160;&#160; &#8214;d(t)&#8214; &#8804; d&#772;,</span>
+  with actuator command u restricted to an authority box u<sub>min</sub> &#8804; u &#8804; u<sub>max</sub>. The admissible
+  operating window is the intersection of physics and engineering constraints; for the safety argument we single out the
+  binding limit as a scalar <strong>barrier</strong> h(x) = x<sub>max</sub> &#8722; s(x), with safe set
+  &#120069; = {x : h(x) &#8805; 0}, where s(x) is the safety-critical scalar (the normalised pressure &#946;<sub>N</sub>
+  on the breeder, the central-cell &#946;<sub>c</sub> on the burner) and x<sub>max</sub> its certified ceiling.</p>
+
+<p>The safety property we require is <strong>forward invariance</strong>: a trajectory that starts inside the safe set
+  never leaves it. A control barrier function turns the classical Nagumo boundary condition into a pointwise,
+  actuator-level inequality: there is an extended class-&#120581; function &#945; such that, for the scalar safety
+  channel relevant to the demonstrated backbone, the CBF condition is the single upper bound
+  <span class="boxeq">u &#8804; u&#772;(x) := [ &#945;(h(x)) &#8722; f<sub>s</sub>(x) &#8722; d ] / g<sub>s</sub>.</span>
+  The certified core takes the learned proposal u&#771; and returns the nearest admissible command satisfying it, which
+  is the minimally-invasive quadratic program of minimising &#189;&#8201;&#8214;u &#8722; u&#771;&#8214;<sup>2</sup>
+  subject to that inequality. Because the objective is strictly convex the minimiser is <em>unique</em>, and this
+  uniqueness is what makes a logged decision replay-deterministic. For the scalar channel the program has the closed form
+  <span class="boxeq">u* = med( u<sub>min</sub>, min(u&#771;, u&#772;(x)), u<sub>max</sub> ),</span>
+  the median, which is the projection onto the authority box. The clamp is a small, non-learned, closed-form component
+  that filters every command before it reaches the plant: it returns u&#771; unchanged when the barrier is slack and
+  throttles to u&#772; exactly when the barrier would otherwise be violated.</p>
+
+<p><strong>The discrete-time invariance lemma.</strong> Controllers run in discrete time on a fixed control tick. With a
+  linear class-&#120581; gain &#945;(h) = &#951;h and the explicit-Euler step used by the clamp kernel, the lemma states:
+  if h<sub>k</sub> &#8805; 0 and the clamp command satisfies u<sub>k</sub> &#8804; u&#772;(x<sub>k</sub>), and the required
+  throttling is within authority (u&#772;(x<sub>k</sub>) &#8805; u<sub>min</sub>), then
+  h<sub>k+1</sub> &#8805; (1 &#8722; &#951;&#916;t)&#8201;h<sub>k</sub> &#8805; 0; hence the safe set is forward-invariant
+  for all k. The proof is a one-line consequence of feasibility and &#951;&#916;t &#8804; 1. The lemma isolates the
+  <em>one</em> way the certificate can fail: authority exhaustion, u&#772;(x<sub>k</sub>) &lt; u<sub>min</sub>. The
+  demonstrated backbone reports the realised authority so this margin is explicit and auditable, not assumed; this is the
+  quantitative meaning of reserve to spare.</p>
+
+<figure class="full" aria-labelledby="clamp-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A transfer plot of the clamp output against the proposed command on the breeder authority box from 0.5 to 1.25. When the control barrier is slack the clamp returns the proposal unchanged along the identity line; when binding it holds the output flat at the control-barrier bound of 1.061, so the greedy proposal of 1.250 is throttled to 1.061, a correction of 0.189, and the floor at 0.5 is never reached.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="13">The closed-form clamp returns the proposal when slack and throttles when binding</text>
+        <text x="20" y="42" class="lbl">KX-L1-A13; median projection u* = med(u<tspan baseline-shift="sub" font-size="8">min</tspan>, min(u&#771;, u&#772;(x)), u<tspan baseline-shift="sub" font-size="8">max</tspan>) on the breeder authority box</text>
+
+        <!-- gridlines -->
+        <line x1="90" y1="133.3" x2="710" y2="133.3" class="gridline"/>
+        <line x1="90" y1="72.2"  x2="710" y2="72.2"  class="gridline"/>
+        <line x1="158.9" y1="60" x2="158.9" y2="280" class="gridline"/>
+        <line x1="503.3" y1="60" x2="503.3" y2="280" class="gridline"/>
+        <line x1="675.6" y1="60" x2="675.6" y2="280" class="gridline"/>
+
+        <!-- axes -->
+        <line x1="90" y1="60" x2="90" y2="280" class="ax"/>
+        <line x1="90" y1="280" x2="710" y2="280" class="ax"/>
+
+        <!-- throttle wedge: commands the clamp removes (between identity and the flat bound) -->
+        <polygon points="545.4,118.4 675.6,72.2 675.6,118.4" fill="#f1ecf6" stroke="#ddd2e6" stroke-width="1"/>
+        <text x="642" y="99" text-anchor="middle" class="val" font-size="8.5" fill="#9b2f6e">throttled</text>
+        <text x="642" y="110" text-anchor="middle" class="lbl" font-size="8" fill="#9b2f6e">&#916;u = 0.189</text>
+
+        <!-- pass-through reference: the raw proposal, clipped to the box -->
+        <polyline points="90,255.6 158.9,255.6 675.6,72.2 710,72.2" fill="none" stroke="#1e3a6a" stroke-opacity="0.32" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="632" y="66" text-anchor="end" class="lbl" font-size="8" fill="#1e3a6a">raw proposal (identity)</text>
+
+        <!-- floor u_min = 0.5, unused -->
+        <line x1="90" y1="255.6" x2="710" y2="255.6" stroke="#9aa6b6" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="96" y="251" class="lbl" font-size="8.5">floor u<tspan baseline-shift="sub" font-size="7">min</tspan> = 0.5 (never reached)</text>
+
+        <!-- control-barrier bound (tightest) -->
+        <line x1="90" y1="118.4" x2="710" y2="118.4" class="limline"/>
+        <text x="96" y="114" class="lbl" font-size="8.5" fill="#9b2f6e">CBF bound u&#772;(x) = 1.061 (tightest, step 70)</text>
+
+        <!-- binding clamp characteristic: identity to the bound, then flat -->
+        <polyline points="90,255.6 158.9,255.6 545.4,118.4 710,118.4" fill="none" stroke="#2f6b43" stroke-width="2.6"/>
+        <text x="300" y="200" text-anchor="middle" class="val" font-size="9" fill="#2f6b43" transform="rotate(-19.5 300 200)">slack: u* = u&#771;</text>
+        <text x="612" y="112" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">binding: u* = u&#772;</text>
+
+        <!-- greedy proposal (open) and the throttled output (plasma accent) -->
+        <circle cx="675.6" cy="72.2" r="3.2" fill="#ffffff" stroke="#1e3a6a" stroke-width="1.2"/>
+        <text x="670" y="68" text-anchor="end" class="lbl" font-size="8.5" fill="#1e3a6a">greedy u&#771; = 1.250</text>
+        <line x1="675.6" y1="76" x2="675.6" y2="114.5" stroke="var(--plasma)" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <path d="M671.6 110 L679.6 110 L675.6 117.6 Z" fill="var(--plasma)"/>
+        <circle cx="675.6" cy="118.4" r="5" fill="var(--plasma)"/>
+        <text x="684" y="130" class="val" font-size="9" fill="#9b2f6e">u* = 1.061</text>
+
+        <!-- tick labels -->
+        <g class="lbl" font-size="8.5" text-anchor="end">
+          <text x="84" y="75.4">1.25</text><text x="84" y="136.8">1.0</text><text x="84" y="259.1">0.5</text>
+        </g>
+        <g class="lbl" font-size="8.5" text-anchor="middle">
+          <text x="158.9" y="294">0.5</text><text x="503.3" y="294">1.0</text><text x="545.4" y="294" fill="#9b2f6e">1.06</text><text x="675.6" y="294">1.25</text>
+        </g>
+        <text x="400" y="316" text-anchor="middle" class="lbl" font-weight="700">proposed command u&#771; (greedy controller)</text>
+        <text x="28" y="170" class="lbl" transform="rotate(-90 28 170)" text-anchor="middle" font-weight="700">applied command u* (clamp output)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="clamp-cap"><b>Figure 1. The closed-form clamp: unchanged when slack, throttled when binding.</b> The
+    median projection u* = med(u<sub>min</sub>, min(u&#771;, u&#772;(x)), u<sub>max</sub>) on the breeder authority box
+    [u<sub>min</sub>, u<sub>max</sub>] = <b>[0.5, 1.25]</b>, drawn at the tightest binding state of the demonstrated run. Below
+    the state-dependent control-barrier bound u&#772;(x) the clamp returns the learned proposal unchanged, the identity line;
+    at or above it the output is held flat at u&#772;. At the pressure peak (step 70) the bound tightens to <b>1.061</b>, so the
+    greedy proposal u&#771; = <b>1.250</b> is throttled to <b>1.061</b>, a correction of <b>0.189</b>, while the floor
+    u<sub>min</sub> = <b>0.5</b> is never reached and the feasibility margin of the invariance lemma stays open. Values:
+    <code>KFE-085_breeder_clamp_trace.csv</code>, column <code>authority_u</code> (slack value 1.2500, minimum 1.0610 at step
+    70), with the stated authority box u<sub>min</sub> = 0.5, u<sub>max</sub> = 1.25.
+    <span class="chart-note">Alt text: a clamp transfer curve that follows the identity line up to the control-barrier bound of
+    1.061 then stays flat, with the greedy proposal of 1.25 marked dropping to a certified output of 1.061 and an unused floor
+    at 0.5.</span></figcaption>
+</figure>
+<h2 class="sec" id="s4"><span class="n">4</span> The dual-rate clamp, reachability, and the composite guarantee</h2>
+<p>The clamp is deliberately cheap to evaluate, and this is what lets it be enforced beneath the software stack rather
+  than inside it. The projection runs on a <strong>dual-rate</strong> envelope: a software tier that evaluates the full
+  state-dependent bound u&#772;(x) at about <strong>42 &#956;s</strong>, and a hardware look-up-table tier that enforces
+  a conservative pre-compiled inner bound at about <strong>0.055 &#956;s</strong>, with a sub-10 &#956;s edge between.
+  Safety enforcement never waits on the software: the hardware lookup is the floor, and the fastest protective loop is a
+  fixed-latency, non-learned table. Underneath even that sits a <strong>hardware failsafe</strong> with no AI in its
+  path, a sensor-tripped quench dump that fires directly when a protective threshold is crossed, armed by a fused
+  strain-and-magnetisation quench precursor that gives early warning ahead of the raw signal, so that the last barrier is
+  discharged by physics, not by any model. The three tiers are strictly ordered by verifiability: the more a tier is
+  trusted with the last word, the simpler and more certifiable it is made.</p>
+
+<p><strong>From per-step invariance to the whole horizon.</strong> The invariance lemma certifies each step; a stronger
+  property certifies the whole horizon, Reach(X<sub>0</sub>) &#8745; X<sub>unsafe</sub> = &#8709;, the statement that no
+  admissible initial condition can reach an unsafe state. We certify this offline by Hamilton&#8211;Jacobi reachability,
+  which bounds the effect of the worst admissible disturbance rather than the one realised in a given run, and we
+  discharge the companion obligation, that the learned controller never demands a command the clamp must correct, by
+  neural-network output verification of the Reluplex and &#945;,&#946;-CROWN family. The verified invariant is certified
+  offline and <em>monitored</em> online: the clamp remains the runtime guarantee, and reachability converts "we never saw
+  it fail" into "it provably cannot fail" at the standard a nuclear safety case requires. A complementary input-to-state
+  stability certificate, a learned-and-verified Lyapunov function, provides the soft-landing property above the hard
+  floor: where the clamp enforces invariance at every tick, stability is a decay the controller is shaped to achieve,
+  and neither certificate is contingent on the correctness of the learned policy.</p>
+
+<p><strong>Runtime-assurance arbitration.</strong> Around the certified core, a Simplex-style monitor manages control
+  authority. An authority variable &#963; selects the learned policy or the certified baseline, and a decision module
+  watches the predicted distance of the state to the safety boundary, switching to the certified baseline when the state
+  nears the boundary or a monitor check fails, with a hysteresis gap that prevents chattering. Two properties matter.
+  First, the clamp filters the command in <em>both</em> modes, so forward invariance holds independently of the authority
+  state; the switch trades performance for conservatism, never safety. Second, because the fallback is the certified
+  baseline, the worst case of a mistimed switch is a conservative action, never an unsafe one. Composing the layers,
+  diode, certified robustness, clamp, ledger and gate, gives the property the architecture exists to provide, stated as a
+  theorem: for the plant with the clamp, the arbitration, the ledger and the gate, the safe set is forward-invariant for
+  every learned proposal and every authority state provided authority is not exhausted; every applied command is uniquely
+  reproducible from its logged record; and any query outside the validated envelope throttles model authority to the
+  certified floor. No learned component can cause an unsafe action, and every action it takes is on the record.</p>
+
+<figure class="full" aria-labelledby="latency-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A horizontal bar chart on a logarithmic axis of enforcement latency by tier. The software clamp runs at 42 microseconds, a sub-10 microsecond deterministic edge at 8 microseconds, and the hardware look-up-table floor at 0.055 microseconds, so the hardware floor is about 760 times faster than the software tier; beneath all three sits a sensor-tripped quench dump with no AI in its path.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="13">Safety enforcement never waits on the software: the dual-rate latency ladder</text>
+        <text x="20" y="42" class="lbl">KX-L1-A13; enforcement latency by tier on a log scale, the hardware look-up-table is the floor</text>
+        <text x="430" y="60" text-anchor="middle" class="val" font-size="9.5">latency span 42 &#956;s to 0.055 &#956;s, a factor of &#8776; 760&#215;</text>
+
+        <!-- decade gridlines -->
+        <g class="gridline">
+          <line x1="150" y1="76" x2="150" y2="212"/><line x1="290" y1="76" x2="290" y2="212"/>
+          <line x1="430" y1="76" x2="430" y2="212"/><line x1="570" y1="76" x2="570" y2="212"/>
+          <line x1="710" y1="76" x2="710" y2="212"/>
+        </g>
+
+        <!-- axes -->
+        <line x1="150" y1="76" x2="150" y2="212" class="ax"/>
+        <line x1="150" y1="212" x2="710" y2="212" class="ax"/>
+
+        <!-- bars: length = log10(latency) position from the 0.01 us axis origin -->
+        <rect x="150" y="82"  width="507.3" height="28" fill="#1e3a6a"/>
+        <rect x="150" y="126" width="406.4" height="28" fill="#b8882e"/>
+        <rect x="150" y="170" width="103.7" height="28" fill="#2f6b43"/>
+
+        <!-- roles inside / after bars -->
+        <text x="158" y="100" class="lbl" font-size="9" fill="#ffffff">full state-dependent bound</text>
+        <text x="158" y="144" class="lbl" font-size="9" fill="#ffffff">deterministic edge</text>
+        <text x="335" y="188" class="lbl" font-size="9">pre-compiled inner bound</text>
+
+        <!-- value callouts -->
+        <text x="663" y="100" class="val" font-size="10" fill="#1e3a6a">42 &#956;s</text>
+        <text x="562" y="144" class="val" font-size="10" fill="#8a6a1e">8 &#956;s</text>
+        <text x="259" y="188" class="val" font-size="10" fill="#2f6b43">0.055 &#956;s</text>
+
+        <!-- plasma safety-floor flag on the hardware tier (single accent) -->
+        <path d="M249.7 160 L257.7 160 L253.7 168 Z" fill="var(--plasma)"/>
+        <text x="261" y="165" class="val" font-size="8.5" fill="#9b2f6e">safety floor</text>
+
+        <!-- row labels -->
+        <g class="lbl" font-size="9.5" text-anchor="end">
+          <text x="144" y="100">software clamp</text>
+          <text x="144" y="144">sub-10 &#956;s edge</text>
+          <text x="144" y="188">hardware LUT</text>
+        </g>
+
+        <!-- decade axis labels -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="150" y="226">0.01</text><text x="290" y="226">0.1</text><text x="430" y="226">1</text>
+          <text x="570" y="226">10</text><text x="710" y="226">100</text>
+          <text x="430" y="246" font-weight="700">enforcement latency per tier (&#956;s, log scale)</text>
+        </g>
+
+        <!-- hardware failsafe note -->
+        <rect x="150" y="258" width="560" height="26" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="160" y="275" class="lbl" font-size="9" textLength="592.0" lengthAdjust="spacingAndGlyphs">Beneath all three tiers: a sensor-tripped quench dump discharges the magnet by physics, with no AI in its path.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="latency-cap"><b>Figure 2. Safety enforcement never waits on the software.</b> Enforcement latency by
+    tier on a log scale. The software clamp evaluates the full state-dependent bound at <b>42 &#956;s</b>, a deterministic
+    edge sits at <b>8 &#956;s</b>, and the pre-compiled hardware look-up-table enforces the inner bound at <b>0.055 &#956;s</b>,
+    the safety floor. The hardware floor is about <b>760&#215;</b> faster than the software tier (42 / 0.055), so the fastest
+    protective loop is a fixed-latency, non-learned table; beneath all three a sensor-tripped quench dump discharges the magnet
+    by physics. Values: <code>KFE-085_latency_ladder.csv</code>, columns <code>tier</code>, <code>latency_us</code>,
+    <code>role</code>.
+    <span class="chart-note">Alt text: three horizontal bars on a log axis, a long navy software bar at 42 microseconds, a
+    gold edge bar at 8 microseconds, and a short green hardware bar at 0.055 microseconds marked as the safety floor.</span></figcaption>
+</figure>
+<h2 class="sec" id="s5"><span class="n">5</span> Signed-ledger provenance and the extrapolation ledger</h2>
+<p>Every decision is written to a signed, append-only, hash-chained ledger. At tick k the record is
+  r<sub>k</sub> = (x<sub>k</sub>, &#952;<sub>k</sub>, u*<sub>k</sub>, &#963;<sub>k</sub>, t<sub>k</sub>): the inputs, the
+  set of model versions in the loop, the applied command, the authority state and a timestamp. Records are chained by a
+  cryptographic hash and signed under the operator's key,
+  <span class="boxeq">b<sub>k</sub> = H(b<sub>k&#8722;1</sub> &#8214; r<sub>k</sub>), &#160;&#160; s<sub>k</sub> = Sign<sub>sk</sub>(b<sub>k</sub>).</span>
+  Under collision resistance of H, altering any past record changes its block and, by the chain, every later block,
+  invalidating the signature; and given a record the decision is uniquely recomputable from the quadratic program. The
+  first clause makes the operational record incorruptible; the second makes "the controller did the right thing" an
+  auditable fact rather than an assertion, because the logged inputs deterministically reproduce the logged decision.
+  Provenance extends upstream of runtime to automatically generated model cards and lineage, and further to the software
+  supply chain, where every deployed artifact carries a software bill of materials and is cryptographically signed and
+  verified before promotion, in the manner of farm-to-table integrity attestations.</p>
+
+<p>Two consequences of the chain are not bookkeeping. First, provenance is <strong>load-bearing for safety</strong>: the
+  CBF certificate is sound only if the barrier model and the sensitivity g<sub>s</sub> that enters u&#772;(x) were
+  calibrated on lineage-verified data; a calibration silently drawn from an ungated source can move the enforced bound
+  and break forward invariance. Second, the ledger is the <strong>source of truth for disaster recovery</strong>:
+  because each record carries the inputs, the model versions and the applied command, the plant state and the model set
+  reconstruct deterministically from the chain after any loss. In recovery-point and recovery-time terms the recovery
+  point is the last committed ledger entry, no accepted decision is ever lost, and the recovery time is a registry pull
+  of minutes for the model set. The safety-critical property is that this recovery is off the safety path: the certified
+  clamp and the hardware failsafe run on a deterministic, time-sensitive control fabric segregated from the
+  information-technology network, so control continues at fixed latency through an outage while the upper stack is rebuilt
+  from the chain.</p>
+
+<p><strong>The extrapolation ledger and epistemic gating.</strong> The remaining failure mode of a learned system is
+  silent extrapolation: acting confidently outside the range where it was validated. Each surrogate carries a validated
+  envelope, a box in regime coordinates p = (B<sub>0</sub>, I<sub>p</sub>, n, &#8230;); the reach factors
+  &#961;<sub>&#8467;</sub> = q<sub>&#8467;</sub> / p<sub>&#8467;</sub><sup>+</sup> measure how far a query extrapolates,
+  and the epistemic gate throttles model authority whenever a query leaves the box. Two quantitative devices sharpen the
+  test. A <strong>conformal</strong> wrapper calibrates a nonconformity score on held-out residuals to return, for
+  miscoverage level &#945;, a prediction set with a distribution-free finite-sample coverage guarantee at least
+  1 &#8722; &#945;, so the width of the set is an audited measure of confidence the monitor can act on rather than a
+  heuristic. Beyond the axis-aligned box, an <strong>out-of-distribution</strong> Mahalanobis score separates epistemic
+  from aleatoric uncertainty and routes the decision to the certified floor before an actuator moves. Trust inside the
+  envelope is quantified by a multi-device post-diction of the confinement surrogate, reported in &#167;8.</p>
+
+<h2 class="sec" id="s6"><span class="n">6</span> Computational methodology and verification</h2>
+<p>The certified backbone is produced by an in-house control-analysis kernel that implements the safety projection and
+  integrates the reduced barrier dynamics by explicit Euler over a 100-step perturbation sequence; it is deterministic
+  (fixed seed 20260726) and runs on a 28-core reduced-order node so that the fastest protective loops never contend with
+  the training fleet. The extrapolation ledger and the confinement post-diction are produced by the KRONOS Toolkit, which
+  evaluates the IPB98(y,2) confinement scaling and the toolkit pressure maps and carries the verification below. The
+  learned components that the assurance layers gate, flux and equilibrium neural operators and disruption and anomaly
+  detectors, are trained on a GPU high-performance-computing campaign that carries the de-risking analyses across the
+  breeder and both burner housings; no hardware model or vendor is named, and no economic quantity is computed anywhere
+  in the pipeline. The surrogates are validated against the reference physics codes run in the broader campaign:
+  gyrokinetic flux against CGYRO, free-boundary equilibrium against a Grad&#8211;Shafranov reconstruction of the EFIT
+  family, and neutron transport against OpenMC. The offline certificates are produced on the in-house formal-methods
+  toolchain: the reachable set by a Hamilton&#8211;Jacobi solver, the learned-controller output bounds by neural-network
+  verifiers of the Reluplex and &#945;,&#946;-CROWN family, and the conformal wrapper by split-conformal calibration on
+  held-out residuals. The runtime-assurance monitor, the signed ledger and the zero-trust boundary run on that toolchain
+  and the field-programmable-gate-array edge rig, for which the dual-rate clamp is specified as a software tier and a
+  compiled hardware look-up-table with the sensor-tripped quench dump beneath both.</p>
+
+<p><strong>Numerical formulation and convergence.</strong> The barrier dynamics are advanced by the explicit-Euler
+  update of the invariance lemma, and the safety projection is solved in closed form at each tick, so the per-step cost
+  is a handful of floating-point operations and the scheme has no iteration to converge. The integrator's order is
+  established independently by the method of manufactured solutions: a forcing that makes a known analytic solution exact
+  is integrated at a sequence of halved steps, and the observed order and the grid-convergence index are measured. The
+  scheme is first order as expected, with observed order p<sub>obs</sub> = <strong>1.00</strong> and a bounded
+  grid-convergence index, and the reported control results are taken at a step well inside the asymptotic range, so the
+  reported invariance is a property of the model and not of the discretisation. Every reported number traces to a frozen
+  anchor in the Kronos Physics De-Risking Register, the breeder clamp (KX-L1-A13), the burner clamp (KX-L1-A13-BU) and
+  the extrapolation ledger (KX-L1-A7), and the register carries the independent re-test that reproduced each anchor.</p>
+
+<figure class="full" aria-labelledby="mms-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A log-log plot of global error against time step from the method of manufactured solutions. Six points fall on a straight line of slope one, from an error of 0.08 at step 2.0 down to 0.0025 at the finest step 0.0625, so the observed order of accuracy is 1.00, confirming the explicit-Euler integrator is first order.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="13">First-order convergence verifies the integrator</text>
+        <text x="20" y="42" class="lbl">KX-L1-A13; method of manufactured solutions, global error against step &#916;t (log-log)</text>
+
+        <!-- gridlines -->
+        <g class="gridline">
+          <line x1="90" y1="60" x2="710" y2="60"/><line x1="90" y1="170" x2="710" y2="170"/><line x1="90" y1="280" x2="710" y2="280"/>
+          <line x1="296.7" y1="60" x2="296.7" y2="280"/><line x1="503.3" y1="60" x2="503.3" y2="280"/><line x1="710" y1="60" x2="710" y2="280"/>
+        </g>
+
+        <!-- axes -->
+        <line x1="90" y1="60" x2="90" y2="280" class="ax"/>
+        <line x1="90" y1="280" x2="710" y2="280" class="ax"/>
+
+        <!-- slope-1 reference triangle -->
+        <line x1="330" y1="255" x2="536.7" y2="255" stroke="#1e3a6a" stroke-width="1.2"/>
+        <line x1="536.7" y1="255" x2="536.7" y2="145" stroke="#1e3a6a" stroke-width="1.2"/>
+        <line x1="330" y1="255" x2="536.7" y2="145" stroke="#1e3a6a" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="433" y="268" text-anchor="middle" class="lbl" font-size="8">1 decade in &#916;t</text>
+        <text x="542" y="202" class="lbl" font-size="8">1 decade in error</text>
+        <text x="430" y="194" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a" transform="rotate(-28 430 194)">slope 1 (first order)</text>
+
+        <!-- data: global error vs dt, log-log -->
+        <polyline points="565.6,70.7 503.3,103.8 441.1,136.9 378.9,170.0 316.7,203.1 254.5,236.2" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <g fill="#1e3a6a">
+          <circle cx="565.6" cy="70.7" r="3.4"/><circle cx="503.3" cy="103.8" r="3.4"/><circle cx="441.1" cy="136.9" r="3.4"/>
+          <circle cx="378.9" cy="170.0" r="3.4"/><circle cx="316.7" cy="203.1" r="3.4"/>
+        </g>
+        <!-- coarsest callout -->
+        <text x="565.6" y="63" text-anchor="middle" class="lbl" font-size="8.5" fill="#1e3a6a">&#916;t = 2.0 &#8594; 0.08</text>
+        <!-- finest point, single plasma accent -->
+        <circle cx="254.5" cy="236.2" r="5.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="262" y="250" class="val" font-size="8.5" fill="#9b2f6e">&#916;t = 0.0625 (finest)</text>
+        <text x="262" y="263" class="lbl" font-size="8">error 2.5&#215;10<tspan baseline-shift="super" font-size="6">&#8722;3</tspan></text>
+
+        <!-- annotations -->
+        <rect x="100" y="64" width="252" height="22" rx="4" fill="var(--bg)" stroke="#c9d2e0"/>
+        <text x="106" y="79" class="lbl" font-size="9">global error = 0.04 &#215; &#916;t  (error &#8733; &#916;t)</text>
+        <rect x="100" y="90" width="252" height="22" rx="4" fill="var(--bg)" stroke="#bcd8c2"/>
+        <text x="106" y="105" class="val" font-size="9" fill="#2f6b43">observed order p<tspan baseline-shift="sub" font-size="7">obs</tspan> = 1.00 (first order)</text>
+
+        <!-- decade labels -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="84" y="63">10<tspan baseline-shift="super" font-size="7">&#8722;1</tspan></text>
+          <text x="84" y="173">10<tspan baseline-shift="super" font-size="7">&#8722;2</tspan></text>
+          <text x="84" y="283">10<tspan baseline-shift="super" font-size="7">&#8722;3</tspan></text>
+        </g>
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="90" y="294">10<tspan baseline-shift="super" font-size="7">&#8722;2</tspan></text>
+          <text x="296.7" y="294">10<tspan baseline-shift="super" font-size="7">&#8722;1</tspan></text>
+          <text x="503.3" y="294">10<tspan baseline-shift="super" font-size="7">0</tspan></text>
+          <text x="710" y="294">10<tspan baseline-shift="super" font-size="7">1</tspan></text>
+          <text x="400" y="316" font-weight="700">time step &#916;t (log scale)</text>
+        </g>
+        <text x="24" y="170" class="lbl" transform="rotate(-90 24 170)" text-anchor="middle" font-weight="700">global error (log scale)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="mms-cap"><b>Figure 3. First-order convergence of the barrier integrator.</b> Method-of-manufactured-solutions
+    verification: global error against time step &#916;t, log-log. Halving the step halves the error, the points lie on a line of
+    slope <b>1</b> (global error = 0.04 &#215; &#916;t), from <b>0.08</b> at &#916;t = 2.0 to <b>2.5&#215;10<sup>&#8722;3</sup></b>
+    at the finest &#916;t = 0.0625, for an observed order p<sub>obs</sub> = <b>1.00</b>. The control results are taken well inside
+    this asymptotic range, so the reported invariance is a property of the model, not of the discretisation. Values:
+    <code>KFE-085_mms_convergence.csv</code>, columns <code>dt</code>, <code>global_error</code>.
+    <span class="chart-note">Alt text: six points on a log-log plot falling on a straight line of slope one from 0.08 at step
+    2.0 to 0.0025 at step 0.0625, with a slope-one reference triangle and a note that the observed order is 1.00.</span></figcaption>
+</figure>
+<h2 class="sec" id="s7"><span class="n">7</span> The certified backbone on two distinct machines</h2>
+<p>The breeder is the compact negative-triangularity spherical tokamak Hyperion, at the frozen design point
+  I<sub>p</sub> = <strong>9.66 MA</strong>, Q = <strong>3.076</strong>, P<sub>fus</sub> = <strong>85.04 MW</strong>,
+  triangularity &#948; = <strong>&#8722;0.30</strong>, on-axis field B<sub>0</sub> = <strong>8 T</strong>, elongation
+  &#954; = <strong>2.0</strong>, major radius R<sub>0</sub> = <strong>1.20 m</strong>, aspect ratio A =
+  <strong>2.5</strong>, and a peak centrepost field of <strong>16.84 T</strong>; the confinement anchor is
+  &#946;<sub>N</sub> = <strong>1.532</strong>, stored energy <strong>16.06 MJ</strong>, &#964;<sub>E</sub> =
+  <strong>0.358 s</strong>. The safety channel is s(x) = &#946;<sub>N</sub> with ceiling 3.5, comfortably below the
+  no-wall limit. A disturbance sequence that an uncertified greedy controller (fixed u&#771; = u<sub>max</sub> = 1.25)
+  turns into an excursion peaking at &#946;<sub>N</sub> = <strong>4.200</strong>, crossing the barrier on <strong>50 of
+  100</strong> steps, is held by the certified clamp to <strong>0 of 100</strong> violations: the barrier margin stays
+  non-negative throughout, with minimum h = +0.000 reached exactly at the plateau, consistent with the invariance lemma
+  at the active constraint (Figures 1 and 2). The clamp achieves this using authority u &#8712; [1.061, 1.250], never
+  approaching the floor u<sub>min</sub> = 0.5, so by the lemma the feasibility margin never closes and the certificate is
+  not authority-limited on this sequence. Over the full verification the same projection catches <strong>3000 of
+  3000</strong> injected unsafe actions with <strong>0</strong> escapes across <strong>150,000</strong> steps: forward
+  invariance is a property of the projection, not of the length or particular realisation of the disturbance.</p>
+
+<figure aria-labelledby="fig1-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig1clamp"
+         aria-label="Normalised pressure against control step for the breeder. An uncertified greedy controller crosses the barrier at 3.5 on fifty of one hundred steps and peaks at 4.200, while the certified clamp rides 3.500 across the excursion with zero of one hundred violations.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Certified backbone on the breeder: the clamp holds the limit</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; normalised pressure &#946;<tspan baseline-shift="sub" font-size="8">N</tspan> against control step, barrier at 3.5</text>
+        <!-- axes: x step 0..99 -> 86..712 ; y 1.4..4.3 -> 286..70 -->
+        <line x1="86" y1="66" x2="86" y2="286" class="ax"/>
+        <line x1="86" y1="286" x2="712" y2="286" class="ax"/>
+        <text x="399" y="316" text-anchor="middle" class="lbl">control step</text>
+        <text x="34" y="176" text-anchor="middle" class="lbl" transform="rotate(-90 34 176)">normalised pressure &#946;<tspan baseline-shift="sub" font-size="8">N</tspan></text>
+        <!-- y ticks 1.5,2.5,3.5,4.0 ; map y=286-(v-1.4)*74.5 -->
+        <text x="80" y="294" text-anchor="end" class="lbl" font-size="8.5">1.4</text>
+        <text x="80" y="219" text-anchor="end" class="lbl" font-size="8.5">2.4</text>
+        <text x="80" y="145" text-anchor="end" class="lbl" font-size="8.5">3.4</text>
+        <text x="80" y="90" text-anchor="end" class="lbl" font-size="8.5">4.2</text>
+        <!-- x ticks 0,50,70,99 -> x=86+step*6.32 -->
+        <text x="86" y="300" text-anchor="middle" class="lbl" font-size="8.5">0</text>
+        <text x="402" y="300" text-anchor="middle" class="lbl" font-size="8.5">50</text>
+        <text x="712" y="300" text-anchor="middle" class="lbl" font-size="8.5">99</text>
+        <!-- unsafe band above barrier 3.5: y=286-(3.5-1.4)*74.5=129.6 -->
+        <rect x="86" y="70" width="626" height="60" class="bandpink"/>
+        <text x="700" y="84" text-anchor="end" class="lbl" font-size="8.5" fill="#9b2f6e">unsafe: &#946;<tspan baseline-shift="sub" font-size="7">N</tspan> &gt; 3.5</text>
+        <!-- barrier line at 3.5 -> y=129.6 -->
+        <line x1="86" y1="130" x2="712" y2="130" class="limline"/>
+        <text x="92" y="125" class="lbl" font-size="8.5" fill="#9b2f6e">barrier &#946;<tspan baseline-shift="sub" font-size="7">N</tspan> = 3.5</text>
+        <!-- uncertified: ramps to 50 (x=402,y=130), peak at 70 (x=528,y=90), down to 99 (x=712,y=122) -->
+        <path d="M86 269 L402 130 L528 90 L712 122" fill="none" stroke="#b8882e" stroke-width="2.2"/>
+        <circle cx="528" cy="90" r="4" fill="#b8882e"/>
+        <text x="528" y="82" text-anchor="middle" class="val" font-size="9" fill="#8a6a1e">peak 4.200</text>
+        <!-- clamped: tracks uncertified to step 50 then rides 3.5 -->
+        <path d="M86 269 L402 130 L712 130" fill="none" stroke="#2f7a44" stroke-width="2.6"/>
+        <!-- legend -->
+        <rect x="430" y="240" width="270" height="40" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <line x1="442" y1="254" x2="470" y2="254" stroke="#b8882e" stroke-width="2.2"/>
+        <text x="476" y="257" class="lbl" font-size="8.5">uncertified greedy &#183; 50/100 violations</text>
+        <line x1="442" y1="270" x2="470" y2="270" stroke="#2f7a44" stroke-width="2.6"/>
+        <text x="476" y="273" class="lbl" font-size="8.5">certified CBF clamp &#183; 0/100 violations</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig1-cap"><b>Figure 4. Certified backbone on the breeder.</b> (KX-L1-A13.) A disturbance drives the
+    uncertified greedy controller across the &#946;<sub>N</sub> &#8804; 3.5 barrier on <b>50/100</b> steps to a peak
+    &#946;<sub>N</sub> = <b>4.200</b>; the certified clamp holds the safe set with <b>0/100</b> violations, riding the
+    barrier at 3.500 across the excursion. Forward invariance is a property of the projection, confirmed to 0 escapes in
+    a 150,000-step verification.
+    <span class="chart-note">Alt text: a line chart of normalised pressure against control step; the uncertified curve
+    rises across a dashed barrier at 3.5 into a pink unsafe band and peaks at 4.200, while the certified clamp curve
+    tracks it up to the barrier and then rides 3.500 flat.</span></figcaption>
+</figure>
+
+<figure aria-labelledby="fig2-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 300" role="img" id="fig2auth"
+         aria-label="Barrier margin and clamp authority for the breeder run. The barrier margin stays at or above zero with minimum plus zero at the plateau, and the clamp command stays within 1.061 to 1.250, never reaching the floor at 0.5.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Authority to spare: the certificate is not authority-limited</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; clamp command authority u against the unused floor u<tspan baseline-shift="sub" font-size="8">min</tspan> = 0.5</text>
+        <!-- axes x step 0..99 -> 86..712 ; y 0.4..1.35 -> 256..70 -->
+        <line x1="86" y1="66" x2="86" y2="256" class="ax"/>
+        <line x1="86" y1="256" x2="712" y2="256" class="ax"/>
+        <text x="399" y="286" text-anchor="middle" class="lbl">control step</text>
+        <text x="40" y="161" text-anchor="middle" class="lbl" transform="rotate(-90 40 161)">clamp command u</text>
+        <!-- y ticks 0.5,1.0,1.25 -> y=256-(v-0.4)*195.8 -->
+        <text x="80" y="236" text-anchor="end" class="lbl" font-size="8.5">0.5</text>
+        <text x="80" y="139" text-anchor="end" class="lbl" font-size="8.5">1.0</text>
+        <text x="80" y="90" text-anchor="end" class="lbl" font-size="8.5">1.25</text>
+        <!-- floor line at 0.5 -> y=236.3 -->
+        <line x1="86" y1="236" x2="712" y2="236" class="ax" stroke-dasharray="4 3"/>
+        <text x="92" y="231" class="lbl" font-size="8.5">floor u<tspan baseline-shift="sub" font-size="7">min</tspan> = 0.5 (never reached)</text>
+        <!-- authority band 1.061..1.250 -> y(1.25)=90.1 ; y(1.061)=127.1 -->
+        <rect x="86" y="90" width="626" height="37" class="band"/>
+        <text x="700" y="104" text-anchor="end" class="lbl" font-size="8.5" fill="#2f6b43">authority used: 1.061 to 1.250</text>
+        <!-- u trace: 1.25 while slack (step 0..50, y=90), dips to 1.061 at peak step 70 (y=127), back toward 1.22 -->
+        <path d="M86 90 L402 90 L528 127 L712 94" fill="none" stroke="#1e3a6a" stroke-width="2.2"/>
+        <circle cx="528" cy="127" r="4" fill="#1e3a6a"/>
+        <text x="528" y="142" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">min u = 1.061</text>
+        <text x="300" y="84" class="lbl" font-size="8.5" fill="#1e3a6a">slack: clamp returns the greedy command (u = 1.25)</text>
+        <!-- margin inset note -->
+        <rect x="430" y="196" width="282" height="48" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="442" y="214" class="lbl" font-size="8.5">barrier margin h = 3.5 &#8722; &#946;<tspan baseline-shift="sub" font-size="7">N</tspan> stays &#8805; 0;</text>
+        <text x="442" y="230" class="val" font-size="9" fill="#2f6b43">minimum h = +0.000 at the plateau</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig2-cap"><b>Figure 5. Clamp authority and barrier margin.</b> (KX-L1-A13.) The command stays in
+    <b>[1.061, 1.250]</b> and never reaches the floor u<sub>min</sub> = 0.5; the feasibility margin of the invariance
+    lemma is open throughout, so the certificate is not authority-limited. The barrier margin h stays non-negative with
+    minimum <b>+0.000</b> at the plateau, the numerical signature of forward invariance at the active constraint.
+    <span class="chart-note">Alt text: the clamp command rides 1.25 while the barrier is slack, dips to a minimum of
+    1.061 at the pressure peak and recovers, staying inside a shaded authority band well above a dashed unused floor at
+    0.5.</span></figcaption>
+</figure>
+
+<p>The burner is a D&#8211;<sup>3</sup>He tandem mirror, the Aegis and MetroVolt housings, a physically distinct machine
+  with its own magnet: an end-plug field of <strong>26.49 T</strong> against the breeder's 16.84 T centrepost. Its frozen
+  design point is engineering gain Q<sub>E</sub> = <strong>1.318</strong>, fusion power <strong>4298.5 MW</strong>,
+  neutron fraction f<sub>n</sub> = <strong>5.44%</strong>, central-cell &#946;<sub>c</sub> = <strong>0.55</strong> at an
+  electron temperature of 89.72 keV. The safety channel is s(x) = &#946;<sub>c</sub> with ceiling 0.60; the toolkit
+  pressure map crosses the barrier at an ion temperature of about <strong>105.2 keV</strong>. Greedy heating drives
+  &#946;<sub>c</sub> to <strong>0.702</strong> and violates the barrier on <strong>95 of 100</strong> steps; the
+  certified clamp holds &#946;<sub>c</sub> &#8804; 0.60 with <strong>0 of 100</strong> violations, using command
+  authority u &#8712; [82.2, 107.4] keV without reaching the 70 keV floor (Figure 6). Because the engineering gain
+  <em>falls</em> with ion temperature above the design point, from 1.318 toward 0.885 at 120 keV, the pressure clamp also
+  keeps the machine on the high side of the gain ridge: the safety envelope and the performance envelope are aligned. The
+  two clamps share the same projection on two different plants and two different magnets, so the architecture is
+  machine-agnostic while the certificates are per-machine (Table 1). Hyperion remains a breeder with a neutron-source
+  fuel mission; the burner gain Q<sub>E</sub> is a fusion-engineering ratio, not a net-electricity claim.</p>
+
+<figure aria-labelledby="fig3-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig3burner"
+         aria-label="Central-cell beta and engineering gain against ion temperature for the burner. The beta map crosses the barrier 0.60 at about 105.2 keV; greedy heating reaches 0.702, while the clamp holds beta at or below 0.60. The engineering gain declines from 1.318 above the design point, so the beta clamp keeps the machine on the high side of the gain ridge.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Certified backbone on the burner: a second, distinct machine</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13-BU; central-cell &#946;<tspan baseline-shift="sub" font-size="8">c</tspan>(T<tspan baseline-shift="sub" font-size="8">i</tspan>) and engineering gain Q<tspan baseline-shift="sub" font-size="8">E</tspan>(T<tspan baseline-shift="sub" font-size="8">i</tspan>), barrier at 0.60</text>
+        <!-- axes x Ti 70..130 -> 86..712 ; left y beta 0.50..0.74 -> 276..70 -->
+        <line x1="86" y1="66" x2="86" y2="276" class="ax"/>
+        <line x1="86" y1="276" x2="712" y2="276" class="ax"/>
+        <line x1="712" y1="66" x2="712" y2="276" class="ax"/>
+        <text x="399" y="306" text-anchor="middle" class="lbl">ion temperature T<tspan baseline-shift="sub" font-size="8">i</tspan> (keV)</text>
+        <text x="34" y="171" text-anchor="middle" class="lbl" transform="rotate(-90 34 171)">central-cell &#946;<tspan baseline-shift="sub" font-size="8">c</tspan></text>
+        <text x="742" y="171" text-anchor="middle" class="lbl" transform="rotate(90 742 171)" fill="#8a6a1e">engineering gain Q<tspan baseline-shift="sub" font-size="8">E</tspan></text>
+        <!-- left y ticks 0.55,0.60,0.70 -> y=276-(v-0.50)*858.3 -->
+        <text x="80" y="233" text-anchor="end" class="lbl" font-size="8.5">0.55</text>
+        <text x="80" y="190" text-anchor="end" class="lbl" font-size="8.5">0.60</text>
+        <text x="80" y="104" text-anchor="end" class="lbl" font-size="8.5">0.70</text>
+        <!-- x ticks 70,90,105,128 -> x=86+(Ti-70)*10.43 -->
+        <text x="86" y="290" text-anchor="middle" class="lbl" font-size="8.5">70</text>
+        <text x="295" y="290" text-anchor="middle" class="lbl" font-size="8.5">90</text>
+        <text x="451" y="290" text-anchor="middle" class="lbl" font-size="8.5">105</text>
+        <text x="691" y="290" text-anchor="middle" class="lbl" font-size="8.5">128</text>
+        <!-- unsafe band beta>0.60: y above 190 -->
+        <rect x="86" y="70" width="626" height="120" class="bandpink"/>
+        <text x="700" y="84" text-anchor="end" class="lbl" font-size="8.5" fill="#9b2f6e">unsafe: &#946;<tspan baseline-shift="sub" font-size="7">c</tspan> &gt; 0.60</text>
+        <!-- barrier line 0.60 -> y=190.3 -->
+        <line x1="86" y1="190" x2="712" y2="190" class="limline"/>
+        <!-- beta_c curve: (70,0.527? use pinned pts) 90->0.55 y=233 ; 105->0.60 y=190 ; 128->0.702 y=103 -->
+        <path d="M86 248 Q230 240 295 233 Q400 214 451 190 Q560 150 691 103" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <circle cx="451" cy="190" r="4.5" fill="var(--plasma)"/>
+        <text x="451" y="208" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">crossing 105.2 keV</text>
+        <circle cx="691" cy="103" r="4" fill="#1e3a6a"/>
+        <text x="650" y="98" text-anchor="end" class="val" font-size="9" fill="#1e3a6a">greedy &#946;<tspan baseline-shift="sub" font-size="7">c</tspan> 0.702</text>
+        <circle cx="295" cy="233" r="3.6" fill="#1e3a6a"/>
+        <text x="300" y="248" class="lbl" font-size="8">design point (90 keV, 0.55)</text>
+        <!-- Q_E curve right axis: 1.318 at 90 -> declines ; map right y Q 0.6..1.45 -> use 276-(Q-0.6)*247 -->
+        <!-- 90->1.318 y=98 ; 120->0.885 y=205 ; 128->0.77 y=234 -->
+        <path d="M86 86 Q200 90 295 98 Q430 140 560 190 Q630 216 691 234" fill="none" stroke="#b8882e" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="150" y="80" class="lbl" font-size="8.5" fill="#8a6a1e">Q<tspan baseline-shift="sub" font-size="7">E</tspan> falls: 1.318 &#8594; 0.885 (120 keV)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig3-cap"><b>Figure 6. Certified backbone on the burner.</b> (KX-L1-A13-BU.) The toolkit
+    &#946;<sub>c</sub>(T<sub>i</sub>) map (navy) crosses the barrier &#946;<sub>c</sub> = 0.60 at T<sub>i</sub> about
+    <b>105.2 keV</b>; greedy heating reaches &#946;<sub>c</sub> = <b>0.702</b> while the clamp holds the limit with
+    <b>0/100</b> violations. The engineering gain Q<sub>E</sub>(T<sub>i</sub>) (gold, dashed, right axis) declines from
+    <b>1.318</b> at the design point, so the pressure clamp keeps the machine on the high side of the gain ridge: the
+    safety and performance envelopes are aligned.
+    <span class="chart-note">Alt text: central-cell beta rises with ion temperature across a dashed barrier at 0.60 into
+    a pink unsafe band, crossing at 105.2 keV and reaching 0.702, while the engineering-gain curve on the right axis
+    declines from 1.318 above the 90 keV design point.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> The certified backbone on two distinct machines (frozen anchors KX-L1-A13, KX-L1-A13-BU). "Uncertified"
+  is the greedy controller at maximum authority; "clamped" is the safety projection. The authority-used window and the
+  barrier-margin minimum show the certificate is not authority-limited on either sequence.</caption>
+<thead><tr><th>Quantity</th><th>Breeder (&#946;<sub>N</sub>, KX-L1-A13)</th><th>Burner (&#946;<sub>c</sub>, KX-L1-A13-BU)</th></tr></thead>
+<tbody>
+  <tr><td>Barrier ceiling x<sub>max</sub></td><td>&#946;<sub>N</sub> = 3.5</td><td>&#946;<sub>c</sub> = 0.60</td></tr>
+  <tr><td>Design-point anchor</td><td>&#946;<sub>N</sub> = 1.532 (Q = 3.076)</td><td>&#946;<sub>c</sub> = 0.55 (Q<sub>E</sub> = 1.318)</td></tr>
+  <tr><td>Uncertified peak</td><td>&#946;<sub>N</sub> = 4.200</td><td>&#946;<sub>c</sub> = 0.702</td></tr>
+  <tr><td>Uncertified violations</td><td>50/100</td><td>95/100</td></tr>
+  <tr><td><b>Clamped peak</b></td><td><b>&#946;<sub>N</sub> = 3.500</b></td><td><b>&#946;<sub>c</sub> = 0.600</b></td></tr>
+  <tr><td><b>Clamped violations</b></td><td><b>0/100</b></td><td><b>0/100</b></td></tr>
+  <tr><td>Large-N verification</td><td><b>3000/3000</b> caught, <b>0/150,000</b> escapes</td><td>(same projection)</td></tr>
+  <tr><td>Barrier-margin minimum</td><td>h = +0.000</td><td>h = +0.000</td></tr>
+  <tr><td>Authority used</td><td>u &#8712; [1.061, 1.250]</td><td>u &#8712; [82.2, 107.4] keV</td></tr>
+  <tr><td>Authority floor (unused)</td><td>u<sub>min</sub> = 0.5</td><td>u<sub>min</sub> = 70 keV</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="s8"><span class="n">8</span> The ledger, numerical verification, and load-bearing provenance</h2>
+<p>The extrapolation ledger (KX-L1-A7) bounds how far the underlying confinement model may be trusted. Across nine
+  representative device classes the experiment-to-prediction confinement ratio is <strong>1.19 &#177; 0.21</strong> with
+  range 0.93 to 1.46, against the IPB98(y,2) scaling's own &#177;15% RMSE fit scatter (Figure 7): the toolkit scaling
+  under-predicts by about 19 percent on average across nine illustrative device classes, which is conservative for the design point; the L-mode and spherical-tokamak-pilot classes sit outside the H-mode scaling's intended scope. The ledger then
+  states the reach of the breeder design point honestly: at &#964;<sub>E</sub> = 0.358 s and H<sub>98</sub> = 1.0 it
+  extrapolates <strong>1.48&#215;</strong> in B<sub>0</sub>, <strong>3.9&#215;</strong> in I<sub>p</sub> and
+  <strong>2.0&#215;</strong> in density beyond the ledger. These reach factors are exactly the coordinates the epistemic
+  gate watches; where a query exceeds them, model authority is throttled to the certified floor. Compact high-field
+  concepts and spherical-tokamak pilot plants occupy the same extrapolation regime; stating it as a machine-readable
+  ledger, rather than a narrative, is what lets the gate act on it in real time.</p>
+
+<figure aria-labelledby="fig4-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" id="fig4ledger"
+         aria-label="Left, the experiment-to-prediction confinement ratio for nine device classes, scattered from 0.93 to 1.46 around a mean of 1.19 within the plus or minus fifteen percent fit band. Right, the breeder reach beyond the ledger: 1.48 times in field, 3.9 times in current and 2.0 times in density.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The extrapolation ledger: order-consistent, and honest about reach</text>
+        <text x="20" y="44" class="lbl">KX-L1-A7; left, nine-device post-diction ratio; right, breeder reach beyond the validated ledger</text>
+        <!-- LEFT panel: ratio axis 0.8..1.5 -> x 70..430 ; y rows -->
+        <line x1="70" y1="70" x2="70" y2="276" class="ax"/>
+        <line x1="70" y1="276" x2="430" y2="276" class="ax"/>
+        <text x="250" y="304" text-anchor="middle" class="lbl">experiment / prediction ratio R<tspan baseline-shift="sub" font-size="8">d</tspan></text>
+        <!-- +/-15% band around 1.0 : 0.85..1.15 -> x=70+(v-0.8)*514.3 ; 0.85->95.7 ;1.15->249.9 -->
+        <rect x="96" y="70" width="154" height="206" class="band"/>
+        <text x="173" y="86" text-anchor="middle" class="lbl" font-size="8" fill="#2f6b43">IPB98(y,2) &#177;15%</text>
+        <!-- ratio ticks 0.9,1.0,1.19,1.46 -> x -->
+        <text x="121" y="290" text-anchor="middle" class="lbl" font-size="8">0.9</text>
+        <text x="173" y="290" text-anchor="middle" class="lbl" font-size="8">1.0</text>
+        <text x="268" y="290" text-anchor="middle" class="lbl" font-size="8">1.19</text>
+        <text x="407" y="290" text-anchor="middle" class="lbl" font-size="8">1.46</text>
+        <!-- mean line 1.19 -> x=70+0.39*514.3=270.6 -->
+        <line x1="270" y1="70" x2="270" y2="276" stroke="#1e3a6a" stroke-width="1.6"/>
+        <text x="276" y="80" class="val" font-size="8.5" fill="#1e3a6a">mean 1.19 &#177; 0.21</text>
+        <!-- nine points: ratios 0.93,0.94,0.99,1.10,1.14,1.30,1.40,1.45,1.46 -> x=70+(r-0.8)*514.3 ; y spread 96..256 -->
+        <g fill="#b8882e" stroke="#1e3a6a" stroke-width="0.8">
+          <circle cx="137" cy="100" r="4.5"/><circle cx="142" cy="120" r="4.5"/><circle cx="168" cy="140" r="4.5"/>
+          <circle cx="224" cy="160" r="4.5"/><circle cx="245" cy="180" r="4.5"/><circle cx="327" cy="200" r="4.5"/>
+          <circle cx="378" cy="220" r="4.5"/><circle cx="404" cy="240" r="4.5"/><circle cx="409" cy="256" r="4.5"/>
+        </g>
+        <!-- RIGHT panel: reach bars -->
+        <text x="470" y="92" class="lbl" font-weight="700" fill="var(--muted)">REACH BEYOND THE LEDGER</text>
+        <line x1="560" y1="108" x2="560" y2="266" class="ax"/>
+        <!-- bars from x=560, scale: value*28 px ; B0 1.48->41 ; Ip 3.9->109 ; n 2.0->56 -->
+        <rect x="560" y="116" width="41" height="26" fill="#1e3a6a"/>
+        <text x="556" y="133" text-anchor="end" class="lbl" font-size="9">B<tspan baseline-shift="sub" font-size="7">0</tspan></text>
+        <text x="609" y="133" class="val" font-size="9" fill="#1e3a6a">1.48&#215;</text>
+        <rect x="560" y="160" width="109" height="26" fill="#b8882e"/>
+        <text x="556" y="177" text-anchor="end" class="lbl" font-size="9">I<tspan baseline-shift="sub" font-size="7">p</tspan></text>
+        <text x="677" y="177" class="val" font-size="9" fill="#8a6a1e">3.9&#215;</text>
+        <rect x="560" y="204" width="56" height="26" fill="#1e3a6a"/>
+        <text x="556" y="221" text-anchor="end" class="lbl" font-size="9">n</text>
+        <text x="624" y="221" class="val" font-size="9" fill="#1e3a6a">2.0&#215;</text>
+        <text x="470" y="252" class="lbl" font-size="8">the coordinates the epistemic</text>
+        <text x="470" y="264" class="lbl" font-size="8">gate watches in real time</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig4-cap"><b>Figure 7. The extrapolation ledger.</b> (KX-L1-A7.) <b>Left:</b> the experiment-to-prediction
+    confinement ratio across nine representative device classes is <b>1.19 &#177; 0.21</b> (range 0.93 to 1.46), against
+    the IPB98(y,2) &#177;15% RMSE band: a mean under-prediction of about 19 percent across nine illustrative device classes. <b>Right:</b> the
+    breeder design point reaches <b>1.48&#215;</b> in field, <b>3.9&#215;</b> in current and <b>2.0&#215;</b> in density
+    beyond the validated ledger, the coordinates the epistemic gate monitors.
+    <span class="chart-note">Alt text: a scatter of nine confinement ratios between 0.93 and 1.46 around a mean line at
+    1.19 within a shaded fifteen percent band, beside three reach bars of 1.48, 3.9 and 2.0 times for field, current and
+    density.</span></figcaption>
+</figure>
+
+<p><strong>Numerical verification.</strong> The clamp integrator's order is established by the method of manufactured
+  solutions. Halving the step from 2 to 0.0625 drives the global error down at the first-order rate expected of explicit
+  Euler, with observed order p<sub>obs</sub> = <strong>1.00</strong> and a bounded grid-convergence index at the finest
+  levels. The control results of Table 1 are taken at a step well inside this asymptotic range, so the reported
+  invariance is a property of the model and not of the discretisation.</p>
+
+<p><strong>Provenance is load-bearing for safety.</strong> The most consequential result of this record is not a
+  performance number but a conditional one. The CBF certificate is sound only if the barrier model and the sensitivity
+  that enters the enforced bound were calibrated on lineage-verified data. We test this directly: forward invariance
+  holds on <strong>10 of 10</strong> lineage-gated calibrations and on only <strong>1 of 10</strong> without the gate
+  (Figure 8). A calibration silently drawn from an ungated source can move the enforced bound and break invariance, so
+  the signed ledger is a precondition for the guarantee, not an after-the-fact audit. Lineage is load-bearing for safety,
+  not paperwork.</p>
+
+<figure aria-labelledby="fig5-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 250" role="img" id="fig5prov"
+         aria-label="Forward invariance held under two calibration regimes. With lineage-gated calibration it holds on ten of ten trials; without the gate it holds on only one of ten.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Provenance is load-bearing: lineage decides whether the clamp holds</text>
+        <text x="20" y="44" class="lbl">KX-L1-A13; trials on which forward invariance held, by calibration provenance</text>
+        <!-- two horizontal bars out of 10 ; scale 10 trials -> 500px from x=210 -->
+        <line x1="210" y1="70" x2="210" y2="210" class="ax"/>
+        <!-- gated 10/10 -->
+        <text x="200" y="110" text-anchor="end" class="val" font-size="10" fill="#2f6b43">lineage-gated</text>
+        <rect x="210" y="92" width="500" height="34" rx="4" fill="#eef3ec" stroke="#bcd8c2"/>
+        <rect x="210" y="92" width="500" height="34" rx="4" fill="#2f7a44" fill-opacity="0.85"/>
+        <text x="460" y="114" text-anchor="middle" class="val" font-size="12" fill="#fff">invariance held 10 / 10</text>
+        <!-- ungated 1/10 -->
+        <text x="200" y="176" text-anchor="end" class="val" font-size="10" fill="#9b2f6e">ungated</text>
+        <rect x="210" y="158" width="500" height="34" rx="4" fill="#fdeef7" stroke="#f3c9df"/>
+        <rect x="210" y="158" width="50" height="34" rx="4" fill="var(--plasma)"/>
+        <text x="270" y="180" class="val" font-size="12" fill="#9b2f6e">held 1 / 10</text>
+        <text x="470" y="180" text-anchor="middle" class="lbl" font-size="9" fill="#9b2f6e">ungated calibration can move the enforced bound and break invariance</text>
+        <!-- scale ticks -->
+        <text x="210" y="228" text-anchor="middle" class="lbl" font-size="8">0</text>
+        <text x="460" y="228" text-anchor="middle" class="lbl" font-size="8">5</text>
+        <text x="710" y="228" text-anchor="middle" class="lbl" font-size="8">10 trials</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="fig5-cap"><b>Figure 8. Provenance-conditional safety.</b> (KX-L1-A13.) Forward invariance held on
+    <b>10/10</b> lineage-gated calibrations and on only <b>1/10</b> without the gate. The signed ledger is a precondition
+    for the guarantee: a calibration drawn from an ungated source can move the enforced bound and break invariance. This
+    is the quantitative statement that lineage is load-bearing for safety, not paperwork.
+    <span class="chart-note">Alt text: two horizontal bars on a scale of ten trials; the lineage-gated bar is full at ten
+    of ten in green, the ungated bar reaches only one of ten in pink.</span></figcaption>
+</figure>
+
+<h2 class="sec" id="s9"><span class="n">9</span> The assurance layers, the literature, and conclusion</h2>
+<p>Around the demonstrated backbone the runtime-assurance monitor, signed ledger, zero-trust boundary and provenance
+  records are specified against explicit, testable acceptance criteria (Table 2). The argument a regulator reads is
+  rendered in Goal-Structuring Notation: the top claim "the AI-controlled plant is safe" decomposes through one strategy,
+  argue over independent layers of protection, into four evidence-discharged sub-claims, the demonstrated clamp (3000 of
+  3000 caught, 0 escapes), the hardware quench dump with no AI in its path, the conformal and out-of-distribution gate,
+  and the signed, hash-chained ledger, and is cross-checked as a hazard bow-tie in which every initiating threat meets an
+  independent prevention barrier before the top event and every consequence an independent mitigation barrier, so that no
+  single failure crosses the whole tie. Two governance-tier layers close the argument: a continuity contract that
+  recovers state deterministically from the last committed ledger entry while the deterministic edge holds the clamp and
+  failsafe at fixed latency, so recovery never touches the safety path; and a standing independent-replication and
+  red-team program that reproduces the deposited methodology and adversarially probes the models and the safety case,
+  feeding findings back through the signed ledger.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Filter layers (e.g. ledger, clamp, red-team)&#8230;" aria-label="Filter the assurance layers">
+  <select id="fVerdict" aria-label="Filter by status">
+    <option value="">All statuses</option>
+    <option value="reproduced">Demonstrated</option>
+    <option value="derived">Specified criterion</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> The last-line-of-defense stack: the demonstrated backbone and the surrounding assurance layers, each
+  with its demonstrated result or acceptance criterion. Click a header to sort; serials reference the Kronos Physics
+  De-Risking Register.</caption>
+<thead><tr>
+  <th data-sort="layer">Layer <span class="ar">&#8597;</span></th>
+  <th data-sort="serial">Serial <span class="ar">&#8597;</span></th>
+  <th data-sort="fn">Function <span class="ar">&#8597;</span></th>
+  <th data-sort="res">Result / acceptance criterion <span class="ar">&#8597;</span></th>
+  <th data-sort="status">Status <span class="ar">&#8597;</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-layer="certified CBF clamp" data-serial="KX-L1-A13" data-fn="forward-invariant safe set" data-res="0/100" data-status="demonstrated">
+    <td class="ttl">Certified CBF clamp</td><td class="serial">KX-L1-A13/-BU</td><td>Forward-invariant safe set</td><td class="code">0/100 vs 50/100 and 95/100</td><td><span class="vpill" data-v="reproduced">Demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-layer="extrapolation ledger" data-serial="KX-L1-A7" data-fn="bound out-of-range trust" data-res="1.19" data-status="demonstrated">
+    <td class="ttl">Extrapolation ledger</td><td class="serial">KX-L1-A7</td><td>Bound out-of-range trust</td><td class="code">R<sub>d</sub> = 1.19 &#177; 0.21 post-diction</td><td><span class="vpill" data-v="reproduced">Demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-layer="dual-rate clamp" data-serial="KX-L1-A13" data-fn="enforcement beneath software" data-res="0.055" data-status="demonstrated">
+    <td class="ttl">Dual-rate clamp + hardware failsafe</td><td class="serial">KX-L1-A13</td><td>Enforcement beneath the software</td><td class="code">42 &#956;s software, 0.055 &#956;s hardware floor</td><td><span class="vpill" data-v="reproduced">Demonstrated</span></td></tr>
+  <tr data-verdict="reproduced" data-layer="provenance-conditional" data-serial="KX-L1-A13" data-fn="lineage load-bearing for safety" data-res="10/10" data-status="demonstrated">
+    <td class="ttl">Provenance-conditional invariance</td><td class="serial">KX-L1-A13</td><td>Lineage load-bearing for safety</td><td class="code">invariance 10/10 gated vs 1/10 ungated</td><td><span class="vpill" data-v="reproduced">Demonstrated</span></td></tr>
+  <tr data-verdict="derived" data-layer="runtime-assurance monitor" data-serial="SH-069" data-fn="Simplex authority switching" data-res="replay" data-status="criterion">
+    <td class="ttl">Runtime-assurance monitor</td><td class="serial">SH-069</td><td>Simplex authority switching</td><td class="code">every decision justified, replay-auditable</td><td><span class="vpill" data-v="derived">Specified criterion</span></td></tr>
+  <tr data-verdict="derived" data-layer="zero-trust monitor" data-serial="SH-078" data-fn="block boundary violations" data-res="blocked" data-status="criterion">
+    <td class="ttl">Zero-trust monitor</td><td class="serial">SH-078</td><td>Block boundary violations</td><td class="code">seeded violations blocked in simulation</td><td><span class="vpill" data-v="derived">Specified criterion</span></td></tr>
+  <tr data-verdict="derived" data-layer="provenance model cards" data-serial="SH-077" data-fn="lineage on every model" data-res="lineage" data-status="criterion">
+    <td class="ttl">Provenance / model cards</td><td class="serial">SH-077</td><td>Lineage on every model</td><td class="code">lineage audit passes end to end</td><td><span class="vpill" data-v="derived">Specified criterion</span></td></tr>
+  <tr data-verdict="derived" data-layer="supply-chain integrity" data-serial="SH-077" data-fn="SBOM and signed artifacts" data-res="signature" data-status="criterion">
+    <td class="ttl">Supply-chain integrity</td><td class="serial">SH-077</td><td>SBOM + signed artifacts</td><td class="code">verified signature before promotion</td><td><span class="vpill" data-v="derived">Specified criterion</span></td></tr>
+  <tr data-verdict="derived" data-layer="digital logbook" data-serial="SH-063" data-fn="hash-chained action record" data-res="hash" data-status="criterion">
+    <td class="ttl">Digital logbook</td><td class="serial">SH-063</td><td>Hash-chained action record</td><td class="code">every action captured, hash-chained</td><td><span class="vpill" data-v="derived">Specified criterion</span></td></tr>
+  <tr data-verdict="derived" data-layer="disaster recovery continuity" data-serial="L7" data-fn="rebuild from signed ledger" data-res="RPO" data-status="criterion">
+    <td class="ttl">Disaster recovery / continuity</td><td class="serial">L7</td><td>Rebuild from signed ledger</td><td class="code">RPO = last entry, RTO minutes; edge holds</td><td><span class="vpill" data-v="derived">Specified criterion</span></td></tr>
+  <tr data-verdict="derived" data-layer="independent replication red-team" data-serial="governance" data-fn="external audit of case" data-res="red-team" data-status="criterion">
+    <td class="ttl">Independent replication / red-team</td><td class="serial">governance</td><td>External audit of the case</td><td class="code">standing program, findings fed back</td><td><span class="vpill" data-v="derived">Specified criterion</span></td></tr>
+</tbody></table></div>
+
+<p><strong>Against the literature.</strong> The certified clamp is a control-barrier safety filter, and its guarantee
+  should be read against that literature. Where such filters are usually demonstrated on robotic or automotive plants,
+  the contribution here is a filter bound to a specific frozen fusion design point and reported with measured invariance
+  on the two machines to be built; the headline is not that a barrier can be enforced but that on the actual
+  &#946;<sub>N</sub> and &#946;<sub>c</sub> limits, against disturbances that push an uncertified controller to 4.200 and
+  0.702, the projection holds 0 of 100 with authority to spare, and because the clamp filters in both authority modes
+  forward invariance is decoupled from the correctness of the switch. Learned tokamak control has advanced quickly, and
+  the value of the last-line-of-defense architecture is precisely that it lets those advances be deployed without betting
+  safety on them: the learned controller may be any of these systems, and the clamp only ever sees its proposed command
+  and returns the nearest safe one. The extrapolation ledger addresses the failure mode learned systems add over
+  classical ones, confident action out of distribution, by making the validated envelope a monitored object rather than
+  an implicit assumption.</p>
+
+<p><strong>Limitations.</strong> The certified backbone is demonstrated on a design-point-anchored one-dimensional
+  reduced model of each safety channel; the barrier dynamics are surrogates that close the loop the static tools leave
+  open, and the disturbance is a seeded perturbation rather than a validated plant excursion. The one open engineering
+  item is to integrate the full runtime-assurance monitor and signed ledger on a hardware-in-the-loop bench and
+  re-establish the same acceptance criteria there; that integration composes the demonstrated clamp and ledger unchanged,
+  it does not revise them.</p>
+
+<p><strong>Conclusion.</strong> We have formalised and demonstrated the Kronos last-line-of-defense architecture: a
+  certified control-barrier safety projection at the base of an autonomous fusion controller, wrapped in Simplex-style
+  runtime assurance, signed hash-chained provenance, a zero-trust boundary and a machine-readable extrapolation ledger.
+  The certified core is a closed-form scalar clamp with a proven discrete-time invariance lemma, and it is demonstrated on
+  two distinct machines: 0 of 100 barrier violations against a disturbance that drives an uncertified controller to
+  &#946;<sub>N</sub> = 4.200 on 50 of 100 steps on the breeder, and to &#946;<sub>c</sub> = 0.702 on 95 of 100 steps on
+  the burner, each with actuator authority to spare. The extrapolation ledger bounds trust, the runtime monitor
+  arbitrates authority with a conservative fallback, and the signed ledger makes every decision auditable on replay. No
+  learned component can cause an unsafe action, and every action the controller takes is on the record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">&#8596;</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html">Hyperion as a Strategic-Materials Platform</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a><span class="d">Pillar · Breeder (Hyperion) · BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-082-a-real-time-control-suite-for-a-compact-negative-triang/a-real-time-control-suite-for-a-compact-negative-triangularity.html">A Real-Time Control Suite for a Compact Negative-Triangularity Spherical-Tokam…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546910" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-087-cross-machine-transfer-learning-for-a-compact-spherical/cross-machine-transfer-learning-for-a-compact-spherical-tokamak.html">Cross-Machine Transfer Learning for a Compact Spherical-Tokamak Breeder</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546917" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-089-causal-intervention-models-for-regulator-facing-plasma-/causal-intervention-models-for-regulator-facing-plasma-control.html">Causal Intervention Models for Regulator-Facing Plasma Control</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546921" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-095-global-sensitivity-and-uncertainty-quantification-acros/global-sensitivity-and-uncertainty-quantification-across-the.html">Global Sensitivity and Uncertainty Quantification across the Breeder and Burne…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546932" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, runtime assurance with signed-ledger provenance, at the centre, linking to the de-risking register, the certified control-barrier safety filter, the maturity-gated authority layer, the model-predictive burn controller, the calibrated-uncertainty layer and the out-of-distribution extrapolation ledger.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f1ecf6" stroke="#ddd2e6"/><text x="180" y="14" class="lbl">clamp</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="40" y="76" class="lbl">MPC</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="322" y="76" class="lbl">OOD ledger</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">uncertainty</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8" fill="var(--kfe-gold)">last line</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>Supports the real-time-control and assurance gates:</b> this record establishes the certified
+  control-barrier clamp with a proven invariance lemma, the dual-rate software and hardware enforcement with a no-AI
+  quench-dump failsafe, the signed hash-chained decision ledger and its provenance-conditional soundness, and the
+  machine-readable extrapolation ledger with conformal and out-of-distribution gating. Its anchor serials resolve in the
+  register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the certified clamp whose demonstrated core this is appears in <a href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><i>A Certified Control-Barrier Safety Filter</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546899" title="DOI">DOI</a>; the reference-governor MPC
+  it bounds is <a href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><i>Model-Predictive Burn Control Inside a Certified Safe Envelope</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546908" title="DOI">DOI</a>; the authority-to-maturity binding is <a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html"><i>Maturity-Gated Actuation Authority</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a>; the abstention policy is the calibrated-uncertainty
+  layer; the extrapolation ledger is developed in full in the out-of-distribution gate (<a href="../KFE-086-out-of-distribution-detection-and-epistemic-gating-for-/out-of-distribution-detection-and-epistemic-gating-for.html"><i>Out-of-Distribution Detection and Epistemic Gating</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546916" title="DOI">DOI</a>); and a learned
+  estimator that proposes beneath this clamp is the neural equilibrium reconstruction.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A13 · breeder clamp (invariance, authority, 150,000-step)</span>
+  <span class="gatechip">KX-L1-A13-BU · burner clamp (distinct magnet)</span>
+  <span class="gatechip">KX-L1-A7 · extrapolation ledger (post-diction, reach)</span>
+  <span class="gatechip">SH-069 / SH-078 · runtime-assurance and zero-trust monitors</span>
+  <span class="gatechip">SH-077 · provenance, model cards, supply-chain integrity</span>
+  <span class="gatechip">SH-063 · hash-chained digital logbook</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">&#9103;</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes. The
+    certified backbone is produced by an in-house control-analysis kernel that implements the closed-form safety
+    projection and integrates the reduced barrier dynamics by explicit Euler; the extrapolation ledger and the confinement
+    post-diction are produced by the KRONOS Toolkit, which evaluates the IPB98(y,2) scaling and carries the
+    method-of-manufactured-solutions and grid-convergence-index verification. The offline certificates come from the
+    in-house formal-methods toolchain: the reachable set from a Hamilton&#8211;Jacobi solver, the learned-controller
+    output bounds from neural-network verifiers of the Reluplex and &#945;,&#946;-CROWN family, and the coverage guarantee
+    from split-conformal calibration. The learned components the layers wrap are validated against the reference physics
+    codes (CGYRO for gyrokinetic flux, an EFIT-family Grad&#8211;Shafranov reconstruction for equilibrium, OpenMC for
+    neutron transport) run on a GPU high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">control-analysis clamp kernel</span>
+    <span class="codechip">Hamilton&#8211;Jacobi reachability</span>
+    <span class="codechip">neural-network output verifier</span>
+    <span class="codechip">split-conformal calibration</span>
+    <span class="codechip">signed hash-chained ledger</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546915">&#9113; Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml &#8599;</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">&#9089;</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546915">10.5281/zenodo.24546915</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle is
+    <code>KFE-085_package/</code>: the frozen public anchors, the breeder and burner clamp traces, the extrapolation
+    post-diction and reach, the provenance-conditional and latency ladders and the assurance-layer table as data, the
+    figure scripts, a reproduce notebook, and full provenance, manifest and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen control-and-assurance anchors, each carrying its
+    serial, verified against the public canon freeze before publication. Codes: an in-house control-analysis kernel for
+    the closed-form clamp and explicit-Euler barrier dynamics (0/100 vs 50/100 and 95/100, 3000/3000 caught, 0 escapes in
+    150,000 steps; KX-L1-A13, KX-L1-A13-BU); the KRONOS Toolkit for the IPB98(y,2) post-diction and reach (R<sub>d</sub>
+    = 1.19 &#177; 0.21; KX-L1-A7); a Hamilton&#8211;Jacobi solver, neural-network verifiers and split-conformal
+    calibration for the offline certificates; and a signed, append-only hash chain for the decision ledger (SH-063). The
+    integrator order is verified by the method of manufactured solutions (p<sub>obs</sub> = 1.00). Reproducibility is
+    enforced by a fixed seed (20260726) and deterministic re-execution. The learned components the layers wrap are
+    trained on a GPU high-performance-computing campaign, with no hardware model or vendor named and no economic quantity
+    anywhere in the campaign. Full provenance, the v1 to v2 changelog and the reproduction steps are in
+    <code>KFE-085_package/KFE-085_PROVENANCE.md</code> and <code>KFE-085_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The authors declare no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford conceived and directed the research and performed the mathematical and computational work and software, and designed, built, and maintained the computational environment and research infrastructure used throughout. G. L. Kulcinski contributed fusion-technology, materials, and program expertise.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546915">10.5281/zenodo.24546915</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">&#10077;</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_78_2026,
+  author    = {Ford, P. I. and Kulcinski, G. L.},
+  title     = {{Runtime Assurance with Signed-Ledger Provenance for Autonomous
+               Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of
+               Defense Beneath the AI}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546915},
+  url       = {https://doi.org/10.5281/zenodo.24546915},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+AU  - Kulcinski, G. L.
+TI  - Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion
+      Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath
+      the AI
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546915
+UR  - https://doi.org/10.5281/zenodo.24546915
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion
+  Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+  - family-names: "Kulcinski"
+    given-names: "G. L."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0001-5635-4906"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546915"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">&#167;</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>P. I. Ford. <i>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Maturity-Gated Actuation Authority: Binding PCMM Verification Credibility to Runtime Control Authority in an Autonomous Fusion Control Stack.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546902">10.5281/zenodo.24546902</a>.</li>
+  <li>P. I. Ford. <i>Model-Predictive Burn Control Inside a Certified Safe Envelope: A Reference-Governor MPC Bounded by a Control-Barrier-Function Safety Clamp.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546908">10.5281/zenodo.24546908</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout: A Virtual-Sensor Mesh for Radiation-Degraded Diagnostics in a Compact Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546903">10.5281/zenodo.24546903</a>.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle and P. Tabuada. Control barrier function based quadratic programs for safety critical systems. <i>IEEE Trans. Autom. Control</i> <b>62</b>(8) 3861 (2017). DOI <a href="https://doi.org/10.1109/TAC.2016.2638961">10.1109/TAC.2016.2638961</a>.</li>
+  <li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath and P. Tabuada. Control barrier functions: theory and applications. <i>18th European Control Conference (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>F. Blanchini. Set invariance in control. <i>Automatica</i> <b>35</b>(11) 1747 (1999). DOI <a href="https://doi.org/10.1016/S0005-1098(99)00113-2">10.1016/S0005-1098(99)00113-2</a>.</li>
+  <li>L. Sha. Using simplicity to control complexity. <i>IEEE Software</i> <b>18</b>(4) 20 (2001). DOI <a href="https://doi.org/10.1109/52.936213">10.1109/52.936213</a>.</li>
+  <li>K. L. Hobbs, M. L. Mote, M. C. L. Abate, S. D. Coogan and E. M. Feron. Runtime assurance for safety-critical systems. <i>IEEE Control Syst.</i> <b>43</b>(2) 28 (2023). DOI <a href="https://doi.org/10.1109/MCS.2023.3234380">10.1109/MCS.2023.3234380</a>.</li>
+  <li>S. Bansal, M. Chen, S. Herbert and C. J. Tomlin. Hamilton&#8211;Jacobi reachability: a brief overview and recent advances. <i>IEEE 56th Conf. on Decision and Control (CDC)</i> 2242 (2017). DOI <a href="https://doi.org/10.1109/CDC.2017.8263977">10.1109/CDC.2017.8263977</a>.</li>
+  <li>I. M. Mitchell, A. M. Bayen and C. J. Tomlin. A time-dependent Hamilton&#8211;Jacobi formulation of reachable sets. <i>IEEE Trans. Autom. Control</i> <b>50</b>(7) 947 (2005). DOI <a href="https://doi.org/10.1109/TAC.2005.851439">10.1109/TAC.2005.851439</a>.</li>
+  <li>G. Katz, C. Barrett, D. L. Dill, K. Julian and M. J. Kochenderfer. Reluplex: an efficient SMT solver for verifying deep neural networks. <i>Computer Aided Verification (CAV 2017)</i>, LNCS <b>10426</b> 97 (2017). DOI <a href="https://doi.org/10.1007/978-3-319-63387-9_5">10.1007/978-3-319-63387-9_5</a>.</li>
+  <li>C. Dawson, S. Gao and C. Fan. Safe control with learned certificates. <i>IEEE Trans. Robot.</i> <b>39</b>(3) 1749 (2023). DOI <a href="https://doi.org/10.1109/TRO.2022.3232542">10.1109/TRO.2022.3232542</a>.</li>
+  <li>E. D. Sontag. Smooth stabilization implies coprime factorization. <i>IEEE Trans. Autom. Control</i> <b>34</b>(4) 435 (1989). DOI <a href="https://doi.org/10.1109/9.28018">10.1109/9.28018</a>.</li>
+  <li>J. Cohen, E. Rosenfeld and J. Z. Kolter. Certified adversarial robustness via randomized smoothing. <i>ICML</i>, PMLR <b>97</b> 1310 (2019).</li>
+  <li>A. N. Angelopoulos and S. Bates. Conformal prediction: a gentle introduction. <i>Found. Trends Mach. Learn.</i> <b>16</b>(4) 494 (2023). DOI <a href="https://doi.org/10.1561/2200000101">10.1561/2200000101</a>.</li>
+  <li>K. Lee, K. Lee, H. Lee and J. Shin. A simple unified framework for detecting out-of-distribution samples and adversarial attacks. <i>NeurIPS</i> <b>31</b> 7167 (2018).</li>
+  <li>R. C. Merkle. A digital signature based on a conventional encryption function. <i>Advances in Cryptology, CRYPTO '87</i>, LNCS <b>293</b> 369 (1988). DOI <a href="https://doi.org/10.1007/3-540-48184-2_32">10.1007/3-540-48184-2_32</a>.</li>
+  <li>S. Haber and W. S. Stornetta. How to time-stamp a digital document. <i>J. Cryptology</i> <b>3</b> 99 (1991). DOI <a href="https://doi.org/10.1007/BF00196791">10.1007/BF00196791</a>.</li>
+  <li>National Institute of Standards and Technology. <i>Secure Hash Standard (SHS).</i> FIPS PUB 180-4 (2015). DOI <a href="https://doi.org/10.6028/NIST.FIPS.180-4">10.6028/NIST.FIPS.180-4</a>.</li>
+  <li>S. Rose, O. Borchert, S. Mitchell and S. Connelly. <i>Zero Trust Architecture.</i> NIST SP 800-207 (2020). DOI <a href="https://doi.org/10.6028/NIST.SP.800-207">10.6028/NIST.SP.800-207</a>.</li>
+  <li>S. Torres-Arias, H. Afzali, T. K. Kuppusamy, R. Curtmola and J. Cappos. in-toto: providing farm-to-table guarantees for bits and bytes. <i>28th USENIX Security Symposium</i> 1393 (2019).</li>
+  <li>E. Denney and G. Pai. Tool support for assurance case development. <i>Autom. Softw. Eng.</i> <b>25</b>(3) 435 (2018). DOI <a href="https://doi.org/10.1007/s10515-017-0230-5">10.1007/s10515-017-0230-5</a>.</li>
+  <li>V. Vovk, A. Gammerman and G. Shafer. <i>Algorithmic Learning in a Random World.</i> Springer (2005). DOI <a href="https://doi.org/10.1007/b106715">10.1007/b106715</a>.</li>
+  <li>ITER Physics Basis Editors. Chapter 2: Plasma confinement and transport. <i>Nucl. Fusion</i> <b>39</b>(12) 2175 (1999). DOI <a href="https://doi.org/10.1088/0029-5515/39/12/302">10.1088/0029-5515/39/12/302</a>.</li>
+  <li>J. Degrave, F. Felici, J. Buchli <i>et al.</i> Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Kates-Harbeck, A. Svyatkovskiy and W. Tang. Predicting disruptive instabilities in controlled fusion plasmas through deep learning. <i>Nature</i> <b>568</b> 526 (2019). DOI <a href="https://doi.org/10.1038/s41586-019-1116-4">10.1038/s41586-019-1116-4</a>.</li>
+  <li>P. J. Roache. Quantification of uncertainty in computational fluid dynamics. <i>Annu. Rev. Fluid Mech.</i> <b>29</b> 123 (1997). DOI <a href="https://doi.org/10.1146/annurev.fluid.29.1.123">10.1146/annurev.fluid.29.1.123</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546915">10.5281/zenodo.24546915</a></li>
+    <li><b>PDF:</b> <a href="runtime-assurance-with-signed-ledger-provenance-for-autonomous.pdf">runtime-assurance-with-signed-ledger-provenance-for-autonomous.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-085_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-085_package/KFE-085_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-085_package/scripts/KFE-085_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>fig1: Breeder beta_N clamp trace: uncertified 50/100 vs certified 0/100, peak </td><td><code>KFE-085_breeder_clamp_trace.csv</code></td><td><code>KFE-085_make_figures.py</code></td></tr>
+<tr><td>Figure 6: Certified backbone on the burner. (KX-L1-A13-BU.) The toolkit βc(Ti) map (navy) </td><td><code>KFE-085_burner_beta_qe_map.csv</code></td><td><code>KFE-085_make_figures.py</code></td></tr>
+<tr><td>Figure 7: The extrapolation ledger. (KX-L1-A7.) Left: the experiment-to-prediction confine</td><td><code>KFE-085_extrapolation_postdiction.csv</code></td><td><code>KFE-085_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">&#8594;</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html"><div class="t">A Certified Control-Barrier Safety Filter</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><div class="t">Model-Predictive Burn Control Inside a Certified Safe Envelope</div><div class="ln">Breeder</div></a>
+  <a class="rn-card" href="../KFE-086-out-of-distribution-detection-and-epistemic-gating-for-/out-of-distribution-detection-and-epistemic-gating-for.html"><div class="t">Out-of-Distribution Detection and Epistemic Gating</div><div class="ln">Cross-cutting</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">&#8224;</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546915</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>ORCID <b>0000-0001-5635-4906</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.78</dd>
+    <dt>Title</dt><dd>Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546915</b> · supersedes 10.5281/zenodo.22645817</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-085_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I.; Kulcinski, G. L. (2026). Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546915</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable assurance-layer roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>

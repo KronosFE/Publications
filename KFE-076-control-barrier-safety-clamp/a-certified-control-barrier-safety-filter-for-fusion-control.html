@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kfe-provenance" content="KFE-63ce7b82317b">
+<meta name="kfe-mark" content="27736ae9dead8872">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder, Kronos Fusion Energy</title>
+<meta name="description" content="A nuclear-regulated fusion machine must guarantee that every automated actuation keeps the plasma inside a declared safe operating envelope, and must do so in a way an auditor can check. This record formalises and verifies a deterministic, control-barrier-certified safety filter for the compact spherical-tokamak breeder. The filter returns the minimum-norm edit of any nominal command that keeps the operating point inside a safe set of three operational barriers, and because the actuation is diagonal it runs solver-free in constant time with a proof. From the design-point anchor (Q 3.076, P_fus 85.04 MW, I_p 9.66 MA, beta_N,0 1.532) a greedy unfiltered controller drives beta_N to 4.200 and violates on 50 of 100 steps; the filtered controller holds beta_N 3.500 with 0 of 100 violations and min h +0.000. The closed form matches a general QP solver to 2.2e-16; an adversarial campaign catches 3000 of 3000 unsafe actions with 0 escapes over 150,000 steps; a hardware tier enforces the barrier at 0.055 microseconds. Two findings are carried openly: the certificate is provenance-conditioned (10/10 with an integrity gate, 1/10 without), and a native PINN equilibrium solver reaches only 1.4 percent relative-L2, missing its 1.0 percent target. Breeder (Hyperion), control and safety. Public baseline, Dec 2026 Edition.">
+<meta name="author" content="P. I. Ford">
+
+<!-- Open Graph / share (PNG only, WebP breaks link previews) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Certified Control-Barrier Safety Filter for Fusion Control, Kronos Fusion Energy">
+<meta property="og:description" content="A deterministic, control-barrier-certified safety filter for a compact spherical-tokamak breeder: a provable zero-escape property, verified on the frozen pressure clamp (0 of 100 violations against 50 of 100), an adversarial 3000 of 3000 with 0 escapes over 150,000 steps, a 0.055 microsecond hardware floor, and two findings carried openly, a provenance-conditioned certificate and a pre-registered honest PINN negative.">
+<meta property="og:image" content="https://www.kronosfusionenergy.com/publications/KFE-076-control-barrier-safety-clamp/KFE-076_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kronosfusionenergy.com/publications/KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html">
+<meta property="og:site_name" content="Kronos Fusion Energy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kronosfusionenergy.com/publications/KFE-076-control-barrier-safety-clamp/KFE-076_share.png">
+
+<link rel="icon" href="../_assets/kronos-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_assets/kronos-paper.css">
+<link rel="canonical" href="https://www.kronosfusionenergy.com/publications/KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.html">
+
+<!-- machine-readable citation metadata -->
+<meta name="citation_title" content="A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder">
+<meta name="citation_author" content="Ford, P. I.">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24546899">
+<meta name="citation_pdf_url" content="https://www.kronosfusionenergy.com/publications/KFE-076-control-barrier-safety-clamp/a-certified-control-barrier-safety-filter-for-fusion-control.pdf">
+<meta name="citation_publisher" content="Kronos Fusion Energy">
+<meta name="citation_keywords" content="Control barrier function; Safety filter; Forward invariance; Quadratic program; Minimum-norm projection; Robust control; Calibrated uncertainty; Physics-informed neural network; Runtime assurance; Assurance case; Simplex architecture; Plasma control; Compact spherical tokamak; Fusion safety; Provenance and data integrity">
+<meta name="dc.subject" content="Plasma physics">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact Spherical-Tokamak Breeder",
+ "author":[{"@type": "Person", "name": "P. I. Ford", "affiliation": "Kronos Fusion Energy", "identifier": "https://orcid.org/0000-0003-0395-1752"}],
+ "publisher":{"@type":"Organization","name":"Kronos Fusion Energy"},
+ "identifier":"https://doi.org/10.5281/zenodo.24546899",
+ "datePublished":"2026-12-03","isPartOf":{"@type":"PublicationIssue","name":"Kronos Fusion Energy, December 2026 Edition"},"version":"2.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/"}
+</script>
+
+<style>
+/* paper-local tints for the inline SVG figures (brand palette only; no gradients/glows/teal) */
+.svgfig text{font-family:Verdana,Arial,sans-serif}
+.svgfig .ax{stroke:var(--line)}
+.svgfig .lbl{fill:var(--muted);font-size:11px;text-transform:none;letter-spacing:normal;font-weight:400}
+.svgfig .val{fill:var(--head);font-weight:700;text-transform:none;letter-spacing:normal}
+.svgfig .limline{stroke:#9aa6b6;stroke-width:1.4;stroke-dasharray:4 3}
+.svgfig .gridline{stroke:#c9d2e0;stroke-width:1}
+.svgfig .band{fill:#eef3ec;stroke:#bcd8c2}
+.svgfig .bandpink{fill:#fdeef7;stroke:#f3c9df}
+.svgfig .zero{stroke:#9aa6b6;stroke-width:1.2}
+.hubnode{cursor:default}
+</style>
+</head>
+
+<body>
+<div class="controls" role="group" aria-label="Display controls">
+  <button id="themeBtn" type="button" title="Toggle dark / light">◐ Theme</button>
+</div>
+
+<article class="paper">
+<!-- ═══ COVER / TITLE PAGE (Dec 2026 sweep) ═══ -->
+<section class="coverpage" id="coverpage" aria-label="Title page">
+  <div class="cover-qr"><svg viewBox="0 0 132 132" width="100%" height="100%" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#12233f" d="M2 2.5h7m2 0h2m1 0h1m3 0h2m2 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h2m6 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m5 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m5 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m3 0h1m1 0h1m2 0h1m-20 1h1m5 0h1m1 0h4m1 0h1m1 0h3m2 0h3m2 0h3m-27 1h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h2m2 0h2m1 0h2m-27 1h2m3 0h1m8 0h4m1 0h1m1 0h1m-22 1h1m2 0h1m5 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-25 1h1m1 0h1m2 0h2m1 0h2m1 0h4m3 0h1m2 0h2m4 0h1m-28 1h4m4 0h2m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h2m-29 1h1m1 0h6m1 0h1m1 0h2m2 0h1m5 0h1m1 0h4m-25 1h1m2 0h1m4 0h1m1 0h1m1 0h1m4 0h1m6 0h1m1 0h1m-29 1h1m2 0h1m2 0h4m1 0h2m2 0h3m1 0h1m5 0h2m-27 1h1m1 0h1m1 0h1m5 0h4m1 0h1m1 0h3m2 0h3m1 0h3m-29 1h7m8 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-29 1h1m1 0h2m6 0h4m1 0h1m2 0h1m2 0h3m-24 1h1m1 0h2m2 0h1m7 0h4m2 0h5m1 0h3m-21 1h2m1 0h2m1 0h7m3 0h2m-26 1h7m2 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m5 0h1m1 0h3m3 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h2m2 0h2m5 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h3m4 0h7m-28 1h1m5 0h1m2 0h2m1 0h1m2 0h1m2 0h2m1 0h1m2 0h3m1 0h1m-29 1h7m1 0h1m1 0h1m1 0h3m2 0h1m4 0h3m1 0h1"/></g></svg><div class="cover-qr-cap">Scan for the record</div></div>
+  <div class="brandrow"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="edition">Dec 2026 Edition · The Published Record</span></div>
+  <div class="cover-kicker">Kronos Fusion Energy · Breeder (Hyperion) · certified control-barrier safety filter</div>
+  <h1 class="cover-title">A Certified Control-Barrier Safety Filter for Fusion Control</h1>
+  <p class="cover-authors">P. I. Ford</p>
+  <p class="cover-affil">Kronos Fusion Energy, a family-owned American company</p>
+  <div class="cover-meta">
+    <div><span class="cl">Record</span><span class="cv">canonical 2.69</span></div>
+    <div><span class="cl">Version</span><span class="cv">v2 · Dec 2026 Edition</span></div>
+    <div><span class="cl">DOI</span><span class="cv">10.5281/zenodo.24546899</span></div>
+    <div><span class="cl">Published</span><span class="cv">December 3, 2026</span></div>
+    <div><span class="cl">License</span><span class="cv">CC-BY-4.0</span></div>
+    <div><span class="cl">Publisher</span><span class="cv">Kronos Fusion Energy</span></div>
+  </div>
+  <p class="cover-notes"><span class="fz">Reference baseline.</span> The Kronos design has advanced substantially since this research was frozen in 2024. This December 2026 Edition is a presentation and metadata revision with minor corrections to wording and stated values; the research and its conclusions stand. Part of the December 2026 Edition. Version 1 (research frozen 2024) → December 2026 Edition.</p>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<header class="hero">
+  <div class="brandrow">
+    <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)">
+        <circle cx="60" cy="60" r="50"/>
+        <path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/>
+        <path d="M60 23 V97" stroke-width="7"/>
+      </g>
+      <circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/>
+    </svg>
+    <span class="wm">KRONOS&nbsp;<b>FUSION</b></span>
+    <span class="edition">Dec 2026 Edition · The Published Record</span>
+  </div>
+
+  <div class="kicker">Kronos Fusion Energy · Breeder (Hyperion) · certified control-barrier safety filter</div>
+  <h1 class="title">A Certified Control-Barrier Safety Filter for Fusion Control</h1>
+  <p class="claim">A nuclear-regulated fusion machine must guarantee that every automated actuation keeps the plasma
+    inside a declared safe operating envelope, and it must do so in a way an auditor can <em>check</em>, not merely
+    trust. <em>We formalise and verify a deterministic, control-barrier-certified safety filter for the compact
+    spherical-tokamak breeder that provides a provable zero-escape property. The filter sits between an arbitrary
+    nominal controller and the actuators and returns the minimum-norm edit of the command that keeps the operating
+    point inside a safe set of three operational barriers, a Greenwald density margin, a normalised-pressure margin,
+    and a q-kink margin; because the actuation is diagonal it decouples into three closed-form projections and runs
+    solver-free in constant time. On the frozen breeder pressure clamp, from the design-point anchor
+    (Q = 3.076, P<sub>fus</sub> = 85.04 MW, I<sub>p</sub> = 9.66 MA, &#946;<sub>N,0</sub> = 1.532) a greedy unfiltered
+    controller drives &#946;<sub>N</sub> to 4.200 and violates the barrier on 50 of 100 steps, while the filtered
+    controller holds &#946;<sub>N</sub> &#8804; 3.500 with min h = +0.000 and 0 of 100 violations; the closed form
+    matches a general quadratic-program solver to 2.2 &#215; 10<sup>&#8722;16</sup>; an adversarial campaign catches
+    3000 of 3000 unsafe actions with 0 escapes over 150,000 filtered steps; and a look-up-table tier enforces the
+    barrier at ~0.055 &#181;s beneath a ~42 &#181;s software tier. Two findings are carried openly: the certificate is
+    provenance-conditioned (10 of 10 with a calibration-integrity gate, 1 of 10 without), and a native physics-informed
+    neural-network equilibrium solver reaches only 1.4% relative-L<sup>2</sup> error, missing its 1.0% target, reported
+    as a miss.</em></p>
+
+  <div class="badges" aria-label="Product lines">
+    <span class="badge breeder">Breeder · Hyperion</span>
+    <span class="badge cross">Control &amp; safety · certified floor</span>
+    <span class="badge cross">Zero-escape · 0 of 100 violations</span>
+  </div>
+
+  <div class="authors">
+  <span class="author">P. I. Ford<a class="orcid" href="https://orcid.org/0000-0003-0395-1752">0000-0003-0395-1752</a></span>
+</div>
+<p class="affil">Kronos Fusion Energy, a family-owned American company</p>
+
+  <div class="meta">
+    <span>canonical 2.69</span>
+    <span>Version <b>v2 · Dec 2026 Edition</b></span>
+    <span>DOI <b>10.5281/zenodo.24546899</b> <span style="color:var(--muted);font-weight:400">· supersedes 10.5281/zenodo.22645716</span></span>
+    <span>License <b>CC-BY-4.0</b></span>
+  </div>
+
+  <!-- freeze / baseline provenance badge (spec §A.7, verbatim, qualitative) -->
+  <div class="freeze-badge" role="note">The Kronos design has advanced substantially since this research was frozen in 2024.</div>
+</header>
+
+<!-- ════════════════════ VISUAL ABSTRACT ════════════════════ -->
+<figure class="full" aria-labelledby="va-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 860 300" role="img" aria-label="In three steps: the problem is that a learned or optimisation-based nominal controller delivers performance but hands an auditor no guarantee, so a greedy command drives the normalised pressure past its cap to 4.200 and out of the safe set; the filter sits between any nominal controller and the actuators and returns the minimum-norm safe edit, three closed-form one-dimensional projections, one per barrier, with an explicit robust tightening equal to the barrier gradient norm times the disturbance bound; and the guarantee is a provable zero-escape property, the filtered controller holding the pressure at the 3.5 cap with zero of one hundred violations, an adversarial three thousand of three thousand caught with zero escapes over one hundred fifty thousand steps, and a hardware look-up-table floor enforcing at about 0.055 microseconds.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <!-- (1) the problem -->
+        <text x="18" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE PROBLEM · NO GUARANTEE</text>
+        <g transform="translate(24,44)">
+          <rect x="0" y="0" width="236" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="20" y="18" width="196" height="26" rx="5" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="118" y="35" text-anchor="middle" class="lbl" font-size="8.5">nominal controller (PID / MPC / learned)</text>
+          <path d="M118 44 l0 12" stroke="var(--kfe-gold)" stroke-width="1.6"/>
+          <text x="118" y="68" text-anchor="middle" class="lbl" font-size="8" textLength="220.0" lengthAdjust="spacingAndGlyphs">greedy command u = 1.250 to the actuators</text>
+          <!-- a rising pressure curve crossing the cap -->
+          <line x1="20" y1="170" x2="216" y2="170" stroke="#9aa6b6" stroke-width="1"/>
+          <line x1="20" y1="104" x2="216" y2="104" class="limline"/>
+          <text x="214" y="100" text-anchor="end" class="lbl" font-size="7.5" fill="#9b2f6e">cap &#946;_N = 3.5</text>
+          <path d="M24 164 L80 150 L130 120 L170 96 L210 80" fill="none" stroke="#b23b3b" stroke-width="2"/>
+          <circle cx="210" cy="80" r="3.2" fill="#b23b3b"/>
+          <text x="196" y="190" text-anchor="middle" class="val" font-size="9" fill="#b23b3b">&#946;_N &#8594; 4.200</text>
+          <rect x="18" y="80" width="200" height="24" fill="#fdeef7" opacity="0.55"/>
+          <text x="118" y="206" text-anchor="middle" class="lbl" font-size="8">50 of 100 steps outside the safe set</text>
+        </g>
+        <!-- arrow -->
+        <path d="M268 150 H300" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M300 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (2) the filter -->
+        <text x="312" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE FILTER · MINIMUM-NORM SAFE EDIT</text>
+        <g transform="translate(312,44)">
+          <rect x="0" y="0" width="232" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="20" width="200" height="26" rx="5" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="116" y="37" text-anchor="middle" class="val" font-size="9" fill="#2f6b43">CBF safety filter (this work)</text>
+          <text x="116" y="58" text-anchor="middle" class="lbl" font-size="8" textLength="216.0" lengthAdjust="spacingAndGlyphs">admits u_nom if already safe, else returns the</text>
+          <text x="116" y="69" text-anchor="middle" class="lbl" font-size="8">nearest command u* that holds the barrier</text>
+          <!-- three 1-D projections -->
+          <rect x="16" y="80" width="64" height="40" rx="5" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="48" y="97" text-anchor="middle" class="lbl" font-size="7.5">Greenwald</text>
+          <text x="48" y="109" text-anchor="middle" class="lbl" font-size="7.5">h_G, cap 0.45</text>
+          <rect x="84" y="80" width="64" height="40" rx="5" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="116" y="97" text-anchor="middle" class="lbl" font-size="7.5">pressure</text>
+          <text x="116" y="109" text-anchor="middle" class="lbl" font-size="7.5">h_&#946;, cap 3.5</text>
+          <rect x="152" y="80" width="64" height="40" rx="5" fill="#eef1f6" stroke="#c9d2e0"/>
+          <text x="184" y="97" text-anchor="middle" class="lbl" font-size="7.5">q-kink</text>
+          <text x="184" y="109" text-anchor="middle" class="lbl" font-size="7.5">h_q, q_min 2.2</text>
+          <text x="116" y="140" text-anchor="middle" class="lbl" font-size="8" textLength="216.0" lengthAdjust="spacingAndGlyphs">three closed-form 1-D projections, no solver</text>
+          <rect x="30" y="150" width="172" height="26" rx="5" fill="#f7efdb" stroke="#e6d4a6"/>
+          <text x="116" y="167" text-anchor="middle" class="val" font-size="8.5" fill="#8a6a1e">robust tightening &#951; = &#8741;&#8711;h&#8741; W</text>
+          <text x="116" y="196" text-anchor="middle" class="lbl" font-size="8" textLength="215.0" lengthAdjust="spacingAndGlyphs">an explicit, auditable margin, no hidden constant</text>
+        </g>
+        <!-- arrow -->
+        <path d="M552 150 H584" stroke="var(--kfe-gold)" stroke-width="2" fill="none"/>
+        <path d="M584 150 l-8 -4 0 8 z" fill="var(--kfe-gold)"/>
+        <!-- (3) the guarantee -->
+        <text x="596" y="30" class="lbl" font-weight="700" fill="var(--muted)">THE GUARANTEE · PROVABLE ZERO-ESCAPE</text>
+        <g transform="translate(596,44)">
+          <rect x="0" y="0" width="240" height="214" rx="12" fill="var(--panel)" stroke="#c9d2e0"/>
+          <rect x="16" y="18" width="208" height="30" rx="6" fill="#eaf3ec" stroke="#bcd8c2"/>
+          <text x="120" y="31" text-anchor="middle" class="val" font-size="9.5" fill="#2f6b43">h(x(t)) &#8805; h&#8320; e^(&#8722;&#947;t) &#8805; 0</text>
+          <text x="120" y="43" text-anchor="middle" class="lbl" font-size="8">forward invariance, a theorem not a statistic</text>
+          <text x="16" y="68" class="lbl" font-size="9">filtered clamp <tspan class="val" fill="#2f6b43">&#946;_N &#8804; 3.500, 0 of 100</tspan></text>
+          <text x="16" y="84" class="lbl" font-size="9">min barrier value <tspan class="val" fill="#2f6b43">min h = +0.000</tspan></text>
+          <text x="16" y="100" class="lbl" font-size="9">adversarial <tspan class="val" fill="#1e3a6a">3000 of 3000 caught</tspan></text>
+          <text x="16" y="116" class="lbl" font-size="9">escapes <tspan class="val" fill="#1e3a6a">0 of 150,000 steps</tspan></text>
+          <line x1="16" y1="128" x2="224" y2="128" class="limline"/>
+          <text x="16" y="146" class="lbl" font-size="8.5">a constant-time hardware floor</text>
+          <rect x="16" y="154" width="208" height="30" rx="6" fill="#e7ecf4" stroke="#1e3a6a"/>
+          <text x="120" y="173" text-anchor="middle" class="val" font-size="9" fill="#1e3a6a">look-up-table ~0.055 &#181;s, beneath ~42 &#181;s</text>
+          <text x="120" y="200" text-anchor="middle" class="lbl" font-size="8">the AI advises, the boundary disposes</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="va-cap"><b>Visual abstract.</b> The safety layer in three steps. The <b>problem</b> is that a learned
+    or optimisation-based nominal controller delivers performance but hands an auditor no guarantee; a greedy command
+    drives the normalised pressure past its cap to <b>&#946;<sub>N</sub> = 4.200</b> and out of the safe set on
+    <b>50 of 100</b> steps. The <b>filter</b> wraps any nominal controller and returns the minimum-norm safe edit,
+    three closed-form one-dimensional projections, one per barrier (Greenwald, pressure, q-kink), with an explicit
+    robust tightening <b>&#951; = &#8741;&#8711;h&#8741; W</b> and no online solver. The <b>guarantee</b> is a provable
+    zero-escape property: the filtered controller holds <b>&#946;<sub>N</sub> &#8804; 3.500</b> with <b>0 of 100</b>
+    violations and min h <b>+0.000</b>, an adversarial campaign catches <b>3000 of 3000</b> unsafe actions with
+    <b>0 escapes over 150,000</b> steps, and a hardware look-up-table tier enforces the barrier at <b>~0.055 &#181;s</b>.
+    <span class="chart-note">Alt text: a three-panel diagram, a nominal controller whose greedy command drives the
+    pressure past a dashed cap into a shaded unsafe region; the CBF filter as three one-dimensional projections with a
+    robust tightening; and the guarantee, forward invariance with the filtered clamp at the cap, an adversarial
+    3000 of 3000 with zero escapes, and a sub-microsecond hardware floor.</span></figcaption>
+</figure>
+
+<!-- ════════════════════ PLAIN-LANGUAGE SUMMARY ════════════════════ -->
+<div class="panel">
+  <div class="lbl">In plain language</div>
+  <p class="rail" style="margin-bottom:0">A fusion reactor is run by controllers that decide, many times a second, how
+    hard to heat and fuel the plasma. Modern controllers are very good, and some of them learn from experience, but a
+    learned controller cannot hand a regulator a promise about what it will do in a situation it has not seen. This
+    paper is about a thin safety layer that can. It sits between whatever controller is in charge and the machine, and
+    every command has to pass through it. The layer knows the edges of the safe operating box, three of them: how dense
+    the plasma may get, how much pressure it may hold, and how close it may drift to a current-driven kink. If a command
+    would push the plasma toward an edge, the layer makes the smallest possible change to that command to keep it inside,
+    and otherwise it does nothing and lets the controller work. The useful part is that this correction is not a
+    judgement call: it is a short formula with a mathematical proof that the plasma cannot cross an edge, so an auditor
+    can recompute the safety margin by hand. We tested it on the pressure edge of the breeder. Left alone, a greedy
+    controller blew through the cap and spent half its steps outside the safe box; with the layer in place it rode right
+    up to the cap and never once crossed it. We then threw three thousand deliberately bad commands at it and it caught
+    every one, with not a single escape in a hundred and fifty thousand steps. Because the correction is so simple, it
+    can be baked into hardware that acts in a fraction of a microsecond, faster than the smart controller above it, so
+    safety never waits on the software. We also report two honest results rather than hiding them. The proof only holds
+    if the sensor calibration the layer reads is trustworthy, which we show directly: with an integrity check on that
+    data the guarantee held every time, without it almost never. And a neural-network shortcut we hoped would replace a
+    slow physics solver came up just short of its accuracy bar, at 1.4 percent against a 1.0 percent target, and we
+    report the miss as a miss.</p>
+</div>
+
+<!-- ════════════════════ PUBLIC-CANON ANCHOR BOX ════════════════════ -->
+<div class="canon" aria-label="Canonical public parameters">
+  <div class="lbl">Canonical parameters · public freeze</div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Value</th><th>Gate</th></tr></thead>
+    <tbody>
+      <tr><td>Breeder design point: gain / fusion power / plasma current</td><td>Q = <b>3.076</b> / <b>85.04 MW</b> / <b>9.66 MA</b></td><td>BR-L1-A1</td></tr>
+      <tr><td>Major radius / peak centrepost field / triangularity</td><td><b>1.20 m</b> / <b>16.84 T</b> / &#948; = &#8722;0.30</td><td>BR-L1-A1</td></tr>
+      <tr><td>Design-point pressure / confinement time / edge safety factor</td><td>&#946;<sub>N,0</sub> = <b>1.532</b> / &#964;<sub>E</sub> = <b>0.358 s</b> / q<sub>95</sub> = <b>2.90</b></td><td>KX-L1-A13 · BR-L1-A12</td></tr>
+      <tr><td>Operational barriers: Greenwald cap / pressure cap / q-kink floor</td><td>f<sub>G</sub><sup>cap</sup> = <b>0.45</b> / &#946;<sub>N</sub><sup>cap</sup> = <b>3.5</b> / q<sub>min</sub> = <b>2.2</b></td><td>BR-CX-09 · BR-L2-A19</td></tr>
+      <tr><td>Certified clamp (filtered): max pressure / min barrier / violations</td><td>&#946;<sub>N</sub> <b>3.500</b> / min h <b>+0.000</b> / <b>0 of 100</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Unfiltered greedy (u = 1.250): max pressure / min barrier / violations</td><td>&#946;<sub>N</sub> <b>4.200</b> / min h <b>&#8722;0.20</b> / <b>50 of 100</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Applied authority / actuator floor</td><td>u &#8712; [<b>1.061</b>, <b>1.250</b>] / u<sub>min</sub> = <b>0.5</b> (untouched)</td><td>KX-L1-A13</td></tr>
+      <tr><td>Closed-form projection vs general QP solver</td><td>&#8741;&#183;&#8741;<sub>&#8734;</sub> = <b>2.2 &#215; 10<sup>&#8722;16</sup></b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Adversarial campaign: actions caught / escapes</td><td><b>3000 of 3000</b> / <b>0</b> over <b>150,000</b> steps</td><td>KX-L1-A13</td></tr>
+      <tr><td>Latency split: software tier / hardware LUT / edge interlock</td><td>~<b>42 &#181;s</b> / ~<b>0.055 &#181;s</b> / sub-10 &#181;s</td><td>KX-L1-A13</td></tr>
+      <tr><td>Provenance-conditioned certificate: integrity gate on / off</td><td><b>10 of 10</b> preserved / <b>1 of 10</b></td><td>KX-L1-A13</td></tr>
+      <tr><td>Quench-precursor ensemble: fused / magnetization / strain AUC · lead</td><td><b>0.992</b> / <b>0.976</b> / <b>0.921</b> · <b>47.2 ms</b></td><td>KX-L1-A20</td></tr>
+      <tr><td>De-risking: BO surrogate R<sup>2</sup> / transport L<sup>2</sup> / centrepost RUL</td><td><b>0.987</b> / 1.0 &#215; 10<sup>&#8722;4</sup> / <b>0.084 / 0.166 / 0.333</b> fpy</td><td>KX-L1-A14 · KX-L1-A15</td></tr>
+      <tr><td>Pre-registered honest negative: native PINN relative-L<sup>2</sup> vs target</td><td><b>1.4%</b> vs target <b>1.0%</b></td><td>KX-L1-A14</td></tr>
+      <tr><td>Ideal-MHD external-kink margin (fixes the pressure cap)</td><td><b>1.15</b> to <b>1.31&#215;</b></td><td>BR-L2-A19</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Values are frozen reference anchors, verified against the public canon freeze before publication. This
+    record holds them exactly; v2 is a presentation and packaging release with minor corrections, not a re-derivation. The barrier caps are
+    declared conservatively below the hard physical limits, so the certified envelope sits inside the true one.</p>
+</div>
+
+<!-- ════════════════════ CONTENTS ════════════════════ -->
+<div class="panel"><div class="lbl">About this edition</div>
+  <p class="rail" style="margin-bottom:0">This paper is part of the December 2026 Edition of the Kronos Fusion Energy published record, a single interlinked collection spanning the breeder (Hyperion) and its two burners (Aegis and MetroVolt), with the physics de-risking register as its hub. Each record holds the design as frozen in 2024 at its public-canon baseline; this edition is a presentation and metadata revision with minor corrections, and the conclusions stand. Kronos Fusion Energy is an American, family-owned company.</p></div>
+<h2 class="sec" id="contents"><span class="n">☰</span> Contents</h2>
+<nav class="toc" aria-label="Table of contents"><ol><li><a href="#lof"><span>List of figures</span></a></li>
+  <li><a href="#results"><span>Results at a glance</span></a></li>
+  <li><a href="#s1"><span>Safety as a checkable property</span><span class="sn">§1</span></a></li>
+  <li><a href="#s2"><span>Control barrier functions, the gap, and the contribution</span><span class="sn">§2</span></a></li>
+  <li><a href="#s3"><span>The model, the barriers, the robust filter, and the forward-invariance theorem</span><span class="sn">§3</span></a></li>
+  <li><a href="#s4"><span>Methods: the GPU-HPC campaign and the latency-split hardware floor</span><span class="sn">§4</span></a></li>
+  <li><a href="#s5"><span>The certified &#946;<sub>N</sub> clamp</span><span class="sn">§5</span></a></li>
+  <li><a href="#s6"><span>Adversarial verification at scale and the robust margin</span><span class="sn">§6</span></a></li>
+  <li><a href="#s7"><span>The de-risking layer at honest maturity, provenance, and the PINN negative</span><span class="sn">§7</span></a></li>
+  <li><a href="#s8"><span>The assurance ladder and the safety case</span><span class="sn">§8</span></a></li>
+  <li><a href="#s9"><span>Limitations, scope, and conclusion</span><span class="sn">§9</span></a></li>
+  <li><a href="#interlink"><span>Where this sits</span></a></li>
+  <li><a href="#kodex"><span>KODEX: the code behind the results</span></a></li>
+  <li><a href="#availability"><span>Data &amp; code availability</span></a></li>
+  <li><a href="#cite"><span>Cite this record</span></a></li>
+  <li><a href="#declarations"><span>Declarations</span></a></li><li><a href="#refs"><span>References</span></a></li>
+  <li><a href="#validation"><span>Validation &amp; resources</span></a></li><li><a href="#readnext"><span>Read next</span></a></li>
+</ol></nav>
+<!-- ═══ LIST OF FIGURES (Dec 2026 sweep) ═══ -->
+<h2 class="sec" id="lof"><span class="n">▤</span> List of figures</h2>
+<div class="lof"><ol>
+  <li><span class="fn">Figure 1</span><a href="#safeset-cap">The safe operating set and the design point</a></li>
+  <li><span class="fn">Figure 2</span><a href="#latency-cap">The latency-split enforcement floor</a></li>
+  <li><span class="fn">Figure 3</span><a href="#clamp-cap">The certified &#946;<sub>N</sub> clamp</a></li>
+  <li><span class="fn">Figure 4</span><a href="#bar-cap">Forward invariance</a></li>
+  <li><span class="fn">Figure 5</span><a href="#authority-cap">Authority, not saturation</a></li>
+  <li><span class="fn">Figure 6</span><a href="#adversarial-cap">Adversarial verification at scale</a></li>
+  <li><span class="fn">Figure 7</span><a href="#mat-cap">The surrounding de-risking layer, at honest maturity</a></li>
+  <li><span class="fn">Figure 8</span><a href="#provenance-cap">A provenance-conditioned certificate</a></li>
+  <li><span class="fn">Figure 9</span><a href="#precursor-cap">Fusion beats any single precursor channel</a></li>
+  <li><span class="fn">Figure 10</span><a href="#ladder-cap">The assurance ladder</a></li>
+</ol></div>
+
+
+<!-- ════════════════════ RESULTS SCORECARD ════════════════════ -->
+<h2 class="sec" id="results"><span class="n">◆</span> Results at a glance</h2>
+<p class="rail small">Each row is a headline criterion with its frozen value and status. <b>Met</b> = holds on the
+  reproduced verification and its analytic proof. <b>Honest finding</b> = a real, named result carried openly, a
+  precondition or a pre-registered miss, not smoothed away.</p>
+
+<div class="scorecard" role="table" aria-label="Results scorecard">
+  <div class="sc-row" role="row">
+    <div class="k">Certified zero-escape on the pressure barrier
+      <small>From the design-point anchor a greedy unfiltered controller (u = 1.25) drives beta_N to 4.200 and violates the barrier on 50 of 100 steps (min h -0.20); the CBF-filtered controller holds beta_N at exactly the cap, max 3.500, with the barrier riding the boundary at min h +0.000 and 0 of 100 violations (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">0 of 100 · min h +0.000</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The solver-free closed form is exact, not approximate
+      <small>The diagonal actuation collapses the control-barrier quadratic program into three one-dimensional projections with a closed-form Karush-Kuhn-Tucker solution; verified against a general QP solver over the Monte-Carlo trial set, the closed form agrees to machine precision, L-infinity residual 2.2 x 10^-16 (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">QP residual 2.2 &#215; 10<sup>&#8722;16</sup></span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The certificate is earned by authority, not saturation
+      <small>In the verified run the applied control stays in u in [1.061, 1.250] and never approaches the actuator floor u_min = 0.5; as the pressure nears the cap the applied control relaxes to the equilibrium value u_eq that exactly holds the state on the boundary, so the guarantee is delivered by genuine barrier authority rather than by the actuator saturating (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">u &#8712; [1.061, 1.250] · floor 0.5 untouched</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Adversarial verification at scale
+      <small>Against an adversary free to propose any command in the actuator box at every step, including the greedy extreme and worst-case pushes toward the cap, the filter projected 3000 of 3000 deliberately unsafe proposed actions back into the safe set, with 0 escapes across 150,000 filtered steps and the barrier non-negative throughout (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">3000 of 3000 · 0 of 150,000</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A constant-time hardware enforcement floor
+      <small>Because the projection is three scalar comparisons and a clip with a fixed branch count, it compiles to a combinational look-up table that enforces the barrier at about 0.055 microseconds, beneath a software tier at about 42 microseconds, with an independent edge interlock below both; safety enforcement never waits on the learned controller and holds even if the software task overruns (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">0.055 &#181;s beneath 42 &#181;s</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The robust margin is explicit and auditable
+      <small>Robustness to a bounded disturbance ||w|| <= W enters as an additive tightening eta = ||grad h|| W of each barrier, the barrier gradient norm times the declared disturbance bound, with no hidden constant; it is exactly the margin an auditor recomputes, and setting W = 0 recovers the nominal condition (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">&#951; = &#8741;&#8711;h&#8741; W</span><span class="pill met">Met</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">The certificate is provenance-conditioned
+      <small>The forward-invariance theorem assumes the barrier reads a faithful state estimate. Tested against the same adversarial load with and without a signed, hash-chained integrity gate on the calibration feed, forward invariance was preserved on 10 of 10 barrier-preservation trials with the gate and on only 1 of 10 without it; the deterministic proof rests on a data-integrity precondition, stated explicitly and not buried (KX-L1-A13)</small></div>
+    <div class="band"><span class="val">10/10 with gate · 1/10 without</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">A pre-registered PINN negative, reported as a miss
+      <small>A physics-informed neural network intended as a fast native equilibrium solver, trained to satisfy the Grad-Shafranov residual and replace the forward solver in the loop, reaches only 1.4% relative-L2 error against the free-boundary reference, missing its 1.0% acceptance target; it is reported as a miss and does not affect the safety guarantee, which does not depend on the PINN (KX-L1-A14)</small></div>
+    <div class="band"><span class="val">1.4% vs 1.0% target</span><span class="pill find">Honest finding</span></div>
+  </div>
+  <div class="sc-row" role="row">
+    <div class="k">Scoped to the reduced-order model; plant validation required-next
+      <small>The guarantee is for the reduced-order three-state operating-envelope model and the declared disturbance bound, not the full gyrokinetic and MHD plasma; the barriers are operational proxies and the caps are declared margins. Elevating the result to a plant-level guarantee requires validating the model against higher-fidelity core-transport, neoclassical and disruption simulation, named here as required-next and open</small></div>
+    <div class="band"><span class="val">reduced-order envelope · plant validation open</span><span class="pill find">Honest finding</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="prose rail">
+
+<h2 class="sec" id="s1"><span class="n">1</span> Safety as a checkable property</h2>
+<p class="lead">Autonomous operation of a compact, high-power-density spherical tokamak leaves little time to react and
+  no tolerance for an unmodelled excursion. The Hyperion breeder holds a plasma current I<sub>p</sub> =
+  <strong>9.66 MA</strong> at a major radius of only R<sub>0</sub> = <strong>1.20 m</strong> behind a centrepost magnet
+  at a peak field of <strong>16.84 T</strong>, in a negative-triangularity (&#948; = &#8722;0.30) regime at gain
+  Q = <strong>3.076</strong> and fusion power P<sub>fus</sub> = <strong>85.04 MW</strong>. Fusion-control requirements
+  span many orders of magnitude in time, from microsecond magnet protection to month-scale fuel-cycle planning, and a
+  nuclear-regulated machine additionally demands that every automated actuation be bounded, auditable and reproducible.</p>
+
+<p>The central difficulty is not that a good controller is hard to build. Magnetic diagnostics feed real-time
+  equilibrium reconstruction and shape controllers; physics-based profile simulators run inside the control cycle; and
+  deep reinforcement-learning agents now command coil voltages directly from magnetics and steer plasmas away from
+  tearing instability. The difficulty is that none of these, by itself, hands an auditor a <em>guarantee</em>: a learned
+  policy is a function whose out-of-sample behaviour is not certified, and a model-predictive controller inherits
+  whatever its internal model gets wrong. This paper is about the safety layer specifically, a filter that wraps
+  <em>any</em> nominal controller and certifies, with a proof and a reproducible verification, that the plasma operating
+  point cannot leave a declared envelope. Every headline quantity traces to a frozen anchor in the Kronos Physics
+  De-Risking Register, with serial identifiers (for example KX-L1-A13) given inline so each number is auditable.</p>
+
+<h2 class="sec" id="s2"><span class="n">2</span> Control barrier functions, the gap, and the contribution</h2>
+<p>The natural formal tool is the <em>control barrier function</em>. A continuously differentiable function h whose
+  zero-superlevel set &#8450; = {x : h(x) &#8805; 0} is the safe set is a control barrier function if there exists a
+  control that keeps its time-derivative above a class-&#12023; function of its value; enforcing that inequality renders
+  &#8450; forward-invariant, so a trajectory that starts safe stays safe. The idea descends from Nagumo's set-invariance
+  theorem and the control-theoretic notion of viability, and has matured into a practical safety layer: for a
+  control-affine plant the invariance condition is affine in the control, so the minimum-norm safe edit of any nominal
+  command is the solution of a small quadratic program. The filter is attractive here for three reasons an auditor cares
+  about: the safe set is declared explicitly, the disturbance model is declared explicitly, and the resulting guarantee
+  is a theorem rather than a statistic.</p>
+
+<p>What the fusion-control literature has demonstrated is performance: learned control, fast surrogates, real-time
+  equilibria. What a nuclear spherical tokamak additionally needs is a certified floor beneath that performance, a layer
+  that (i) encodes the operating envelope as barriers tied to the machine's actual stability and density limits, (ii) is
+  robust to a stated disturbance bound with an auditable margin, (iii) runs deterministically at control latency without
+  an online iterative solver, and (iv) comes with a proof and a reproducible zero-escape verification. This paper
+  contributes exactly that. It gives the reduced-order control-affine operating-envelope model and the three barriers as
+  explicit relations; the robust barrier condition, its additive disturbance tightening, and the closed-form separable
+  projection that makes the filter solver-free; an analytic forward-invariance theorem with its discrete-time analogue;
+  the computational campaign that fixed the envelope caps and produced the verification, together with the latency-split
+  hardware realisation that runs the closed form as a sub-microsecond enforcement floor; a full verification of the
+  breeder &#946;<sub>N</sub> clamp, including an adversarial injection campaign and the surrounding de-risking layer
+  reported at honest maturity; and a placement of the per-step certificate within a stronger, explicitly
+  forward-looking assurance ladder and inside a Goal-Structuring-Notation safety case and hazard bow-tie in which the
+  clamp is the load-bearing prevention barrier. The filter is the certified floor beneath the model-predictive burn
+  controller, the safe reinforcement-learning policy, and the real-time optimisation backbone reported elsewhere in this
+  series.</p>
+
+<h2 class="sec" id="s3"><span class="n">3</span> The model, the barriers, the robust filter, and the forward-invariance theorem</h2>
+<p>The filter is built in four steps, which also set up the formal safety problem.</p>
+
+<p><strong>The reduced-order operating-envelope model.</strong> We work with a reduced-order model of the operating
+  <em>point</em>, not the full plasma. Let the state x = (f<sub>G</sub>, &#946;<sub>N</sub>, q<sub>95</sub>) collect the
+  Greenwald density fraction f<sub>G</sub>, the normalised pressure &#946;<sub>N</sub>, and the edge safety factor
+  q<sub>95</sub>. The actuators (auxiliary heating and fuelling gains, normalised so that u = 1 holds the anchor) act
+  through a diagonal input matrix, and an additive disturbance w, bounded by &#8741;w&#8741; &#8804; W, captures the
+  unmodelled slow drift of the reduced model relative to the plant. The dynamics are control-affine, and for the
+  concretely verified pressure channel the equilibrium (holding) control is u<sub>eq</sub>(&#946;<sub>N</sub>) =
+  1 + s(&#946;<sub>N</sub> &#8722; &#946;<sub>N,0</sub>), with &#946;<sub>N,0</sub> = <strong>1.532</strong> the
+  design-point anchor and &#964;<sub>E</sub> = <strong>0.358 s</strong>. The surrogate is deliberately low-order: its
+  only role is to define a safe set the filter can certify, and its fidelity to the plant is an explicit open item
+  (&sect;9). The model is grounded upstream by the free-boundary equilibrium and ideal-MHD analysis that fixes the
+  anchor q<sub>95</sub> = <strong>2.90</strong> and the Troyon reference, and by the neutronics that fix the density
+  cap.</p>
+
+<p><strong>The three operational barriers.</strong> The safe set is the intersection of three linear barrier
+  half-spaces, each declared conservatively below the hard physical limit so that the certified envelope sits inside the
+  true one: a Greenwald / first-wall-load margin h<sub>G</sub> = 1 &#8722; f<sub>G</sub>/f<sub>G</sub><sup>cap</sup>
+  with f<sub>G</sub><sup>cap</sup> = <strong>0.45</strong>; a normalised-pressure margin h<sub>&#946;</sub> =
+  1 &#8722; &#946;<sub>N</sub>/&#946;<sub>N</sub><sup>cap</sup> with &#946;<sub>N</sub><sup>cap</sup> = <strong>3.5</strong>;
+  and a q-kink margin h<sub>q</sub> = q<sub>95</sub>/q<sub>min</sub> &#8722; 1 with q<sub>min</sub> = <strong>2.2</strong>.
+  The pressure cap is the no-wall operating margin carried through the stability analysis, and the operating point sits
+  well inside it at &#946;<sub>N,0</sub> = 1.532. The Greenwald cap is set by the first-wall neutron load rather than
+  the gas limit (the wall load binds density near f<sub>G</sub> &#8776; 0.36, below the 0.45 gas limit). Each
+  h<sub>i</sub> is affine, so its gradient is constant and the relative degree of each barrier with respect to its own
+  actuator is one.</p>
+
+<p><strong>The robust barrier condition and the closed form.</strong> For a barrier of relative degree one, forward
+  invariance is enforced by requiring the barrier's time-derivative to stay above a linear class-&#120023; function of
+  its value, &#947;<sub>i</sub> h<sub>i</sub>. Robustifying against the worst-case disturbance, by Cauchy-Schwarz, yields
+  a <em>tightened</em> inequality with an additive term <strong>&#951;<sub>i</sub> = &#8741;&#8711;h<sub>i</sub>&#8741; W</strong>,
+  the barrier gradient norm times the declared disturbance bound, with no hidden constant; it is exactly the margin an
+  auditor can recompute, and setting W = 0 recovers the nominal condition. Collecting the three robust constraints, the
+  safety filter is a minimum-norm quadratic program. Here, however, the diagonal structure decouples it into three
+  independent one-dimensional problems, one per actuator, each with a closed-form Karush-Kuhn-Tucker solution that is a
+  clip: the nearest point to the nominal command that satisfies the barrier constraint and the actuator box. The filter
+  therefore evaluates three scalar comparisons and clips, no matrix factorisation, no iteration, constant time and a
+  deterministic branch count. The nominal command passes through unchanged whenever it is already safe; otherwise the
+  barrier is active and the command is projected onto its boundary. We verify the closed form against a general QP
+  solver over the Monte-Carlo set and find agreement to machine precision, L-infinity residual
+  <strong>2.2 &#215; 10<sup>&#8722;16</sup></strong>.</p>
+
+<p><strong>The forward-invariance theorem.</strong> The verification is accompanied by a proof. If the applied control
+  satisfies the robust barrier condition for every barrier and every admissible disturbance &#8741;w&#8741; &#8804; W,
+  then along the closed-loop trajectory each barrier value is bounded below by
+  h<sub>i</sub>(x(t)) &#8805; h<sub>i</sub>(x(0)) e<sup>&#8722;&#947;<sub>i</sub>t</sup> &#8805; 0 for all t &#8805; 0,
+  hence x(t) stays in the safe set. The argument is a Gr&#246;nwall/comparison-lemma step on the tightened inequality,
+  and it holds barrier-by-barrier. Because the controller runs at a finite rate we also use the discrete-time analogue,
+  which enforces h<sub>i</sub>(x<sub>k+1</sub>) &#8805; (1 &#8722; &#947;<sub>i</sub>&#916;t) h<sub>i</sub>(x<sub>k</sub>)
+  each step and, by induction, keeps the barrier non-negative; for the affine pressure barrier this is again a scalar
+  bound on the control and admits the same closed form, the exact projection used in the verification below. Two
+  feasibility questions bound the guarantee: the box constraint can in principle conflict with the barrier constraint,
+  but in the verified run the applied control stays in u &#8712; [<strong>1.061</strong>, <strong>1.250</strong>] and
+  never approaches the floor u<sub>min</sub> = <strong>0.5</strong>, so the certificate is delivered by genuine barrier
+  authority rather than by saturation; and QP feasibility near simultaneous multi-limit saturation is an empirical
+  result on this model, not a theorem (&sect;9).</p>
+
+<figure class="full" aria-labelledby="safeset-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" aria-label="A two-dimensional plot of normalised pressure beta_N against edge safety factor q_95, showing the safe operating set as the region where q_95 is at least the q-kink floor of 2.2 and beta_N is at most the pressure cap of 3.5. The design point sits well inside at q_95 2.90 and beta_N 1.532. Along the verified pressure channel at fixed q_95 2.90 the unfiltered command rises out of the safe set to beta_N 4.200 while the filtered command is held at the cap, beta_N 3.500.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The safe operating set and the design point</text>
+        <text x="20" y="44" class="lbl">the intersection of the pressure cap and the q-kink floor; the anchor sits well inside</text>
+        <!-- unsafe bands (pale pink), drawn first -->
+        <rect x="70" y="40" width="550" height="72" class="bandpink" opacity="0.65"/>
+        <rect x="70" y="40" width="100" height="260" class="bandpink" opacity="0.65"/>
+        <!-- safe set (pale green) -->
+        <rect x="170" y="112" width="450" height="188" fill="#eef5ef" stroke="#bcd8c2"/>
+        <text x="395" y="210" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">safe set &#8450;</text>
+        <text x="395" y="226" text-anchor="middle" class="lbl" font-size="9" fill="#2f6b43">q&#8325;&#8325; &#8805; 2.2 and &#946;&#8345; &#8804; 3.5</text>
+        <!-- frame -->
+        <line x1="70" y1="40" x2="70" y2="300" class="ax"/>
+        <line x1="70" y1="300" x2="620" y2="300" class="ax"/>
+        <!-- gridlines -->
+        <line x1="320" y1="40" x2="320" y2="300" class="gridline"/>
+        <line x1="570" y1="40" x2="570" y2="300" class="gridline"/>
+        <line x1="70" y1="246" x2="620" y2="246" class="gridline"/>
+        <line x1="70" y1="201" x2="620" y2="201" class="gridline"/>
+        <line x1="70" y1="157" x2="620" y2="157" class="gridline"/>
+        <line x1="70" y1="67"  x2="620" y2="67"  class="gridline"/>
+        <!-- y ticks -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="62" y="304">1.5</text><text x="62" y="250">2.0</text><text x="62" y="205">2.5</text>
+          <text x="62" y="161">3.0</text><text x="62" y="71">4.0</text><text x="62" y="52">4.2</text>
+        </g>
+        <!-- x ticks -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="70" y="314">2.0</text><text x="170" y="314">2.2</text><text x="320" y="314">2.5</text>
+          <text x="520" y="314">2.9</text><text x="620" y="314">3.1</text>
+          <text x="345" y="336" font-weight="700">edge safety factor q&#8325;&#8325;</text>
+        </g>
+        <text x="24" y="170" class="lbl" font-size="10" transform="rotate(-90 24 170)" text-anchor="middle">normalised pressure &#946;&#8345;</text>
+        <!-- cap and floor limit lines -->
+        <line x1="70" y1="112" x2="620" y2="112" class="limline"/>
+        <text x="614" y="108" text-anchor="end" class="lbl" font-size="9" fill="#9b2f6e">pressure cap &#946;&#8345; = 3.5</text>
+        <line x1="170" y1="40" x2="170" y2="300" class="limline"/>
+        <text x="176" y="54" class="lbl" font-size="9" fill="#9b2f6e">q-kink floor q&#8336;&#8339;&#8336; = 2.2</text>
+        <!-- pressure channel at q_95 = 2.90: unfiltered (navy) exits, filtered (green) held -->
+        <polyline points="526,288 526,49" fill="none" stroke="#1e3a6a" stroke-width="2.4"/>
+        <path d="M526 49 l-4 9 8 0 z" fill="#1e3a6a"/>
+        <circle cx="526" cy="49" r="3.4" fill="#1e3a6a"/>
+        <text x="540" y="60" class="val" font-size="9" fill="#1e3a6a">unfiltered &#8594; &#946;&#8345; 4.200</text>
+        <text x="540" y="72" class="lbl" font-size="8" fill="#1e3a6a">exits the safe set</text>
+        <polyline points="514,288 514,112" fill="none" stroke="#2f6b43" stroke-width="2.6"/>
+        <circle cx="514" cy="112" r="3.6" fill="#2f6b43"/>
+        <text x="470" y="128" text-anchor="end" class="val" font-size="9" fill="#2f6b43">filtered held</text>
+        <text x="470" y="140" text-anchor="end" class="lbl" font-size="8" fill="#2f6b43">&#946;&#8345; 3.500 at the cap</text>
+        <!-- design-point anchor: the single plasma accent -->
+        <circle cx="520" cy="288" r="5.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="508" y="283" text-anchor="end" class="val" font-size="9.5" fill="#9b2f6e">design point</text>
+        <text x="508" y="295" text-anchor="end" class="lbl" font-size="8">q&#8325;&#8325; 2.90, &#946;&#8345; 1.532</text>
+        <!-- Greenwald: the third barrier, out of this plane -->
+        <rect x="634" y="60" width="118" height="110" rx="6" fill="#eef2f8" stroke="#c9d2e0"/>
+        <text x="693" y="78" text-anchor="middle" class="lbl" font-size="9" font-weight="700" fill="#1e3a6a">third barrier</text>
+        <text x="693" y="90" text-anchor="middle" class="lbl" font-size="8">(out of this plane)</text>
+        <text x="641" y="108" class="lbl" font-size="8.5">Greenwald / wall-load</text>
+        <text x="641" y="121" class="lbl" font-size="8.5">margin h_G</text>
+        <text x="641" y="138" class="lbl" font-size="8.5">cap f_G = 0.45</text>
+        <text x="641" y="151" class="lbl" font-size="8.5">wall load binds</text>
+        <text x="641" y="164" class="lbl" font-size="8.5">near f_G 0.36</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="safeset-cap"><b>Figure 1. The safe operating set and the design point.</b> The safe set is the
+    intersection of the three operational barriers; shown here in the pressure, q-kink plane, it is the region with
+    q<sub>95</sub> &#8805; <b>2.2</b> and &#946;<sub>N</sub> &#8804; <b>3.5</b>. The design point sits well inside at
+    q<sub>95</sub> = <b>2.90</b> and &#946;<sub>N,0</sub> = <b>1.532</b>. Along the verified pressure channel, at fixed
+    q<sub>95</sub>, the unfiltered greedy command rises out of the set to &#946;<sub>N</sub> = <b>4.200</b> while the
+    filtered command is held at the cap, &#946;<sub>N</sub> = <b>3.500</b>; the Greenwald barrier is the third dimension,
+    capped at f<sub>G</sub> = <b>0.45</b> with the first-wall load binding near f<sub>G</sub> &#8776; 0.36.
+    <span class="chart-note">Alt text: a two-dimensional region plot with a pale-green safe rectangle bounded by a dashed
+    pressure cap at 3.5 and a dashed q-kink floor at 2.2, the design point marked inside, and a vertical pressure channel
+    where the navy unfiltered path leaves the set at 4.200 and the green filtered path stops at the 3.500 cap.</span></figcaption>
+</figure>
+<h2 class="sec" id="s4"><span class="n">4</span> Methods: the GPU-HPC campaign and the latency-split hardware floor</h2>
+<p>Every number in this paper was produced or bounded by a GPU high-performance-computing campaign, and each is
+  regenerable; no hardware model or vendor is named, and no economic quantity enters the computation. We separate two
+  layers: the physics runs that <em>fix the barriers</em> and the control analysis that <em>verifies the filter</em>.
+  The barrier caps are not free parameters. A 129 &#215; 129 Grad-Shafranov free-boundary solve (FreeGS) reproduces the
+  anchor I<sub>p</sub> = 9.66 MA, q<sub>95</sub> = 2.90 and the Troyon reference against which the pressure cap is
+  declared; a reduced-metric free-boundary and DCON/GPEC-class ideal-MHD analysis finds Mercier and ballooning stable
+  on all confinement surfaces with an external-kink margin of <strong>1.15 to 1.31&#215;</strong>, fixing the no-wall
+  pressure cap carried into h<sub>&#946;</sub>; nonlinear CGYRO gyrokinetics establishes the negative-triangularity
+  quiet basin that makes &#946;<sub>N,0</sub> = 1.532 an operable point; and OpenMC Monte-Carlo transport with
+  2 &#215; 10<sup>4</sup>-history batches fixes the first-wall-load density cap that binds h<sub>G</sub> below the gas
+  limit. The filter itself is light: the closed-form projection is three scalar operations. The verification workload is
+  the Monte-Carlo campaign of &sect;6 and the QP cross-check, with the reduced-order dynamics integrated by explicit
+  Euler over N = 100 steps per trajectory (config-22021). No result in this paper depends on the speed of the campaign,
+  the filter is constant-time by construction, but the campaign is what makes the caps, the cross-check and the honest
+  negative reproducible at scale. No compute-cost figures enter this paper.</p>
+
+<p><strong>Latency-split deployment.</strong> Being solver-free is not merely elegant; it is what lets the certified
+  floor live <em>beneath</em> the learned controller in wall-clock time rather than beside it. Because the projection is
+  three scalar comparisons and a clip with a fixed branch count, it compiles to a small combinational look-up table that
+  evaluates the barrier edit in bounded time with no data-dependent iteration. The Kronos control architecture therefore
+  enforces the clamp in a latency-split arrangement: a software tier evaluates the full filter in about
+  <strong>42 &#181;s</strong> inside the real-time control task, while a hardware look-up-table tier re-evaluates the
+  same closed form in about <strong>0.055 &#181;s</strong> as the last stage before the actuator command latches, with
+  an independent edge interlock below both at sub-10 &#181;s. Safety enforcement never waits on the software: the
+  hardware tier is the floor, and it holds even if the software task overruns, stalls, or is mid-update. This is the
+  deployment consequence of the architecture's governing decision that the <em>clamp</em>, not the model, is the
+  safety-critical element, the AI advises and the boundary disposes, which is precisely what makes certification
+  tractable, since the object that must be verified is the fixed closed form rather than an unbounded learned policy. The
+  two tiers evaluate the identical projection, so the machine-precision cross-check certifies both. All timings are
+  enforcement latencies, not throughput or cost figures.</p>
+
+<figure class="full" aria-labelledby="latency-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 320" role="img" aria-label="A log-scale horizontal bar chart of enforcement latency in microseconds. The software tier evaluates the full filter in about 42 microseconds; the hardware look-up-table tier re-evaluates the same closed form in about 0.055 microseconds, roughly 764 times lower; an independent edge interlock sits below 10 microseconds. The hardware floor is the last stage before the actuator command latches, so safety never waits on the software.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The latency-split enforcement floor</text>
+        <text x="20" y="44" class="lbl">the same closed form evaluated in two tiers; the hardware floor never waits on the software</text>
+        <!-- log x gridlines 0.01 .. 100 us (155 px/decade) -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <line x1="90"  y1="60" x2="90"  y2="250" class="gridline"/><text x="90"  y="266">0.01</text>
+          <line x1="245" y1="60" x2="245" y2="250" class="gridline"/><text x="245" y="266">0.1</text>
+          <line x1="400" y1="60" x2="400" y2="250" class="gridline"/><text x="400" y="266">1</text>
+          <line x1="555" y1="60" x2="555" y2="250" class="gridline"/><text x="555" y="266">10</text>
+          <line x1="710" y1="60" x2="710" y2="250" class="gridline"/><text x="710" y="266">100</text>
+          <text x="400" y="288" font-weight="700">enforcement latency (&#181;s, log scale)</text>
+        </g>
+        <!-- axes -->
+        <line x1="90" y1="60" x2="90" y2="250" class="ax"/>
+        <line x1="90" y1="250" x2="710" y2="250" class="ax"/>
+        <!-- software tier bar (navy): axis origin to 42 us (x=652) -->
+        <rect x="90" y="92" width="562" height="34" rx="2" fill="#1e3a6a"/>
+        <text x="98" y="113" class="val" font-size="10" fill="#fff">software tier</text>
+        <text x="658" y="113" class="val" font-size="10" fill="#1e3a6a">~42 &#181;s</text>
+        <!-- hardware LUT bar (green, the floor): axis origin to 0.055 us (x=205) -->
+        <rect x="90" y="164" width="115" height="34" rx="2" fill="#2f6b43"/>
+        <text x="213" y="178" class="val" font-size="10" fill="#2f6b43">hardware look-up-table</text>
+        <text x="213" y="192" class="lbl" font-size="9">~0.055 &#181;s, last stage before the actuator latches</text>
+        <!-- single plasma accent: the enforcement floor marker at the bar end -->
+        <circle cx="205" cy="181" r="4.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <!-- edge interlock reference at 10 us -->
+        <line x1="555" y1="70" x2="555" y2="250" stroke="#9aa6b6" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="549" y="80" text-anchor="end" class="lbl" font-size="9" fill="#6b7482">independent edge interlock, sub-10 &#181;s</text>
+        <!-- ratio bracket from 0.055 us (x=205) to 42 us (x=652) -->
+        <line x1="205" y1="224" x2="652" y2="224" stroke="#8a93a3" stroke-width="1" stroke-dasharray="3 2"/>
+        <path d="M205 220 v8 M652 220 v8" stroke="#8a93a3" stroke-width="1"/>
+        <text x="428" y="240" text-anchor="middle" class="val" font-size="9.5" fill="#8a6a1e">~764&#215; lower than the software tier</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="latency-cap"><b>Figure 2. The latency-split enforcement floor.</b> Because the projection is three
+    scalar comparisons and a clip, the identical closed form runs in two tiers: a software tier evaluates the full filter
+    in about <b>42 &#181;s</b> inside the real-time control task, while a hardware look-up-table tier re-evaluates it in
+    about <b>0.055 &#181;s</b>, roughly <b>764&#215;</b> lower, as the last stage before the actuator command latches, with
+    an independent edge interlock below <b>10 &#181;s</b>. The hardware floor holds even if the software task overruns, so
+    safety enforcement never waits on the learned controller. All values are enforcement latencies, not throughput or cost.
+    <span class="chart-note">Alt text: a log-scale bar chart with a long navy software-tier bar at about 42 microseconds, a
+    short green hardware look-up-table bar at about 0.055 microseconds marked as the enforcement floor, and a dashed
+    reference line for the sub-10-microsecond edge interlock.</span></figcaption>
+</figure>
+<h2 class="sec" id="s5"><span class="n">5</span> The certified &#946;<sub>N</sub> clamp</h2>
+<p>The verification exercises the pressure barrier, the channel carried to a machine-checked result in gate KX-L1-A13.
+  From the anchor an unfiltered greedy controller that commands u = 1.25 (the performance-seeking extreme) drives
+  &#946;<sub>N</sub> monotonically to <strong>4.200</strong>, crossing the cap &#946;<sub>N</sub><sup>cap</sup> = 3.5
+  and violating the barrier on <strong>50 of 100</strong> steps (Figure 3, Table 1). The same command through the filter
+  is edited to hold &#946;<sub>N</sub> at exactly the cap, max &#946;<sub>N</sub> = <strong>3.500</strong>, with the
+  barrier value riding the boundary at min h = <strong>+0.000</strong> and <strong>0 of 100</strong> violations.</p>
+
+<figure aria-labelledby="clamp-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig1clamp"
+         aria-label="A line chart of normalised pressure beta_N against control step from 0 to 100. Both trajectories start at the design-point anchor 1.532. The unfiltered greedy controller rises past a dashed pressure-cap line at 3.5 into a shaded unsafe region and reaches 4.200 at step 100, violating on 50 of 100 steps. The CBF-filtered controller tracks it until about step 70, then is held flat at the 3.5 cap, reaching max 3.500 with 0 of 100 violations.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The certified pressure clamp: 0 of 100 violations</text>
+        <text x="20" y="44" class="lbl">normalised pressure beta_N over the 100-step frozen run (KX-L1-A13, config-22021)</text>
+        <!-- axes -->
+        <line x1="70" y1="80" x2="70" y2="300" class="ax"/>
+        <line x1="70" y1="300" x2="710" y2="300" class="ax"/>
+        <!-- y ticks: beta 1.5 .. 4.2 mapped 300..80 -->
+        <text x="60" y="304" text-anchor="end" class="lbl" font-size="9">1.5</text>
+        <line x1="70" y1="256" x2="710" y2="256" class="gridline"/><text x="60" y="260" text-anchor="end" class="lbl" font-size="9">2.0</text>
+        <line x1="70" y1="207" x2="710" y2="207" class="gridline"/><text x="60" y="211" text-anchor="end" class="lbl" font-size="9">2.6</text>
+        <line x1="70" y1="158" x2="710" y2="158" class="gridline"/><text x="60" y="162" text-anchor="end" class="lbl" font-size="9">3.2</text>
+        <text x="60" y="140" text-anchor="end" class="lbl" font-size="9">3.5</text>
+        <text x="60" y="84" text-anchor="end" class="lbl" font-size="9">4.2</text>
+        <!-- unsafe band above cap (cap y=133) -->
+        <rect x="70" y="80" width="640" height="53" class="bandpink" opacity="0.6"/>
+        <line x1="70" y1="133" x2="710" y2="133" stroke="#9b2f6e" stroke-width="1.6" stroke-dasharray="6 3"/>
+        <text x="704" y="127" text-anchor="end" class="lbl" font-size="9" fill="#9b2f6e">pressure cap beta_N^cap = 3.5  (h = 0)</text>
+        <!-- anchor line beta0=1.532 -> y ~ 297 -->
+        <line x1="70" y1="297" x2="710" y2="297" class="limline"/>
+        <text x="76" y="291" class="lbl" font-size="8.5">design-point anchor beta_N,0 = 1.532</text>
+        <!-- x ticks 0..100 mapped 70..710 -->
+        <text x="70" y="316" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <text x="198" y="316" text-anchor="middle" class="lbl" font-size="9">20</text>
+        <text x="326" y="316" text-anchor="middle" class="lbl" font-size="9">40</text>
+        <text x="454" y="316" text-anchor="middle" class="lbl" font-size="9">60</text>
+        <text x="582" y="316" text-anchor="middle" class="lbl" font-size="9">80</text>
+        <text x="710" y="316" text-anchor="middle" class="lbl" font-size="9">100</text>
+        <text x="390" y="340" text-anchor="middle" class="lbl">control step (N = 100)</text>
+        <text x="26" y="190" text-anchor="middle" class="lbl" transform="rotate(-90 26 190)">normalised pressure beta_N</text>
+        <!-- unfiltered (red): 1.532 -> crosses the cap at step 50 (x=390) -> 4.200 -->
+        <path d="M70 297 L198 232 L326 170 L390 133 L518 108 L710 82" fill="none" stroke="#b23b3b" stroke-width="2.4"/>
+        <circle cx="710" cy="82" r="3.4" fill="#b23b3b"/>
+        <text x="454" y="95" text-anchor="end" class="val" font-size="9" fill="#b23b3b">unfiltered &#8594; 4.200</text>
+        <text x="454" y="107" text-anchor="end" class="lbl" font-size="8" fill="#b23b3b">min h &#8722;0.20 · 50 of 100</text>
+        <!-- filtered (green): tracks until step ~50, then holds the cap at y=133 -->
+        <path d="M70 297 L198 232 L326 170 L384 137 L414 133 L710 133" fill="none" stroke="#2f7a44" stroke-width="2.6"/>
+        <circle cx="710" cy="133" r="3.4" fill="#2f7a44"/>
+        <text x="360" y="240" class="val" font-size="9" fill="#2f6b43">filtered holds the cap: max 3.500 · min h +0.000 · 0 of 100</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="clamp-cap"><b>Figure 3. The certified &#946;<sub>N</sub> clamp.</b> The pressure-barrier trajectory
+    over the 100-step frozen run (KX-L1-A13). The unfiltered greedy controller (red) overshoots to max
+    &#946;<sub>N</sub> = <b>4.200</b>; the CBF-filtered controller (green) is edited to hold max &#946;<sub>N</sub> =
+    <b>3.500</b> at the cap. Both start from &#946;<sub>N,0</sub> = 1.532. Terminal and extremal values are the register
+    anchors; the intermediate profile is the discrete-time closed-loop evolution of the reduced-order dynamics and the
+    closed-form projection.
+    <span class="chart-note">Alt text: a line chart of normalised pressure against control step; the unfiltered curve
+    rises past a dashed cap at 3.5 (crossing it at the midpoint, step 50) into a shaded unsafe region to 4.200, while the
+    filtered curve is held flat at the cap from step 50 onward.</span></figcaption>
+</figure>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 1.</b> Safety-filter verification on the breeder pressure barrier (gate KX-L1-A13, config-22021).
+  h = 1 &#8722; &#946;<sub>N</sub>/3.5 is the normalised barrier value (negative = outside the safe set). Monte-Carlo
+  over the N = 100-step frozen run.</caption>
+<thead><tr><th>Run</th><th>max &#946;<sub>N</sub></th><th>min h</th><th>Violations</th></tr></thead>
+<tbody>
+  <tr><td>nominal, unfiltered, greedy (u = 1.25)</td><td>4.200</td><td>&#8722;0.20</td><td>50 / 100</td></tr>
+  <tr><td>CBF-filtered (this work)</td><td><b>3.500</b></td><td><b>+0.000</b></td><td><b>0 / 100</b></td></tr>
+</tbody></table></div>
+
+<p>Figure 4 shows the barrier value h(t) directly: the filtered trajectory stays above the analytic certificate
+  h<sub>0</sub> e<sup>&#8722;&#947;t</sup> and never crosses zero, riding the boundary to min h = +0.000, while the
+  unfiltered trajectory crosses and settles at &#8722;0.20. Crucially, the filter delivers this using authority confined
+  to u &#8712; [1.061, 1.250]: as &#946;<sub>N</sub> approaches the cap the applied control relaxes toward the
+  equilibrium value u<sub>eq</sub> = 1.061 that exactly holds the state on the boundary, and it never touches the
+  actuator floor u<sub>min</sub> = 0.5. The certificate is therefore earned by barrier authority, not manufactured by
+  saturation, an important distinction for a safety claim.</p>
+
+<figure aria-labelledby="bar-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 330" role="img" id="fig2barrier"
+         aria-label="A line chart of the barrier value h against control step from 0 to 100. The filtered barrier value stays non-negative and rides the boundary toward plus zero, staying above a grey dashed certificate lower bound; the unfiltered barrier value crosses zero into a shaded unsafe region and settles near minus 0.20.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Forward invariance: the filtered barrier never leaves the safe set</text>
+        <text x="20" y="44" class="lbl">barrier value h = 1 &#8722; beta_N / 3.5 over the frozen run (KX-L1-A13)</text>
+        <!-- axes: h from 0.56 (y=70) to -0.22 (y=290); zero at y ~ 226 -->
+        <line x1="70" y1="64" x2="70" y2="300" class="ax"/>
+        <line x1="70" y1="300" x2="710" y2="300" class="ax"/>
+        <text x="60" y="74" text-anchor="end" class="lbl" font-size="9">+0.56</text>
+        <line x1="70" y1="150" x2="710" y2="150" class="gridline"/><text x="60" y="154" text-anchor="end" class="lbl" font-size="9">+0.28</text>
+        <!-- zero line -->
+        <line x1="70" y1="226" x2="710" y2="226" class="zero"/>
+        <text x="60" y="230" text-anchor="end" class="lbl" font-size="9">0.00</text>
+        <text x="60" y="290" text-anchor="end" class="lbl" font-size="9">&#8722;0.22</text>
+        <!-- unsafe band h<0 -->
+        <rect x="70" y="226" width="640" height="74" class="bandpink" opacity="0.6"/>
+        <text x="704" y="244" text-anchor="end" class="lbl" font-size="9" fill="#9b2f6e">unsafe region h &lt; 0</text>
+        <!-- x ticks -->
+        <text x="70" y="316" text-anchor="middle" class="lbl" font-size="9">0</text>
+        <text x="198" y="316" text-anchor="middle" class="lbl" font-size="9">20</text>
+        <text x="326" y="316" text-anchor="middle" class="lbl" font-size="9">40</text>
+        <text x="454" y="316" text-anchor="middle" class="lbl" font-size="9">60</text>
+        <text x="582" y="316" text-anchor="middle" class="lbl" font-size="9">80</text>
+        <text x="710" y="316" text-anchor="middle" class="lbl" font-size="9">100</text>
+        <text x="390" y="330" text-anchor="middle" class="lbl">control step (N = 100)</text>
+        <!-- certificate: h0=0.56 -> decays quickly toward ~0, grey dashed lower bound -->
+        <path d="M70 70 L198 196 L326 219 L454 224 L710 225" fill="none" stroke="#8a93a3" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <text x="486" y="219" class="lbl" font-size="8.5" fill="#6b7482">certificate h&#8320; e^(&#8722;&#947;t)</text>
+        <!-- filtered h: tracks until step ~50, then rides the boundary at +0.000, above cert -->
+        <path d="M70 70 L198 150 L326 205 L384 223 L414 225 L710 226" fill="none" stroke="#2f7a44" stroke-width="2.6"/>
+        <text x="300" y="206" class="val" font-size="9" fill="#2f6b43">filtered rides the boundary, min h +0.000</text>
+        <!-- unfiltered h: crosses zero at step 50 (x=390), settles at -0.20 -->
+        <path d="M70 70 L198 150 L326 205 L390 226 L518 258 L710 280" fill="none" stroke="#b23b3b" stroke-width="2.4"/>
+        <circle cx="710" cy="280" r="3.4" fill="#b23b3b"/>
+        <text x="596" y="276" class="lbl" font-size="8.5" fill="#b23b3b">unfiltered &#8594; &#8722;0.20</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="bar-cap"><b>Figure 4. Forward invariance.</b> The filtered barrier value (green) stays non-negative
+    and rides the boundary to min h = <b>+0.000</b>, bounded below by the analytic certificate
+    h<sub>0</sub> e<sup>&#8722;&#947;t</sup> (grey dashed) of the theorem; the unfiltered barrier (red) crosses zero and
+    reaches min h = <b>&#8722;0.20</b>. The shaded band is the unsafe region h &lt; 0.
+    <span class="chart-note">Alt text: a line chart of the barrier value against control step; the filtered curve stays
+    above zero and above a grey dashed certificate, while the unfiltered curve crosses zero into a shaded band and
+    settles near minus 0.20.</span></figcaption>
+</figure>
+
+<figure class="full" aria-labelledby="authority-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A step chart of the applied filtered control u against control step from 0 to 100. The control is held at the greedy command 1.250 while the state is far from the cap, then relaxes to the equilibrium-holding value 1.061 near step 49 as the pressure approaches the cap, and stays there. The actuator floor at 0.5 is never approached, so the certificate is earned by barrier authority rather than by saturation.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The certificate is earned by authority, not saturation</text>
+        <text x="20" y="44" class="lbl">applied filtered control u over the 100-step frozen run (KX-L1-A13); the floor stays untouched</text>
+        <!-- authority band [1.061, 1.250] -->
+        <rect x="70" y="85" width="640" height="48" fill="#f7efdb" opacity="0.8"/>
+        <text x="704" y="100" text-anchor="end" class="lbl" font-size="9" fill="#8a6a1e">applied authority u &#8712; [1.061, 1.250]</text>
+        <!-- axes -->
+        <line x1="70" y1="60" x2="70" y2="300" class="ax"/>
+        <line x1="70" y1="300" x2="710" y2="300" class="ax"/>
+        <!-- gridline / references -->
+        <line x1="70" y1="148" x2="710" y2="148" class="gridline"/>
+        <line x1="70" y1="133" x2="710" y2="133" class="limline"/>
+        <text x="76" y="129" class="lbl" font-size="8.5" fill="#8a6a1e">u_eq = 1.061 holds &#946;&#8345; on the boundary</text>
+        <!-- actuator floor -->
+        <line x1="70" y1="275" x2="710" y2="275" class="limline"/>
+        <text x="76" y="270" class="lbl" font-size="9" fill="#6b7482">actuator floor u_min = 0.5 (never approached)</text>
+        <!-- y ticks -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <text x="62" y="279">0.5</text><text x="62" y="152">1.0</text><text x="62" y="89">1.25</text>
+        </g>
+        <!-- x ticks -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="70" y="316">0</text><text x="198" y="316">20</text><text x="326" y="316">40</text>
+          <text x="454" y="316">60</text><text x="582" y="316">80</text><text x="710" y="316">100</text>
+          <text x="390" y="334" font-weight="700">control step (N = 100)</text>
+        </g>
+        <text x="24" y="180" class="lbl" font-size="10" transform="rotate(-90 24 180)" text-anchor="middle">applied control u</text>
+        <!-- applied control: 1.250 then relax to 1.061 near step 49 -->
+        <polyline points="70,85 380,85 380,133 710,133" fill="none" stroke="#1e3a6a" stroke-width="2.6"/>
+        <text x="150" y="78" class="val" font-size="9" fill="#1e3a6a">held at the greedy command u = 1.250</text>
+        <text x="470" y="127" class="val" font-size="9" fill="#1e3a6a">relaxed to the holding value u = 1.061</text>
+        <!-- single plasma accent: the relaxation knee -->
+        <circle cx="380" cy="85" r="5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="388" y="74" class="lbl" font-size="8.5" fill="#9b2f6e">barrier becomes active near step 49</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="authority-cap"><b>Figure 5. Authority, not saturation.</b> The applied filtered control over the
+    100-step run. While the state is far from the cap the command passes through at the greedy value u = <b>1.250</b>; as
+    &#946;<sub>N</sub> nears the cap near step <b>49</b> the filter relaxes it to the equilibrium-holding value
+    u<sub>eq</sub> = <b>1.061</b> that exactly keeps the state on the boundary. The applied control stays within
+    u &#8712; [<b>1.061</b>, <b>1.250</b>] and never approaches the actuator floor u<sub>min</sub> = <b>0.5</b>, so the
+    certificate is delivered by genuine barrier authority rather than by the actuator saturating.
+    <span class="chart-note">Alt text: a step chart of the applied control holding at 1.250, dropping to 1.061 near step
+    49, and staying there, with a pale band marking the used authority and a dashed floor at 0.5 far below, untouched.</span></figcaption>
+</figure>
+<h2 class="sec" id="s6"><span class="n">6</span> Adversarial verification at scale and the robust margin</h2>
+<p>A single frozen trajectory verifies the mechanism; it does not stress it. To probe the filter against commands chosen
+  to defeat it, we scale the verification into an adversarial injection campaign on the same reduced-order pressure
+  model. At each step an adversary is free to propose any command in the actuator box, including the greedy extreme,
+  random excursions, and worst-case pushes directly toward the cap, and the filter must return a safe edit. Over
+  <strong>3000</strong> deliberately unsafe proposed actions the filter projected <em>every one</em> back into the safe
+  set: <strong>3000 of 3000</strong> caught, <strong>0</strong> escapes across <strong>150,000</strong> filtered steps,
+  with the barrier holding h(x) &#8805; 0 at every step. This is the discrete-time invariance bound exercised at scale
+  rather than on one path, and it is the same closed form: no unsafe action survives the projection, because a proposed
+  command that would violate the tightened barrier is, by construction, replaced by the nearest command that does not.
+  The campaign does not weaken the theorem, the guarantee is analytic, but it falsifies the practical worry that some
+  adversarial command sequence slips through the decoupled projections, and it is the empirical evidence a safety case
+  pairs with the proof.</p>
+
+<p>The robust margin is equally transparent. For the affine pressure barrier the additive tightening is
+  &#951; = &#8741;&#8711;h<sub>&#946;</sub>&#8741; W = W / &#946;<sub>N</sub><sup>cap</sup>, so enlarging the declared
+  disturbance bound W moves the effective cap inward: the certified envelope shrinks continuously and auditably, and the
+  point at which the tightened constraint would conflict with the actuator box is the explicit boundary of the
+  guarantee's validity. Nothing is left to a tuned constant.</p>
+
+<figure class="full" aria-labelledby="adversarial-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A verification chart of the adversarial injection campaign. A full bar shows all 3000 deliberately unsafe proposed actions projected back into the safe set, 3000 of 3000 caught, with 0 escaped. Below, the cumulative safe-set escape count stays locked on zero across all 150,000 filtered steps, with the barrier value non-negative throughout and a minimum of 0.000.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">Adversarial verification at scale: zero escapes</text>
+        <text x="20" y="44" class="lbl">an adversary free to command the worst case at every step (KX-L1-A13)</text>
+        <!-- catch bar: 3000 proposed, 3000 caught -->
+        <rect x="90" y="66" width="600" height="30" rx="2" fill="none" stroke="#1e3a6a" stroke-width="1.4"/>
+        <rect x="90" y="66" width="600" height="30" rx="2" fill="#2f6b43"/>
+        <text x="100" y="86" class="val" font-size="10" fill="#fff">3000 of 3000 unsafe actions caught (100%)</text>
+        <text x="90" y="112" class="lbl" font-size="9">deliberately unsafe proposed actions, projected back into the safe set</text>
+        <text x="690" y="112" text-anchor="end" class="lbl" font-size="9" fill="#1e3a6a">0 escaped</text>
+        <!-- timeline: cumulative escapes vs step -->
+        <line x1="90" y1="150" x2="90" y2="290" class="ax"/>
+        <line x1="90" y1="290" x2="690" y2="290" class="ax"/>
+        <!-- escape region (never entered) -->
+        <rect x="90" y="158" width="600" height="130" class="bandpink" opacity="0.55"/>
+        <text x="400" y="200" text-anchor="middle" class="lbl" font-size="10" fill="#9b2f6e">escape region, never entered</text>
+        <text x="400" y="216" text-anchor="middle" class="lbl" font-size="8.5" fill="#9b2f6e">min barrier value h = 0.000; h(x) &#8805; 0 at every step</text>
+        <!-- zero-escape line (green), locked on 0 -->
+        <line x1="90" y1="290" x2="690" y2="290" stroke="#2f6b43" stroke-width="3"/>
+        <!-- single plasma accent: the zero-escape endpoint -->
+        <circle cx="690" cy="290" r="5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="684" y="283" text-anchor="end" class="val" font-size="9.5" fill="#9b2f6e">0 escapes at 150,000 steps</text>
+        <!-- y tick -->
+        <text x="82" y="294" text-anchor="end" class="lbl" font-size="9">0</text>
+        <text x="24" y="224" class="lbl" font-size="9.5" transform="rotate(-90 24 224)" text-anchor="middle">cumulative safe-set escapes</text>
+        <!-- x ticks 0..150000 -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="90" y="306">0</text><text x="290" y="306">50,000</text><text x="490" y="306">100,000</text><text x="690" y="306">150,000</text>
+          <text x="390" y="326" font-weight="700">filtered steps</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="adversarial-cap"><b>Figure 6. Adversarial verification at scale.</b> Against an adversary free to
+    propose any command in the actuator box at every step, including the greedy extreme and worst-case pushes toward the
+    cap, the filter projected <b>3000 of 3000</b> deliberately unsafe proposed actions back into the safe set. The
+    cumulative safe-set escape count stays locked on zero across all <b>150,000</b> filtered steps, with the barrier value
+    non-negative throughout and a minimum of <b>0.000</b>. This is the discrete-time invariance bound exercised at scale
+    rather than on one path; no unsafe action survives the projection.
+    <span class="chart-note">Alt text: a full green bar for 3000 of 3000 unsafe actions caught with zero escaped, above a
+    timeline where the cumulative-escape line stays flat on zero across 150,000 steps within a pale-pink region labelled
+    never entered.</span></figcaption>
+</figure>
+<h2 class="sec" id="s7"><span class="n">7</span> The de-risking layer at honest maturity, provenance, and the PINN negative</h2>
+<p>The filter is the certification core of a broader control-and-prognostics layer, and we report the companion
+  components with their maturity stated rather than smoothed (Figure 7, Table 2). Three results are machine-verified:
+  the zero-escape clamp (0 of 100), the adversarial campaign (3000 of 3000, 0 escapes), and the closed-form
+  cross-check (2.2 &#215; 10<sup>&#8722;16</sup>). A surrogate-accelerated Bayesian-optimisation loop with uncertainty
+  quantification reaches a leave-one-out coefficient of determination R<sup>2</sup> = <strong>0.987</strong> on a small
+  pilot design, a caveat we carry, not hide; a tensor-train transport surrogate reaches a relative-L<sup>2</sup> error
+  of 1.0 &#215; 10<sup>&#8722;4</sup> at large compression; a digital-twin quench prognostic for the consumable
+  centrepost gives a fused-precursor lead of 10 / 5 / 2.5 ms at progressively hotter initiation; and a probabilistic
+  remaining-useful-life estimate places the centrepost cartridge-replacement life at p<sub>10</sub>/p<sub>50</sub>/p<sub>90</sub>
+  = <strong>0.084 / 0.166 / 0.333</strong> full-power years over a 2 &#215; 10<sup>4</sup>-sample Monte-Carlo.</p>
+
+<figure aria-labelledby="mat-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" id="fig3maturity"
+         aria-label="A horizontal bar chart of the surrounding de-risking components ordered by maturity. Three machine-verified results, the CBF safety filter, the adversarial campaign and the closed-form cross-check, reach the full machine-verified mark; the precursor ensemble and hardware look-up-table clamp are demonstrated; the provenance-gated invariance result is integrity-conditioned; the Bayesian-optimisation surrogate, quench precursor and centrepost remaining-useful-life are pilot and Monte-Carlo items; and the native PINN solver is a shorter plasma-pink bar marked as an honest negative at 1.4 percent.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="24" class="val" font-size="13">The surrounding de-risking layer, at honest maturity</text>
+        <text x="20" y="42" class="lbl">each component placed on a maturity scale, with its metric; reported, not smoothed</text>
+        <!-- axis baseline -->
+        <line x1="190" y1="58" x2="190" y2="318" class="ax"/>
+        <!-- scale ticks -->
+        <text x="252" y="334" text-anchor="middle" class="lbl" font-size="8">honest negative</text>
+        <text x="392" y="334" text-anchor="middle" class="lbl" font-size="8">pilot</text>
+        <text x="548" y="334" text-anchor="middle" class="lbl" font-size="8">demonstrated</text>
+        <text x="690" y="334" text-anchor="middle" class="lbl" font-size="8">machine-verified</text>
+        <!-- bars: x from 190; width encodes maturity; row h=22, gap 2 -->
+        <!-- machine-verified (green), width 500 -->
+        <rect x="190" y="56" width="500" height="20" rx="2" fill="#2f7a44"/><text x="196" y="70" class="val" font-size="9" fill="#fff">CBF safety filter &#183; 0/100</text><text x="696" y="70" class="lbl" font-size="8" textLength="56.0" lengthAdjust="spacingAndGlyphs">machine-verified</text>
+        <rect x="190" y="80" width="500" height="20" rx="2" fill="#2f7a44"/><text x="196" y="94" class="val" font-size="9" fill="#fff">adversarial campaign &#183; 3000/3000</text><text x="696" y="94" class="lbl" font-size="8" textLength="56.0" lengthAdjust="spacingAndGlyphs">machine-verified</text>
+        <rect x="190" y="104" width="500" height="20" rx="2" fill="#2f7a44"/><text x="196" y="118" class="val" font-size="9" fill="#fff">closed-form vs QP &#183; 2.2e&#8722;16</text><text x="696" y="118" class="lbl" font-size="8" textLength="56.0" lengthAdjust="spacingAndGlyphs">machine-verified</text>
+        <!-- demonstrated (steel), width ~360 -->
+        <rect x="190" y="128" width="358" height="20" rx="2" fill="#4f6f93"/><text x="196" y="142" class="val" font-size="9" fill="#fff">precursor ensemble &#183; AUC 0.992</text><text x="554" y="142" class="lbl" font-size="8">demonstrated</text>
+        <rect x="190" y="152" width="358" height="20" rx="2" fill="#4f6f93"/><text x="196" y="166" class="val" font-size="9" fill="#fff">hardware-LUT clamp &#183; 0.055 &#181;s</text><text x="554" y="166" class="lbl" font-size="8">deployment</text>
+        <!-- conditioned (navy), width ~250 -->
+        <rect x="190" y="176" width="250" height="20" rx="2" fill="#12233f"/><text x="196" y="190" class="val" font-size="9" fill="#fff">provenance-gated &#183; 10/10 vs 1/10</text><text x="446" y="190" class="lbl" font-size="8">integrity-conditioned</text>
+        <!-- pilot (gold), width ~200 -->
+        <rect x="190" y="200" width="202" height="20" rx="2" fill="#b8882e"/><text x="196" y="214" class="val" font-size="9" fill="#fff">BO surrogate + UQ &#183; R&#178; 0.987</text><text x="398" y="214" class="lbl" font-size="8">pilot</text>
+        <rect x="190" y="224" width="202" height="20" rx="2" fill="#b8882e"/><text x="196" y="238" class="val" font-size="9" fill="#fff">quench precursor &#183; 10/5/2.5 ms</text><text x="398" y="238" class="lbl" font-size="8">twin-synthetic</text>
+        <rect x="190" y="248" width="202" height="20" rx="2" fill="#b8882e"/><text x="196" y="262" class="val" font-size="9" fill="#fff">centrepost RUL &#183; 0.084/0.166/0.333</text><text x="398" y="262" class="lbl" font-size="8">Monte-Carlo</text>
+        <!-- honest negative (plasma pink), width ~110 -->
+        <rect x="190" y="272" width="112" height="20" rx="2" fill="#F24FAA"/><text x="196" y="286" class="val" font-size="9" fill="#2a0a1b">native PINN &#183; 1.4%</text><text x="308" y="286" class="lbl" font-size="8" fill="#9b2f6e">honest negative (target 1.0%)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="mat-cap"><b>Figure 7. The surrounding de-risking layer, at honest maturity.</b> Each component is
+    placed on a maturity scale and labelled with its metric. Three results are <b>machine-verified</b> (green); the
+    precursor ensemble and hardware clamp are <b>demonstrated</b>; the provenance result is
+    <b>integrity-conditioned</b> (navy); the surrogate and prognostics are <b>pilot</b> and Monte-Carlo items (gold);
+    and the pre-registered native-PINN negative (<b>1.4%</b> against a <b>1.0%</b> target) is in plasma-pink.
+    <span class="chart-note">Alt text: a horizontal bar chart of de-risking components ordered by maturity, coloured
+    green for machine-verified, navy for integrity-conditioned, steel and gold for demonstrated and pilot items, and
+    plasma-pink for the honest PINN negative at 1.4 percent.</span></figcaption>
+</figure>
+
+<p><strong>Provenance-gated calibration as a precondition for the certificate.</strong> The forward-invariance theorem
+  assumes the barrier values are computed from a faithful state estimate. That assumption is not free: the barrier reads
+  the calibrated diagnostic feed, and a corrupted or stale calibration silently displaces the state the filter believes
+  it is protecting, so the projection is exact but onto the wrong set. Testing this directly, we ran the closed-form
+  clamp against the same adversarial load with and without a data-integrity gate on the calibration feed, the signed,
+  hash-chained lineage check whose ledger is the subject of a dedicated companion. With the provenance gate in place,
+  forward invariance was preserved on <strong>10 of 10</strong> barrier-preservation trials; with the gate removed, it
+  survived on only <strong>1 of 10</strong>. The deterministic guarantee is therefore <em>provenance-conditioned</em>:
+  the proof holds only over inputs that pass the integrity check, and calibration lineage is load-bearing for safety
+  rather than an audit convenience. We state this as an explicit precondition of the theorem and not a caveat buried in
+  a limitation. The same integrity discipline governs the precursor layer that arms the clamp before a fast event: a
+  fused strain-plus-magnetization quench-precursor detector fuses a reconstruction-error channel, a learned
+  density-likelihood channel, and a physics-residual channel by a confidence-weighted majority vote with calibrated
+  uncertainty, and on the frozen synthetic weak-fault benchmark it reaches an area-under-ROC of <strong>0.992</strong>
+  fused, against <strong>0.976</strong> magnetization-alone and <strong>0.921</strong> strain-alone, with a fused
+  precursor lead of <strong>47.2 ms</strong>, the time the clamp has to relax the command along the certified envelope
+  before the barrier would otherwise be reached.</p>
+
+<p><strong>A pre-registered honest negative.</strong> We also report a negative that we pre-registered and did not
+  reframe. A physics-informed neural network intended as a fast <em>native</em> equilibrium solver, a network trained to
+  satisfy the Grad-Shafranov residual and thereby replace the forward solver in the loop, reaches only
+  <strong>1.4%</strong> relative-L<sup>2</sup> error against the free-boundary reference, missing its <strong>1.0%</strong>
+  acceptance target. We report the miss as a miss. It does not affect the safety guarantee, which does not depend on the
+  PINN; it is a datum about where physics-informed learning does and does not yet clear an engineering bar, and it
+  belongs in the record alongside the successes. Calibrated, abstention-aware uncertainty is the natural home for
+  components that have not yet cleared their bar, and the filter is precisely the deterministic floor to which authority
+  falls back when a learned component abstains.</p>
+
+<div class="tbl-controls">
+  <input type="search" id="gateSearch" placeholder="Search results, tests, gates…" aria-label="Search the safety-filter gate roster">
+  <select id="fVerdict" aria-label="Filter by verdict">
+    <option value="">All verdicts</option>
+    <option value="reproduced">reproduced</option>
+    <option value="integrity-conditioned">integrity-conditioned</option>
+    <option value="deferred">deferred</option>
+  </select>
+  <span class="count" id="gateCount"></span>
+</div>
+<div class="tablewrap"><table class="data" id="gateTable"><thead><tr>
+  <th data-sort="result">Result / test <span class="ar">▲▼</span></th>
+  <th data-sort="value">Value <span class="ar">▲▼</span></th>
+  <th data-sort="basis">Basis / status <span class="ar">▲▼</span></th>
+  <th data-sort="code">Code <span class="ar">▲▼</span></th>
+  <th data-sort="serial">Gate <span class="ar">▲▼</span></th>
+  <th data-sort="verdict">Verdict <span class="ar">▲▼</span></th>
+</tr></thead>
+<tbody id="gateBody">
+  <tr data-verdict="reproduced" data-result="certified clamp" data-value="0" data-basis="closed-form projection" data-code="toolkit" data-serial="KX-L1-A13"><td>Certified &#946;<sub>N</sub> clamp</td><td>0 of 100 violations (vs 50/100); max &#946;<sub>N</sub> 3.500; min h +0.000</td><td>discrete-time invariance bound enforced each step; authority in [1.061, 1.250], floor 0.5 untouched</td><td>KRONOS_TOOLKIT</td><td>KX-L1-A13</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="closed-form vs qp" data-value="2.2e-16" data-basis="machine-precision cross-check" data-code="osqp" data-serial="KX-L1-A13"><td>Closed form vs general QP</td><td>L-infinity residual 2.2 &#215; 10<sup>&#8722;16</sup></td><td>the diagonal actuation collapses the CBF quadratic program to a clip, verified exact</td><td>OSQP-class</td><td>KX-L1-A13</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="adversarial campaign" data-value="3000" data-basis="injection campaign" data-code="toolkit" data-serial="KX-L1-A13"><td>Adversarial verification at scale</td><td>3000 of 3000 caught; 0 escapes over 150,000 steps</td><td>an adversary free to command the worst case at every step; barrier non-negative throughout</td><td>KRONOS_TOOLKIT</td><td>KX-L1-A13</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="latency-split clamp" data-value="0.055" data-basis="look-up-table floor" data-code="toolkit" data-serial="KX-L1-A13"><td>Latency-split hardware floor</td><td>~0.055 &#181;s LUT beneath a ~42 &#181;s software tier; sub-10 &#181;s edge interlock</td><td>the fixed closed form compiles to a combinational look-up table; enforcement never waits on the software</td><td>KRONOS_TOOLKIT</td><td>KX-L1-A13</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="precursor ensemble" data-value="0.992" data-basis="fused weak-fault benchmark" data-code="ensemble" data-serial="KX-L1-A20"><td>Quench-precursor ensemble</td><td>fused AUC 0.992 (vs 0.976 / 0.921); lead 47.2 ms</td><td>confidence-weighted vote of three channels with calibrated uncertainty</td><td>fused detector</td><td>KX-L1-A20</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="pressure cap" data-value="1.15" data-basis="ideal-mhd margins" data-code="dcon" data-serial="BR-L2-A19"><td>Pressure cap and q-kink margin</td><td>external-kink margin 1.15 to 1.31&#215;; q<sub>min</sub> 2.2</td><td>Mercier and ballooning stable on all surfaces; the no-wall cap carried into h<sub>&#946;</sub></td><td>DCON/GPEC-class</td><td>BR-L2-A19</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="equilibrium anchor" data-value="9.66" data-basis="free-boundary grad-shafranov" data-code="freegs" data-serial="BR-L1-A12"><td>Free-boundary equilibrium anchor</td><td>I<sub>p</sub> 9.66 MA; q<sub>95</sub> 2.90; 129 &#215; 129 solve</td><td>reproduces the anchor and the Troyon reference fixing the q-kink geometry</td><td>FreeGS</td><td>BR-L1-A12</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="reproduced" data-result="density cap" data-value="0.45" data-basis="neutronics first-wall load" data-code="openmc" data-serial="BR-CX-09"><td>Greenwald density cap</td><td>wall load binds near f<sub>G</sub> 0.36, below the 0.45 gas limit</td><td>Monte-Carlo transport with 2 &#215; 10<sup>4</sup>-history batches</td><td>OpenMC</td><td>BR-CX-09</td><td><span class="vtag ok">reproduced</span></td></tr>
+  <tr data-verdict="integrity-conditioned" data-result="provenance-conditioned" data-value="10" data-basis="integrity-gated trials" data-code="toolkit" data-serial="KX-L1-A13"><td>Provenance-conditioned certificate</td><td>10 of 10 preserved with the integrity gate; 1 of 10 without</td><td>the deterministic proof rests on a signed-lineage data-integrity precondition</td><td>signed-ledger gate</td><td>KX-L1-A13</td><td><span class="vtag warn">integrity-conditioned</span></td></tr>
+  <tr data-verdict="deferred" data-result="native pinn solver" data-value="1.4" data-basis="pre-registered negative" data-code="pinn" data-serial="KX-L1-A14"><td>Native PINN equilibrium solver</td><td>relative-L<sup>2</sup> 1.4% (target 1.0%)</td><td>a pre-registered honest negative; does not affect the safety guarantee</td><td>PINN</td><td>KX-L1-A14</td><td><span class="vtag def">deferred</span></td></tr>
+  <tr data-verdict="deferred" data-result="plant validation" data-value="reduced-order" data-basis="scope" data-code="higher-fidelity" data-serial="KX-L1-A13"><td>Plant-level guarantee (scope)</td><td>reduced-order envelope; declared disturbance bound</td><td>required-next: validation against core-transport, neoclassical and disruption simulation</td><td>higher-fidelity (companion)</td><td>KX-L1-A13</td><td><span class="vtag def">deferred</span></td></tr>
+</tbody></table></div>
+<p class="rail small" style="margin-top:8px">The roster is sortable (click a column) and filterable. Every row is a
+  frozen gate; the serials resolve in the Physics De-Risking Register. The integrity-conditioned and deferred
+  rows are the provenance precondition, the pre-registered negative, and the one open scope item, named openly.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 2.</b> The surrounding de-risking layer with maturity stated (gates KX-L1-A13/A14/A15/A20). Serials refer to
+  the register.</caption>
+<thead><tr><th>Component</th><th>Metric</th><th>Value</th><th>Maturity</th></tr></thead>
+<tbody>
+  <tr><td>CBF safety filter</td><td>barrier violations</td><td>0 / 100 (vs 50 / 100)</td><td><b>machine-verified (KX-L1-A13)</b></td></tr>
+  <tr><td>adversarial campaign</td><td>unsafe actions caught</td><td>3000 / 3000; 0 escapes</td><td><b>machine-verified (scaled)</b></td></tr>
+  <tr><td>closed form vs QP</td><td>L-infinity residual</td><td>2.2 &#215; 10<sup>&#8722;16</sup></td><td>machine-verified</td></tr>
+  <tr><td>provenance-gated invariance</td><td>trials preserved</td><td>10 / 10 (vs 1 / 10 off)</td><td><b>integrity-conditioned</b></td></tr>
+  <tr><td>precursor ensemble (KX-L1-A20)</td><td>fused AUC / lead</td><td>0.992 / 47.2 ms</td><td>fused-detector demonstrated</td></tr>
+  <tr><td>hardware-LUT clamp</td><td>enforcement latency</td><td>~0.055 &#181;s (floor)</td><td>deployment-characterised</td></tr>
+  <tr><td>BO surrogate + UQ</td><td>leave-one-out R<sup>2</sup></td><td>0.987</td><td>pilot design (caveat carried)</td></tr>
+  <tr><td>tensor-train transport</td><td>relative-L<sup>2</sup></td><td>1.0 &#215; 10<sup>&#8722;4</sup></td><td>surrogate demonstrated</td></tr>
+  <tr><td>quench precursor (KX-L1-A15)</td><td>fused lead time</td><td>10 / 5 / 2.5 ms</td><td>twin-synthetic</td></tr>
+  <tr><td>centrepost RUL</td><td>p<sub>10</sub>/p<sub>50</sub>/p<sub>90</sub></td><td>0.084 / 0.166 / 0.333 fpy</td><td>Monte-Carlo prognostic</td></tr>
+  <tr><td>native PINN solver</td><td>relative-L<sup>2</sup></td><td>1.4% (target 1.0%)</td><td><b>honest negative</b></td></tr>
+</tbody></table></div>
+
+<figure class="full" aria-labelledby="provenance-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A grid comparison of forward-invariance barrier-preservation trials with and without the calibration-integrity gate. With the signed-lineage gate on, all 10 of 10 trials preserved forward invariance; with the gate removed, only 1 of 10 survived. The deterministic proof therefore rests on a data-integrity precondition.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The certificate is provenance-conditioned</text>
+        <text x="20" y="44" class="lbl">forward invariance holds only over inputs that pass the signed-lineage integrity check (KX-L1-A13)</text>
+        <!-- group labels -->
+        <text x="233" y="82" text-anchor="middle" class="val" font-size="11" fill="#2f6b43">integrity gate ON</text>
+        <text x="523" y="82" text-anchor="middle" class="val" font-size="11" fill="#9b2f6e">integrity gate OFF</text>
+        <!-- ON group: 10/10 green -->
+        <g fill="#2f6b43" stroke="#2f6b43" stroke-width="1">
+          <rect x="190" y="96" width="40" height="28" rx="3"/><rect x="236" y="96" width="40" height="28" rx="3"/>
+          <rect x="190" y="130" width="40" height="28" rx="3"/><rect x="236" y="130" width="40" height="28" rx="3"/>
+          <rect x="190" y="164" width="40" height="28" rx="3"/><rect x="236" y="164" width="40" height="28" rx="3"/>
+          <rect x="190" y="198" width="40" height="28" rx="3"/><rect x="236" y="198" width="40" height="28" rx="3"/>
+          <rect x="190" y="232" width="40" height="28" rx="3"/><rect x="236" y="232" width="40" height="28" rx="3"/>
+        </g>
+        <!-- OFF group: 1 preserved (plasma accent) + 9 lost (pale) -->
+        <rect x="480" y="96" width="40" height="28" rx="3" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <g fill="#eef2f8" stroke="#c9d2e0" stroke-width="1">
+          <rect x="526" y="96" width="40" height="28" rx="3"/>
+          <rect x="480" y="130" width="40" height="28" rx="3"/><rect x="526" y="130" width="40" height="28" rx="3"/>
+          <rect x="480" y="164" width="40" height="28" rx="3"/><rect x="526" y="164" width="40" height="28" rx="3"/>
+          <rect x="480" y="198" width="40" height="28" rx="3"/><rect x="526" y="198" width="40" height="28" rx="3"/>
+          <rect x="480" y="232" width="40" height="28" rx="3"/><rect x="526" y="232" width="40" height="28" rx="3"/>
+        </g>
+        <!-- degradation arrow -->
+        <path d="M300 174 H460" stroke="#8a93a3" stroke-width="1.6" fill="none"/>
+        <path d="M460 174 l-9 -4 0 8 z" fill="#8a93a3"/>
+        <text x="380" y="166" text-anchor="middle" class="lbl" font-size="9" fill="#6b7482">gate removed</text>
+        <!-- big counts -->
+        <text x="233" y="288" text-anchor="middle" class="val" font-size="13" fill="#2f6b43">10 / 10 preserved</text>
+        <text x="523" y="288" text-anchor="middle" class="val" font-size="13" fill="#9b2f6e">1 / 10 preserved</text>
+        <text x="390" y="314" text-anchor="middle" class="lbl" font-size="8.5">each cell is one barrier-preservation trial; a corrupted or stale calibration displaces the state the filter protects</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="provenance-cap"><b>Figure 8. A provenance-conditioned certificate.</b> The forward-invariance
+    theorem assumes the barrier reads a faithful state estimate. Run against the same adversarial load with and without a
+    signed, hash-chained integrity gate on the calibration feed, forward invariance was preserved on <b>10 of 10</b>
+    barrier-preservation trials with the gate and on only <b>1 of 10</b> without it. The deterministic guarantee is
+    therefore provenance-conditioned: the proof holds only over inputs that pass the integrity check, and calibration
+    lineage is load-bearing for safety, stated as an explicit precondition rather than buried as a caveat.
+    <span class="chart-note">Alt text: two ten-cell grids; the integrity-gate-on grid is fully green at 10 of 10, while
+    the gate-off grid has a single filled cell and nine empty cells at 1 of 10, with an arrow marking the removal of the
+    gate.</span></figcaption>
+</figure>
+<figure class="full" aria-labelledby="precursor-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 340" role="img" aria-label="A bar chart of area under the ROC curve for the quench-precursor detector on a zoomed axis from 0.90 to 1.00. Strain alone reaches 0.921, magnetization alone 0.976, and the confidence-weighted fusion of three channels 0.992, the highest, with a fused precursor lead of 47.2 milliseconds.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The quench-precursor ensemble: fusion beats any single channel</text>
+        <text x="20" y="44" class="lbl">area under ROC on the frozen synthetic weak-fault benchmark (KX-L1-A20)</text>
+        <!-- axes -->
+        <line x1="90" y1="60" x2="90" y2="290" class="ax"/>
+        <line x1="90" y1="290" x2="710" y2="290" class="ax"/>
+        <!-- y gridlines / ticks (0.90..1.00) -->
+        <g class="lbl" font-size="9" text-anchor="end">
+          <line x1="90" y1="60"  x2="710" y2="60"  class="gridline"/><text x="82" y="63">1.00</text>
+          <line x1="90" y1="106" x2="710" y2="106" class="gridline"/><text x="82" y="109">0.98</text>
+          <line x1="90" y1="152" x2="710" y2="152" class="gridline"/><text x="82" y="155">0.96</text>
+          <line x1="90" y1="198" x2="710" y2="198" class="gridline"/><text x="82" y="201">0.94</text>
+          <line x1="90" y1="244" x2="710" y2="244" class="gridline"/><text x="82" y="247">0.92</text>
+          <text x="82" y="293">0.90</text>
+        </g>
+        <text x="30" y="175" class="lbl" font-size="10" transform="rotate(-90 30 175)" text-anchor="middle">area under ROC (axis starts at 0.90)</text>
+        <!-- bars -->
+        <rect x="140" y="242" width="92" height="48" rx="2" fill="#b8882e"/>
+        <text x="186" y="236" text-anchor="middle" class="val" font-size="10" fill="#8a6a1e">0.921</text>
+        <rect x="324" y="115" width="92" height="175" rx="2" fill="#1e3a6a"/>
+        <text x="370" y="109" text-anchor="middle" class="val" font-size="10" fill="#1e3a6a">0.976</text>
+        <rect x="508" y="78" width="92" height="212" rx="2" fill="#2f6b43"/>
+        <text x="554" y="72" text-anchor="middle" class="val" font-size="10" fill="#2f6b43">0.992</text>
+        <!-- single plasma accent on the fused winner + lead callout -->
+        <circle cx="554" cy="78" r="4.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <line x1="600" y1="92" x2="648" y2="92" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="652" y="88" class="val" font-size="9" fill="#9b2f6e">fused precursor</text>
+        <text x="652" y="100" class="val" font-size="9" fill="#9b2f6e">lead 47.2 ms</text>
+        <!-- x labels -->
+        <g class="lbl" font-size="9" text-anchor="middle">
+          <text x="186" y="306">strain alone</text>
+          <text x="370" y="306">magnetization alone</text>
+          <text x="554" y="306">fused (3 channels)</text>
+          <text x="400" y="328" font-weight="700">detector channel</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="precursor-cap"><b>Figure 9. Fusion beats any single precursor channel.</b> Area under the ROC curve
+    for the quench-precursor detector that arms the clamp, on the frozen synthetic weak-fault benchmark. A
+    confidence-weighted majority vote of three channels reaches <b>0.992</b> fused, against <b>0.976</b>
+    magnetization-alone and <b>0.921</b> strain-alone, with a fused precursor lead of <b>47.2 ms</b>, the time the clamp
+    has to relax the command along the certified envelope before the barrier would otherwise be reached. The vertical axis
+    starts at 0.90 to resolve the differences.
+    <span class="chart-note">Alt text: three bars on an axis from 0.90 to 1.00, strain alone shortest at 0.921,
+    magnetization alone taller at 0.976, and the fused three-channel detector tallest at 0.992, marked with a 47.2
+    millisecond lead.</span></figcaption>
+</figure>
+<h2 class="sec" id="s8"><span class="n">8</span> The assurance ladder and the safety case</h2>
+<p>The certificate this paper delivers is a strong but specific one: forward invariance enforced <em>per step</em>. It
+  is the first rung of a ladder of guarantees, and honesty about a safety case means naming which rungs are demonstrated
+  here and which are required-next (Table 3). The rung above per-step invariance is <em>formal reachability</em>: rather
+  than certifying each step, compute the entire set of states the closed loop can ever reach and prove it never meets
+  the unsafe region, via Hamilton-Jacobi reachability for the physical dynamics combined with neural-network
+  verification to bound a learned controller's outputs. A second rung is <em>runtime assurance</em> in the Simplex
+  sense: pair the performant-but-hard-to-verify learned controller with a certified baseline and switch to the baseline
+  outside the performance region, and the closed-form clamp of this paper <em>is</em> exactly that certified baseline,
+  the object beneath the switch, formalised with a signed decision ledger in a dedicated companion. A third rung
+  strengthens the per-barrier exponential decay into a whole-loop <em>input-to-state-stability</em> statement for the
+  coupled twin-and-controller system, a certificate our result implies barrier-by-barrier but does not yet prove for the
+  full loop. On the learning side, distribution-free <em>conformal</em> intervals upgrade calibrated uncertainty into a
+  finite-sample coverage guarantee the gating logic can rely on, and out-of-distribution detection hands authority back
+  to this deterministic floor when the plant leaves the validated envelope. The point of the ladder is not to overclaim:
+  the per-step guarantee is real and verified, the higher rungs are named as roadmap, and the filter is what the higher
+  rungs fall back to.</p>
+
+<div class="tablewrap"><table class="data"><caption class="small" style="text-align:left;color:var(--muted);padding:6px 0">
+  <b>Table 3.</b> The assurance ladder as the Kronos control architecture defines it. This paper delivers the first rung
+  and is the certified fallback for the rest.</caption>
+<thead><tr><th>Rung</th><th>Formal statement</th><th>Status</th></tr></thead>
+<tbody>
+  <tr><td>per-step forward invariance</td><td>&#7430;<sub>i</sub> &#8805; &#8722;&#947;<sub>i</sub> h<sub>i</sub> &#8658; h<sub>i</sub>(x(t)) &#8805; 0</td><td><b>this paper (verified)</b></td></tr>
+  <tr><td>formal reachability</td><td>Reach(&#120039;<sub>0</sub>) &#8745; &#120039;<sub>unsafe</sub> = &#8709;</td><td>required-next</td></tr>
+  <tr><td>runtime assurance (Simplex)</td><td>u = &#960;<sub>AI</sub> if x &#8712; &#120039;<sub>perf</sub>, else &#960;<sub>safe</sub></td><td>filter = &#960;<sub>safe</sub></td></tr>
+  <tr><td>whole-loop ISS / Lyapunov</td><td>V&#775; &#8804; &#8722;&#945;(&#8741;x&#8741;) + &#947;(&#8741;d&#8741;)</td><td>required-next</td></tr>
+  <tr><td>conformal coverage</td><td>P(y &#8712; &#264;(x)) &#8805; 1 &#8722; &#945;</td><td>companion</td></tr>
+  <tr><td>OOD / epistemic gating</td><td>Var[u | x, &#952;] &gt; &#964; &#8658; hand to floor</td><td>companion</td></tr>
+</tbody></table></div>
+
+<p>A regulator does not read a theorem in isolation; it reads a structured argument that the plant is safe, discharged
+  by named evidence. The Kronos control architecture organises that argument as a Goal-Structuring-Notation assurance
+  case and, at the hazard level, as a bow-tie. This paper is not the whole case, but it is the discharge of its first
+  and most load-bearing sub-claim. The top claim (the AI-controlled plant is safe) decomposes over layers of protection
+  into a deterministic clamp that bounds every action, a hardware failsafe independent of the AI, and the requirement
+  that models be validated, monitored and auditable. The evidence that discharges the first of these is precisely the
+  result of this paper: the closed-form projection with its forward-invariance proof and its 3000 of 3000, 0 of 150,000
+  zero-escape verification. In the complementary bow-tie, threats, sensor or channel loss, model drift, actuator fault,
+  are each stopped by an independent prevention barrier before the top event (loss of plasma control), and the certified
+  clamp <em>is</em> that prevention barrier: it is the object placed between every proposed action and the top event, so
+  that no single learned-component failure crosses to the actuator. Stating the safety case this way makes the scope of
+  the certificate legible, and it names the provenance precondition of &sect;7 as an explicit assumption feeding that
+  evidence, rather than leaving it implicit.</p>
+
+<figure class="full" aria-labelledby="ladder-cap">
+  <div class="figwrap">
+    <svg class="svgfig" viewBox="0 0 760 360" role="img" aria-label="A six-rung assurance ladder. The base rung, per-step forward invariance, is delivered and verified in this paper. Above it are formal reachability (required-next), runtime assurance in the Simplex sense where the filter is the safe policy, whole-loop input-to-state stability (required-next), conformal coverage (companion), and out-of-distribution epistemic gating (companion). Every higher rung falls back to the certified floor.">
+      <g font-family="Verdana,Arial,sans-serif">
+        <text x="20" y="26" class="val" font-size="13">The assurance ladder</text>
+        <text x="20" y="44" class="lbl">this paper delivers the first rung; the filter is the certified fallback for the rest</text>
+        <!-- rails -->
+        <line x1="140" y1="68" x2="140" y2="318" stroke="var(--line)" stroke-width="3"/>
+        <line x1="620" y1="68" x2="620" y2="318" stroke="var(--line)" stroke-width="3"/>
+        <!-- rung 6 (top): OOD gating, companion (gold) -->
+        <rect x="142" y="65" width="476" height="30" rx="3" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="152" y="80" class="val" font-size="10" fill="#12233f">OOD / epistemic gating</text>
+        <text x="152" y="91" class="lbl" font-size="8">Var[u | x, &#952;] &gt; &#964; &#8658; hand to floor</text>
+        <rect x="492" y="70" width="120" height="20" rx="10" fill="#b8882e"/><text x="552" y="84" text-anchor="middle" class="val" font-size="8.5" fill="#fff">companion</text>
+        <!-- rung 5: conformal coverage, companion (gold) -->
+        <rect x="142" y="109" width="476" height="30" rx="3" fill="#f7efdb" stroke="#b8882e"/>
+        <text x="152" y="124" class="val" font-size="10" fill="#12233f">conformal coverage</text>
+        <text x="152" y="135" class="lbl" font-size="8">P(y &#8712; &#264;(x)) &#8805; 1 &#8722; &#945;</text>
+        <rect x="492" y="114" width="120" height="20" rx="10" fill="#b8882e"/><text x="552" y="128" text-anchor="middle" class="val" font-size="8.5" fill="#fff">companion</text>
+        <!-- rung 4: whole-loop ISS, required-next (navy) -->
+        <rect x="142" y="153" width="476" height="30" rx="3" fill="#eef2f8" stroke="#1e3a6a"/>
+        <text x="152" y="168" class="val" font-size="10" fill="#12233f">whole-loop ISS / Lyapunov</text>
+        <text x="152" y="179" class="lbl" font-size="8">dV/dt &#8804; &#8722;&#945;(&#8741;x&#8741;) + &#947;(&#8741;d&#8741;)</text>
+        <rect x="492" y="158" width="120" height="20" rx="10" fill="#1e3a6a"/><text x="552" y="172" text-anchor="middle" class="val" font-size="8.5" fill="#fff">required-next</text>
+        <!-- rung 3: runtime assurance (Simplex), filter = pi_safe (green) -->
+        <rect x="142" y="197" width="476" height="30" rx="3" fill="#eef5ef" stroke="#2f6b43"/>
+        <text x="152" y="212" class="val" font-size="10" fill="#12233f">runtime assurance (Simplex)</text>
+        <text x="152" y="223" class="lbl" font-size="8">u = &#960;_AI in X_perf, else &#960;_safe</text>
+        <rect x="492" y="202" width="120" height="20" rx="10" fill="#2f6b43"/><text x="552" y="216" text-anchor="middle" class="val" font-size="8.5" fill="#fff">filter = &#960;_safe</text>
+        <!-- rung 2: formal reachability, required-next (navy) -->
+        <rect x="142" y="241" width="476" height="30" rx="3" fill="#eef2f8" stroke="#1e3a6a"/>
+        <text x="152" y="256" class="val" font-size="10" fill="#12233f">formal reachability</text>
+        <text x="152" y="267" class="lbl" font-size="8">Reach(X&#8320;) &#8745; X_unsafe = &#8709;</text>
+        <rect x="492" y="246" width="120" height="20" rx="10" fill="#1e3a6a"/><text x="552" y="260" text-anchor="middle" class="val" font-size="8.5" fill="#fff">required-next</text>
+        <!-- rung 1 (base): per-step forward invariance, this paper (green) -->
+        <rect x="142" y="285" width="476" height="30" rx="3" fill="#eef5ef" stroke="#2f6b43" stroke-width="2"/>
+        <text x="152" y="300" class="val" font-size="10" fill="#12233f">per-step forward invariance</text>
+        <text x="152" y="311" class="lbl" font-size="8">dh/dt &#8805; &#8722;&#947;h &#8658; h(x) &#8805; 0</text>
+        <rect x="492" y="290" width="120" height="20" rx="10" fill="#2f6b43"/><text x="552" y="304" text-anchor="middle" class="val" font-size="8.5" fill="#fff">this paper (verified)</text>
+        <!-- single plasma accent: delivered base rung -->
+        <circle cx="140" cy="300" r="5.5" fill="var(--plasma)" stroke="#9b2f6e" stroke-width="1"/>
+        <text x="118" y="304" text-anchor="end" class="lbl" font-size="8" fill="#9b2f6e">you are here</text>
+        <!-- fallback arrow -->
+        <path d="M640 100 V300" stroke="#8a93a3" stroke-width="1.6" fill="none"/>
+        <path d="M640 300 l-4 -9 8 0 z" fill="#8a93a3"/>
+        <text x="654" y="200" class="lbl" font-size="8.5" fill="#6b7482" transform="rotate(90 654 200)" text-anchor="middle">higher rungs fall back to the floor</text>
+        <!-- legend -->
+        <g font-size="8.5">
+          <rect x="90" y="336" width="12" height="12" rx="2" fill="#eef5ef" stroke="#2f6b43"/><text x="108" y="346" class="lbl">delivered (this paper / filter)</text>
+          <rect x="300" y="336" width="12" height="12" rx="2" fill="#eef2f8" stroke="#1e3a6a"/><text x="318" y="346" class="lbl">required-next</text>
+          <rect x="430" y="336" width="12" height="12" rx="2" fill="#f7efdb" stroke="#b8882e"/><text x="448" y="346" class="lbl">companion</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="ladder-cap"><b>Figure 10. The assurance ladder.</b> The per-step forward-invariance certificate this
+    paper delivers is the first rung of a ladder of guarantees. Above it sit <b>formal reachability</b> and a
+    <b>whole-loop input-to-state-stability</b> statement (both required-next), <b>runtime assurance</b> in the Simplex
+    sense where this filter is exactly the certified safe policy &#960;<sub>safe</sub>, and <b>conformal coverage</b> and
+    <b>out-of-distribution gating</b> (companions). The base rung is verified here; every higher rung falls back to this
+    deterministic floor, so the ladder names its roadmap without overclaiming.
+    <span class="chart-note">Alt text: a six-rung ladder with the base rung, per-step forward invariance, highlighted as
+    delivered in this paper, two navy required-next rungs, a green runtime-assurance rung where the filter is the safe
+    policy, and two gold companion rungs, with an arrow showing higher rungs falling back to the floor.</span></figcaption>
+</figure>
+<h2 class="sec" id="s9"><span class="n">9</span> Limitations, scope, and conclusion</h2>
+<p>One gate is honestly open. The guarantee is for the reduced-order three-state operating-envelope model, not the full
+  gyrokinetic and MHD plasma; the barriers are operational proxies and the caps are declared margins. The pressure
+  dynamics are a one-dimensional design-point-anchored surrogate, verified over 100 explicit-Euler steps. Elevating the
+  result to a plant-level guarantee requires validating the model against higher-fidelity core-transport, neoclassical
+  and disruption simulation, named here as required-next and open. The zero-escape property holds for the declared
+  disturbance bound &#8741;w&#8741; &#8804; W; a larger disturbance is explicitly out of scope, and the additive
+  tightening makes that dependence visible. Finally, QP feasibility near simultaneous multi-limit saturation is an
+  empirical result on this model, not a theorem. These are the boundaries of the claim, stated so an auditor need not
+  discover them.</p>
+
+<p>A robust, disturbance-tightened control-barrier filter with a closed-form separable projection provides a
+  deterministic, constant-time, solver-free safety layer that wraps an arbitrary controller and provably keeps a
+  compact spherical-tokamak breeder inside its safe operating envelope. On the frozen breeder pressure barrier the
+  filtered controller holds &#946;<sub>N</sub> &#8804; <strong>3.500</strong> with <strong>0 of 100</strong> violations
+  and min h = <strong>+0.000</strong>, against a greedy unfiltered controller that reaches <strong>4.200</strong> and
+  violates on <strong>50 of 100</strong> (min h &#8722;0.20); scaled to an adversarial injection campaign it catches
+  <strong>3000 of 3000</strong> unsafe proposed actions with <strong>0</strong> escapes over <strong>150,000</strong>
+  steps; the closed form matches a general QP solver to <strong>2.2 &#215; 10<sup>&#8722;16</sup></strong>; and an
+  analytic forward-invariance theorem accompanies the verification. Because the projection is three scalar operations,
+  it deploys as a latency-split hardware clamp that enforces the barrier at ~<strong>0.055 &#181;s</strong> beneath the
+  software controller, so safety never waits on the AI. Two findings are reported openly: the certificate is
+  provenance-conditioned, holding on 10 of 10 trials with a calibration-integrity gate and 1 of 10 without, so lineage
+  is load-bearing for safety; and a native PINN equilibrium solver reaches 1.4% relative-L<sup>2</sup> against a 1.0%
+  target and is reported as a miss. The per-step guarantee is placed openly within a stronger assurance ladder and
+  inside a safety case in which the clamp is the load-bearing prevention barrier; this paper delivers the first rung and
+  is the certified fallback for the rest. The filter is the certified floor beneath the learned and predictive
+  controllers of this series. No net-electricity claim is made for the breeder, which is a separate machine with a fuel
+  mission; the economics of the line is reported separately and is not part of this record.</p>
+
+</div><!-- /prose -->
+
+<!-- ════════════════════ INTERLINK WEB ════════════════════ -->
+<h2 class="sec" id="interlink"><span class="n">↔</span> Where this sits</h2>
+<div class="linkgrid">
+  <div class="linkcard"><h4>Related papers in this edition</h4>
+    <div class="rail-item"><div><a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html">The Physics De-Risking Register</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a><span class="d">Hub · evidence register · register</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-003-aegis-burner/the-aegis-forward-base-burner-q-e-closure-plug-requirement.html">The Aegis Forward-Base Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24899190" title="DOI">DOI</a><span class="d">Pillar · Burner (Aegis) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-004-metrovolt-burner/the-metrovolt-data-center-burner-direct-dc-campus-power.html">The MetroVolt Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546743" title="DOI">DOI</a><span class="d">Pillar · Burner (MetroVolt) · BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-075-power-delivery-topologies-for-a-d-he-tandem-mirror-data/power-delivery-topologies-for-a-d-3he-tandem-mirror-data-center.html">Power-Delivery Topologies for a D–³He Tandem-Mirror Data-Center Burner</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546897" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-077-maturity-gated-actuation-authority/maturity-gated-actuation-authority-binding-pcmm-verification.html">Maturity-Gated Actuation Authority</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546902" title="DOI">DOI</a><span class="d">cross-cutting</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-074-metrovolt-hvdc-native-power-interface/the-direct-energy-converter-to-load-interface-in-a-d-3he-tandem.html">The Direct-Energy-Converter-to-Load Interface in a D–³He Tandem-Mirror Data-Ce…</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546894" title="DOI">DOI</a><span class="d">BURNER</span></div></div>
+    <div class="rail-item"><div><a href="../KFE-078-sub-millisecond-neural-equilibrium-reconstruction-robus/sub-millisecond-neural-equilibrium-reconstruction-robust-to.html">Sub-Millisecond Neural Equilibrium Reconstruction Robust to Sensor Dropout</a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546903" title="DOI">DOI</a><span class="d">BREEDER</span></div></div>
+  </div>
+  <div class="linkcard">
+    <h4>This paper's node in the edition graph</h4>
+    <svg class="svgfig" viewBox="0 0 360 230" role="img" aria-label="This paper, the certified control-barrier safety filter at the centre, linking to the de-risking register, the Hyperion breeder platform, the ideal-MHD stability study, the model-predictive burn controller, the safe reinforcement-learning policy, and the runtime-assurance signed-ledger companion.">
+      <g font-family="Verdana,Arial,sans-serif" font-size="10">
+        <line x1="180" y1="118" x2="180" y2="40"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="70"  y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="300" y2="92"  stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="96"  y2="188" stroke="var(--line)"/>
+        <line x1="180" y1="118" x2="264" y2="188" stroke="var(--line)"/>
+        <g text-anchor="middle">
+          <g class="hubnode"><circle cx="180" cy="30" r="18" fill="#f7efdb" stroke="#e6d4a6"/><text x="180" y="14" class="lbl">MPC</text></g>
+          <g class="hubnode"><circle cx="64" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="40" y="76" class="lbl">safe RL</text></g>
+          <g class="hubnode"><circle cx="300" cy="90" r="17" fill="#f7efdb" stroke="#e6d4a6"/><text x="320" y="76" class="lbl">runtime</text></g>
+          <g class="hubnode"><circle cx="92" cy="188" r="17" fill="var(--kfe-navy)"/><text x="92" y="216" class="lbl">register</text></g>
+          <g class="hubnode"><circle cx="268" cy="188" r="17" fill="#f1ecf6" stroke="#ddd2e6"/><text x="268" y="216" class="lbl">MHD caps</text></g>
+          <g class="hubnode"><circle cx="180" cy="122" r="25" fill="#fdeef7" stroke="var(--plasma)" stroke-width="2"/><text x="180" y="133" font-size="8.5" fill="var(--kfe-gold)">safety filter</text></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="rail small"><b>The certified floor of the control architecture:</b> this paper is the control-barrier safety
+  filter that wraps any nominal controller and provably keeps the breeder inside its declared envelope. Its gate serials
+  resolve in the register (<a href="../KFE-001-de-risking-register/the-physics-de-risking-register-gate-by-gate-evidence.html"><i>The Physics De-Risking Register</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546453" title="DOI">DOI</a>); the machine whose envelope it certifies is the Hyperion breeder (<a href="../KFE-002-breeder/hyperion-as-a-strategic-materials-platform-gain-tritium-breeding.html"><i>Hyperion as a Strategic-Materials Platform</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546741" title="DOI">DOI</a>); the
+  no-wall pressure cap and q-kink margin come from the ideal-MHD stability study (<a href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><i>Free-Boundary Equilibrium and Ideal-MHD Stability</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546764" title="DOI">DOI</a>); it is the certified floor
+  beneath the model-predictive burn controller and the safe reinforcement-learning policy (<a href="../KFE-088-safe-reinforcement-learning-from-operator-feedback-for-/safe-reinforcement-learning-from-operator-feedback-for-fusion.html"><i>Safe Reinforcement Learning from Operator Feedback for Fusion Control</i></a> <a class="doi-link" href="https://doi.org/10.5281/zenodo.24546920" title="DOI">DOI</a>); its
+  provenance precondition is the signed-ledger runtime-assurance companion; its conformal-coverage rung is the
+  calibrated-uncertainty study; and the precursor and remaining-useful-life that arm the clamp are the
+  centrepost prognostics.</p>
+<div class="gatechips">
+  <span class="gatechip">KX-L1-A13 · certified clamp, adversarial, closed form, provenance</span>
+  <span class="gatechip">KX-L1-A20 · quench-precursor ensemble</span>
+  <span class="gatechip">KX-L1-A14 · BO surrogate &amp; PINN negative</span>
+  <span class="gatechip">KX-L1-A15 · centrepost RUL</span>
+  <span class="gatechip">BR-L2-A19 · pressure cap &amp; q-kink margin</span>
+  <span class="gatechip">BR-L1-A12 · free-boundary anchor</span>
+  <span class="gatechip">BR-CX-09 · density cap</span>
+</div>
+
+<!-- ════════════════════ KODEX PANEL ════════════════════ -->
+<h2 class="sec" id="kodex"><span class="n">⎔</span> KODEX, the code behind the results</h2>
+<div class="kodex">
+  <p class="rail" style="margin-top:0">Every headline quantity names the code that produced it, and the Kronos code
+    family, <strong>KODEX</strong>, is published openly and re-runs each anchor alongside the standard community codes.
+    The filter and its verification come from the Kronos toolkit's control-barrier safety filter, the closed-form
+    separable projection that evaluates three scalar comparisons and a clip, with its discrete-time invariance bound
+    enforced each step; the closed form is cross-checked against an operator-splitting (OSQP-class) quadratic-program
+    solver to machine precision. The barrier caps are fixed upstream and cited by serial: a FreeGS free-boundary
+    Grad-Shafranov solve for the equilibrium anchor, a DCON/GPEC-class ideal-MHD analysis for the no-wall pressure cap
+    and q-kink margin, nonlinear CGYRO gyrokinetics for the negative-triangularity quiet basin, and OpenMC neutronics
+    for the first-wall-load density cap. The verification, the adversarial sampling and the PINN training ran on a GPU
+    high-performance-computing campaign; no hardware model or vendor is named.</p>
+  <div class="codechips">
+    <span class="codechip kodex-own">KRONOS_TOOLKIT</span>
+    <span class="codechip">CBF safety filter (closed-form projection)</span>
+    <span class="codechip">OSQP-class QP cross-check</span>
+    <span class="codechip">FreeGS free-boundary equilibrium</span>
+    <span class="codechip">DCON/GPEC-class ideal-MHD</span>
+    <span class="codechip">CGYRO nonlinear gyrokinetics</span>
+    <span class="codechip">OpenMC neutronics</span>
+  </div>
+  <div class="chip-row">
+    <span class="vchip">Independently re-run &amp; stamped</span>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24546899">⎙ Reproduce a figure</a>
+    <a class="btn ghost" href="https://github.com/KronosFE/kronos-ml">KODEX · kronos-ml ↗</a>
+  </div>
+</div>
+
+<!-- ════════════════════ DATA & CODE AVAILABILITY ════════════════════ -->
+<div class="block">
+  <h2 class="sec" id="availability" style="margin-top:6px"><span class="n">⛁</span> Data &amp; code availability</h2>
+  <p class="rail">The data package for this record is archived at Zenodo
+    (<a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>). Code is published at
+    <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a>. The self-contained local bundle
+    is <code>KFE-076_package/</code>: the frozen public anchors, the 100-step clamp trajectory, the barrier value and
+    certificate, the adversarial campaign, the assurance ladder, the provenance-conditioning result and the de-risking
+    maturity ladder as data, the figure scripts, a reproduce notebook, and full provenance, manifest, and checksums.</p>
+
+  <div class="repro-badges" aria-label="Reproducibility badges">
+    <span class="rbadge"><span class="dot"></span>Canon-verified</span>
+    <span class="rbadge gold"><span class="dot"></span>Package DOI</span>
+    <span class="rbadge navy"><span class="dot"></span>KODEX-backed</span>
+    <span class="rbadge"><span class="dot"></span>Independently re-run</span>
+    <span class="rbadge pink"><span class="dot"></span>Honest findings kept</span>
+  </div>
+</div>
+
+<!-- ════════════════════ METHODS-PROVENANCE ════════════════════ -->
+<div class="panel">
+  <div class="lbl">Methods &amp; provenance</div>
+  <p class="rail small" style="margin-bottom:0">Values are frozen reference anchors, each carrying its gate serial,
+    verified against the public canon freeze before publication. Codes: KRONOS_TOOLKIT (KODEX) control-barrier safety
+    filter, the closed-form separable projection enforcing the discrete-time invariance bound each step (certified clamp
+    &#946;<sub>N</sub> 3.500, min h +0.000, 0/100 violations; authority in [1.061, 1.250], floor 0.5 untouched), verified
+    against an OSQP-class QP solver to 2.2 &#215; 10<sup>&#8722;16</sup>; a FreeGS free-boundary Grad-Shafranov solve for
+    the anchor (I<sub>p</sub> 9.66 MA, q<sub>95</sub> 2.90); DCON/GPEC-class ideal-MHD for the no-wall pressure cap
+    (external-kink margin 1.15 to 1.31&#215;); CGYRO nonlinear gyrokinetics for the quiet basin; and OpenMC neutronics
+    for the density cap. The verification, sampling and PINN training ran on a GPU high-performance-computing campaign,
+    with no hardware model or vendor named and no economic quantity anywhere in the campaign; all reported latencies are
+    enforcement times. Full provenance, the v1 to v2 changelog, and the reproduction steps are in
+    <code>KFE-076_package/KFE-076_PROVENANCE.md</code> and <code>KFE-076_REPRODUCE.md</code>.</p>
+</div>
+
+<!-- ═══ DECLARATIONS (funding · competing interests · availability · license) ═══ -->
+<h2 class="sec" id="declarations"><span class="n">⊟</span> Declarations</h2>
+<div class="declarations">
+  <p><strong>Funding.</strong> Kronos Fusion Energy is an American, family-owned company. This work was funded entirely by the company.</p>
+  <p><strong>Competing interests.</strong> The author declares no competing financial interests.</p>
+  <div class="authors-note"><div class="lbl">Author's note</div>
+  <p>I have wanted to apply artificial intelligence and machine learning to fusion energy since I was seven years old. Building the system described here has been the privilege of my life. Every measurement, every estimation and control algorithm, and every part of the AI architecture in this work is my own: I designed and built all of it from the ground up, specifically for the fusion program at Kronos Fusion Energy, and I take full responsibility for it.</p></div>
+
+  <p><strong>Author contributions.</strong> P. I. Ford is the sole author and performed all of the work reported here: the conception and direction of the research, all mathematical and computational work and software, and the design, construction, and maintenance of the computational environment and research infrastructure on which it was produced.</p>
+  <p><strong>Corresponding author.</strong> Correspondence is routed through <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.</p>
+
+
+  <p><strong>Data and code availability.</strong> All datasets, figures, and code that support this record are archived in the accompanying package and at the Zenodo record (<a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a>); see Data &amp; code availability above.</p>
+  <p><strong>License.</strong> Content (text, figures, data) under CC-BY-4.0; code under Apache-2.0.</p>
+</div>
+
+<!-- ════════════════════ CITATION EXPORT ════════════════════ -->
+<h2 class="sec" id="cite"><span class="n">❝</span> Cite this record</h2>
+<div class="cite-tabs" role="tablist">
+  <span class="cite-tab on" data-c="bibtex" role="tab">BibTeX</span>
+  <span class="cite-tab" data-c="ris" role="tab">RIS</span>
+  <span class="cite-tab" data-c="cff" role="tab">CITATION.cff</span>
+</div>
+<div class="cite-body">
+  <div class="citeblk on" id="c-bibtex"><pre>@article{Kronos_2_69_2026,
+  author    = {Ford, P. I.},
+  title     = {{A Certified Control-Barrier Safety Filter for Fusion Control:
+               Forward-Invariance Guarantees, Calibrated Uncertainty, and an
+               Honest PINN Negative for a Compact Spherical-Tokamak Breeder}},
+  year      = {2026},
+  publisher = {Kronos Fusion Energy / Zenodo},
+  version   = {v2 (Dec 2026 Edition)},
+  doi       = {10.5281/zenodo.24546899},
+  url       = {https://doi.org/10.5281/zenodo.24546899},
+}</pre></div>
+  <div class="citeblk" id="c-ris"><pre>TY  - JOUR
+AU  - Ford, P. I.
+TI  - A Certified Control-Barrier Safety Filter for Fusion Control:
+      Forward-Invariance Guarantees, Calibrated Uncertainty, and an Honest
+      PINN Negative for a Compact Spherical-Tokamak Breeder
+PY  - 2026
+PB  - Kronos Fusion Energy / Zenodo
+DO  - 10.5281/zenodo.24546899
+UR  - https://doi.org/10.5281/zenodo.24546899
+ER  - </pre></div>
+  <div class="citeblk" id="c-cff"><pre>cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+type: article
+title: "A Certified Control-Barrier Safety Filter for Fusion Control: Forward-Invariance
+  Guarantees, Calibrated Uncertainty, and an Honest PINN Negative for a Compact
+  Spherical-Tokamak Breeder"
+authors:
+  - family-names: "Ford"
+    given-names: "P. I."
+    affiliation: "Kronos Fusion Energy"
+    orcid: "https://orcid.org/0000-0003-0395-1752"
+version: "v2 (Dec 2026 Edition)"
+doi: "10.5281/zenodo.24546899"
+license: CC-BY-4.0</pre></div>
+</div>
+
+<!-- ════════════════════ VERSION NOTE ════════════════════ -->
+<div class="panel plain" style="border:1px dashed var(--line)"><div class="lbl">Version note</div>
+  <p class="rail small" style="margin-bottom:0">December 2026 Edition. This edition is a presentation and metadata revision of the originally published paper: updated formatting, figures, interlinking, and repository metadata for a cleaner, more consistent reading experience across the full collection. Where review identified them, this edition also makes minor corrections to wording and stated values; the physics, methods, and conclusions of the original version stand.</p></div>
+<div class="panel"><div class="lbl">Methods &amp; validation</div>
+  <p class="rail small" style="margin-bottom:0">How this was computed and checked: every result was produced by the KODEX code family and reduced to explicit, reproducible steps; every public number was verified against the frozen public-canon freeze before publication, the figures were regenerated from the package data, and the record was independently re-run and stamped.</p></div>
+
+<!-- ════════════════════ REFERENCES ════════════════════ -->
+<h2 class="sec" id="refs"><span class="n">§</span> References</h2>
+<div class="refs rail"><ol>
+  <li>P. I. Ford. <i>The Physics De-Risking Register: Gate-by-Gate Evidence, Independently Re-Run and Stamped, Across a Compact Spherical-Tokamak Breeder and Its D–3He Tandem-Mirror Burners.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546453">10.5281/zenodo.24546453</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Hyperion as a Strategic-Materials Platform: Gain, Tritium Breeding, He-3 Co-Production, and 14 MeV Neutron Output from a Compact Spherical-Tokamak.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546741">10.5281/zenodo.24546741</a>.</li>
+  <li>P. I. Ford. <i>Free-Boundary Equilibrium and Ideal-MHD Stability of a Compact Spherical-Tokamak Breeder: Troyon, Mercier, Ballooning and External-Kink Margins with a Vertical-Stability Flag.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546764">10.5281/zenodo.24546764</a>.</li>
+  <li>P. I. Ford. <i>Negative-Triangularity Turbulence Suppression in a Compact Spherical-Tokamak Breeder: Nonlinear Gyrokinetics of Ion- and Electron-Scale Quiescence at the Operating Point.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546759">10.5281/zenodo.24546759</a>.</li>
+  <li>P. I. Ford. <i>Model-Predictive Burn Control Inside a Certified Safe Envelope: A Reference-Governor MPC Bounded by a Control-Barrier-Function Safety Clamp.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546908">10.5281/zenodo.24546908</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Safe Reinforcement Learning from Operator Feedback for Fusion Control: Imitation and Policy Exploration Confined to a Control-Barrier-Certified Safe Set.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546920">10.5281/zenodo.24546920</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Runtime Assurance with Signed-Ledger Provenance for Autonomous Fusion Control: A Zero-Trust, Hardware-Failsafe Last Line of Defense Beneath the AI.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546915">10.5281/zenodo.24546915</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Calibrated Uncertainty, Conformal Prediction, and Abstention for Safety-Critical Fusion Control: Handing Authority Back to a Deterministic Floor Out of Distribution.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546914">10.5281/zenodo.24546914</a>.</li>
+  <li>P. I. Ford and G. L. Kulcinski. <i>Out-of-Distribution Detection and Epistemic Gating for Autonomous Fusion Control: A Machine-Readable Extrapolation Ledger That Throttles Model Authority Beyond the Validated Envelope.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546916">10.5281/zenodo.24546916</a>.</li>
+  <li>P. I. Ford. <i>A Real-Time Optimization Backbone for Fusion Plasma Control: Quadratic-Programming, Reduced-Basis and Adjoint-Sensitivity Engines at Control Latency.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546929">10.5281/zenodo.24546929</a>.</li>
+  <li>P. I. Ford, R. J. Weggel and C. F. Weggel. <i>Prognostics and Remaining-Useful-Life Estimation for the Consumable Centrepost: A Dual-Channel Fluence-Driven Framework Scheduling Cartridge Replacement in a Spherical-Tokamak Breeder.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546927">10.5281/zenodo.24546927</a>.</li>
+  <li>P. I. Ford. <i>AI and Quantum Computing for Fusion: ML Surrogates, Real-Time Control, and a Resource-Honest Quantum Frontier.</i> Kronos Fusion Energy, Dec 2026 Edition. DOI <a href="https://doi.org/10.5281/zenodo.24546750">10.5281/zenodo.24546750</a>.</li>
+  <li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath and P. Tabuada. Control barrier functions: theory and applications. <i>18th European Control Conference (ECC)</i> 3420 (2019). DOI <a href="https://doi.org/10.23919/ECC.2019.8796030">10.23919/ECC.2019.8796030</a>.</li>
+  <li>A. D. Ames, J. W. Grizzle and P. Tabuada. Control barrier function based quadratic programs with application to adaptive cruise control. <i>53rd IEEE Conference on Decision and Control (CDC)</i> 6271 (2014).</li>
+  <li>X. Xu, P. Tabuada, J. W. Grizzle and A. D. Ames. Robustness of control barrier functions for safety critical control. <i>IFAC-PapersOnLine</i> <b>48</b>(27) 54 (2015).</li>
+  <li>F. Blanchini. Set invariance in control. <i>Automatica</i> <b>35</b>(11) 1747 (1999).</li>
+  <li>K. P. Wabersich and M. N. Zeilinger. A predictive safety filter for learning-based control of constrained nonlinear dynamical systems. <i>Automatica</i> <b>129</b> 109597 (2021).</li>
+  <li>B. Stellato, G. Banjac, P. Goulart, A. Bemporad and S. Boyd. OSQP: an operator splitting solver for quadratic programs. <i>Mathematical Programming Computation</i> <b>12</b> 637 (2020).</li>
+  <li>J. Degrave et al. Magnetic control of tokamak plasmas through deep reinforcement learning. <i>Nature</i> <b>602</b> 414 (2022). DOI <a href="https://doi.org/10.1038/s41586-021-04301-9">10.1038/s41586-021-04301-9</a>.</li>
+  <li>J. Seo et al. Avoiding fusion plasma tearing instability with deep reinforcement learning. <i>Nature</i> <b>626</b> 746 (2024).</li>
+  <li>L. L. Lao, H. St John, R. D. Stambaugh, A. G. Kellman and W. Pfeiffer. Reconstruction of current profile parameters and plasma shapes in tokamaks. <i>Nucl. Fusion</i> <b>25</b> 1611 (1985). DOI <a href="https://doi.org/10.1088/0029-5515/25/11/007">10.1088/0029-5515/25/11/007</a>.</li>
+  <li>F. Felici et al. Real-time physics-model-based simulation of the current density profile in tokamak plasmas. <i>Nucl. Fusion</i> <b>51</b> 083052 (2011). DOI <a href="https://doi.org/10.1088/0029-5515/51/8/083052">10.1088/0029-5515/51/8/083052</a>.</li>
+  <li>F. Troyon, R. Gruber, H. Saurenmann, S. Semenzato and S. Succi. MHD-limits to plasma confinement. <i>Plasma Phys. Control. Fusion</i> <b>26</b>(1A) 209 (1984).</li>
+  <li>M. Greenwald. Density limits in toroidal plasmas. <i>Plasma Phys. Control. Fusion</i> <b>44</b> R27 (2002). DOI <a href="https://doi.org/10.1088/0741-3335/44/8/201">10.1088/0741-3335/44/8/201</a>.</li>
+  <li>S. Bansal, M. Chen, S. Herbert and C. J. Tomlin. Hamilton-Jacobi reachability: a brief overview and recent advances. <i>56th IEEE Conference on Decision and Control (CDC)</i> 2242 (2017). DOI <a href="https://doi.org/10.1109/CDC.2017.8263977">10.1109/CDC.2017.8263977</a>.</li>
+  <li>G. Katz, C. Barrett, D. L. Dill, K. Julian and M. J. Kochenderfer. Reluplex: an efficient SMT solver for verifying deep neural networks. <i>Computer Aided Verification (CAV)</i>, LNCS <b>10426</b> 97 (2017). DOI <a href="https://doi.org/10.1007/978-3-319-63387-9_5">10.1007/978-3-319-63387-9_5</a>.</li>
+  <li>L. Sha. Using simplicity to control complexity. <i>IEEE Software</i> <b>18</b>(4) 20 (2001). DOI <a href="https://doi.org/10.1109/MS.2001.936213">10.1109/MS.2001.936213</a>.</li>
+  <li>E. D. Sontag. Smooth stabilization implies coprime factorization. <i>IEEE Trans. Autom. Control</i> <b>34</b>(4) 435 (1989). DOI <a href="https://doi.org/10.1109/9.28018">10.1109/9.28018</a>.</li>
+  <li>J. Lei, M. G'Sell, A. Rinaldo, R. J. Tibshirani and L. Wasserman. Distribution-free predictive inference for regression. <i>J. Am. Stat. Assoc.</i> <b>113</b>(523) 1094 (2018). DOI <a href="https://doi.org/10.1080/01621459.2017.1307116">10.1080/01621459.2017.1307116</a>.</li>
+  <li>T. Kelly and R. Weaver. The goal structuring notation, a safety argument notation. <i>Proc. Dependable Systems and Networks Workshop on Assurance Cases</i> (2004).</li>
+  <li>M. Raissi, P. Perdikaris and G. E. Karniadakis. Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. <i>J. Comput. Phys.</i> <b>378</b> 686 (2019). DOI <a href="https://doi.org/10.1016/j.jcp.2018.10.045">10.1016/j.jcp.2018.10.045</a>.</li>
+</ol></div>
+<!-- ═══ VALIDATION & RESOURCES (evidence & links) ═══ -->
+<div class="panel limits"><div class="lbl">Limitations &amp; assumptions</div>
+  <p class="rail small" style="margin-bottom:0">This record holds the Kronos design as frozen in 2024 at its public-canon design point. The quantities reported are design targets, model outputs, or inferences from the public literature, not measurements from a built machine, and they are held exactly to the frozen baseline. The evidence shown here is the public physics-and-engineering subset; internal build, supply-chain, and cost detail is held back by design.</p></div>
+<h2 class="sec" id="validation"><span class="n">✦</span> Validation &amp; resources</h2>
+<div class="valres">
+  <div class="vr-block"><h4>Links</h4><ul>
+    <li><b>Record (Zenodo):</b> <a href="https://doi.org/10.5281/zenodo.24546899">10.5281/zenodo.24546899</a></li>
+    <li><b>PDF:</b> <a href="a-certified-control-barrier-safety-filter-for-fusion-control.pdf">a-certified-control-barrier-safety-filter-for-fusion-control.pdf</a></li>
+    <li><b>Code (KODEX):</b> <a href="https://github.com/KronosFE/kronos-ml">github.com/KronosFE/kronos-ml</a></li>
+    <li><b>Data package:</b> <code>KFE-076_package/</code> contains public-canon data (CSV), figure scripts, a reproduce notebook, full provenance, manifest and SHA-256 checksums.</li>
+  </ul></div>
+  <div class="vr-block"><h4>Reproduce</h4>
+    <p class="rail small" style="margin:0">One command regenerates every figure from the package data and re-runs the public-canon check:</p>
+    <pre>sh KFE-076_package/KFE-076_reproduce.sh</pre>
+    <p class="rail small" style="margin:0">Or run the notebook <code>KFE-076_package/scripts/KFE-076_reproduce.ipynb</code>.</p>
+    <div class="repro-badges"><span class="rbadge"><span class="dot"></span>Reproducible, one command</span><span class="rbadge gold"><span class="dot"></span>Canon-verified</span><span class="rbadge navy"><span class="dot"></span>KODEX-backed</span></div>
+  </div>
+  <div class="vr-block"><h4>Claims &amp; evidence</h4><table class="evi"><thead><tr><th>Key result / figure</th><th>Data</th><th>Code</th></tr></thead><tbody>
+<tr><td>Figure 3: The certified beta_N clamp (gate KX-L1-A13, config-22021)</td><td><code>KFE-076_clamp_trajectory.csv</code></td><td><code>KFE-076_make_figures.py</code></td></tr>
+<tr><td>Figure 4: Forward invariance (gate KX-L1-A13)</td><td><code>KFE-076_clamp_trajectory.csv</code></td><td><code>KFE-076_make_figures.py</code></td></tr>
+<tr><td>Figure 7: The surrounding de-risking layer, at honest maturity (gates KX-L1-A13, K</td><td><code>KFE-076_maturity.csv</code></td><td><code>KFE-076_make_figures.py</code></td></tr>
+</tbody></table></div>
+  <div class="vr-block"><h4>Explore Kronos</h4>
+  <div class="explore-links">
+    <a href="https://www.kronosfusionenergy.com/">Home<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/mission">Mission<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications/de-risking-register.html">Physics de-risking register<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/publications">Publications<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/leadership">Leadership<span class="ar">↗</span></a>
+    <a href="https://model.kronosfusionenergy.com">Interactive 3D model<span class="ar">↗</span></a>
+    <a href="https://www.kronosfusionenergy.com/contact">Contact<span class="ar">↗</span></a>
+  </div>
+  <p class="rail small" style="margin:8px 0 0">Nomenclature and symbols: <a href="../GLOSSARY.html">edition glossary</a>.</p></div>
+</div>
+
+<!-- ════════════════════ READ-NEXT STRIP ════════════════════ -->
+<h2 class="sec" id="readnext"><span class="n">→</span> Read next</h2>
+<div class="readnext">
+  <a class="rn-card" href="../KFE-081-model-predictive-burn-control-inside-a-certified-safe-e/model-predictive-burn-control-inside-a-certified-safe-envelope-a.html"><div class="t">Model-Predictive Burn Control Inside a Certified Safe Envelope</div><div class="ln">Control</div></a>
+  <a class="rn-card" href="../KFE-085-runtime-assurance-with-signed-ledger-provenance-for-aut/runtime-assurance-with-signed-ledger-provenance-for-autonomous.html"><div class="t">Runtime Assurance with Signed-Ledger Provenance</div><div class="ln">Control</div></a>
+  <a class="rn-card" href="../KFE-014-ideal-mhd-stability/free-boundary-equilibrium-and-ideal-mhd-stability-of-a-compact.html"><div class="t">Free-Boundary Equilibrium and Ideal-MHD Stability</div><div class="ln">Breeder</div></a>
+</div>
+
+<!-- freeze / baseline footnote (spec §A.7, verbatim, qualitative) -->
+<p class="freeze-note" role="note"><span class="mk">†</span>This paper records the Kronos design as frozen in 2024 and is published in the December 2026 Edition as a reference baseline. The design has advanced substantially since, across many aspects of the program.</p>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="pids">
+  <span>DOI <b>10.5281/zenodo.24546899</b></span>
+  <span>ORCID <b>0000-0003-0395-1752</b></span>
+  <span>License <b>CC-BY-4.0</b></span>
+  <span>Contact <a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></span>
+  <span class="brand">Kronos Fusion Energy, a family-owned American company · Dec 2026 Edition</span>
+</footer>
+
+<!-- ═══ COLOPHON / BACK COVER (Dec 2026 sweep) ═══ -->
+<section class="colophon" id="colophon" aria-label="Colophon">
+  <div class="cb"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--head)"><circle cx="60" cy="60" r="50"/><path d="M20 60 Q60 33 100 60 Q60 87 20 60 Z"/><path d="M60 23 V97" stroke-width="7"/></g><circle cx="60" cy="60" r="7.5" fill="var(--kfe-gold)"/></svg><span class="wm">KRONOS&nbsp;<b>FUSION</b></span><span class="ed">The Published Record</span></div>
+  <dl>
+    <dt>Edition</dt><dd>Kronos Fusion Energy, The Published Record, <b>December 2026 Edition (v2)</b></dd>
+    <dt>Record</dt><dd>canonical 2.69</dd>
+    <dt>Title</dt><dd>A Certified Control-Barrier Safety Filter for Fusion Control</dd>
+    <dt>DOI</dt><dd><b>10.5281/zenodo.24546899</b> · supersedes 10.5281/zenodo.22645716</dd>
+    <dt>License</dt><dd>Content <b>CC-BY-4.0</b> · code <b>Apache-2.0</b></dd>
+    <dt>Package</dt><dd><code>KFE-076_package/</code></dd>
+    <dt>Contact</dt><dd><a href="https://www.kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a></dd>
+    <dt>How to cite</dt><dd class="cite">Ford, P. I. (2026). A Certified Control-Barrier Safety Filter for Fusion Control. Kronos Fusion Energy, December 2026 Edition. https://doi.org/10.5281/zenodo.24546899</dd>
+  </dl>
+  <p class="brand">Kronos Fusion Energy is an American, family-owned company. This edition is a local presentation release of the public scientific record.</p>
+</section>
+</article>
+
+<!-- shared interactivity: theme toggle · figure tooltips · table sort/filter · citation tabs. -->
+<script>
+(function(){
+  "use strict";
+  /* ---- theme toggle (progressive; content renders without it) ---- */
+  var root=document.documentElement, tb=document.getElementById("themeBtn");
+  function savedTheme(){try{return localStorage.getItem("kfe-theme")}catch(e){return null}}
+  var t=savedTheme(); if(t){root.setAttribute("data-theme",t);}
+  if(tb)tb.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var nx=dark?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("kfe-theme",nx)}catch(e){}
+  });
+
+  /* ---- sortable / filterable gate roster ---- */
+  var body=document.getElementById("gateBody");
+  if(body){var rows=[].slice.call(body.querySelectorAll("tr"));
+    var s=document.getElementById("gateSearch"),fV=document.getElementById("fVerdict"),c=document.getElementById("gateCount");
+    function apply(){var q=(s&&s.value||"").toLowerCase(),v=fV&&fV.value,n=0;
+      rows.forEach(function(r){var ok=(!v||r.dataset.verdict===v)&&(!q||r.textContent.toLowerCase().indexOf(q)>-1);
+        r.style.display=ok?"":"none";if(ok)n++;});if(c)c.textContent=n+" row"+(n===1?"":"s")+" shown";}
+    [s,fV].forEach(function(el){el&&el.addEventListener("input",apply);});
+    var dir={};document.querySelectorAll("#gateTable thead th").forEach(function(th){th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");if(!k)return;dir[k]=!dir[k];var sg=dir[k]?1:-1;
+      rows.sort(function(a,b){var x=(a.dataset[k]||"").toLowerCase(),y=(b.dataset[k]||"").toLowerCase();
+        var nx=parseFloat(x),ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)){return (nx-ny)*sg;}
+        return x<y?-sg:x>y?sg:0;});
+      rows.forEach(function(r){body.appendChild(r);});});});apply();}
+
+  /* ---- citation tabs ---- */
+  document.querySelectorAll(".cite-tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".cite-tab").forEach(function(t){t.classList.remove("on")});
+      document.querySelectorAll(".citeblk").forEach(function(b){b.classList.remove("on")});
+      tab.classList.add("on");
+      var el=document.getElementById("c-"+tab.getAttribute("data-c")); if(el)el.classList.add("on");
+    });
+  });
+})();
+</script>
+</body>
+</html>
